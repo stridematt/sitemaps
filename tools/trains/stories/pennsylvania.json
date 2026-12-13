@@ -219,7 +219,7 @@
    {
     "h": "Which car to book",
     "p": [
-     "Colebrookdale names its cars, and they fall into three classes. First class is the Parlor Car and the Lounge Car, with a complimentary beer, wine or soda and dessert; on these one-hour trips, children are welcome in first class. Family class is the Dining Car and the Beaver Car, with butler-style table service from the snack menu, which suits a family that wants to sit around a table. Coach is the Deluxe Coach, the Diplomat, the Woodland and the Valhalla. In the Deluxe Coach, fares are $55 for adults and seniors, $45 for children 2 to 12 and $20 for toddlers under 2.",
+     "Colebrookdale names its cars, and they fall into three classes. First class is the Parlor Car and the Lounge Car, with a complimentary beer, wine or soda and dessert; on these one-hour trips, children are welcome in first class. Family class is the Dining Car and the Beaver Car, with butler-style table service from the snack menu, which suits a family that wants to sit around a table. Coach is the Deluxe Coach, the Diplomat, the Woodland and the Valhalla. Coach fares run from $55 for adults and $45 for children 2 to 12 on Christmas Eve to $70 and $60 on December 21 to 23; toddlers under 2 are $20.",
      "No meals are served on this trip, but there is an à la carte menu of snacks and drinks in every car."
     ]
    },
@@ -232,8 +232,8 @@
    {
     "h": "What each car costs",
     "p": [
-     "Prices depend on the car, not just the class. In the coach cars (Deluxe Coach, Diplomat, Valhalla and Woodland) it is $55 for adults 13 to 64 and seniors, $45 for children 2 to 12 and $20 for toddlers under 2; the Woodland has no à la carte service, so pick another coach if you want to buy snacks on board. The family-class Dining Car and Beaver Car are $60 for adults and seniors, $50 for children and $25 for toddlers. First class in the Parlor Car or Lounge Car is a flat $105 a seat at any age.",
-     "For two adults and two children aged 2 to 12, that works out to $200 in coach, $220 at a family-class table and $420 in first class. The railroad notes that fares shown are approximate and can vary by excursion, so confirm on the booking page."
+     "Prices change by date, and FareHarbor adds a 6% booking fee at checkout. On December 13, 19 and 20, coach (Deluxe Coach, Diplomat, Valhalla and Woodland) is $60 for adults and seniors and $50 for children 2 to 12; the family-class Dining Car and Beaver Car are $65 and $55; first class in the Parlor Car or Lounge Car is $105 a seat at any age. December 21 to 23 cost more: coach $70 and $60, family class $80 and $65, first class $130. Christmas Eve is the lowest: coach $55 and $45, family class $60 and $50. Toddlers under 2 are $20 in coach and $25 to $30 in family class. The Woodland has no à la carte service, so pick another coach if you want to buy snacks on board.",
+     "For two adults and two children aged 2 to 12 in coach, that is $220 on December 19 or 20, $260 on December 21 to 23 and $200 on Christmas Eve, before the booking fee. These are the prices FareHarbor showed for the first train each day on December 13, 2026."
     ]
    },
    {
@@ -244,6 +244,10 @@
    }
   ],
   "qa": [
+   [
+    "When does Santa's Polar Bear Express run in 2026?",
+    "The last trains run December 19 to 24, several a day from Boyertown, the last on Christmas Eve at noon. One train was left on Sunday, December 13, at 5:00 pm."
+   ],
    [
     "Is Santa's Polar Bear Express the Polar Express?",
     "No. It is the Colebrookdale Railroad's own Santa train, a one-hour round trip from Boyertown with Santa visiting every car."
@@ -258,7 +262,7 @@
    ],
    [
     "How much is Santa's Polar Bear Express for a family of four?",
-    "About $200 in coach for two adults and two children 2 to 12, $220 in the Dining or Beaver Car and $420 in first class."
+    "In coach, $220 for two adults and two children 2 to 12 on December 19 or 20, $260 on December 21 to 23 and $200 on Christmas Eve, plus FareHarbor's 6% booking fee."
    ],
    [
     "Where is the Colebrookdale Railroad's Boyertown station?",
@@ -274,11 +278,146 @@
    "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
    "https://www.colebrookdalerailroad.com/history-2/"
   ],
-  "checked": "2026-12-03",
-  "lightframe": true
+  "checked": "2026-12-13",
+  "lightframe": true,
+  "seo": {
+   "why": "Searches pair Santa train or Polar Bear Express with Boyertown, Colebrookdale and Philadelphia; dates and prices lift clicks",
+   "titles": [
+    "Santa's Polar Bear Express Boyertown {year}: {from}",
+    "Colebrookdale Santa Train Boyertown {year}",
+    "Boyertown Santa Train {year}: Polar Bear Express"
+   ],
+   "lead": "Boyertown's one-hour Santa train in restored Edwardian coaches, with a gift and a coloring book for every child."
+  },
+  "media": {
+   "credit": "Colebrookdale Railroad",
+   "credit_url": "https://www.colebrookdalerailroad.com/",
+   "social": "pa-colebrookdale-v2-social",
+   "photos": [
+    {
+     "file": "pa-colebrookdale-v2-1",
+     "w": 2559,
+     "h": 1920,
+     "alt": "Boyertown station at night with a lit Christmas tree, garland on the railings and the train alongside",
+     "cap": "Boyertown station and the train yard, decorated for Christmas."
+    },
+    {
+     "file": "pa-colebrookdale-v2-2",
+     "w": 480,
+     "h": 320,
+     "alt": "Santa holding a toddler in a green and red elf hat",
+     "cap": "Santa visits every car with a gift for each child.",
+     "max": 480
+    },
+    {
+     "file": "pa-colebrookdale-v2-3",
+     "w": 2362,
+     "h": 1243,
+     "alt": "The Colebrookdale train rounding a curve through bare winter woods",
+     "cap": "The line runs through the wooded Secret Valley."
+    },
+    {
+     "file": "pa-colebrookdale-v2-4",
+     "w": 2048,
+     "h": 1542,
+     "alt": "A restored first class car with a brass chandelier, dark wood walls and red table lamps",
+     "cap": "One of the railroad's restored first class cars."
+    },
+    {
+     "file": "pa-colebrookdale-v2-5",
+     "w": 2048,
+     "h": 1542,
+     "alt": "A restored coach with dark wood paneling, gold walls and green seats along a long aisle",
+     "cap": "A restored coach with its original wood paneling."
+    },
+    {
+     "file": "pa-colebrookdale-v2-6",
+     "w": 620,
+     "h": 458,
+     "alt": "A dining car with white tablecloths, wooden chairs and Christmas garland along the windows",
+     "cap": "A dining car dressed for the season.",
+     "max": 620
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which car to book",
+   "note": "Car types and prices on the railroad's FareHarbor booking page for the trains on December 19 and 20 (checked December 13, 2026). December 21 to 23 cost more and Christmas Eve less. FareHarbor adds a 6% booking fee at checkout.",
+   "lap": "Toddlers under 2 need a toddler ticket: $20 in coach and $30 in the Dining and Beaver cars.",
+   "cards": [
+    {
+     "name": "Family class: Dining Car or Beaver Car",
+     "short": "Family class",
+     "adult": 65,
+     "child": 55,
+     "child_ages": "2 to 12",
+     "badge": "Best for families",
+     "top": true,
+     "photo": "pa-colebrookdale-v2-6",
+     "photo_alt": "A dining car with white tablecloths and Christmas garland along the windows",
+     "who": "A table for the family, with butler-style table service from the snack and drink menu.",
+     "facts": [
+      "Table seating",
+      "Butler-style service from the snack menu"
+     ]
+    },
+    {
+     "name": "Coach: Deluxe Coach, Diplomat, Valhalla or Woodland",
+     "short": "Coach",
+     "adult": 60,
+     "child": 50,
+     "child_ages": "2 to 12",
+     "badge": "Lowest price",
+     "who": "Seats in a restored coach, with a walk-up snack and drink station in the Diplomat. The Woodland has no snack service.",
+     "facts": [
+      "Coach seating",
+      "Snack station in the Diplomat"
+     ]
+    },
+    {
+     "name": "First class: Parlor Car or Lounge Car",
+     "short": "First class",
+     "each": 105,
+     "each_label": "per seat, any age",
+     "who": "Children are welcome in first class on this one-hour trip, with a drink and dessert for every seat.",
+     "facts": [
+      "All ages welcome",
+      "A drink and dessert included"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa's Polar Bear Express trip from Boyertown, from the railroad's booking page.",
+   "source": "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
+   "steps": [
+    {
+     "when": "30 minutes before",
+     "h": "Park and pick up tickets",
+     "p": "Parking is free in the main lot at Boyertown station, 64 South Washington Street, and tickets are held at will call. The railroad's accessible car is under restoration this year, so call the railroad before booking if anyone uses a wheelchair or scooter."
+    },
+    {
+     "when": "Before boarding",
+     "h": "Cocoa and cookies",
+     "p": "Free hot cocoa and Christmas cookies are served in the decorated train yard."
+    },
+    {
+     "when": "About one hour",
+     "h": "Santa in every car",
+     "p": "The train runs into the Secret Valley and back. Santa visits each car with a gift for every child, takes their Christmas letters, and every child gets a railroad coloring book with crayons."
+    },
+    {
+     "when": "Back in Boyertown",
+     "h": "Return to the station",
+     "p": "The train comes back to Boyertown station. It runs rain or shine."
+    }
+   ]
+  },
+  "share_pitch": "A one-hour Santa train from Boyertown in restored Edwardian coaches, with a gift and a coloring book for every child."
  },
  "pa-colebrookdale-night": {
-  "lede": "'Twas the Night Before Christmas is the Colebrookdale's quiet train: 90 minutes in the dark out of Boyertown, kids in pajamas, and Santa reading the old poem aloud in a heated Edwardian coach. It runs on just two Friday nights, December 11 and 18.",
+  "lede": "'Twas the Night Before Christmas is the Colebrookdale's quiet train: 90 minutes in the dark out of Boyertown, kids in pajamas, and Santa reading the old poem aloud in a heated Edwardian coach. Only one night is left this year: Friday, December 18, with trains at 5:00 and 8:00 pm.",
   "sections": [
    {
     "h": "A story train, not a party train",
@@ -303,7 +442,7 @@
    {
     "h": "Fares for the evening train",
     "p": [
-     "The 90-minute trip costs a little more than the daytime Santa ride. Coach seats in the Deluxe Coach, Diplomat, Valhalla or Woodland are $65 for adults and seniors, $55 for children 2 to 12 and $20 for toddlers. The Dining Car and Beaver Car, the family-class tables, are $75, $65 and $25. The Parlor Car is $105 and for ages 13 and up only. A family of two adults and two children pays about $240 in coach or $280 at a family-class table."
+     "The 90-minute trip costs a little more than the daytime Santa ride. Coach seats in the Deluxe Coach, Diplomat, Valhalla or Woodland are $65 for adults and seniors, $55 for children 2 to 12 and $20 for toddlers. The Dining Car and Beaver Car, the family-class tables, are $75, $65 and $25. The Parlor Car is $105 and for ages 13 and up only. A family of two adults and two children pays $240 in coach or $280 at a family-class table, before the 6% booking fee FareHarbor adds at checkout."
     ]
    },
    {
@@ -321,6 +460,10 @@
   ],
   "qa": [
    [
+    "When is the last 'Twas the Night Before Christmas train in 2026?",
+    "Friday, December 18, with trains at 5:00 and 8:00 pm from Boyertown station."
+   ],
+   [
     "Can kids ride first class on 'Twas the Night Before Christmas?",
     "No. On this 90-minute evening trip, the first-class Parlor and Lounge cars are for ages 13 and up. Families should book family class or coach."
    ],
@@ -334,7 +477,7 @@
    ],
    [
     "How much is 'Twas the Night Before Christmas in Boyertown?",
-    "Coach is $65 for adults, $55 for children 2 to 12 and $20 for toddlers; the Dining and Beaver cars are $75, $65 and $25."
+    "Coach is $65 for adults, $55 for children 2 to 12 and $20 for toddlers; the Dining and Beaver cars are $75, $65 and $25; the Parlor Car is $105 for ages 13 and up. FareHarbor adds a 6% booking fee at checkout."
    ],
    [
     "Is Santa guaranteed on 'Twas the Night Before Christmas?",
@@ -345,13 +488,132 @@
     "The railroad's pages describe Santa, or one of Santa's helpers, reading it aloud during the trip."
    ]
   ],
-  "teaser": "Two Friday nights only: a 90-minute pajama ride out of Boyertown with Santa reading the poem in a heated Edwardian coach. Calm, dark and made for bedtime.",
+  "teaser": "One night left, Friday, December 18: a 90-minute pajama ride out of Boyertown with Santa reading the poem in a heated Edwardian coach. Calm, dark and made for bedtime.",
   "sources": [
    "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
    "https://www.colebrookdalerailroad.com/history-2/"
   ],
-  "checked": "2026-12-03",
-  "lightframe": true
+  "checked": "2026-12-13",
+  "lightframe": true,
+  "seo": {
+   "why": "Searches pair the poem's name with train, Boyertown or Colebrookdale; the one remaining date drives clicks in mid December",
+   "titles": [
+    "'Twas the Night Before Christmas Train Boyertown {year}",
+    "Colebrookdale Night Before Christmas Train {year}: {from}",
+    "Boyertown Pajama Train {year}: Night Before Christmas"
+   ],
+   "lead": "Boyertown's pajama train: 90 minutes after dark with Santa reading 'Twas the Night Before Christmas in an Edwardian coach."
+  },
+  "media": {
+   "credit": "Colebrookdale Railroad",
+   "credit_url": "https://www.colebrookdalerailroad.com/",
+   "social": "pa-colebrookdale-night-v2-social",
+   "photos": [
+    {
+     "file": "pa-colebrookdale-night-v2-1",
+     "w": 2560,
+     "h": 1928,
+     "alt": "Santa in a chair reading a book to children in pajamas sitting on the carpet of a decorated train car",
+     "cap": "Santa reads 'Twas the Night Before Christmas to children in pajamas."
+    },
+    {
+     "file": "pa-colebrookdale-night-v2-2",
+     "w": 2048,
+     "h": 1542,
+     "alt": "A restored first class car with a brass chandelier, dark wood walls and red table lamps",
+     "cap": "One of the railroad's restored first class cars."
+    },
+    {
+     "file": "pa-colebrookdale-night-v2-3",
+     "w": 2048,
+     "h": 1542,
+     "alt": "A restored coach with dark wood paneling, gold walls and green seats along a long aisle",
+     "cap": "A restored coach with its original wood paneling."
+    },
+    {
+     "file": "pa-colebrookdale-night-v2-4",
+     "w": 2559,
+     "h": 1920,
+     "alt": "Boyertown station at night with a lit Christmas tree, garland on the railings and the train alongside",
+     "cap": "Boyertown station and the train yard, decorated for Christmas."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Car types and prices on the railroad's FareHarbor booking page for Friday, December 18 (checked December 13, 2026). FareHarbor adds a 6% booking fee at checkout.",
+   "lap": "Toddlers under 2 need a toddler ticket: $20 in coach and $25 in the Dining and Beaver cars.",
+   "cards": [
+    {
+     "name": "Family class: Dining Car or Beaver Car",
+     "short": "Family class",
+     "adult": 75,
+     "child": 65,
+     "child_ages": "2 to 12",
+     "badge": "Best for families",
+     "top": true,
+     "who": "A table for the family, with butler-style table service from the snack and drink menu.",
+     "facts": [
+      "Table seating",
+      "Butler-style service from the snack menu",
+      "Toddlers $25"
+     ]
+    },
+    {
+     "name": "Coach: Deluxe Coach, Diplomat, Valhalla or Woodland",
+     "short": "Coach",
+     "adult": 65,
+     "child": 55,
+     "child_ages": "2 to 12",
+     "badge": "Lowest price",
+     "who": "Seats in a restored coach, with a walk-up snack and drink station in the Diplomat.",
+     "facts": [
+      "Coach seating",
+      "Snack station in the Diplomat",
+      "Toddlers $20"
+     ]
+    },
+    {
+     "name": "First class: Parlor Car",
+     "short": "Parlor Car",
+     "each": 105,
+     "each_label": "per adult, ages 13 and up",
+     "who": "For adults only on this evening trip, with an hors d'oeuvres plate, dessert and a drink.",
+     "facts": [
+      "Ages 13 and up only",
+      "Hors d'oeuvres plate, dessert and a drink"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A 'Twas the Night Before Christmas evening from Boyertown, from the railroad's booking page.",
+   "source": "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Pajamas and a water bottle",
+     "p": "Kids ride in their pajamas. No meals are served and outside food is not allowed, though a water bottle is fine; snacks and drinks are sold in every car."
+    },
+    {
+     "when": "Before boarding",
+     "h": "Cocoa and cookies in the train yard",
+     "p": "Arrive early at Boyertown station, 64 South Washington Street, for free hot cocoa and Christmas cookies in the decorated train yard."
+    },
+    {
+     "when": "About 90 minutes",
+     "h": "The reading",
+     "p": "Santa reads 'Twas the Night Before Christmas as the train runs through the Secret Valley after dark. The railroad says Santa may appear with a gift for every child, and younger riders can sit with him and get a coloring book."
+    },
+    {
+     "when": "Back in Boyertown",
+     "h": "Home to bed",
+     "p": "The train returns to Boyertown station. The 5:00 pm train is the easier choice for little ones; the 8:00 pm train gets back late."
+    }
+   ]
+  },
+  "share_pitch": "A 90-minute pajama train out of Boyertown, with Santa reading 'Twas the Night Before Christmas aloud."
  },
  "pa-reading-santa-claus-special": {
   "lede": "Reading & Northern ends its Santa tour where its passenger trains begin, at Reading Outer Station on Pottsville Pike, running the Santa Claus Special every day from December 19 through Christmas Eve. It is an 80-minute round trip in heated coaches with holiday music and Santa stopping to see every child.",

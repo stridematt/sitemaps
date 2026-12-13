@@ -3835,5 +3835,94 @@
   "note": "The Wine Train moved its booking from FareHarbor to its own checkout; FareHarbor's calendars for the four Santa items show no dates, which made Rally's seat check call the ride sold out. Removed from fhdn.json the same day.",
   "source": "https://www.winetrain.com/our-experiences/santa-train-jolly-journeys/",
   "checked": "2026-12-09"
+ },
+ "pa-colebrookdale-night": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519379/calendar/",
+  "checked": "2026-12-13",
+  "note": "Read from the ride's FareHarbor booking page on December 13, 2026; only Friday, December 18 is left.",
+  "tickets": "On sale: both Friday, December 18 trains, at 5:00 and 8:00 pm, were open for booking on FareHarbor (checked December 13, 2026); December 11 has run",
+  "price": "Coach (Deluxe Coach, Diplomat, Valhalla, Woodland) $65 adults and seniors, $55 children 2 to 12, $20 toddlers; family class (Dining Car, Beaver Car) $75, $65 and $25; Parlor Car $105, ages 13 and up only; FareHarbor adds a 6% booking fee at checkout",
+  "price_low": 20,
+  "price_high": 105,
+  "tiers": [
+   [
+    "Coach, adult or senior",
+    65.0,
+    "Deluxe Coach, Diplomat, Valhalla or Woodland"
+   ],
+   [
+    "Coach, child 2 to 12",
+    55.0,
+    ""
+   ],
+   [
+    "Coach, toddler under 2",
+    20.0,
+    ""
+   ],
+   [
+    "Family class, adult or senior",
+    75.0,
+    "Dining Car or Beaver Car, table service"
+   ],
+   [
+    "Family class, child 2 to 12",
+    65.0,
+    ""
+   ],
+   [
+    "Family class, toddler under 2",
+    25.0,
+    ""
+   ],
+   [
+    "First class Parlor Car, ages 13 and up",
+    105.0,
+    "hors d'oeuvres plate, dessert and a drink"
+   ]
+  ]
+ },
+ "pa-colebrookdale": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
+  "checked": "2026-12-13",
+  "note": "Read from the ride's FareHarbor booking page on December 13, 2026; prices are for the first train each day and change by date.",
+  "tickets": "On sale: the Sunday, December 13 5:00 pm train and every train December 19 to 24 were open for booking on FareHarbor (checked December 13, 2026)",
+  "price": "December 13, 19 and 20: coach $60 adults and seniors, $50 children 2 to 12; family class (Dining Car, Beaver Car) $65 and $55; first class (Parlor Car, Lounge Car) $105 a seat. December 21 to 23: coach $70 and $60, family class $80 and $65, first class $130. Christmas Eve: coach $55 and $45, family class $60 and $50. Toddlers under 2 $20 in coach, $25 to $30 in family class; FareHarbor adds a 6% booking fee at checkout",
+  "price_low": 20,
+  "price_high": 130,
+  "tiers": [
+   [
+    "Coach, adult or senior",
+    60.0,
+    "Dec 13, 19, 20; $70 Dec 21 to 23; $55 Christmas Eve"
+   ],
+   [
+    "Coach, child 2 to 12",
+    50.0,
+    "$60 Dec 21 to 23; $45 Christmas Eve"
+   ],
+   [
+    "Coach, toddler under 2",
+    20.0,
+    ""
+   ],
+   [
+    "Family class, adult or senior",
+    65.0,
+    "Dining or Beaver Car; $80 Dec 21 to 23; $60 Christmas Eve"
+   ],
+   [
+    "Family class, child 2 to 12",
+    55.0,
+    "$65 Dec 21 to 23; $50 Christmas Eve"
+   ],
+   [
+    "First class, any age",
+    105.0,
+    "Parlor or Lounge Car; $130 Dec 21 to 23"
+   ]
+  ]
  }
 }
