@@ -385,6 +385,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(h.includes("<span>4 Christmas trains in 1 state</span>"), "stale hub totals follow the data (finished rides still count, like events)");
   assert.ok(h.includes("map of 4 lights"));
   assert.ok(h.indexOf('id="rtt-tr-hub"') < h.indexOf('class="xm-map"'));
+  // Dec 12 2026: phones. Chips keep their width when turned on, and the page keeps a 12px side margin (no taps at the screen edge)
+  assert.equal(h.split('id="rtt-xm-tap"').length, 2, "the tap fix styles go in once");
+  assert.ok(h.includes('.xm-chip[aria-pressed="true"]{padding-left:22px;padding-right:6px}') && h.includes('.xm-chip[aria-pressed="true"]::before{position:absolute;left:8px;margin:0}'));
+  assert.ok(h.includes("@media (max-width:767px){#rtt-christmas-train-rides{padding-left:12px;padding-right:12px;box-sizing:border-box}}"));
   const K = TR.trKidsLayer(SHELL(`<section class="xn-res">r</section><section class="xn-map">m</section>`), T);
   assert.ok(K && K.indexOf('id="rtt-tr-kids"') < K.indexOf('class="xn-map"') && K.includes("/christmas-live-around-the-world"));
   const C = TR.trCityLayer(SHELL(`<h1 class="entry-title">Christmas Events in Utica for Kids, Families and Couples (2026)</h1><span class="rtt-fp__a" id="weekly-emails"></span>`), T, "/christmas-events/utica-ny");

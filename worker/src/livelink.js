@@ -694,10 +694,28 @@ export const LIVE_INTRO_HI = '<style id="rlg-hi-css">' + [
   + `<li>Explore the world on Christmas Eve</li>`
   + `<li><a href="#rlg-story">Built by parents, kid safe</a></li>`
   + `</ul>`;
+/* Dec 12 2026 (Matt: "can you qa the christmas live page now", after watching a visitor struggle to tap on a phone).
+   Four things moved or hid under a thumb:
+   1. The page's script clamps this intro to two lines and adds Read more about two seconds after load, so the whole page
+      jumped up about 200px. It starts at two lines now, with Read more's space kept (59px, 65px on wider screens) until
+      the script takes over (it adds .rtl-intro, and removes .rtl-clamp when opened, so :not(.rtl-intro) only covers the
+      first paint).
+   2. "Scroll down for the live globe" (a.rg-sc) slid in exactly behind the Christmas plan bar; it sits above the bar.
+   3. Phones: the four highlights ran to the screen edges; 12px each side.
+   4. On the globe, the city fact card covered Zoom out and its close button sat against Zoom in; the zoom buttons hide
+      while a card is open (back when it closes), and the close button gets a 44px tap area. */
+export const LIVE_TAP_CSS = '<style id="rlg-tap-css">' + [
+  "#rlg-top > p:not(.rtl-intro){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:59px}",
+  "@media (min-width:768px){#rlg-top > p:not(.rtl-intro){margin-bottom:65px}}",
+  "body:has(.rpl-bar.is-on) a.rg-sc{bottom:calc(84px + var(--rtt-anch,0px) + var(--rtt-anch-gap,0px))!important}",
+  "@media (max-width:767px){html body #rlg-top ul.rlg-hi{padding-left:12px;padding-right:12px;box-sizing:border-box}}",
+  ".rally-globe .gbox:has(> .fact.in:not([hidden])) > .zm{opacity:0;visibility:hidden;pointer-events:none}",
+  ".rally-globe .fact .fc::after{content:\"\";position:absolute;inset:-8px}",
+].join("") + "</style>";
 export function liveIntro(html) {
   const out = String(html);
   if (out.includes(LIVE_INTRO_P)) return out;
-  return out.replace(/(<header id="rlg-top">\s*<h1>[\s\S]*?<\/h1>\s*)<p>[\s\S]*?<\/p>/, (m, head) => head + LIVE_INTRO_P + LIVE_INTRO_HI);
+  return out.replace(/(<header id="rlg-top">\s*<h1>[\s\S]*?<\/h1>\s*)<p>[\s\S]*?<\/p>/, (m, head) => head + LIVE_INTRO_P + LIVE_INTRO_HI + LIVE_TAP_CSS);
 }
 /* Dec 12 2026, Matt: "update the SEO title and description for this page based on what is going to get the best results
    and what it is". Title (60 characters) keeps the words people search ("watch Christmas live around the world") and the

@@ -6511,6 +6511,13 @@ var TR_TS_JS = (z3) => String.raw`
     tsPlace(nm, st, function (p) { if (p) { input.value = v; tsAt(p[2], p[3], p[0] + ', ' + p[1]); } else tsAll(v); });
   }
 `;
+// Dec 12 2026 (Matt: "check this page too", after the events hub's mobile tapping fix): two things moved under a thumb on
+// phones. 1. A filter chip that was turned on got its checkmark added to its width (19px wider), so every chip to its
+// right slid sideways; the checkmark now sits in the chip's own padding, so a chip is the same width on and off.
+// 2. The block above turns the layout grid off (display:block), which also drops Squarespace's side gutters, so cards,
+// the sort box and the first chip sat on the screen edges, where an iPhone reads a tap as a back swipe; phones get a
+// 12px margin each side, the same as the events hub.
+export const TR_TAP_CSS = `<style id="rtt-xm-tap">.xm-chip{position:relative}.xm-chip[aria-pressed="true"]{padding-left:22px;padding-right:6px}.xm-chip[aria-pressed="true"]::before{position:absolute;left:8px;margin:0}@media (max-width:767px){#rtt-christmas-train-rides{padding-left:12px;padding-right:12px;box-sizing:border-box}}</style>`;
 function trHubSearchJs(html) {
   const before = html;
   let out = html.replace("len: a[15] }", "len: a[15], pg: a[16], nx: a[17] || [], stt: a[18] || '', fr: a[19] || '', bk: a[20] || '', rid: a[21] || '' }")
@@ -6777,7 +6784,7 @@ function trHubLayer(html, T) {
   // closest first, so the second "near you" list (located separately, so it could name another city) and the "running
   // today" list go; the "$1" house card and the how-it-works steps go too. This weekend by state, the city pages and
   // Christmas Live stay.
-  const block = `${TR_CSS}<style>.fluid-engine:has(#rtt-christmas-train-rides){display:block!important;height:auto!important}.fluid-engine:has(#rtt-christmas-train-rides)>.fe-block{height:auto!important}.rtt-house-ad,.rtt-ad.rtt-ha-in{display:none!important}.rtt-hx details.rtt-gd__more{margin:0!important;padding:0!important;border:0!important;background:none!important}.rtt-hx details.rtt-gd__more>summary{display:flex;justify-content:center;align-items:center;min-height:46px;margin:14px 0 0;padding:11px 16px;border-radius:14px;background:#152033;color:#fff;font:800 14.5px/1.25 "Nunito",sans-serif;cursor:pointer;list-style:none}.rtt-hx details.rtt-gd__more>summary::-webkit-details-marker{display:none}.rtt-hx details.rtt-gd__more>summary::after{display:none!important}.rtt-hx details.rtt-gd__more[open]>summary{display:none}</style><section class="rtt-tr" id="rtt-tr-hub" aria-labelledby="tr-wk" data-tr-near>
+  const block = `${TR_CSS}${TR_TAP_CSS}<style>.fluid-engine:has(#rtt-christmas-train-rides){display:block!important;height:auto!important}.fluid-engine:has(#rtt-christmas-train-rides)>.fe-block{height:auto!important}.rtt-house-ad,.rtt-ad.rtt-ha-in{display:none!important}.rtt-hx details.rtt-gd__more{margin:0!important;padding:0!important;border:0!important;background:none!important}.rtt-hx details.rtt-gd__more>summary{display:flex;justify-content:center;align-items:center;min-height:46px;margin:14px 0 0;padding:11px 16px;border-radius:14px;background:#152033;color:#fff;font:800 14.5px/1.25 "Nunito",sans-serif;cursor:pointer;list-style:none}.rtt-hx details.rtt-gd__more>summary::-webkit-details-marker{display:none}.rtt-hx details.rtt-gd__more>summary::after{display:none!important}.rtt-hx details.rtt-gd__more[open]>summary{display:none}</style><section class="rtt-tr" id="rtt-tr-hub" aria-labelledby="tr-wk" data-tr-near>
 <h2 class="rtt-tr__h2" id="tr-wk">Christmas trains this weekend</h2>
 <p class="rtt-tr__lede">${c.weekend ? `${trPlural(c.weekend, "train")} run this weekend in ${trPlural(wkSt.length, "state")}. Each state's weekend page has the times and what's sold out.` : "Each state's weekend page has the times and what's sold out."}</p>
 <div class="rtt-tr__chips">${(wkSt.length ? wkSt : [...T.byState.keys()].map((s) => [s, 0])).slice(0, 18).map(([st, n]) => `<a class="rtt-tr__chip" href="${trWkUrl(st)}">${trEsc(TR_STATE_NAMES[(T.byState.get(st) || [{}])[0].st] || st)}${n ? ` <b>${n}</b>` : ""}</a>`).join("")}</div>
