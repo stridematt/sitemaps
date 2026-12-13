@@ -1,5 +1,5 @@
 {
-"generated":"2026-12-13T03:41Z",
+"generated":"2026-12-13T06:43Z",
 "listed":61148,
 "add":[
 [
@@ -21,6 +21,14 @@
 [
 "/christmas-train-rides/california/holiday-lights-train-ride-los-angeles",
 "2026-12-04"
+],
+[
+"/christmas-train-rides/california/holiday-magic-train-fish-camp",
+"2026-12-13"
+],
+[
+"/christmas-train-rides/california/magical-christmas-train-west-sacramento",
+"2026-12-13"
 ],
 [
 "/christmas-train-rides/california/north-pole-limited-campo",
@@ -45,6 +53,10 @@
 [
 "/christmas-train-rides/california/santa-train-truckee",
 "2026-12-07"
+],
+[
+"/christmas-train-rides/california/train-of-lights-niles-canyon",
+"2026-12-13"
 ],
 [
 "/christmas-train-rides/colorado/polar-express-train-ride-golden",
@@ -143,6 +155,10 @@
 "2026-12-08"
 ],
 [
+"/christmas-train-rides/new-mexico/pablos-holiday-express-lamy",
+"2026-12-13"
+],
+[
 "/christmas-train-rides/new-york/holiday-nostalgia-train-on-the-subway-new-york-city",
 "2026-12-08"
 ],
@@ -153,6 +169,10 @@
 [
 "/christmas-train-rides/new-york/polar-express-train-ride-utica",
 "2026-12-04"
+],
+[
+"/christmas-train-rides/north-carolina/country-christmas-train-denton",
+"2026-12-13"
 ],
 [
 "/christmas-train-rides/north-carolina/polar-express-train-ride-spencer",
@@ -181,6 +201,14 @@
 [
 "/christmas-train-rides/pennsylvania/santa-trolley-washington",
 "2026-12-08"
+],
+[
+"/christmas-train-rides/pennsylvania/santas-express-west-chester",
+"2026-12-13"
+],
+[
+"/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
+"2026-12-13"
 ],
 [
 "/christmas-train-rides/south-dakota/holiday-express-hill-city",
@@ -346,6 +374,7 @@
 "/christmas-events/corvallis-or",
 "/christmas-events/costa-mesa-ca",
 "/christmas-events/cottage-grove-or",
+"/christmas-events/country-christmas-train-at-denton-farmpark-nc",
 "/christmas-events/covington-la",
 "/christmas-events/covington-wa",
 "/christmas-events/cranberry-township-pa",
@@ -484,6 +513,7 @@
 "/christmas-events/holiday-lights-at-mccormick-stillman-railroad-park-scottsdale-az",
 "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
 "/christmas-events/holiday-magic-brookfield-il",
+"/christmas-events/holiday-magic-train-at-yosemite-mountain-sugar-pine-railroad-fish-camp-ca",
 "/christmas-events/holiday-nostalgia-rides-new-york-ny",
 "/christmas-events/holiday-skating-on-the-indian-creek-plaza-ice-ribbon-caldwell-id",
 "/christmas-events/holiday-toddler-time-baltimore-md-2",
@@ -515,6 +545,8 @@
 "/christmas-events/kenai-ak",
 "/christmas-events/kendall-fl",
 "/christmas-events/kenmore-wa",
+"/christmas-events/kent-oh",
+"/christmas-events/kiawah-island-sc",
 "/christmas-events/king-of-prussia-pa",
 "/christmas-events/kingsburg-ca",
 "/christmas-events/kirkland-wa",
@@ -562,9 +594,12 @@
 "/christmas-events/lynnfield-ma",
 "/christmas-events/macomb-township-mi",
 "/christmas-events/madisonville-la",
+"/christmas-events/magical-christmas-train-at-river-fox-train-west-sacramento-ca",
+"/christmas-events/malden-ma",
 "/christmas-events/mandeville-la",
 "/christmas-events/manitou-springs-co",
 "/christmas-events/manor-tx",
+"/christmas-events/mansfield-ma",
 "/christmas-events/marion-ar",
 "/christmas-events/marshfield-ma",
 "/christmas-events/martinez-ca",
@@ -652,6 +687,7 @@
 "/christmas-events/ortonville-mi",
 "/christmas-events/osage-beach-mo",
 "/christmas-events/ozark-mo",
+"/christmas-events/pablos-holiday-express-at-sky-railway-lamy-nm",
 "/christmas-events/painesville-oh",
 "/christmas-events/palmer-ak",
 "/christmas-events/palmetto-bay-fl",
@@ -694,6 +730,7 @@
 "/christmas-events/ramona-ca",
 "/christmas-events/rancho-cordova-ca",
 "/christmas-events/rancho-santa-margarita-ca",
+"/christmas-events/reading-ma",
 "/christmas-events/recklinghaeuser-weihnachtscircus-recklinghausen-kinder-de",
 "/christmas-events/redlands-ca",
 "/christmas-events/redwood-city-ca",
@@ -745,7 +782,9 @@
 "/christmas-events/santa-train-on-the-truckee-river-railroad-ca",
 "/christmas-events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv",
 "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
+"/christmas-events/santas-express-at-west-chester-railroad-pa",
 "/christmas-events/santas-north-pole-express-grapevine-tx",
+"/christmas-events/santas-north-pole-express-train-at-new-hope-railroad-pa",
 "/christmas-events/santas-railroad-wonderland-at-the-texas-transportation-museum-san-antonio-tx",
 "/christmas-events/santas-special-evening-christmas-trains-at-east-troy-railroad-museum-wi",
 "/christmas-events/santee-ca",
@@ -838,6 +877,7 @@
 "/christmas-events/tombstone-az",
 "/christmas-events/towson-md",
 "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
+"/christmas-events/train-of-lights-at-niles-canyon-railway-fremont-ca",
 "/christmas-events/tualatin-or",
 "/christmas-events/tukwila-wa",
 "/christmas-events/tulare-ca",
