@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T03:24Z",
+ "generated": "2026-12-13T06:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -25228,7 +25228,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-streetcars-louisiana",
+   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -34371,7 +34371,7 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
+   "museum": null,
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
@@ -60355,6 +60355,14 @@
    "lat": 35.25645,
    "lng": -84.56173,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-v2-1-1093.jpg",
+   "museum_address": {
+    "name": "Tennessee Valley Railroad Museum",
+    "streetAddress": "4119 Cromwell Road",
+    "addressLocality": "Chattanooga",
+    "addressRegion": "TN",
+    "postalCode": "37421",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/santas-hiwassee-holiday-delano",
    "sched": {
@@ -60739,6 +60747,14 @@
    "ev_start": "2026-12-05T09:15:00-06:00",
    "ev_end": "2026-12-23",
    "address": {},
+   "museum_address": {
+    "name": "Three Rivers Rambler",
+    "streetAddress": "2560 University Commons Way",
+    "addressLocality": "Knoxville",
+    "addressRegion": "TN",
+    "postalCode": "37919",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/christmas-lantern-express-knoxville",
    "sched": {
@@ -61044,9 +61060,18 @@
    "name": "Santa Express at Tennessee Central Railway Museum",
    "event": null,
    "museum": "/museums/tennessee-central-railway-museum-nashville",
-   "lat": null,
-   "lng": null,
+   "lat": 36.14925,
+   "lng": -86.73302,
    "image": null,
+   "museum_address": {
+    "name": "Tennessee Central Railway Museum",
+    "streetAddress": "220 Willow Street",
+    "addressLocality": "Nashville",
+    "addressRegion": "TN",
+    "postalCode": "37210",
+    "addressCountry": "US"
+   },
+   "geo_src": "zip",
    "page": "/christmas-train-rides/tennessee/santa-express-nashville",
    "sched": {
     "2026-11-28": [
@@ -61146,7 +61171,13 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": [
+    "/christmas-events/brentwood-tn",
+    "Brentwood",
+    0,
+    11
+   ]
   },
   {
    "about": [
@@ -61206,6 +61237,14 @@
    "ev_start": "2026-11-13",
    "ev_end": "2026-12-23",
    "address": {},
+   "museum_address": {
+    "name": "Galveston Railroad Museum",
+    "streetAddress": "2602 Santa Fe Place",
+    "addressLocality": "Galveston",
+    "addressRegion": "TX",
+    "postalCode": "77550",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/polar-express-train-ride-galveston",
    "tiers": [
@@ -61397,6 +61436,14 @@
    "lat": 31.75451,
    "lng": -95.64695,
    "image": null,
+   "museum_address": {
+    "name": "Texas State Railroad",
+    "streetAddress": "789 Park Road 70",
+    "addressLocality": "Palestine",
+    "addressRegion": "TX",
+    "postalCode": "75801",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/polar-express-train-ride-palestine",
    "sched": {
@@ -61843,6 +61890,14 @@
    "ev_start": "2026-11-27T10:00:00-06:00",
    "ev_end": "2026-12-30",
    "address": {},
+   "museum_address": {
+    "name": "Grapevine Vintage Railroad",
+    "streetAddress": "705 S. Main St.",
+    "addressLocality": "Grapevine",
+    "addressRegion": "TX",
+    "postalCode": "76051",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/santas-north-pole-express-grapevine",
    "sched": {
@@ -68330,7 +68385,7 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
    "lat": null,
    "lng": null,
    "image": null,
@@ -72844,15 +72899,15 @@
   ],
   "/christmas-events/bowling-green-ky": [
    [
+    "tn-nashville",
+    60
+   ],
+   [
     "ky-new-haven-brunch-with-santa",
     66
    ],
    [
     "ky-new-haven-day",
-    66
-   ],
-   [
-    "ky-new-haven-evening",
     66
    ]
   ],
@@ -72896,16 +72951,16 @@
   ],
   "/christmas-events/brentwood-tn": [
    [
+    "tn-nashville",
+    11
+   ],
+   [
     "al-huntsville-northstar",
     90
    ],
    [
     "al-huntsville-santa",
     90
-   ],
-   [
-    "tn-chattanooga",
-    107
    ]
   ],
   "/christmas-events/brewerton-ny": [
@@ -73976,6 +74031,12 @@
     47
    ]
   ],
+  "/christmas-events/clarksville-tn": [
+   [
+    "tn-nashville",
+    45
+   ]
+  ],
   "/christmas-events/clearwater-fl": [
    [
     "fl-parrish",
@@ -74180,16 +74241,16 @@
   ],
   "/christmas-events/columbia-tn": [
    [
+    "tn-nashville",
+    40
+   ],
+   [
     "al-huntsville-northstar",
     67
    ],
    [
     "al-huntsville-santa",
     67
-   ],
-   [
-    "tn-chattanooga",
-    108
    ]
   ],
   "/christmas-events/columbus-ga": [
@@ -74344,15 +74405,15 @@
   ],
   "/christmas-events/cookeville-tn": [
    [
+    "tn-nashville",
+    68
+   ],
+   [
     "ky-stearns",
     69
    ],
    [
     "tn-chattanooga",
-    76
-   ],
-   [
-    "tn-chattanooga-christmas-dinner-train",
     76
    ]
   ],
@@ -76160,16 +76221,16 @@
   ],
   "/christmas-events/franklin-tn": [
    [
+    "tn-nashville",
+    18
+   ],
+   [
     "al-huntsville-northstar",
     85
    ],
    [
     "al-huntsville-santa",
     85
-   ],
-   [
-    "tn-chattanooga",
-    108
    ]
   ],
   "/christmas-events/frederick-md": [
@@ -77390,15 +77451,15 @@
   ],
   "/christmas-events/hendersonville-tn": [
    [
+    "tn-nashville",
+    13
+   ],
+   [
     "ky-new-haven-brunch-with-santa",
     109
    ],
    [
     "ky-new-haven-day",
-    109
-   ],
-   [
-    "ky-new-haven-evening",
     109
    ]
   ],
@@ -77656,15 +77717,15 @@
   ],
   "/christmas-events/hopkinsville-ky": [
    [
+    "tn-nashville",
+    63
+   ],
+   [
     "ky-new-haven-brunch-with-santa",
     118
    ],
    [
     "ky-new-haven-day",
-    118
-   ],
-   [
-    "ky-new-haven-evening",
     118
    ]
   ],
@@ -79120,15 +79181,15 @@
   ],
   "/christmas-events/lebanon-tn": [
    [
+    "tn-nashville",
+    22
+   ],
+   [
     "tn-chattanooga",
     100
    ],
    [
     "tn-chattanooga-christmas-dinner-train",
-    100
-   ],
-   [
-    "tn-chattanooga-holiday-lights-train",
     100
    ]
   ],
@@ -80804,16 +80865,16 @@
   ],
   "/christmas-events/mount-juliet-tn": [
    [
+    "tn-nashville",
+    13
+   ],
+   [
     "al-huntsville-northstar",
     104
    ],
    [
     "al-huntsville-santa",
     104
-   ],
-   [
-    "tn-chattanooga",
-    106
    ]
   ],
   "/christmas-events/mount-laurel-nj": [
@@ -80912,16 +80973,16 @@
   ],
   "/christmas-events/murfreesboro-tn": [
    [
+    "tn-nashville",
+    27
+   ],
+   [
     "al-huntsville-northstar",
     81
    ],
    [
     "al-huntsville-santa",
     81
-   ],
-   [
-    "tn-chattanooga",
-    86
    ]
   ],
   "/christmas-events/murphy-tx": [
@@ -84904,16 +84965,16 @@
   ],
   "/christmas-events/spring-hill-tn": [
    [
+    "tn-nashville",
+    30
+   ],
+   [
     "al-huntsville-northstar",
     74
    ],
    [
     "al-huntsville-santa",
     74
-   ],
-   [
-    "tn-chattanooga",
-    105
    ]
   ],
   "/christmas-events/springdale-ar": [
@@ -88128,6 +88189,10 @@
   ],
   "/christmas-events/fairview-tn": [
    [
+    "tn-nashville",
+    25
+   ],
+   [
     "al-huntsville-northstar",
     92
    ],
@@ -88346,15 +88411,15 @@
   ],
   "/christmas-events/gallatin-tn": [
    [
+    "tn-nashville",
+    22
+   ],
+   [
     "ky-new-haven-brunch-with-santa",
     101
    ],
    [
     "ky-new-haven-day",
-    101
-   ],
-   [
-    "ky-new-haven-evening",
     101
    ]
   ],
@@ -88398,15 +88463,15 @@
   ],
   "/christmas-events/goodlettsville-tn": [
    [
+    "tn-nashville",
+    13
+   ],
+   [
     "ky-new-haven-brunch-with-santa",
     110
    ],
    [
     "ky-new-haven-day",
-    110
-   ],
-   [
-    "ky-new-haven-evening",
     110
    ]
   ],
@@ -88684,16 +88749,16 @@
   ],
   "/christmas-events/la-vergne-tn": [
    [
+    "tn-nashville",
+    13
+   ],
+   [
     "al-huntsville-northstar",
     92
    ],
    [
     "al-huntsville-santa",
     92
-   ],
-   [
-    "tn-chattanooga",
-    99
    ]
   ],
   "/christmas-events/lakeway-tx": [
@@ -89084,16 +89149,16 @@
   ],
   "/christmas-events/nolensville-tn": [
    [
+    "tn-nashville",
+    14
+   ],
+   [
     "al-huntsville-northstar",
     87
    ],
    [
     "al-huntsville-santa",
     87
-   ],
-   [
-    "tn-chattanooga",
-    101
    ]
   ],
   "/christmas-events/northfield-mn": [
@@ -89804,16 +89869,16 @@
   ],
   "/christmas-events/smyrna-tn": [
    [
+    "tn-nashville",
+    17
+   ],
+   [
     "al-huntsville-northstar",
     88
    ],
    [
     "al-huntsville-santa",
     88
-   ],
-   [
-    "tn-chattanooga",
-    95
    ]
   ],
   "/christmas-events/sonoma-ca": [
@@ -89888,15 +89953,15 @@
   ],
   "/christmas-events/springfield-tn": [
    [
+    "tn-nashville",
+    25
+   ],
+   [
     "ky-new-haven-brunch-with-santa",
     107
    ],
    [
     "ky-new-haven-day",
-    107
-   ],
-   [
-    "ky-new-haven-evening",
     107
    ]
   ],
@@ -91659,7 +91724,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/new-orleans-streetcars-louisiana",
+     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
      "New Orleans City Park"
     ]
    ],
@@ -92236,10 +92301,6 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
-    ],
-    [
-     "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
-     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -93457,26 +93518,6 @@
      8
     ],
     [
-     "/christmas-events/farragut-tn",
-     "Farragut",
-     2
-    ],
-    [
-     "/christmas-events/maryville-tn",
-     "Maryville",
-     1
-    ],
-    [
-     "/christmas-events/oak-ridge-tn",
-     "Oak Ridge",
-     1
-    ],
-    [
-     "/christmas-events/murfreesboro-tn",
-     "Murfreesboro",
-     8
-    ],
-    [
      "/christmas-events/franklin-tn",
      "Franklin",
      5
@@ -93497,14 +93538,34 @@
      3
     ],
     [
-     "/christmas-events/blountville-tn",
-     "Blountville",
+     "/christmas-events/farragut-tn",
+     "Farragut",
      2
     ],
     [
      "/christmas-events/hendersonville-tn",
      "Hendersonville",
      2
+    ],
+    [
+     "/christmas-events/fairview-tn",
+     "Fairview",
+     2
+    ],
+    [
+     "/christmas-events/maryville-tn",
+     "Maryville",
+     1
+    ],
+    [
+     "/christmas-events/oak-ridge-tn",
+     "Oak Ridge",
+     1
+    ],
+    [
+     "/christmas-events/goodlettsville-tn",
+     "Goodlettsville",
+     1
     ]
    ],
    "museum_guide": "/museums/train-museums-tennessee",
@@ -94069,7 +94130,7 @@
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
