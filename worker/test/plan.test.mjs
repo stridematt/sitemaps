@@ -18,6 +18,12 @@ const Y = "2099";
   assert.ok(a.includes('id="rtt-plan2"') && a.indexOf('id="rtt-plan2"') < a.indexOf("</body>"));
   assert.equal(planInject(a, "/our-story"), a, "once");
   for (const p of ["/cart", "/checkout/x", "/ad-free", "/account"]) assert.equal(planInject(page, p), page, p);
+  // Dec 12 2026: no planner on Christmas train pages, in any language; ride event pages and other pages keep it
+  for (const p of ["/christmas-train-rides", "/christmas-train-rides/california/magical-christmas-train-west-sacramento", "/christmas-train-rides/ohio/this-weekend",
+    "/blog/christmas-train-ride-new-york", "/blog/christmas-train-rides-by-state", "/santa-trains/england", "/weihnachtszuege/x", "/trains-de-noel/alsace", "/treni-di-natale"])
+    assert.equal(planInject(page, p), page, "no planner: " + p);
+  for (const p of ["/christmas-events/the-polar-express-train-ride-sacramento-ca", "/christmas-events/denver-co", "/christmas-train-ridesx", "/blog/christmas-traditions"])
+    assert.ok(planInject(page, p).includes('id="rtt-plan2"'), "planner stays: " + p);
   assert.equal(planInject("<p>no body</p>", "/x"), "<p>no body</p>");
   for (const [sig] of SITE_DIET) assert.ok(!PLAN_LOADER.includes(sig), "the loader carries no diet signature: " + sig);
   assert.equal(siteDiet(siteDiet(page, "/our-story"), "/our-story"), siteDiet(page, "/our-story"), "siteDiet stays idempotent");

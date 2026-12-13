@@ -14,8 +14,9 @@ const src = (f) => readFileSync(new URL("../src/" + f, import.meta.url), "utf8")
 
 {
   const tr = src("trains.js");
-  assert.match(tr, /This Weekend<small>\$\{trEsc\(h1sub\)\}<\/small><\/h1>\n\$\{wkL\.length \? `<div class="rpl-slot" data-rpl-slot aria-hidden="true"><\/div>\\n` : ""\}/, "the state weekend page keeps a box under the H1, only when trains run that weekend");
-  assert.match(tr, /\.rpl-slot\{display:block;max-width:380px;height:44px;margin:16px 0 8px\}/, "the box is the button's size");
+  // Dec 12 2026: no planner on train pages (PLAN_OFF_PATHS in plan.js), so the weekend page keeps no box for its button
+  assert.match(tr, /This Weekend<small>\$\{trEsc\(h1sub\)\}<\/small><\/h1>\n<p class="rtt-ag__sum" data-md-sum>/, "no plan box under the H1 of a train weekend page");
+  assert.ok(!/rpl-slot/.test(tr), "no plan box style on train pages");
   assert.match(src("plan-core.js"), /'\.rpl-add--pg\{max-width:380px;margin:16px 0 8px\}'/, "the button box the slot copies");
   assert.match(src("index.js"), /@media \(max-width:560px\)\{\.rtt-wk\{padding:calc\(max\(var\(--header-height,108px\), 108px\) \+ 16px\)/, "phones keep at least 108px, even when Squarespace measures the header before the bar");
   assert.match(src("index.js"), /@font-face\{font-family:"Fraunces Fallback";src:local\("Georgia Bold"\),local\("Georgia-Bold"\);font-weight:600 900;size-adjust:92\.3%\}\n\.rtt-post\.rtt-post \.rtt-wk \.rtt-wk__h1\{[^}]*"Fraunces","Fraunces Fallback",Georgia,serif/, "the H1 wraps the same before and after Fraunces loads");

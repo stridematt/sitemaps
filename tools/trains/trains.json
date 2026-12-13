@@ -7257,7 +7257,7 @@
    "museum": "/museums/river-fox-train-west-sacramento-california",
    "lat": 38.67438,
    "lng": -121.62921,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-wsac-v2-1-1280.jpg",
    "museum_address": {
     "name": "River Fox Train",
     "streetAddress": "18095 County Road 117",
@@ -7524,6 +7524,48 @@
       "Sacramento Christmas Train {year}: River Fox"
      ],
      "lead": "The River Fox Christmas Train in West Sacramento: Santa, cocoa and carols on an hour-long ride."
+    },
+    "media": {
+     "credit": "River Fox Train",
+     "credit_url": "https://www.riverfoxtrain.com/",
+     "social": "ca-wsac-v2-social",
+     "photos": [
+      {
+       "file": "ca-wsac-v2-1",
+       "w": 2560,
+       "h": 1706,
+       "alt": "Santa hugging a smiling child at a table in a train car hung with garland and candy cane decorations",
+       "cap": "Santa stops to visit with the families in each car."
+      },
+      {
+       "file": "ca-wsac-v2-2",
+       "w": 2560,
+       "h": 1706,
+       "alt": "An elf in green and red leading a song in the aisle of a coach with red seats and garland",
+       "cap": "An elf leads the Christmas songs down the aisle."
+      },
+      {
+       "file": "ca-wsac-v2-3",
+       "w": 2560,
+       "h": 1706,
+       "alt": "Santa beside three young children in red shirts at a table with coloring sheets, Mrs. Claus standing in the aisle behind them",
+       "cap": "Santa and Mrs. Claus with a family at their table."
+      },
+      {
+       "file": "ca-wsac-v2-4",
+       "w": 2560,
+       "h": 1706,
+       "alt": "Santa with his arm around three smiling girls at a table with mugs, in a car decorated with lights and stockings",
+       "cap": "Santa visits a table of sisters during the ride."
+      },
+      {
+       "file": "ca-wsac-v2-5",
+       "w": 2560,
+       "h": 1706,
+       "alt": "Santa greeting a family from the aisle, a father holding a toddler and a mother holding a baby",
+       "cap": "Santa says hello to the youngest riders."
+      }
+     ]
     }
    },
    "notes": [
