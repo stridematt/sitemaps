@@ -3657,28 +3657,28 @@
   "lat": 38.67438,
   "lng": -121.62921,
   "geo_src": "station",
-  "price": "Standard ages 13 and up $79.95 on weekday trains (December 15, 21 and 23 checked) and $89.95 on weekend trains (Saturday, December 19 and Sunday, December 20 checked); children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
-  "price_low": 30.0,
-  "price_high": 129.0,
+  "price": "Standard ages 13 and up $89.75 Monday to Thursday and $100.35 Friday to Sunday; children 3 to 12 $31.80; VIP $141.74, VIP child $31.80; lap infants free; prices include FareHarbor booking fees (checked December 13)",
+  "price_low": 31.8,
+  "price_high": 141.74,
   "tiers": [
    [
     "Standard (13+)",
-    79.95,
-    "$89.95 on weekend trains (December 19 and 20)"
+    89.75,
+    "$100.35 Friday to Sunday"
    ],
    [
     "Child (3-12)",
-    30.0,
+    31.8,
     ""
    ],
    [
     "VIP (13+)",
-    129.0,
+    141.74,
     ""
    ],
    [
     "VIP child (3-12)",
-    30.0,
+    31.8,
     ""
    ],
    [
@@ -3690,7 +3690,7 @@
   "season": "November 28 to December 24, 2026",
   "tickets": "On sale: on December 8 and 9, 2026 the December 10 10:00 am and December 12 6:00 pm trains were phone only, and the December 9 10:00 am, December 12 4:00 pm and December 19 4:00 and 6:00 pm trains were waitlist only",
   "source": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
-  "checked": "2026-12-09"
+  "checked": "2026-12-13"
  },
  "nj-allaire": {
   "status": "update",
