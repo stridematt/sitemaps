@@ -3,19 +3,17 @@
    have kindle link and see the book for free on Kindle plus https://www.amazon.com/gp/kindle/ku/gift_landing and link
    to our amazon affiliate on all").
 
-   On English pages, 10 seconds after the page is read, a card opens: the book's cover on a snowy green panel, "Gift
-   Rally Takes the Train this Christmas", and three ways to give it, all on Amazon with the Associates tag
-   rallytakesthe-20: the paperback (the red button), the Kindle edition ("See inside for free": Amazon's free sample)
-   and a Kindle Unlimited gift subscription. Phones get a bottom sheet, computers a centered card.
-   - It waits while anything else is open (an email gate, the ad-free offer, a Squarespace pop-up) and while the tab
-     is in the background.
-   - Once a visit. Closing it (X, "Not now", Escape, a click outside) snoozes it 3 days, then 10, then for good. A
-     click through to Amazon stops it for that browser.
-   - Not on cart, checkout, account, shop or ad-free pages, not in kids mode, not in other languages (the links are
-     the English edition; those pages keep the v8 pop-up). It retires itself on Dec 26.
-   - Links are rel="sponsored", open in a new tab, and Amazon's required line sits under them.
-   - GA4 (G-XZGK9M350Q) and the dataLayer: giftpop_view, giftpop_click (destination: paperback, kindle,
-     kindle_unlimited_gift), giftpop_dismiss (method). No ad pixels.
+   v3, the same day (Matt: more urgency, "order today and get it before christmas", the Reedsy review, who it is
+   for; then "convert more mobile optimize it ... have it just hide in the bottom right ... find the perfect time to
+   show it the first time and then show it a second time once they are engaged"):
+   - The card: a red countdown bar, the cover beside the headline, who it is for, the Reedsy review, and three Amazon
+     links with the Associates tag rallytakesthe-20 (paperback, Kindle, Kindle Unlimited gift). One screen on a phone.
+   - Closing the card tucks it into a tab in the bottom right corner; the tab reopens it; the tab's X is the "no"
+     (3 days, 10 days, then for good). A click through to Amazon ends it for that browser.
+   - It opens by itself twice a visit at most: once the visitor has settled in (8 seconds and some scrolling, or 15
+     seconds), and once more when they are engaged (a later page, or 45 seconds on and half way down, or exit intent).
+   - English pages only; not on cart, checkout, account, shop, ad-free or in kids mode; it waits for other dialogs
+     and for typing; from Dec 22 it leads with Kindle; it retires itself on Dec 26. GA4 giftpop_* events, no pixels.
    Off switch: GIFTPOP_ON below. Full write-up: docs/gift-popup.md. Tests: test/giftpop.test.mjs. */
 import { GIFTPOP_JS } from "./giftpop-assets.js";
 export { GIFTPOP_JS };
