@@ -1,5 +1,5 @@
 {
- "today": "2026-12-12",
+ "today": "2026-12-13",
  "sitemap_urls": 0,
  "city_pages": 4737,
  "city_pages_unread": [],
@@ -7,79 +7,114 @@
  "event_pages_listed": 26122,
  "count_mismatch": [
   [
-   "/christmas-events/aberdeen-sd",
-   1,
-   21
+   "/christmas-events/aarhus-dk",
+   33,
+   30
   ],
   [
-   "/christmas-events/abilene-tx",
+   "/christmas-events/abbotsford-bc",
    4,
-   91
+   3
   ],
   [
-   "/christmas-events/adamstown-pa",
-   1,
-   29
-  ],
-  [
-   "/christmas-events/addison-il",
-   1,
-   53
-  ],
-  [
-   "/christmas-events/aiken-sc",
-   0,
-   24
-  ],
-  [
-   "/christmas-events/akron-oh",
-   22,
-   36
-  ],
-  [
-   "/christmas-events/alabaster-al",
+   "/christmas-events/aberdeen-sd",
    1,
    19
   ],
   [
+   "/christmas-events/aberdeen-uk",
+   13,
+   12
+  ],
+  [
+   "/christmas-events/abilene-tx",
+   4,
+   70
+  ],
+  [
+   "/christmas-events/abu-dhabi-ae",
+   15,
+   14
+  ],
+  [
+   "/christmas-events/activites-de-noel-pour-enfants-montreal",
+   29,
+   22
+  ],
+  [
+   "/christmas-events/activites-de-noel-pour-enfants-quebec-ville",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/adamstown-pa",
+   1,
+   26
+  ],
+  [
+   "/christmas-events/addison-il",
+   1,
+   42
+  ],
+  [
+   "/christmas-events/adelaide-sa",
+   20,
+   16
+  ],
+  [
+   "/christmas-events/aiken-sc",
+   0,
+   19
+  ],
+  [
+   "/christmas-events/akron-oh",
+   22,
+   32
+  ],
+  [
+   "/christmas-events/alabaster-al",
+   1,
+   11
+  ],
+  [
    "/christmas-events/alameda-ca",
    6,
-   35
+   23
   ],
   [
    "/christmas-events/albany-ny",
    10,
-   13
+   12
   ],
   [
    "/christmas-events/albany-or",
    6,
-   40
+   31
   ],
   [
    "/christmas-events/albuquerque-nm",
    21,
-   31
+   26
   ],
   [
    "/christmas-events/alexandria-la",
    0,
-   29
+   25
   ],
   [
    "/christmas-events/alexandria-va",
    6,
-   44
+   35
   ],
   [
    "/christmas-events/allen-tx",
    8,
-   27
+   20
   ],
   [
    "/christmas-events/allendale-mi",
    2,
-   35
+   33
   ],
   [
    "/christmas-events/allentown-pa",
@@ -89,417 +124,457 @@
   [
    "/christmas-events/alpharetta-ga",
    6,
-   30
+   19
   ],
   [
    "/christmas-events/alsip-il",
    1,
-   43
+   34
   ],
   [
    "/christmas-events/altamonte-springs-fl",
    2,
-   24
+   17
   ],
   [
    "/christmas-events/alton-il",
    0,
-   59
+   48
   ],
   [
    "/christmas-events/altoona-ia",
    0,
-   20
+   16
   ],
   [
    "/christmas-events/altoona-pa",
    1,
-   30
+   28
   ],
   [
    "/christmas-events/amana-ia",
    0,
-   12
+   11
   ],
   [
    "/christmas-events/amarillo-tx",
    1,
-   91
+   70
   ],
   [
    "/christmas-events/american-canyon-ca",
    1,
-   52
+   38
   ],
   [
    "/christmas-events/american-fork-ut",
    0,
-   22
+   16
   ],
   [
    "/christmas-events/ames-ia",
    0,
-   21
+   18
   ],
   [
    "/christmas-events/amherst-ma",
    0,
-   27
+   21
   ],
   [
    "/christmas-events/anaheim-ca",
    5,
-   65
+   54
   ],
   [
    "/christmas-events/anchorage-ak",
    12,
-   26
+   23
   ],
   [
    "/christmas-events/anderson-in",
    2,
-   37
+   29
   ],
   [
    "/christmas-events/anderson-sc",
    2,
-   24
+   19
   ],
   [
    "/christmas-events/andover-ma",
    4,
-   22
+   19
   ],
   [
    "/christmas-events/andover-mn",
    0,
-   19
+   15
   ],
   [
    "/christmas-events/ankeny-ia",
    1,
-   20
+   16
   ],
   [
    "/christmas-events/ann-arbor-mi",
    2,
-   33
+   27
   ],
   [
    "/christmas-events/anna-tx",
    0,
-   27
+   20
   ],
   [
    "/christmas-events/annapolis-md",
    9,
-   15
+   12
   ],
   [
    "/christmas-events/anoka-mn",
    0,
-   19
+   15
   ],
   [
    "/christmas-events/apache-junction-az",
    3,
-   29
+   23
   ],
   [
    "/christmas-events/apex-nc",
    3,
-   28
+   19
   ],
   [
    "/christmas-events/apple-valley-mn",
    1,
-   17
+   10
   ],
   [
    "/christmas-events/appleton-wi",
    3,
-   20
+   16
   ],
   [
    "/christmas-events/appomattox-va",
    2,
-   43
+   36
   ],
   [
    "/christmas-events/arcadia-ca",
    1,
-   13
+   10
   ],
   [
    "/christmas-events/ardmore-ok",
    1,
-   16
+   12
   ],
   [
    "/christmas-events/arlington-heights-il",
    8,
-   39
+   31
   ],
   [
    "/christmas-events/arlington-tn",
    1,
-   33
+   22
   ],
   [
    "/christmas-events/arlington-tx",
    10,
-   26
+   23
   ],
   [
    "/christmas-events/arlington-va",
    0,
-   44
+   35
   ],
   [
    "/christmas-events/arvada-co",
    2,
-   13
+   8
   ],
   [
    "/christmas-events/ashburn-va",
    1,
-   44
+   35
   ],
   [
    "/christmas-events/asheboro-nc",
    0,
-   39
+   26
   ],
   [
    "/christmas-events/asheville-nc",
    11,
-   40
+   31
   ],
   [
    "/christmas-events/ashland-va",
    2,
-   36
+   29
   ],
   [
    "/christmas-events/atascadero-ca",
    1,
-   49
+   37
+  ],
+  [
+   "/christmas-events/athens-ga",
+   20,
+   17
+  ],
+  [
+   "/christmas-events/athens-gr",
+   80,
+   78
   ],
   [
    "/christmas-events/atlanta-ga",
    37,
-   47
+   41
   ],
   [
    "/christmas-events/atlantic-city-nj",
    5,
-   17
+   14
   ],
   [
    "/christmas-events/auburn-al",
    0,
-   24
+   22
   ],
   [
    "/christmas-events/auburn-ca",
    4,
-   58
+   40
   ],
   [
    "/christmas-events/auburn-ma",
    2,
-   27
+   21
   ],
   [
    "/christmas-events/auburn-ny",
    2,
-   22
+   17
   ],
   [
    "/christmas-events/auburn-wa",
    6,
-   18
+   12
   ],
   [
    "/christmas-events/auburndale-fl",
    1,
-   19
+   13
+  ],
+  [
+   "/christmas-events/auckland-nz",
+   18,
+   17
   ],
   [
    "/christmas-events/augusta-ga",
    9,
-   49
+   40
   ],
   [
    "/christmas-events/aurora-co",
    20,
-   26
+   22
   ],
   [
    "/christmas-events/aurora-il",
    9,
-   38
+   33
   ],
   [
    "/christmas-events/austin-mn",
    1,
-   17
+   15
   ],
   [
    "/christmas-events/austin-tx",
    53,
-   57
+   47
   ],
   [
    "/christmas-events/avon-in",
    2,
-   59
+   49
   ],
   [
    "/christmas-events/avondale-az",
    1,
-   22
+   15
   ],
   [
    "/christmas-events/bakersfield-ca",
    10,
-   49
+   37
+  ],
+  [
+   "/christmas-events/balakovo-ru",
+   1,
+   0
   ],
   [
    "/christmas-events/baldwin-park-ca",
    0,
-   13
+   10
   ],
   [
    "/christmas-events/ballwin-mo",
    3,
-   34
+   31
   ],
   [
    "/christmas-events/baltimore-md",
    26,
-   45
+   36
   ],
   [
    "/christmas-events/bangor-me",
    1,
-   10
+   9
   ],
   [
    "/christmas-events/bardstown-ky",
    2,
-   15
+   13
   ],
   [
    "/christmas-events/barnegat-nj",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/barnstable-ma",
    0,
-   27
+   21
+  ],
+  [
+   "/christmas-events/barrie-on",
+   3,
+   2
   ],
   [
    "/christmas-events/bartlesville-ok",
    3,
-   19
+   15
   ],
   [
    "/christmas-events/bartlett-il",
    4,
-   39
+   31
   ],
   [
    "/christmas-events/bartlett-tn",
    2,
-   33
+   22
+  ],
+  [
+   "/christmas-events/batangas-ph",
+   1,
+   0
   ],
   [
    "/christmas-events/batavia-il",
    2,
-   21
+   16
   ],
   [
    "/christmas-events/baton-rouge-la",
    18,
-   21
+   15
   ],
   [
    "/christmas-events/battle-creek-mi",
    7,
-   33
+   27
   ],
   [
    "/christmas-events/baytown-tx",
    3,
-   41
+   29
+  ],
+  [
+   "/christmas-events/beaumont-ab",
+   1,
+   0
   ],
   [
    "/christmas-events/beaumont-ca",
    1,
-   34
+   26
   ],
   [
    "/christmas-events/beaumont-tx",
    0,
-   91
+   70
   ],
   [
    "/christmas-events/beaver-dam-wi",
    1,
-   31
+   26
   ],
   [
    "/christmas-events/beavercreek-oh",
    0,
-   15
+   13
   ],
   [
    "/christmas-events/bedford-nh",
    0,
-   18
+   16
   ],
   [
    "/christmas-events/bedford-tx",
    0,
-   26
+   23
   ],
   [
    "/christmas-events/bedford-va",
    3,
-   43
+   36
   ],
   [
    "/christmas-events/beech-grove-in",
    3,
-   59
+   49
   ],
   [
    "/christmas-events/bel-air-md",
    3,
-   24
+   18
   ],
   [
    "/christmas-events/belen-nm",
    2,
-   31
+   26
+  ],
+  [
+   "/christmas-events/belfast-uk",
+   40,
+   36
   ],
   [
    "/christmas-events/bellaire-tx",
    0,
-   39
+   30
   ],
   [
    "/christmas-events/belleville-il",
    2,
-   59
+   48
   ],
   [
    "/christmas-events/belleville-mi",
    2,
-   32
+   26
   ],
   [
    "/christmas-events/bellevue-ne",
@@ -509,67 +584,72 @@
   [
    "/christmas-events/bellevue-oh",
    2,
-   13
+   10
   ],
   [
    "/christmas-events/bellevue-wa",
    8,
-   35
+   32
   ],
   [
    "/christmas-events/bellingham-wa",
    1,
-   30
+   25
+  ],
+  [
+   "/christmas-events/bellville-za",
+   2,
+   1
   ],
   [
    "/christmas-events/beloit-wi",
    3,
-   16
+   13
   ],
   [
    "/christmas-events/bend-or",
    1,
-   14
+   12
   ],
   [
    "/christmas-events/benicia-ca",
    2,
-   52
+   38
   ],
   [
    "/christmas-events/bensenville-il",
    4,
-   53
+   42
   ],
   [
    "/christmas-events/benson-az",
    2,
-   30
+   18
   ],
   [
    "/christmas-events/benton-ar",
    0,
-   20
+   15
   ],
   [
    "/christmas-events/bentonville-ar",
    2,
-   18
+   13
   ],
   [
    "/christmas-events/bergenfield-nj",
    3,
-   35
+   30
   ],
   [
    "/christmas-events/bernalillo-nm",
    0,
-   31
+   26
   ],
   [
    "/christmas-events/bethesda-md",
    2,
-   28
+   24
   ],
   [
    "/christmas-events/bethlehem-pa",
@@ -579,352 +659,422 @@
   [
    "/christmas-events/bettendorf-ia",
    3,
-   12
+   11
+  ],
+  [
+   "/christmas-events/bettendorf-lu",
+   1,
+   0
   ],
   [
    "/christmas-events/beverly-hills-ca",
    3,
-   55
+   42
+  ],
+  [
+   "/christmas-events/bialystok-pl",
+   3,
+   2
   ],
   [
    "/christmas-events/big-bear-lake-ca",
    4,
-   32
+   23
   ],
   [
    "/christmas-events/big-lake-mn",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/billings-mt",
    8,
-   30
+   20
   ],
   [
    "/christmas-events/binghamton-ny",
    1,
-   37
+   32
   ],
   [
    "/christmas-events/birmingham-al",
    16,
+   11
+  ],
+  [
+   "/christmas-events/birmingham-uk",
+   21,
    19
   ],
   [
    "/christmas-events/bisbee-az",
    3,
-   30
+   18
   ],
   [
    "/christmas-events/bismarck-nd",
    2,
-   10
+   8
   ],
   [
    "/christmas-events/blacksburg-va",
    2,
-   43
+   36
   ],
   [
    "/christmas-events/blaine-mn",
    2,
-   30
+   25
+  ],
+  [
+   "/christmas-events/blainville-qc",
+   2,
+   1
   ],
   [
    "/christmas-events/bloomingdale-il",
    7,
-   53
+   42
   ],
   [
    "/christmas-events/bloomington-il",
    2,
-   59
+   48
   ],
   [
    "/christmas-events/bloomington-in",
    1,
-   37
+   29
   ],
   [
    "/christmas-events/bloomington-mn",
    3,
-   17
+   10
   ],
   [
    "/christmas-events/blountville-tn",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/blue-springs-mo",
    4,
-   24
+   19
   ],
   [
    "/christmas-events/bluffton-sc",
    1,
-   24
+   19
   ],
   [
    "/christmas-events/boardman-oh",
    1,
-   21
+   18
   ],
   [
    "/christmas-events/boca-raton-fl",
    4,
-   47
+   43
   ],
   [
    "/christmas-events/boerne-tx",
    7,
-   45
+   32
   ],
   [
    "/christmas-events/bogart-ga",
    0,
-   20
+   17
   ],
   [
    "/christmas-events/bohemia-ny",
    1,
-   32
+   29
   ],
   [
    "/christmas-events/boise-id",
    8,
-   17
+   15
   ],
   [
    "/christmas-events/bonita-springs-fl",
    3,
-   32
+   24
   ],
   [
    "/christmas-events/bonner-springs-ks",
    2,
-   31
+   24
   ],
   [
    "/christmas-events/bonney-lake-wa",
    0,
-   29
+   26
   ],
   [
    "/christmas-events/boothbay-me",
    6,
-   10
+   9
+  ],
+  [
+   "/christmas-events/borlange-se",
+   3,
+   2
   ],
   [
    "/christmas-events/bossier-city-la",
    6,
-   34
+   28
   ],
   [
    "/christmas-events/boston-ma",
    15,
-   35
+   27
+  ],
+  [
+   "/christmas-events/boucherville-qc",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/boulaide-lu",
+   1,
+   0
   ],
   [
    "/christmas-events/boulder-co",
    7,
-   25
+   17
   ],
   [
    "/christmas-events/bowdon-ga",
    2,
-   49
+   40
   ],
   [
    "/christmas-events/bowie-md",
    4,
-   28
+   24
+  ],
+  [
+   "/christmas-events/bowling-green-ky",
+   7,
+   6
   ],
   [
    "/christmas-events/boynton-beach-fl",
    3,
-   47
+   43
   ],
   [
    "/christmas-events/bozeman-mt",
    10,
-   30
+   20
   ],
   [
    "/christmas-events/bradenton-fl",
    6,
-   41
+   33
   ],
   [
    "/christmas-events/branson-mo",
    9,
-   36
+   31
+  ],
+  [
+   "/christmas-events/bratislava-sk",
+   7,
+   5
   ],
   [
    "/christmas-events/brea-ca",
    0,
-   65
+   54
   ],
   [
    "/christmas-events/brentwood-tn",
    0,
-   46
+   34
   ],
   [
    "/christmas-events/brewerton-ny",
    1,
-   22
+   17
   ],
   [
    "/christmas-events/brick-nj",
    4,
-   17
+   14
   ],
   [
    "/christmas-events/bridgeport-ct",
    4,
-   21
+   18
   ],
   [
    "/christmas-events/bridgeville-pa",
    1,
-   29
+   24
   ],
   [
    "/christmas-events/bridgewater-nj",
    4,
-   18
+   17
   ],
   [
    "/christmas-events/brighton-co",
    4,
-   26
+   22
   ],
   [
    "/christmas-events/brighton-mi",
    1,
-   33
+   27
+  ],
+  [
+   "/christmas-events/brighton-uk",
+   22,
+   21
+  ],
+  [
+   "/christmas-events/brisbane-qld",
+   27,
+   23
   ],
   [
    "/christmas-events/bristol-ri",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/bristol-tn",
    0,
-   17
+   14
+  ],
+  [
+   "/christmas-events/brno-cz",
+   11,
+   10
   ],
   [
    "/christmas-events/brockton-ma",
    3,
-   31
+   26
   ],
   [
    "/christmas-events/brogue-pa",
    1,
-   19
+   16
   ],
   [
    "/christmas-events/broken-arrow-ok",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/bronx-ny",
    6,
-   30
+   26
   ],
   [
    "/christmas-events/brookfield-wi",
    2,
-   39
+   30
   ],
   [
    "/christmas-events/brookhaven-ga",
    2,
-   47
+   41
   ],
   [
    "/christmas-events/brookings-sd",
    2,
-   21
+   19
   ],
   [
    "/christmas-events/brooklyn-ny",
    13,
-   30
+   26
   ],
   [
    "/christmas-events/brooklyn-park-md",
    2,
-   15
+   12
   ],
   [
    "/christmas-events/brooklyn-park-mn",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/brooksville-fl",
    10,
-   22
+   17
   ],
   [
    "/christmas-events/broomfield-co",
    3,
-   25
+   17
+  ],
+  [
+   "/christmas-events/brossard-qc",
+   2,
+   0
   ],
   [
    "/christmas-events/brownsburg-in",
    2,
-   59
+   49
   ],
   [
    "/christmas-events/brownstown-mi",
    4,
-   32
+   26
   ],
   [
    "/christmas-events/brownsville-tx",
    2,
-   91
+   70
   ],
   [
    "/christmas-events/bryan-tx",
    2,
-   91
+   70
   ],
   [
    "/christmas-events/bryant-ar",
    2,
-   20
+   15
   ],
   [
    "/christmas-events/buckeye-az",
    4,
-   22
+   15
+  ],
+  [
+   "/christmas-events/budapest-hu",
+   10,
+   9
   ],
   [
    "/christmas-events/buena-park-ca",
    2,
-   65
+   54
   ],
   [
    "/christmas-events/buffalo-ny",
    13,
-   15
+   11
   ],
   [
    "/christmas-events/burleson-tx",
    1,
-   26
+   23
   ],
   [
    "/christmas-events/burlington-nc",
    6,
-   39
+   26
   ],
   [
    "/christmas-events/burlington-vt",
@@ -932,979 +1082,1369 @@
    5
   ],
   [
+   "/christmas-events/burnley-uk",
+   16,
+   14
+  ],
+  [
    "/christmas-events/burnsville-mn",
    2,
-   17
+   10
   ],
   [
    "/christmas-events/butte-mt",
    1,
-   30
+   20
   ],
   [
    "/christmas-events/byron-mi",
    2,
-   33
+   27
   ],
   [
    "/christmas-events/caldwell-id",
    2,
-   17
+   15
+  ],
+  [
+   "/christmas-events/caledon-on",
+   4,
+   3
   ],
   [
    "/christmas-events/calistoga-ca",
    1,
-   52
+   38
   ],
   [
    "/christmas-events/camarillo-ca",
    1,
-   28
+   19
+  ],
+  [
+   "/christmas-events/cambridge-on",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/cambridge-uk",
+   15,
+   14
   ],
   [
    "/christmas-events/cameron-tx",
    1,
-   28
+   20
   ],
   [
    "/christmas-events/camp-hill-pa",
    0,
-   19
+   16
   ],
   [
    "/christmas-events/campbell-ca",
    1,
-   48
+   33
+  ],
+  [
+   "/christmas-events/canberra-act",
+   9,
+   7
   ],
   [
    "/christmas-events/canon-city-co",
    4,
-   23
+   15
   ],
   [
    "/christmas-events/canton-ga",
    5,
-   16
+   11
   ],
   [
    "/christmas-events/canton-mi",
    1,
-   32
+   26
   ],
   [
    "/christmas-events/canton-oh",
    4,
-   36
+   32
   ],
   [
    "/christmas-events/canyon-lake-tx",
    3,
-   45
+   32
   ],
   [
    "/christmas-events/cape-coral-fl",
    3,
-   32
+   24
   ],
   [
    "/christmas-events/cape-girardeau-mo",
    2,
-   36
+   31
+  ],
+  [
+   "/christmas-events/cape-town-za",
+   19,
+   16
   ],
   [
    "/christmas-events/carbondale-il",
    1,
-   59
+   48
+  ],
+  [
+   "/christmas-events/carleton-place-on",
+   1,
+   0
   ],
   [
    "/christmas-events/carlsbad-nm",
    2,
-   16
+   13
   ],
   [
    "/christmas-events/carmel-by-the-sea-ca",
    3,
-   28
+   23
   ],
   [
    "/christmas-events/carmel-in",
    2,
-   18
+   15
   ],
   [
    "/christmas-events/carmichael-ca",
    2,
-   58
+   40
   ],
   [
    "/christmas-events/carol-stream-il",
    3,
-   53
+   42
   ],
   [
    "/christmas-events/carrboro-nc",
    0,
-   25
+   17
   ],
   [
    "/christmas-events/carrollton-tx",
    1,
-   15
+   12
   ],
   [
    "/christmas-events/carson-ca",
    0,
-   20
+   13
   ],
   [
    "/christmas-events/carson-city-nv",
    2,
-   11
+   10
   ],
   [
    "/christmas-events/carthage-mo",
    4,
-   36
+   31
   ],
   [
    "/christmas-events/cary-nc",
    13,
-   28
+   19
   ],
   [
    "/christmas-events/casa-grande-az",
    1,
-   30
+   18
   ],
   [
    "/christmas-events/casper-wy",
    8,
-   25
+   20
   ],
   [
    "/christmas-events/casselberry-fl",
    1,
-   24
+   17
   ],
   [
    "/christmas-events/castle-pines-co",
    0,
-   21
+   15
   ],
   [
    "/christmas-events/castle-rock-co",
    4,
-   21
+   15
   ],
   [
    "/christmas-events/castro-valley-ca",
    3,
-   35
+   23
   ],
   [
    "/christmas-events/catonsville-md",
    3,
-   45
+   36
   ],
   [
    "/christmas-events/cave-creek-az",
    0,
-   17
+   13
   ],
   [
    "/christmas-events/cedar-falls-ia",
    2,
-   21
+   18
   ],
   [
    "/christmas-events/cedar-hill-tx",
    4,
-   22
+   18
   ],
   [
    "/christmas-events/cedar-park-tx",
    5,
-   31
+   24
   ],
   [
    "/christmas-events/cedar-rapids-ia",
    8,
-   12
+   11
   ],
   [
    "/christmas-events/celina-tx",
    5,
-   27
+   20
   ],
   [
    "/christmas-events/centennial-co",
    2,
-   26
+   22
   ],
   [
    "/christmas-events/centerville-oh",
    1,
-   15
+   13
   ],
   [
    "/christmas-events/centerville-ut",
    0,
-   22
+   16
   ],
   [
    "/christmas-events/centreville-va",
    3,
-   44
+   35
   ],
   [
    "/christmas-events/chamblee-ga",
    1,
-   47
+   41
+  ],
+  [
+   "/christmas-events/chambly-qc",
+   1,
+   0
   ],
   [
    "/christmas-events/champaign-il",
    11,
-   59
+   48
   ],
   [
    "/christmas-events/champlin-mn",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/chandler-az",
    9,
-   29
+   23
   ],
   [
    "/christmas-events/chanhassen-mn",
    1,
-   19
+   15
+  ],
+  [
+   "/christmas-events/chania-gr",
+   3,
+   0
   ],
   [
    "/christmas-events/chantilly-va",
    3,
-   44
+   35
   ],
   [
    "/christmas-events/chapel-hill-nc",
    2,
-   25
+   17
   ],
   [
    "/christmas-events/charleston-sc",
    13,
-   41
+   32
   ],
   [
    "/christmas-events/charleston-wv",
    10,
-   12
+   8
   ],
   [
    "/christmas-events/charlestown-in",
    2,
-   14
+   10
   ],
   [
    "/christmas-events/charlotte-nc",
    25,
-   44
+   29
   ],
   [
    "/christmas-events/charlottesville-va",
    0,
-   36
+   29
   ],
   [
    "/christmas-events/chaska-mn",
    2,
-   19
+   15
   ],
   [
    "/christmas-events/chattanooga-tn",
    8,
-   17
+   14
   ],
   [
    "/christmas-events/cheektowaga-ny",
    1,
-   15
+   11
+  ],
+  [
+   "/christmas-events/chekhov-ru",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/chelyabinsk-ru",
+   4,
+   3
   ],
   [
    "/christmas-events/cherry-hill-nj",
    0,
-   15
+   10
   ],
   [
    "/christmas-events/chesapeake-va",
    5,
-   37
+   22
   ],
   [
    "/christmas-events/chestertown-md",
    0,
-   24
+   18
   ],
   [
    "/christmas-events/cheyenne-wy",
    13,
-   25
+   20
+  ],
+  [
+   "/christmas-events/chiang-mai-th",
+   4,
+   3
   ],
   [
    "/christmas-events/chicago-il",
    76,
-   77
+   67
   ],
   [
    "/christmas-events/chico-ca",
    6,
-   49
+   37
   ],
   [
    "/christmas-events/chino-ca",
    2,
-   32
+   23
   ],
   [
    "/christmas-events/chino-hills-ca",
    1,
-   32
+   23
+  ],
+  [
+   "/christmas-events/christchurch-nz",
+   5,
+   4
   ],
   [
    "/christmas-events/christiansburg-va",
    0,
-   43
+   36
   ],
   [
-   "/christmas-events/christmas-in-paris-with-kids",
-   65,
-   103
+   "/christmas-events/christmas-in-alicante-with-kids",
+   8,
+   7
   ],
   [
-   "/christmas-events/chula-vista-ca",
-   9,
-   31
+   "/christmas-events/christmas-in-antwerp-with-kids",
+   28,
+   22
   ],
   [
-   "/christmas-events/cibolo-tx",
-   2,
-   45
-  ],
-  [
-   "/christmas-events/cincinnati-oh",
-   23,
-   35
-  ],
-  [
-   "/christmas-events/citrus-heights-ca",
-   1,
-   58
-  ],
-  [
-   "/christmas-events/claremont-ca",
-   3,
-   13
-  ],
-  [
-   "/christmas-events/clarksville-in",
-   7,
+   "/christmas-events/christmas-in-arnhem-with-kids",
+   15,
    14
   ],
   [
-   "/christmas-events/clarksville-tn",
+   "/christmas-events/christmas-in-barcelona-with-kids",
+   38,
+   37
+  ],
+  [
+   "/christmas-events/christmas-in-basel-with-kids",
+   21,
+   20
+  ],
+  [
+   "/christmas-events/christmas-in-bergamo-with-kids",
+   16,
+   14
+  ],
+  [
+   "/christmas-events/christmas-in-berlin-with-kids",
+   61,
+   57
+  ],
+  [
+   "/christmas-events/christmas-in-bern-with-kids",
+   19,
+   17
+  ],
+  [
+   "/christmas-events/christmas-in-bordeaux-with-kids",
+   14,
+   12
+  ],
+  [
+   "/christmas-events/christmas-in-brasilia-with-kids",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/christmas-in-bruges-with-kids",
+   31,
+   29
+  ],
+  [
+   "/christmas-events/christmas-in-brussels-with-kids",
+   36,
+   34
+  ],
+  [
+   "/christmas-events/christmas-in-budapest-with-kids",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/christmas-in-colmar-with-kids",
+   18,
+   17
+  ],
+  [
+   "/christmas-events/christmas-in-daejeon-with-kids",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/christmas-in-dortmund-with-kids",
+   21,
+   17
+  ],
+  [
+   "/christmas-events/christmas-in-dresden-with-kids",
+   30,
+   27
+  ],
+  [
+   "/christmas-events/christmas-in-dusseldorf-with-kids",
+   16,
+   15
+  ],
+  [
+   "/christmas-events/christmas-in-eindhoven-with-kids",
+   15,
+   14
+  ],
+  [
+   "/christmas-events/christmas-in-florence-with-kids",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/christmas-in-geneva-with-kids",
+   35,
+   33
+  ],
+  [
+   "/christmas-events/christmas-in-genoa-with-kids",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/christmas-in-ghent-with-kids",
+   16,
+   14
+  ],
+  [
+   "/christmas-events/christmas-in-innsbruck-with-kids",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/christmas-in-joinville-with-kids",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/christmas-in-lausanne-with-kids",
+   38,
+   33
+  ],
+  [
+   "/christmas-events/christmas-in-leipzig-with-kids",
+   11,
+   10
+  ],
+  [
+   "/christmas-events/christmas-in-leuven-with-kids",
+   18,
+   15
+  ],
+  [
+   "/christmas-events/christmas-in-lille-with-kids",
+   13,
+   12
+  ],
+  [
+   "/christmas-events/christmas-in-linz-with-kids",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/christmas-in-lucerne-with-kids",
+   30,
+   28
+  ],
+  [
+   "/christmas-events/christmas-in-lyon-with-kids",
+   18,
+   14
+  ],
+  [
+   "/christmas-events/christmas-in-marseille-with-kids",
+   18,
+   17
+  ],
+  [
+   "/christmas-events/christmas-in-milan-with-kids",
+   11,
+   10
+  ],
+  [
+   "/christmas-events/christmas-in-namur-with-kids",
    8,
    6
   ],
   [
+   "/christmas-events/christmas-in-nancy-with-kids",
+   6,
+   3
+  ],
+  [
+   "/christmas-events/christmas-in-nantes-with-kids",
+   18,
+   16
+  ],
+  [
+   "/christmas-events/christmas-in-naples-with-kids",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/christmas-in-nice-with-kids",
+   28,
+   27
+  ],
+  [
+   "/christmas-events/christmas-in-nishinomiya-with-kids",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/christmas-in-nuremberg-with-kids",
+   25,
+   22
+  ],
+  [
+   "/christmas-events/christmas-in-paris-with-kids",
+   65,
+   99
+  ],
+  [
+   "/christmas-events/christmas-in-rome-with-kids",
+   20,
+   19
+  ],
+  [
+   "/christmas-events/christmas-in-rotterdam-with-kids",
+   19,
+   15
+  ],
+  [
+   "/christmas-events/christmas-in-st-gallen-with-kids",
+   17,
+   16
+  ],
+  [
+   "/christmas-events/christmas-in-strasbourg-with-kids",
+   16,
+   13
+  ],
+  [
+   "/christmas-events/christmas-in-stuttgart-with-kids",
+   25,
+   23
+  ],
+  [
+   "/christmas-events/christmas-in-the-hague-with-kids",
+   13,
+   11
+  ],
+  [
+   "/christmas-events/christmas-in-tokyo-with-kids",
+   47,
+   46
+  ],
+  [
+   "/christmas-events/christmas-in-toulouse-with-kids",
+   27,
+   25
+  ],
+  [
+   "/christmas-events/christmas-in-trento-with-kids",
+   14,
+   13
+  ],
+  [
+   "/christmas-events/christmas-in-warsaw-with-kids",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/chula-vista-ca",
+   9,
+   25
+  ],
+  [
+   "/christmas-events/cibolo-tx",
+   2,
+   32
+  ],
+  [
+   "/christmas-events/cincinnati-oh",
+   23,
+   31
+  ],
+  [
+   "/christmas-events/citrus-heights-ca",
+   1,
+   40
+  ],
+  [
+   "/christmas-events/claremont-ca",
+   3,
+   10
+  ],
+  [
+   "/christmas-events/clarksville-in",
+   7,
+   10
+  ],
+  [
+   "/christmas-events/clarksville-tn",
+   8,
+   4
+  ],
+  [
    "/christmas-events/clayton-nc",
    2,
-   28
+   19
   ],
   [
    "/christmas-events/clearfield-ut",
    2,
-   22
+   16
   ],
   [
    "/christmas-events/clearwater-fl",
    7,
-   62
+   43
   ],
   [
    "/christmas-events/cleburne-tx",
    0,
-   16
+   10
   ],
   [
    "/christmas-events/clemmons-nc",
    3,
-   27
+   21
   ],
   [
    "/christmas-events/clermont-fl",
    2,
-   19
+   13
   ],
   [
    "/christmas-events/cleveland-oh",
    15,
-   40
+   33
   ],
   [
    "/christmas-events/clifton-nj",
    1,
-   35
+   30
   ],
   [
    "/christmas-events/climax-springs-mo",
    3,
-   36
+   31
   ],
   [
    "/christmas-events/clovis-ca",
    5,
-   50
+   42
   ],
   [
    "/christmas-events/cocoa-fl",
    6,
-   21
+   13
   ],
   [
    "/christmas-events/coeur-d-alene-id",
    5,
-   18
+   12
+  ],
+  [
+   "/christmas-events/colchester-uk",
+   17,
+   16
   ],
   [
    "/christmas-events/college-park-md",
    1,
-   28
+   24
   ],
   [
    "/christmas-events/college-station-tx",
    1,
-   91
+   70
   ],
   [
    "/christmas-events/collierville-tn",
    6,
-   33
+   22
   ],
   [
    "/christmas-events/colorado-springs-co",
    15,
-   25
+   20
   ],
   [
    "/christmas-events/colton-ca",
    1,
-   32
+   23
   ],
   [
    "/christmas-events/columbia-md",
    6,
-   15
+   12
   ],
   [
    "/christmas-events/columbia-mo",
    4,
-   36
-  ],
-  [
-   "/christmas-events/columbia-sc",
-   9,
-   11
+   31
   ],
   [
    "/christmas-events/columbia-tn",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/columbus-ga",
    8,
-   49
+   40
   ],
   [
    "/christmas-events/columbus-ms",
    0,
-   28
+   24
   ],
   [
    "/christmas-events/columbus-oh",
    18,
-   26
+   21
   ],
   [
    "/christmas-events/commerce-city-co",
    2,
-   50
+   41
   ],
   [
    "/christmas-events/commerce-ga",
    0,
-   20
+   17
   ],
   [
    "/christmas-events/concord-ca",
    3,
-   36
+   29
   ],
   [
    "/christmas-events/concord-nh",
    1,
-   18
+   16
   ],
   [
    "/christmas-events/conroe-tx",
    2,
-   30
+   21
   ],
   [
    "/christmas-events/converse-tx",
    0,
-   45
+   32
   ],
   [
    "/christmas-events/conway-ar",
    2,
-   20
+   15
   ],
   [
    "/christmas-events/conway-nh",
    0,
-   18
+   16
   ],
   [
    "/christmas-events/conyers-ga",
    1,
-   49
+   40
   ],
   [
    "/christmas-events/cookeville-tn",
    0,
-   17
+   14
   ],
   [
    "/christmas-events/coon-rapids-mn",
    2,
-   19
+   15
   ],
   [
    "/christmas-events/coos-bay-or",
    2,
-   14
+   12
+  ],
+  [
+   "/christmas-events/copenhagen-dk",
+   38,
+   32
   ],
   [
    "/christmas-events/coppell-tx",
    1,
-   26
+   23
   ],
   [
    "/christmas-events/copperas-cove-tx",
    1,
-   28
+   20
   ],
   [
    "/christmas-events/coral-springs-fl",
    5,
-   46
+   31
+  ],
+  [
+   "/christmas-events/cork-ie",
+   31,
+   26
   ],
   [
    "/christmas-events/cornelius-nc",
    4,
-   21
+   17
   ],
   [
    "/christmas-events/corona-ca",
    2,
-   34
+   26
   ],
   [
    "/christmas-events/corpus-christi-tx",
    20,
-   24
+   21
   ],
   [
    "/christmas-events/corrales-nm",
    1,
-   31
+   26
   ],
   [
    "/christmas-events/corunna-mi",
    1,
-   33
+   27
   ],
   [
    "/christmas-events/corvallis-or",
    3,
-   40
+   31
   ],
   [
    "/christmas-events/cottage-grove-mn",
    1,
-   17
+   10
   ],
   [
    "/christmas-events/cottage-grove-or",
    4,
-   25
+   18
   ],
   [
    "/christmas-events/council-bluffs-ia",
    5,
-   21
+   18
   ],
   [
    "/christmas-events/covina-ca",
    2,
-   13
+   10
   ],
   [
    "/christmas-events/cramerton-nc",
    1,
-   44
+   29
+  ],
+  [
+   "/christmas-events/crawley-uk",
+   14,
+   13
   ],
   [
    "/christmas-events/crestwood-ky",
    2,
-   43
+   37
   ],
   [
    "/christmas-events/croton-falls-ny",
    3,
-   16
+   13
   ],
   [
    "/christmas-events/crown-point-in",
    5,
-   37
+   29
   ],
   [
    "/christmas-events/crystal-lake-il",
    5,
-   21
+   16
   ],
   [
    "/christmas-events/crystal-mn",
    0,
-   19
+   15
   ],
   [
    "/christmas-events/culpeper-va",
    0,
-   36
+   29
   ],
   [
    "/christmas-events/cumberland-md",
    3,
-   24
+   18
   ],
   [
    "/christmas-events/cumming-ga",
    5,
-   30
+   19
   ],
   [
    "/christmas-events/cupertino-ca",
    2,
-   48
+   33
+  ],
+  [
+   "/christmas-events/da-nang-vn",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/daejeon-kr",
+   4,
+   3
   ],
   [
    "/christmas-events/dale-city-va",
    0,
-   44
+   35
   ],
   [
    "/christmas-events/dallas-or",
    0,
-   40
+   31
   ],
   [
    "/christmas-events/dallas-tx",
    28,
-   32
+   24
   ],
   [
    "/christmas-events/dana-point-ca",
    5,
-   65
+   54
   ],
   [
    "/christmas-events/danbury-ct",
    4,
-   21
+   18
+  ],
+  [
+   "/christmas-events/dangjin-kr",
+   2,
+   1
   ],
   [
    "/christmas-events/dansville-ny",
    0,
-   37
+   32
   ],
   [
    "/christmas-events/danville-ca",
    3,
-   36
+   29
   ],
   [
    "/christmas-events/danville-in",
    4,
-   59
+   49
   ],
   [
    "/christmas-events/danville-ky",
    1,
-   12
+   10
   ],
   [
    "/christmas-events/danville-va",
    1,
-   36
+   29
   ],
   [
    "/christmas-events/darien-ct",
    0,
-   21
+   18
   ],
   [
    "/christmas-events/davenport-ia",
    10,
-   12
+   11
   ],
   [
    "/christmas-events/davis-ca",
    4,
-   58
+   40
   ],
   [
    "/christmas-events/dayton-oh",
    7,
-   15
+   13
   ],
   [
    "/christmas-events/daytona-beach-fl",
    8,
-   21
+   15
   ],
   [
    "/christmas-events/de-pere-wi",
    3,
-   20
+   16
   ],
   [
    "/christmas-events/dearborn-mi",
    5,
-   32
+   26
   ],
   [
    "/christmas-events/debary-fl",
    5,
-   24
+   17
+  ],
+  [
+   "/christmas-events/debrecen-hu",
+   9,
+   8
   ],
   [
    "/christmas-events/decatur-al",
    5,
-   13
+   10
   ],
   [
    "/christmas-events/decatur-ga",
    2,
-   47
+   41
   ],
   [
    "/christmas-events/decatur-il",
    0,
-   59
+   48
   ],
   [
    "/christmas-events/deer-park-tx",
    6,
-   41
+   29
   ],
   [
    "/christmas-events/deerfield-beach-fl",
    3,
-   46
+   31
   ],
   [
    "/christmas-events/deerwood-mn",
    1,
-   17
+   15
   ],
   [
    "/christmas-events/dekalb-il",
    3,
-   59
+   48
   ],
   [
    "/christmas-events/delafield-wi",
    2,
-   39
+   30
   ],
   [
    "/christmas-events/deland-fl",
    4,
-   24
+   17
   ],
   [
    "/christmas-events/delano-ca",
    4,
-   49
+   37
   ],
   [
    "/christmas-events/delano-mn",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/delaware-oh",
    0,
-   26
+   21
   ],
   [
    "/christmas-events/deltona-fl",
    3,
-   24
+   17
   ],
   [
    "/christmas-events/denison-tx",
    4,
-   91
+   70
   ],
   [
    "/christmas-events/denton-tx",
    5,
-   15
+   12
   ],
   [
    "/christmas-events/denver-co",
    29,
-   50
+   41
   ],
   [
    "/christmas-events/derby-ks",
    3,
-   33
+   27
   ],
   [
    "/christmas-events/des-moines-ia",
    19,
-   20
+   16
   ],
   [
    "/christmas-events/desoto-tx",
    4,
-   22
+   18
   ],
   [
    "/christmas-events/detroit-mi",
    25,
-   33
+   28
   ],
   [
    "/christmas-events/dinuba-ca",
    1,
-   50
+   42
+  ],
+  [
+   "/christmas-events/dippach-lu",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/dobele-lv",
+   1,
+   0
   ],
   [
    "/christmas-events/dothan-al",
    3,
-   24
+   22
   ],
   [
    "/christmas-events/douglas-az",
    3,
-   30
+   18
   ],
   [
    "/christmas-events/dover-de",
    8,
-   15
+   13
   ],
   [
    "/christmas-events/downers-grove-il",
    3,
-   53
+   42
   ],
   [
    "/christmas-events/draper-ut",
    0,
-   22
+   16
+  ],
+  [
+   "/christmas-events/dubai-ae",
+   20,
+   17
   ],
   [
    "/christmas-events/dublin-ca",
    2,
-   36
+   29
   ],
   [
    "/christmas-events/dublin-ga",
    2,
-   17
+   15
+  ],
+  [
+   "/christmas-events/dublin-ie",
+   119,
+   106
   ],
   [
    "/christmas-events/dublin-oh",
    1,
-   26
+   21
   ],
   [
    "/christmas-events/dubuque-ia",
    13,
-   21
+   18
+  ],
+  [
+   "/christmas-events/dudelange-lu",
+   5,
+   4
   ],
   [
    "/christmas-events/duluth-ga",
    7,
-   30
+   19
   ],
   [
    "/christmas-events/duluth-mn",
    4,
-   17
+   15
   ],
   [
    "/christmas-events/duncanville-tx",
    1,
-   22
+   18
   ],
   [
    "/christmas-events/dunedin-fl",
    3,
-   62
+   43
   ],
   [
    "/christmas-events/dunwoody-ga",
    3,
-   30
+   19
+  ],
+  [
+   "/christmas-events/durban-za",
+   6,
+   5
   ],
   [
    "/christmas-events/durham-nc",
    18,
-   25
+   17
   ],
   [
    "/christmas-events/eagan-mn",
    2,
-   17
+   10
   ],
   [
    "/christmas-events/eagle-river-ak",
    2,
-   26
+   23
   ],
   [
    "/christmas-events/easley-sc",
    2,
-   24
+   19
   ],
   [
    "/christmas-events/east-haven-ct",
    3,
-   20
+   19
   ],
   [
    "/christmas-events/east-peoria-il",
    3,
-   59
+   48
+  ],
+  [
+   "/christmas-events/east-singapore-sg",
+   11,
+   6
   ],
   [
    "/christmas-events/easton-pa",
@@ -1914,62 +2454,77 @@
   [
    "/christmas-events/eatonton-ga",
    2,
-   17
+   15
   ],
   [
    "/christmas-events/eau-claire-wi",
    13,
-   31
+   26
   ],
   [
    "/christmas-events/eden-prairie-mn",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/edgewater-fl",
    2,
-   21
+   15
   ],
   [
    "/christmas-events/edgewood-nm",
    2,
-   31
+   26
   ],
   [
    "/christmas-events/edina-mn",
    1,
-   17
+   10
+  ],
+  [
+   "/christmas-events/edinburgh-uk",
+   16,
+   15
   ],
   [
    "/christmas-events/edison-nj",
    0,
-   18
+   17
   ],
   [
    "/christmas-events/edisto-beach-sc",
    1,
-   41
+   32
   ],
   [
    "/christmas-events/edmond-ok",
    2,
-   28
+   23
   ],
   [
    "/christmas-events/edmonds-wa",
    5,
-   30
+   25
+  ],
+  [
+   "/christmas-events/edmonton-ab",
+   17,
+   16
   ],
   [
    "/christmas-events/edwardsville-il",
    3,
-   59
+   48
+  ],
+  [
+   "/christmas-events/eger-hu",
+   10,
+   8
   ],
   [
    "/christmas-events/el-dorado-hills-ca",
    3,
-   58
+   40
   ],
   [
    "/christmas-events/el-paso-tx",
@@ -1979,1607 +2534,2357 @@
   [
    "/christmas-events/el-reno-ok",
    1,
-   28
+   23
   ],
   [
    "/christmas-events/elgin-il",
    2,
-   21
+   16
   ],
   [
    "/christmas-events/elizabethtown-ky",
    4,
-   15
+   13
   ],
   [
    "/christmas-events/elk-grove-ca",
    2,
-   58
+   40
   ],
   [
    "/christmas-events/elk-river-mn",
    3,
-   19
+   15
   ],
   [
    "/christmas-events/elkhart-in",
    0,
-   17
+   9
   ],
   [
    "/christmas-events/ellenton-fl",
    2,
-   41
+   33
   ],
   [
    "/christmas-events/ellicott-city-md",
    2,
-   15
+   12
   ],
   [
    "/christmas-events/ellington-ct",
    0,
-   19
+   17
   ],
   [
    "/christmas-events/elmhurst-il",
    7,
-   53
+   42
   ],
   [
    "/christmas-events/elmira-ny",
    2,
-   37
+   32
   ],
   [
    "/christmas-events/elmont-ny",
    0,
-   32
+   29
   ],
   [
    "/christmas-events/emporia-ks",
    0,
-   16
+   14
   ],
   [
    "/christmas-events/endicott-ny",
    7,
-   37
+   32
   ],
   [
    "/christmas-events/englewood-co",
    3,
-   50
+   41
   ],
   [
    "/christmas-events/englewood-fl",
    0,
-   41
+   33
   ],
   [
    "/christmas-events/enid-ok",
    4,
-   16
+   12
   ],
   [
    "/christmas-events/enola-pa",
    0,
-   19
+   16
   ],
   [
    "/christmas-events/enterprise-al",
    0,
-   24
+   22
   ],
   [
    "/christmas-events/erie-co",
    0,
-   25
+   17
   ],
   [
    "/christmas-events/erie-pa",
    1,
-   30
+   28
+  ],
+  [
+   "/christmas-events/erpeldange-sur-sure-lu",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/esbjerg-dk",
+   16,
+   15
+  ],
+  [
+   "/christmas-events/esch-sur-alzette-lu",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/esch-sur-sure-lu",
+   1,
+   0
   ],
   [
    "/christmas-events/escondido-ca",
    7,
-   44
+   35
+  ],
+  [
+   "/christmas-events/eskilstuna-se",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/eskisehir-tr",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/espoo-fi",
+   21,
+   14
+  ],
+  [
+   "/christmas-events/esquimalt-bc",
+   4,
+   3
   ],
   [
    "/christmas-events/estes-park-co",
    9,
-   41
+   31
   ],
   [
    "/christmas-events/eugene-or",
    14,
-   25
+   18
   ],
   [
    "/christmas-events/eureka-ca",
    2,
-   49
+   37
   ],
   [
    "/christmas-events/evanston-il",
    5,
-   51
+   32
   ],
   [
    "/christmas-events/evansville-in",
    9,
-   8
+   7
   ],
   [
    "/christmas-events/everett-wa",
    4,
-   30
+   25
   ],
   [
    "/christmas-events/evergreen-co",
    2,
-   13
+   8
   ],
   [
    "/christmas-events/excelsior-springs-mo",
    4,
-   24
+   19
   ],
   [
    "/christmas-events/exeter-ca",
    1,
-   50
+   42
+  ],
+  [
+   "/christmas-events/exeter-uk",
+   25,
+   24
   ],
   [
    "/christmas-events/fair-oaks-ca",
    3,
-   58
+   40
   ],
   [
    "/christmas-events/fairbanks-ak",
    4,
-   28
+   23
   ],
   [
    "/christmas-events/fairborn-oh",
    1,
-   15
+   13
   ],
   [
    "/christmas-events/fairfax-va",
    5,
-   44
+   35
   ],
   [
    "/christmas-events/fairfield-ca",
    4,
-   52
+   38
   ],
   [
    "/christmas-events/fairfield-ct",
    3,
-   21
+   18
   ],
   [
    "/christmas-events/fairfield-oh",
    2,
-   35
+   31
   ],
   [
    "/christmas-events/fairview-tn",
    2,
-   46
+   34
   ],
   [
    "/christmas-events/fargo-nd",
    7,
-   10
+   8
   ],
   [
    "/christmas-events/faribault-mn",
    0,
-   17
+   15
   ],
   [
    "/christmas-events/farmington-mi",
    0,
-   40
+   28
   ],
   [
    "/christmas-events/farmington-mn",
    1,
-   17
+   10
   ],
   [
    "/christmas-events/farmington-nm",
    0,
-   16
+   13
   ],
   [
    "/christmas-events/farragut-tn",
    2,
-   18
+   13
   ],
   [
    "/christmas-events/fayetteville-ar",
    8,
-   18
+   13
   ],
   [
    "/christmas-events/fayetteville-nc",
    5,
-   40
+   31
   ],
   [
    "/christmas-events/fenton-mi",
    1,
-   33
+   27
   ],
   [
    "/christmas-events/findlay-oh",
    4,
-   13
+   10
   ],
   [
    "/christmas-events/firestone-co",
    1,
-   25
+   17
   ],
   [
    "/christmas-events/fishers-in",
    5,
-   18
+   15
   ],
   [
    "/christmas-events/fitchburg-wi",
    2,
-   24
+   19
   ],
   [
    "/christmas-events/flagstaff-az",
    4,
-   30
+   18
   ],
   [
    "/christmas-events/flint-mi",
    5,
-   33
+   27
   ],
   [
    "/christmas-events/florence-or",
    3,
-   14
+   12
   ],
   [
    "/christmas-events/florence-sc",
    1,
-   24
+   19
   ],
   [
    "/christmas-events/flower-mound-tx",
    2,
-   15
+   12
   ],
   [
    "/christmas-events/floyd-va",
    1,
-   43
+   36
   ],
   [
    "/christmas-events/foley-al",
    0,
-   19
+   14
   ],
   [
    "/christmas-events/folly-beach-sc",
    2,
-   41
+   32
   ],
   [
    "/christmas-events/folsom-ca",
    3,
-   58
+   40
   ],
   [
    "/christmas-events/fontana-ca",
    3,
-   32
+   23
   ],
   [
    "/christmas-events/forest-va",
    1,
-   43
+   36
   ],
   [
    "/christmas-events/forney-tx",
    2,
-   14
+   9
   ],
   [
    "/christmas-events/forsyth-ga",
    0,
-   17
+   15
   ],
   [
    "/christmas-events/fort-collins-co",
    13,
-   41
+   31
   ],
   [
    "/christmas-events/fort-lauderdale-fl",
    9,
-   46
+   31
   ],
   [
    "/christmas-events/fort-myers-fl",
    20,
-   32
+   24
   ],
   [
    "/christmas-events/fort-pierce-fl",
    5,
-   21
+   16
+  ],
+  [
+   "/christmas-events/fort-smith-ar",
+   13,
+   11
   ],
   [
    "/christmas-events/fort-walton-beach-fl",
    3,
-   17
+   10
   ],
   [
-   "/christmas-events/fort-wayne-in",
-   17,
-   18
+   "/christmas-events/fort-worth-tx",
+   16,
+   10
   ],
   [
    "/christmas-events/foster-city-ca",
    0,
-   48
+   33
   ],
   [
    "/christmas-events/fountain-co",
    3,
-   25
+   20
   ],
   [
    "/christmas-events/fountain-hills-az",
    1,
-   17
+   13
   ],
   [
    "/christmas-events/fowler-ca",
    2,
-   50
+   42
   ],
   [
    "/christmas-events/framingham-ma",
    3,
-   27
+   19
   ],
   [
    "/christmas-events/frankford-de",
    1,
-   15
+   13
   ],
   [
    "/christmas-events/frankfort-ky",
    6,
-   12
+   10
   ],
   [
    "/christmas-events/franklin-ga",
    0,
-   49
+   40
   ],
   [
    "/christmas-events/franklin-in",
    1,
-   59
+   49
   ],
   [
    "/christmas-events/franklin-tn",
    5,
-   46
+   34
   ],
   [
    "/christmas-events/franklin-va",
    5,
-   37
+   22
   ],
   [
    "/christmas-events/frederick-co",
    1,
-   25
+   17
   ],
   [
    "/christmas-events/frederick-md",
    6,
-   24
+   18
   ],
   [
    "/christmas-events/fredericksburg-va",
    2,
-   36
+   29
+  ],
+  [
+   "/christmas-events/fredericton-nb",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/frederiksberg-dk",
+   12,
+   11
   ],
   [
    "/christmas-events/freeport-il",
    2,
-   59
+   48
   ],
   [
    "/christmas-events/freeport-ny",
    1,
-   32
+   29
   ],
   [
    "/christmas-events/fremont-ne",
    1,
-   14
+   10
   ],
   [
    "/christmas-events/fresno-ca",
    14,
-   50
+   42
   ],
   [
    "/christmas-events/frisco-tx",
    7,
-   27
+   20
   ],
   [
    "/christmas-events/front-royal-va",
    1,
-   44
+   35
   ],
   [
    "/christmas-events/fruitland-park-fl",
    0,
-   19
+   13
   ],
   [
    "/christmas-events/fuquay-varina-nc",
    3,
-   28
+   19
   ],
   [
    "/christmas-events/gadsden-al",
    2,
-   13
+   10
   ],
   [
    "/christmas-events/gahanna-oh",
    1,
-   26
+   21
+  ],
+  [
+   "/christmas-events/gainesville-fl",
+   18,
+   11
   ],
   [
    "/christmas-events/gainesville-ga",
    6,
-   49
+   40
   ],
   [
    "/christmas-events/gaithersburg-md",
    4,
-   28
+   24
   ],
   [
    "/christmas-events/gallatin-tn",
    4,
-   46
+   34
   ],
   [
    "/christmas-events/galt-ca",
    1,
-   58
+   40
   ],
   [
    "/christmas-events/galveston-tx",
    6,
-   41
+   29
+  ],
+  [
+   "/christmas-events/galway-ie",
+   21,
+   20
   ],
   [
    "/christmas-events/garden-city-mi",
    1,
-   32
+   26
   ],
   [
    "/christmas-events/gardena-ca",
    1,
-   20
+   13
   ],
   [
    "/christmas-events/gardner-ma",
    0,
-   27
+   21
   ],
   [
    "/christmas-events/garfield-heights-oh",
    2,
-   40
+   33
   ],
   [
    "/christmas-events/garland-tx",
    4,
-   14
+   9
   ],
   [
    "/christmas-events/garner-nc",
    0,
-   28
+   19
   ],
   [
    "/christmas-events/gary-in",
    5,
-   37
+   29
   ],
   [
    "/christmas-events/gastonia-nc",
    4,
-   44
+   29
+  ],
+  [
+   "/christmas-events/gavle-se",
+   2,
+   1
   ],
   [
    "/christmas-events/geneva-il",
    5,
-   21
+   16
+  ],
+  [
+   "/christmas-events/gentofte-dk",
+   7,
+   2
   ],
   [
    "/christmas-events/georgetown-co",
    2,
-   13
+   8
   ],
   [
    "/christmas-events/georgetown-tx",
    9,
-   31
+   24
   ],
   [
    "/christmas-events/germantown-md",
    6,
-   28
+   24
   ],
   [
    "/christmas-events/germantown-tn",
    4,
-   33
+   22
   ],
   [
    "/christmas-events/gilbert-az",
    8,
-   29
+   23
   ],
   [
    "/christmas-events/gilroy-ca",
    3,
-   28
+   23
   ],
   [
    "/christmas-events/girdwood-ak",
    12,
-   26
+   23
+  ],
+  [
+   "/christmas-events/gladsaxe-dk",
+   7,
+   4
   ],
   [
    "/christmas-events/gladstone-mo",
    1,
-   24
+   19
+  ],
+  [
+   "/christmas-events/glasgow-uk",
+   30,
+   29
   ],
   [
    "/christmas-events/glastonbury-ct",
    2,
-   19
+   17
   ],
   [
    "/christmas-events/glen-burnie-md",
    2,
-   15
+   12
   ],
   [
    "/christmas-events/glen-ellyn-il",
    7,
-   53
+   42
   ],
   [
    "/christmas-events/glen-ridge-nj",
    1,
-   35
+   30
   ],
   [
    "/christmas-events/glendale-az",
    7,
-   22
+   15
   ],
   [
    "/christmas-events/glendale-ca",
    3,
-   13
+   10
   ],
   [
    "/christmas-events/glendale-heights-il",
    1,
-   53
+   42
   ],
   [
    "/christmas-events/glenview-il",
    3,
-   51
+   32
   ],
   [
    "/christmas-events/gloucester-ma",
    3,
-   21
+   14
+  ],
+  [
+   "/christmas-events/gold-coast-qld",
+   15,
+   11
   ],
   [
    "/christmas-events/gold-hill-or",
    1,
-   14
+   12
   ],
   [
    "/christmas-events/golden-co",
    5,
-   13
+   8
   ],
   [
    "/christmas-events/golden-valley-mn",
    2,
-   19
+   15
   ],
   [
    "/christmas-events/goodlettsville-tn",
    1,
-   46
+   34
   ],
   [
    "/christmas-events/goodyear-az",
    1,
-   22
+   15
   ],
   [
    "/christmas-events/goose-creek-sc",
    1,
-   41
+   32
   ],
   [
    "/christmas-events/goshen-in",
    1,
-   17
+   9
   ],
   [
    "/christmas-events/graham-nc",
    4,
-   39
+   26
   ],
   [
    "/christmas-events/grand-forks-nd",
    1,
-   10
+   8
   ],
   [
    "/christmas-events/grand-island-ne",
    0,
-   14
+   10
   ],
   [
    "/christmas-events/grand-junction-co",
    1,
-   23
+   15
   ],
   [
    "/christmas-events/grand-prairie-tx",
    6,
-   26
+   23
   ],
   [
    "/christmas-events/grand-rapids-mi",
    27,
-   35
+   33
   ],
   [
    "/christmas-events/granite-falls-nc",
    2,
-   40
+   31
   ],
   [
    "/christmas-events/granville-oh",
    1,
-   21
+   18
   ],
   [
    "/christmas-events/grapevine-tx",
    4,
-   26
+   23
   ],
   [
    "/christmas-events/grass-valley-ca",
    2,
-   58
+   40
   ],
   [
    "/christmas-events/great-falls-mt",
    7,
-   30
+   20
   ],
   [
    "/christmas-events/greater-upper-marlboro-md",
    2,
-   28
+   24
   ],
   [
    "/christmas-events/greeley-co",
    7,
-   41
+   31
   ],
   [
    "/christmas-events/green-bay-wi",
    13,
-   20
+   16
   ],
   [
    "/christmas-events/green-cove-springs-fl",
    5,
-   50
+   39
   ],
   [
    "/christmas-events/green-oh",
    0,
-   36
+   32
   ],
   [
    "/christmas-events/green-valley-az",
    1,
-   34
+   25
   ],
   [
    "/christmas-events/greenacres-city-fl",
    1,
-   47
+   43
   ],
   [
    "/christmas-events/greenfield-in",
    6,
-   59
+   49
   ],
   [
    "/christmas-events/greenfield-wi",
    2,
-   39
+   30
   ],
   [
    "/christmas-events/greensboro-nc",
    16,
-   39
+   26
   ],
   [
    "/christmas-events/greensburg-in",
    2,
-   37
+   29
   ],
   [
    "/christmas-events/greenville-sc",
    0,
-   24
+   19
   ],
   [
    "/christmas-events/greenwood-de",
    3,
-   15
+   13
   ],
   [
    "/christmas-events/greenwood-in",
    4,
-   59
+   49
+  ],
+  [
+   "/christmas-events/grevenmacher-lu",
+   2,
+   1
   ],
   [
    "/christmas-events/grosse-pointe-farms-mi",
    2,
-   32
+   26
   ],
   [
    "/christmas-events/grosse-pointe-mi",
    4,
-   32
+   26
   ],
   [
    "/christmas-events/grove-city-oh",
    0,
-   26
+   21
   ],
   [
    "/christmas-events/gulfport-ms",
    3,
-   28
+   24
   ],
   [
    "/christmas-events/gurnee-il",
    4,
-   36
+   27
+  ],
+  [
+   "/christmas-events/gyor-hu",
+   12,
+   10
   ],
   [
    "/christmas-events/hagerstown-md",
    2,
-   24
+   18
   ],
   [
    "/christmas-events/haines-city-fl",
    1,
-   19
+   13
+  ],
+  [
+   "/christmas-events/halifax-ns",
+   11,
+   10
   ],
   [
    "/christmas-events/haltom-city-tx",
    0,
-   26
+   23
+  ],
+  [
+   "/christmas-events/hameenlinna-fi",
+   10,
+   8
   ],
   [
    "/christmas-events/hamilton-oh",
    8,
-   35
+   31
+  ],
+  [
+   "/christmas-events/hamilton-on",
+   6,
+   5
   ],
   [
    "/christmas-events/hammond-wi",
    0,
-   31
+   26
   ],
   [
    "/christmas-events/hampton-ga",
    2,
-   49
+   40
   ],
   [
    "/christmas-events/hampton-va",
    6,
-   37
+   22
   ],
   [
    "/christmas-events/hanahan-sc",
    2,
-   41
+   32
   ],
   [
    "/christmas-events/hanford-ca",
    4,
-   50
+   42
+  ],
+  [
+   "/christmas-events/haninge-se",
+   1,
+   0
   ],
   [
    "/christmas-events/hannibal-mo",
    1,
-   36
+   31
   ],
   [
    "/christmas-events/hanover-pa",
    1,
-   19
+   16
   ],
   [
    "/christmas-events/harker-heights-tx",
    3,
-   28
+   20
   ],
   [
    "/christmas-events/harlingen-tx",
    1,
-   91
+   70
   ],
   [
    "/christmas-events/harrington-de",
    2,
-   15
+   13
   ],
   [
    "/christmas-events/harrisburg-pa",
    15,
-   19
+   16
   ],
   [
    "/christmas-events/harrisonburg-va",
    1,
-   36
+   29
   ],
   [
    "/christmas-events/hartford-ct",
    16,
-   19
+   17
   ],
   [
    "/christmas-events/hartland-mi",
    2,
-   33
+   27
   ],
   [
    "/christmas-events/hartland-wi",
    0,
-   39
+   30
   ],
   [
    "/christmas-events/hasbrouck-heights-nj",
    1,
-   35
+   30
   ],
   [
    "/christmas-events/haslet-tx",
    1,
-   16
+   10
   ],
   [
    "/christmas-events/hastings-mn",
    1,
-   17
+   10
+  ],
+  [
+   "/christmas-events/haugesund-no",
+   2,
+   1
   ],
   [
    "/christmas-events/haughton-la",
    5,
-   34
+   28
   ],
   [
    "/christmas-events/havelock-nc",
    1,
-   40
+   31
   ],
   [
    "/christmas-events/haverhill-ma",
    1,
-   22
+   19
   ],
   [
    "/christmas-events/havre-de-grace-md",
    2,
-   24
+   18
   ],
   [
    "/christmas-events/hawkinsville-ga",
    1,
-   17
+   15
   ],
   [
    "/christmas-events/hawthorne-nj",
    2,
-   35
+   30
   ],
   [
    "/christmas-events/hays-ks",
    0,
-   16
+   14
   ],
   [
    "/christmas-events/hayward-ca",
    2,
-   35
+   23
   ],
   [
    "/christmas-events/hebron-ky",
    1,
-   35
+   31
   ],
   [
    "/christmas-events/helena-mt",
    2,
-   30
+   20
   ],
   [
    "/christmas-events/helotes-tx",
    2,
-   45
+   32
+  ],
+  [
+   "/christmas-events/helsingborg-se",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/helsinki-fi",
+   42,
+   37
   ],
   [
    "/christmas-events/hemet-ca",
    2,
-   34
+   26
   ],
   [
    "/christmas-events/henderson-ky",
    0,
-   15
+   13
   ],
   [
    "/christmas-events/henderson-nv",
    11,
-   33
+   31
   ],
   [
    "/christmas-events/hendersonville-tn",
    2,
-   46
+   34
   ],
   [
    "/christmas-events/henrietta-ny",
    1,
-   37
+   32
   ],
   [
    "/christmas-events/hermosa-beach-ca",
    5,
-   20
+   13
   ],
   [
    "/christmas-events/hernando-ms",
    1,
-   28
+   24
   ],
   [
    "/christmas-events/herndon-va",
    2,
-   44
+   35
+  ],
+  [
+   "/christmas-events/herning-dk",
+   5,
+   4
   ],
   [
    "/christmas-events/herriman-ut",
    1,
-   22
+   16
+  ],
+  [
+   "/christmas-events/hervey-bay-qld",
+   1,
+   0
   ],
   [
    "/christmas-events/hesperia-ca",
    1,
-   32
+   23
   ],
   [
    "/christmas-events/hewitt-tx",
    2,
-   28
+   20
   ],
   [
    "/christmas-events/hewlett-ny",
    2,
-   32
+   29
   ],
   [
    "/christmas-events/hialeah-fl",
    2,
-   78
+   63
   ],
   [
    "/christmas-events/hickory-nc",
    0,
-   40
+   31
   ],
   [
    "/christmas-events/high-point-nc",
    7,
-   39
+   26
+  ],
+  [
+   "/christmas-events/high-river-ab",
+   2,
+   1
   ],
   [
    "/christmas-events/highland-village-tx",
    3,
-   15
+   12
   ],
   [
    "/christmas-events/highlands-ranch-co",
    3,
-   21
+   15
   ],
   [
    "/christmas-events/hilliard-oh",
    2,
-   26
+   21
   ],
   [
    "/christmas-events/hillsborough-nc",
    3,
-   25
+   17
   ],
   [
    "/christmas-events/hilton-head-island-sc",
    2,
-   24
+   19
   ],
   [
    "/christmas-events/hingham-ma",
    3,
-   17
+   13
   ],
   [
    "/christmas-events/hiram-ga",
    4,
-   16
+   11
   ],
   [
    "/christmas-events/holland-mi",
    2,
-   35
+   33
   ],
   [
    "/christmas-events/hollister-ca",
    1,
-   28
+   23
   ],
   [
    "/christmas-events/holly-mi",
    2,
-   40
+   28
   ],
   [
    "/christmas-events/holly-springs-nc",
    4,
-   28
+   19
   ],
   [
    "/christmas-events/holmes-beach-fl",
    5,
-   41
+   33
   ],
   [
    "/christmas-events/homestead-fl",
    4,
-   78
+   63
   ],
   [
    "/christmas-events/homewood-al",
    1,
-   19
+   11
   ],
   [
    "/christmas-events/honolulu-hi",
    15,
-   34
+   28
   ],
   [
    "/christmas-events/hooksett-nh",
    3,
-   18
+   16
   ],
   [
    "/christmas-events/hope-mills-nc",
    1,
-   40
+   31
   ],
   [
    "/christmas-events/hopkinsville-ky",
    2,
-   15
+   13
   ],
   [
    "/christmas-events/horn-lake-ms",
    0,
-   28
+   24
+  ],
+  [
+   "/christmas-events/horsens-dk",
+   17,
+   15
   ],
   [
    "/christmas-events/hot-springs-ar",
    4,
-   26
+   20
   ],
   [
    "/christmas-events/houma-la",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/houston-tx",
    36,
-   39
+   30
   ],
   [
    "/christmas-events/howard-wi",
    1,
-   20
+   16
   ],
   [
    "/christmas-events/howell-mi",
    4,
-   33
+   27
+  ],
+  [
+   "/christmas-events/hradec-kralove-cz",
+   6,
+   5
   ],
   [
    "/christmas-events/hudson-nh",
    2,
-   18
+   16
   ],
   [
    "/christmas-events/hudson-oh",
    1,
-   36
+   32
   ],
   [
    "/christmas-events/hudson-wi",
    2,
-   31
+   26
   ],
   [
    "/christmas-events/huntington-beach-ca",
    4,
-   65
+   54
   ],
   [
    "/christmas-events/huntington-wv",
    1,
-   12
+   8
   ],
   [
    "/christmas-events/huntley-il",
    2,
-   21
+   16
   ],
   [
    "/christmas-events/huntsville-al",
    9,
-   13
+   10
   ],
   [
    "/christmas-events/huntsville-tx",
    1,
-   91
+   70
   ],
   [
    "/christmas-events/hutchinson-ks",
    3,
-   33
+   27
   ],
   [
    "/christmas-events/hutto-tx",
    4,
-   31
+   24
+  ],
+  [
+   "/christmas-events/hvidovre-dk",
+   5,
+   4
   ],
   [
    "/christmas-events/hyattsville-md",
    4,
-   28
+   24
+  ],
+  [
+   "/christmas-events/hyvinkaa-fi",
+   6,
+   4
   ],
   [
    "/christmas-events/idaho-falls-id",
    2,
-   18
+   12
   ],
   [
    "/christmas-events/independence-mo",
    4,
-   24
+   19
   ],
   [
    "/christmas-events/indian-trail-nc",
    1,
-   44
+   29
   ],
   [
    "/christmas-events/indianapolis-in",
    22,
-   59
+   49
   ],
   [
    "/christmas-events/indio-ca",
    5,
-   49
+   37
   ],
   [
    "/christmas-events/inver-grove-heights-mn",
    1,
-   17
+   10
   ],
   [
    "/christmas-events/inverness-fl",
    2,
-   22
+   17
   ],
   [
    "/christmas-events/iowa-city-ia",
    4,
-   12
+   11
   ],
   [
    "/christmas-events/irvine-ca",
    9,
-   65
+   54
   ],
   [
    "/christmas-events/isle-of-palms-sc",
    3,
-   41
+   32
   ],
   [
    "/christmas-events/issaquah-wa",
    3,
-   35
+   32
   ],
   [
    "/christmas-events/ithaca-ny",
    1,
-   37
+   32
+  ],
+  [
+   "/christmas-events/ivanovo-ru",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/izhevsk-ru",
+   3,
+   2
   ],
   [
    "/christmas-events/jackson-ms",
    4,
-   28
+   24
   ],
   [
    "/christmas-events/jackson-nh",
    3,
-   18
+   16
   ],
   [
    "/christmas-events/jacksonville-fl",
    23,
-   50
+   39
   ],
   [
    "/christmas-events/jacksonville-nc",
    1,
-   40
+   31
   ],
   [
    "/christmas-events/jamestown-ny",
    0,
-   37
+   32
   ],
   [
    "/christmas-events/janesville-wi",
    5,
-   16
+   13
+  ],
+  [
+   "/christmas-events/jarfalla-se",
+   3,
+   2
   ],
   [
    "/christmas-events/jefferson-city-mo",
    2,
-   36
+   31
   ],
   [
    "/christmas-events/jeffersontown-ky",
    2,
-   43
+   37
   ],
   [
    "/christmas-events/jeffersonville-in",
    2,
-   14
+   10
   ],
   [
    "/christmas-events/jersey-city-nj",
    7,
-   35
+   30
+  ],
+  [
+   "/christmas-events/jinju-kr",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/joensuu-fi",
+   6,
+   5
   ],
   [
    "/christmas-events/johns-creek-ga",
    1,
-   30
+   19
   ],
   [
    "/christmas-events/johnson-city-tn",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/johnston-ia",
    1,
-   20
+   16
   ],
   [
    "/christmas-events/johnstown-co",
    2,
-   41
+   31
   ],
   [
    "/christmas-events/joliet-il",
    10,
-   43
+   34
   ],
   [
    "/christmas-events/jonesboro-ar",
    11,
-   26
+   20
+  ],
+  [
+   "/christmas-events/jonkoping-se",
+   5,
+   2
   ],
   [
    "/christmas-events/joplin-mo",
    5,
-   36
+   31
   ],
   [
    "/christmas-events/juneau-ak",
    2,
-   28
+   23
   ],
   [
    "/christmas-events/jupiter-fl",
    2,
-   47
+   43
   ],
   [
    "/christmas-events/jurupa-valley-ca",
    3,
-   34
+   26
+  ],
+  [
+   "/christmas-events/jyvaskyla-fi",
+   11,
+   10
+  ],
+  [
+   "/christmas-events/kajaani-fi",
+   4,
+   3
   ],
   [
    "/christmas-events/kalamazoo-mi",
    6,
-   33
+   27
   ],
   [
    "/christmas-events/kalispell-mt",
    1,
-   30
+   20
+  ],
+  [
+   "/christmas-events/kangasala-fi",
+   10,
+   7
   ],
   [
    "/christmas-events/kankakee-il",
    6,
-   59
+   48
   ],
   [
    "/christmas-events/kannapolis-nc",
    5,
-   21
+   17
   ],
   [
    "/christmas-events/kansas-city-ks",
    7,
-   31
+   24
   ],
   [
    "/christmas-events/kansas-city-mo",
    30,
-   35
+   29
+  ],
+  [
+   "/christmas-events/karachi-pk",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/karlskrona-se",
+   4,
+   3
   ],
   [
    "/christmas-events/kearney-ne",
    3,
-   14
+   10
+  ],
+  [
+   "/christmas-events/kecskemet-hu",
+   8,
+   7
   ],
   [
    "/christmas-events/keizer-or",
    5,
-   40
+   31
   ],
   [
    "/christmas-events/keller-tx",
    1,
-   26
+   23
+  ],
+  [
+   "/christmas-events/kemerovo-ru",
+   2,
+   1
   ],
   [
    "/christmas-events/kenai-ak",
    1,
-   28
+   23
   ],
   [
    "/christmas-events/kenner-la",
    3,
-   42
+   33
   ],
   [
    "/christmas-events/kennesaw-ga",
    3,
-   16
+   11
   ],
   [
    "/christmas-events/kennett-square-pa",
    5,
-   46
+   39
   ],
   [
    "/christmas-events/kennewick-wa",
    1,
-   24
+   22
   ],
   [
    "/christmas-events/kenosha-wi",
    4,
-   31
+   26
   ],
   [
    "/christmas-events/kent-wa",
    5,
-   18
+   12
+  ],
+  [
+   "/christmas-events/kerava-fi",
+   10,
+   6
   ],
   [
    "/christmas-events/kernersville-nc",
    4,
-   27
+   21
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-alkmaar",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-almere",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-amersfoort",
+   7,
+   4
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-antwerpen",
+   28,
+   22
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-apeldoorn",
+   14,
+   13
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-arnhem",
+   15,
+   14
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-breda",
+   12,
+   11
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-brugge",
+   31,
+   29
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-delft",
+   13,
+   11
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-den-bosch",
+   11,
+   10
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-den-haag",
+   8,
+   6
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-deventer",
+   12,
+   10
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-dordrecht",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-ede",
+   15,
+   12
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-eindhoven",
+   15,
+   14
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-enschede",
+   13,
+   10
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-gent",
+   16,
+   14
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-helmond",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-hilversum",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-leeuwarden",
+   9,
+   7
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-leiden",
+   14,
+   12
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-lelystad",
+   6,
+   4
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-leuven",
+   18,
+   15
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-oss",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-rotterdam",
+   19,
+   15
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-schiedam",
+   12,
+   6
   ],
   [
    "/christmas-events/kettering-oh",
    2,
-   15
+   13
   ],
   [
    "/christmas-events/keystone-heights-fl",
    2,
-   50
+   39
+  ],
+  [
+   "/christmas-events/khrit-mat-chiang-mai-th",
+   4,
+   3
   ],
   [
    "/christmas-events/kiawah-island-sc",
    0,
-   41
+   32
   ],
   [
    "/christmas-events/killeen-tx",
    5,
-   28
+   20
   ],
   [
    "/christmas-events/king-of-prussia-pa",
    2,
-   46
+   39
   ],
   [
    "/christmas-events/kingman-az",
    1,
-   30
+   18
   ],
   [
    "/christmas-events/kingsburg-ca",
    0,
-   50
+   42
   ],
   [
    "/christmas-events/kingsport-tn",
    0,
-   17
+   14
+  ],
+  [
+   "/christmas-events/kingsville-on",
+   3,
+   2
   ],
   [
    "/christmas-events/kingsville-tx",
    0,
-   91
+   70
   ],
   [
    "/christmas-events/kissimmee-fl",
    14,
-   64
+   51
+  ],
+  [
+   "/christmas-events/kitchener-waterloo-on",
+   20,
+   18
   ],
   [
    "/christmas-events/kittery-me",
    2,
-   10
+   9
+  ],
+  [
+   "/christmas-events/kladno-cz",
+   2,
+   1
   ],
   [
    "/christmas-events/knightdale-nc",
    1,
-   28
+   19
   ],
   [
    "/christmas-events/knoxville-tn",
    16,
-   18
+   13
   ],
   [
    "/christmas-events/kodiak-ak",
    2,
-   28
+   23
+  ],
+  [
+   "/christmas-events/kodomo-christmas-akashi",
+   11,
+   10
+  ],
+  [
+   "/christmas-events/kodomo-christmas-akita",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-anjo",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/kodomo-christmas-chiba",
+   21,
+   20
+  ],
+  [
+   "/christmas-events/kodomo-christmas-chigasaki",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-fuchu",
+   9,
+   6
+  ],
+  [
+   "/christmas-events/kodomo-christmas-fujisawa",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/kodomo-christmas-fukui",
+   5,
+   3
+  ],
+  [
+   "/christmas-events/kodomo-christmas-fukushima",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/kodomo-christmas-funabashi",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/kodomo-christmas-hachioji",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/kodomo-christmas-hamamatsu",
+   16,
+   14
+  ],
+  [
+   "/christmas-events/kodomo-christmas-higashiomi",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/kodomo-christmas-hino",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/kodomo-christmas-hirakata",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/kodomo-christmas-hiratsuka",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/kodomo-christmas-hiroshima",
+   13,
+   10
+  ],
+  [
+   "/christmas-events/kodomo-christmas-hitachinaka",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/kodomo-christmas-ichinoseki",
+   5,
+   2
+  ],
+  [
+   "/christmas-events/kodomo-christmas-iruma",
+   9,
+   7
+  ],
+  [
+   "/christmas-events/kodomo-christmas-ise",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/kodomo-christmas-isesaki",
+   11,
+   8
+  ],
+  [
+   "/christmas-events/kodomo-christmas-itami",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/kodomo-christmas-iwakuni",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/kodomo-christmas-joetsu",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/kodomo-christmas-kakogawa",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/kodomo-christmas-kamakura",
+   12,
+   11
+  ],
+  [
+   "/christmas-events/kodomo-christmas-kashiwa",
+   11,
+   10
+  ],
+  [
+   "/christmas-events/kodomo-christmas-kitakyushu",
+   15,
+   13
+  ],
+  [
+   "/christmas-events/kodomo-christmas-koshigaya",
+   4,
+   2
+  ],
+  [
+   "/christmas-events/kodomo-christmas-kurashiki",
+   19,
+   17
+  ],
+  [
+   "/christmas-events/kodomo-christmas-kusatsu",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-machida",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/kodomo-christmas-matsumoto",
+   6,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-musashino",
+   13,
+   12
+  ],
+  [
+   "/christmas-events/kodomo-christmas-nagaoka",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/kodomo-christmas-nagoya",
+   23,
+   22
+  ],
+  [
+   "/christmas-events/kodomo-christmas-niiza",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/kodomo-christmas-nishinomiya",
+   10,
+   8
+  ],
+  [
+   "/christmas-events/kodomo-christmas-nishitokyo",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-nobeoka",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-noda",
+   14,
+   13
+  ],
+  [
+   "/christmas-events/kodomo-christmas-oita",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/kodomo-christmas-okayama",
+   12,
+   11
+  ],
+  [
+   "/christmas-events/kodomo-christmas-okazaki",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/kodomo-christmas-osaki",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/kodomo-christmas-ota",
+   12,
+   10
+  ],
+  [
+   "/christmas-events/kodomo-christmas-oyama",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/kodomo-christmas-saga",
+   11,
+   9
+  ],
+  [
+   "/christmas-events/kodomo-christmas-saitama",
+   13,
+   12
+  ],
+  [
+   "/christmas-events/kodomo-christmas-sakai",
+   14,
+   13
+  ],
+  [
+   "/christmas-events/kodomo-christmas-shunan",
+   6,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-takamatsu",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-takarazuka",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/kodomo-christmas-takasaki",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/kodomo-christmas-tokorozawa",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/kodomo-christmas-tokyo",
+   60,
+   59
+  ],
+  [
+   "/christmas-events/kodomo-christmas-toyonaka",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/kodomo-christmas-tsu",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/kodomo-christmas-ube",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/kodomo-christmas-uji",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-urayasu",
+   6,
+   4
+  ],
+  [
+   "/christmas-events/kodomo-christmas-utsunomiya",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/kodomo-christmas-wakayama",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/kokkola-fi",
+   2,
+   1
   ],
   [
    "/christmas-events/kokomo-in",
    4,
-   37
+   29
+  ],
+  [
+   "/christmas-events/komotini-gr",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/kopavogur-is",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kotka-fi",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/kranj-si",
+   7,
+   5
   ],
   [
    "/christmas-events/kuna-id",
    0,
-   17
+   15
+  ],
+  [
+   "/christmas-events/kungalv-se",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/kuopio-fi",
+   14,
+   11
   ],
   [
    "/christmas-events/kyle-tx",
    5,
-   45
+   32
   ],
   [
    "/christmas-events/la-crosse-wi",
    2,
-   31
+   26
   ],
   [
    "/christmas-events/la-grange-il",
    1,
-   53
+   42
   ],
   [
    "/christmas-events/la-grange-ky",
    3,
-   43
+   37
   ],
   [
    "/christmas-events/la-mesa-ca",
    3,
-   31
+   25
   ],
   [
    "/christmas-events/la-mirada-ca",
    1,
-   20
+   13
   ],
   [
    "/christmas-events/la-porte-tx",
    2,
-   41
+   29
   ],
   [
    "/christmas-events/la-puente-ca",
    0,
-   13
+   10
   ],
   [
    "/christmas-events/la-vergne-tn",
    0,
-   46
+   34
   ],
   [
    "/christmas-events/la-verne-ca",
    2,
-   13
+   10
   ],
   [
    "/christmas-events/la-vista-ne",
@@ -3589,877 +4894,1002 @@
   [
    "/christmas-events/lacey-wa",
    1,
-   37
+   32
   ],
   [
    "/christmas-events/ladera-ranch-ca",
    0,
-   65
+   54
   ],
   [
    "/christmas-events/lady-lake-fl",
    1,
-   19
+   13
   ],
   [
    "/christmas-events/lafayette-co",
    1,
-   25
+   17
   ],
   [
    "/christmas-events/lafayette-in",
    8,
-   37
+   29
   ],
   [
    "/christmas-events/lafayette-la",
    10,
-   17
+   14
   ],
   [
    "/christmas-events/laguna-beach-ca",
    3,
-   65
+   54
   ],
   [
    "/christmas-events/laguna-hills-ca",
    2,
-   65
+   54
   ],
   [
    "/christmas-events/laguna-niguel-ca",
    1,
-   65
+   54
+  ],
+  [
+   "/christmas-events/lahti-fi",
+   6,
+   5
   ],
   [
    "/christmas-events/lake-charles-la",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/lake-elsinore-ca",
    2,
-   34
+   26
   ],
   [
    "/christmas-events/lake-forest-ca",
    4,
-   65
+   54
   ],
   [
    "/christmas-events/lake-havasu-city-az",
    2,
-   30
+   18
   ],
   [
    "/christmas-events/lake-mary-fl",
    2,
-   24
+   17
   ],
   [
    "/christmas-events/lake-wales-fl",
    3,
-   19
+   13
   ],
   [
    "/christmas-events/lake-zurich-il",
    1,
-   39
+   31
   ],
   [
    "/christmas-events/lakeland-fl",
    9,
-   19
+   13
   ],
   [
    "/christmas-events/lakeville-mn",
    1,
-   17
+   10
   ],
   [
    "/christmas-events/lakeway-tx",
    2,
-   31
+   24
   ],
   [
    "/christmas-events/lakewood-ca",
    3,
-   20
+   13
   ],
   [
    "/christmas-events/lakewood-co",
    5,
-   50
+   41
   ],
   [
    "/christmas-events/lakewood-wa",
    1,
-   29
+   26
+  ],
+  [
+   "/christmas-events/lamia-gr",
+   1,
+   0
   ],
   [
    "/christmas-events/lampasas-tx",
    1,
-   28
+   20
   ],
   [
    "/christmas-events/lancaster-ca",
    6,
-   49
+   37
   ],
   [
    "/christmas-events/lancaster-oh",
    2,
-   21
+   18
   ],
   [
    "/christmas-events/lancaster-pa",
    22,
-   29
+   26
   ],
   [
    "/christmas-events/lancaster-tx",
    4,
-   22
+   18
   ],
   [
    "/christmas-events/lansdale-pa",
    2,
-   46
+   39
+  ],
+  [
+   "/christmas-events/lansing-mi",
+   17,
+   15
+  ],
+  [
+   "/christmas-events/lappeenranta-fi",
+   10,
+   8
   ],
   [
    "/christmas-events/laramie-wy",
    2,
-   25
+   20
   ],
   [
    "/christmas-events/laredo-tx",
    2,
-   91
+   70
   ],
   [
    "/christmas-events/las-cruces-nm",
    3,
-   16
+   13
   ],
   [
    "/christmas-events/las-vegas-nv",
    20,
-   33
+   31
   ],
   [
    "/christmas-events/lathrop-ca",
    1,
-   23
+   17
   ],
   [
    "/christmas-events/latrobe-pa",
    2,
-   30
+   28
   ],
   [
    "/christmas-events/laurel-md",
    1,
-   28
+   24
   ],
   [
    "/christmas-events/laurel-ms",
    1,
-   28
+   24
   ],
   [
    "/christmas-events/lawrence-in",
    1,
-   59
+   49
   ],
   [
    "/christmas-events/lawrence-ks",
    1,
-   13
+   11
   ],
   [
    "/christmas-events/lawrence-ma",
    0,
-   22
+   19
   ],
   [
    "/christmas-events/lawrenceville-ga",
    1,
-   30
+   19
   ],
   [
    "/christmas-events/lawton-ok",
    3,
-   16
+   12
   ],
   [
    "/christmas-events/league-city-tx",
    4,
-   41
+   29
   ],
   [
    "/christmas-events/leavenworth-ks",
    1,
-   31
+   24
   ],
   [
    "/christmas-events/leavenworth-wa",
    11,
-   24
+   22
   ],
   [
    "/christmas-events/leawood-ks",
    3,
-   31
+   24
   ],
   [
    "/christmas-events/lebanon-in",
    2,
-   59
+   49
   ],
   [
    "/christmas-events/lebanon-oh",
    1,
-   35
+   31
   ],
   [
    "/christmas-events/lebanon-or",
    3,
-   40
+   31
   ],
   [
    "/christmas-events/lebanon-tn",
    3,
-   46
+   34
   ],
   [
    "/christmas-events/lee-nh",
    0,
-   18
+   16
   ],
   [
    "/christmas-events/lees-summit-mo",
    9,
-   24
+   19
   ],
   [
    "/christmas-events/leesburg-va",
    3,
-   44
+   35
+  ],
+  [
+   "/christmas-events/leicester-uk",
+   14,
+   13
   ],
   [
    "/christmas-events/leland-nc",
    2,
-   40
+   31
   ],
   [
    "/christmas-events/lemont-il",
    3,
-   43
+   34
   ],
   [
    "/christmas-events/lenexa-ks",
    4,
-   31
+   24
   ],
   [
    "/christmas-events/lenoir-nc",
    4,
-   40
+   31
   ],
   [
    "/christmas-events/lexington-ky",
    7,
-   12
+   10
   ],
   [
    "/christmas-events/lexington-ma",
    2,
-   27
+   19
   ],
   [
    "/christmas-events/lexington-sc",
    0,
-   11
+   9
   ],
   [
    "/christmas-events/liberty-mo",
    3,
-   24
+   19
+  ],
+  [
+   "/christmas-events/lidingo-se",
+   1,
+   0
   ],
   [
    "/christmas-events/lilburn-ga",
    3,
+   19
+  ],
+  [
+   "/christmas-events/lillestrom-no",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/limerick-ie",
+   32,
    30
   ],
   [
    "/christmas-events/lincoln-ca",
    1,
-   58
+   40
+  ],
+  [
+   "/christmas-events/lincoln-ne",
+   14,
+   11
   ],
   [
    "/christmas-events/lino-lakes-mn",
    0,
-   30
+   25
   ],
   [
    "/christmas-events/litchfield-park-az",
    3,
-   22
+   15
   ],
   [
    "/christmas-events/little-elm-tx",
    2,
-   15
-  ],
-  [
-   "/christmas-events/little-rock-ar",
-   15,
-   20
+   12
   ],
   [
    "/christmas-events/littleton-co",
    11,
-   21
+   15
   ],
   [
    "/christmas-events/livermore-ca",
    9,
-   36
+   29
   ],
   [
    "/christmas-events/livonia-mi",
    3,
-   32
+   26
   ],
   [
    "/christmas-events/lock-haven-pa",
    2,
-   30
+   28
   ],
   [
    "/christmas-events/lockport-il",
    3,
-   43
+   34
   ],
   [
    "/christmas-events/lockport-ny",
    1,
-   15
+   11
   ],
   [
    "/christmas-events/lodi-ca",
    1,
-   23
+   17
+  ],
+  [
+   "/christmas-events/lodz-pl",
+   3,
+   2
   ],
   [
    "/christmas-events/logan-ut",
    3,
-   22
+   16
+  ],
+  [
+   "/christmas-events/lohja-fi",
+   6,
+   5
   ],
   [
    "/christmas-events/lomita-ca",
    3,
-   20
+   13
+  ],
+  [
+   "/christmas-events/london-on",
+   17,
+   14
+  ],
+  [
+   "/christmas-events/london-uk",
+   63,
+   61
   ],
   [
    "/christmas-events/lone-tree-co",
    5,
-   21
+   15
   ],
   [
    "/christmas-events/long-beach-ca",
    4,
-   20
+   13
   ],
   [
    "/christmas-events/long-beach-ny",
    1,
-   32
+   29
   ],
   [
    "/christmas-events/long-branch-nj",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/longmont-co",
    10,
-   25
+   17
   ],
   [
    "/christmas-events/longview-tx",
    1,
-   91
+   70
   ],
   [
    "/christmas-events/longview-wa",
    1,
-   37
+   32
   ],
   [
    "/christmas-events/lorain-oh",
    4,
-   40
+   33
+  ],
+  [
+   "/christmas-events/lorentzweiler-lu",
+   1,
+   0
   ],
   [
    "/christmas-events/los-alamos-nm",
    3,
-   16
+   13
   ],
   [
    "/christmas-events/los-altos-ca",
    2,
-   48
+   33
   ],
   [
    "/christmas-events/los-angeles-ca",
    53,
-   55
+   42
   ],
   [
    "/christmas-events/los-banos-ca",
    1,
-   50
+   42
   ],
   [
    "/christmas-events/los-gatos-ca",
    0,
-   48
+   33
   ],
   [
    "/christmas-events/los-lunas-nm",
    0,
-   31
+   26
   ],
   [
    "/christmas-events/louisville-co",
    4,
-   25
+   17
   ],
   [
    "/christmas-events/louisville-ky",
    26,
-   43
+   37
   ],
   [
    "/christmas-events/loveland-co",
    7,
-   41
+   31
   ],
   [
    "/christmas-events/lowell-ma",
    7,
-   22
+   19
   ],
   [
    "/christmas-events/lubbock-tx",
    1,
-   91
+   70
   ],
   [
    "/christmas-events/lufkin-tx",
    2,
-   91
+   70
+  ],
+  [
+   "/christmas-events/lulea-se",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/lusaka-zm",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/luton-uk",
+   13,
+   11
+  ],
+  [
+   "/christmas-events/luxembourg-city-lu",
+   37,
+   34
   ],
   [
    "/christmas-events/lynchburg-va",
    2,
-   43
+   36
   ],
   [
    "/christmas-events/lyndhurst-nj",
    0,
-   35
+   30
+  ],
+  [
+   "/christmas-events/lyngby-taarbaek-dk",
+   12,
+   11
   ],
   [
    "/christmas-events/lynnwood-wa",
    2,
-   30
+   25
   ],
   [
    "/christmas-events/macon-ga",
    7,
-   17
+   15
   ],
   [
    "/christmas-events/madera-ca",
    0,
-   50
+   42
   ],
   [
    "/christmas-events/madison-ms",
    1,
-   28
+   24
   ],
   [
    "/christmas-events/madison-wi",
    18,
-   24
+   19
   ],
   [
    "/christmas-events/magnolia-tx",
    4,
-   30
+   21
   ],
   [
    "/christmas-events/mahwah-nj",
    1,
-   35
+   30
   ],
   [
    "/christmas-events/maitland-fl",
    2,
-   64
+   51
   ],
   [
    "/christmas-events/malvern-pa",
    1,
-   46
+   39
   ],
   [
    "/christmas-events/manassas-va",
    6,
-   44
+   35
   ],
   [
    "/christmas-events/manchester-nh",
    7,
-   18
+   16
+  ],
+  [
+   "/christmas-events/manchester-uk",
+   29,
+   28
   ],
   [
    "/christmas-events/manhattan-ks",
    1,
-   16
+   14
   ],
   [
    "/christmas-events/manitou-springs-co",
    4,
-   25
+   20
   ],
   [
    "/christmas-events/manitowoc-wi",
    4,
-   20
+   16
   ],
   [
    "/christmas-events/manlius-ny",
    3,
-   22
+   17
   ],
   [
    "/christmas-events/mansfield-oh",
    2,
-   21
+   18
   ],
   [
    "/christmas-events/mansfield-tx",
    0,
-   26
+   23
   ],
   [
    "/christmas-events/manteca-ca",
    0,
-   23
+   17
   ],
   [
    "/christmas-events/maple-grove-mn",
    2,
-   19
+   15
   ],
   [
    "/christmas-events/maple-valley-wa",
    1,
-   18
+   12
   ],
   [
    "/christmas-events/marana-az",
    3,
-   34
+   25
   ],
   [
    "/christmas-events/marblehead-ma",
    1,
-   21
+   14
   ],
   [
    "/christmas-events/maricopa-az",
    1,
-   29
+   23
   ],
   [
    "/christmas-events/marietta-ga",
    4,
-   16
+   11
   ],
   [
    "/christmas-events/marietta-oh",
    2,
-   21
+   18
+  ],
+  [
+   "/christmas-events/marina-bay-singapore-sg",
+   15,
+   13
   ],
   [
    "/christmas-events/marion-ar",
    1,
-   26
+   20
   ],
   [
    "/christmas-events/marshall-tx",
    3,
-   91
+   70
   ],
   [
    "/christmas-events/martinsburg-wv",
    0,
-   12
+   8
   ],
   [
    "/christmas-events/martinsville-in",
    3,
-   59
+   49
   ],
   [
    "/christmas-events/maryland-heights-mo",
    1,
-   34
+   31
   ],
   [
    "/christmas-events/marysville-wa",
    2,
-   30
+   25
   ],
   [
    "/christmas-events/maryville-tn",
    1,
-   18
+   13
   ],
   [
    "/christmas-events/mauldin-sc",
    0,
-   24
+   19
   ],
   [
    "/christmas-events/maumelle-ar",
    0,
-   20
+   15
   ],
   [
    "/christmas-events/maywood-nj",
    2,
-   35
+   30
   ],
   [
    "/christmas-events/mcallen-tx",
    11,
-   91
+   70
   ],
   [
    "/christmas-events/mcdonough-ga",
    5,
-   49
+   40
   ],
   [
    "/christmas-events/mchenry-il",
    3,
-   21
+   16
   ],
   [
    "/christmas-events/mckinney-tx",
    3,
-   27
+   20
   ],
   [
    "/christmas-events/mclean-va",
    1,
-   44
+   35
   ],
   [
    "/christmas-events/meadville-pa",
    1,
-   30
+   28
   ],
   [
    "/christmas-events/mebane-nc",
    1,
-   39
+   26
   ],
   [
    "/christmas-events/mechanicsburg-pa",
    2,
-   19
+   16
   ],
   [
    "/christmas-events/medford-or",
    1,
-   14
+   12
   ],
   [
    "/christmas-events/melbourne-fl",
    9,
-   21
+   13
+  ],
+  [
+   "/christmas-events/melbourne-vic",
+   33,
+   26
   ],
   [
    "/christmas-events/melissa-tx",
    0,
-   27
+   20
   ],
   [
    "/christmas-events/melrose-ma",
    0,
-   22
+   19
   ],
   [
    "/christmas-events/melrose-park-il",
    2,
-   53
+   42
   ],
   [
    "/christmas-events/memphis-tn",
    20,
-   33
+   22
   ],
   [
    "/christmas-events/menomonee-falls-wi",
    5,
-   39
+   30
   ],
   [
    "/christmas-events/mentor-oh",
    1,
-   40
+   33
   ],
   [
    "/christmas-events/merced-ca",
    3,
-   50
+   42
   ],
   [
    "/christmas-events/mercer-island-wa",
    5,
-   35
+   32
   ],
   [
    "/christmas-events/meriden-ct",
    2,
-   12
+   11
   ],
   [
    "/christmas-events/meridian-id",
    1,
-   17
+   15
   ],
   [
    "/christmas-events/meridian-ms",
    9,
-   28
+   24
   ],
   [
    "/christmas-events/merrick-ny",
    0,
-   32
+   29
+  ],
+  [
+   "/christmas-events/mesa-az",
+   18,
+   15
   ],
   [
    "/christmas-events/mesquite-tx",
    2,
-   14
+   9
   ],
   [
    "/christmas-events/metairie-la",
    7,
-   42
+   33
   ],
   [
    "/christmas-events/miami-fl",
    28,
-   78
+   63
   ],
   [
    "/christmas-events/middle-river-md",
    0,
-   45
+   36
   ],
   [
    "/christmas-events/middleburg-va",
    0,
-   44
+   35
+  ],
+  [
+   "/christmas-events/middlesbrough-uk",
+   11,
+   10
   ],
   [
    "/christmas-events/middleton-wi",
    1,
-   24
+   19
   ],
   [
    "/christmas-events/middletown-nj",
    3,
-   17
+   14
   ],
   [
    "/christmas-events/middletown-ny",
    6,
-   16
+   13
   ],
   [
    "/christmas-events/middletown-oh",
    2,
-   35
+   31
   ],
   [
    "/christmas-events/midland-mi",
    0,
-   33
+   27
   ],
   [
    "/christmas-events/midland-tx",
    10,
-   91
+   70
   ],
   [
    "/christmas-events/midlothian-tx",
    3,
-   22
+   18
   ],
   [
    "/christmas-events/midwest-city-ok",
    1,
-   28
+   23
+  ],
+  [
+   "/christmas-events/mikkeli-fi",
+   6,
+   5
   ],
   [
    "/christmas-events/milan-oh",
    0,
-   21
+   18
+  ],
+  [
+   "/christmas-events/mildura-vic",
+   1,
+   0
   ],
   [
    "/christmas-events/millbrook-al",
    2,
-   15
+   12
   ],
   [
    "/christmas-events/millbury-ma",
    2,
-   27
+   21
   ],
   [
    "/christmas-events/milledgeville-ga",
    2,
-   17
+   15
   ],
   [
    "/christmas-events/milliken-co",
    0,
-   41
+   31
   ],
   [
    "/christmas-events/milpitas-ca",
    0,
-   48
+   33
   ],
   [
    "/christmas-events/milton-ga",
    2,
-   30
+   19
   ],
   [
    "/christmas-events/milwaukee-wi",
    25,
-   39
+   30
   ],
   [
    "/christmas-events/milwaukie-or",
@@ -4469,117 +5899,132 @@
   [
    "/christmas-events/minden-la",
    5,
-   34
+   28
   ],
   [
    "/christmas-events/mineola-ny",
    7,
-   32
+   29
   ],
   [
    "/christmas-events/minnetonka-mn",
    6,
-   19
+   15
   ],
   [
    "/christmas-events/minot-nd",
    1,
-   10
+   8
   ],
   [
    "/christmas-events/mint-hill-nc",
    2,
-   44
+   29
   ],
   [
    "/christmas-events/mishawaka-in",
    0,
-   17
+   9
+  ],
+  [
+   "/christmas-events/miskolc-hu",
+   6,
+   5
   ],
   [
    "/christmas-events/mission-viejo-ca",
    3,
-   65
+   54
+  ],
+  [
+   "/christmas-events/mississauga-on",
+   4,
+   3
   ],
   [
    "/christmas-events/missoula-mt",
    9,
-   30
+   20
   ],
   [
    "/christmas-events/mitchell-sd",
    1,
-   21
+   19
   ],
   [
    "/christmas-events/mobile-al",
    15,
-   19
+   14
   ],
   [
    "/christmas-events/modesto-ca",
    11,
-   23
+   17
+  ],
+  [
+   "/christmas-events/modimolle-za",
+   2,
+   1
   ],
   [
    "/christmas-events/moline-il",
    1,
-   59
+   48
   ],
   [
    "/christmas-events/moncks-corner-sc",
    3,
-   41
+   32
   ],
   [
    "/christmas-events/monkton-md",
    2,
-   45
+   36
   ],
   [
    "/christmas-events/monroe-la",
    3,
-   29
+   25
   ],
   [
    "/christmas-events/monroe-mi",
    1,
-   33
+   27
   ],
   [
    "/christmas-events/monroe-wa",
    3,
-   30
+   25
   ],
   [
    "/christmas-events/monroeville-pa",
    2,
-   29
+   24
   ],
   [
    "/christmas-events/montclair-ca",
    2,
-   32
+   23
   ],
   [
    "/christmas-events/monterey-ca",
    8,
-   28
+   23
   ],
   [
    "/christmas-events/monterey-park-ca",
    1,
-   13
+   10
   ],
   [
    "/christmas-events/montgomery-al",
    14,
-   15
+   12
   ],
   [
    "/christmas-events/montgomery-tx",
    4,
-   30
+   21
   ],
   [
    "/christmas-events/montpelier-vt",
@@ -4587,354 +6032,799 @@
    5
   ],
   [
+   "/christmas-events/montreal-qc",
+   41,
+   34
+  ],
+  [
    "/christmas-events/monument-co",
    4,
-   25
+   20
   ],
   [
    "/christmas-events/moorpark-ca",
    4,
-   28
+   19
   ],
   [
    "/christmas-events/moraga-ca",
    3,
-   36
+   29
   ],
   [
    "/christmas-events/moreno-valley-ca",
    2,
-   34
+   26
   ],
   [
    "/christmas-events/morgan-hill-ca",
    2,
-   28
+   23
   ],
   [
    "/christmas-events/morristown-nj",
    4,
-   35
+   30
   ],
   [
    "/christmas-events/morrisville-nc",
    1,
-   28
+   19
   ],
   [
    "/christmas-events/morrisville-ny",
    1,
-   37
+   32
+  ],
+  [
+   "/christmas-events/mosfellsbaer-is",
+   1,
+   0
   ],
   [
    "/christmas-events/mount-airy-md",
    1,
-   24
+   18
   ],
   [
    "/christmas-events/mount-juliet-tn",
    4,
-   46
+   34
   ],
   [
    "/christmas-events/mount-laurel-nj",
    1,
-   15
+   10
   ],
   [
    "/christmas-events/mount-lebanon-pa",
    1,
-   29
+   24
   ],
   [
    "/christmas-events/mount-pleasant-sc",
    8,
-   41
+   32
   ],
   [
    "/christmas-events/mount-prospect-il",
    2,
-   39
+   31
   ],
   [
    "/christmas-events/mountain-view-ca",
    2,
-   48
+   33
   ],
   [
    "/christmas-events/muncie-in",
    0,
-   37
+   29
   ],
   [
    "/christmas-events/mundelein-il",
    4,
-   36
+   27
   ],
   [
    "/christmas-events/murfreesboro-tn",
    8,
-   46
+   34
   ],
   [
    "/christmas-events/murphy-tx",
    0,
-   14
+   9
   ],
   [
    "/christmas-events/murray-ut",
    1,
-   22
+   16
   ],
   [
    "/christmas-events/murrieta-ca",
    1,
-   34
+   26
   ],
   [
    "/christmas-events/muskegon-mi",
    3,
-   35
+   33
   ],
   [
    "/christmas-events/muskogee-ok",
    1,
-   16
+   12
   ],
   [
    "/christmas-events/myrtle-beach-sc",
    7,
-   13
+   11
+  ],
+  [
+   "/christmas-events/nacka-se",
+   3,
+   1
   ],
   [
    "/christmas-events/nacogdoches-tx",
    2,
-   91
+   70
+  ],
+  [
+   "/christmas-events/nairobi-ke",
+   3,
+   2
   ],
   [
    "/christmas-events/nampa-id",
    11,
-   17
+   15
   ],
   [
    "/christmas-events/napa-ca",
    10,
-   52
+   38
   ],
   [
    "/christmas-events/naperville-il",
    16,
-   38
+   33
   ],
   [
    "/christmas-events/nashua-nh",
    3,
-   18
+   16
   ],
   [
    "/christmas-events/nashville-in",
    0,
-   37
+   29
   ],
   [
    "/christmas-events/nashville-tn",
    18,
-   46
+   34
+  ],
+  [
+   "/christmas-events/natal-com-criancas-alcobaca",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/natal-com-criancas-aveiro",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/natal-com-criancas-brasilia",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/natal-com-criancas-cascais",
+   14,
+   12
+  ],
+  [
+   "/christmas-events/natal-com-criancas-caxias-do-sul",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/natal-com-criancas-florianopolis",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/natal-com-criancas-joinville",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/natal-com-criancas-moita",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/natal-com-criancas-montijo",
+   15,
+   13
+  ],
+  [
+   "/christmas-events/natal-com-criancas-paredes",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/natal-com-criancas-pombal",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/natal-com-criancas-povoa-de-varzim",
+   10,
+   8
+  ],
+  [
+   "/christmas-events/natal-com-criancas-santo-tirso",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/natal-com-criancas-torres-vedras",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/natal-com-criancas-uberaba",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/natal-com-criancas-viana-do-castelo",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/natal-com-criancas-vila-nova-de-famalicao",
+   15,
+   14
+  ],
+  [
+   "/christmas-events/natal-com-criancas-vila-nova-de-gaia",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-bergamo",
+   16,
+   14
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-busto-arsizio",
+   10,
+   8
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-firenze",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-genova",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-milano",
+   11,
+   10
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-napoli",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-reggio-emilia",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-roma",
+   20,
+   19
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-trento",
+   14,
+   13
   ],
   [
    "/christmas-events/natchez-ms",
    0,
-   28
+   24
   ],
   [
    "/christmas-events/natchitoches-la",
    9,
-   29
+   25
   ],
   [
    "/christmas-events/natick-ma",
    5,
-   27
+   19
   ],
   [
    "/christmas-events/navarre-fl",
    1,
-   17
+   10
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-alicante",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-badalona",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barakaldo",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona",
+   33,
+   32
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-ciutat-vella",
+   14,
+   10
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-horta-guinardo",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-nou-barris",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-sant-andreu",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-sarria-sant-gervasi",
+   13,
+   12
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-buenos-aires-ar",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-buenos-aires-cr",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-cartago-cr",
+   9,
+   7
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-chia",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-ciudad-arce-sv",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-ciudad-de-panama-pa",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-colon-sv",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-cordoba-ar",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-corredores-cr",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-cuauhtemoc-chihuahua",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-desamparados-cr",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-dos-hermanas",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-fuenlabrada",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-granada",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-grecia-cr",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-guadalajara-espana",
+   12,
+   11
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-jerez",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-la-matanza-ar",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-la-plata-ar",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-las-condes-cl",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid",
+   20,
+   19
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-chamartin",
+   31,
+   29
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-salamanca",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-managua-ni",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-manresa",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-mayaguez-pr",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-medellin",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-monterrey",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-oaxaca",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-playa-del-carmen",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-pococi-cr",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-quezaltepeque-sv",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-san-carlos-cr",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-san-fernando",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-san-jose-cr",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-san-juan-opico-sv",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-san-miguel-sv",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-san-salvador-sv",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-santa-tecla-sv",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-sevilla",
+   17,
+   16
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-tarragona",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-usulutan-sv",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-vitoria-gasteiz",
+   17,
+   15
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-xalapa",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-zapopan",
+   1,
+   0
   ],
   [
    "/christmas-events/nebraska-city-ne",
    2,
-   14
+   10
   ],
   [
    "/christmas-events/neenah-wi",
    0,
-   20
+   16
   ],
   [
    "/christmas-events/neosho-mo",
    1,
-   36
+   31
   ],
   [
    "/christmas-events/new-albany-in",
    4,
-   14
+   10
   ],
   [
    "/christmas-events/new-albany-oh",
    3,
-   26
+   21
   ],
   [
    "/christmas-events/new-bedford-ma",
    7,
-   31
+   26
   ],
   [
    "/christmas-events/new-berlin-wi",
    2,
-   39
+   30
   ],
   [
    "/christmas-events/new-braunfels-tx",
    12,
-   45
+   32
   ],
   [
    "/christmas-events/new-brighton-mn",
    0,
-   30
+   25
   ],
   [
    "/christmas-events/new-cumberland-pa",
    1,
-   19
+   16
   ],
   [
    "/christmas-events/new-hartford-ny",
    2,
-   37
+   32
   ],
   [
    "/christmas-events/new-haven-ct",
    16,
-   20
+   19
   ],
   [
    "/christmas-events/new-haven-in",
    2,
-   18
+   17
   ],
   [
    "/christmas-events/new-holland-pa",
    2,
-   29
+   26
   ],
   [
    "/christmas-events/new-hope-mn",
    0,
-   19
+   15
   ],
   [
    "/christmas-events/new-hope-pa",
    5,
-   46
+   39
   ],
   [
    "/christmas-events/new-iberia-la",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/new-london-ct",
    2,
-   12
+   11
   ],
   [
    "/christmas-events/new-orleans-la",
    22,
-   42
+   33
   ],
   [
    "/christmas-events/new-philadelphia-oh",
    1,
-   21
+   18
   ],
   [
    "/christmas-events/new-rochelle-ny",
    3,
-   16
+   13
   ],
   [
    "/christmas-events/new-smyrna-beach-fl",
    2,
-   21
+   15
   ],
   [
    "/christmas-events/new-york-ny",
    36,
-   43
+   42
   ],
   [
    "/christmas-events/newark-nj",
    4,
-   35
+   30
   ],
   [
    "/christmas-events/newburyport-ma",
    5,
-   21
+   14
+  ],
+  [
+   "/christmas-events/newcastle-nsw",
+   11,
+   8
+  ],
+  [
+   "/christmas-events/newcastle-uk",
+   26,
+   25
   ],
   [
    "/christmas-events/newnan-ga",
    4,
-   49
+   40
   ],
   [
    "/christmas-events/newport-beach-ca",
    8,
-   65
+   54
   ],
   [
    "/christmas-events/newport-news-va",
    6,
-   37
+   22
   ],
   [
    "/christmas-events/newport-ri",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/newton-ia",
    1,
-   21
+   18
   ],
   [
    "/christmas-events/newton-nc",
    2,
-   40
+   31
   ],
   [
    "/christmas-events/newtown-pa",
    2,
-   46
+   39
   ],
   [
    "/christmas-events/niagara-falls-ny",
    0,
-   15
+   11
+  ],
+  [
+   "/christmas-events/niagara-on-the-lake-on",
+   1,
+   0
   ],
   [
    "/christmas-events/niles-il",
    12,
-   51
+   32
+  ],
+  [
+   "/christmas-events/nitra-sk",
+   7,
+   4
   ],
   [
    "/christmas-events/niwot-co",
    0,
-   25
+   17
   ],
   [
    "/christmas-events/nixa-mo",
@@ -4944,257 +6834,652 @@
   [
    "/christmas-events/noblesville-in",
    4,
+   15
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-aix-en-provence",
+   19,
+   16
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-amiens",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-angers",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-annecy",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-arras",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-aubervilliers",
+   3,
+   1
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-bettendorf",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-beziers",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-bordeaux",
+   25,
+   20
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-boulaide",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-brive-la-gaillarde",
+   6,
+   4
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-bruxelles",
+   36,
+   34
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-charleroi",
+   21,
+   19
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-clamart",
+   11,
+   10
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-colmar",
+   18,
+   17
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-dijon",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-dippach",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-dudelange",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-dunkerque",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-erpeldange-sur-sure",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-esch-sur-alzette",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-esch-sur-sure",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-geneve",
+   35,
+   33
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-grevenmacher",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-hyeres",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-lausanne",
+   38,
+   33
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-laval",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-le-havre",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-le-mans",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-lille",
+   18,
+   15
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-lorentzweiler",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-lorient",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-luxembourg-ville",
+   37,
+   34
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-lyon",
+   23,
+   19
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-marseille",
+   20,
+   19
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-merignac",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-metz",
+   18,
+   17
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-montpellier",
+   20,
    18
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-namur",
+   8,
+   6
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nancy",
+   6,
+   3
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nantes",
+   35,
+   30
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nice",
+   28,
+   27
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nommern",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nord-luxembourg",
+   30,
+   22
   ],
   [
    "/christmas-events/noel-avec-les-enfants-paris",
    94,
-   103
+   99
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-petange",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-poitiers",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-rennes",
+   13,
+   12
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-roeser",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-rosport-mompach",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-rouen",
+   25,
+   20
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-saint-maur-des-fosses",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-sandweiler",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-strasbourg",
+   22,
+   17
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-toulon",
+   14,
+   12
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-toulouse",
+   39,
+   34
   ],
   [
    "/christmas-events/nogales-az",
    0,
-   30
+   18
+  ],
+  [
+   "/christmas-events/nokia-fi",
+   6,
+   5
   ],
   [
    "/christmas-events/nolensville-tn",
    0,
-   46
+   34
+  ],
+  [
+   "/christmas-events/nommern-lu",
+   1,
+   0
   ],
   [
    "/christmas-events/norco-ca",
    3,
-   34
+   26
   ],
   [
    "/christmas-events/norcross-ga",
    2,
-   30
+   19
+  ],
+  [
+   "/christmas-events/norfolk-va",
+   14,
+   12
   ],
   [
    "/christmas-events/normal-il",
    1,
-   59
+   48
   ],
   [
    "/christmas-events/norman-ok",
    0,
-   28
+   23
   ],
   [
    "/christmas-events/norristown-pa",
    2,
-   46
+   39
   ],
   [
    "/christmas-events/north-charleston-sc",
    2,
-   41
+   32
   ],
   [
    "/christmas-events/north-east-md",
    2,
-   24
+   18
   ],
   [
    "/christmas-events/north-fort-myers-fl",
    1,
-   32
+   24
   ],
   [
    "/christmas-events/north-highlands-ca",
    2,
-   58
+   40
   ],
   [
    "/christmas-events/north-little-rock-ar",
    1,
-   20
+   15
   ],
   [
    "/christmas-events/north-myrtle-beach-sc",
    9,
-   13
+   11
   ],
   [
    "/christmas-events/north-ogden-ut",
    1,
-   22
+   16
   ],
   [
    "/christmas-events/north-plainfield-nj",
    1,
-   18
+   17
   ],
   [
    "/christmas-events/north-platte-ne",
    3,
-   14
+   10
   ],
   [
    "/christmas-events/north-port-fl",
    2,
-   41
+   33
+  ],
+  [
+   "/christmas-events/north-singapore-sg",
+   17,
+   13
+  ],
+  [
+   "/christmas-events/northampton-uk",
+   21,
+   20
   ],
   [
    "/christmas-events/northbrook-il",
    4,
-   51
+   32
+  ],
+  [
+   "/christmas-events/northern-luxembourg-lu",
+   30,
+   22
   ],
   [
    "/christmas-events/northfield-mn",
    0,
-   17
+   15
   ],
   [
    "/christmas-events/northglenn-co",
    0,
-   13
+   8
   ],
   [
    "/christmas-events/northville-mi",
    3,
-   32
+   26
   ],
   [
    "/christmas-events/norwalk-ca",
    1,
-   20
+   13
   ],
   [
    "/christmas-events/norwich-ct",
    2,
-   12
+   11
   ],
   [
    "/christmas-events/norwood-ma",
    2,
-   31
+   26
   ],
   [
    "/christmas-events/notre-dame-in",
    1,
-   17
+   9
+  ],
+  [
+   "/christmas-events/nottingham-uk",
+   32,
+   26
   ],
   [
    "/christmas-events/novi-mi",
    1,
-   40
+   28
+  ],
+  [
+   "/christmas-events/novyy-god-balakovo-ru",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/novyy-god-chekhov-ru",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/novyy-god-chelyabinsk-ru",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/novyy-god-ivanovo-ru",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/novyy-god-izhevsk-ru",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/novyy-god-kemerovo-ru",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/novyy-god-omsk-ru",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/novyy-god-ramenskoe-ru",
+   4,
+   2
+  ],
+  [
+   "/christmas-events/novyy-god-tikhvin-ru",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/novyy-god-vladikavkaz-ru",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/novyy-god-volsk-ru",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/novyy-god-yakutsk-ru",
+   3,
+   1
+  ],
+  [
+   "/christmas-events/novyy-god-yoshkar-ola-ru",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/nurmijarvi-fi",
+   4,
+   1
   ],
   [
    "/christmas-events/nutley-nj",
    1,
-   35
+   30
+  ],
+  [
+   "/christmas-events/nyiregyhaza-hu",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/nykoping-se",
+   2,
+   0
   ],
   [
    "/christmas-events/oak-creek-wi",
    0,
-   39
+   30
   ],
   [
    "/christmas-events/oak-forest-il",
    2,
-   43
+   34
   ],
   [
    "/christmas-events/oak-harbor-wa",
    3,
-   30
+   25
   ],
   [
    "/christmas-events/oak-lawn-il",
    3,
-   43
+   34
   ],
   [
    "/christmas-events/oak-park-il",
    4,
-   53
+   42
   ],
   [
    "/christmas-events/oak-ridge-tn",
    1,
-   18
+   13
   ],
   [
    "/christmas-events/oakdale-mn",
    2,
-   30
+   25
   ],
   [
    "/christmas-events/oakhurst-ca",
    4,
-   50
+   42
   ],
   [
    "/christmas-events/oakland-ca",
    11,
-   35
+   23
   ],
   [
    "/christmas-events/oakley-ca",
    2,
-   36
+   29
   ],
   [
    "/christmas-events/ocala-fl",
    4,
-   17
+   14
   ],
   [
    "/christmas-events/occoquan-va",
    1,
-   44
+   35
   ],
   [
    "/christmas-events/ocean-view-hi",
    0,
-   34
+   28
   ],
   [
    "/christmas-events/oceanside-ca",
    11,
-   44
+   35
   ],
   [
    "/christmas-events/oconomowoc-wi",
    2,
-   39
+   30
+  ],
+  [
+   "/christmas-events/odense-dk",
+   26,
+   22
   ],
   [
    "/christmas-events/odessa-tx",
    4,
-   91
+   70
   ],
   [
    "/christmas-events/ofallon-mo",
    2,
-   34
+   31
   ],
   [
    "/christmas-events/ogden-ut",
    3,
-   22
+   16
   ],
   [
    "/christmas-events/oklahoma-city-ok",
    24,
-   28
+   23
   ],
   [
    "/christmas-events/olathe-ks",
    8,
-   31
+   24
   ],
   [
    "/christmas-events/olive-branch-ms",
    2,
-   28
+   24
   ],
   [
    "/christmas-events/olympia-wa",
    8,
-   37
+   32
   ],
   [
    "/christmas-events/omaha-ne",
@@ -5202,129 +7487,154 @@
    22
   ],
   [
+   "/christmas-events/omsk-ru",
+   5,
+   4
+  ],
+  [
    "/christmas-events/ontario-ca",
    6,
-   32
+   23
   ],
   [
    "/christmas-events/opelika-al",
    1,
-   24
+   22
   ],
   [
    "/christmas-events/orange-city-fl",
    2,
-   24
+   17
   ],
   [
    "/christmas-events/orangeburg-ny",
    2,
-   16
+   13
   ],
   [
    "/christmas-events/orangevale-ca",
    2,
-   58
+   40
   ],
   [
    "/christmas-events/orem-ut",
    0,
-   22
+   16
   ],
   [
    "/christmas-events/orland-park-il",
    6,
-   43
+   34
   ],
   [
    "/christmas-events/orlando-fl",
    40,
-   64
+   51
   ],
   [
    "/christmas-events/ormond-beach-fl",
    4,
-   21
+   15
+  ],
+  [
+   "/christmas-events/ornskoldsvik-se",
+   3,
+   2
   ],
   [
    "/christmas-events/oro-valley-az",
    2,
-   34
+   25
   ],
   [
    "/christmas-events/ortonville-mi",
    2,
-   40
+   28
   ],
   [
    "/christmas-events/osage-beach-mo",
    3,
-   36
+   31
+  ],
+  [
+   "/christmas-events/oshawa-on",
+   2,
+   1
   ],
   [
    "/christmas-events/oshkosh-wi",
    3,
-   20
+   16
   ],
   [
    "/christmas-events/oswego-il",
    2,
-   38
+   33
   ],
   [
    "/christmas-events/oswego-ny",
    0,
-   22
+   17
+  ],
+  [
+   "/christmas-events/ottawa-on",
+   14,
+   13
   ],
   [
    "/christmas-events/ottumwa-ia",
    1,
-   21
+   18
+  ],
+  [
+   "/christmas-events/oulu-fi",
+   9,
+   6
   ],
   [
    "/christmas-events/overland-mo",
    1,
-   34
+   31
   ],
   [
    "/christmas-events/overland-park-ks",
    7,
-   31
+   24
   ],
   [
    "/christmas-events/oviedo-fl",
    5,
-   24
+   17
   ],
   [
    "/christmas-events/owasso-ok",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/owensboro-ky",
    1,
-   15
+   13
   ],
   [
    "/christmas-events/owings-mills-md",
    4,
-   45
+   36
   ],
   [
    "/christmas-events/oxford-ms",
    5,
-   28
+   24
   ],
   [
    "/christmas-events/oxford-oh",
    1,
-   35
+   31
   ],
   [
    "/christmas-events/oxnard-ca",
    10,
-   28
+   19
   ],
   [
    "/christmas-events/ozark-mo",
@@ -5334,62 +7644,62 @@
   [
    "/christmas-events/pacific-grove-ca",
    3,
-   28
+   23
   ],
   [
    "/christmas-events/paducah-ky",
    1,
-   15
+   13
   ],
   [
    "/christmas-events/palatine-il",
    0,
-   39
+   31
   ],
   [
    "/christmas-events/palm-bay-fl",
    7,
-   21
+   13
   ],
   [
    "/christmas-events/palm-beach-fl",
    13,
-   47
+   43
   ],
   [
    "/christmas-events/palm-beach-gardens-fl",
    2,
-   47
+   43
   ],
   [
    "/christmas-events/palm-city-fl",
    1,
-   21
+   16
   ],
   [
    "/christmas-events/palm-coast-fl",
    3,
-   14
+   8
   ],
   [
    "/christmas-events/palm-harbor-fl",
    0,
-   62
+   43
   ],
   [
    "/christmas-events/palm-springs-ca",
    9,
-   49
+   37
   ],
   [
    "/christmas-events/palmdale-ca",
    7,
-   49
+   37
   ],
   [
    "/christmas-events/panama-city-fl",
    3,
-   17
+   10
   ],
   [
    "/christmas-events/papillion-ne",
@@ -5399,292 +7709,317 @@
   [
    "/christmas-events/paradise-ca",
    0,
-   49
+   37
   ],
   [
    "/christmas-events/paragould-ar",
    0,
-   26
+   20
   ],
   [
    "/christmas-events/paramount-ca",
    0,
-   20
+   13
   ],
   [
    "/christmas-events/paramus-nj",
    2,
-   35
+   30
   ],
   [
    "/christmas-events/park-ridge-il",
    7,
-   51
+   32
   ],
   [
    "/christmas-events/parker-co",
    4,
-   21
+   15
   ],
   [
    "/christmas-events/parkville-mo",
    2,
-   24
+   19
   ],
   [
    "/christmas-events/pasadena-ca",
    3,
-   13
+   10
   ],
   [
    "/christmas-events/pasadena-md",
    1,
-   15
+   12
   ],
   [
    "/christmas-events/pasadena-tx",
    1,
-   41
+   29
   ],
   [
    "/christmas-events/pasco-wa",
    1,
-   24
+   22
   ],
   [
    "/christmas-events/paso-robles-ca",
    4,
-   49
+   37
   ],
   [
    "/christmas-events/pearland-tx",
    6,
-   41
+   29
   ],
   [
    "/christmas-events/pekin-il",
    0,
-   59
+   48
   ],
   [
    "/christmas-events/pensacola-fl",
    11,
-   17
+   10
   ],
   [
    "/christmas-events/peoria-az",
    4,
-   22
+   15
   ],
   [
    "/christmas-events/peoria-il",
    12,
-   59
+   48
   ],
   [
    "/christmas-events/perris-ca",
    3,
-   34
+   26
   ],
   [
    "/christmas-events/perry-ga",
    1,
-   17
+   15
   ],
   [
    "/christmas-events/petaluma-ca",
    9,
-   52
+   38
+  ],
+  [
+   "/christmas-events/petange-lu",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/peterborough-uk",
+   11,
+   10
   ],
   [
    "/christmas-events/philadelphia-pa",
    19,
-   31
+   30
   ],
   [
    "/christmas-events/philomath-or",
    2,
-   40
+   31
   ],
   [
    "/christmas-events/phoenix-az",
    18,
-   26
+   23
+  ],
+  [
+   "/christmas-events/pickering-on",
+   2,
+   1
   ],
   [
    "/christmas-events/pickerington-oh",
    0,
-   26
+   21
   ],
   [
    "/christmas-events/pico-rivera-ca",
    2,
-   20
+   13
   ],
   [
    "/christmas-events/pierre-sd",
    1,
-   21
+   19
+  ],
+  [
+   "/christmas-events/pierrefonds-roxboro-qc",
+   1,
+   0
   ],
   [
    "/christmas-events/pinellas-park-fl",
    1,
-   62
+   43
   ],
   [
    "/christmas-events/pinole-ca",
    1,
-   35
+   23
   ],
   [
    "/christmas-events/piqua-oh",
    0,
-   15
+   13
+  ],
+  [
+   "/christmas-events/pitea-se",
+   1,
+   0
   ],
   [
    "/christmas-events/pitman-nj",
    3,
-   15
+   10
   ],
   [
    "/christmas-events/pittsboro-nc",
    1,
-   25
+   17
   ],
   [
    "/christmas-events/pittsburgh-pa",
    18,
-   29
+   24
   ],
   [
    "/christmas-events/pittsfield-ma",
    1,
-   27
+   21
   ],
   [
    "/christmas-events/placerville-ca",
    0,
-   58
+   40
   ],
   [
    "/christmas-events/plainfield-in",
    4,
-   59
+   49
   ],
   [
    "/christmas-events/plano-tx",
    28,
-   35
+   30
   ],
   [
    "/christmas-events/pleasant-grove-ut",
    1,
-   22
+   16
   ],
   [
    "/christmas-events/pleasant-hill-ca",
    1,
-   36
+   29
   ],
   [
    "/christmas-events/pleasanton-ca",
    1,
-   36
+   29
   ],
   [
    "/christmas-events/pleasantville-ny",
    3,
-   16
+   13
   ],
   [
    "/christmas-events/plymouth-mi",
    2,
-   32
+   26
   ],
   [
    "/christmas-events/plymouth-mn",
    0,
-   19
+   15
   ],
   [
    "/christmas-events/pocatello-id",
    8,
-   18
+   12
   ],
   [
    "/christmas-events/point-pleasant-beach-nj",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/pomona-ca",
    1,
-   13
+   10
   ],
   [
    "/christmas-events/pompano-beach-fl",
    6,
-   46
+   31
   ],
   [
    "/christmas-events/ponca-city-ok",
    1,
-   16
+   12
   ],
   [
    "/christmas-events/pontiac-mi",
    1,
-   40
+   28
+  ],
+  [
+   "/christmas-events/pori-fi",
+   9,
+   8
   ],
   [
    "/christmas-events/port-arthur-tx",
    9,
-   91
+   70
   ],
   [
    "/christmas-events/port-charlotte-fl",
    3,
-   32
+   24
   ],
   [
    "/christmas-events/port-huron-mi",
    2,
-   33
+   27
   ],
   [
    "/christmas-events/port-orange-fl",
    12,
-   21
-  ],
-  [
-   "/christmas-events/port-saint-lucie-fl",
-   16,
-   21
+   15
   ],
   [
    "/christmas-events/port-washington-ny",
    1,
-   32
+   29
   ],
   [
    "/christmas-events/portage-in",
    0,
-   37
+   29
   ],
   [
    "/christmas-events/portage-mi",
    1,
-   33
+   27
   ],
   [
    "/christmas-events/porterville-ca",
    1,
-   50
+   42
   ],
   [
    "/christmas-events/portland-me",
    2,
-   10
+   9
   ],
   [
    "/christmas-events/portland-or",
@@ -5694,452 +8029,522 @@
   [
    "/christmas-events/portland-tx",
    3,
-   91
+   70
   ],
   [
    "/christmas-events/portsmouth-nh",
    2,
-   18
+   16
   ],
   [
    "/christmas-events/portsmouth-va",
    6,
-   37
+   22
   ],
   [
    "/christmas-events/pottsville-pa",
    0,
-   30
+   28
   ],
   [
    "/christmas-events/poway-ca",
    6,
-   44
+   35
   ],
   [
    "/christmas-events/powell-oh",
    0,
-   26
+   21
   ],
   [
    "/christmas-events/powhatan-va",
    1,
-   36
+   29
+  ],
+  [
+   "/christmas-events/praha-cz",
+   28,
+   27
   ],
   [
    "/christmas-events/prairie-village-ks",
    0,
-   31
+   24
   ],
   [
    "/christmas-events/prattville-al",
    3,
-   15
+   12
   ],
   [
    "/christmas-events/prescott-az",
    0,
-   30
+   18
+  ],
+  [
+   "/christmas-events/preston-uk",
+   16,
+   15
   ],
   [
    "/christmas-events/princeton-nj",
    2,
-   18
+   17
   ],
   [
    "/christmas-events/princeton-wv",
    1,
-   12
+   8
   ],
   [
    "/christmas-events/prior-lake-mn",
    0,
-   17
+   10
   ],
   [
    "/christmas-events/prospect-heights-il",
    3,
-   39
+   31
   ],
   [
    "/christmas-events/prosper-tx",
    2,
-   27
+   20
   ],
   [
    "/christmas-events/providence-ri",
    6,
-   12
+   11
   ],
   [
    "/christmas-events/provo-ut",
    4,
-   22
+   16
   ],
   [
    "/christmas-events/pueblo-co",
    5,
-   23
+   15
+  ],
+  [
+   "/christmas-events/pula-hr",
+   11,
+   10
   ],
   [
    "/christmas-events/punta-gorda-fl",
    6,
-   32
+   24
   ],
   [
    "/christmas-events/puyallup-wa",
    2,
-   29
+   26
+  ],
+  [
+   "/christmas-events/quebec-city-qc",
+   9,
+   8
   ],
   [
    "/christmas-events/queen-creek-az",
    2,
-   29
+   23
   ],
   [
    "/christmas-events/queens-ny",
    6,
-   30
+   26
   ],
   [
    "/christmas-events/queensbury-ny",
    1,
-   13
+   12
   ],
   [
    "/christmas-events/racine-wi",
    1,
-   31
+   26
   ],
   [
    "/christmas-events/rahway-nj",
    4,
-   35
+   30
   ],
   [
    "/christmas-events/raleigh-nc",
    19,
-   26
+   22
+  ],
+  [
+   "/christmas-events/ramenskoye-ru",
+   4,
+   2
   ],
   [
    "/christmas-events/ramsey-mn",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/rancho-cordova-ca",
    1,
-   58
+   40
   ],
   [
    "/christmas-events/rancho-cucamonga-ca",
    7,
-   32
+   23
   ],
   [
    "/christmas-events/rancho-palos-verdes-ca",
    2,
-   20
+   13
   ],
   [
    "/christmas-events/rancho-santa-margarita-ca",
    0,
-   65
+   54
+  ],
+  [
+   "/christmas-events/randers-dk",
+   22,
+   21
   ],
   [
    "/christmas-events/randolph-nj",
    0,
-   35
+   30
   ],
   [
    "/christmas-events/rapid-city-sd",
    7,
-   21
+   19
   ],
   [
    "/christmas-events/reading-pa",
    0,
-   30
+   28
   ],
   [
    "/christmas-events/red-bank-nj",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/redding-ca",
    1,
-   49
+   37
   ],
   [
    "/christmas-events/redford-mi",
    1,
-   32
+   26
   ],
   [
    "/christmas-events/redlands-ca",
    1,
-   32
+   23
   ],
   [
    "/christmas-events/redmond-or",
    1,
-   14
+   12
   ],
   [
    "/christmas-events/redmond-wa",
    5,
-   35
+   32
   ],
   [
    "/christmas-events/reedley-ca",
    3,
-   50
+   42
+  ],
+  [
+   "/christmas-events/regina-sk",
+   1,
+   0
   ],
   [
    "/christmas-events/rehoboth-ma",
    4,
-   31
-  ],
-  [
-   "/christmas-events/reno-nv",
-   20,
-   23
+   26
   ],
   [
    "/christmas-events/reston-va",
    3,
-   44
+   35
+  ],
+  [
+   "/christmas-events/revelstoke-bc",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/reykjavik-is",
+   12,
+   10
   ],
   [
    "/christmas-events/reynoldsburg-oh",
    1,
-   26
+   21
   ],
   [
    "/christmas-events/rialto-ca",
    2,
-   32
+   23
   ],
   [
    "/christmas-events/richardson-tx",
    4,
-   14
+   9
   ],
   [
    "/christmas-events/richmond-ca",
    2,
-   35
+   23
+  ],
+  [
+   "/christmas-events/richmond-hill-on",
+   2,
+   1
   ],
   [
    "/christmas-events/richmond-va",
    23,
-   28
+   24
   ],
   [
    "/christmas-events/ridgedale-mo",
    1,
-   36
+   31
   ],
   [
    "/christmas-events/ridgeland-ms",
    1,
-   28
+   24
   ],
   [
    "/christmas-events/rio-rancho-nm",
    1,
-   31
+   26
   ],
   [
    "/christmas-events/ripon-ca",
    0,
-   23
+   17
   ],
   [
    "/christmas-events/riverside-ca",
    21,
-   34
+   26
   ],
   [
    "/christmas-events/roanoke-va",
    16,
-   43
+   36
   ],
   [
    "/christmas-events/rochester-hills-mi",
    5,
-   40
+   28
   ],
   [
    "/christmas-events/rochester-mi",
    6,
-   40
+   28
   ],
   [
    "/christmas-events/rochester-mn",
    4,
-   17
+   15
   ],
   [
    "/christmas-events/rochester-nh",
    0,
-   18
+   16
   ],
   [
    "/christmas-events/rochester-ny",
    10,
-   37
+   32
   ],
   [
    "/christmas-events/rock-creek-oh",
    1,
-   21
+   18
   ],
   [
    "/christmas-events/rock-hill-sc",
    5,
-   24
+   19
   ],
   [
    "/christmas-events/rock-springs-wy",
    3,
-   25
+   20
   ],
   [
    "/christmas-events/rockford-il",
    6,
-   59
+   48
+  ],
+  [
+   "/christmas-events/rockhampton-qld",
+   2,
+   1
   ],
   [
    "/christmas-events/rockledge-fl",
    3,
-   21
+   13
   ],
   [
    "/christmas-events/rocklin-ca",
    3,
-   58
+   40
   ],
   [
    "/christmas-events/rockport-tx",
    5,
-   91
+   70
   ],
   [
    "/christmas-events/rockville-centre-ny",
    1,
-   32
+   29
   ],
   [
    "/christmas-events/rockville-md",
    4,
-   28
+   24
   ],
   [
    "/christmas-events/rocky-mount-nc",
    5,
-   40
+   31
+  ],
+  [
+   "/christmas-events/roeser-lu",
+   1,
+   0
   ],
   [
    "/christmas-events/rogers-ar",
    11,
-   18
+   13
   ],
   [
    "/christmas-events/rogers-mn",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/rohnert-park-ca",
    1,
-   52
+   38
   ],
   [
    "/christmas-events/rome-ny",
    2,
-   37
+   32
   ],
   [
    "/christmas-events/romeoville-il",
    1,
-   43
+   34
   ],
   [
    "/christmas-events/roseland-nj",
    0,
-   35
+   30
   ],
   [
    "/christmas-events/rosemead-ca",
    1,
-   13
+   10
   ],
   [
    "/christmas-events/rosemount-mn",
    1,
-   17
+   10
   ],
   [
    "/christmas-events/roseville-ca",
    5,
-   58
+   40
   ],
   [
    "/christmas-events/roseville-mi",
    0,
-   40
+   28
   ],
   [
    "/christmas-events/roseville-mn",
    2,
-   30
+   25
+  ],
+  [
+   "/christmas-events/rosport-mompach-lu",
+   1,
+   0
   ],
   [
    "/christmas-events/roswell-ga",
    10,
-   30
+   19
   ],
   [
    "/christmas-events/roswell-nm",
    0,
-   16
+   13
   ],
   [
    "/christmas-events/round-lake-beach-il",
    3,
-   36
+   27
   ],
   [
    "/christmas-events/round-rock-tx",
    7,
-   31
+   24
+  ],
+  [
+   "/christmas-events/rovaniemi-fi",
+   12,
+   11
   ],
   [
    "/christmas-events/rowlett-tx",
    2,
-   14
+   9
   ],
   [
    "/christmas-events/royal-oak-mi",
    6,
-   40
+   28
   ],
   [
    "/christmas-events/royal-palm-beach-fl",
    1,
-   47
+   43
   ],
   [
    "/christmas-events/royston-ga",
    2,
-   49
+   40
+  ],
+  [
+   "/christmas-events/rozhdestvo-s-detmi-tallinn-ru",
+   16,
+   13
   ],
   [
    "/christmas-events/ruston-la",
    3,
-   29
+   25
   ],
   [
    "/christmas-events/rutland-vt",
@@ -6149,1557 +8554,2127 @@
   [
    "/christmas-events/sacramento-ca",
    22,
-   58
+   40
   ],
   [
    "/christmas-events/safety-harbor-fl",
    1,
-   62
+   43
   ],
   [
    "/christmas-events/safford-az",
    2,
-   30
+   18
   ],
   [
    "/christmas-events/sahuarita-az",
    3,
-   34
+   25
   ],
   [
    "/christmas-events/saint-charles-mo",
    2,
-   34
+   31
   ],
   [
    "/christmas-events/saint-cloud-mn",
    2,
-   17
+   15
   ],
   [
    "/christmas-events/saint-george-sc",
    2,
-   24
+   19
   ],
   [
    "/christmas-events/saint-george-ut",
    8,
-   22
+   16
+  ],
+  [
+   "/christmas-events/saint-jean-sur-richelieu-qc",
+   1,
+   0
   ],
   [
    "/christmas-events/saint-joseph-mo",
    3,
-   36
+   31
   ],
   [
    "/christmas-events/saint-louis-park-mn",
    1,
-   19
+   15
   ],
   [
    "/christmas-events/saint-matthews-ky",
    2,
-   43
+   37
   ],
   [
    "/christmas-events/saint-paul-mn",
    15,
-   30
+   25
+  ],
+  [
+   "/christmas-events/sainte-therese-qc",
+   4,
+   2
+  ],
+  [
+   "/christmas-events/salaberry-de-valleyfield-qc",
+   2,
+   1
   ],
   [
    "/christmas-events/salado-tx",
    5,
-   28
+   20
   ],
   [
    "/christmas-events/salem-or",
    11,
-   40
+   31
   ],
   [
    "/christmas-events/salem-va",
    0,
-   43
+   36
   ],
   [
    "/christmas-events/salinas-ca",
    3,
-   28
+   23
   ],
   [
    "/christmas-events/salisbury-md",
    2,
-   24
+   18
   ],
   [
-   "/christmas-events/salt-lake-city-ut",
-   34,
-   40
+   "/christmas-events/salo-fi",
+   9,
+   8
   ],
   [
    "/christmas-events/san-angelo-tx",
    6,
-   91
+   70
   ],
   [
    "/christmas-events/san-antonio-tx",
    50,
-   52
+   47
   ],
   [
    "/christmas-events/san-bernardino-ca",
    5,
-   32
+   23
   ],
   [
    "/christmas-events/san-bruno-ca",
    1,
-   44
+   39
   ],
   [
    "/christmas-events/san-clemente-ca",
    2,
-   65
+   54
   ],
   [
    "/christmas-events/san-diego-ca",
    49,
-   53
+   43
+  ],
+  [
+   "/christmas-events/san-fernando-tt",
+   2,
+   1
   ],
   [
    "/christmas-events/san-francisco-ca",
    26,
-   44
+   39
   ],
   [
    "/christmas-events/san-gabriel-ca",
    1,
-   13
+   10
   ],
   [
    "/christmas-events/san-jose-ca",
    26,
-   48
+   33
   ],
   [
    "/christmas-events/san-luis-obispo-ca",
    2,
-   49
+   37
   ],
   [
    "/christmas-events/san-marcos-ca",
    2,
-   44
+   35
   ],
   [
    "/christmas-events/san-marcos-tx",
    2,
-   45
+   32
   ],
   [
    "/christmas-events/san-rafael-ca",
    4,
-   44
+   39
   ],
   [
    "/christmas-events/san-tan-valley-az",
    2,
-   29
+   23
+  ],
+  [
+   "/christmas-events/sandweiler-lu",
+   1,
+   0
   ],
   [
    "/christmas-events/sandy-springs-ga",
    1,
-   47
+   41
   ],
   [
    "/christmas-events/sanford-fl",
    9,
-   24
+   17
   ],
   [
    "/christmas-events/sanger-ca",
    2,
-   50
+   42
   ],
   [
    "/christmas-events/santa-barbara-ca",
    7,
-   28
+   19
   ],
   [
    "/christmas-events/santa-clarita-ca",
    1,
-   49
+   37
   ],
   [
    "/christmas-events/santa-cruz-ca",
    6,
-   28
+   23
   ],
   [
    "/christmas-events/santa-fe-nm",
    7,
-   16
+   13
   ],
   [
    "/christmas-events/santa-maria-ca",
    1,
-   28
+   19
   ],
   [
    "/christmas-events/santa-rosa-ca",
    17,
-   52
+   38
   ],
   [
    "/christmas-events/sapulpa-ok",
    2,
-   19
+   15
   ],
   [
    "/christmas-events/saraland-al",
    2,
-   19
+   14
   ],
   [
    "/christmas-events/sarasota-fl",
    26,
-   41
+   33
   ],
   [
    "/christmas-events/saratoga-ca",
    0,
-   48
+   33
   ],
   [
    "/christmas-events/saratoga-springs-ny",
    2,
-   13
+   12
+  ],
+  [
+   "/christmas-events/sarnia-on",
+   1,
+   0
   ],
   [
    "/christmas-events/savage-mn",
    0,
-   17
+   10
+  ],
+  [
+   "/christmas-events/savannah-ga",
+   20,
+   15
+  ],
+  [
+   "/christmas-events/savonlinna-fi",
+   4,
+   3
   ],
   [
    "/christmas-events/schaumburg-il",
    4,
-   39
+   31
   ],
   [
    "/christmas-events/schenectady-ny",
    1,
-   13
+   12
   ],
   [
    "/christmas-events/schertz-tx",
    3,
-   45
+   32
   ],
   [
    "/christmas-events/scottsdale-az",
    16,
-   17
+   13
   ],
   [
    "/christmas-events/scranton-pa",
    1,
-   30
+   28
   ],
   [
    "/christmas-events/seaford-de",
    1,
-   15
+   13
   ],
   [
    "/christmas-events/searcy-ar",
    3,
-   26
+   20
   ],
   [
    "/christmas-events/seaside-ca",
    1,
-   28
+   23
   ],
   [
    "/christmas-events/seattle-wa",
    41,
-   53
+   47
   ],
   [
    "/christmas-events/sebastopol-ca",
    3,
-   52
+   38
   ],
   [
    "/christmas-events/secaucus-nj",
    2,
-   35
+   30
   ],
   [
    "/christmas-events/security-widefield-co",
    0,
-   25
+   20
   ],
   [
    "/christmas-events/seekonk-ma",
    5,
-   31
+   26
   ],
   [
    "/christmas-events/seguin-tx",
    7,
-   45
+   32
   ],
   [
    "/christmas-events/selma-ca",
    1,
-   50
+   42
   ],
   [
    "/christmas-events/seminole-fl",
    1,
-   62
+   43
+  ],
+  [
+   "/christmas-events/seogwipo-kr",
+   1,
+   0
   ],
   [
    "/christmas-events/severna-park-md",
    1,
-   15
+   12
   ],
   [
    "/christmas-events/sevierville-tn",
    0,
-   18
+   13
   ],
   [
    "/christmas-events/seward-ak",
    1,
-   28
+   23
   ],
   [
    "/christmas-events/shakopee-mn",
    1,
-   17
+   10
   ],
   [
    "/christmas-events/shawnee-ks",
    3,
-   31
+   24
   ],
   [
    "/christmas-events/shawnee-ok",
    1,
-   28
+   23
   ],
   [
    "/christmas-events/shawsville-va",
    2,
-   43
+   36
   ],
   [
    "/christmas-events/shelbyville-in",
    2,
-   59
+   49
   ],
   [
    "/christmas-events/shepherdsville-ky",
    1,
-   43
+   37
   ],
   [
    "/christmas-events/shippensburg-pa",
    0,
-   19
+   16
   ],
   [
    "/christmas-events/shoreview-mn",
    2,
-   30
+   25
   ],
   [
    "/christmas-events/shorewood-il",
    5,
-   43
+   34
   ],
   [
    "/christmas-events/shreveport-la",
    18,
-   34
+   28
+  ],
+  [
+   "/christmas-events/siauliai-lt",
+   14,
+   13
   ],
   [
    "/christmas-events/sidney-oh",
    2,
-   15
+   13
   ],
   [
    "/christmas-events/sierra-vista-az",
    5,
-   30
+   18
   ],
   [
    "/christmas-events/siler-city-nc",
    1,
-   25
+   17
+  ],
+  [
+   "/christmas-events/silkeborg-dk",
+   10,
+   9
   ],
   [
    "/christmas-events/silver-spring-md",
    3,
-   28
+   24
   ],
   [
    "/christmas-events/silverton-or",
    3,
-   40
+   31
   ],
   [
    "/christmas-events/simi-valley-ca",
    5,
-   28
+   19
   ],
   [
    "/christmas-events/simpsonville-ky",
    3,
-   43
+   37
   ],
   [
    "/christmas-events/simpsonville-sc",
    2,
-   24
+   19
+  ],
+  [
+   "/christmas-events/singapore-sg",
+   62,
+   50
   ],
   [
    "/christmas-events/sioux-city-ia",
    1,
-   21
+   18
   ],
   [
    "/christmas-events/sioux-falls-sd",
    12,
-   21
+   19
   ],
   [
    "/christmas-events/skokie-il",
    7,
-   51
+   32
   ],
   [
    "/christmas-events/slidell-la",
    7,
-   14
+   10
   ],
   [
    "/christmas-events/smithfield-nc",
    4,
-   28
+   19
   ],
   [
    "/christmas-events/smithfield-va",
    1,
-   37
+   22
+  ],
+  [
+   "/christmas-events/smiths-falls-on",
+   4,
+   1
   ],
   [
    "/christmas-events/smithtown-ny",
    1,
-   32
+   29
   ],
   [
    "/christmas-events/smithville-mo",
    1,
-   24
+   19
   ],
   [
    "/christmas-events/smyrna-tn",
    0,
-   46
+   34
   ],
   [
    "/christmas-events/somers-ct",
    1,
-   19
+   17
   ],
   [
    "/christmas-events/sonoma-ca",
    4,
-   52
+   38
   ],
   [
    "/christmas-events/south-barrington-il",
    5,
-   39
+   31
   ],
   [
    "/christmas-events/south-bend-in",
    15,
-   17
+   9
   ],
   [
    "/christmas-events/south-kingstown-ri",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/south-lyon-mi",
    0,
-   40
+   28
   ],
   [
    "/christmas-events/south-pasadena-ca",
    1,
-   13
+   10
   ],
   [
    "/christmas-events/south-riding-va",
    2,
-   44
+   35
   ],
   [
    "/christmas-events/south-saint-paul-mn",
    2,
-   17
+   10
   ],
   [
    "/christmas-events/south-san-francisco-ca",
    2,
-   44
+   39
   ],
   [
    "/christmas-events/southaven-ms",
    2,
-   28
+   24
   ],
   [
    "/christmas-events/southgate-mi",
    0,
-   32
+   26
   ],
   [
    "/christmas-events/southington-ct",
    0,
-   19
+   17
   ],
   [
    "/christmas-events/southold-ny",
    3,
-   32
+   29
   ],
   [
    "/christmas-events/sparks-nv",
    0,
-   11
+   10
   ],
   [
    "/christmas-events/spartanburg-sc",
    1,
-   24
+   19
   ],
   [
    "/christmas-events/spokane-valley-wa",
    0,
-   37
+   32
   ],
   [
    "/christmas-events/spokane-wa",
    13,
-   37
+   32
   ],
   [
    "/christmas-events/spotsylvania-courthouse-va",
    2,
-   36
+   29
   ],
   [
    "/christmas-events/spring-hill-fl",
    10,
-   22
+   17
   ],
   [
    "/christmas-events/spring-hill-tn",
    1,
-   46
+   34
   ],
   [
    "/christmas-events/springdale-ar",
    8,
-   18
+   13
   ],
   [
    "/christmas-events/springfield-il",
    10,
-   59
+   48
   ],
   [
    "/christmas-events/springfield-ma",
    7,
-   27
+   21
   ],
   [
    "/christmas-events/springfield-or",
    7,
-   25
+   18
   ],
   [
    "/christmas-events/springfield-tn",
    1,
-   46
+   34
   ],
   [
    "/christmas-events/springville-ut",
    1,
-   22
+   16
+  ],
+  [
+   "/christmas-events/spruce-grove-ab",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/st-catharines-on",
+   3,
+   2
   ],
   [
    "/christmas-events/st-charles-il",
    3,
-   21
+   16
   ],
   [
    "/christmas-events/st-helena-ca",
    2,
-   52
+   38
   ],
   [
    "/christmas-events/st-louis-mo",
    23,
-   34
+   31
   ],
   [
    "/christmas-events/st-petersburg-fl",
    29,
-   62
+   43
   ],
   [
    "/christmas-events/stafford-va",
    3,
-   44
+   35
   ],
   [
    "/christmas-events/stamford-ct",
    5,
-   21
+   18
   ],
   [
    "/christmas-events/staten-island-ny",
    9,
-   30
+   26
   ],
   [
    "/christmas-events/sterling-heights-mi",
    2,
-   40
+   28
   ],
   [
    "/christmas-events/sterling-va",
    1,
-   44
+   35
   ],
   [
    "/christmas-events/stillwater-mn",
    2,
-   30
+   25
   ],
   [
    "/christmas-events/stillwater-ok",
    1,
-   16
+   12
   ],
   [
    "/christmas-events/stockbridge-ga",
    3,
-   49
+   40
+  ],
+  [
+   "/christmas-events/stockholm-se",
+   17,
+   16
   ],
   [
    "/christmas-events/stockton-ca",
    12,
-   23
+   17
   ],
   [
    "/christmas-events/stoneham-ma",
    2,
-   22
+   19
   ],
   [
    "/christmas-events/stony-point-ny",
    2,
-   16
+   13
   ],
   [
    "/christmas-events/stow-oh",
    2,
-   36
+   32
   ],
   [
    "/christmas-events/streamwood-il",
    2,
-   39
+   31
   ],
   [
    "/christmas-events/stuart-fl",
    4,
-   21
+   16
   ],
   [
    "/christmas-events/suffolk-va",
    5,
-   37
+   22
   ],
   [
    "/christmas-events/suisun-city-ca",
    1,
-   52
+   38
   ],
   [
    "/christmas-events/summerville-sc",
    8,
-   41
+   32
   ],
   [
    "/christmas-events/sumter-sc",
    2,
-   11
+   9
+  ],
+  [
+   "/christmas-events/sundsvall-se",
+   4,
+   1
+  ],
+  [
+   "/christmas-events/sunshine-coast-qld",
+   7,
+   5
   ],
   [
    "/christmas-events/surprise-az",
    3,
-   22
+   15
   ],
   [
    "/christmas-events/sutter-creek-ca",
    1,
-   58
+   40
+  ],
+  [
+   "/christmas-events/swansea-uk",
+   8,
+   7
   ],
   [
    "/christmas-events/swedesboro-nj",
    0,
-   15
+   10
   ],
   [
-   "/christmas-events/syracuse-ny",
-   17,
-   22
+   "/christmas-events/sydney-ns",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/sydney-nsw",
+   28,
+   25
   ],
   [
    "/christmas-events/syracuse-ut",
    2,
-   22
+   16
+  ],
+  [
+   "/christmas-events/szolnok-hu",
+   2,
+   1
   ],
   [
    "/christmas-events/tacoma-wa",
    18,
-   29
+   26
   ],
   [
    "/christmas-events/tallahassee-fl",
    13,
-   12
+   9
+  ],
+  [
+   "/christmas-events/tallinn-ee",
+   16,
+   13
   ],
   [
    "/christmas-events/tamarac-fl",
    0,
-   46
+   31
   ],
   [
    "/christmas-events/tampa-fl",
    21,
-   37
+   30
+  ],
+  [
+   "/christmas-events/tampere-fi",
+   12,
+   11
   ],
   [
    "/christmas-events/tappan-ny",
    1,
-   16
+   13
   ],
   [
    "/christmas-events/tarrytown-ny",
    3,
-   16
+   13
+  ],
+  [
+   "/christmas-events/tartu-ee",
+   11,
+   8
   ],
   [
    "/christmas-events/taylor-mi",
    3,
-   32
+   26
   ],
   [
    "/christmas-events/taylors-falls-mn",
    0,
-   17
+   15
   ],
   [
    "/christmas-events/temecula-ca",
    2,
-   34
+   26
   ],
   [
    "/christmas-events/tempe-az",
    5,
-   29
+   23
   ],
   [
    "/christmas-events/temple-terrace-fl",
    2,
-   37
+   30
   ],
   [
    "/christmas-events/temple-tx",
    5,
-   28
+   20
   ],
   [
    "/christmas-events/terre-haute-in",
    1,
-   37
+   29
   ],
   [
    "/christmas-events/terrell-tx",
    1,
-   14
+   9
   ],
   [
    "/christmas-events/texas-city-tx",
    1,
-   41
+   29
   ],
   [
    "/christmas-events/the-colony-tx",
    1,
-   15
+   12
   ],
   [
    "/christmas-events/the-villages-fl",
    2,
-   19
+   13
   ],
   [
    "/christmas-events/the-woodlands-tx",
    6,
-   30
+   21
+  ],
+  [
+   "/christmas-events/thessaloniki-gr",
+   17,
+   14
   ],
   [
    "/christmas-events/thornton-co",
    2,
-   13
+   8
   ],
   [
    "/christmas-events/thousand-oaks-ca",
    5,
-   28
+   19
+  ],
+  [
+   "/christmas-events/thunder-bay-on",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/tikhvin-ru",
+   1,
+   0
   ],
   [
    "/christmas-events/tinley-park-il",
    4,
-   43
+   34
   ],
   [
    "/christmas-events/toledo-oh",
    8,
-   13
+   10
   ],
   [
    "/christmas-events/tombstone-az",
    3,
-   30
+   18
   ],
   [
    "/christmas-events/toms-river-nj",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/tooele-ut",
    1,
-   22
+   16
+  ],
+  [
+   "/christmas-events/topeka-ks",
+   13,
+   11
+  ],
+  [
+   "/christmas-events/toronto-on",
+   19,
+   18
   ],
   [
    "/christmas-events/towanda-ks",
    3,
-   33
+   27
   ],
   [
    "/christmas-events/towson-md",
    2,
-   45
+   36
   ],
   [
    "/christmas-events/tracy-ca",
    0,
-   23
+   17
   ],
   [
    "/christmas-events/travelers-rest-sc",
    0,
-   24
+   19
   ],
   [
    "/christmas-events/trenton-mi",
    2,
-   32
+   26
   ],
   [
    "/christmas-events/tri-cities-wa",
    3,
-   24
+   22
+  ],
+  [
+   "/christmas-events/trollhattan-se",
+   5,
+   2
   ],
   [
    "/christmas-events/troy-mi",
    1,
-   40
+   28
   ],
   [
    "/christmas-events/troy-ny",
    0,
-   13
+   12
   ],
   [
    "/christmas-events/truckee-ca",
    0,
-   49
+   37
   ],
   [
    "/christmas-events/tucker-ga",
    1,
-   47
+   41
   ],
   [
    "/christmas-events/tucson-az",
    24,
-   34
+   25
   ],
   [
    "/christmas-events/tulare-ca",
    2,
-   50
+   42
   ],
   [
    "/christmas-events/tulsa-ok",
    11,
-   19
+   15
   ],
   [
    "/christmas-events/tupelo-ms",
    0,
-   28
+   24
   ],
   [
    "/christmas-events/tuscaloosa-al",
    1,
-   24
+   22
   ],
   [
    "/christmas-events/tustin-ca",
    2,
-   65
+   54
+  ],
+  [
+   "/christmas-events/tuusula-fi",
+   5,
+   4
   ],
   [
    "/christmas-events/tyler-tx",
    3,
-   91
+   70
+  ],
+  [
+   "/christmas-events/uddevalla-se",
+   2,
+   1
   ],
   [
    "/christmas-events/ukiah-ca",
    1,
-   52
+   38
   ],
   [
    "/christmas-events/union-ky",
    0,
-   35
+   31
   ],
   [
    "/christmas-events/universal-city-tx",
    1,
-   45
+   32
   ],
   [
    "/christmas-events/upland-ca",
    1,
-   32
+   23
   ],
   [
    "/christmas-events/upper-arlington-oh",
    0,
-   26
+   21
   ],
   [
    "/christmas-events/utica-ny",
    4,
-   37
+   32
   ],
   [
    "/christmas-events/vacaville-ca",
    3,
-   52
+   38
   ],
   [
    "/christmas-events/vail-az",
    1,
-   34
+   25
   ],
   [
    "/christmas-events/valdosta-ga",
    5,
-   49
+   40
   ],
   [
    "/christmas-events/vallejo-ca",
    4,
-   52
+   38
   ],
   [
    "/christmas-events/valparaiso-in",
    3,
-   37
+   29
   ],
   [
    "/christmas-events/vancouver-wa",
    8,
-   37
+   32
   ],
   [
    "/christmas-events/vandalia-oh",
    0,
-   15
+   13
+  ],
+  [
+   "/christmas-events/vantaa-fi",
+   12,
+   10
+  ],
+  [
+   "/christmas-events/vasteras-se",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/velika-gorica-hr",
+   1,
+   0
   ],
   [
    "/christmas-events/venice-fl",
    1,
-   41
+   33
+  ],
+  [
+   "/christmas-events/ventspils-lv",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/verdun-qc",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/veria-gr",
+   2,
+   1
   ],
   [
    "/christmas-events/vestal-ny",
    1,
-   37
+   32
   ],
   [
    "/christmas-events/vestavia-hills-al",
    2,
-   19
+   11
+  ],
+  [
+   "/christmas-events/victoria-bc",
+   11,
+   9
   ],
   [
    "/christmas-events/victoria-tx",
    4,
-   91
+   70
   ],
   [
    "/christmas-events/victorville-ca",
    1,
-   32
+   23
   ],
   [
    "/christmas-events/vienna-va",
    0,
-   44
+   35
   ],
   [
    "/christmas-events/villa-park-il",
    2,
-   53
+   42
   ],
   [
    "/christmas-events/villa-rica-ga",
    5,
-   16
+   11
   ],
   [
    "/christmas-events/village-of-clarkston-mi",
    4,
-   40
+   28
   ],
   [
    "/christmas-events/vincentown-nj",
    1,
-   15
+   10
   ],
   [
    "/christmas-events/vineland-nj",
    2,
-   15
+   10
   ],
   [
    "/christmas-events/vinton-va",
    2,
-   43
+   36
+  ],
+  [
+   "/christmas-events/virginia-beach-va",
+   22,
+   19
   ],
   [
    "/christmas-events/visalia-ca",
    10,
-   50
+   42
   ],
   [
    "/christmas-events/vista-ca",
    4,
-   44
+   35
+  ],
+  [
+   "/christmas-events/vladikavkaz-ru",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/volsk-ru",
+   1,
+   0
   ],
   [
    "/christmas-events/waco-tx",
    10,
-   28
+   20
+  ],
+  [
+   "/christmas-events/wagga-wagga-nsw",
+   1,
+   0
   ],
   [
    "/christmas-events/wake-forest-nc",
    1,
-   28
+   19
   ],
   [
    "/christmas-events/wallington-nj",
    1,
-   35
+   30
+  ],
+  [
+   "/christmas-events/wantage-nj",
+   4,
+   3
   ],
   [
    "/christmas-events/wantagh-ny",
    3,
-   32
+   29
   ],
   [
    "/christmas-events/warner-robins-ga",
    1,
-   17
+   15
   ],
   [
    "/christmas-events/warren-mi",
    1,
-   40
+   28
   ],
   [
    "/christmas-events/warren-township-nj",
    1,
-   18
+   17
   ],
   [
    "/christmas-events/warrenton-va",
    1,
-   44
+   35
+  ],
+  [
+   "/christmas-events/warsaw-pl",
+   8,
+   7
   ],
   [
    "/christmas-events/warwick-ri",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/washington-pa",
    3,
-   30
+   28
   ],
   [
    "/christmas-events/wasilla-ak",
    9,
-   28
+   23
   ],
   [
    "/christmas-events/waterford-ct",
    1,
-   12
+   11
+  ],
+  [
+   "/christmas-events/waterford-ie",
+   34,
+   32
   ],
   [
    "/christmas-events/waterloo-ia",
    0,
-   21
+   18
   ],
   [
    "/christmas-events/watsonville-ca",
    2,
-   28
+   23
   ],
   [
    "/christmas-events/waukee-ia",
    0,
-   20
+   16
   ],
   [
    "/christmas-events/waukegan-il",
    20,
-   36
+   27
   ],
   [
    "/christmas-events/waunakee-wi",
    1,
-   24
+   19
   ],
   [
    "/christmas-events/waxahachie-tx",
    7,
-   22
+   18
   ],
   [
    "/christmas-events/wayne-nj",
    0,
-   35
+   30
   ],
   [
    "/christmas-events/wayne-pa",
    4,
-   46
+   39
   ],
   [
    "/christmas-events/waynesboro-va",
    0,
-   36
+   29
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-aalen",
+   14,
+   12
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-augsburg",
+   13,
+   12
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-basel",
+   21,
+   20
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bergheim",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-berlin",
+   61,
+   57
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bern",
+   19,
+   17
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bocholt",
+   4,
+   3
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bonn",
+   16,
+   13
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-brandenburg-an-der-havel",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-celle",
+   9,
+   6
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dormagen",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dorsten",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dortmund",
+   21,
+   17
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dresden",
+   30,
+   27
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dueren",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-duesseldorf",
+   19,
+   18
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-duisburg",
+   10,
+   8
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-essen",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-flensburg",
+   10,
+   8
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-friedrichshafen",
+   16,
+   13
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-fulda",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-giessen",
+   12,
+   11
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-goerlitz",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-gottingen",
+   9,
+   8
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-greifswald",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-grevenbroich",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-halle",
+   13,
+   12
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-hamm",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-hannover",
+   22,
+   21
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-innsbruck",
+   22,
+   20
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-iserlohn",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-jena",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-karlsruhe",
+   18,
+   17
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-leipzig",
+   14,
+   13
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-linz",
+   15,
+   14
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-luebeck",
+   22,
+   21
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-luzern",
+   30,
+   28
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-meissen",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-neubrandenburg",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-neuss",
+   7,
+   5
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-norderstedt",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-nuernberg",
+   25,
+   22
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-potsdam",
+   14,
+   12
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-quedlinburg",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-regensburg",
+   10,
+   9
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-schwerin",
+   7,
+   6
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-seiffen",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-siegen",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-solingen",
+   6,
+   5
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-st-gallen",
+   17,
+   16
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-stuttgart",
+   25,
+   22
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-velbert",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-witten",
+   3,
+   2
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-worms",
+   5,
+   4
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-wuppertal",
+   8,
+   7
+  ],
+  [
+   "/christmas-events/welkom-za",
+   1,
+   0
   ],
   [
    "/christmas-events/wellington-co",
    1,
-   41
+   31
   ],
   [
    "/christmas-events/wellington-fl",
    4,
-   47
+   43
+  ],
+  [
+   "/christmas-events/wellington-nz",
+   3,
+   1
   ],
   [
    "/christmas-events/wentzville-mo",
    4,
-   34
+   31
   ],
   [
    "/christmas-events/west-chester-pa",
    12,
-   46
+   39
   ],
   [
    "/christmas-events/west-chicago-il",
    2,
-   53
+   42
   ],
   [
    "/christmas-events/west-covina-ca",
    1,
-   13
+   10
   ],
   [
    "/christmas-events/west-dundee-il",
    2,
-   21
+   16
   ],
   [
    "/christmas-events/west-fargo-nd",
    1,
-   10
+   8
   ],
   [
    "/christmas-events/west-hartford-ct",
    0,
-   19
+   17
   ],
   [
    "/christmas-events/west-islip-ny",
    4,
-   32
+   29
   ],
   [
    "/christmas-events/west-memphis-ar",
    3,
-   26
+   20
   ],
   [
    "/christmas-events/west-orange-nj",
    4,
-   35
+   30
   ],
   [
    "/christmas-events/west-palm-beach-fl",
    24,
-   47
+   43
   ],
   [
    "/christmas-events/west-sacramento-ca",
    1,
-   58
+   40
   ],
   [
    "/christmas-events/west-saint-paul-mn",
    0,
-   17
+   10
+  ],
+  [
+   "/christmas-events/west-singapore-sg",
+   8,
+   7
   ],
   [
    "/christmas-events/westerly-ri",
    5,
-   12
+   11
   ],
   [
    "/christmas-events/westfield-in",
    2,
-   18
+   15
   ],
   [
    "/christmas-events/westfield-nj",
    1,
-   35
+   30
   ],
   [
    "/christmas-events/westland-mi",
    3,
-   32
+   26
   ],
   [
    "/christmas-events/westminster-ca",
    2,
-   65
+   54
   ],
   [
    "/christmas-events/westminster-co",
    4,
-   13
+   8
   ],
   [
    "/christmas-events/westminster-md",
    1,
-   24
+   18
   ],
   [
    "/christmas-events/westminster-sc",
    1,
-   24
+   19
   ],
   [
    "/christmas-events/westmont-il",
    1,
-   53
+   42
+  ],
+  [
+   "/christmas-events/westmount-qc",
+   2,
+   1
   ],
   [
    "/christmas-events/westwood-ma",
    4,
-   31
+   26
   ],
   [
    "/christmas-events/weymouth-ma",
    5,
-   17
+   13
   ],
   [
    "/christmas-events/wheat-ridge-co",
    4,
-   50
+   41
   ],
   [
    "/christmas-events/wheaton-il",
    9,
-   53
+   42
   ],
   [
    "/christmas-events/wheaton-md",
    3,
-   28
+   24
   ],
   [
    "/christmas-events/wheeling-il",
    4,
-   39
+   31
   ],
   [
    "/christmas-events/wheeling-wv",
    1,
-   12
+   8
+  ],
+  [
+   "/christmas-events/whitby-on",
+   2,
+   1
+  ],
+  [
+   "/christmas-events/whitchurch-stouffville-on",
+   1,
+   0
   ],
   [
    "/christmas-events/white-bear-lake-mn",
    1,
-   30
+   25
   ],
   [
    "/christmas-events/white-marsh-md",
    4,
-   45
+   36
   ],
   [
    "/christmas-events/white-plains-ny",
    1,
-   16
+   13
   ],
   [
    "/christmas-events/white-settlement-tx",
    1,
-   16
+   10
   ],
   [
    "/christmas-events/wichita-falls-tx",
    6,
-   91
+   70
   ],
   [
    "/christmas-events/wichita-ks",
    22,
-   33
+   27
   ],
   [
    "/christmas-events/williamsburg-va",
    4,
-   37
+   22
   ],
   [
    "/christmas-events/willingboro-nj",
    1,
-   15
+   10
   ],
   [
    "/christmas-events/wilmette-il",
    5,
-   51
+   32
   ],
   [
    "/christmas-events/wilmington-de",
    11,
-   15
+   14
   ],
   [
    "/christmas-events/wilmington-nc",
    8,
-   40
+   31
   ],
   [
    "/christmas-events/wilsonville-or",
    2,
-   22
+   16
   ],
   [
    "/christmas-events/windsor-ca",
    1,
-   52
+   38
   ],
   [
    "/christmas-events/windsor-co",
    3,
-   41
+   31
   ],
   [
    "/christmas-events/windsor-ct",
    1,
-   19
+   17
+  ],
+  [
+   "/christmas-events/winnipeg-mb",
+   8,
+   7
   ],
   [
    "/christmas-events/winston-salem-nc",
    19,
-   27
+   21
   ],
   [
    "/christmas-events/winter-garden-fl",
    5,
-   19
+   13
   ],
   [
    "/christmas-events/winter-park-fl",
    1,
-   64
+   51
   ],
   [
    "/christmas-events/woodbridge-nj",
    1,
-   18
+   17
   ],
   [
    "/christmas-events/woodbridge-va",
    6,
-   44
+   35
   ],
   [
    "/christmas-events/woodburn-or",
    1,
-   40
+   31
   ],
   [
    "/christmas-events/woodbury-ct",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/woodbury-mn",
    3,
-   30
+   25
   ],
   [
    "/christmas-events/woodland-ca",
    2,
-   58
+   40
   ],
   [
    "/christmas-events/woodland-park-co",
    2,
-   25
+   20
   ],
   [
    "/christmas-events/woodstock-il",
    6,
-   21
+   16
   ],
   [
    "/christmas-events/worcester-ma",
    11,
-   27
+   21
   ],
   [
    "/christmas-events/wyandotte-mi",
    2,
-   32
+   26
   ],
   [
    "/christmas-events/wylie-tx",
    0,
-   14
+   9
   ],
   [
    "/christmas-events/wyoming-mi",
    1,
-   35
+   33
   ],
   [
    "/christmas-events/yacolt-wa",
    0,
-   37
+   32
   ],
   [
    "/christmas-events/yakima-wa",
    9,
-   24
+   22
+  ],
+  [
+   "/christmas-events/yakutsk-ru",
+   3,
+   1
+  ],
+  [
+   "/christmas-events/yilbasi-eskisehir-tr",
+   1,
+   0
   ],
   [
    "/christmas-events/yonkers-ny",
    2,
-   16
+   13
   ],
   [
    "/christmas-events/york-pa",
    3,
-   19
+   16
   ],
   [
    "/christmas-events/yorktown-va",
    4,
-   37
+   22
   ],
   [
    "/christmas-events/yorkville-il",
    4,
-   38
+   33
+  ],
+  [
+   "/christmas-events/yoshkar-ola-ru",
+   3,
+   2
   ],
   [
    "/christmas-events/youngstown-oh",
    3,
-   21
+   18
   ],
   [
    "/christmas-events/ypsilanti-mi",
    0,
-   33
+   27
   ],
   [
    "/christmas-events/yuba-city-ca",
    4,
-   58
+   40
   ],
   [
    "/christmas-events/yucaipa-ca",
    1,
-   32
+   23
   ],
   [
    "/christmas-events/yukon-ok",
    2,
-   28
+   23
   ],
   [
    "/christmas-events/yuma-az",
    2,
-   30
+   18
+  ],
+  [
+   "/christmas-events/zadar-hr",
+   5,
+   3
+  ],
+  [
+   "/christmas-events/ziemassvetki-dobele-lv",
+   1,
+   0
+  ],
+  [
+   "/christmas-events/ziemassvetki-ventspils-lv",
+   2,
+   1
   ],
   [
    "/christmas-events/zionsville-in",
    7,
-   18
+   15
   ]
  ],
  "uncounted_city_pages": [],
