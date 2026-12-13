@@ -1758,9 +1758,9 @@
  "nh-lincoln-day": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/",
-  "checked": "2026-12-09",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the four class listings (Coach 672306, First Class 672311, Crown 761816, Premier 672314) on December 9, 2026.",
-  "tickets": "On sale: 13 departures on 8 days left, December 11 to December 23; Coach is sold out on both December 12 trains (waitlist), and Premier on December 12 at noon, December 13 at 2 pm and December 19 at noon (checked December 9, 2026)",
+  "checked": "2026-12-13",
+  "note": "Read from the ride's FareHarbor calendar and the four class listings (Coach 672306, First Class 672311, Crown 761816, Premier 672314) on December 13, 2026; one coach adult checkout came to $29.79, fees included.",
+  "tickets": "On sale: 7 departures on 5 days left, December 18 to 23. Coach is on a waitlist on December 20 and down to 1 spot on December 19 and 23; Crown Class has seats on every train and Premier is down to 1 to 3 spots (checked December 13, 2026)",
   "price": "Coach: adults 13 and up $29.79; children 3 to 12 $26.96; toddlers free. First Class $45.53 and $40.30 (12 and under); Crown $49.73 and $43.24; Premier $54.99 and $50.80. Prices include fees.",
   "price_low": 26.96,
   "price_high": 54.99,
@@ -1810,7 +1810,8 @@
     50.8,
     "prices include fees"
    ]
-  ]
+  ],
+  "few_left": true
  },
  "oh-nelsonville": {
   "status": "update",

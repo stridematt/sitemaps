@@ -424,12 +424,22 @@
   }
  },
  "nh-lincoln-day": {
-  "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Coach is about $27 for children.",
+  "lede": "The Granite State Railway's Santa Express is a one-hour train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Five days are left: Friday, December 18 at 2:00 pm, Saturday and Sunday, December 19 and 20 at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23 at 2:00 pm. Coach is $29.79 for adults and $26.96 for children 3 to 12, fees included, and coach was down to its last seats or a waitlist on four of those days when this page was checked on December 13.",
   "sections": [
+   {
+    "h": "Times and seats left",
+    "p": [
+     "On FareHarbor on December 13, 2026, these Santa Express trains were left: Friday, December 18 at 2:00 pm; Saturday, December 19 at noon and 2:00 pm; Sunday, December 20 at noon and 2:00 pm; Tuesday, December 22 at 2:00 pm; and Wednesday, December 23 at 2:00 pm.",
+     "Coach had seats on December 18 and December 22, showed 1 spot left on both December 19 trains and on December 23, and was on a waitlist for both December 20 trains. Crown Class had seats on every train. First Class had seats on every train except Saturday, December 19 at noon, which was on a waitlist, and showed 12 spots left at 2:00 pm that day. Premier was down to 1 to 3 spots on every train.",
+     "If coach is gone on the day you want, Crown Class is the class with the most room left, at $49.73 for adults and $43.24 for children 12 and under."
+    ]
+   },
    {
     "h": "Prices",
     "p": [
-     "Coach is $29.79 for adults 13 and up, $26.96 for children 3 to 12, and free for toddlers, including fees. The booking page lists Premier from $54.99, Crown Class from $49.73 and First Class from $45.53."
+     "Coach is $29.79 for adults 13 and up, $26.96 for children 3 to 12, and free for toddlers under 3. First Class is $45.53 and $40.30 for children 12 and under, Crown Class $49.73 and $43.24, and Premier $54.99 and $50.80.",
+     "These prices already include the fees: one coach adult ticket on December 22 came to $29.79 at checkout on December 13, 2026, the line labeled as including New Hampshire DOT fees. Trip protection is an optional 10% on top. For two adults and two children 3 to 12, coach comes to $113.50 and Crown Class to $185.94.",
+     "Cancelling more than 48 hours before the train gets a partial refund, minus $10 per adult ticket and $5 per child ticket. Within 48 hours the booking cannot be refunded, and you can move it to another date in the same year for a $5 fee."
     ]
    },
    {
@@ -449,7 +459,7 @@
    {
     "h": "Practical details",
     "p": [
-     "Advance reservations are required, trains run in snow, and pets are not allowed. If someone in your group needs help boarding, call the railway ahead of time. The season ends December 23, so there is no Christmas Eve train.",
+     "Advance reservations are required, trains run in snow, and pets are not allowed. If someone in your group needs help boarding, call the railway ahead of time. The last Santa Express runs Wednesday, December 23, so there is no Christmas Eve train.",
      "The booking page lists the meeting point as 64 Railroad Street in Lincoln, and the train starts and ends at the same station. Drinks and snacks beyond the included items are not part of the ticket."
     ]
    },
@@ -481,11 +491,23 @@
   "qa": [
    [
     "When is the Santa Express in Lincoln, NH?",
-    "Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and December 22 and 23 at 2:00 pm, through December 23, 2026, from 64 Railroad Street, Lincoln."
+    "The last trains are Friday, December 18 at 2:00 pm, Saturday and Sunday, December 19 and 20 at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23 at 2:00 pm, from 64 Railroad Street, Lincoln."
+   ],
+   [
+    "Are there still Santa Express tickets?",
+    "On December 13, 2026, every train still had Crown Class seats. Coach had seats on December 18 and 22, 1 spot left on December 19 and 23, and a waitlist on December 20."
    ],
    [
     "How much is the Granite State Railway Santa Express?",
-    "Coach is $29.79 for adults and $26.96 for children 3 to 12, fees included. Premier starts at $54.99."
+    "Coach is $29.79 for adults and $26.96 for children 3 to 12, fees included, and toddlers ride free. Crown Class is $49.73 and $43.24, and Premier starts at $54.99."
+   ],
+   [
+    "Are there extra fees at checkout?",
+    "No. FareHarbor's prices for the Santa Express already include fees; only optional trip protection, 10%, is added."
+   ],
+   [
+    "Can I cancel Santa Express tickets?",
+    "More than 48 hours before the train you get a partial refund, minus $10 per adult and $5 per child. Within 48 hours there are no refunds, but you can move to another date for $5."
    ],
    [
     "How long is the Santa Express?",
@@ -510,13 +532,9 @@
    [
     "Can I bring a stroller on the Santa Express?",
     "No. Strollers cannot be used aboard, so leave it in the car."
-   ],
-   [
-    "Is there a Santa Express on weekdays?",
-    "Fridays in December at 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm."
    ]
   ],
-  "teaser": "An hour on the Pemigewasset River from Lincoln with Santa and Mrs. Claus, coach about $27 for kids. Every December date still open.",
+  "teaser": "An hour on the Pemigewasset River from Lincoln with Santa and Mrs. Claus, coach $26.96 for kids with fees included. Five days left, December 18 to 23, and coach is nearly gone.",
   "sources": [
    "https://gsscenic.com/santa-trains/",
    "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/?flow=1489290&full-items=yes",
@@ -525,9 +543,10 @@
    "https://www.conwayscenic.com/excursions/santas-holiday-express/",
    "https://gsscenic.com/frequently-asked-questions/",
    "https://fareharbor.com/embeds/book/gsscenic/items/672306/?full-items=yes&flow=no",
-   "https://gsscenic.com/"
+   "https://gsscenic.com/",
+   "https://fareharbor.com/embeds/book/gsscenic/items/672306/availability/-20686344/book/?flow=1489290&full-items=yes"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-13",
   "book": "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes",
   "media": {
    "credit": "Granite State Railway",
@@ -606,6 +625,58 @@
     "Lincoln NH Santa Express Train {year}: {from}"
    ],
    "lead": "A one-hour Santa train from Lincoln Station along the Pemigewasset River in New Hampshire."
+  },
+  "tip": "If coach shows a waitlist or 1 spot left, check Crown Class for the same train. It had seats on every Santa Express left on December 13, and it is $49.73 for adults and $43.24 for children.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Four classes, with the prices on the Granite State Railway's Santa Express booking page, fees included (checked December 13, 2026). Every class gets a candy cane, a bell and a visit from Santa. Family of four means two adults and two children 3 to 12.",
+   "cards": [
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 29.79,
+     "child": 26.96,
+     "badge": "Lowest price",
+     "who": "Bench seating, a candy cane, a sleigh bell and the chance to write Santa a letter when he visits your car.",
+     "facts": [
+      "Nearly gone: waitlist on December 20, 1 spot left on December 19 and 23",
+      "Toddlers under 3 ride free"
+     ]
+    },
+    {
+     "name": "Crown Class",
+     "short": "Crown",
+     "adult": 49.73,
+     "child": 43.24,
+     "badge": "Most seats left",
+     "top": true,
+     "who": "Renovated this fall, with individual chairs at tables for four and a cookie.",
+     "facts": [
+      "Seats on every train left on December 13"
+     ]
+    },
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "adult": 45.53,
+     "child": 40.3,
+     "who": "A table seat for your group.",
+     "facts": [
+      "Waitlist on December 19 at noon; 12 spots left at 2:00 pm that day"
+     ]
+    },
+    {
+     "name": "Premier",
+     "short": "Premier",
+     "adult": 54.99,
+     "child": 50.8,
+     "who": "The 103 car with couch seating, cookie and hot chocolate, a bell, and a wristband for first access to photos with Santa.",
+     "facts": [
+      "Down to 1 to 3 spots on every train"
+     ]
+    }
+   ],
+   "lap": "Toddlers under 3 ride free in Coach."
   }
  },
  "nh-lincoln-evening": {
