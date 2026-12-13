@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { POPUP_JS, POPUP_JS_PATH, POPUP_JS_PREFIX, POPUP_LOADER, POPUP_GUARD, POPUP_IMG_NAMES, POPUP_IMG_PREFIX, popupInject, popupGuard, popupAsset, popupImage, popupNear, popupTrain, popupNearJson, popupClosest, popupPlace, popupGo, afBook, AF_BOOK, AF_BOOK_URL } from "../src/popup/index.js";
+import { POPUP_JS, POPUP_JS_PATH, POPUP_ON, POPUP_OFF_JS, POPUP_SERVED, POPUP_JS_PREFIX, POPUP_LOADER, POPUP_GUARD, POPUP_IMG_NAMES, POPUP_IMG_PREFIX, popupInject, popupGuard, popupAsset, popupImage, popupNear, popupTrain, popupNearJson, popupClosest, popupPlace, popupGo, afBook, AF_BOOK, AF_BOOK_URL } from "../src/popup/index.js";
 import { popupMin } from "../scripts/build_popup.mjs";
 import { siteDiet, SITE_DIET } from "../src/index.js";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -99,8 +99,9 @@ const page = (lang = "en", body = "<main>x</main>") => `<html lang="${lang}-US">
 // the script's address
 {
   const r = popupAsset(POPUP_JS_PATH, "GET");
-  assert.equal(await r.text(), POPUP_JS);
+  assert.equal(await r.text(), POPUP_SERVED);
   assert.match(r.headers.get("cache-control"), /immutable/);
+  assert.equal(await popupAsset("/rtt/popup.1eletol.js", "GET").text(), POPUP_SERVED, "a page cached with an older address gets today's file");
   assert.match(popupAsset("/rtt/popup.old.js", "GET").headers.get("cache-control"), /max-age=600/);
   console.log("ok popup asset route");
 }
@@ -348,6 +349,31 @@ function browser(html, path, opt = {}) {
   assert.match(no.d.getElementById("rxp-err").textContent, /Type your city/);
   console.log("ok popup shared location (visitor)");
 }
+// Dec 13 2026: the switch. Off: the served file shows nothing, calls nothing, and still keeps v8 away on English pages.
+{
+  assert.equal(POPUP_SERVED, POPUP_ON ? POPUP_JS : POPUP_OFF_JS);
+  new Function(POPUP_OFF_JS);
+  assert.ok(!/fetch|hooks\.zapier|rxp-peek|localStorage|createElement/.test(POPUP_OFF_JS), "off: no bar, no form, no calls, nothing stored");
+  const run = (url, html) => {
+    const dom = new JSDOM(html, { url, runScripts: "outside-only" });
+    dom.window.eval(POPUP_OFF_JS);
+    return { flag: !!dom.window.__rxp10, body: dom.window.document.body.innerHTML };
+  };
+  const en = run("https://www.rallytakesthetrain.com/christmas-events/san-diego-ca", '<html lang="en-US"><body><div id="page"><p>x</p></div></body></html>');
+  assert.ok(en.flag, "English page: v8 stands down");
+  assert.equal(en.body, '<div id="page"><p>x</p></div>', "and nothing is added to the page");
+  assert.ok(!run("https://www.rallytakesthetrain.com/weihnachtszuege", '<html lang="en-US"><body><div id="page"><div lang="de">x</div></div></body></html>').flag, "German content: v8 runs as before");
+  assert.ok(!run("https://www.rallytakesthetrain.com/x?lang=fr", '<html lang="en-US"><body></body></html>').flag, "?lang=fr: v8 runs as before");
+  assert.ok(!run("https://www.rallytakesthetrain.com/cart", '<html lang="en-US"><body></body></html>').flag, "skipped paths untouched");
+  // and v8, guarded, really does stop when the flag is set
+  const v8 = popupGuard("<script>(function (run) {run()})(function () { 'use strict'; /* === SETTINGS === */ var CFG = { hook: 1, popup_name: 'christmas_weekly_alerts' }; window.__v8ran = 1; });</script>");
+  assert.ok(v8.includes(POPUP_GUARD));
+  const d2 = new JSDOM('<html lang="en"><body></body></html>', { url: "https://www.rallytakesthetrain.com/", runScripts: "outside-only" });
+  d2.window.eval(POPUP_OFF_JS); d2.window.eval(v8.replace(/<\/?script>/g, ""));
+  assert.ok(!d2.window.__v8ran, "guarded v8 does not run on an English page while off");
+  console.log("ok popup switch (" + (POPUP_ON ? "on" : "off") + ")");
+}
 console.log("popup tests passed");
 // the simulated browsers keep their timers running: end here
 process.exit(0);
+

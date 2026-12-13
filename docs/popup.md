@@ -1,5 +1,9 @@
 # The email pop-up (v10, Dec 9 2026)
 
+> **Off since Dec 13 2026.** Matt: "can you turn off this sitewide pop up? It isn't doing anything." The bar ("Hi,
+> we're Matt and Kelsey, 47 Christmas events near San Diego this weekend") and its card no longer show anywhere.
+> Everything below describes how it worked, so it can come back as it was. See "Off since Dec 13 2026" at the end.
+
 Matt asked for a pop-up that is "super genuine": the family's Christmas photo, "Hi, we're Matt and Kelsey", the story of
 the book, the weekly Christmas events email and the four pages worth the most to the site. Then: photos in R2, the
 visitor's city found automatically, mobile first, and "we can collapse and have them engage if they are interested".
@@ -63,3 +67,35 @@ script on the pages CI saves.
 Edit `popup.js`, run `node worker/scripts/build_popup.mjs`, then `node worker/test/popup.test.mjs`. New photos: add
 them to `worker/assets/popup/` with a name `POPUP_IMG_NAMES` allows (or widen it); a changed photo needs a new name,
 because R2 keeps the first copy and browsers keep it a year.
+
+## Off since Dec 13 2026
+
+One switch: `POPUP_ON` in `worker/src/popup/index.js`, now `false`.
+
+**What off does**
+- Every page still gets the same `<script id="rtt-pop0" src="/rtt/popup.<hash>.js" defer data-rtt-inline>` in
+  `<head>`, but the file it loads is `POPUP_OFF_JS` (one line, under 600 characters) instead of the v10 script.
+- `POPUP_OFF_JS` draws nothing, calls nothing (no `/rtt/popup/near.json`, no Zapier, no GA4, Meta or TikTok events)
+  and stores nothing. It only sets `window.__rxp10` on English pages, using v10's own language test (`?lang=`, then
+  the `lang` of the page content, then `<html lang>`), and skips the same paths (cart, checkout, account, shop,
+  ad-free).
+- Why it still sets the flag: v8, the older modal pop-up, is still in Squarespace's footer code injection, and the
+  Worker's `popupGuard` makes it stop when `window.__rxp10` is set. Without the flag, turning v10 off would bring v8's
+  full screen modal back on every English page. With it, English pages get no pop-up at all and other languages keep
+  v8 exactly as they had it.
+- Pages cached with the old address (`/rtt/popup.1eletol.js`, the last v10 file) get the off file too: `popupAsset`
+  answers any `/rtt/popup.*.js` with what is served today.
+- Unchanged: `afBook` (the book gift inside the $1 ad-free dialog), the email click gates, the boarding pass pop-up,
+  the photo and `near.json` routes (harmless, nothing calls them now), and `#christmas-alerts` links, which now just
+  do nothing instead of opening the card.
+- `test/popup.test.mjs` "popup switch" checks the off file adds nothing to the page, sets the flag on English pages
+  only, and that a guarded v8 script stays quiet while it is off. Every v10 test still runs against the v10 script, so
+  it stays ready to turn back on.
+
+**Turn it back on:** set `POPUP_ON = true`, open a PR, merge. The v10 script, photos and tests are all still here.
+It also retires itself on its own dates (no form after Dec 22, gone after Dec 26), so for 2027 update `formEnds` and
+`showEnds` in `popup.js` and rebuild (`node worker/scripts/build_popup.mjs`).
+
+**Turn v8 off too (other languages):** that is Squarespace, not the Worker: Settings, Developer Tools, Code
+Injection, Footer, the block that starts with the `RTT Christmas alerts pop-up` comment. Remove the block (or wrap it in
+`<!-- -->`), save, and copy it into this repo first so it is on record.
