@@ -43,6 +43,7 @@ import { GUIDE_VOICE, GUIDE_VOICE_UNTIL } from "./guide-voice.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
+import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
 import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, popupPlace, afBook, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { stripAds } from "./topstrip.js";
@@ -11314,7 +11315,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return inviteInject(popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p), p);   // Dec 11 2026: Invite a friend on every guide (src/invite.js)   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
+  return giftpopInject(inviteInject(popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p), p), p);   // Dec 13 2026: the Christmas gift pop-up on every page (src/giftpop/index.js)   // Dec 11 2026: Invite a friend on every guide (src/invite.js)   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
      // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
      // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
@@ -11323,7 +11324,7 @@ function siteDiet(html, path) {
 async function trainDiet(request, res) {
   try {
     if (!res || !/text\/html/.test(res.headers.get("content-type") || "")) return res;
-    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = popupInject(hnInject(ssInject(siteDietOnly(h, p), p), p), p);
+    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = giftpopInject(popupInject(hnInject(ssInject(siteDietOnly(h, p), p), p), p), p);
     const hd = new Headers(res.headers); hd.delete("content-length");
     return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { console.log("train diet", e && e.message); return res; }
@@ -13266,6 +13267,8 @@ var index_default = {
         const pj = await popupNearJson(request, env, ctx, { getGlobe, getTrains, trBk, nearHubs: bellNearHubs, place: (me) => popupPlace(env && env.EVENTS_DB, me), nearAll: (rq, e2, c2) => nearAllJson(rq, e2, c2, { getServices }) });
         return new Response(request.method === "HEAD" ? null : JSON.stringify(pj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": pj.where ? "private, max-age=600" : "private, max-age=60", "x-robots-tag": "noindex" } });
       }
+      // Dec 13 2026: the Christmas gift pop-up's script (src/giftpop/index.js)
+      if (du.pathname.startsWith(GIFTPOP_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return giftpopAsset(du.pathname, request.method);
       // Dec 8 2026: the Christmas Live notification bell's script (src/bell/index.js)
       if (du.pathname.startsWith(BELL_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return bellAsset(du.pathname, request.method);
       // Dec 8 2026: the bell card's three newest Christmas Live videos and today's numbers (bellLive, src/bell/index.js)
