@@ -9,16 +9,25 @@ It replaces the email pop-up (v10), turned off the same day ([popup.md](popup.md
 ## What a visitor sees (English pages)
 
 Ten seconds after the page is read, a card opens over a dimmed page: a bottom sheet on phones, a centered card on
-computers.
+computers. Version 2, the same day (Matt: "make it more urgency related, order today and get it before christmas.
+include our reedsy review ... say who it is for so someone would think who to buy it for. let's sell some books").
 
-- The book's cover, tilted, on a dark green panel with snow and a gold ticket edge, and a red "Christmas gift" ribbon.
-- "From our family to yours", then the headline **Gift Rally Takes the Train this Christmas**.
-- Two lines: the corgi picture book Kelsey wrote in memory of her mom; hand painted in watercolor, for little ones up
-  to age 5 and their grandparents.
-- **Gift the book on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`).
+- The book's cover on a dark green panel with snow, and a red "Christmas gift" ribbon.
+- **The urgency bar** (red, with a pulsing dot): "12 days until Christmas. Order today, get it before Christmas". The
+  number counts down by itself.
+- The headline **Order Rally Takes the Train today, get it before Christmas**, and two lines about the book.
+- **Who is on your list?** Six chips so the reader thinks of a person: Grandkids, Toddlers and preschoolers, Kids who
+  love trains, Dog and corgi lovers, A new baby, Grandparents (`WHO` in `giftpop.js`).
+- **The Reedsy review**: five stars, the quote the homepage uses, "Kathryn Bettendorf, Reedsy Discovery, Must Read".
+- **Order today on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`). It stays pinned to the bottom of the card
+  on small screens, so the button is always in view.
 - **Get it on Kindle**, "See inside for free" (`amazon.com/dp/B0HN8Z34LP`; the free part is Amazon's free sample).
 - **Gift Kindle Unlimited** (`amazon.com/gp/kindle/ku/gift_landing`).
-- "Not now", and Amazon's required line: "As an Amazon Associate we earn from qualifying purchases."
+- "Not now", "Amazon shows your delivery date at checkout", and Amazon's required Associates line.
+
+**From Dec 22 (`orderBy`)** a paperback may not arrive in time, so the card stops promising it: the bar says "The
+Kindle edition arrives today", the headline becomes "Still need a gift? Send Rally Takes the Train today", and the red
+button is the Kindle edition. Move `orderBy` if Amazon's delivery dates say otherwise.
 
 Every link carries `tag=rallytakesthe-20`, opens in a new tab, and is `rel="sponsored noopener"`. Each also has
 `utm_source=rallytakesthetrain&utm_medium=popup&utm_campaign=christmas_gift_<paperback|kindle|kindle_unlimited_gift>`.

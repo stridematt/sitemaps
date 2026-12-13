@@ -65,7 +65,12 @@ function browser(path, opt = {}) {
   await wait(120);
   const root = b.d.getElementById("rgp"), card = root.querySelector('[role="dialog"]');
   assert.ok(root.classList.contains("on") && card.getAttribute("aria-modal") === "true", "the card is open");
-  assert.match(root.querySelector(".rgp-h").textContent, /^Gift Rally Takes the Train this Christmas$/);
+  assert.match(root.querySelector(".rgp-h").textContent, /^Order Rally Takes the Train today, get it before Christmas$/);
+  assert.match(root.querySelector(".rgp-u").textContent, /^\d+ days until Christmas\s*Order today, get it before Christmas$/, "the urgency bar");
+  assert.equal(root.querySelectorAll(".rgp-who li").length, 6, "who it is for");
+  assert.match(root.querySelector(".rgp-rv").textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
+  assert.equal(root.querySelector(".rgp-st").getAttribute("aria-label"), "5 out of 5 stars");
+  assert.ok(root.querySelector('.rgp-go[data-rgp-go="paperback"]'), "the paperback is the red button");
   const links = [...root.querySelectorAll("a[href]")];
   assert.equal(links.length, 3, "three ways to give it");
   for (const a of links) {
@@ -97,6 +102,12 @@ function browser(path, opt = {}) {
   const a = c.d.querySelector('#rgp [data-rgp-go="paperback"]'); a.addEventListener("click", (e) => e.preventDefault()); a.click();
   assert.ok(c.w.localStorage.getItem("rgp-clicked") && !c.w.localStorage.getItem("rgp-snooze"), "a click is not a no");
   assert.ok(c.events.some((e) => e[1] === "giftpop_click" && e[2].destination === "paperback"));
+  // Dec 22 on: too late to promise the paperback, so Kindle leads and nothing says "before Christmas"
+  const late = browser("/", { before: (w) => { w.Date.now = () => Date.parse("2026-12-23T09:00:00"); } }); await wait(120);
+  const lr = late.d.getElementById("rgp");
+  assert.ok(lr.querySelector('.rgp-go[data-rgp-go="kindle"]') && !/before Christmas/.test(lr.textContent), "late: Kindle first, no delivery promise");
+  assert.match(lr.querySelector(".rgp-u").textContent, /^2 days until Christmas/);
+  assert.equal(lr.querySelectorAll("a[href*='tag=rallytakesthe-20']").length, 3);
   console.log("ok giftpop close and click");
 }
 {
