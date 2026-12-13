@@ -6,7 +6,7 @@
    2. HUB_ADS_JS: the first time a visitor uses a feature (types in the search, taps Near me, a quick chip, a day, a kind,
       the map, a share link with a search in it), Google's script loads (the first view, which lists popular cities, never does); when results show, one in-feed ad (AdSense unit
       8923300643) goes in after the first group of results. A re-render keeps the same ad (no new request) for 25
-      seconds; after that a new search can bring a new one, at most 4 per visit. Ad-free pass holders and the kids view
+      seconds; after that a new search can bring a new one, at most 4 per visit (since Dec 12 at the end of the results, see 4). Ad-free pass holders and the kids view
       never get one (rttAdGate).
    3. Dec 9 2026 (Matt: "install this ad on the main christmas events page between the blue section and where they
       search", with the AdSense code for the same in-feed unit): HUB_TOP_AD goes into the page between the night
@@ -14,7 +14,12 @@
       is filled only after the page has finished loading, and only once it is within 600px of the screen (at once on
       a computer, on the way down on a phone); Google's script still does not download with the page. On a computer
       its space (130px) is kept from the first paint, so the search box does not jump when the ad arrives. Pass
-      holders and the kids view never see it or its space; a visitor whose browser blocks ads has the space removed. */
+      holders and the kids view never see it or its space; a visitor whose browser blocks ads has the space removed.
+   4. Dec 12 2026 (Matt: "qa and resolve the mobile tapping issue", after watching a visitor struggle to tap on a phone):
+      the in-feed ad went in after the first group of results about half a second after a tap on a chip, then grew
+      when Google filled it, so the cards under the visitor's thumb jumped down 80 to 300px. It now goes at the end of
+      the results (below every card), so nothing a visitor is about to tap moves. On phones the top ad's space is kept
+      from the first paint too (170px: the fluid unit fills at about 123px plus its label), as computers already had. */
 const BLOCKS = [
   ["<!-- RTT Black Friday top card", "<!-- /RTT Black Friday top card -->"],
   ["<!-- RTT ad speed-up v1", "<!-- /RTT ad speed-up v1 -->"],
@@ -33,7 +38,7 @@ export const ADS_LOAD_NEW = "(w.rttAdGate||function(f){f()})(function(){w.rttHub
 // The <ins> itself is added by the script when the ad is asked for, not here: an unfilled <ins> waiting in the page
 // would be taken by the next plain adsbygoogle.push() from any other code. The class is rtt-ad--hub because the
 // site's own ad code already uses rtt-ad--top for its 728px banner.
-export const HUB_TOP_AD = `<style id="rtt-hub-top-css">aside.rtt-ad--hub{display:block;box-sizing:border-box;margin:18px 0 30px;padding:0 0 12px;border-bottom:1px solid rgba(43,38,34,.1);text-align:left}aside.rtt-ad--hub .rtt-ad__label{margin:0 0 6px!important;font:700 11px/1.6 Nunito,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#8a7f77!important}@media (min-width:760px){aside.rtt-ad--hub{min-height:130px}}aside.rtt-ad--hub:has(ins[data-ad-status="unfilled"]),html.rtt-adfree aside.rtt-ad--hub,html.rtt-kids-mode aside.rtt-ad--hub,aside.rtt-ad--hub[hidden]{display:none!important}@media print{aside.rtt-ad--hub{display:none!important}}</style><aside class="rtt-ad rtt-ad--hub" id="rtt-hub-top" aria-label="Advertisement"><p class="rtt-ad__label">Advertisement</p></aside>`;
+export const HUB_TOP_AD = `<style id="rtt-hub-top-css">aside.rtt-ad--hub{display:block;box-sizing:border-box;margin:18px 0 30px;padding:0 0 12px;border-bottom:1px solid rgba(43,38,34,.1);text-align:left}aside.rtt-ad--hub .rtt-ad__label{margin:0 0 6px!important;font:700 11px/1.6 Nunito,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#8a7f77!important}aside.rtt-ad--hub{min-height:170px}@media (min-width:760px){aside.rtt-ad--hub{min-height:130px}}aside.rtt-ad--hub:has(ins[data-ad-status="unfilled"]),html.rtt-adfree aside.rtt-ad--hub,html.rtt-kids-mode aside.rtt-ad--hub,aside.rtt-ad--hub[hidden]{display:none!important}@media print{aside.rtt-ad--hub{display:none!important}}</style><aside class="rtt-ad rtt-ad--hub" id="rtt-hub-top" aria-label="Advertisement"><p class="rtt-ad__label">Advertisement</p></aside>`;
 
 export function hubAdsLean(html) {
   let out = String(html);
@@ -72,8 +77,8 @@ function anchor(root){var ls=root.querySelectorAll("ul.xn-list"),t=0,a=null;for(
 function mk(){var b=d.createElement("aside");b.className="rtt-ad rtt-ad--feed";b.setAttribute("aria-label","Advertisement");b.innerHTML='<p class="rtt-ad__label">Advertisement</p><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="'+KEY+'" data-ad-client="'+PUB+'" data-ad-slot="'+SLOT+'"></ins>';return b}
 function place(root){if(!want||d.documentElement.classList.contains("rtt-adfree")||d.documentElement.classList.contains("rtt-kids-mode"))return;var a=anchor(root);if(!a||!a.parentNode)return;
 if(box&&root.contains(box))return;
-var now=Date.now();if(box&&now-last<GAP){a.parentNode.insertBefore(box,a.nextSibling);return}
-if(n>=MAX)return;box=mk();a.parentNode.insertBefore(box,a.nextSibling);n++;last=now;
+var now=Date.now();if(box&&now-last<GAP){root.appendChild(box);return}
+if(n>=MAX)return;box=mk();root.appendChild(box);n++;last=now;
 try{if(w.rttAdPush)w.rttAdPush(box);else(w.adsbygoogle=w.adsbygoogle||[]).push({})}catch(e){}
 try{w.gtag&&w.gtag("event","hub_feed_ad",{n:n})}catch(e){}}
 function watch(id){var r=d.getElementById(id);if(!r||!w.MutationObserver)return;new MutationObserver(function(){if(!want)return;clearTimeout(tm);tm=setTimeout(function(){(w.rttAdGate||function(f){f()})(function(){place(r)})},600)}).observe(r,{childList:true,subtree:true})}

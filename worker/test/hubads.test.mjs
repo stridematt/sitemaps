@@ -31,6 +31,10 @@ await t("a tap loads Google's script; results get one in-feed ad; a re-render ke
   const a = w.document.querySelectorAll("#xn-out aside.rtt-ad--feed"); assert.equal(a.length, 1); assert.equal(w.__push, 1);
   assert.equal(a[0].querySelector("ins").getAttribute("data-ad-slot"), "8923300643"); assert.equal(a[0].querySelector("ins").getAttribute("data-ad-format"), "fluid");
   assert.equal(a[0].previousElementSibling.className, "xn-list");
+  // Dec 12 2026: the ad sits after every result, so no card moves when it arrives (results with more than one group)
+  w.document.getElementById("xn-out").innerHTML = '<h3 class="xn-grp">x</h3><ul class="xn-list">' + "<li>e</li>".repeat(5) + '</ul><a class="xn-more">See all</a><h3 class="xn-grp">y</h3><ul class="xn-list"><li>f</li></ul><p class="xn-tail">more</p>'; await sleep(800);
+  { const out = w.document.getElementById("xn-out"), ad = out.querySelectorAll("aside.rtt-ad--feed");
+    assert.equal(ad.length, 1); assert.equal(out.lastElementChild, ad[0], "the ad is the last thing in the results"); assert.equal(w.__push, 1); }
   render(w, 5); await sleep(800);
   assert.equal(w.document.querySelectorAll("#xn-out aside.rtt-ad--feed").length, 1); assert.equal(w.__push, 1);   // no new request
   render(w, 2); await sleep(800);
@@ -54,6 +58,7 @@ await t("top ad: placed between the night scene and the search, once, with no <i
   assert.ok(!/<ins/.test(o.slice(0, o.indexOf('id="rtt-hub-ads"'))), "the <ins> is added when the ad is asked for");
   assert.ok(!hubAdsLean("<html><body><div class=\"xn-ticket\"></div></body></html>").includes('id="rtt-hub-top"'), "not without the night scene before the ticket");
   assert.ok(!o.includes("rtt-ad--top"), "not the class the site's 728px banner uses");
+  assert.ok(o.includes("aside.rtt-ad--hub{min-height:170px}@media (min-width:760px){aside.rtt-ad--hub{min-height:130px}}"), "its space is kept on phones too (Dec 12)");
 });
 async function hub(setup, cls) {
   const dom = new JSDOM(hubAdsLean(HUBSRC).replace("<html>", cls ? `<html class="${cls}">` : "<html>"), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-events-for-kids", pretendToBeVisual: true,

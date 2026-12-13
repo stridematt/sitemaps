@@ -3,7 +3,7 @@
 // Order under the globe: story, trust, How the globe works, at a glance, finale, tips, questions, hub links.
 // Run: node test/livebelow.test.mjs
 import assert from 'node:assert/strict';
-import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_TOC_HTML, LIVE_AD_GLOBE, LIVE_AD_GIFTS, liveGifts, liveSchema, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
+import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_TAP_CSS, LIVE_TOC_HTML, LIVE_AD_GLOBE, LIVE_AD_GIFTS, liveGifts, liveSchema, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
 const findQ = 'Tap a star on the globe or pick a city from the list, then follow the link to that city\'s guide.';
@@ -138,7 +138,10 @@ t('every question is a click-to-expand card, nothing left loose', () => {
 t('the intro above the globe says what it is; the h1 and the rest of the header stay', () => {
   const pg = page.replace('<body>', '<body><header id="rlg-top">\n  <h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  <p>Travel around the world with <a href="/christmas-eve-tracker">Rally the corgi</a> and feel the Christmas magic everywhere.</p>\n</header>');
   const o = liveBelow(pg);
-  assert.ok(o.includes('<h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  ' + LIVE_INTRO_P + LIVE_INTRO_HI + '\n</header>'));
+  assert.ok(o.includes('<h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  ' + LIVE_INTRO_P + LIVE_INTRO_HI + LIVE_TAP_CSS + '\n</header>'));
+  // Dec 12 2026: phone tap fixes ride with the intro, once (intro starts clamped, globe pill above the plan bar, zoom hides under a fact card)
+  assert.equal(o.split('id="rlg-tap-css"').length, 2);
+  assert.ok(LIVE_TAP_CSS.includes('#rlg-top > p:not(.rtl-intro){display:-webkit-box;-webkit-line-clamp:2') && LIVE_TAP_CSS.includes('body:has(.rpl-bar.is-on) a.rg-sc{bottom:') && LIVE_TAP_CSS.includes('.gbox:has(> .fact.in:not([hidden])) > .zm{'));
   assert.equal((LIVE_INTRO_HI.match(/<li>/g) || []).length, 4);
   assert.ok(!o.includes('Christmas magic') && o.split(LIVE_INTRO_P).length === 2);
   const text = LIVE_INTRO_P.replace(/<[^>]+>/g, '');

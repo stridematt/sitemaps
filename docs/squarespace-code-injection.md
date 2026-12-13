@@ -78,6 +78,7 @@ before touching a block.
 | 314k | style | Ad-free pass Christmas sale on `/ad-free` (Dec 1, until Dec 10) |
 | 317k | script | Rally house ad, site-wide (restored Dec 3): first in-content ad slot on English pages |
 | 320k | script | Stay22 on the moved this-weekend pages (`CITY` table: NYC, Chicago). Superseded by the Worker's `wkStay22` (Dec 7); safe to delete once both cities are checked |
+| 323k (last) | `rtt-tapfix-css`, `rtt-tapfix-js`, `rtt-tapfix-css2`, `rtt-tapfix-css3` | RTT mobile tap fix v1 to v3 (Dec 12 2026). A stopgap added in the admin the same day, before the agent had read rule 5 of AGENTS.md; the same fixes ship in the Worker with PR `ux/mobile-tap-fixes` (`hubads.js`, `trains.js` `TR_TAP_CSS`, `livelink.js` `LIVE_TAP_CSS`). **Delete the whole block** (from `<!-- RTT mobile tap fix v1` to `<!-- /RTT mobile tap fix -->`) once that PR is live. Until then both run; they do the same thing, so nothing doubles |
 
 ## FOOTER blocks (in order, Dec 7 2026)
 
