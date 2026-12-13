@@ -70,10 +70,11 @@ function browser(path, opt = {}) {
   // look inside: the homepage's seven pages to scroll through, then a way to the book
   const pg = [...root.querySelectorAll(".rgp-ls li img")];
   assert.equal(pg.length, 7, "seven pages");
-  pg.forEach((im, i) => { assert.ok(im.src.includes("Page%2B" + (i + 1) + ".png") && im.src.startsWith("https://res.cloudinary.com/hxoymedx/"), "page " + (i + 1)); assert.match(im.alt, new RegExp("^Page " + (i + 1) + ": .+ Text: "), "alt says what the page says"); });
+  pg.forEach((im, i) => { assert.ok(im.src.includes("Page%2B" + (i + 1) + ".png") && im.src.startsWith("https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_1000/"), "page " + (i + 1) + ", the homepage's own file"); assert.match(im.getAttribute("srcset"), /w_640\/.* 640w, .*w_1000\/.* 1000w/); assert.match(im.alt, new RegExp("^Page " + (i + 1) + ": .+ Text: "), "alt says what the page says"); });
   assert.equal(pg[2].getAttribute("loading"), "lazy", "later pages load when needed");
   const endLink = root.querySelector('.rgp-le a[data-rgp-go="preview_end"]');
   assert.ok(endLink.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && endLink.href.includes(TAG) && /7 of 25 pages/.test(endLink.textContent), "the last slide sends them to the book");
+  assert.equal(root.querySelectorAll(".rgp-ld i").length, 8, "a dot per page and one for the end"); assert.ok(root.querySelector(".rgp-ld i").classList.contains("on"));
   assert.ok(root.querySelector(".rgp-la--p").hidden && !root.querySelector(".rgp-la--n").hidden, "arrows: next only at the start");
   const links = [...root.querySelectorAll("a[href]")].filter((a) => a !== endLink);
   assert.equal(links.length, 3, "three ways to give it");
