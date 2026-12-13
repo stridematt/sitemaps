@@ -4995,7 +4995,7 @@ function trPhCredit(x, cr) { return x && x.by ? `${x.by} for ${cr}` : cr; }
 function trRideHero(t, m) {
   const x = m && (m.photos || [])[0]; if (!x) return "";
   const b = trMediaBig(x), cr = m.credit || t.railroad, n = (m.photos || []).length + (m.video ? 1 : 0);
-  return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} photos and video` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} photos and video</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(trPhCredit(x, cr))}</figcaption><button type="button" class="rtt-rh__share" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></figure>`;
+  return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} ${m.video ? "photos and video" : "photos"}` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} ${m.video ? "photos and video" : "photos"}</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(trPhCredit(x, cr))}</figcaption><button type="button" class="rtt-rh__share" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></figure>`;
 }
 // Dec 8 2026 (Matt: "once a page is done we need to add an internal link between its christmas train booking page
 // and the museum page with a strong call to action ... next to booking button at top ... we want strong internal
@@ -5478,7 +5478,6 @@ svg.rtt-lights{display:none!important}
 .rtt-post .rtt-wkp .rtt-ag__sum time{display:block;margin-bottom:4px;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--co)}
 .rtt-wkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px!important;padding:0!important}
 .rtt-wkg>div{padding:14px 14px 12px;border-radius:16px;background:var(--nv);color:#fbf5ea}
-.rpl-slot{display:block;max-width:380px;height:44px;margin:16px 0 8px}
 .rtt-post .rtt-wkg dt{margin:0!important;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
 .rtt-post .rtt-wkg dd{margin:4px 0 0!important;font:600 24px/1.1 "Fraunces",Georgia,serif;color:#fff}
 .rtt-post .rtt-wkg dd small{display:block;margin-top:4px;font:600 13px/1.35 "Nunito",sans-serif;color:#c9d2e0}
@@ -5690,7 +5689,7 @@ ${LK.museum_guide ? `<li><a href="${trEsc(LK.museum_guide)}" data-wk-go="museum"
   const body = `${trPageCss(deps)}${TR_CSS}${TR_FOLD_CSS}${TR_UX_CSS}${TR_WKP_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk rtt-wkp" data-wk-page data-day="${day}" data-tr-wk="${trEsc(st)}">
 <nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(st)}">${trEsc(sn)}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>
 <h1 class="rtt-wk__h1">Christmas Trains in ${trEsc(sn)} This Weekend<small>${trEsc(h1sub)}</small></h1>
-${wkL.length ? `<div class="rpl-slot" data-rpl-slot aria-hidden="true"></div>\n` : ""}<p class="rtt-ag__sum" data-md-sum><time datetime="${new Date().toISOString()}">Updated ${trDateLong(day)}</time>${trEsc(sum)}</p>
+<p class="rtt-ag__sum" data-md-sum><time datetime="${new Date().toISOString()}">Updated ${trDateLong(day)}</time>${trEsc(sum)}</p>
 <dl class="rtt-wkg">${glance.map(([k, v]) => `<div><dt>${trEsc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
 ${hl.length ? `<ul class="rtt-wkh" role="list">${hl.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join("")}</ul>` : ""}
 ${trStateNoteHtml(st)}${filters}${board}

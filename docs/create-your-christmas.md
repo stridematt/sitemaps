@@ -48,6 +48,11 @@ able to add anything to it and should understand what it is.
 1. `siteDiet()` adds `<script id="rtt-plan2">` (the loader, about 3 KB, ES5) before `</body>` on every HTML page. It
    is skipped on `/cart`, `/checkout`, `/commerce`, `/account`, `/config`, `/ad-free`, `/s`, `/api` and `/static`.
    It is added once only.
+   **Not on Christmas train pages** (Dec 12 2026, Matt: "hide my Christmas plan on all train pages"): the hub, the
+   state guides (`/blog/christmas-train-ride-*`), weekend pages, ride pages and the European and UK train pages
+   (`PLAN_OFF_PATHS` in `src/plan.js`) get no loader, so no Add button and no plan bar, even for a parent who has a
+   plan. The ride's sticky Get tickets bar sits alone at the bottom of the phone. Ride event pages
+   (`/christmas-events/<ride>`) keep the planner.
 2. The loader loads the core **only** when there is something to do:
    - event cards (`section.rtt-pe-ride[data-cal]`), an event page (`#rvx`), or a today page (`[data-wk-plan]`);
    - structured-data Events on a Christmas train or Christmas Eve services page (`PLAN_LD_PATHS`);

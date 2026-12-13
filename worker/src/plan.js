@@ -87,11 +87,18 @@ if(r&&r.ok&&r.f&&typeof r.f==="object"){if(!started)CFG.featured=r.f;ls(FK,{t:Da
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();</script>`;
 
+/* Dec 12 2026 (Matt: "hide my Christmas plan on all train pages"): no planner on Christmas train pages, in any
+   language: the hub, state guides, weekend pages, ride pages and the European and UK train pages. No "Add to my
+   plan" button, no plan bar (not even for a parent who already has a plan), so the ride's own sticky "Get tickets"
+   bar sits alone at the bottom of the phone screen. Event pages for rides (/christmas-events/<ride>) keep it. */
+export const PLAN_OFF_PATHS = /^\/(christmas-train-rides|santa-trains|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale)(\/|$)|^\/blog\/christmas-train-rides?(-|\/|$)/;
+
 /* every page gets the loader at the end of its body, once; never the shop, account or ad-free pass pages */
 export function planInject(html, path) {
   if (!html || html.includes('id="rtt-plan2"')) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account|ad-free|s|api|static)(\/|$)/.test(p)) return html;
+  if (PLAN_OFF_PATHS.test(p)) return html;
   const b = html.lastIndexOf("</body>");
   if (b < 0) return html;
   return html.slice(0, b) + PLAN_LOADER + html.slice(b);
