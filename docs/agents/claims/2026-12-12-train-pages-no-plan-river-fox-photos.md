@@ -7,4 +7,4 @@
   worker/test/trains.test.mjs, worker/test/weekendcls.test.mjs, tools/trains/stories/california.json,
   tools/trains/trains.json (merge_stories.py), tools/trains/media/ca-wsac-v2-*
 - Files I will regenerate: tools/trains/trains.json
-- Status: working
+- Status: PR #1175
