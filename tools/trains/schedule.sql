@@ -2051,7 +2051,7 @@ INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('de-yorklyn-holiday-trains',2026,0,'General admission, 13 and up (pre-registered)',25.0,'$30 at the entrance');
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('de-yorklyn-holiday-trains',2026,1,'General admission, 12 and under (pre-registered)',15.0,NULL);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('de-yorklyn-holiday-trains',2026,2,'Infants',0.0,NULL);
-INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('fl-parrish',2026,'research','https://fareharbor.com/embeds/book/frrm/items/400247/calendar/','2026-12-04',NULL,225,'11-27 to 12-22',NULL,29);
+INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('fl-parrish',2026,'research','https://fareharbor.com/embeds/book/frrm/items/400247/calendar/','2026-12-04','Booking fees are added at checkout on FareHarbor.',225,'11-27 to 12-22',NULL,29);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('fl-parrish',2026,'2026-12-04','17:15',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('fl-parrish',2026,'2026-12-04','19:15',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('fl-parrish',2026,'2026-12-05','17:15',0);
@@ -3205,7 +3205,7 @@ INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES 
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('md-cumberland',2026,5,'Paducah Club, 4-top',375.0,NULL);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('md-cumberland',2026,6,'Dome Class, 4-top',555.0,NULL);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('md-cumberland',2026,7,'Dome Class, 8-top',1070.0,NULL);
-INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('md-walkersville',2026,'research','https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/','2026-12-04',NULL,NULL,NULL,NULL,40);
+INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('md-walkersville',2026,'research','https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/','2026-12-04','Booking fees are added at checkout on FareHarbor.',NULL,NULL,NULL,40);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('md-walkersville',2026,'2026-11-27','11:00',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('md-walkersville',2026,'2026-11-27','13:30',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('md-walkersville',2026,'2026-11-27','14:00',0);
@@ -4343,7 +4343,7 @@ INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES 
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-calverton',2026,2,'Standard',65.0,'ages 2 and up');
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-calverton',2026,3,'Premium',75.0,'ages 2 and up');
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-calverton',2026,4,'VIP',94.0,'ages 2 and up');
-INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('ny-corinth',2026,'research','https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/','2026-12-04',NULL,60,NULL,NULL,34);
+INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('ny-corinth',2026,'research','https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/','2026-12-13','FareHarbor adds taxes and fees at checkout: a $40 coach ticket comes to $45.60 (checked December 13, 2026). The 10% trip protection box is ticked by default; untick it if you do not want it.',60,NULL,NULL,36);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('ny-corinth',2026,'2026-12-04','17:00',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('ny-corinth',2026,'2026-12-04','19:00',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('ny-corinth',2026,'2026-12-05','13:00',0);
@@ -4378,6 +4378,8 @@ INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('ny-corinth',2026,'2026-12-20','15:00',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('ny-corinth',2026,'2026-12-20','17:00',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('ny-corinth',2026,'2026-12-20','19:00',0);
+INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('ny-corinth',2026,'2026-12-23','17:00',0);
+INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('ny-corinth',2026,'2026-12-23','19:00',0);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-corinth',2026,0,'Infant under 1 (lap)',0.0,NULL);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-corinth',2026,1,'Lap child (1-3)',16.0,'$18 in some cars');
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-corinth',2026,2,'Child (12 and under), standard coach',30.0,NULL);
@@ -6817,7 +6819,7 @@ INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('wa-reardan',2026,'2026-12-19','12:30',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('wa-reardan',2026,'2026-12-19','14:00',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('wa-reardan',2026,'2026-12-19','15:30',0);
-INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('wv-romney',2026,'research','https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/','2026-12-04',NULL,75,NULL,NULL,62);
+INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('wv-romney',2026,'research','https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/','2026-12-04','FareHarbor adds a 6% booking fee at checkout: an $87 First Class ticket comes to $92.22 (checked December 13, 2026).',75,NULL,NULL,62);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('wv-romney',2026,'2026-11-27','17:00',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('wv-romney',2026,'2026-11-28','17:00',0);
 INSERT INTO rtt_train_departures (train_id, season, run_date, run_time, sold_out) VALUES ('wv-romney',2026,'2026-12-04','17:00',0);

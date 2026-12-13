@@ -757,7 +757,7 @@
   "checked": "2026-12-09",
   "note": "Read from the ride's FareHarbor calendars (Coach 400247, Excursion 400246, First Class 400245, Private Caboose 400248) on December 9, 2026. Fares read at FareHarbor checkout on December 9, 2026: they change by date and departure (Coach $37 and $30.50 on the Thursday December 10 and 17 late trains, $51 and $43 on December 16 and 22, $57 and $48 on Saturday December 19; First Class $79.50 and $70 on December 10, $96.50 and $85 on December 12, $109 and $96 on December 18; tables $165 to $259, booths for 4 $459 to $519, booths for 6 $689 to $779).",
   "tickets": "On sale: on December 9, 2026, every evening through December 22 still had seats in at least one class (Coach on 15 of the 23 departures, First Class on 18); the 5:15 pm trains on December 20, 21 and 22 were full in every class, and Excursion Class and the private cabooses were sold out",
-  "price": "Coach $37 to $57 ages 12 and up, $30.50 to $48 ages 1 to 11; First Class $79.50 to $109 and $70 to $96; First Class tables and booths $165 to $779 for the whole table; babies under 1 free on a lap; prices change by date and departure",
+  "price": "Coach $37 to $57 ages 12 and up, $30.50 to $48 ages 1 to 11; First Class $79.50 to $109 and $70 to $96; First Class tables and booths $165 to $779 for the whole table; babies under 1 free on a lap; prices change by date and departure; booking fees are added at checkout on FareHarbor",
   "price_low": 30.5,
   "price_high": 779.0,
   "tiers": [
@@ -1233,7 +1233,7 @@
   "checked": "2026-12-09",
   "note": "Read from the ride's FareHarbor calendars (Standard Coach 368992 and First Class 369003) on December 9, 2026. Ticket prices read from both FareHarbor booking pages (December 21, 1:00 pm) on December 9, 2026.",
   "tickets": "On sale: every remaining day, December 11 to 23 and 27 to 30, had seats; only the 5:00 pm Standard Coach on December 19 was sold out (checked December 9, 2026)",
-  "price": "Standard Coach $77 adults, $67 children 2 to 16; First Class $87 adults, $77 children; children under 2 free on a lap",
+  "price": "Standard Coach $77 adults, $67 children 2 to 16; First Class $87 adults, $77 children; children under 2 free on a lap; FareHarbor adds a 6% booking fee at checkout (an $87 First Class ticket comes to $92.22)",
   "price_low": 67,
   "price_high": 87,
   "tiers": [
@@ -1487,10 +1487,10 @@
  "ny-corinth": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-  "checked": "2026-12-09",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026.",
-  "tickets": "On sale: all 24 remaining departures, December 9 to December 20, were open for booking on FareHarbor (checked December 9, 2026)",
-  "price": "Standard coaches Polar Palace and Adirondack Lodge $40 adults 13 and up, $30 children 12 and under; Lounge Car Spier Falls and Deluxe Coach Macoy Hicks $45 and $35; First Class $50 and $40, $200 private table for 4; lap children 1 to 3 $18 in the coaches and the lounge car (no lap fare in First Class); under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200",
+  "checked": "2026-12-13",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026. Dec 13 2026: FareHarbor calendar lists a December 23 evening (5:00 and 7:00 pm).",
+  "tickets": "On sale: all 18 remaining departures, December 13 to December 23, were open for booking on FareHarbor, including the 5:00 and 7:00 pm trains on Wednesday, December 23 (checked December 13, 2026)",
+  "price": "Standard coaches Polar Palace and Adirondack Lodge $40 adults 13 and up, $30 children 12 and under; Lounge Car Spier Falls and Deluxe Coach Macoy Hicks $45 and $35; First Class $50 and $40, $200 private table for 4; lap children 1 to 3 $18 in the coaches and the lounge car (no lap fare in First Class); under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200; FareHarbor adds taxes and fees at checkout (a $40 coach ticket comes to $45.60), and its 10% trip protection box is ticked by default",
   "price_low": 18,
   "price_high": 890,
   "tiers": [
@@ -1585,7 +1585,8 @@
     "for up to 15"
    ]
   ],
-  "santa": true
+  "santa": true,
+  "season": "December 4 to 23, 2026"
  },
  "or-portland": {
   "status": "update",
@@ -2113,7 +2114,7 @@
  },
  "az-williams": {
   "status": "update",
-  "price": "Adults 16 and up $84.99; children 2 to 15 $69.99",
+  "price": "Adults 16 and up $84.99; children 2 to 15 $69.99; taxes and booking fees are added at checkout",
   "price_low": 69.99,
   "price_high": 84.99,
   "tickets": "On sale: every remaining night, December 7 to January 3, had tickets on the booking calendar (checked December 7, 2026)",
@@ -2603,7 +2604,7 @@
     "free if riding on a lap"
    ]
   ],
-  "price": "Coach $30 adults, $28 children 2 to 12; table for 4 $150; private caboose $500 (up to 15) or $600 (up to 20); private lounge car $850 (up to 20); under 2 free on a lap",
+  "price": "Coach $30 adults, $28 children 2 to 12; table for 4 $150; private caboose $500 (up to 15) or $600 (up to 20); private lounge car $850 (up to 20); under 2 free on a lap; booking fees are added at checkout on FareHarbor",
   "price_low": 28,
   "price_high": 850
  },

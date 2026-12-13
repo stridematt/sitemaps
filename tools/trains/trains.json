@@ -2091,7 +2091,7 @@
    "length": "A little over an hour on the train, about 90 minutes in all",
    "minutes": 150,
    "included": "Hot chocolate and chocolate chip cookies while the story is read, and Santa and his reindeer at the North Pole; Mrs. Claus story time and photos with Santa at the depot",
-   "price": "Adults 16 and up $84.99; children 2 to 15 $69.99",
+   "price": "Adults 16 and up $84.99; children 2 to 15 $69.99; taxes and booking fees are added at checkout",
    "price_low": 69.99,
    "price_high": 84.99,
    "free": false,
@@ -15118,7 +15118,7 @@
    "length": "About 3 hours 45 minutes in all: 45 minutes each way plus about 2 and a half hours at the North Pole",
    "minutes": 225,
    "included": "Unlimited cookies and hot chocolate, campfires, holiday entertainment, a visit with Santa and a gift for every child",
-   "price": "Coach $37 to $57 ages 12 and up, $30.50 to $48 ages 1 to 11; First Class $79.50 to $109 and $70 to $96; First Class tables and booths $165 to $779 for the whole table; babies under 1 free on a lap; prices change by date and departure",
+   "price": "Coach $37 to $57 ages 12 and up, $30.50 to $48 ages 1 to 11; First Class $79.50 to $109 and $70 to $96; First Class tables and booths $165 to $779 for the whole table; babies under 1 free on a lap; prices change by date and departure; booking fees are added at checkout on FareHarbor",
    "price_low": 30.5,
    "price_high": 779.0,
    "free": false,
@@ -15430,7 +15430,8 @@
     "Ellenton",
     2,
     16
-   ]
+   ],
+   "fee_note": "Booking fees are added at checkout on FareHarbor."
   },
   {
    "about": [
@@ -27860,7 +27861,7 @@
    "length": "About 70 minutes",
    "minutes": 70,
    "included": "A ride on a decorated train with Santa and his helpers, a gift for each child and Christmas music",
-   "price": "Coach $30 adults, $28 children 2 to 12; table for 4 $150; private caboose $500 (up to 15) or $600 (up to 20); private lounge car $850 (up to 20); under 2 free on a lap",
+   "price": "Coach $30 adults, $28 children 2 to 12; table for 4 $150; private caboose $500 (up to 15) or $600 (up to 20); private lounge car $850 (up to 20); under 2 free on a lap; booking fees are added at checkout on FareHarbor",
    "price_low": 28,
    "price_high": 850,
    "free": false,
@@ -28244,7 +28245,8 @@
     "Frederick",
     6,
     4
-   ]
+   ],
+   "fee_note": "Booking fees are added at checkout on FareHarbor."
   },
   {
    "about": [
@@ -41327,7 +41329,7 @@
    "railroad": "Saratoga, Corinth and Hudson Railway",
    "railroad_url": "https://corinthtrain.com/",
    "station": "Saratoga Corinth and Hudson Railway station, Corinth",
-   "season": "November 27 to December 20, 2026",
+   "season": "December 4 to 23, 2026",
    "times": [
     "13:00",
     "15:00",
@@ -41345,21 +41347,22 @@
     "2026-12-16",
     "2026-12-18",
     "2026-12-19",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-23"
    ],
    "exact": true,
    "start": "2026-12-04",
-   "end": "2026-12-20",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Cookies, hot chocolate and candy canes; seats range from single coach seats to a heated private lounge or the caboose",
-   "price": "Standard coaches Polar Palace and Adirondack Lodge $40 adults 13 and up, $30 children 12 and under; Lounge Car Spier Falls and Deluxe Coach Macoy Hicks $45 and $35; First Class $50 and $40, $200 private table for 4; lap children 1 to 3 $18 in the coaches and the lounge car (no lap fare in First Class); under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200",
+   "price": "Standard coaches Polar Palace and Adirondack Lodge $40 adults 13 and up, $30 children 12 and under; Lounge Car Spier Falls and Deluxe Coach Macoy Hicks $45 and $35; First Class $50 and $40, $200 private table for 4; lap children 1 to 3 $18 in the coaches and the lounge car (no lap fare in First Class); under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200; FareHarbor adds taxes and fees at checkout (a $40 coach ticket comes to $45.60), and its 10% trip protection box is ticked by default",
    "price_low": 18,
    "price_high": 890,
    "free": false,
-   "tickets": "On sale: all 24 remaining departures, December 9 to December 20, were open for booking on FareHarbor (checked December 9, 2026)",
+   "tickets": "On sale: all 18 remaining departures, December 13 to December 23, were open for booking on FareHarbor, including the 5:00 and 7:00 pm trains on Wednesday, December 23 (checked December 13, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -41441,6 +41444,10 @@
     "2026-12-20": [
      "13:00",
      "15:00",
+     "17:00",
+     "19:00"
+    ],
+    "2026-12-23": [
      "17:00",
      "19:00"
     ]
@@ -41538,18 +41545,18 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-   "sched_checked": "2026-12-04",
-   "departures": 34,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026.",
+   "sched_checked": "2026-12-13",
+   "departures": 36,
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026. Dec 13 2026: FareHarbor calendar lists a December 23 evening (5:00 and 7:00 pm).",
    "status_source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-13",
    "story": {
     "lede": "The Saratoga Corinth and Hudson Railway's Candy Cane Express is a 60-minute Christmas ride from the Corinth station at 9 Railroad Place, south through the Southern Adirondacks and back, with Santa on board and candy canes, cookies and hot chocolate for the children. The railroad sells seats car by car, and the car you pick changes the price and the feel of the trip more than anything else.",
     "sections": [
      {
       "h": "Dates and the remaining trains",
       "p": [
-       "The booking calendar shows Candy Cane Express trains on December 4, 5, 6, 9, 11, 12, 13, 16, 18, 19 and 20, 2026; pick a date to see the times. The railroad warns that the limited-capacity trains fill quickly. Trains run in every kind of weather, including snow, and there are no refunds when it snows."
+       "The booking calendar shows Candy Cane Express trains on December 4, 5, 6, 9, 11, 12, 13, 16, 18, 19, 20 and 23, 2026; pick a date to see the times. The railroad warns that the limited-capacity trains fill quickly. Trains run in every kind of weather, including snow, and there are no refunds when it snows."
       ]
      },
      {
@@ -41576,7 +41583,7 @@
     "qa": [
      [
       "When is the Candy Cane Express in Corinth in 2026?",
-      "Still to come: December 9, 11, 12, 13, 16, 18, 19 and 20, 2026, with evening trains at 5:00 and 7:00 pm and weekend trains from 1:00 pm, from the Corinth station at 9 Railroad Place, Corinth, NY."
+      "Still to come: December 13, 16, 18, 19, 20 and 23, 2026, with evening trains at 5:00 and 7:00 pm and weekend trains from 1:00 pm, from the Corinth station at 9 Railroad Place, Corinth, NY."
      ],
      [
       "How much is the Candy Cane Express?",
@@ -41770,7 +41777,8 @@
     "Queensbury",
     1,
     12
-   ]
+   ],
+   "fee_note": "FareHarbor adds taxes and fees at checkout: a $40 coach ticket comes to $45.60 (checked December 13, 2026). The 10% trip protection box is ticked by default; untick it if you do not want it."
   },
   {
    "about": [
@@ -43868,7 +43876,7 @@
       "h": "Why there may be no Santa train this year",
       "p": [
        "The Catskill Revitalization Corporation, which owns and runs the railroad, stopped trains in 2020 for Covid and for restoration work the line badly needed. It brought scenic trains back in 2026, running every Saturday from July 4, and its booking page lists those 45-minute scenic rides at $15 to $25 for summer and fall. Nothing for December is on sale. The railroad points visitors to its mailing list for news, which is the best way to hear if a holiday train is added.",
-       "If you are set on a Santa train in this part of New York, the Cooperstown and Charlotte Valley Railroad's Santa Claus Express runs from Milford on December 5, 6, 12, 13, 19 and 20, and the Saratoga Corinth and Hudson's Candy Cane Express runs from Corinth through December 20. Both have their own pages on this site."
+       "If you are set on a Santa train in this part of New York, the Cooperstown and Charlotte Valley Railroad's Santa Claus Express runs from Milford on December 5, 6, 12, 13, 19 and 20, and the Saratoga Corinth and Hudson's Candy Cane Express runs from Corinth through December 23. Both have their own pages on this site."
       ]
      },
      {
@@ -43895,7 +43903,7 @@
      ],
      [
       "What Santa trains run near the Catskills in December 2026?",
-      "The Cooperstown and Charlotte Valley's Santa Claus Express from Milford runs December 5, 6, 12, 13, 19 and 20, and the Candy Cane Express runs from Corinth through December 20."
+      "The Cooperstown and Charlotte Valley's Santa Claus Express from Milford runs December 5, 6, 12, 13, 19 and 20, and the Candy Cane Express runs from Corinth through December 23."
      ]
     ],
     "teaser": "The Delaware and Ulster Railroad in Arkville has not listed its Santa's Silver Sleigh for 2026 after bringing scenic trains back in July. Nearby Santa trains run from Milford and Corinth.",
@@ -66804,7 +66812,7 @@
    "length": "About 75 minutes, no layover",
    "minutes": 75,
    "included": "Milk and Mrs. Claus' cookies, storytelling and carols, and a gift from Santa for every child; crafts, letters to Santa and a live nativity at the station",
-   "price": "Standard Coach $77 adults, $67 children 2 to 16; First Class $87 adults, $77 children; children under 2 free on a lap",
+   "price": "Standard Coach $77 adults, $67 children 2 to 16; First Class $87 adults, $77 children; children under 2 free on a lap; FareHarbor adds a 6% booking fee at checkout (an $87 First Class ticket comes to $92.22)",
    "price_low": 67,
    "price_high": 87,
    "free": false,
@@ -67206,7 +67214,8 @@
     "Bel Air",
     3,
     17
-   ]
+   ],
+   "fee_note": "FareHarbor adds a 6% booking fee at checkout: an $87 First Class ticket comes to $92.22 (checked December 13, 2026)."
   },
   {
    "about": [
