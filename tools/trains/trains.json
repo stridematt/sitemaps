@@ -7233,9 +7233,9 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Elves lead songs and help kids write letters to Santa, hot cocoa and a cookie, Santa on board, then a stop at Santa’s Village",
-   "price": "Standard ages 13 and up $79.95 on weekday trains (December 15, 21 and 23 checked) and $89.95 on weekend trains (Saturday, December 19 and Sunday, December 20 checked); children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
-   "price_low": 30.0,
-   "price_high": 129.0,
+   "price": "Standard ages 13 and up $89.75 Monday to Thursday and $100.35 Friday to Sunday; children 3 to 12 $31.80; VIP $141.74, VIP child $31.80; lap infants free; prices include FareHarbor booking fees (checked December 13)",
+   "price_low": 31.8,
+   "price_high": 141.74,
    "free": false,
    "tickets": "On sale: on December 8 and 9, 2026 the December 10 10:00 am and December 12 6:00 pm trains were phone only, and the December 9 10:00 am, December 12 4:00 pm and December 19 4:00 and 6:00 pm trains were waitlist only",
    "sold_out": false,
@@ -7432,22 +7432,22 @@
    "tiers": [
     [
      "Standard (13+)",
-     79.95,
-     "$89.95 on weekend trains (December 19 and 20)"
+     89.75,
+     "$100.35 Friday to Sunday"
     ],
     [
      "Child (3-12)",
-     30.0,
+     31.8,
      ""
     ],
     [
      "VIP (13+)",
-     129.0,
+     141.74,
      ""
     ],
     [
      "VIP child (3-12)",
-     30.0,
+     31.8,
      ""
     ],
     [
@@ -7461,14 +7461,14 @@
    "departures": 101,
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-13",
    "story": {
     "lede": "River Fox Train's Magical Christmas Train is a one-hour ride from 18095 County Road 117 in West Sacramento, off I-5 at exit 531, through the Yolo countryside to Santa's Village at Elkhorn Station. Elves lead songs and help children write letters to Santa, everyone gets hot chocolate and a cookie, there is a snowball fight on board, and Santa walks through every car. It runs every day until Christmas Eve.",
     "sections": [
      {
       "h": "Dates and what a family of four pays",
       "p": [
-       "The booking calendar shows trains every day from December 3 to December 24, 2026; pick a date to see the times. Standard tickets for ages 13 and up are $89.75 including fees, and child tickets for ages 3 to 12 are $31.80. Infants ride free on a lap; book a standard ticket if you want your baby to have a seat.",
+       "The booking calendar shows trains every day from December 3 to December 24, 2026; pick a date to see the times. Standard tickets for ages 13 and up are $89.75 including fees Monday to Thursday and $100.35 Friday to Sunday, and child tickets for ages 3 to 12 are $31.80. Infants ride free on a lap; book a standard ticket if you want your baby to have a seat.",
        "VIP is $141.74 for adults, with front-of-line access, a gourmet cookie, a snow globe, a DIY train ornament and cider or cocoa in a souvenir mug. A child VIP ticket costs the same $31.80 as a regular child ticket but must go with an adult VIP ticket."
       ]
      },
@@ -7494,7 +7494,7 @@
      ],
      [
       "How much is the River Fox Magical Christmas Train?",
-      "$89.75 for ages 13 and up and $31.80 for children 3 to 12, including fees. Infants ride free on a lap. VIP is $141.74."
+      "$89.75 for ages 13 and up Monday to Thursday, $100.35 Friday to Sunday, and $31.80 for children 3 to 12, including fees. Infants ride free on a lap. VIP is $141.74."
      ],
      [
       "How long is the Magical Christmas Train in West Sacramento?",
