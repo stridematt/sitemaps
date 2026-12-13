@@ -4745,7 +4745,7 @@
 },
 "sold": [],
 "tiers": [],
-"fee": null,
+"fee": "Booking fees are added at checkout on FareHarbor.",
 "minutes": 225,
 "range": "11-27 to 12-22",
 "boards": null,
@@ -7958,7 +7958,7 @@
 ""
 ]
 ],
-"fee": null,
+"fee": "Booking fees are added at checkout on FareHarbor.",
 "minutes": null,
 "range": null,
 "boards": null,
@@ -11065,6 +11065,10 @@
 "15:00",
 "17:00",
 "19:00"
+],
+"2026-12-23": [
+"17:00",
+"19:00"
 ]
 },
 "sold": [],
@@ -11125,15 +11129,15 @@
 ""
 ]
 ],
-"fee": null,
+"fee": "FareHarbor adds taxes and fees at checkout: a $40 coach ticket comes to $45.60 (checked December 13, 2026). The 10% trip protection box is ticked by default; untick it if you do not want it.",
 "minutes": 60,
 "range": null,
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
-"departures": 34
+"checked": "2026-12-13",
+"departures": 36
 },
 "ny-arcade": {
 "sched": {
@@ -18010,7 +18014,7 @@
 },
 "sold": [],
 "tiers": [],
-"fee": null,
+"fee": "FareHarbor adds a 6% booking fee at checkout: an $87 First Class ticket comes to $92.22 (checked December 13, 2026).",
 "minutes": 75,
 "range": null,
 "boards": null,
