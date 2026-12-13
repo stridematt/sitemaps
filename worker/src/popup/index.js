@@ -27,9 +27,26 @@
 import { POPUP_JS } from "./popup-assets.js";
 export { POPUP_JS };
 
+/* ---------- on / off ---------- */
+// Dec 13 2026 (Matt: "can you turn off this sitewide pop up? It isn't doing anything"): POPUP_ON = false.
+// Off, the page still loads /rtt/popup.<hash>.js, but that file is POPUP_OFF_JS: no bar, no card, no form, no
+// near.json call. It does the one thing v10 did that must outlive it: on an English page it sets window.__rxp10, so
+// the old v8 pop-up in Squarespace's footer keeps standing down (popupGuard) instead of coming back. Its English test
+// is v10's own (?lang=, the content's lang, then <html lang>), so other languages keep v8 exactly as before.
+// Pages cached with the v10 address get the off file too (popupAsset serves POPUP_SERVED for any /rtt/popup.*.js).
+// Turn it back on: POPUP_ON = true, nothing else. docs/popup.md "Off since Dec 13 2026".
+export const POPUP_ON = false;
+export const POPUP_OFF_JS = '(function(){var w=window,d=document,E=d.documentElement;try{if(w.top!==w)return}catch(e){return}'
+  + 'var p=location.pathname.replace(/\\/+$/,"")||"/";if(/^\\/(cart|checkout|commerce|account|config|s|shop|ad-free)(\\/|$)/.test(p))return;'
+  + 'var l=(location.search.match(/[?&]lang=([a-z-]+)/i)||[])[1];'
+  + 'if(!l){var t=d.querySelector("#page div[lang], main div[lang], article div[lang], section[lang], [data-ke-lang]");'
+  + 'l=t&&(t.getAttribute("lang")||t.getAttribute("data-ke-lang"))||E.getAttribute("lang")||"en"}'
+  + 'if(/^en\\b/i.test(l))w.__rxp10=1})();';
+export const POPUP_SERVED = POPUP_ON ? POPUP_JS : POPUP_OFF_JS;
+
 function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 export const POPUP_JS_PREFIX = "/rtt/popup.";
-export const POPUP_JS_PATH = POPUP_JS_PREFIX + fnv(POPUP_JS) + ".js";
+export const POPUP_JS_PATH = POPUP_JS_PREFIX + fnv(POPUP_SERVED) + ".js";
 export const POPUP_NEAR_PATH = "/rtt/popup/near.json";
 export const POPUP_IMG_PREFIX = "/rtt/popup/img/";
 export const POPUP_IMG_NAMES = /^family-(?:hero-(?:480|960)\.(?:webp|jpg)|avatar-(?:96|192)\.webp)$/;
@@ -92,7 +109,7 @@ export function popupInject(html, path) {
 /* ---------- the script ---------- */
 // named by its content, so kept a year; an older name (from a page cached before a change) gets today's script, briefly
 export function popupAsset(pathname, method) {
-  return new Response(method === "HEAD" ? null : POPUP_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "x-content-type-options": "nosniff", "cache-control": pathname === POPUP_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });
+  return new Response(method === "HEAD" ? null : POPUP_SERVED, { headers: { "content-type": "application/javascript; charset=utf-8", "x-content-type-options": "nosniff", "cache-control": pathname === POPUP_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });
 }
 
 /* ---------- the photos, from R2 ---------- */
