@@ -4,4 +4,4 @@
 - Started: 2026-12-13 08:35 Pacific
 - Scope: ny-corinth schedule; fee lines on ny-corinth, wv-romney, fl-parrish, md-walkersville, az-williams
 - Files I will change: tools/trains/research/b24.json, schedules.json, schedule.sql, status.json, stories/new-york.json, trains.json, sql/2026-12-13-corinth-dec-23.sql
-- Status: working
+- Status: PR #1180
