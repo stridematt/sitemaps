@@ -395,7 +395,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(C && C.indexOf('id="rtt-tr-city"') < C.indexOf('id="weekly-emails"'));
   assert.ok(!C.includes("ny-old\""), "rides whose season is over are not offered");
   const sm = TR.trSitemap(T);
-  assert.ok(sm.includes(`${SITE}/christmas-train-rides/new-york/this-weekend`) && sm.includes(`${SITE}/christmas-train-rides/new-york/polar-express-train-ride-utica`));
+  // Dec 13 2026: the state weekend pages are held out of Google, so the file Google reads no longer lists them
+  assert.ok(!sm.includes('/this-weekend<') && sm.includes(`${SITE}/christmas-train-rides/new-york/polar-express-train-ride-utica`));
   assert.ok(!sm.includes("/christmas-events/"), "event pages stay in Squarespace's sitemap");
   const idx = TR.trSitemapIndex(`<?xml version="1.0"?>\n<sitemapindex>\n  <sitemap><loc>${SITE}/sitemap0.xml</loc></sitemap>\n</sitemapindex>\n`);
   assert.ok(idx.includes(`${SITE}/sitemap-train-pages.xml`) && TR.trSitemapIndex(idx) === idx);
