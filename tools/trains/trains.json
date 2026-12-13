@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T15:24Z",
+ "generated": "2026-12-13T18:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -9,7 +9,7 @@
   "steam": 32,
   "with_event_page": 46,
   "dated": 268,
-  "departures": 6911
+  "departures": 6913
  },
  "states": {
   "alabama": {
@@ -13580,16 +13580,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13886,16 +13886,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -15225,6 +15225,7 @@
      "17:15"
     ]
    },
+   "fee_note": "Booking fees are added at checkout on FareHarbor.",
    "sched_src": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
    "sched_checked": "2026-12-09",
    "departures": 29,
@@ -15430,8 +15431,7 @@
     "Ellenton",
     2,
     16
-   ],
-   "fee_note": "Booking fees are added at checkout on FareHarbor."
+   ]
   },
   {
    "about": [
@@ -18452,16 +18452,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
     "addressRegion": "GA",
-    "postalCode": "31548",
+    "postalCode": "31401",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -25271,18 +25271,10 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/louisiana-steam-train-association-new-orleans-area",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
-   "museum_address": {
-    "name": "Louisiana Steam Train Association",
-    "streetAddress": "148 Museum Street",
-    "addressLocality": "Garyville",
-    "addressRegion": "LA",
-    "postalCode": "70051",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -27984,6 +27976,7 @@
      "free if riding on a lap"
     ]
    ],
+   "fee_note": "Booking fees are added at checkout on FareHarbor.",
    "sched_src": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/",
    "sched_checked": "2026-12-09",
    "departures": 32,
@@ -28245,8 +28238,7 @@
     "Frederick",
     6,
     4
-   ],
-   "fee_note": "Booking fees are added at checkout on FareHarbor."
+   ]
   },
   {
    "about": [
@@ -34423,10 +34415,18 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
+   "museum_address": {
+    "name": "Belton, Grandview & Kansas City Railroad",
+    "streetAddress": "502 E. Walnut Street",
+    "addressLocality": "Belton",
+    "addressRegion": "MO",
+    "postalCode": "64012",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -41544,6 +41544,7 @@
      "for up to 15"
     ]
    ],
+   "fee_note": "FareHarbor adds taxes and fees at checkout: a $40 coach ticket comes to $45.60 (checked December 13, 2026). The 10% trip protection box is ticked by default; untick it if you do not want it.",
    "sched_src": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 36,
@@ -41777,8 +41778,7 @@
     "Queensbury",
     1,
     12
-   ],
-   "fee_note": "FareHarbor adds taxes and fees at checkout: a $40 coach ticket comes to $45.60 (checked December 13, 2026). The 10% trip protection box is ticked by default; untick it if you do not want it."
+   ]
   },
   {
    "about": [
@@ -66950,6 +66950,7 @@
      "17:00"
     ]
    },
+   "fee_note": "FareHarbor adds a 6% booking fee at checkout: an $87 First Class ticket comes to $92.22 (checked December 13, 2026).",
    "sched_src": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/",
    "sched_checked": "2026-12-09",
    "departures": 60,
@@ -67214,8 +67215,7 @@
     "Bel Air",
     3,
     17
-   ],
-   "fee_note": "FareHarbor adds a 6% booking fee at checkout: an $87 First Class ticket comes to $92.22 (checked December 13, 2026)."
+   ]
   },
   {
    "about": [
@@ -90958,10 +90958,6 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
-    ],
-    [
-     "/museums/connecticut-trolley-museum-east-windsor",
-     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -91198,6 +91194,10 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
+    ],
+    [
+     "/museums/georgia-state-railroad-museum-savannah",
+     "Coastal Heritage Society"
     ],
     [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
@@ -91777,12 +91777,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/louisiana-steam-train-association-new-orleans-area",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -92356,6 +92351,10 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
