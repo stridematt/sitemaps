@@ -2403,14 +2403,15 @@
 "source": "https://fareharbor.com/embeds/book/ymsprr/items/678093/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-08",
+"checked": "2026-12-13",
 "departures": 49,
 "sold_times": {
 "2026-12-12": [
 "17:30"
 ],
 "2026-12-26": [
-"17:30"
+"17:30",
+"19:00"
 ]
 }
 },
@@ -2979,7 +2980,15 @@
 "18:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-14",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
 "tiers": [],
 "fee": null,
 "minutes": 60,
@@ -2988,8 +2997,25 @@
 "source": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661461/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
-"departures": 62
+"checked": "2026-12-13",
+"departures": 62,
+"sold_times": {
+"2026-12-15": [
+"18:30",
+"20:00"
+],
+"2026-12-16": [
+"18:30",
+"20:00"
+],
+"2026-12-17": [
+"17:00",
+"20:00"
+],
+"2026-12-24": [
+"17:00"
+]
+}
 },
 "co-georgetown-day": {
 "sched": {
@@ -3101,7 +3127,14 @@
 "15:15"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24"
+],
 "tiers": [],
 "fee": null,
 "minutes": null,
@@ -3110,8 +3143,21 @@
 "source": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
-"departures": 65
+"checked": "2026-12-13",
+"departures": 65,
+"sold_times": {
+"2026-12-15": [
+"15:15"
+],
+"2026-12-17": [
+"12:15",
+"13:45"
+],
+"2026-12-18": [
+"12:15",
+"13:45"
+]
+}
 },
 "co-leadville": {
 "sched": {
@@ -3279,7 +3325,9 @@
 ]
 },
 "sold": [
-"2026-12-23"
+"2026-12-22",
+"2026-12-23",
+"2026-12-26"
 ],
 "tiers": [
 [
@@ -3295,19 +3343,10 @@
 "source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-09",
+"checked": "2026-12-13",
 "departures": 88,
 "sold_times": {
 "2026-12-21": [
-"16:30"
-],
-"2026-12-22": [
-"13:30",
-"16:30"
-],
-"2026-12-26": [
-"10:30",
-"13:30",
 "16:30"
 ]
 }
@@ -4555,6 +4594,10 @@
 "19:00",
 "20:30"
 ],
+"2026-12-16": [
+"17:30",
+"19:00"
+],
 "2026-12-17": [
 "17:30",
 "19:00",
@@ -4610,7 +4653,9 @@
 "20:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-19"
+],
 "tiers": [],
 "fee": null,
 "minutes": null,
@@ -4619,8 +4664,8 @@
 "source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-09",
-"departures": 55,
+"checked": "2026-12-13",
+"departures": 57,
 "sold_times": {
 "2026-12-10": [
 "17:30"
@@ -4629,9 +4674,13 @@
 "19:00"
 ],
 "2026-12-18": [
+"17:30",
 "19:00"
 ],
-"2026-12-19": [
+"2026-12-20": [
+"17:30"
+],
+"2026-12-26": [
 "17:30"
 ],
 "2026-12-29": [
@@ -5087,7 +5136,7 @@
 "source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-08",
+"checked": "2026-12-13",
 "departures": 42
 },
 "ga-stonemountain": {
@@ -6184,7 +6233,12 @@
 "2026-12-05",
 "2026-12-06",
 "2026-12-12",
-"2026-12-18"
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
 ],
 "tiers": [
 [
@@ -6225,7 +6279,7 @@
 "source": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-08",
+"checked": "2026-12-13",
 "departures": 57,
 "sold_times": {
 "2026-12-11": [
@@ -7872,7 +7926,7 @@
 "source": "https://fareharbor.com/embeds/book/wmsr/?full-items=yes&flow=1287279",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-13",
 "departures": 54
 },
 "md-walkersville": {
@@ -10529,7 +10583,7 @@
 "source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-13",
 "departures": 41
 },
 "nj-allaire": {
@@ -10704,7 +10758,7 @@
 "source": "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-08",
+"checked": "2026-12-13",
 "departures": 53,
 "sold_times": {
 "2026-12-12": [
@@ -10718,7 +10772,18 @@
 "14:30",
 "16:15"
 ],
+"2026-12-18": [
+"16:15"
+],
 "2026-12-19": [
+"12:00",
+"14:30",
+"16:15"
+],
+"2026-12-20": [
+"16:15"
+],
+"2026-12-24": [
 "16:15"
 ]
 }
@@ -12385,7 +12450,13 @@
 "19:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-14",
+"2026-12-15",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
 "tiers": [
 [
 "Coach Class",
@@ -12405,7 +12476,7 @@
 "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-13",
 "departures": 40
 },
 "oh-nelsonville": {
@@ -12965,7 +13036,7 @@
 "source": "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
 "status": "posted",
 "from": "calendar",
-"checked": "2026-12-02",
+"checked": "2026-12-13",
 "departures": 23,
 "note": "Nov 20 from the railroad (season start); Dec 3 to Jan 2 are the bookable days on its FareHarbor calendar on Dec 2, 2026"
 },
@@ -13136,7 +13207,7 @@
 "source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-09",
+"checked": "2026-12-13",
 "departures": 95,
 "sold_times": {
 "2026-12-12": [
@@ -13148,12 +13219,12 @@
 "16:00",
 "17:30"
 ],
-"2026-12-19": [
-"16:00",
-"17:30"
+"2026-12-21": [
+"16:00"
 ],
 "2026-12-23": [
-"16:00"
+"16:00",
+"17:30"
 ]
 }
 },
@@ -13251,7 +13322,7 @@
 "source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-13",
 "departures": 27
 },
 "or-garibaldi-tree-lighting": {
@@ -15506,7 +15577,9 @@
 "2026-12-12",
 "2026-12-13",
 "2026-12-18",
-"2026-12-20"
+"2026-12-19",
+"2026-12-20",
+"2026-12-21"
 ],
 "tiers": [
 [
@@ -15547,7 +15620,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-07",
+"checked": "2026-12-13",
 "departures": 111
 },
 "tn-chattanooga-christmas-dinner-train": {
@@ -15632,8 +15705,8 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-07",
-"departures": 13
+"checked": "2026-12-13",
+"departures": 11
 },
 "tn-chattanooga-holiday-lights-train": {
 "sched": {
@@ -15714,8 +15787,16 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
-"departures": 32
+"checked": "2026-12-13",
+"departures": 32,
+"sold_times": {
+"2026-12-26": [
+"20:00"
+],
+"2026-12-27": [
+"17:00"
+]
+}
 },
 "tn-delano-hiwassee-holiday": {
 "sched": {
@@ -17153,12 +17234,10 @@
 "2026-12-11",
 "2026-12-12",
 "2026-12-13",
-"2026-12-16",
-"2026-12-17",
-"2026-12-18",
 "2026-12-19",
 "2026-12-20",
-"2026-12-22"
+"2026-12-22",
+"2026-12-23"
 ],
 "tiers": [
 [
@@ -17184,15 +17263,28 @@
 "source": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-09",
+"checked": "2026-12-13",
 "departures": 109,
 "sold_times": {
 "2026-12-15": [
 "11:00",
+"12:45",
 "15:00",
 "16:45"
 ],
-"2026-12-23": [
+"2026-12-16": [
+"11:00",
+"12:45",
+"15:00",
+"16:45"
+],
+"2026-12-17": [
+"11:00",
+"12:45",
+"15:00",
+"16:45"
+],
+"2026-12-18": [
 "11:00",
 "12:45",
 "15:00",
@@ -18580,8 +18672,13 @@
 "source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
-"departures": 101
+"checked": "2026-12-13",
+"departures": 101,
+"sold_times": {
+"2026-12-19": [
+"17:00"
+]
+}
 },
 "ca-travel-town-north-pole-railway": {
 "sched": {
@@ -18781,8 +18878,28 @@
 "source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-07",
-"departures": 80
+"checked": "2026-12-13",
+"departures": 80,
+"sold_times": {
+"2026-12-15": [
+"17:00"
+],
+"2026-12-16": [
+"17:00"
+],
+"2026-12-17": [
+"17:00"
+],
+"2026-12-21": [
+"17:00"
+],
+"2026-12-22": [
+"17:00"
+],
+"2026-12-23": [
+"17:00"
+]
+}
 },
 "pa-williamsport-santa-express": {
 "sched": {
