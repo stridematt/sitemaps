@@ -1,0 +1,291 @@
+/* The Christmas gift pop-up, v3: "Order Rally Takes the Train today, get it before Christmas" (Dec 13 2026). Source for
+   giftpop-assets.js (node scripts/build_giftpop.mjs). What it does and why: src/giftpop/index.js, docs/gift-popup.md. */
+(function () {
+  var W = window, D = document, E = D.documentElement;
+  try { if (W.top !== W || W.__rgp1) return; } catch (e) { return; }
+  var CFG = {
+    tag: 'rallytakesthe-20',                       // Amazon Associates, on every link
+    book: 'https://www.amazon.com/dp/B0BLJG8VKL',  // paperback
+    kindle: 'https://www.amazon.com/dp/B0HN8Z34LP',
+    ku: 'https://www.amazon.com/gp/kindle/ku/gift_landing',
+    cover: 'https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_360/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png',
+    ga4: 'G-XZGK9M350Q',
+    // first time: once the visitor has settled in (8 seconds and a little scrolling), or at 15 seconds whatever happens
+    firstSeconds: 8, firstScroll: 0.15, firstMax: 15,
+    // second time, once they are engaged: on a later page of the visit (after 10 seconds there), or on the same page
+    // 45 seconds after tucking it away and half way down, or (computers) when the mouse leaves for the tabs
+    againPageSeconds: 10, againSeconds: 45, againScroll: 0.5,
+    orderBy: '2026-12-22T00:00:00',                // until then: "order today, get it before Christmas"; after: Kindle first
+    christmas: '2026-12-25T00:00:00',
+    showEnds: '2026-12-26T00:00:00',               // the copy says Christmas: it retires itself
+    snoozeDays: [3, 10]                            // the corner tab closed once: 3 days; twice: 10 days; three times: never again
+  };
+  var now = Date.now(), path = location.pathname.replace(/\/+$/, '') || '/';
+  if (/^\/(cart|checkout|commerce|account|config|s|shop|ad-free)(\/|$)/.test(path) || now > Date.parse(CFG.showEnds)) return;
+  function lang() {
+    var q = (location.search.match(/[?&]lang=([a-z-]+)/i) || [])[1]; if (q) return q;
+    var t = D.querySelector('#page div[lang], main div[lang], article div[lang], section[lang], [data-ke-lang]');
+    return (t && (t.getAttribute('lang') || t.getAttribute('data-ke-lang'))) || E.getAttribute('lang') || 'en';
+  }
+  if (!/^en\b/i.test(lang())) return;              // the book links are the English edition
+  W.__rgp1 = 1;
+  if (E.classList.contains('rtt-kids-mode')) return;
+
+  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+  var SS = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } } };
+  // this browser: snooze, closes, clicked. This visit: shows (how many times the card opened), tab (1 tucked in the
+  // corner, x closed), tabAt (when it was tucked away), p1 (the page number it first opened on), pages
+  var K = { snooze: 'rgp-snooze', closes: 'rgp-closes', clicked: 'rgp-clicked', shows: 'rgp-shows', tab: 'rgp-tab', tabAt: 'rgp-tab-at', p1: 'rgp-p1', pages: 'rgp-pages' };
+  var quiet = LS.get('rtt_notrack') === '1';
+  if (LS.get(K.clicked) || SS.get(K.tab) === 'x' || now < (+LS.get(K.snooze) || 0) || (+LS.get(K.closes) || 0) >= 3) return;
+  var pages = (+SS.get(K.pages) || 0) + 1; SS.set(K.pages, String(pages));
+  var shows = +SS.get(K.shows) || 0;
+
+  function phone() { return W.matchMedia('(max-width:719px)').matches; }
+  function link(u, place) { return u + '?tag=' + CFG.tag + '&utm_source=rallytakesthetrain&utm_medium=popup&utm_campaign=christmas_gift_' + place; }
+  var t0 = now, shownAt = 0, trigger = '', maxScroll = 0;
+  function scrolled() {
+    var h = E.scrollHeight - W.innerHeight, p = h > 0 ? (W.scrollY || 0) / h : 1;
+    if (p > maxScroll) maxScroll = p;
+    return maxScroll;
+  }
+  function track(name, extra) {
+    if (quiet) return;
+    var p = { popup_name: 'christmas_book_gift', popup_copy: 'v3', popup_device: phone() ? 'mobile' : 'desktop', page_path: path, session_page: pages, show_number: shows, popup_trigger: trigger, scroll_pct: Math.round(maxScroll * 100), time_on_page_s: Math.round((Date.now() - t0) / 1000) }, k;
+    for (k in extra || {}) p[k] = extra[k];
+    try { W.dataLayer = W.dataLayer || []; var o = { event: 'rgp_' + name }; for (k in p) o[k] = p[k]; W.dataLayer.push(o); } catch (e) { }
+    try { if (W.gtag) { p.send_to = CFG.ga4; W.gtag('event', 'giftpop_' + name, p); } } catch (e) { }
+  }
+
+  var CSS = '#rgp,#rgp-m{--paper:#fffaf1;--ink:#24301f;--soft:#5f574e;--line:#e6dccd;--red:#c8102e;--red2:#a50d26;--green:#1f3b2d;--gold:#c9a35a;--sand:#f5ecdc;font-family:inherit;-webkit-font-smoothing:antialiased}'
+    + '#rgp *,#rgp-m *{box-sizing:border-box}'
+    + '#rgp{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-end;justify-content:center;background:rgba(18,26,20,0);transition:background .35s}'
+    + '#rgp.on{display:flex}#rgp.in{background:rgba(18,26,20,.55)}'
+    + '#rgp .rgp-c{position:relative;width:100%;max-height:calc(100% - 20px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 44px -10px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}'
+    + '#rgp.in .rgp-c{transform:none}#rgp .rgp-c:focus{outline:none}'
+    // the urgency bar
+    + '#rgp .rgp-u{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 9px;margin:0;padding:9px 52px 9px 52px;background:var(--red);color:#fff;font-size:13.5px;line-height:1.3;text-align:center}'
+    + '#rgp .rgp-u b{font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px}#rgp .rgp-u span{color:#fff}'
+    + '#rgp .rgp-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:rgp-pulse 1.8s infinite}'
+    + '@keyframes rgp-pulse{70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}'
+    + '#rgp .rgp-x{position:absolute;top:0;right:4px;z-index:3;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:10px}'
+    + '#rgp .rgp-x svg{width:18px;height:18px}#rgp .rgp-x:focus-visible{outline:3px solid #fff;outline-offset:-4px}'
+    // the cover and the headline, side by side
+    + '#rgp .rgp-hd{position:relative;display:flex;align-items:center;gap:16px;padding:18px 18px 18px 20px;background:radial-gradient(120% 120% at 20% 0%,#2c5340 0%,#1f3b2d 55%,#162b21 100%);overflow:hidden}'
+    + '#rgp .rgp-hd::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.9) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.4px);background-size:74px 74px,46px 46px;background-position:12px 8px,30px 28px;opacity:.3}'
+    + '#rgp .rgp-cv{position:relative;flex:none;display:block;width:112px;height:112px;border-radius:8px;background:#e9e2d6;box-shadow:0 14px 26px -10px rgba(0,0,0,.7),0 0 0 3px #fffaf1,0 0 0 4px var(--gold);transform:rotate(-3deg);overflow:hidden}'
+    + '#rgp .rgp-cv img{display:block;width:100%;height:100%;object-fit:cover}'
+    + '#rgp .rgp-ht{position:relative;min-width:0;flex:1 1 auto;text-align:left}'
+    + '#rgp .rgp-st{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;margin:0 0 6px;font-size:12px;line-height:1.2;font-weight:800;color:#f3e3bd}'
+    + '#rgp .rgp-st i{display:inline-flex;gap:1px}#rgp .rgp-st svg{width:14px;height:14px;fill:#e9c675}'
+    + '#rgp .rgp-h{margin:0;font-family:Fraunces,Georgia,"Times New Roman",serif;font-size:22px;line-height:1.12;font-weight:600;letter-spacing:-.01em;color:#fff;text-wrap:balance}'
+    + '#rgp .rgp-h em{font-style:italic;color:#fff}'
+    + '#rgp .rgp-b{padding:14px 18px 12px;text-align:center}'
+    + '#rgp .rgp-p{margin:0 auto;max-width:34em;font-size:14.5px;line-height:1.45;color:var(--soft)}'
+    + '#rgp .rgp-k{margin:0 0 7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
+    + '#rgp .rgp-who{margin:12px 0 0}#rgp .rgp-who ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}'
+    + '#rgp .rgp-who li{margin:0;padding:6px 11px;border-radius:99px;background:var(--sand);border:1px solid var(--line);font-size:13px;line-height:1.2;font-weight:700;color:var(--green)}#rgp .rgp-who li::before,#rgp .rgp-who li::marker{content:none}'
+    + '#rgp .rgp-rv{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}'
+    + '#rgp .rgp-rv blockquote{margin:0;padding:0;border:0;background:none;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:15px;line-height:1.38;color:var(--ink)}'
+    + '#rgp .rgp-rv figcaption{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--soft)}'
+    // the order button stays in view
+    + '#rgp .rgp-cta{position:sticky;bottom:0;z-index:1;margin:10px -18px 0;padding:10px 18px 8px;background:linear-gradient(rgba(255,250,241,0),var(--paper) 10px)}'
+    + '#rgp .rgp-go{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;margin:0;padding:9px 16px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;box-shadow:0 12px 24px -10px rgba(200,16,46,.75)}'
+    + '#rgp .rgp-go b{font-size:17.5px;line-height:1.2;font-weight:800;color:#fff}#rgp .rgp-go small{margin-top:2px;font-size:12.5px;color:#fff;opacity:.94}'
+    + '#rgp .rgp-go:hover{background:var(--red2)}#rgp a:focus-visible{outline:3px solid var(--green);outline-offset:3px}'
+    + '#rgp .rgp-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}'
+    + '#rgp .rgp-alt{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:8px 8px;border:1.5px solid var(--green);border-radius:13px;background:#fff;text-decoration:none}'
+    + '#rgp .rgp-alt b{font-size:14px;line-height:1.25;font-weight:800;color:var(--green)}#rgp .rgp-alt small{margin-top:1px;font-size:11.5px;line-height:1.3;color:var(--soft)}'
+    + '#rgp .rgp-alt:hover{background:var(--green)}#rgp .rgp-alt:hover b,#rgp .rgp-alt:hover small{color:#fff}'
+    + '#rgp .rgp-no{display:inline-block;margin:6px 0 0;padding:10px 12px;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}'
+    + '#rgp .rgp-no:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}'
+    + '#rgp .rgp-f{margin:0;font-size:11px;line-height:1.45;color:#6b6157}'
+    + '#rgp .rgp-sr,#rgp-m .rgp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}'
+    + '#rgp h2,#rgp .rgp-b p,#rgp .rgp-st{padding:0;max-width:none;text-transform:none;letter-spacing:normal;text-indent:0;background:none;border:0;box-shadow:none}#rgp .rgp-k{letter-spacing:.1em;text-transform:uppercase}#rgp .rgp-p{max-width:34em}#rgp a{border:0}'
+    // tucked in the corner
+    + '#rgp-m{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147482000;display:flex;align-items:center;max-width:calc(100% - 20px);padding:5px 2px 5px 5px;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 12px 30px -8px rgba(18,26,20,.5),0 0 0 1px rgba(201,163,90,.55);transform:translateY(150%);opacity:0;transition:transform .5s cubic-bezier(.2,1.1,.3,1),opacity .3s,bottom .3s}'
+    + '#rgp-m.in{transform:none;opacity:1}#rgp-m[hidden]{display:none}'
+    + '#rgp-m .rgp-mo{display:flex;align-items:center;gap:10px;min-width:0;margin:0;padding:0 4px 0 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:14px;width:auto;height:auto;text-transform:none;letter-spacing:normal}'
+    + '#rgp-m .rgp-mc{flex:none;width:46px;height:46px;border-radius:10px;overflow:hidden;background:#e9e2d6;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold)}#rgp-m .rgp-mc img{display:block;width:100%;height:100%;object-fit:cover}'
+    + '#rgp-m .rgp-mt{min-width:0}#rgp-m .rgp-mt b{display:block;font-size:14.5px;line-height:1.2;font-weight:800;color:var(--green);white-space:nowrap}'
+    + '#rgp-m .rgp-mt span{display:block;margin-top:2px;font-size:12.5px;line-height:1.2;font-weight:800;color:var(--red);white-space:nowrap}'
+    + '#rgp-m .rgp-mx{flex:none;width:40px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#6b6157;display:flex;align-items:center;justify-content:center;cursor:pointer;min-width:0}'
+    + '#rgp-m .rgp-mx svg{width:14px;height:14px}#rgp-m .rgp-mx:hover{color:var(--ink)}#rgp-m button:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
+    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp-m{right:20px;bottom:20px}}'
+    + '@media (max-width:359px){#rgp .rgp-cv{width:92px;height:92px}#rgp .rgp-h{font-size:20px}#rgp .rgp-hd{gap:13px;padding:14px}}'
+    + '@media (max-height:620px) and (max-width:719px){#rgp .rgp-rv blockquote{font-size:14px}#rgp .rgp-hd{padding-top:13px;padding-bottom:13px}#rgp .rgp-cv{width:92px;height:92px}}'
+    + '@media (prefers-reduced-motion:reduce){#rgp,#rgp .rgp-c,#rgp-m{transition:none}#rgp .rgp-dot{animation:none}}';
+  var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>';
+  var NEW = '<span class="rgp-sr"> (opens Amazon in a new tab)</span>';
+  var WHO = ['Grandkids', 'Toddlers and preschoolers', 'Kids who love trains', 'Dog and corgi lovers', 'A new baby', 'Grandparents'];
+  var early = now < Date.parse(CFG.orderBy);        // the paperback can still arrive in time
+  var days = Math.max(1, Math.ceil((Date.parse(CFG.christmas) - now) / 864e5));
+  var left = days === 1 ? 'Christmas is tomorrow' : days + ' days until Christmas';
+  function a(cls, href, go, inner) { return '<a class="' + cls + '" href="' + href + '" target="_blank" rel="sponsored noopener" data-rgp-go="' + go + '">' + inner + NEW + '</a>'; }
+  function img(px) { return '<img src="' + CFG.cover + '" width="' + px + '" height="' + px + '" alt="' + (px > 60 ? 'The cover of Rally Takes the Train' : '') + '" decoding="async">'; }
+  function html(again) {
+    var paper = a(early ? 'rgp-go' : 'rgp-alt', link(CFG.book, 'paperback'), 'paperback', early ? '<b>Order today on Amazon</b><small>The paperback, in time for Christmas</small>' : '<b>Order the paperback</b><small>A gift worth the wait</small>');
+    var kindle = a(early ? 'rgp-alt' : 'rgp-go', link(CFG.kindle, 'kindle'), 'kindle', early ? '<b>Get it on Kindle</b><small>See inside for free</small>' : '<b>Get it on Kindle today</b><small>Ready to read in a minute. See inside for free</small>');
+    var ku = a('rgp-alt', link(CFG.ku, 'kindle_unlimited_gift'), 'kindle_unlimited_gift', '<b>Gift Kindle Unlimited</b><small>Unlimited reading to give</small>');
+    var h = early
+      ? (again ? 'Still thinking of someone? Order <em>Rally Takes the Train</em> today, get it before Christmas' : 'Order <em>Rally Takes the Train</em> today, get it before Christmas')
+      : 'Still need a gift? Send <em>Rally Takes the Train</em> today';
+    return '<div class="rgp-c" role="dialog" aria-modal="true" aria-labelledby="rgp-h" aria-describedby="rgp-p" tabindex="-1">'
+      + '<button type="button" class="rgp-x" aria-label="Close">' + X + '</button>'
+      + '<p class="rgp-u"><span class="rgp-dot" aria-hidden="true"></span><b>' + left + '</b><span>' + (early ? 'Order today, get it before Christmas' : 'The Kindle edition arrives today') + '</span></p>'
+      + '<div class="rgp-hd"><span class="rgp-cv">' + img(140) + '</span><div class="rgp-ht">'
+      + '<p class="rgp-st"><i role="img" aria-label="5 out of 5 stars">' + STAR + STAR + STAR + STAR + STAR + '</i>Reedsy Discovery “Must Read”</p>'
+      + '<h2 class="rgp-h" id="rgp-h">' + h + '</h2></div></div>'
+      + '<div class="rgp-b">'
+      + '<p class="rgp-p" id="rgp-p">The corgi picture book Kelsey wrote in memory of her mom. A first train trip to see Grandmommy and Papa, hand painted in watercolor. Ages 0 to 5.</p>'
+      + '<div class="rgp-who"><p class="rgp-k" id="rgp-w">Who is on your list?</p><ul aria-labelledby="rgp-w">' + WHO.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
+      + '<figure class="rgp-rv"><blockquote>“This is one book my daughter requests to reread multiple times in one sitting… the perfect read-aloud for the dog-loving child.”</blockquote>'
+      + '<figcaption>Kathryn Bettendorf, Reedsy Discovery</figcaption></figure>'
+      + '<div class="rgp-cta">' + (early ? paper : kindle) + '</div><div class="rgp-two">' + (early ? kindle : paper) + ku + '</div>'
+      + '<button type="button" class="rgp-no">Not now</button>'
+      + '<p class="rgp-f">' + (early ? 'Amazon shows your delivery date at checkout. ' : '') + 'As an Amazon Associate we earn from qualifying purchases.</p></div></div>';
+  }
+  function tabHtml() {
+    return '<button type="button" class="rgp-mo" aria-haspopup="dialog"><span class="rgp-mc">' + img(46) + '</span><span class="rgp-mt"><b>Gift the book</b><span>' + left + '</span></span><span class="rgp-sr">Open: gift Rally Takes the Train</span></button>'
+      + '<button type="button" class="rgp-mx" aria-label="Close">' + X + '</button>';
+  }
+
+  var root = D.createElement('div'); root.id = 'rgp'; root.setAttribute('lang', 'en');
+  var tab = D.createElement('div'); tab.id = 'rgp-m'; tab.setAttribute('lang', 'en'); tab.setAttribute('role', 'region'); tab.setAttribute('aria-label', 'Gift Rally Takes the Train'); tab.hidden = true;
+  var open = false, done = false, mounted = false, last = null, hushed = [], prevOverflow = null, tabAt = +SS.get(K.tabAt) || 0, liftTimer = null;
+  function mount() {
+    if (mounted) return; mounted = true;
+    var st = D.createElement('style'); st.id = 'rgp-css'; st.textContent = CSS; D.head.appendChild(st);
+    D.body.appendChild(tab); D.body.appendChild(root);
+  }
+  // anything else already asking for the visitor's attention: wait for it
+  function busy() {
+    var f = D.activeElement;
+    if (f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName) && !root.contains(f)) return true;   // they are typing
+    return [].some.call(D.querySelectorAll('#ke-gate,#rtt-af-ask,#rxp.on,.sqs-modal-lightbox-open,.sqs-popup-overlay.visible,.sqs-cart-dropzone.is-open,[aria-modal="true"]'), function (el) {
+      if (root.contains(el)) return false;
+      var r = el.getBoundingClientRect(), s = getComputedStyle(el);
+      return r.width > 40 && r.height > 40 && s.display !== 'none' && s.visibility !== 'hidden' && (s.opacity === '' || +s.opacity > 0.1);
+    });
+  }
+  function inert(on) {
+    if (on) [].forEach.call(D.body.children, function (el) { if (el === root || el.inert || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return; el.inert = true; el.setAttribute('aria-hidden', 'true'); hushed.push(el); });
+    else { hushed.forEach(function (el) { el.inert = false; el.removeAttribute('aria-hidden'); }); hushed = []; }
+  }
+  function lock(on) {
+    var s = E.style;
+    if (on) { if (prevOverflow === null) prevOverflow = s.overflow; s.overflow = 'hidden'; }
+    else if (prevOverflow !== null) { s.overflow = prevOverflow; prevOverflow = null; }
+  }
+  // the corner tab sits above whatever is already pinned to the bottom right (an anchor ad, the Christmas Live bell)
+  function lift() {
+    if (tab.hidden) return;
+    try {
+      var vh = W.innerHeight, top = null;
+      tab.style.visibility = 'hidden';
+      var els = D.elementsFromPoint ? D.elementsFromPoint(W.innerWidth - 40, vh - 6) : [];
+      tab.style.visibility = '';
+      els.forEach(function (el) {
+        for (var n = el; n && n !== D.body && n !== E; n = n.parentElement) {
+          if (n === tab || n === root) return;
+          var s = getComputedStyle(n);
+          if (s.position === 'fixed' || s.position === 'sticky') { var r = n.getBoundingClientRect(); if (r.height > 0 && r.height < vh * 0.4 && r.top > vh * 0.5 && (top === null || r.top < top)) top = r.top; return; }
+        }
+      });
+      tab.style.bottom = top === null ? '' : Math.round(vh - top + 10) + 'px';
+    } catch (e) { }
+  }
+  function showTab(focus) {
+    if (done) return;
+    mount(); tab.innerHTML = tabHtml(); tab.hidden = false;
+    W.requestAnimationFrame(function () { W.requestAnimationFrame(function () { tab.classList.add('in'); lift(); }); });
+    clearInterval(liftTimer); liftTimer = setInterval(lift, 1500);
+    if (focus) setTimeout(function () { try { tab.querySelector('.rgp-mo').focus({ preventScroll: true }); } catch (e) { } }, 80);
+  }
+  function hideTab() { tab.classList.remove('in'); clearInterval(liftTimer); tab.hidden = true; }
+  function show(why) {
+    if (open || done || !D.body) return;
+    open = true; trigger = why; shownAt = Date.now();
+    if (why !== 'tab') { shows++; SS.set(K.shows, String(shows)); if (shows === 1) SS.set(K.p1, String(pages)); }
+    mount(); hideTab();
+    root.innerHTML = html(why === 'again' || why === 'exit_intent');
+    last = D.activeElement;
+    root.classList.add('on'); lock(true); inert(true);
+    W.requestAnimationFrame(function () { W.requestAnimationFrame(function () { root.classList.add('in'); }); });
+    setTimeout(function () { try { root.querySelector('.rgp-c').focus({ preventScroll: true }); } catch (e) { } }, 60);
+    swipe();
+    track('view', {});
+  }
+  // closing the card tucks it into the corner; only the corner tab's X is a "no"
+  function hide(how, clicked) {
+    if (!open) return;
+    open = false; root.classList.remove('in'); lock(false); inert(false);
+    setTimeout(function () { if (!open) { root.classList.remove('on'); root.innerHTML = ''; } }, 400);
+    if (clicked) { done = true; LS.set(K.clicked, String(Date.now())); hideTab(); return; }
+    tabAt = Date.now(); SS.set(K.tab, '1'); SS.set(K.tabAt, String(tabAt));
+    track('minimize', { method: how, time_in_popup_ms: Date.now() - shownAt });
+    showTab(true);
+  }
+  function dismiss() {
+    done = true; hideTab(); SS.set(K.tab, 'x');
+    var n = (+LS.get(K.closes) || 0) + 1;
+    LS.set(K.closes, String(n));
+    LS.set(K.snooze, String(Date.now() + (CFG.snoozeDays[Math.min(n, CFG.snoozeDays.length) - 1] || 30) * 864e5));
+    track('dismiss', { method: 'tab_close', close_count: n });
+  }
+  // phones: pull the card down to tuck it away
+  function swipe() {
+    var c = root.querySelector('.rgp-c'), hd = root.querySelector('.rgp-hd'), y0 = null;
+    if (!c || !hd) return;
+    hd.addEventListener('touchstart', function (e) { y0 = c.scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
+    hd.addEventListener('touchmove', function (e) { if (y0 === null) return; var dy = e.touches[0].clientY - y0; if (dy > 0) c.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+    hd.addEventListener('touchend', function (e) { if (y0 === null) return; var dy = ((e.changedTouches[0] || {}).clientY || 0) - y0; y0 = null; c.style.transform = ''; if (dy > 80) hide('swipe'); });
+  }
+  root.addEventListener('click', function (e) {
+    var t = e.target, go = t.closest && t.closest('[data-rgp-go]');
+    if (go) { track('click', { destination: go.getAttribute('data-rgp-go'), link_url: go.href, store: 'amazon', time_in_popup_ms: Date.now() - shownAt }); hide('link', true); return; }
+    if (t === root) { hide('backdrop'); return; }
+    if (t.closest && t.closest('.rgp-x')) { hide('close'); return; }
+    if (t.closest && t.closest('.rgp-no')) hide('not_now');
+  });
+  tab.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest && t.closest('.rgp-mx')) { dismiss(); return; }
+    if (t.closest && t.closest('.rgp-mo')) { track('tab_open', {}); show('tab'); }
+  });
+  D.addEventListener('keydown', function (e) {
+    if (!open) return;
+    if (e.key === 'Escape') { hide('escape'); return; }
+    if (e.key === 'Tab') {
+      var f = [].slice.call(root.querySelectorAll('button,a[href]')), first = f[0], end = f[f.length - 1];
+      if (e.shiftKey && (D.activeElement === first || D.activeElement === root.querySelector('.rgp-c'))) { e.preventDefault(); end.focus(); }
+      else if (!e.shiftKey && D.activeElement === end) { e.preventDefault(); first.focus(); }
+    }
+  });
+  W.addEventListener('pageshow', function (e) { if (e.persisted && !open) { lock(false); inert(false); } });
+  W.addEventListener('resize', lift);
+
+  // when to open it by itself: once a second, look at how the visit is going
+  function tick() {
+    if (done || open || shows >= 2 || D.hidden || busy()) return;
+    var on = (Date.now() - t0) / 1000, sc = scrolled();
+    if (shows === 0) {
+      if ((on >= CFG.firstSeconds && sc >= CFG.firstScroll) || on >= CFG.firstMax) show('first');
+      return;
+    }
+    var p1 = +SS.get(K.p1) || pages;
+    if (pages > p1 ? on >= CFG.againPageSeconds : (tabAt && (Date.now() - tabAt) / 1000 >= CFG.againSeconds && sc >= CFG.againScroll)) show('again');
+  }
+  function start() {
+    if (SS.get(K.tab) === '1' || shows > 0) setTimeout(function () { if (!open) showTab(false); }, 1200);   // tucked away earlier in the visit: it is still there
+    W.addEventListener('scroll', scrolled, { passive: true });
+    setInterval(tick, 1000);
+    // computers: the mouse heads for the tabs after they have seen it once
+    if (!phone()) D.addEventListener('mouseout', function (e) {
+      if (e.relatedTarget || e.clientY > 4 || done || open || shows !== 1 || !tabAt || Date.now() - tabAt < 5000 || busy()) return;
+      show('exit_intent');
+    });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
+})();

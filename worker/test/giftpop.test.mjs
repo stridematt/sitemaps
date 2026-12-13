@@ -1,0 +1,157 @@
+// The Christmas gift pop-up (src/giftpop/, docs/gift-popup.md). Run: node test/giftpop.test.mjs
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { GIFTPOP_JS, GIFTPOP_JS_PATH, GIFTPOP_JS_PREFIX, GIFTPOP_LOADER, GIFTPOP_ON, giftpopInject, giftpopAsset } from "../src/giftpop/index.js";
+import { giftpopMin } from "../scripts/build_giftpop.mjs";
+import { siteDiet, SITE_DIET } from "../src/index.js";
+
+const TAG = "tag=rallytakesthe-20";
+// the script
+{
+  assert.equal(GIFTPOP_JS, giftpopMin(), "giftpop-assets.js matches giftpop.js (run node scripts/build_giftpop.mjs after editing it)");
+  new Function(GIFTPOP_JS);
+  assert.ok(GIFTPOP_JS.length < 24000, "stays small: " + GIFTPOP_JS.length);
+  assert.ok(!/[–—]|magical|magic|unforgettable/i.test(GIFTPOP_JS), "voice: no dashes, never magical");
+  assert.ok(!/\p{Extended_Pictographic}/u.test(GIFTPOP_JS), "no emoji");
+  assert.ok(!/fbq|ttq|hooks\.zapier/.test(GIFTPOP_JS), "no ad pixels, no lead hook");
+  console.log("ok giftpop asset", GIFTPOP_JS.length, "characters");
+}
+// on every page, once
+{
+  assert.ok(GIFTPOP_ON, "on");
+  assert.ok(/^\/rtt\/giftpop\.[a-z0-9]+\.js$/.test(GIFTPOP_JS_PATH) && GIFTPOP_JS_PATH.startsWith(GIFTPOP_JS_PREFIX));
+  assert.ok(/\bdefer\b/.test(GIFTPOP_LOADER) && GIFTPOP_LOADER.includes("data-rtt-inline"), "deferred, and it stays in the page");
+  for (const [sig] of SITE_DIET) assert.ok(!GIFTPOP_LOADER.includes(sig), "no diet signature: " + sig);
+  const page = "<html><head><title>x</title></head><body><p>x</p></body></html>";
+  const a = giftpopInject(page, "/our-story");
+  assert.ok(a.includes(GIFTPOP_LOADER) && a.indexOf(GIFTPOP_LOADER) < a.indexOf("</head>"));
+  assert.equal(giftpopInject(a, "/our-story"), a, "once");
+  for (const p of ["/cart", "/checkout", "/account/login", "/shop/p/x", "/ad-free", "/config/pages"]) assert.equal(giftpopInject(page, p), page, "not on " + p);
+  assert.ok(siteDiet(page, "/christmas-events/denver-co").includes('id="rtt-giftpop0"'), "every page gets it through siteDiet");
+  const r = giftpopAsset(GIFTPOP_JS_PATH, "GET");
+  assert.equal(await r.text(), GIFTPOP_JS);
+  assert.match(r.headers.get("cache-control"), /immutable/);
+  assert.match(giftpopAsset("/rtt/giftpop.old.js", "GET").headers.get("cache-control"), /max-age=600/);
+  console.log("ok giftpop injection and route");
+}
+
+// a visitor. The clock is ours: b.go(seconds) moves it on and lets the once-a-second look happen.
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function browser(path, opt = {}) {
+  const events = [], clock = { at: opt.at || Date.parse("2026-12-13T15:00:00") };
+  const dom = new JSDOM(opt.html || '<html lang="en-US"><head></head><body><div id="page"><a id="lnk" href="#">x</a></div></body></html>', {
+    url: "https://www.rallytakesthetrain.com" + path, runScripts: "outside-only", pretendToBeVisual: true,
+    beforeParse(w) {
+      w.matchMedia = (q) => ({ matches: !!opt.mobile && /max-width:719px/.test(q), addListener() {}, removeListener() {} });
+      w.gtag = (...a) => events.push(a);
+      w.Date.now = () => clock.at;
+      const si = w.setInterval.bind(w); w.setInterval = (fn, ms) => si(fn, ms === 1000 ? 5 : ms);
+      for (const [k, v] of Object.entries(opt.ls || {})) w.localStorage.setItem(k, v);
+      for (const [k, v] of Object.entries(opt.ss || {})) w.sessionStorage.setItem(k, v);
+      if (opt.before) opt.before(w);
+    }
+  });
+  dom.window.eval(GIFTPOP_JS);
+  const d = dom.window.document;
+  return { w: dom.window, d, events, go: async (s) => { clock.at += s * 1000; await wait(110); }, card: () => { const r = d.getElementById("rgp"); return r && r.classList.contains("in") ? r : null; }, tab: () => { const m = d.getElementById("rgp-m"); return m && !m.hidden ? m : null; }, ev: (n) => events.filter((e) => e[1] === "giftpop_" + n).map((e) => e[2]) };
+}
+{
+  const b = browser("/christmas-events/san-diego-ca", { mobile: true });
+  await b.go(7); assert.ok(!b.d.getElementById("rgp"), "nothing in the first 7 seconds");
+  await b.go(1.5);
+  const root = b.card(); assert.ok(root, "it opens once they have settled in (8 seconds)");
+  const card = root.querySelector('[role="dialog"]'); assert.equal(card.getAttribute("aria-modal"), "true");
+  assert.match(root.querySelector(".rgp-h").textContent, /^Order Rally Takes the Train today, get it before Christmas$/);
+  assert.match(root.querySelector(".rgp-u").textContent, /^12 days until Christmas\s*Order today, get it before Christmas$/, "the urgency bar");
+  assert.equal(root.querySelectorAll(".rgp-who li").length, 6, "who it is for");
+  assert.match(root.querySelector(".rgp-rv").textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
+  assert.equal(root.querySelector(".rgp-st i").getAttribute("aria-label"), "5 out of 5 stars");
+  assert.ok(root.querySelector('.rgp-cta .rgp-go[data-rgp-go="paperback"]'), "the paperback is the red button, pinned");
+  const links = [...root.querySelectorAll("a[href]")];
+  assert.equal(links.length, 3, "three ways to give it");
+  for (const a of links) {
+    assert.ok(a.href.startsWith("https://www.amazon.com/") && a.href.includes(TAG), "Amazon, with our tag: " + a.href);
+    assert.equal(a.target, "_blank"); assert.match(a.rel, /sponsored/); assert.match(a.rel, /noopener/);
+  }
+  assert.ok(links[0].href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?"), "the paperback first");
+  assert.ok(links[1].href.startsWith("https://www.amazon.com/dp/B0HN8Z34LP?") && /Kindle/.test(links[1].textContent) && /free/i.test(links[1].textContent), "Kindle, see inside for free");
+  assert.ok(links[2].href.startsWith("https://www.amazon.com/gp/kindle/ku/gift_landing?") && /Kindle Unlimited/.test(links[2].textContent), "gift Kindle Unlimited");
+  assert.match(root.textContent, /As an Amazon Associate we earn from qualifying purchases\./, "Amazon's line");
+  assert.ok(!/!/.test(root.textContent), "voice: no exclamation marks");
+  assert.ok(root.querySelector(".rgp-cv img").alt, "the cover has alt text");
+  assert.ok(b.d.getElementById("page").inert && b.d.documentElement.style.overflow === "hidden", "the page behind is held");
+  assert.equal(b.ev("view")[0].popup_trigger, "first");
+  // closing it tucks it into the corner: not a "no"
+  root.querySelector(".rgp-x").click(); await wait(110);
+  assert.ok(!b.card() && !b.d.getElementById("page").inert && b.d.documentElement.style.overflow !== "hidden", "the page is theirs again");
+  const tab = b.tab(); assert.ok(tab, "the corner tab is there");
+  assert.match(tab.textContent, /Gift the book\s*12 days until Christmas/);
+  assert.ok(!b.w.localStorage.getItem("rgp-snooze") && b.w.sessionStorage.getItem("rgp-tab") === "1", "no snooze for closing the card");
+  assert.equal(b.ev("minimize")[0].method, "close");
+  // the tab opens it again, as often as they like
+  tab.querySelector(".rgp-mo").click(); await wait(110);
+  assert.ok(b.card() && !b.tab(), "tap the tab: the card is back");
+  b.d.dispatchEvent(new b.w.KeyboardEvent("keydown", { key: "Escape" })); await wait(110);
+  assert.ok(!b.card() && b.tab(), "Escape tucks it away again");
+  // the second time, by itself: 45 seconds later, engaged
+  await b.go(30); assert.ok(!b.card(), "not yet");
+  await b.go(20);
+  assert.ok(b.card(), "the second showing");
+  assert.match(b.card().querySelector(".rgp-h").textContent, /^Still thinking of someone\? Order Rally Takes the Train today/);
+  assert.equal(b.ev("view").filter((v) => v.popup_trigger === "again").length, 1);
+  b.card().querySelector(".rgp-no").click(); await wait(110);
+  await b.go(300); assert.ok(!b.card() && b.tab(), "never a third time by itself; the tab stays");
+  // the tab's X is the "no": gone, and snoozed 3 days
+  b.tab().querySelector(".rgp-mx").click(); await wait(110);
+  assert.ok(!b.tab() && !b.card());
+  const snooze = +b.w.localStorage.getItem("rgp-snooze") - b.w.Date.now();
+  assert.ok(snooze > 2.9 * 864e5 && snooze < 3.1 * 864e5, "3 days");
+  assert.equal(b.w.sessionStorage.getItem("rgp-tab"), "x");
+  assert.equal(b.ev("dismiss")[0].method, "tab_close");
+  console.log("ok giftpop visitor (phone): first, tab, second, close");
+}
+{
+  // the next page of the visit: the tab is waiting, and the second showing comes after 10 seconds there
+  const ss = { "rgp-shows": "1", "rgp-tab": "1", "rgp-tab-at": String(Date.parse("2026-12-13T14:59:00")), "rgp-p1": "1", "rgp-pages": "1" };
+  const b = browser("/our-story", { ss }); await wait(1300);
+  assert.ok(b.tab() && !b.card(), "tucked away earlier: still in the corner");
+  await b.go(11); assert.ok(b.card(), "second showing on the next page");
+  // a click to Amazon ends it for good
+  const a = b.card().querySelector('[data-rgp-go="paperback"]'); a.addEventListener("click", (e) => e.preventDefault()); a.click(); await wait(110);
+  assert.ok(b.w.localStorage.getItem("rgp-clicked") && !b.w.localStorage.getItem("rgp-snooze") && !b.tab() && !b.card(), "a click is not a no, and nothing is left on the page");
+  assert.equal(b.ev("click")[0].destination, "paperback");
+  // computers: the mouse leaving for the tabs brings the second showing early
+  const c = browser("/", {}); await c.go(9); c.card().querySelector(".rgp-x").click(); await c.go(6);
+  c.d.dispatchEvent(new c.w.MouseEvent("mouseout", { clientY: 0, relatedTarget: null })); await wait(110);
+  assert.equal(c.ev("view").pop().popup_trigger, "exit_intent");
+  // Dec 22 on: too late to promise the paperback, so Kindle leads and nothing says "before Christmas"
+  const late = browser("/", { at: Date.parse("2026-12-23T09:00:00") }); await late.go(9);
+  const lr = late.card();
+  assert.ok(lr.querySelector('.rgp-go[data-rgp-go="kindle"]') && !/before Christmas/.test(lr.textContent), "late: Kindle first, no delivery promise");
+  assert.match(lr.querySelector(".rgp-u").textContent, /^2 days until Christmas/);
+  assert.equal(lr.querySelectorAll("a[href*='tag=rallytakesthe-20']").length, 3);
+  console.log("ok giftpop next page, click, exit intent, late");
+}
+{
+  // when it stays away
+  const quiet = async (path, opt, why) => { const b = browser(path, opt); await b.go(20); assert.ok(!b.d.getElementById("rgp") && !b.d.getElementById("rgp-m"), why); };
+  await quiet("/", { ss: { "rgp-tab": "x" } }, "closed this visit");
+  await quiet("/", { ls: { "rgp-snooze": String(Date.parse("2026-12-14T15:00:00")) } }, "snoozed");
+  await quiet("/", { ls: { "rgp-closes": "3" } }, "closed three times");
+  await quiet("/", { ls: { "rgp-clicked": "1" } }, "already clicked through");
+  await quiet("/cart", {}, "cart");
+  await quiet("/ad-free", {}, "ad-free");
+  await quiet("/weihnachtszuege", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }, "other languages");
+  await quiet("/x?lang=fr", {}, "?lang=fr");
+  await quiet("/", { html: '<html lang="en-US" class="rtt-kids-mode"><head></head><body></body></html>' }, "kids mode");
+  await quiet("/", { at: Date.parse("2026-12-26T12:00:00") }, "after Christmas");
+  // something else open, or they are typing: it waits
+  const b = browser("/", { html: '<html lang="en-US"><head></head><body><div id="ke-gate" style="display:block">gate</div></body></html>', before: (w) => { w.Element.prototype.getBoundingClientRect = function () { return { width: 300, height: 300, top: 0, left: 0 }; }; } });
+  await b.go(20); assert.ok(!b.card(), "waits behind the email gate");
+  const ty = browser("/", { html: '<html lang="en-US"><head></head><body><input id="q"></body></html>' }); ty.d.getElementById("q").focus();
+  await ty.go(20); assert.ok(!ty.card(), "waits while they type");
+  ty.d.getElementById("q").blur(); await ty.go(1); assert.ok(ty.card(), "then opens");
+  console.log("ok giftpop quiet");
+}
+console.log("giftpop tests passed");
+process.exit(0);
