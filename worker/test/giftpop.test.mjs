@@ -10,7 +10,7 @@ const TAG = "tag=rallytakesthe-20";
 {
   assert.equal(GIFTPOP_JS, giftpopMin(), "giftpop-assets.js matches giftpop.js (run node scripts/build_giftpop.mjs after editing it)");
   new Function(GIFTPOP_JS);
-  assert.ok(GIFTPOP_JS.length < 24000, "stays small: " + GIFTPOP_JS.length);
+  assert.ok(GIFTPOP_JS.length < 30000, "stays small: " + GIFTPOP_JS.length);
   assert.ok(!/[–—]|magical|magic|unforgettable/i.test(GIFTPOP_JS), "voice: no dashes, never magical");
   assert.ok(!/\p{Extended_Pictographic}/u.test(GIFTPOP_JS), "no emoji");
   assert.ok(!/fbq|ttq|hooks\.zapier/.test(GIFTPOP_JS), "no ad pixels, no lead hook");
@@ -67,7 +67,15 @@ function browser(path, opt = {}) {
   assert.match(root.querySelector(".rgp-rv").textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
   assert.equal(root.querySelector(".rgp-st i").getAttribute("aria-label"), "5 out of 5 stars");
   assert.ok(root.querySelector('.rgp-cta .rgp-go[data-rgp-go="paperback"]'), "the paperback is the red button, pinned");
-  const links = [...root.querySelectorAll("a[href]")];
+  // look inside: the homepage's seven pages to scroll through, then a way to the book
+  const pg = [...root.querySelectorAll(".rgp-ls li img")];
+  assert.equal(pg.length, 7, "seven pages");
+  pg.forEach((im, i) => { assert.ok(im.src.includes("Page%2B" + (i + 1) + ".png") && im.src.startsWith("https://res.cloudinary.com/hxoymedx/"), "page " + (i + 1)); assert.match(im.alt, new RegExp("^Page " + (i + 1) + ": .+ Text: "), "alt says what the page says"); });
+  assert.equal(pg[2].getAttribute("loading"), "lazy", "later pages load when needed");
+  const endLink = root.querySelector('.rgp-le a[data-rgp-go="preview_end"]');
+  assert.ok(endLink.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && endLink.href.includes(TAG) && /7 of 25 pages/.test(endLink.textContent), "the last slide sends them to the book");
+  assert.ok(root.querySelector(".rgp-la--p").hidden && !root.querySelector(".rgp-la--n").hidden, "arrows: next only at the start");
+  const links = [...root.querySelectorAll("a[href]")].filter((a) => a !== endLink);
   assert.equal(links.length, 3, "three ways to give it");
   for (const a of links) {
     assert.ok(a.href.startsWith("https://www.amazon.com/") && a.href.includes(TAG), "Amazon, with our tag: " + a.href);
@@ -129,7 +137,8 @@ function browser(path, opt = {}) {
   const lr = late.card();
   assert.ok(lr.querySelector('.rgp-go[data-rgp-go="kindle"]') && !/before Christmas/.test(lr.textContent), "late: Kindle first, no delivery promise");
   assert.match(lr.querySelector(".rgp-u").textContent, /^2 days until Christmas/);
-  assert.equal(lr.querySelectorAll("a[href*='tag=rallytakesthe-20']").length, 3);
+  assert.equal(lr.querySelectorAll("a[href*='tag=rallytakesthe-20']").length, 4);
+  assert.ok(lr.querySelector('.rgp-le a').href.startsWith("https://www.amazon.com/dp/B0HN8Z34LP?"), "late: the preview ends at Kindle");
   console.log("ok giftpop next page, click, exit intent, late");
 }
 {

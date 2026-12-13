@@ -12,7 +12,7 @@ Matt, after version 2: "make it better. and convert more mobile optimize it. whe
 the bottom right of the screen like it did on the last pop up ... find the perfect time to show it the first time and
 then show it a second time once they are engaged on the site."
 
-**The card** (a bottom sheet on phones, where it fits one screen with no scrolling; a centered card on computers):
+**The card** (a bottom sheet on phones, a centered card on computers; the order button stays pinned in view while the rest scrolls):
 
 - **The urgency bar** on top (red, pulsing dot): "12 days until Christmas. Order today, get it before Christmas". The
   number counts down by itself. The X is in this bar.
@@ -20,6 +20,13 @@ then show it a second time once they are engaged on the site."
   Takes the Train today, get it before Christmas**.
 - Two lines about the book, then **Who is on your list?** with six chips so the reader thinks of a person: Grandkids,
   Toddlers and preschoolers, Kids who love trains, Dog and corgi lovers, A new baby, Grandparents (`WHO`).
+- **Look inside: read the first 7 pages** (Matt: "add the preview of the book from the home page where they can scroll
+  through it in the pop up"). The same seven pages as the homepage's "Turn a few pages with Rally", side by side: swipe
+  on a phone, arrows on a computer, each page large enough to read, numbered "1 of 25". The last slide says "That is 7
+  of 25 pages. See who is waiting at the station" with an **Order the book** button (the paperback, or Kindle from Dec
+  22; `utm_campaign=christmas_gift_preview_end`). Pages after the second load only when reached. The page list is
+  `CFG.pages` in `giftpop.js`; if the homepage pages change, change them there. GA4: `giftpop_preview` the first time
+  someone turns a page, and `giftpop_click` with `destination` `preview_end`.
 - **The Reedsy review** quote (the one the homepage uses), Kathryn Bettendorf, Reedsy Discovery.
 - **Order today on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`), pinned to the bottom of the card on small
   screens so it is always in view.

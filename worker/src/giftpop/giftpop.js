@@ -9,6 +9,17 @@
     kindle: 'https://www.amazon.com/dp/B0HN8Z34LP',
     ku: 'https://www.amazon.com/gp/kindle/ku/gift_landing',
     cover: 'https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_360/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png',
+    // the homepage's "Turn a few pages with Rally": the first 7 of 25 pages (Squarespace image ids), with what each says
+    img: 'https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_640/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F',
+    pages: [
+      ['0551a307-5c32-4379-8cf6-a94bdd4b60ca', 'Rally the corgi stretched out on the floor beside his dog bed and a packed suitcase, early in the morning. Text: It was quite early to be out of bed, but Rally the Corgi had a big journey ahead.'],
+      ['30651d11-7c89-4ec4-b0c5-ef84d0a41633', 'Rally from behind as he imagines his turtle toy, green bone and ball. Text: A suitcase must mean they are going away! So he packed his favorite things to make sure they could play.'],
+      ['b77eac05-3d55-437d-a16b-b8a5c5f37bd4', 'Rally and his family walk toward a red train at the Santa Fe Depot in San Diego. Text: A train, a train! Rally ran forward with glee. Imagine all of the things they would see!'],
+      ['722ede49-6223-45c8-ad5c-264e98c0102d', 'Rally carried up the steps of the red train car by his dad. Text: Little legs and some very big stairs, meant he needed a boost from his Dad who cares.'],
+      ['a3124c40-0942-4759-8595-8734d23109af', 'Rally trots down the aisle between red train seats. Text: First it was time to find their seat. Look at all these people he could meet!'],
+      ['06a3ff94-ea39-4ac3-ae87-7444421617be', 'A passenger on a red train seat reaches down toward Rally. Text: Hands reached down to pet his head. Oh, look a corgi! all the kids said.'],
+      ['c2002757-e8ff-4432-9d69-41387ed7c77f', 'Rally walks down the train aisle, leaving a trail of shed fur. Text: As he walked down the aisle he did not mean to litter, but he left a trail of furry corgi glitter.']
+    ],
     ga4: 'G-XZGK9M350Q',
     // first time: once the visitor has settled in (8 seconds and a little scrolling), or at 15 seconds whatever happens
     firstSeconds: 8, firstScroll: 0.15, firstMax: 15,
@@ -88,6 +99,18 @@
     + '#rgp .rgp-rv{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}'
     + '#rgp .rgp-rv blockquote{margin:0;padding:0;border:0;background:none;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:15px;line-height:1.38;color:var(--ink)}'
     + '#rgp .rgp-rv figcaption{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--soft)}'
+    // look inside
+    + '#rgp .rgp-lk{margin:12px -18px 0}#rgp .rgp-lw{position:relative}'
+    + '#rgp .rgp-ls{list-style:none;display:flex;gap:10px;margin:0;padding:2px 18px 10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}'
+    + '#rgp .rgp-ls::-webkit-scrollbar{display:none}#rgp .rgp-ls:focus-visible{outline:3px solid var(--green);outline-offset:-3px}'
+    + '#rgp .rgp-ls li{position:relative;flex:none;width:72%;max-width:300px;aspect-ratio:1/1;margin:0;padding:0;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#efe7d8;box-shadow:0 8px 18px -10px rgba(0,0,0,.45),0 0 0 1px var(--line)}#rgp .rgp-ls li::before,#rgp .rgp-ls li::marker{content:none}'
+    + '#rgp .rgp-ls img{display:block;width:100%;height:100%;object-fit:cover}'
+    + '#rgp .rgp-ls li>span{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:99px;background:rgba(31,59,45,.82);color:#fff;font-size:11px;font-weight:800}'
+    + '#rgp .rgp-le{background:var(--green)!important}#rgp .rgp-lg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;padding:16px;text-decoration:none;text-align:center}'
+    + '#rgp .rgp-lg b{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.15;font-weight:600;color:#fff}#rgp .rgp-lg small{font-size:13.5px;line-height:1.35;color:#f3e3bd}'
+    + '#rgp .rgp-lg i{margin-top:8px;padding:10px 18px;border-radius:12px;background:var(--red);color:#fff;font-style:normal;font-size:15px;font-weight:800}#rgp .rgp-lg:focus-visible{outline:3px solid #fff;outline-offset:-6px}'
+    + '#rgp .rgp-la{position:absolute;top:50%;z-index:2;width:40px;height:40px;margin:-25px 0 0;padding:0;border:0;border-radius:50%;background:rgba(255,250,241,.96);color:var(--green);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}'
+    + '#rgp .rgp-la[hidden]{display:none}#rgp .rgp-la svg{width:18px;height:18px}#rgp .rgp-la--n{right:8px}#rgp .rgp-la--p{left:8px}#rgp .rgp-la--p svg{transform:rotate(180deg)}#rgp .rgp-la:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
     // the order button stays in view
     + '#rgp .rgp-cta{position:sticky;bottom:0;z-index:1;margin:10px -18px 0;padding:10px 18px 8px;background:linear-gradient(rgba(255,250,241,0),var(--paper) 10px)}'
     + '#rgp .rgp-go{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;margin:0;padding:9px 16px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;box-shadow:0 12px 24px -10px rgba(200,16,46,.75)}'
@@ -111,7 +134,7 @@
     + '#rgp-m .rgp-mt span{display:block;margin-top:2px;font-size:12.5px;line-height:1.2;font-weight:800;color:var(--red);white-space:nowrap}'
     + '#rgp-m .rgp-mx{flex:none;width:40px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#6b6157;display:flex;align-items:center;justify-content:center;cursor:pointer;min-width:0}'
     + '#rgp-m .rgp-mx svg{width:14px;height:14px}#rgp-m .rgp-mx:hover{color:var(--ink)}#rgp-m button:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
-    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp-m{right:20px;bottom:20px}}'
+    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp .rgp-lk{margin-left:-26px;margin-right:-26px}#rgp .rgp-ls{padding-left:26px;padding-right:26px;scroll-padding:0 26px}#rgp .rgp-ls li{width:230px}#rgp-m{right:20px;bottom:20px}}'
     + '@media (max-width:359px){#rgp .rgp-cv{width:92px;height:92px}#rgp .rgp-h{font-size:20px}#rgp .rgp-hd{gap:13px;padding:14px}}'
     + '@media (max-height:620px) and (max-width:719px){#rgp .rgp-rv blockquote{font-size:14px}#rgp .rgp-hd{padding-top:13px;padding-bottom:13px}#rgp .rgp-cv{width:92px;height:92px}}'
     + '@media (prefers-reduced-motion:reduce){#rgp,#rgp .rgp-c,#rgp-m{transition:none}#rgp .rgp-dot{animation:none}}';
@@ -139,12 +162,31 @@
       + '<h2 class="rgp-h" id="rgp-h">' + h + '</h2></div></div>'
       + '<div class="rgp-b">'
       + '<p class="rgp-p" id="rgp-p">The corgi picture book Kelsey wrote in memory of her mom. A first train trip to see Grandmommy and Papa, hand painted in watercolor. Ages 0 to 5.</p>'
+      + look()
       + '<div class="rgp-who"><p class="rgp-k" id="rgp-w">Who is on your list?</p><ul aria-labelledby="rgp-w">' + WHO.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
       + '<figure class="rgp-rv"><blockquote>“This is one book my daughter requests to reread multiple times in one sitting… the perfect read-aloud for the dog-loving child.”</blockquote>'
       + '<figcaption>Kathryn Bettendorf, Reedsy Discovery</figcaption></figure>'
       + '<div class="rgp-cta">' + (early ? paper : kindle) + '</div><div class="rgp-two">' + (early ? kindle : paper) + ku + '</div>'
       + '<button type="button" class="rgp-no">Not now</button>'
       + '<p class="rgp-f">' + (early ? 'Amazon shows your delivery date at checkout. ' : '') + 'As an Amazon Associate we earn from qualifying purchases.</p></div></div>';
+  }
+  // look inside: the homepage's first seven pages, side by side; swipe (or the arrows) to turn them
+  function look() {
+    var ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    return '<section class="rgp-lk" aria-labelledby="rgp-lh"><p class="rgp-k" id="rgp-lh">Look inside: read the first 7 pages</p><div class="rgp-lw">'
+      + '<button type="button" class="rgp-la rgp-la--p" data-rgp-turn="-1" aria-label="Previous page" hidden>' + ARR + '</button>'
+      + '<ul class="rgp-ls" tabindex="0" aria-label="Pages 1 to 7 of Rally Takes the Train">'
+      + CFG.pages.map(function (pg, i) { return '<li><img src="' + CFG.img + pg[0] + '%2FRally%2BTakes%2BThe%2BTrain%2BPage%2B' + (i + 1) + '.png" width="540" height="540" alt="Page ' + (i + 1) + ': ' + pg[1] + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async"><span aria-hidden="true">' + (i + 1) + ' of 25</span></li>'; }).join('')
+      + '<li class="rgp-le">' + a('rgp-lg', link(early ? CFG.book : CFG.kindle, 'preview_end'), 'preview_end', '<b>That is 7 of 25 pages</b><small>See who is waiting at the station</small><i>' + (early ? 'Order the book' : 'Get it on Kindle') + '</i>') + '</li>'
+      + '</ul><button type="button" class="rgp-la rgp-la--n" data-rgp-turn="1" aria-label="Next page">' + ARR + '</button></div></section>';
+  }
+  var turned = false;
+  function wire() {
+    var ls = root.querySelector('.rgp-ls'), prev = root.querySelector('.rgp-la--p'), next = root.querySelector('.rgp-la--n');
+    if (!ls) return;
+    var sync = function () { prev.hidden = ls.scrollLeft < 8; next.hidden = ls.scrollLeft > ls.scrollWidth - ls.clientWidth - 8; };
+    ls.addEventListener('scroll', function () { sync(); if (!turned && ls.scrollLeft > 40) { turned = true; track('preview', { time_in_popup_ms: Date.now() - shownAt }); } }, { passive: true });
+    [prev, next].forEach(function (b) { b.addEventListener('click', function () { var li = ls.querySelector('li'), step = (li ? li.getBoundingClientRect().width + 10 : 250) * +b.getAttribute('data-rgp-turn'); try { ls.scrollBy({ left: step, behavior: 'smooth' }); } catch (e) { ls.scrollLeft += step; } }); });
   }
   function tabHtml() {
     return '<button type="button" class="rgp-mo" aria-haspopup="dialog"><span class="rgp-mc">' + img(46) + '</span><span class="rgp-mt"><b>Gift the book</b><span>' + left + '</span></span><span class="rgp-sr">Open: gift Rally Takes the Train</span></button>'
@@ -214,7 +256,7 @@
     root.classList.add('on'); lock(true); inert(true);
     W.requestAnimationFrame(function () { W.requestAnimationFrame(function () { root.classList.add('in'); }); });
     setTimeout(function () { try { root.querySelector('.rgp-c').focus({ preventScroll: true }); } catch (e) { } }, 60);
-    swipe();
+    swipe(); wire();
     track('view', {});
   }
   // closing the card tucks it into the corner; only the corner tab's X is a "no"
@@ -258,7 +300,7 @@
     if (!open) return;
     if (e.key === 'Escape') { hide('escape'); return; }
     if (e.key === 'Tab') {
-      var f = [].slice.call(root.querySelectorAll('button,a[href]')), first = f[0], end = f[f.length - 1];
+      var f = [].slice.call(root.querySelectorAll('button:not([hidden]),a[href],.rgp-ls')), first = f[0], end = f[f.length - 1];
       if (e.shiftKey && (D.activeElement === first || D.activeElement === root.querySelector('.rgp-c'))) { e.preventDefault(); end.focus(); }
       else if (!e.shiftKey && D.activeElement === end) { e.preventDefault(); first.focus(); }
     }
