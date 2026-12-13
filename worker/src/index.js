@@ -9,7 +9,7 @@ import { cookieSlim } from "./cookiebar.js";
 import { noSticky } from "./nosticky.js";
 import { hubPill } from "./hubpill.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { TR_WK_BC_CSS, trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN, trBk } from "./trains.js";
+import { TR_WK_BC_CSS, trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN, trBk, isTrainWeekend, trWeekendPaths } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -12496,7 +12496,9 @@ async function bingEventsSitemap(request, ctx, head, headers, env) {
   let liveSlugs = null;
   try { if (env && env.EVENTS_DB) { const rows = (await env.EVENTS_DB.prepare("SELECT slug FROM pages WHERE status='live'").all()).results || []; if (rows.length > 1e4) liveSlugs = new Set(rows.map((r) => String(r.slug))); } } catch (e) { liveSlugs = null; }
   if (liveSlugs) { const keep = held.filter((p) => liveSlugs.has(p.replace(/\/$/, "").split("/").pop()) || (lstate.data && lstate.data.pages && lstate.data.pages[p.replace(/\/$/, "")])); held.length = 0; held.push(...keep); }
-  const list = held.concat(eve).filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
+  // Dec 13 2026: the 50 Christmas train weekend pages are held out of Google and left Google's train file, so Bing gets
+  // them here. They go first: the list is cut at the sitemap limit, and it is already full.
+  const list = trWeekendPaths().concat(held, eve).filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
   if (!list.length) return new Response("Not ready", { status: 503, headers: { "retry-after": "300", "cache-control": "no-cache", "x-rtt-sitemap": "bing events 0" } });   // never cache or serve an empty list
   const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + list.map((p) => "  <url><loc>" + SITE_ORIGIN + escapeXml(p) + "</loc></url>" + NL).join("") + "</urlset>" + NL;
   const note = `bing events ${list.length}`;
@@ -12747,7 +12749,8 @@ function isGuideWeekend(path) { return GUIDE_WEEKEND_PATH.test(path || ""); }
 __name(isGuideWeekend, "isGuideWeekend");
 export { isGuideWeekend };
 async function weekendNoGoogle(resp, path) {
-  if (!resp || resp.status !== 200 || !(WEEKEND_PATH.test(path) || isGuideWeekend(path))) return resp;
+  // Dec 13 2026 (Matt): the Christmas train weekend page of every state too (isTrainWeekend, src/trains.js)
+  if (!resp || resp.status !== 200 || !(WEEKEND_PATH.test(path) || isGuideWeekend(path) || isTrainWeekend(path))) return resp;
   const headers = new Headers(resp.headers);
   const xr = headers.get("x-robots-tag") || "";
   if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
@@ -12757,6 +12760,7 @@ async function weekendNoGoogle(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(weekendNoGoogle, "weekendNoGoogle");
+export { weekendNoGoogle as weekendNoGoogleForTest };
 /* Dec 10 2026 (Matt, second reply to the manual action on /christmas-events/: "deindex the rest of the world under
    christmas events to google only, not bing or anyone else"): every page left in /christmas-events/ is held out of
    Google. The US town pages already 301 to their state, region and city guides, and Paris and Frankfurt moved to their

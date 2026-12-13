@@ -7442,9 +7442,21 @@ ${(() => { const m = TR_METROS.find((x) => x.ev === path && trMetroOk(x, T)); re
 }
 
 /* ---------- sitemap of the pages built here ---------- */
+/* Dec 13 2026 (Matt: "no index all the /this weekend pages on christmas trains please", "just from google"). The weekend
+   page of every state (/christmas-train-rides/<state>/this-weekend) is one template per state, and 17 of the 50 listed no
+   train that weekend: the kind of page the reconsideration request says the site no longer shows Google. They are held
+   out of Google only (weekendNoGoogle in index.js adds the googlebot noindex), they leave this file, which Google reads,
+   and they are listed for Bing in /sitemap-bing-events.xml. Visitors and Bing keep them; the state guides stay indexed. */
+var TR_WEEKEND_PATH = /^\/christmas-train-rides\/[a-z]+(?:-[a-z]+)*\/this-weekend\/?$/;
+function isTrainWeekend(path) { return TR_WEEKEND_PATH.test(path || ""); }
+// the 50 state weekend pages, for the Bing list (every state has one, with or without a train that weekend)
+function trWeekendPaths() {
+  return Object.entries(TR_STATE_NAMES).filter(([ab]) => ab !== "DC" && ab !== "PR").map(([, n]) => trWkUrl(String(n).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")));
+}
+export { isTrainWeekend, trWeekendPaths };
 function trSitemap(T) {
   const day = new Date().toISOString().slice(0, 10);
-  const urls = [...new Set([...T.byState.keys()].map((st) => trWkUrl(st)).concat(TR_METROS.filter((m) => trMetroOk(m, T)).map(trMetroUrl)).concat(T.list.filter((t) => !t.dup_of && t.page.startsWith(TR_HUB + "/")).map((t) => t.page)))];
+  const urls = [...new Set(TR_METROS.filter((m) => trMetroOk(m, T)).map(trMetroUrl).concat(T.list.filter((t) => !t.dup_of && t.page.startsWith(TR_HUB + "/")).map((t) => t.page)))].filter((u) => !isTrainWeekend(u));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url>\n    <loc>${TR_SITE}${u}</loc>\n    <lastmod>${day}</lastmod>\n    <changefreq>daily</changefreq>\n  </url>`).join("\n")}\n</urlset>\n`;
 }
 function trSitemapIndex(xml) {
