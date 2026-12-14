@@ -138,6 +138,7 @@ function browser(path, opt = {}) {
   const a = b.card().querySelector('[data-rgp-go="paperback"]'); a.addEventListener("click", (e) => e.preventDefault()); a.click(); await wait(110);
   assert.ok(b.w.localStorage.getItem("rgp-clicked") && !b.w.localStorage.getItem("rgp-snooze") && !b.tab() && !b.card(), "a click is not a no, and nothing is left on the page");
   assert.equal(b.ev("click")[0].destination, "paperback");
+  { const c0 = b.ev("click")[0]; assert.equal(c0.placement, "giftpop_paperback"); assert.equal(c0.store, "amazon"); assert.equal(c0.engagement_type, "again"); assert.equal(c0.send_to, "G-XZGK9M350Q"); assert.equal(c0.show_number, 2); }   // the GA4 key event, with the property's registered dimensions
   // computers: the mouse leaving for the tabs brings the second showing early
   const c = browser("/", {}); await c.go(9); c.card().querySelector(".rgp-x").click(); await c.go(6);
   c.d.dispatchEvent(new c.w.MouseEvent("mouseout", { clientY: 0, relatedTarget: null })); await wait(110);

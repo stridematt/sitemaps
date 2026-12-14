@@ -155,3 +155,18 @@ Why it can still stay away for one person:
 - it already opened twice in this visit (then only the corner tab shows);
 - the page is inside another page (the Squarespace editor's preview), not English, or one of the skipped pages;
 - something else is open: an email gate, the ad-free offer, the bell's full card, or they are typing.
+
+## Google Analytics (checked Dec 13 2026)
+
+- Events reach GA4 property 557888753 (`G-XZGK9M350Q`): Realtime showed `giftpop_view` 100 times in 30 minutes.
+- **`giftpop_click` is a key event** (created Dec 13 2026 in Admin, Events; counted once per event, no default value).
+  It fires on every click to Amazon from the card: the paperback, Kindle, Kindle Unlimited gift and the last slide of
+  the page preview.
+- To split clicks in reports without new setup, the event carries the property's existing custom dimensions:
+  `placement` (`giftpop_paperback`, `giftpop_kindle`, `giftpop_kindle_unlimited_gift`, `giftpop_preview_end`), `store`
+  (`amazon`), `engagement_type` (first, again, exit_intent, tab, forced), `show_number`, `lead_source` (`christmas gift
+  pop-up`). `destination` and `popup_trigger` are sent too but are not registered dimensions.
+- A browser with `rtt_notrack` set (Matt's own) sends nothing, so the owner's testing is not counted.
+- Not key events, by design: `giftpop_view`, `giftpop_minimize`, `giftpop_tab_open`, `giftpop_dismiss`,
+  `giftpop_preview`, `giftpop_preview_end`, `giftpop_link` (Read our story).
+- Sales themselves are in Amazon Associates (tag `rallytakesthe-20`), not GA4.

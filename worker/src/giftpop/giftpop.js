@@ -74,7 +74,7 @@
   }
   function track(name, extra) {
     if (quiet) return;
-    var p = { popup_name: 'christmas_book_gift', popup_copy: 'v3', popup_device: phone() ? 'mobile' : 'desktop', page_path: path, session_page: pages, show_number: shows, popup_trigger: trigger, scroll_pct: Math.round(maxScroll * 100), time_on_page_s: Math.round((Date.now() - t0) / 1000) }, k;
+    var p = { popup_name: 'christmas_book_gift', popup_copy: 'v3', popup_device: phone() ? 'mobile' : 'desktop', page_path: path, session_page: pages, show_number: shows, popup_trigger: trigger, engagement_type: trigger || '(none)', lead_source: 'christmas gift pop-up', scroll_pct: Math.round(maxScroll * 100), time_on_page_s: Math.round((Date.now() - t0) / 1000) }, k;
     for (k in extra || {}) p[k] = extra[k];
     try { W.dataLayer = W.dataLayer || []; var o = { event: 'rgp_' + name }; for (k in p) o[k] = p[k]; W.dataLayer.push(o); } catch (e) { }
     try { if (W.gtag) { p.send_to = CFG.ga4; W.gtag('event', 'giftpop_' + name, p); } } catch (e) { }
@@ -334,7 +334,7 @@
     var t = e.target, go = t.closest && t.closest('[data-rgp-go]');
     var into = t.closest && t.closest('[data-rgp-in]');
     if (into) { track('link', { destination: into.getAttribute('data-rgp-in'), link_url: into.href, time_in_popup_ms: Date.now() - shownAt }); hide('link_' + into.getAttribute('data-rgp-in')); return; }
-    if (go) { track('click', { destination: go.getAttribute('data-rgp-go'), link_url: go.href, store: 'amazon', time_in_popup_ms: Date.now() - shownAt }); hide('link', true); return; }
+    if (go) { track('click', { destination: go.getAttribute('data-rgp-go'), placement: 'giftpop_' + go.getAttribute('data-rgp-go'), link_url: go.href, store: 'amazon', time_in_popup_ms: Date.now() - shownAt }); hide('link', true); return; }
     if (t === root) { hide('backdrop'); return; }
     if (t.closest && t.closest('.rgp-x')) { hide('close'); return; }
     if (t.closest && t.closest('.rgp-no')) hide('not_now');
