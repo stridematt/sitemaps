@@ -130,7 +130,7 @@ await t('page not in any cluster passes through byte for byte (plus the large-pr
   const r = await get('/christmas-eve-services/united-states');
   assert.equal(r.headers.get('x-rtt-hreflang'), null);
   // Dec 7 2026: plus the one-line no-analytics-for-automated-browsers script first in <head> (noBotAnalytics)
-  assert.equal(await r.text(), M.noDeadline(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/us.html', 'utf8')))))), '/christmas-eve-services/united-states')));   // Dec 3 2026: plus siteDiet (code injection blocks only where they run)   // Dec 3 2026: and the Dec 1 deadline text swap (noDeadline, deadline.test.mjs)   // plus the side-rail ad note fix (mdAdNoteFix), on every page
+  assert.equal(await r.text(), M.noDeadline(M.sitePrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/us.html', 'utf8')))))), '/christmas-eve-services/united-states'))));   // Dec 13 2026: plus the site-wide prefetch rules (sitePrefetch)   // Dec 3 2026: plus siteDiet (code injection blocks only where they run)   // Dec 3 2026: and the Dec 1 deadline text swap (noDeadline, deadline.test.mjs)   // plus the side-rail ad note fix (mdAdNoteFix), on every page
 });
 
 await t('tagged pages: every inline script still compiles; only the planned lines differ', async () => {
