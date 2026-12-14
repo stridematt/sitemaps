@@ -11323,14 +11323,15 @@ async function healed0(request, path, kind, live, ctx, env, inSlot, tk) {
   // isolate, two weeks), and a refused request is healed from that copy instead of answering 404.
   const kv = kind === "city" && env && env.RTT_ASSETS, kvKey = `heal-src${path}`;
   if (origin.status === 200 && (origin.headers.get("content-type") || "").includes("text/html")) {
-    html = await resText(origin);
+    // Dec 14 2026: blocks siteDietOnly drops at the end anyway leave now, before any copy is made (originDiet)
+    html = originDiet(await resText(origin), new URL(request.url).pathname);
     if (kv && html.includes('<main id="page"') && Date.now() - (HEAL_SRC_PUT.get(path) || 0) > 36e5) { HEAL_SRC_PUT.set(path, Date.now()); ctx.waitUntil(kv.put(kvKey, html, { expirationTtl: 1209600 }).catch(() => {})); }
   } else {
     let saved = null;
     if (kv && (origin.status === 429 || origin.status >= 500)) { try { saved = await kv.get(kvKey); } catch (e) { saved = null; } }
     if (!saved) return { resp: origin };
     console.log("healed from saved copy", path, origin.status);
-    html = saved; origin = new Response(null, { headers: { "content-type": "text/html; charset=utf-8" } });
+    html = originDiet(saved, new URL(request.url).pathname); origin = new Response(null, { headers: { "content-type": "text/html; charset=utf-8" } });
   }
   let out = null, cardDb = null;
   if (kind === "city") {
@@ -11882,6 +11883,29 @@ function siteDietOnly(html, p) {
     for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? (mu && sig === "var PROMOS=[" ? noBookPromo(m) : m) : "";
     return m;
   }), p);   // Dec 13 2026: Mediavine targeting, homepage script, mv-ad-slot and mv-dual-edge (src/mediavine.js)
+}
+/* Dec 14 2026 (memory and build CPU; docs/origin-slimming.md): the blocks of SITE_DIET that belong only to pages of
+   their own (Thanksgiving, Halloween, /ad-free, blog posts, the organizer forms) or to no page at all leave a page the
+   moment it is read from Squarespace (healed0), instead of at the very end (siteDietOnly). About 200 KB and 8,000
+   characters outside Latin-1 (the Thanksgiving translations) are then never copied by the heal's many passes. The
+   decision is siteDietOnly's own (the same blocks, the same first matching signature, the same keep test), made with
+   the address the page is read from; a page built from that read (the guide, its weekend and event pages at the same
+   address plus a suffix) never has one of these addresses, so the served page is byte for byte the same
+   (test/origindiet.test.mjs). One exception: pages that move scripts to files before siteDiet (weekend pages, Worker
+   built event pages) no longer carry these dead blocks as /rtt/s/ files either. Blocks whose keep depends on the section of the site (christmas-events, train pages)
+   stay until the end, because one read can serve both an old and a new address. */
+var ORIGIN_DIET_SIGS = new Set(["window.RTT_TG=(function(){", ".rh-tg{position:fixed", "if(!window.__rbf26){window.__rbf26=!0;", "!=='/ad-free')return;",
+  "if(!/^\\/ad-free\\/?$/.test(location.pathname))return;var END", 'id="rtt-plan-loader"', 'id="rtt-prefill"',
+  "var m=path.match(/^\\/blog\\/([a-z0-9-]+)$/); if(!m) return;\n    var slug=m[1];\n    var G={\n      tg:", ".rha.rha--inline { --ink: #2b2622;", "var CSS='.rtt-aan{"]);
+function originDiet(html, path) {
+  if (!html || typeof html !== "string") return html;
+  const p = (path || "/").replace(/\/+$/, "") || "/";
+  if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
+  return html.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
+    if (/ld\+json|\bsrc=/i.test(attrs)) return m;
+    for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return ORIGIN_DIET_SIGS.has(sig) && !(keep && keep.test(p)) ? "" : m;
+    return m;
+  });
 }
 function siteDiet(html, path) {
   if (!html) return html;
@@ -14184,7 +14208,7 @@ export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hub
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, healBg, healFg, HEAL_BG, segReplace, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
-export { siteDietOnly };
+export { siteDietOnly, originDiet, ORIGIN_DIET_SIGS };
 export { RTT_REDIRECTS, RTT_REDIRECT_KEYS, redirectTargets, flagshipWarm, wkPoolCountsLoad, wkPoolOthers, wkPoolCardsKey, wkPoolKvKey, wkPoolPrevDay };   // Dec 13 2026: state guide build speed (stateperf.test.mjs)
 export { healed, afterPage, afterPageOpen, afterPageRun };   // Dec 14 2026: state guide recount after the page, as a background build (staterecount.test.mjs)
 export { HEAL_HOLD, HEAL_QUEUE, healBusy };   // Dec 14 2026: promises shared between requests (crossreq.test.mjs)
