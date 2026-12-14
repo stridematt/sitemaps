@@ -2095,7 +2095,7 @@
    "price_low": 69.99,
    "price_high": 84.99,
    "free": false,
-   "tickets": "On sale: every remaining night, December 7 to January 3, had tickets on the booking calendar (checked December 7, 2026)",
+   "tickets": "On sale: every remaining day, December 14 to January 3, had seats on the booking calendar (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -2251,11 +2251,11 @@
    ],
    "fee_note": "Taxes and booking fees are added at checkout.",
    "sched_src": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-14",
    "departures": 56,
-   "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "Grand Canyon Railway has run The Polar Express out of Williams for 25 years, and on a busy night as many as 3,000 people are on the property. Trains leave at 5:30 and 7:30 pm from the 1908 Santa Fe depot, in 1923 Pullman coaches that head out into the dark pines to the North Pole and back in about an hour.",
     "sections": [
@@ -2264,6 +2264,13 @@
       "p": [
        "The coaches are Harriman-style cars Pullman built in 1923 for commuter trains around San Francisco Bay. Grand Canyon Railway ran them every day until about 2006 and now keeps a set for The Polar Express. Seating is on benches for two, 80 to 88 people to a car, so a family of three will be split across a bench unless it books four seats or gets lucky.",
        "Checkout has a box to ask to sit near another reservation, which helps when grandparents book separately, but the railway does not promise it. There is only one class on this train. Every car is heated and has a restroom and overhead racks for coats."
+      ]
+     },
+     {
+      "h": "How we would plan the evening",
+      "p": [
+       "If we were bringing little ones, we would aim for the 5:30 train. The sun sets before 5:30 on every date the Polar Express runs, so the early train is still a ride in the dark with the lights on, and it gets everyone back to the depot about 90 minutes later.",
+       "We would arrive about 90 minutes before departure, as the railway asks: will call first with the photo ID of whoever paid, then Santa in the Polar Room and Mrs. Claus's story time, and back on the platform when boarding opens 15 minutes before the train. The Polar Express package is the easier choice if we wanted to stay over, with a room at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant and the train in one booking."
       ]
      },
      {
@@ -2313,7 +2320,11 @@
     "qa": [
      [
       "When is the Polar Express in Williams in 2026?",
-      "Nightly at 5:30 and 7:30 pm through January 3, 2027, except December 8, 25 and 31 and January 1, from the Williams depot. On December 7 every remaining night had tickets. Adults 16 and up are $84.99 and children 2 to 15 are $69.99."
+      "Nightly at 5:30 and 7:30 pm through January 3, 2027, except December 25 and 31 and January 1, from the Williams depot. When we checked the booking calendar on December 14, both trains had seats on every remaining night. Adults 16 and up are $84.99 and children 2 to 15 are $69.99."
+     ],
+     [
+      "What if the night we want shows no seats online?",
+      "Grand Canyon Railway says some departures may still have seats even when they are not available online, so call the railway for the latest before you give up on a night."
      ],
      [
       "How early should we get to the Polar Express in Williams?",
@@ -2355,8 +2366,8 @@
      "https://en.wikipedia.org/wiki/Grand_Canyon_Railway_4960",
      "https://fareharbor.com/embeds/book/thetrain/items/728844/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-04",
-    "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout.",
+    "checked": "2026-12-14",
+    "tip": "We would book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout.",
     "media": {
      "credit": "Grand Canyon Railway",
      "credit_url": "https://www.thetrain.com/",
@@ -2479,7 +2490,8 @@
      "stroller_no",
      "No strollers on board"
     ]
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
@@ -7593,8 +7605,8 @@
   },
   {
    "about": [
-    "The Sacramento Valley Live Steamers run ride-on scale trains on their own track at the back of Hagan Community Park, behind the petting barn. Each December the club runs its Santa Train on two weekends, December 5 and 6 and December 12 and 13, from 10:30 am to 2:30 pm.",
-    "Before that, the club sets up a portable track at the Rancho Cordova Christmas tree lighting on Sunday, November 29, with a train to ride from 4:00 to 7:00 pm. Both are small, easy outings for toddlers who are not ready for a long evening train."
+    "The Sacramento Valley Live Steamers run ride-on scale trains on their own track at the back of Hagan Community Park, behind the petting barn. Each December the club runs its Santa Train; in 2026 it ran on two weekends, December 5 and 6 and December 12 and 13, from 10:30 am to 2:30 pm.",
+    "Before that, the club set up a portable track at the Rancho Cordova Christmas tree lighting on Sunday, November 29, 2026, with a train to ride from 4:00 to 7:00 pm. Both are small, easy outings for toddlers who are not ready for a long evening train."
    ],
    "id": "ca-ranchocordova",
    "anchor": "ride-ranchocordova",
@@ -7608,7 +7620,7 @@
    "railroad": "Sacramento Valley Live Steamers Railroad Museum",
    "railroad_url": "https://www.svlsrm.org/",
    "station": "The club’s track at the back of Hagan Community Park, 2197 Chase Dr, Rancho Cordova",
-   "season": "Saturdays and Sundays, December 5, 6, 12 and 13, 2026, 10:30 am to 2:30 pm; the club also brings a train to ride to the Rancho Cordova Christmas tree lighting on Sunday, November 29, 4:00 to 7:00 pm",
+   "season": "Saturdays and Sundays, December 5, 6, 12 and 13, 2026, 10:30 am to 2:30 pm (the 2026 season is over); the club also brought a train to ride to the Rancho Cordova Christmas tree lighting on Sunday, November 29, 4:00 to 7:00 pm",
    "times": [
     "10:30",
     "11:15",
@@ -7644,12 +7656,12 @@
    "price_low": 12.72,
    "price_high": 12.72,
    "free": false,
-   "tickets": "Sold out online: no seats were bookable for the last two days, December 12 and 13 (checked December 8, 2026)",
-   "sold_out": true,
+   "tickets": "Over for 2026: the last Santa Train ran December 13, and the FareHarbor calendar showed no more dates (checked December 14, 2026). The last two days, December 12 and 13, had no seats left online on December 8",
+   "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
    "ages": null,
-   "book": "https://www.svlsrm.org/schedule.php",
+   "book": "https://fareharbor.com/embeds/book/svlsrm/items/679535/",
    "santa": true,
    "steam": false,
    "evening": false,
@@ -7743,15 +7755,15 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "The Sacramento Valley Live Steamers Santa Train is a small, inexpensive outing: a ride on a scale railroad through Hagan Community Park in Rancho Cordova to Santa's Oasis, where Santa waits for photos with your family, then back to Cordova Station. It runs on two December weekends, 10:30 am to 2:30 pm, and tickets are about $13 each.",
+    "lede": "The Sacramento Valley Live Steamers Santa Train is a small, inexpensive outing: a ride on a scale railroad through Hagan Community Park in Rancho Cordova to Santa's Oasis, where Santa waits for photos with your family, then back to Cordova Station. In 2026 it ran on two December weekends, 10:30 am to 2:30 pm, and tickets were about $13 each.",
     "sections": [
      {
       "h": "Dates, tickets and the one rule that catches people",
       "p": [
-       "Santa Train days are Saturday and Sunday December 5 and 6 and Saturday and Sunday December 12 and 13, 2026, from 10:30 am to 2:30 pm, weather permitting. Tickets must be bought online in advance through FareHarbor; none are sold on the day. Adults 11 and up and children 3 to 10 are $12.72 each including fees, and children 2 and under are free. Each ticket is for a set departure time, and trains leave on time, so check in at Cordova Station at least 15 minutes ahead.",
-       "Sunday December 6 is also the California International Marathon, with road closures across the area. The club says it will try to fit in late arrivals if seats allow, so leave extra time that morning or pick another day."
+       "The 2026 Santa Train ran on Saturday and Sunday December 5 and 6 and Saturday and Sunday December 12 and 13, from 10:30 am to 2:30 pm, weather permitting, and the last train left on December 13. Tickets had to be bought online in advance through FareHarbor; none were sold on the day. Adults 11 and up and children 3 to 10 were $12.72 each including fees, and children 2 and under were free. Each ticket was for a set departure time, and trains left on time, so the club asked families to check in at Cordova Station at least 15 minutes ahead.",
+       "In 2026, Sunday December 6 was also the California International Marathon, with road closures across the area, and the club said it would try to fit in late arrivals if seats allowed. Race day is worth checking when the next season's dates come out."
       ]
      },
      {
@@ -7759,6 +7771,13 @@
       "p": [
        "The club takes the Santa photo on your own phone, so you have it straight away. Have one phone ready for the picture. Children can bring letters to Santa; put a return address on them so Santa can write back.",
        "Everyone rides the little train from Cordova Station to Santa's Oasis, visits Santa, and rides back once every family has had its turn. The Santa Train is a fundraiser that pays for track work and locomotive upkeep."
+      ]
+     },
+     {
+      "h": "How we would plan the visit",
+      "p": [
+       "If we were bringing a toddler, we would pick one of the first departures of the day and get to Cordova Station 15 minutes early, as the club asks, since the trains leave on time and the ride, Santa and the ride back all happen together. We would charge one phone and agree whose it is before we leave home, because the club takes the Santa photo on your own phone.",
+       "We would also have the kids write their letters the night before and put our return address on them, so Santa can write back. When we checked on December 8, 2026, the last two days, December 12 and 13, had no seats left online, so when the club opens tickets for the next Santa Train we would book as soon as we see the dates on its FareHarbor page."
       ]
      },
      {
@@ -7776,24 +7795,29 @@
     ],
     "qa": [
      [
-      "When is the Rancho Cordova Santa Train in 2026?",
-      "The last two days are Saturday and Sunday, December 12 and 13, 2026, 10:30 am to 2:30 pm (December 5 and 6 have run), at the Sacramento Valley Live Steamers track in Hagan Community Park, 2197 Chase Drive, Rancho Cordova."
+      "When is the Rancho Cordova Santa Train?",
+      "The 2026 Santa Train ran on Saturday and Sunday, December 5 and 6 and December 12 and 13, 10:30 am to 2:30 pm, and the season is over. When we checked the club's FareHarbor calendar on December 14, 2026, it showed no more dates. It runs at the Sacramento Valley Live Steamers track in Hagan Community Park, 2197 Chase Drive, Rancho Cordova."
      ],
      [
       "How much is the Sacramento Valley Live Steamers Santa Train?",
-      "$12.72 for adults 11 and up and for children 3 to 10, including fees. Children 2 and under are free."
+      "In 2026 tickets were $12.72 for adults 11 and up and for children 3 to 10, including fees. Children 2 and under were free."
      ],
      [
       "Can we buy Santa Train tickets at the park?",
-      "No. Tickets must be bought online in advance; none are sold on the day."
+      "No. The club sells tickets online in advance only; none are sold on the day."
      ],
      [
       "Are photos with Santa included?",
       "Yes. The club takes the photo on your own phone, so have one ready."
+     ],
+     [
+      "Does the Santa Train sell out?",
+      "It did in 2026. When we checked the FareHarbor calendar on December 8, the last two days, December 12 and 13, had no seats left online."
      ]
     ],
-    "teaser": "A small-scale steam railroad ride through Hagan Park in Rancho Cordova to Santa's Oasis for a photo on your own phone, on December 5, 6, 12 and 13. About $13 a ticket, booked online only.",
+    "teaser": "A small-scale train ride through Hagan Park in Rancho Cordova to Santa's Oasis for a photo on your own phone. The 2026 Santa Train ran December 5, 6, 12 and 13 at about $13 a ticket, booked online only.",
     "sources": [
+     "https://fareharbor.com/embeds/book/svlsrm/items/679535/",
      "https://www.svlsrm.org/",
      "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=651770",
      "https://www.svlsrm.org/schedule.php",
@@ -7801,7 +7825,7 @@
      "https://www.svlsrm.org/directions.php",
      "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-14",
     "media": {
      "credit": "Sacramento Valley Live Steamers Railroad Museum",
      "credit_url": "https://www.svlsrm.org/",
@@ -7813,12 +7837,36 @@
        "h": 842,
        "alt": "Black scale steam locomotive 1425 pulling riders and Santa past an inflatable Christmas squirrel in a park",
        "cap": "A scale steam locomotive pulls riders, with Santa aboard, along the Sacramento Valley Live Steamers track."
+      },
+      {
+       "file": "ca-ranchocordova-v2-2",
+       "w": 640,
+       "h": 427,
+       "max": 640,
+       "alt": "Santa in a red suit waving from the seat of a black Southern Pacific scale locomotive beside the small Oasis station",
+       "cap": "Santa waves from the locomotive at the club's Oasis station."
+      },
+      {
+       "file": "ca-ranchocordova-v2-3",
+       "w": 640,
+       "h": 425,
+       "max": 640,
+       "alt": "A man riding behind a black scale steam locomotive as it crosses a low steel trestle in a grassy park",
+       "cap": "A scale steam locomotive crosses one of the club's trestles in Hagan Park."
+      },
+      {
+       "file": "ca-ranchocordova-v2-4",
+       "w": 640,
+       "h": 425,
+       "max": 640,
+       "alt": "A man riding a small red diesel locomotive pulling scale freight cars along double track under green trees",
+       "cap": "A small diesel and freight cars on the club's dual gauge track."
       }
      ]
     },
     "expect": {
      "title": "What to expect",
-     "intro": "A Santa Train visit from start to finish, from the club's booking page.",
+     "intro": "A Santa Train visit from start to finish, from the club's booking page for the 2026 season.",
      "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=no",
      "steps": [
       {
@@ -7843,7 +7891,7 @@
       }
      ]
     },
-    "share_pitch": "A ride on a small-scale train through Hagan Park in Rancho Cordova to visit Santa, with the photo taken on your own phone, then back to the station.",
+    "share_pitch": "A ride on a small-scale train through Hagan Park in Rancho Cordova to visit Santa, with the photo taken on your own phone, then back to the station. The 2026 season ran in December; the club sells tickets online only.",
     "lightframe": true,
     "seo": {
      "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use Rancho Cordova Santa Train, the ride's own name, plus the club name.",
@@ -34286,7 +34334,7 @@
    "price_low": 19.6,
    "price_high": 45,
    "free": false,
-   "tickets": "On sale now",
+   "tickets": "On sale: every remaining day had seats on the booking calendar (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -34322,7 +34370,7 @@
     ]
    },
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
-   "sched_checked": "2026-12-02",
+   "sched_checked": "2026-12-14",
    "departures": 3,
    "tiers": [
     [
@@ -34371,11 +34419,11 @@
      ""
     ]
    ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Ticket prices read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "For one day only, Sunday, December 20, 2026, the Arkansas and Missouri Railroad brings its Holiday Express north to Monett, Missouri, for one-hour round trips to Exeter with hot cocoa and cookies. Trains leave at noon, 2:00 and 4:00 pm from the Monett Soccer Fields.",
+    "lede": "For one day only, Sunday, December 20, 2026, the Arkansas and Missouri Railroad brings its Holiday Express north to Monett, Missouri, for one-hour round trips to Exeter with hot cocoa and cookies. Trains leave at noon, 2:00 and 4:00 pm from the Monett Soccer Fields. When we checked the booking calendar on December 14, all three trains still had seats, with 79 left on the 2:00 pm and 35 on the 4:00 pm, so we would not wait on the late train.",
     "sections": [
      {
       "h": "A one-day visit from an Arkansas railroad",
@@ -34386,13 +34434,13 @@
      {
       "h": "Which of the three trains",
       "p": [
-       "The noon train fits around church and lunch, and leaves the afternoon free. The 2:00 pm train is the one for children who nap late in the morning. The 4:00 pm train comes back close to sunset on one of the shortest days of the year, the best chance of seeing the lights in the cars against a darkening window. With only three departures, pick your time as soon as you know your plans for the last Sunday before Christmas."
+       "The noon train fits around church and lunch, and leaves the afternoon free. The 2:00 pm train is the one we would pick for children who nap late in the morning. The 4:00 pm train comes back close to sunset on one of the shortest days of the year, the best chance of seeing the lights in the cars against a darkening window, and it had the fewest seats left on December 14. With only three departures, we would pick a time as soon as we knew our plans for the last Sunday before Christmas."
       ]
      },
      {
       "h": "Boarding at the soccer fields",
       "p": [
-       "There is no depot stop here: the train boards at the Monett Soccer Fields, and getting on means climbing stairs into the car. If anyone in your group will need help with the steps, call the railroad's ticket office before the day, using the number on its booking page."
+       "There is no depot stop here: the train boards at the Monett Soccer Fields, and getting on means climbing stairs into the car. If anyone in your group will need help with the steps, call the railroad's ticket office before the day, using the number on its booking page. Online sales for the Premium and Silver Feather cars close 48 hours before departure, so for these trains by Friday, December 18; plan on Coach if you decide later than that."
       ]
      },
      {
@@ -34406,6 +34454,14 @@
      [
       "When is the Monett Holiday Express in 2026?",
       "Sunday, December 20, 2026, at noon, 2:00 and 4:00 pm."
+     ],
+     [
+      "Are there still tickets for the Monett Holiday Express?",
+      "Yes, when we checked on December 14, 2026, all three trains had seats: the noon train, the 2:00 pm with 79 left and the 4:00 pm with 35 left."
+     ],
+     [
+      "How much are Monett Holiday Express tickets?",
+      "Coach is $25 for adults and $19.60 for children 3 to 12. Premium and Silver Feather downstairs are $35 and $24.50, the Silver Feather dome is $45 and $31.50, and toddlers under 3 ride on a lap for $2."
      ],
      [
       "Where does the Monett Holiday Express board?",
@@ -34422,13 +34478,22 @@
      [
       "Does the A&M run other holiday trains?",
       "Yes, from Springdale and Van Buren in Arkansas on other December dates."
+     ],
+     [
+      "Is Santa on the Monett train?",
+      "Yes. The railroad's booking page says Santa comes through the train to greet riders and pose for photos, and riders hear classic Christmas stories on the way."
+     ],
+     [
+      "When do online ticket sales close?",
+      "Premium and Silver Feather tickets stop selling online 48 hours before the train. Coach is not listed with that cutoff."
      ]
     ],
     "teaser": "One Sunday only, December 20: the A&M's Holiday Express runs from Monett to Exeter and back with cocoa and cookies, at noon, 2:00 and 4:00 pm.",
     "sources": [
-     "https://www.amrailroad.com/excursions/holiday-specialty-rides"
+     "https://www.amrailroad.com/excursions/holiday-specialty-rides",
+     "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/"
     ],
-    "checked": "2026-12-03",
+    "checked": "2026-12-14",
     "lightframe": true,
     "seo": {
      "why": "Search Console, 28 days to Dec 7 2026: 113 impressions, 24% CTR at position 6.1. Working well, so the title stays apart from dropping the price.",
@@ -34442,7 +34507,7 @@
     "share_pitch": "An hour from Monett to Exeter and back on a decorated vintage train, with cocoa, cookies, Christmas stories and Santa.",
     "seats": {
      "title": "Which seats to book",
-     "note": "Four kinds of seat, with the prices on the A&M's Monett Holiday Express booking page (checked December 7, 2026). Family of four means two adults and two children 3 to 12.",
+     "note": "Four kinds of seat, with the prices on the A&M's Monett Holiday Express booking page (checked December 14, 2026). Family of four means two adults and two children 3 to 12.",
      "lap": "Toddlers under 3 ride on a lap for $2 in any car.",
      "cards": [
       {
@@ -34530,17 +34595,44 @@
        "h": 1536,
        "alt": "Santa waving in front of a red Frisco caboose with a red carpet and candy cane post",
        "cap": "Santa beside the Frisco caboose."
+      },
+      {
+       "file": "am-railroad-44-coaches",
+       "w": 2000,
+       "h": 1289,
+       "alt": "Arkansas & Missouri Railroad locomotive 44, red with a yellow A&M emblem, leading silver and dark passenger cars through bare winter trees",
+       "cap": "Locomotive 44 leads the A&M's vintage passenger cars on a winter run."
+      },
+      {
+       "file": "am-railroad-68-dome-car-bridge",
+       "w": 1600,
+       "h": 1148,
+       "alt": "A red A&M locomotive pulling a silver dome car and dark green coaches across a stone-pier bridge over a clear river in autumn",
+       "cap": "The Silver Feather dome car and the 1920s coaches on an A&M river bridge."
+      },
+      {
+       "file": "am-railroad-68-river-bridge",
+       "w": 2048,
+       "h": 1363,
+       "alt": "Two red A&M locomotives and green and silver passenger cars crossing a steel bridge over a creek under a grey sky",
+       "cap": "Two red A&M locomotives bring the train over a creek on the old Frisco line."
       }
      ]
     }
    },
-   "notes": [],
+   "notes": [
+    [
+     "santa_seat",
+     "Santa visits each family"
+    ]
+   ],
    "near_city": [
     "/christmas-events/neosho-mo",
     "Neosho",
     1,
     25
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
@@ -36572,9 +36664,9 @@
    "price_low": 21,
    "price_high": 53,
    "free": false,
-   "tickets": "On sale now; on December 9, 2026 every remaining train (December 10 to 23) still had seats in coach, with Comfort Class and the Observation Dome down to a few seats on some trains",
+   "tickets": "On sale: on December 14 coach had seats on every train from December 17 to 23; Comfort Class was full at 1:30 pm on December 19, and the Observation Dome was full all day December 19 and on the 9:30 and 11:30 trains December 20, with 1 dome seat left at 1:30 pm (checked December 14, 2026)",
    "sold_out": false,
-   "few_left": true,
+   "few_left": false,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
@@ -36589,7 +36681,7 @@
    "museum": "/museums/conway-scenic-railroad-north-conway-new-hampshire",
    "lat": 44.03572,
    "lng": -71.11723,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nh-conway-day-v2-1-1280.jpg",
    "museum_address": {
     "name": "Conway Scenic Railroad",
     "streetAddress": "38 Norcross Circle",
@@ -36686,13 +36778,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-   "sched_checked": "2026-12-03",
+   "sched_checked": "2026-12-14",
    "departures": 26,
    "status_note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
    "status_source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "Santa's Holiday Special is the Conway Scenic Railroad's daytime holiday train from North Conway Station, 38 Norcross Circle: 60 to 80 minutes down the Conway Branch in decorated heritage cars, with Santa and his elves making guest appearances on board. Trains leave at 9:30 am, 11:30 am and 1:30 pm. When this page was checked, coach seats were still bookable on December 5, 6, 10, 12, 13, 17, 19, 20, 22 and 23.",
+    "lede": "Santa's Holiday Special is the Conway Scenic Railroad's daytime holiday train from North Conway Station, 38 Norcross Circle: 60 to 80 minutes down the Conway Branch in decorated heritage cars, with Santa and his elves making guest appearances on board. Five days are left: Thursday December 17 (11:30 am and 1:30 pm), Saturday December 19 and Sunday December 20 (9:30 am, 11:30 am and 1:30 pm), and Tuesday December 22 and Wednesday December 23 (11:30 am and 1:30 pm). When we checked the booking calendar on December 14, coach had seats on every one of those trains.",
     "sections": [
      {
       "h": "Prices",
@@ -36710,7 +36802,7 @@
      {
       "h": "Morning, midday or afternoon",
       "p": [
-       "The 9:30 am train is back by about 10:50 at the latest, early enough for a morning outing with a baby. The 11:30 am train runs over lunch, so eat first or plan a late lunch in the village afterward. The 1:30 pm train returns by mid afternoon and is the one to pick if you are driving in from farther away that morning. Since the trip runs 60 to 80 minutes, allow the longer end when you plan what comes next."
+       "The 9:30 am train runs only on the weekend, December 19 and 20, and is back by about 10:50 at the latest, early enough for a morning outing with a baby. On December 17, 22 and 23 the first train is 11:30 am, which runs over lunch, so we would eat first or plan a late lunch in the village afterward. The 1:30 pm train returns by mid afternoon and is the one we would pick if driving in from farther away that morning. Since the trip runs 60 to 80 minutes, allow the longer end when you plan what comes next."
       ]
      },
      {
@@ -36735,7 +36827,8 @@
       "h": "The cars and the classes",
       "p": [
        "Coach seats are in restored early to mid-century cars that are heated and have windows that open, and they are the value choice. Comfort Class gives more room. The Observation Dome puts you upstairs with the widest view of the Conway Branch and the mountains. Toddlers 3 and under ride free only in coach; in Comfort they pay $16 and in the dome $34.",
-       "The historic cars are not fully accessible, but the railroad has a mobile lift to help passengers board, so mention it when you book."
+       "The historic cars are not fully accessible, but the railroad has a mobile lift to help passengers board, so mention it when you book.",
+       "Comfort Class and the dome sell out first. On December 14 the dome was full all day on Saturday December 19 and on the 9:30 and 11:30 am trains on Sunday December 20, with one dome seat left at 1:30 pm, and Comfort Class was full at 1:30 pm on December 19. If the class you want is gone, coach still had seats on every train."
       ]
      },
      {
@@ -36754,7 +36847,7 @@
     "qa": [
      [
       "When does Santa's Holiday Special run in 2026?",
-      "At 9:30 am, 11:30 am and 1:30 pm on its operating days; coach seats were bookable on December 5, 6, 10, 12, 13, 17, 19, 20, 22 and 23 when this page was checked."
+      "The last five days are December 17, 19, 20, 22 and 23. Weekend days have trains at 9:30 am, 11:30 am and 1:30 pm; the weekday dates have 11:30 am and 1:30 pm. Coach had seats on every one of those trains on December 14."
      ],
      [
       "How much is the Conway Scenic Santa train?",
@@ -36791,20 +36884,96 @@
      [
       "Do toddlers pay on Santa's Holiday Special?",
       "Not in coach, where children 3 and under ride free. They pay $16 in Comfort Class and $34 in the Observation Dome."
+     ],
+     [
+      "Is the Observation Dome sold out on Santa's Holiday Special?",
+      "On December 14 the dome was full all day December 19 and on the morning trains December 20, with one seat left at 1:30 pm that day. It still had seats on December 17, 22 and 23."
      ]
     ],
-    "teaser": "A 60 to 80 minute daytime holiday train from North Conway with Santa on board, $21 for kids, free under 4. December dates still open.",
+    "teaser": "A 60 to 80 minute daytime holiday train from North Conway with Santa on board, $21 for kids in coach, free under 4. Coach seats on every train December 17 to 23.",
     "sources": [
      "https://www.conwayscenic.com/excursions/santas-holiday-express/",
      "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
      "https://www.conwayscenic.com/cancellation-policy-notch-train/",
      "https://www.journeytothenorthpole.org/ticketlevels",
      "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/?flow=1489290&full-items=yes",
-     "https://www.conwayscenic.com/"
+     "https://www.conwayscenic.com/",
+     "https://fareharbor.com/embeds/book/conwayscenic/items/342357/calendar/2026/12/?flow=916662&full-items=yes",
+     "https://fareharbor.com/embeds/book/conwayscenic/items/342358/calendar/2026/12/?flow=916662&full-items=yes"
     ],
-    "checked": "2026-12-03",
+    "checked": "2026-12-14",
     "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-    "lightframe": true
+    "lightframe": true,
+    "media": {
+     "credit": "Conway Scenic Railroad",
+     "credit_url": "https://www.conwayscenic.com/",
+     "social": "nh-conway-day-v2-social",
+     "photos": [
+      {
+       "file": "nh-conway-day-v2-1",
+       "w": 1920,
+       "h": 1616,
+       "alt": "Santa in a red suit walking down the aisle of a coach hung with colorful garland",
+       "cap": "Santa makes his way through a decorated car on Santa's Holiday Special."
+      },
+      {
+       "file": "nh-conway-day-v2-2",
+       "w": 1800,
+       "h": 1140,
+       "alt": "Yellow and green Conway Scenic locomotive 252 pulling coaches through snow with a white mountain behind",
+       "cap": "Locomotive 252 and the heritage cars on a snowy day, with the mountains behind."
+      },
+      {
+       "file": "nh-conway-day-v2-3",
+       "w": 2560,
+       "h": 1708,
+       "alt": "Inside a wood paneled vintage coach with rows of teal seats and globe lights along the ceiling",
+       "cap": "One of the restored coaches, the railroad's value class."
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa's Holiday Special trip from North Conway Station, from the railroad's page and booking calendar.",
+     "source": "https://www.conwayscenic.com/excursions/santas-holiday-express/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Book a class and a time",
+       "p": "Pick coach, Comfort Class or the Observation Dome and a 9:30 am, 11:30 am or 1:30 pm train on the booking calendar; weekday dates have only the 11:30 and 1:30 trains. Toddlers 3 and under ride free in coach. You can cancel up to 72 hours ahead for a rebooking credit good for a year."
+      },
+      {
+       "when": "45 minutes before",
+       "h": "Arrive early at North Conway Station",
+       "p": "The railroad asks passengers to arrive at least 45 minutes before departure. Pick up tickets bought online at the station, 38 Norcross Circle, and check the railroad's website the day before for boarding times."
+      },
+      {
+       "when": "Boarding",
+       "h": "Drinks yes, outside food no",
+       "p": "You can bring your own drinks, but outside food is not allowed on board. The historic cars are not fully accessible; a mobile lift helps passengers board, so mention it when you book."
+      },
+      {
+       "when": "60 to 80 minutes on board",
+       "h": "Down the Conway Branch with Santa",
+       "p": "The train runs down the Conway Branch in heritage cars decorated for the holidays, and Santa and his elves make guest appearances on board. Coach cars are heated with windows that open; the dome seats sit upstairs in a 1950s dome car."
+      },
+      {
+       "when": "Back at the station",
+       "h": "You finish where you started",
+       "p": "The train returns to North Conway Station, so there is no transfer and your car is where you left it."
+      }
+     ]
+    },
+    "share_pitch": "A 60 to 80 minute daytime holiday train from North Conway Station down the Conway Branch in decorated heritage cars, with Santa and his elves coming through. Coach is $27 for adults and $21 for children, free for 3 and under.",
+    "seo": {
+     "why": "No Search Console query data checked for this ride (Dec 14 2026). Titles lead with the generic search, North Conway Santa train, then the railroad's own name for the ride and the coach child price.",
+     "titles": [
+      "North Conway Santa Train {year}: Santa's Holiday Special",
+      "Santa's Holiday Special {year}: North Conway NH {from}",
+      "North Conway NH Santa Train {year}: {from}"
+     ],
+     "lead": "A 60 to 80 minute daytime Santa train from North Conway Station down the Conway Branch in New Hampshire."
+    }
    },
    "notes": [],
    "near_city": [
@@ -36812,7 +36981,8 @@
     "Conway",
     0,
     3
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
@@ -39222,11 +39392,11 @@
    "length": "See the railroad's site",
    "minutes": 85,
    "included": "A decorated train with Santa visiting families on board",
-   "price": "Coach $38.95 adults (13 and up) and $34.95 children 2 to 12 through December 13, $40.95 and $36.95 from December 18; under 2 free",
-   "price_low": 34.95,
+   "price": "Coach $40.95 adults (13 and up) and $36.95 children 2 to 12 from December 18 (it was $38.95 and $34.95 through December 13); under 2 free",
+   "price_low": 36.95,
    "price_high": 40.95,
    "free": false,
-   "tickets": "On sale: seats on every date still to come, December 11 to December 23; the 10:45 am coach train from Tuckahoe on December 12 is sold out (checked December 9, 2026)",
+   "tickets": "On sale: every remaining day, December 18 to December 23, had seats on the booking calendar (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -39298,42 +39468,37 @@
      "18:30"
     ]
    },
-   "sold_times": {
-    "2026-12-12": [
-     "10:45"
-    ]
-   },
    "sched_src": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-   "sched_checked": "2026-12-09",
+   "sched_checked": "2026-12-14",
    "departures": 24,
    "tiers": [
     [
      "Coach, child (2-12)",
-     34.95,
-     "$36.95 from December 18"
+     36.95,
+     "$34.95 through December 13"
     ],
     [
      "Coach, adult (13+)",
-     38.95,
-     "$40.95 from December 18"
+     40.95,
+     "$38.95 through December 13"
     ]
    ],
    "status_note": "Read from the ride's FareHarbor calendar.",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. The trains still to come leave Richland on December 13 and 20 and Tuckahoe on December 12, 19 and 23, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18.",
+    "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. Four days are left: a 6:30 pm evening train from Richland on Friday, December 18; Tuckahoe on Saturday, December 19 at 10:45 am, 1:30, 4:10 and 6:30 pm; Richland on Sunday, December 20 at 10:45 am, 1:30 and 4:10 pm; and Tuckahoe on Wednesday, December 23 at 4:00 and 6:30 pm. When we checked the booking calendar on December 14, every one of those departures was still on sale.",
     "sections": [
      {
       "h": "Which station",
       "p": [
-       "Richland is about 15 minutes from Hammonton, Vineland and Mays Landing, and suits Atlantic, Cumberland, Gloucester and Camden County families. Tuckahoe is about 15 minutes from Ocean City, Marmora, Woodbine and Somers Point, and suits Cape May, Ocean and Atlantic County families. Check your station and departure time carefully before you buy. On December 6, Richland coach trains left at 10:45 am, 1:30 and 4:10 pm."
+       "Richland is about 15 minutes from Hammonton, Vineland and Mays Landing, and suits Atlantic, Cumberland, Gloucester and Camden County families. Tuckahoe is about 15 minutes from Ocean City, Marmora, Woodbine and Somers Point, and suits Cape May, Ocean and Atlantic County families. Check your station and departure time carefully before you buy. Each station has its own listing on the booking page: Richland's last daytime trains are on December 20, and Tuckahoe's last trains are on December 23."
       ]
      },
      {
       "h": "Which class",
       "p": [
-       "Coach was $38.95 for ages 13 and up and $34.95 for children 2 to 12; children under 2 ride free on a lap. Coach riders may bring modest snacks and non-alcoholic drinks. First Class, in the Comet Lounge or the Vista Valley observation lounge, is one price for everyone 2 and up and includes cookies and hot chocolate. Private family suites on the Vista Valley seat four, with an option for a fifth."
+       "From December 18, coach is $40.95 for ages 13 and up and $36.95 for children 2 to 12; children under 2 ride free on a lap. Coach riders may bring modest snacks and non-alcoholic drinks. First Class, in the Comet Lounge or the Vista Valley observation lounge, is one price for everyone 2 and up and includes cookies and hot chocolate. Private family suites on the Vista Valley seat four, with an option for a fifth."
       ]
      },
      {
@@ -39352,11 +39517,11 @@
     "qa": [
      [
       "When is the Seashore Lines Santa Express in 2026?",
-      "Still to come: from Richland on December 13 and 20 and from Tuckahoe on December 12, 19 and 23, 2026, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18."
+      "Four days are left in 2026: Friday, December 18 (6:30 pm from Richland), Saturday, December 19 (Tuckahoe, 10:45 am to 6:30 pm), Sunday, December 20 (Richland, 10:45 am, 1:30 and 4:10 pm) and Wednesday, December 23 (Tuckahoe, 4:00 and 6:30 pm)."
      ],
      [
       "How much is the Seashore Lines Santa Express?",
-      "Coach is $38.95 for ages 13 and up and $34.95 for ages 2 to 12 through December 13, and $40.95 and $36.95 from December 18. Under 2 rides free on a lap. First Class is one price for everyone 2 and up."
+      "From December 18, coach is $40.95 for ages 13 and up and $36.95 for ages 2 to 12. Under 2 rides free on a lap. First Class is one price for everyone 2 and up."
      ],
      [
       "How long is the Santa Express?",
@@ -39371,15 +39536,17 @@
       "Yes, on board and at each station."
      ]
     ],
-    "teaser": "An 85-minute Santa train from Richland or Tuckahoe in South Jersey, coach from $34.95 for kids. Several December dates still had seats.",
+    "teaser": "An 85-minute Santa train from Richland or Tuckahoe in South Jersey, coach from $36.95 for kids. Every remaining departure, December 18 to 23, had seats on December 14.",
     "sources": [
      "https://www.seashorelines.org/the-santa-express",
      "https://www.seashorelines.org/faqs-the-santa-express",
      "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
      "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/?full-items=yes&flow=no",
+     "https://fareharbor.com/embeds/book/capemayseashorelines/items/564841/calendar/",
+     "https://fareharbor.com/embeds/book/capemayseashorelines/items/171108/calendar/",
      "https://www.seashorelines.org/"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-14",
     "book": "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
     "media": {
      "credit": "Cape May Seashore Lines",
@@ -39441,7 +39608,7 @@
     },
     "expect": {
      "title": "What to expect",
-     "intro": "A Santa Express trip on the Seashore Lines from Tuckahoe, from the booking page and the railroad's Santa Express FAQ.",
+     "intro": "A Santa Express trip on the Seashore Lines from Richland or Tuckahoe, from the booking page and the railroad's Santa Express FAQ.",
      "source": "https://www.seashorelines.org/faqs-the-santa-express",
      "steps": [
       {
@@ -39465,13 +39632,13 @@
        "p": "The train runs about 35 minutes out, stops for a few minutes and rides about 35 minutes back. Santa and his helpers walk through the cars and spend time with each child, and the cars are heated with restrooms on board."
       },
       {
-       "when": "Back at Tuckahoe",
+       "when": "Back at the station",
        "h": "Return to the station",
-       "p": "The trip ends back at Tuckahoe station where you boarded. Coach riders may bring modest snacks and non-alcoholic drinks for the ride."
+       "p": "The trip ends back at the station where you boarded, Richland or Tuckahoe. Coach riders may bring modest snacks and non-alcoholic drinks for the ride."
       }
      ]
     },
-    "share_pitch": "An 85-minute round trip on the Seashore Lines from Tuckahoe where Santa walks through the decorated coaches to visit each child.",
+    "share_pitch": "An 85-minute round trip on the Seashore Lines from Richland or Tuckahoe where Santa walks through the decorated coaches to visit each child.",
     "lightframe": true,
     "seo": {
      "why": "Search Console, last 90 days to Dec 9 2026: 'tuckahoe christmas train' leads (28 impressions, position 4.0, 7.1% CTR, under the 8% line), then 'seashore lines santa express' (26, 5.2, 19.2%), 'tuckahoe train christmas' (20, 3.9, 5.0%), 'cape may santa train' (19, 6.8, 0%), 'richland christmas train' (18, 5.1, 0%), 'richland santa train' and 'richland santa express' (13 each, about 6, 7.7%). Dec 9 (batch 8): the first title now names Richland too, the station half the trains leave from. Earlier: 'tuckahoe christmas train' (26) led.",
@@ -39503,7 +39670,8 @@
     "Vineland",
     2,
     6
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
@@ -56788,7 +56956,7 @@
    "price_low": 22,
    "price_high": 32,
    "free": false,
-   "tickets": "On sale: on December 9, 2026, 25 of the 26 remaining departures were open and the Saturday, December 12 4:00 pm train was sold out; Fridays run at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sundays at 1:00, 2:30, 4:00 and 5:30 pm",
+   "tickets": "On sale: on December 14, 2026, all 13 departures on the last weekend, December 18 to 20, had seats, with 2 spots left on the Saturday, December 19 4:00 pm train; Friday trains at 4:00, 5:30 and 7:00 pm, Saturday at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sunday at 1:00, 2:30, 4:00 and 5:30 pm",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 on a lap ride free",
@@ -56894,11 +57062,6 @@
      "17:30"
     ]
    },
-   "sold_times": {
-    "2026-12-12": [
-     "16:00"
-    ]
-   },
    "tiers": [
     [
      "Adult coach (13+)",
@@ -56927,25 +57090,25 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/calendar/2026/12/",
-   "sched_checked": "2026-12-09",
+   "sched_checked": "2026-12-14",
    "departures": 52,
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Ticket prices and seats read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "Christmas in Coal Country is the East Broad Top Railroad's hour-long Santa train from the decorated Orbisonia Station, 421 Meadow Street in Rockhill Furnace. You ride a three-foot narrow gauge line in historic cars warmed by coal stoves, Santa visits every family and gives each child a gift, and every passenger gets hot chocolate and a cookie. Trains run Friday through Sunday until December 20, four on Sundays.",
+    "lede": "Christmas in Coal Country is the East Broad Top Railroad's hour-long Santa train from the decorated Orbisonia Station, 421 Meadow Street in Rockhill Furnace. You ride a three-foot narrow gauge line in historic cars warmed by coal stoves, Santa visits every family and gives each child a gift, and every passenger gets hot chocolate and a cookie. The last weekend is December 18 to 20, with three trains on Friday, six on Saturday and four on Sunday, December 20.",
     "sections": [
      {
       "h": "When to go and what it costs",
       "p": [
-       "The 2026 season runs Fridays, Saturdays and Sundays from November 27 to December 20, with trains at 4:00, 5:30 and 7:00 pm on Fridays, six a day from 11:00 am to 7:00 pm on Saturdays, and at 1:00, 2:30, 4:00 and 5:30 pm on Sundays. The 4 pm train and later ones come back after dark in December; the late morning trains suit toddlers. Trains run rain, snow or shine.",
+       "The 2026 season ends with one more weekend: Friday, December 18 at 4:00, 5:30 and 7:00 pm, Saturday, December 19 at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, and Sunday, December 20 at 1:00, 2:30, 4:00 and 5:30 pm. When we checked the booking calendar on December 14, every one of those 13 trains had seats, with only 2 spots left on the Saturday 4:00 pm train. The 4 pm train and later ones come back after dark in December; the late morning trains suit toddlers. Trains run rain, snow or shine.",
        "Coach seats are $28 for adults 13 and up and $22 for children 2 to 12. Caboose seats are $32 and $26. Children under 2 ride free on the lap of a paying adult 18 or older. Coach seats are assigned, with big windows; the caboose is one the EBT scratch-built in its own shops in the 1920s, and riding in it puts children where the crew used to sit. There are no refunds, but the full value of a ticket can be moved to a credit. Groups of 20 or more book through the station."
       ]
      },
      {
       "h": "Before and after the ride",
       "p": [
-       "The ticket includes letters to Santa and the model train display at the station, so arrive early or stay after. The railroad asks everyone to be there at least half an hour before departure. Food vendors at Orbisonia Station sell meals, drinks and snacks.",
+       "The ticket includes letters to Santa and the model train display at the station, so arrive early or stay after. Check in at the ticket window at least 15 minutes before your train, or the railroad may release your seats. Food vendors at Orbisonia Station sell meals, drinks and snacks.",
        "There are no restrooms on the train, so use the public restrooms at the station first. A hydraulic lift that carries up to 600 pounds loads wheelchairs; book the wheelchair rider under the Wheelchair ticket type and the rest of your group sits in the same car. Boarding otherwise means several steep, narrow steps, and anyone can ask for the lift. Only trained service animals ride. Engines and cars can change without notice."
       ]
      },
@@ -56960,7 +57123,7 @@
     "qa": [
      [
       "When is Christmas in Coal Country at the East Broad Top in 2026?",
-      "Fridays through Sundays from November 27 to December 20, 2026: Fridays at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, and Sundays at 1:00, 2:30, 4:00 and 5:30 pm, from Orbisonia Station, 421 Meadow Street, Rockhill Furnace."
+      "Fridays through Sundays to December 20, 2026. The last trains are Friday, December 18 at 4:00, 5:30 and 7:00 pm, Saturday, December 19 at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, and Sunday, December 20 at 1:00, 2:30, 4:00 and 5:30 pm, from Orbisonia Station, 421 Meadow Street, Rockhill Furnace."
      ],
      [
       "How much is the East Broad Top Santa train?",
@@ -56986,7 +57149,7 @@
      "https://eastbroadtop.com/about/history/",
      "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/"
     ],
-    "checked": "2026-12-09",
+    "checked": "2026-12-14",
     "lightframe": true,
     "seo": {
      "why": "Search Console, 28 days to Dec 7 2026: 128 impressions and no clicks at position 6.5. 'christmas in coal country' and 'christmas in coal country train ride' lead, so the title uses the full phrase plus East Broad Top steam.",
@@ -57103,7 +57266,8 @@
     "Shippensburg",
     0,
     24
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
@@ -59734,8 +59898,8 @@
   },
   {
    "about": [
-    "The North Pole Limited leaves the Grand Junction Depot in decorated, heated vintage coaches. On the way, everyone gets hot chocolate and a cookie, hears a holiday story and sings along with the music. When the train reaches the North Pole, families stay in their seats while Santa climbs aboard and visits each one for greetings and photos. Traditional tickets also include a keepsake ornament for the family and a jingle bell for every child.",
-    "Every rider 1 and older needs a ticket. Day trains are $38, evening trains $45. For a splurge, Santa’s Private Car gives a family of up to four its own table, extra time with Santa, a souvenir cup and a storybook. Arrive 30 minutes early, and remember the times are Eastern."
+    "The North Pole Limited leaves the Grand Junction Depot in decorated, heated vintage coaches. On the way, everyone gets hot chocolate and a homemade cookie, hears a holiday story and sings along with the music. When the train reaches the North Pole, families stay in their seats while Santa climbs aboard to greet them. Every ticketed rider age 1 and up takes home a boarding pass, an ornament and a bell.",
+    "Every rider 1 and older needs a ticket. Day trains are $38, evening trains $45. For a splurge, Santa's Private Car gives a family of up to four its own set of seats, extra time with Santa, a souvenir cup and a storybook. Arrive 30 minutes early, and remember the times are Eastern."
    ],
    "id": "tn-chattanooga",
    "anchor": "ride-chattanooga",
@@ -59749,7 +59913,7 @@
    "railroad": "Tennessee Valley Railroad Museum",
    "railroad_url": "https://www.tvrail.com/",
    "station": "Grand Junction Depot, Chattanooga",
-   "season": "Select dates from November 13 to December 23, 2026, with day and evening departures",
+   "season": "Select dates from November 20 to December 23, 2026, with day and evening departures",
    "times": [
     "12:30",
     "13:30",
@@ -59786,14 +59950,14 @@
    "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
-   "length": "About 75 minutes",
-   "minutes": 75,
-   "included": "Hot chocolate and a cookie, a holiday story, music and carols, a keepsake ornament for each family, a jingle bell for each child, and a visit from Santa",
+   "length": "About 60 minutes",
+   "minutes": 60,
+   "included": "Hot chocolate and a homemade chocolate chip cookie, a holiday story, music and carols, a visit from Santa, and a keepsake boarding pass, ornament and bell for every ticketed rider age 1 and up",
    "price": "Traditional $38 a person by day, $45 in the evening (ages 1 and up); Elves & Bells private table $100 to $175 per party (day only); Santa's Private Car $190 to $240 by day, $230 to $280 in the evening per party; babies under 1 free on a lap",
    "price_low": 38,
    "price_high": 280,
    "free": false,
-   "tickets": "December 18 to 21 are sold out; on December 13 only December 22 and 23 still had North Pole Limited seats (checked December 13, 2026)",
+   "tickets": "Nearly sold out: on December 14 the last seats were December 22 at 2:30 pm (2 spots) and December 23 at 12:30, 1:30 and 2:30 pm (1 spot each); December 18 to 21 and every other train were waitlist only (checked December 14, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 1 free on a lap",
@@ -60047,18 +60211,18 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-   "sched_checked": "2026-12-13",
+   "sched_checked": "2026-12-14",
    "departures": 111,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When the booking calendar was checked on December 9, seats were left only on December 11 (4:30 pm), December 21 (12:30 and 1:30 pm), December 22 (2:30 pm) and December 23 (12:30, 1:30 and 2:30 pm); every other train was full or waitlist only. Book one of the open days now, or join the waitlist for a full departure.",
+    "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 60-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When we checked the booking calendar on December 14, 2026, the last seats were on Tuesday, December 22 (2:30 pm, 2 spots left) and Wednesday, December 23 (12:30, 1:30 and 2:30 pm, 1 spot left on each); December 18 to 21 and every other train were waitlist only. If those go, the museum's other Santa train, Santa's Hiwassee Holiday from Delano, still had seats on every train December 19 to 22.",
     "sections": [
      {
       "h": "What happens on board",
       "p": [
-       "You sit in assigned seats in a decorated, heated vintage railcar. Holiday hosts serve hot chocolate and a cookie, there is a story, carols and music, and when the train reaches the North Pole you stay seated while Santa comes aboard and visits each family for greetings and photos. Every family gets a keepsake ornament and every ticketed child a jingle bell. The museum is clear that the lights are near the depot and the North Pole rather than all along the route, so it is not a light-show ride."
+       "You sit in a decorated, heated vintage coach. Holiday hosts serve hot chocolate and a homemade chocolate chip cookie, there is a story, carols and music, and when the train reaches the North Pole you stay seated while Santa comes aboard to greet each family. Every ticketed rider age 1 and up takes home a keepsake boarding pass, an ornament and a bell. The museum is clear that the lights are near the depot and the North Pole rather than all along the route, so it is not a light-show ride."
       ]
      },
      {
@@ -60070,20 +60234,21 @@
      {
       "h": "Before you go",
       "p": [
-       "Check in at the Ticket Tent at Grand Junction Depot at least 30 minutes before departure. All times are Eastern. Historic railcars have limited accessibility, so contact the museum before booking if anyone needs help boarding. If someone has a food allergy, ask about the cocoa and cookies ahead of time; substitutions cannot be guaranteed. Bring your own phone or camera for the Santa photo. Check the cancellation terms and trip protection option at checkout."
+       "Arrive at Grand Junction Depot at least 30 minutes before departure. All times are Eastern. The historic coaches are not wheelchair accessible and are boarded by steps, so contact the museum before booking if anyone needs help. If someone has a food allergy, ask about the cocoa and cookies ahead of time. Bring your own phone or camera for Santa. Tickets are non-refundable, but cancelling 24 hours or more ahead gets you a museum ride credit that does not expire, and the Trip Protection option at checkout allows a refund, less its fee."
       ]
      },
      {
       "h": "If your date is full",
       "p": [
-       "The museum points families to Santa's Hiwassee Holiday, a shorter Santa train through the Hiwassee River Gorge from Delano, about an hour's drive from Chattanooga. It runs December 5, 6, 12, 13, 19, 20, 21 and 22 from $30 a seat, and every date was still bookable when this page was checked."
+       "We would look at the museum's two other family trains. Santa's Hiwassee Holiday is the museum's other Santa train, about an hour through the Hiwassee River Gorge from Delano, roughly an hour's drive from Chattanooga. It runs December 19, 20, 21 and 22 from $30 a seat, and on December 14 every one of its trains still had seats.",
+       "After Christmas, the Holiday Lights Train leaves this same depot nightly from December 26 to January 3 and again January 8 to 10, for $26 an adult and $17 a child. It has no Santa, but it has the lights, the Missionary Ridge Tunnel and a turntable demonstration, and most nights had plenty of seats on December 14."
       ]
      }
     ],
     "qa": [
      [
       "When is the North Pole Limited in 2026?",
-      "Select dates through December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 9, seats remained only on December 11, 21, 22 and 23."
+      "Select dates through Wednesday, December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 14, seats were left only on December 22 at 2:30 pm and December 23 at 12:30, 1:30 and 2:30 pm."
      ],
      [
       "How much is the North Pole Limited?",
@@ -60091,11 +60256,11 @@
      ],
      [
       "Is the North Pole Limited sold out?",
-      "Most dates are. On December 9, only seven departures still took bookings (December 11, 21, 22 and 23); full trains keep a waitlist."
+      "Nearly. On December 14, only four departures still took bookings (December 22 at 2:30 pm and December 23 at 12:30, 1:30 and 2:30 pm), with one or two spots each; full trains keep a waitlist."
      ],
      [
       "How long is the North Pole Limited?",
-      "About 75 minutes. Arrive at least 30 minutes early."
+      "About 60 minutes. Arrive at least 30 minutes early."
      ],
      [
       "Do babies need a ticket on the North Pole Limited?",
@@ -60104,16 +60269,21 @@
      [
       "Do you get off the train at the North Pole?",
       "No. You stay seated while Santa boards and visits each family."
+     ],
+     [
+      "What else does the museum run if the North Pole Limited is full?",
+      "Santa's Hiwassee Holiday from Delano (December 19 to 22, from $30, seats on every train on December 14) and, after Christmas, the Holiday Lights Train from the same Chattanooga depot (December 26 to January 10, $17 to $26, no Santa)."
      ]
     ],
-    "teaser": "Chattanooga's 75-minute Santa train since 1999, with cocoa, cookies and Santa at your seat. Weekends are full; a few weekdays still had seats.",
+    "teaser": "Chattanooga's 60-minute Santa train, with cocoa, a cookie and Santa at your seat. On December 14 only a few seats were left on December 22 and 23.",
     "sources": [
      "https://www.tvrail.com/train-rides/north-pole-limited/",
      "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
      "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
-     "https://fareharbor.com/embeds/book/tvrail/items/257268/?full-items=yes&flow=no"
+     "https://fareharbor.com/embeds/book/tvrail/items/257268/?full-items=yes&flow=no",
+     "https://www.tvrail.com/train-rides/holiday-christmas-light-train/"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-14",
     "book": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
@@ -60193,7 +60363,7 @@
     },
     "seats": {
      "title": "Which tickets to book",
-     "note": "Ticket types and prices on the Tennessee Valley Railroad Museum's North Pole Limited page (checked December 7, 2026). Private table prices are for the whole party of up to four, not per person.",
+     "note": "Ticket types and prices on the Tennessee Valley Railroad Museum's North Pole Limited page (read December 7, 2026). Private table prices are for the whole party of up to four, not per person.",
      "lap": "Babies under 1 ride free on a lap, without a seat, cocoa, cookie or bell.",
      "cards": [
       {
@@ -60221,7 +60391,7 @@
        "facts": [
         "$45 per person on evening trains",
         "Priced for everyone age 1 and up",
-        "One ornament per family and a bell per ticketed child"
+        "A boarding pass, ornament and bell for every rider 1 and up"
        ]
       },
       {
@@ -60252,8 +60422,8 @@
       },
       {
        "when": "30 minutes before",
-       "h": "Check in at the Ticket Tent",
-       "p": "Check in at the Ticket Tent at Grand Junction Depot, 4119 Cromwell Road, at least 30 minutes early to allow for parking. Trains leave on time and cannot wait for late arrivals."
+       "h": "Check in at Grand Junction Depot",
+       "p": "Arrive at Grand Junction Depot, 4119 Cromwell Road, at least 30 minutes early to allow for parking. Trains leave on time and cannot wait for late arrivals."
       },
       {
        "when": "Boarding",
@@ -60261,7 +60431,7 @@
        "p": "The museum assigns seats and keeps everyone on one booking together. Strollers may need to be folded to board."
       },
       {
-       "when": "About 75 minutes on board",
+       "when": "About 60 minutes on board",
        "h": "Cocoa, a story and Santa",
        "p": "Hosts bring hot chocolate and a cookie, then there is a story, carols and music. At the North Pole you stay seated while Santa comes aboard to greet each family and pose for photos, so have a phone or camera ready."
       },
@@ -60272,7 +60442,7 @@
       }
      ]
     },
-    "share_pitch": "A 75-minute ride from Chattanooga's Grand Junction Depot in a decorated, heated vintage coach, with cocoa, a cookie, a story and carols, and Santa coming to your seat at the North Pole.",
+    "share_pitch": "A 60-minute ride from Chattanooga's Grand Junction Depot in a decorated, heated vintage coach, with cocoa, a cookie, a story and carols, and Santa coming to your seat at the North Pole.",
     "lightframe": true,
     "seo": {
      "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Chattanooga, Christmas train and the ride's name, North Pole Limited.",
@@ -60281,16 +60451,41 @@
       "Chattanooga North Pole Limited {year}",
       "Chattanooga Christmas Train {year}: North Pole Limited"
      ],
-     "lead": "A 75-minute Christmas train ride from Grand Junction Depot in Chattanooga, with Santa."
+     "lead": "A 60-minute Christmas train ride from Grand Junction Depot in Chattanooga, with Santa."
     }
    },
-   "notes": [],
+   "notes": [
+    [
+     "no_refund",
+     "No refunds"
+    ]
+   ],
    "near_city": [
     "/christmas-events/chattanooga-tn",
     "Chattanooga",
     8,
     0
-   ]
+   ],
+   "sold_times": {
+    "2026-12-22": [
+     "12:30",
+     "13:30",
+     "15:30",
+     "16:30",
+     "17:30",
+     "18:30",
+     "19:30",
+     "20:30"
+    ],
+    "2026-12-23": [
+     "15:30",
+     "16:30",
+     "17:30",
+     "18:30",
+     "19:30",
+     "20:30"
+    ]
+   }
   },
   {
    "about": [
@@ -60337,7 +60532,7 @@
    "price_low": 280,
    "price_high": 2600,
    "free": false,
-   "tickets": "Sold out: every remaining Christmas Dinner Train date is full on the FareHarbor calendar (checked December 13, 2026)",
+   "tickets": "Sold out: every remaining evening, December 18 to January 3, was waitlist only on the booking calendar (checked December 14, 2026)",
    "sold_out": true,
    "few_left": false,
    "best_ages": "Ages 10 and up",
@@ -60442,13 +60637,13 @@
    ],
    "fee_note": "Ages 10 and up.",
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
-   "sched_checked": "2026-12-13",
+   "sched_checked": "2026-12-14",
    "departures": 11,
-   "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026. Ticket prices from the FareHarbor listing, December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When the booking calendar was checked on December 9, 2026, Friday, December 11 was the only evening left with tables; the rest of December and January 3 were full.",
+    "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When we checked the booking calendar on December 14, 2026, every remaining evening, December 18 to January 3, was waitlist only.",
     "sections": [
      {
       "h": "Prices and seating",
@@ -60465,7 +60660,7 @@
      {
       "h": "Is it right for your family",
       "p": [
-       "With older children who can sit through a long dinner, it can work well; the museum's minimum age is 10. There is no Santa on this train. For younger children, the museum's North Pole Limited has Santa and cocoa in 75 minutes, though most of its dates are sold out, and Santa's Hiwassee Holiday from Delano had seats on every date. After Christmas, the Holiday Christmas Lights Train is a cheaper, shorter evening ride."
+       "With older children who can sit through a long dinner, it can work well; the museum's minimum age is 10. There is no Santa on this train. For younger children, the museum's North Pole Limited has Santa and cocoa in about an hour, though most of its dates are sold out, and Santa's Hiwassee Holiday from Delano had seats on every date. After Christmas, the Holiday Christmas Lights Train is a cheaper, shorter evening ride."
       ]
      },
      {
@@ -60478,7 +60673,7 @@
     "qa": [
      [
       "When is the Chattanooga Christmas Dinner Train?",
-      "Select evenings through January 3, 2027, boarding at 6:45 pm from Grand Junction Depot, 4119 Cromwell Road. On December 7, only Friday, December 11 still had tables."
+      "Select evenings through January 3, 2027, boarding at 6:45 pm from Grand Junction Depot, 4119 Cromwell Road. On December 14 every remaining evening was waitlist only."
      ],
      [
       "How much is the Chattanooga Christmas Dinner Train?",
@@ -60502,7 +60697,7 @@
      "https://www.tvrail.com/train-rides/christmas-special-dinner-train/",
      "https://fareharbor.com/embeds/book/tvrail/items/257266/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-14",
     "book": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes",
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
@@ -60578,7 +60773,7 @@
     },
     "seats": {
      "title": "Which tickets to book",
-     "note": "Seating options and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (checked December 7, 2026). Prices are per table or per car, not per person. Gratuity is extra.",
+     "note": "Seating options and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (read December 7, 2026). Prices are per table or per car, not per person. Gratuity is extra.",
      "lap": "Recommended for ages 10 and up, though younger guests are allowed. Guests under 16 must be with an adult.",
      "cards": [
       {
@@ -60727,9 +60922,9 @@
    "price_low": 17,
    "price_high": 26,
    "free": false,
-   "tickets": "Runs December 26 to January 10; on December 13 December 26 and 27 were nearly full (1 spot left on several trains, waitlists at 8:00 pm December 26 and 5:00 pm December 27), and December 28 to January 10 had seats (checked December 13, 2026)",
+   "tickets": "On sale: on December 14 every night from December 26 to January 10 had seats; December 26 to 28 were down to 1 spot on several trains, and the 8:00 pm December 26 and 5:00 pm December 27 trains were waitlist only (checked December 14, 2026)",
    "sold_out": false,
-   "few_left": true,
+   "few_left": false,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
@@ -60839,20 +61034,20 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-   "sched_checked": "2026-12-13",
+   "sched_checked": "2026-12-14",
    "departures": 32,
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "The Holiday Christmas Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over four historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027, and every date was bookable when this page was checked.",
+    "lede": "The Holiday Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027. When we checked on December 14, every night still had seats, though December 26 to 28 were down to a spot or two on several trains.",
     "sections": [
      {
       "h": "Dates and prices",
       "p": [
        "The calendar showed trains on December 26 to 31 and January 1, 2, 3, 8, 9 and 10. Adults 13 and up are $26 and children 2 to 12 are $17. Every rider gets a souvenir boarding pass.",
-       "Children under 2 are not listed with a price on the ticket page, so ask the museum when you book if you are bringing a baby. Book online to see live seats for each night."
+       "Children under 2 ride free on an adult's lap, without a reserved seat. Book online to see live seats for each night."
       ]
      },
      {
@@ -60878,7 +61073,7 @@
     "qa": [
      [
       "When is the Holiday Christmas Lights Train in 2026?",
-      "December 26, 2026 to January 10, 2027, from 4119 Cromwell Road, Chattanooga. Every date was bookable when checked."
+      "December 26, 2026 to January 10, 2027, from 4119 Cromwell Road, Chattanooga. On December 14 every night had seats; December 26 to 28 were nearly full."
      ],
      [
       "How much is the TVRM Christmas lights train?",
@@ -60899,6 +61094,10 @@
      [
       "Does the lights train go through a tunnel?",
       "Yes. It goes through the pre-Civil War Missionary Ridge Tunnel and crosses four historic bridges."
+     ],
+     [
+      "Is there a Tennessee Valley Railroad Santa train before Christmas?",
+      "Yes. The North Pole Limited leaves this same Chattanooga depot through December 23, though it was nearly sold out on December 14, and Santa's Hiwassee Holiday leaves Delano December 19 to 22 and had seats on every train."
      ]
     ],
     "teaser": "An hour-long after-Christmas ride through the Missionary Ridge Tunnel with depot lights and a turntable demo, $17 for kids. No Santa.",
@@ -60907,7 +61106,7 @@
      "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
      "https://fareharbor.com/embeds/book/tvrail/items/331580/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-14",
     "book": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
@@ -61043,7 +61242,7 @@
    "railroad": "Tennessee Valley Railroad Museum",
    "railroad_url": "https://www.tvrail.com/",
    "station": "Delano station, 9406 Highway 411, Delano",
-   "season": "December 5, 6, 12, 13 and 19 to 22, 2026, at 11:00 am, 1:00, 3:00 and 5:00 pm (no 11:00 am train on Sundays)",
+   "season": "December 5 to 22, 2026; the last days are December 19 to 22, at 11:00 am, 1:00, 3:00 and 5:00 pm (no 11:00 am train on Sunday, December 20)",
    "times": [
     "11:00",
     "13:00",
@@ -61065,14 +61264,14 @@
    "end": "2026-12-22",
    "dated": true,
    "tz": "-05:00",
-   "length": "Less than an hour",
+   "length": "About 1 hour",
    "minutes": 60,
    "included": "A ride in heated vintage coaches through the Hiwassee River Gorge, a letter to Santa, a chocolate chip cookie and chocolate milk, a visit from Santa, and keepsakes including a boarding pass and a holiday bell",
    "price": "Mistletoe Class $30 a seat; Holly Class dome, observation or lounge $45 a seat; ages 1 and up; under 1 free on a lap",
    "price_low": 30,
    "price_high": 45,
    "free": false,
-   "tickets": "On sale: on December 9, 2026 every remaining day (December 12, 13, 19, 20, 21 and 22) had seats on every train",
+   "tickets": "On sale: on December 14 every train on the last four days, December 19 to 22, had seats (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -61180,18 +61379,18 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-14",
    "departures": 29,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's shorter, cheaper Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is under an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. The days still to come are December 12, 13, 19, 20, 21 and 22, 2026, and every one had seats when the booking calendar was checked on December 9.",
+    "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's other Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is about an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. The last four days are Saturday, December 19 to Tuesday, December 22, 2026, and when we checked the booking calendar on December 14, 2026, every train on all four days still had seats.",
     "sections": [
      {
       "h": "Which seat to buy",
       "p": [
-       "Mistletoe Class is coach seating at $30 a seat, for everyone age 1 and up. Holly Class is $45 a seat for premium dome, lounge or observation seating plus one keepsake ornament per family, but those historic cars can be hard to manage for anyone with limited mobility. Both include the Santa visit, the letter-writing activity, a chocolate-chip cookie and chocolate milk, a holiday bell and a commemorative boarding pass. The museum's North Pole Limited page also mentions a Family 4-Pack for $120."
+       "Mistletoe Class is coach seating at $30 a seat, for everyone age 1 and up. Holly Class is $45 a seat for premium dome, lounge or observation seating plus one keepsake ornament per family, but those historic cars can be hard to manage for anyone with limited mobility. Both include the Santa visit, the letter-writing activity, a chocolate-chip cookie and chocolate milk, a holiday bell and a commemorative boarding pass."
       ]
      },
      {
@@ -61203,20 +61402,21 @@
      {
       "h": "Before you go",
       "p": [
-       "Delano is about an hour's drive from Chattanooga, so plan for the trip. Arrive 20 to 30 minutes before departure. You may wait outdoors briefly before boarding, so dress children warmly. Popular weekend departures often sell out, so book ahead even though dates were open when this page was checked."
+       "Delano is about an hour's drive from Chattanooga, so plan for the trip. Arrive at least 30 minutes before departure. You may wait outdoors briefly before boarding, so dress children warmly. With only four days left, we would book now rather than count on seats the weekend before Christmas."
       ]
      },
      {
       "h": "Why choose it over the North Pole Limited",
       "p": [
-       "The museum's Chattanooga Santa train, the North Pole Limited, is longer at about 75 minutes and costs $38 to $45 a seat, but most of its dates, including every December weekend, were sold out when this page was checked. Hiwassee Holiday is the museum's own suggestion for families who still want a Santa train this year."
+       "The museum's Chattanooga Santa train, the North Pole Limited, is also about an hour and costs $38 to $45 a seat, but on December 14 it was down to a few single seats on December 22 and 23. Hiwassee Holiday costs less, adds the letter to Santa and the river gorge, and is the museum's own suggestion for families who still want a Santa train this year.",
+       "If you miss both, the museum's Holiday Lights Train runs from Chattanooga after Christmas, December 26 to January 10, with lights, a tunnel and a turntable but no Santa."
       ]
      }
     ],
     "qa": [
      [
       "When is Santa's Hiwassee Holiday in 2026?",
-      "Still to come: December 12, 13, 19, 20, 21 and 22, 2026, from Delano Depot, 9406 Highway 411, Delano, Tennessee. Weekday and Saturday trains leave at 11:00 am, 1:00, 3:00 and 5:00 pm; Sundays at 1:00, 3:00 and 5:00 pm."
+      "The last days are December 19, 20, 21 and 22, 2026, from Delano Depot, 9406 Highway 411, Delano, Tennessee. Trains leave at 11:00 am, 1:00, 3:00 and 5:00 pm, except Sunday, December 20, which starts at 1:00 pm. Every train had seats on December 14."
      ],
      [
       "How much is the Hiwassee Holiday train?",
@@ -61228,21 +61428,25 @@
      ],
      [
       "How long is Santa's Hiwassee Holiday?",
-      "Less than an hour."
+      "About an hour."
      ],
      [
       "What do kids get on the Hiwassee Holiday train?",
       "A Santa visit, a letter to Santa, a chocolate-chip cookie, chocolate milk, a holiday bell and a boarding pass."
+     ],
+     [
+      "Is Santa's Hiwassee Holiday the same as the North Pole Limited?",
+      "No. Both are Tennessee Valley Railroad Museum Santa trains, but the North Pole Limited leaves from Chattanooga and was nearly sold out on December 14, while Hiwassee Holiday leaves from Delano and had seats on every train."
      ]
     ],
-    "teaser": "A shorter Santa train through the Hiwassee River Gorge from Delano, from $30 a seat. Every December date still had seats.",
+    "teaser": "The museum's other Santa train, about an hour through the Hiwassee River Gorge from Delano, from $30 a seat. Every train December 19 to 22 still had seats on December 14.",
     "sources": [
      "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
      "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
      "https://www.tvrail.com/train-rides/north-pole-limited/",
      "https://fareharbor.com/embeds/book/tvrail/items/262994/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-14",
     "book": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
@@ -61320,7 +61524,7 @@
     },
     "seats": {
      "title": "Which tickets to book",
-     "note": "Seat classes and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (checked December 7, 2026). Every rider age 1 and up pays the same price for a class.",
+     "note": "Seat classes and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (checked December 14, 2026). Every rider age 1 and up pays the same price for a class.",
      "lap": "Babies under 1 ride free on a lap, but get no seat, cookie, milk or bell.",
      "cards": [
       {
@@ -61408,10 +61612,11 @@
       "Hiwassee Holiday Train {year}: Santa's Ride from Delano",
       "Delano Christmas Train {year}: Santa's Hiwassee Holiday"
      ],
-     "lead": "A Santa train of under an hour from Delano Depot through the Hiwassee River Gorge."
+     "lead": "An hour-long Santa train from Delano Depot through the Hiwassee River Gorge."
     }
    },
-   "notes": []
+   "notes": [],
+   "sold_dates": []
   },
   {
    "about": [

@@ -623,7 +623,7 @@
 "source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-14",
 "departures": 56
 },
 "az-clarkdale": {
@@ -9256,7 +9256,7 @@
 "source": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
 "status": "none",
 "from": "guide",
-"checked": "2026-12-02",
+"checked": "2026-12-14",
 "departures": 3
 },
 "mo-kansas-city": {
@@ -9889,7 +9889,7 @@
 "source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-14",
 "departures": 26
 },
 "nh-lincoln-day": {
@@ -10494,13 +10494,8 @@
 "source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-09",
-"departures": 24,
-"sold_times": {
-"2026-12-12": [
-"10:45"
-]
-}
+"checked": "2026-12-14",
+"departures": 24
 },
 "nj-woodstown": {
 "sched": {
@@ -14797,13 +14792,8 @@
 "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/calendar/2026/12/",
 "status": "posted",
 "from": "guide",
-"checked": "2026-12-09",
-"departures": 52,
-"sold_times": {
-"2026-12-12": [
-"16:00"
-]
-}
+"checked": "2026-12-14",
+"departures": 52
 },
 "pa-rockhill-santas-trolley": {
 "sched": {
@@ -15616,8 +15606,28 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-13",
-"departures": 111
+"checked": "2026-12-14",
+"departures": 111,
+"sold_times": {
+"2026-12-22": [
+"12:30",
+"13:30",
+"15:30",
+"16:30",
+"17:30",
+"18:30",
+"19:30",
+"20:30"
+],
+"2026-12-23": [
+"15:30",
+"16:30",
+"17:30",
+"18:30",
+"19:30",
+"20:30"
+]
+}
 },
 "tn-chattanooga-christmas-dinner-train": {
 "sched": {
@@ -15701,7 +15711,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-13",
+"checked": "2026-12-14",
 "departures": 11
 },
 "tn-chattanooga-holiday-lights-train": {
@@ -15783,7 +15793,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-13",
+"checked": "2026-12-14",
 "departures": 32,
 "sold_times": {
 "2026-12-26": [
@@ -15862,7 +15872,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-14",
 "departures": 29
 },
 "tn-knoxville": {

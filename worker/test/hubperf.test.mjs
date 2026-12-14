@@ -11,13 +11,13 @@ import { FIX } from './paths.mjs';
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
 
-// the hub's own night script is the train hub's copy with its own root id (tools/trains/build_night.py)
-const NIGHT = TR_NIGHT_JS.replace("document.getElementById('rtt-christmas-train-rides')", "document.getElementById('rtt-christmas-events-kids')");
+// the hub's own night script, as its code block had it on Dec 13 2026 (the train hub's copy in src/trains-night.js has
+// since been changed on its own, so it is no longer a stand-in for the hub's)
+const NIGHT = readFileSync(new URL('./hub-night.js', import.meta.url), 'utf8').replace(/^(\/\/[^\n]*\n)+/, '');
 const SORT = "(function () {\n  var C = [];\n  function byName(a, b) { return a.name.localeCompare(b.name, 'en', {sensitivity: 'base'}); }\n  C.sort(byName);\n})();";
-const COOKIE = "(function(){\nfunction lang(){\n  var c=null,cs=document.querySelectorAll('main [lang]'),mm=document.querySelector('main')||document.body,need=Math.max(600,0.15*((mm.innerText||mm.textContent||'').length));\n  for(var ci=0;ci<cs.length;ci++){ if((cs[ci].textContent||'').length>=need){ c=cs[ci]; break; } }\n  return c;\n}\n})();";
 const BAR = "(function () {\n  function build() {}\n  function rhPad() {}\n  function rhEarly() { if (!document.getElementById('header') || !document.getElementById('sections')) return false; build(); rhPad(); return true; }\n})();";
 const page = (body) => `<html><head><title>x</title></head><body><main><section data-test="page-section" class='page-section full-bleed-section section-height--medium vertical-alignment--middle ' data-section-id="1"><div class="content-wrapper"><article class="rtt-lp rtt-xn" id="rtt-christmas-events-kids"><div class="xn-night"></div></article></div></section></main>${body}</body></html>`;
-const PAGE = page(`<script>${NIGHT}</script><script id="rtt-cookie-l10n">${COOKIE}</script><script>${SORT}</script><script>${BAR}</script><script src="/x.js"></script>`);
+const PAGE = page(`<script>${NIGHT}</script><script>${SORT}</script><script>${BAR}</script><script src="/x.js"></script>`);
 const ALL = HUB_MOTION_FIXES.map(([name]) => name);
 
 await t('every fix applies once on the hub, every script still compiles', async () => {
@@ -94,25 +94,6 @@ await t('the train is placed from the table where getPointAtLength would put it'
   assert.ok(Math.abs(e.x - z.x) < 0.02 && Math.abs(e.y - z.y) < 0.02);
 });
 
-await t('the cookie banner picks the same language, and measures the page only when a block could count', async () => {
-  const fixed = hubMotionFix(COOKIE).text;
-  assert.notEqual(fixed, COOKIE);
-  const run = (code, blocks, pageText) => {
-    let reads = 0;
-    const mm = { get innerText() { reads++; return pageText; }, textContent: pageText };
-    const cs = blocks.map((len, i) => ({ id: i, textContent: 'x'.repeat(len) }));
-    const doc = { querySelectorAll: () => cs, querySelector: () => mm, body: mm };
-    const ctx = { document: doc, out: null };
-    vm.runInNewContext(code.replace('return c;\n}\n})();', 'return c;\n}\nout = lang();\n})();'), ctx);
-    return { pick: ctx.out && ctx.out.id, reads };
-  };
-  for (const [blocks, len] of [[[], 5000], [[30, 80], 100000], [[700], 1000], [[700], 10000], [[700, 2000], 10000], [[650, 599], 3000]]) {
-    const a = run(COOKIE, blocks, 'y'.repeat(len)), b = run(fixed, blocks, 'y'.repeat(len));
-    assert.equal(b.pick, a.pick, JSON.stringify(blocks));
-    if (!blocks.some((x) => x >= 600)) assert.equal(b.reads, 0, 'no page measure without a long block');
-  }
-});
-
 await t('the finder sorts the same with one collator', async () => {
   const names = ['Zürich', 'zagreb', 'Ålesund', 'aachen', 'Évry', 'eindhoven', 'São Paulo', 'sao tome', 'Łódź', 'lodz', 'New York City', 'new york', 'Saint-Étienne', 'St. Louis'];
   const fixed = hubMotionFix(SORT).text;
@@ -135,9 +116,14 @@ await t('the header bar is built once the first page section is parsed (the hub 
   assert.equal(early(fixed, ['header', 'sections'], false), true);
 });
 
-await t('the train hub runs the same fixes on its copy of the night script', async () => {
+await t('the train hub: the fixes its own copy still needs apply on top of it, and it compiles', async () => {
   const r = hubMotionFix(TR_NIGHT_JS);
-  assert.deepEqual(r.applied, ['snow-size', 'map-size', 'train-table', 'start-after-parse', 'pause-offscreen']);
+  // its copy already measures the snow and the map without a layout per frame and starts after parsing (trainsperf.test.mjs);
+  // the train's table and the off screen pause still apply, and no fix is applied twice
+  for (const k of ['train-table', 'pause-offscreen']) assert.ok(r.applied.includes(k), k);
+  assert.ok(!/p = track\.getPointAtLength\(d\)/.test(r.text));
+  assert.ok(!r.text.includes('var w = f.host.clientWidth, h = f.host.clientHeight;'));
+  assert.deepEqual(hubMotionFix(r.text).applied, []);
   new vm.Script(r.text);
 });
 

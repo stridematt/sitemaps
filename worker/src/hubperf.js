@@ -49,12 +49,8 @@ const PAUSE_FIND = "else fields.forEach(function (f) { if (f.host === e.target) 
 const PAUSE_REPL = "else fields.forEach(function (f) { if (f.host === e.target) { f.vis = e.isIntersecting; if (f.host.classList) f.host.classList.toggle('xn-off', !e.isIntersecting); } });";
 export const HUB_PAUSE_CSS = ".xn-off,.xn-off *{animation-play-state:paused !important}";
 
-// the site's cookie banner translator (Squarespace code injection, runs on every change of the banner): it measured
-// the page's whole visible text (innerText, a full layout of the page) before checking whether any foreign-language
-// block could count at all. Now it measures only when a block is long enough to count (600 characters or more); the
-// answer is the same.
-const LANG_FIND = "need=Math.max(600,0.15*((mm.innerText||mm.textContent||'').length));\n  for(var ci=0;ci<cs.length;ci++){ if((cs[ci].textContent||'').length>=need){ c=cs[ci]; break; } }";
-const LANG_REPL = "need=0;\n  for(var ci=0;ci<cs.length;ci++){ var cl=(cs[ci].textContent||'').length; if(cl<600) continue; if(!need) need=Math.max(600,0.15*((mm.innerText||mm.textContent||'').length)); if(cl>=need){ c=cs[ci]; break; } }";
+// (the site's cookie banner translator, which this file also lightened at first, is now handled on every page by
+// cookieL10nLean in index.js, Dec 13 2026, so it is not touched here)
 
 // the site's header script (Squarespace code injection) builds the seasonal bar at the top of the header as soon as the
 // header and "#sections" are parsed, and presets the header height, "so the page doesn't jump". The hub's newer
@@ -71,7 +67,6 @@ export const HUB_MOTION_FIXES = [
   ["start-after-parse", [[KICK_FIND, KICK_REPL]]],
   ["pause-offscreen", [[PAUSE_FIND, PAUSE_REPL]]],
   ["sort-collator", [[SORT_FIND, SORT_REPL]]],
-  ["cookie-lang", [[LANG_FIND, LANG_REPL]]],
   ["header-bar-early", [[BAR_FIND, BAR_REPL]]],
 ];
 

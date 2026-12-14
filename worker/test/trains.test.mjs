@@ -285,6 +285,21 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("ride pages: Home breadcrumb, previous and next, sister rides compared and their shared text written once");
 }
 
+/* 2z2. a railroad with three or more ride pages lists every other one, bookable rides first (Dec 14 2026, Tennessee Valley) */
+{
+  const base = DATA.trains.find((x) => x.id === "ny-old");
+  const mk = (id, town, o) => ({ ...base, id, anchor: `ride-${id}`, town, headline: town, name: `${town} Train at Adirondack Railroad`, page: `/christmas-train-rides/new-york/${id}`, ...o });
+  const D8 = { ...DATA, trains: [...DATA.trains, mk("ny-boon", "Boonville", { dates: ["2026-12-19"], start: "2026-12-19", end: "2026-12-19", sold_out: true, tickets: "Sold out" }), mk("ny-remsen", "Remsen", { dates: ["2026-12-20"], start: "2026-12-20", end: "2026-12-20", sold_out: false, tickets: "On sale" })] };
+  const T8 = TR.trIndex(D8, null), u = T8.byId.get("ny-utica"), h = TR.trRidePage(GUIDE, u, T8, "2026-12-02", deps, null);
+  const sec = h.split('id="tr-sis"')[1].split("</section>")[0]; const list = sec.split('class="rtt-sis__l"')[1] || "";
+  for (const id of ["ny-old", "ny-boon", "ny-remsen"]) assert.ok(T8.byId.get(id).page && list.includes(`href="${T8.byId.get(id).page}"`), `every sister ride listed: ${id}`);
+  assert.ok(!list.includes(`href="${u.page}"`), "not the page itself");
+  assert.ok(list.indexOf(T8.byId.get("ny-remsen").page) < list.indexOf(T8.byId.get("ny-boon").page), "a ride with seats before a sold-out one");
+  assert.match(sec, /4 rides from Adirondack Railroad/, "the heading counts every ride from the railroad");
+  assert.ok(!/which to pick[\s\S]*?<th scope="col"><a[^>]*>Boonville/.test(sec), "a sold-out sister is not the one compared");
+  ok("ride pages: every other ride from the same railroad listed, bookable first");
+}
+
 /* 3. a ride's own page: one H1, its own title, every remaining departure as a dated subEvent, FAQ as shown */
 {
   const t = T.byId.get("ny-utica");

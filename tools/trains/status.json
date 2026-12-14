@@ -390,11 +390,13 @@
   "season": "November 27 to 29; weekends in December plus December 10, 17, 22 and 23, 2026; departures at 9:30 am, 11:30 am and 1:30 pm",
   "note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
   "source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-  "checked": "2026-12-09",
+  "checked": "2026-12-14",
   "price": "Coach $27 adults, $21 ages 4 to 12, 3 and under free; Comfort Class $39, $26 and $16; Observation Dome $53, $45 and $34",
   "price_low": 21,
   "price_high": 53,
-  "tickets": "On sale now; on December 9, 2026 every remaining train (December 10 to 23) still had seats in coach, with Comfort Class and the Observation Dome down to a few seats on some trains"
+  "tickets": "On sale: on December 14 coach had seats on every train from December 17 to 23; Comfort Class was full at 1:30 pm on December 19, and the Observation Dome was full all day December 19 and on the 9:30 and 11:30 trains December 20, with 1 dome seat left at 1:30 pm (checked December 14, 2026)",
+  "sold_dates": [],
+  "few_left": null
  },
  "ct-east-windsor-storytime-trolley": {
   "status": "update",
@@ -491,9 +493,9 @@
  "ca-ranchocordova": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/calendar/",
-  "checked": "2026-12-08",
+  "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out online: no seats were bookable for the last two days, December 12 and 13 (checked December 8, 2026)",
+  "tickets": "Over for 2026: the last Santa Train ran December 13, and the FareHarbor calendar showed no more dates (checked December 14, 2026). The last two days, December 12 and 13, had no seats left online on December 8",
   "price": "Adults 11 and up $12.72; children 3 to 10 $12.72; children 2 and under free",
   "price_low": 12.72,
   "price_high": 12.72,
@@ -1176,9 +1178,9 @@
  "tn-chattanooga-holiday-lights-train": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "Runs December 26 to January 10; on December 13 December 26 and 27 were nearly full (1 spot left on several trains, waitlists at 8:00 pm December 26 and 5:00 pm December 27), and December 28 to January 10 had seats (checked December 13, 2026)",
+  "tickets": "On sale: on December 14 every night from December 26 to January 10 had seats; December 26 to 28 were down to 1 spot on several trains, and the 8:00 pm December 26 and 5:00 pm December 27 trains were waitlist only (checked December 14, 2026)",
   "price": "Coach: adults 13 and up $26; children 2 to 12 $17; under 2 free on a lap",
   "price_low": 17,
   "price_high": 26,
@@ -1200,15 +1202,15 @@
    ]
   ],
   "tz": "-05:00",
-  "few_left": true,
+  "few_left": null,
   "sold_dates": []
  },
  "tn-delano-hiwassee-holiday": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-  "checked": "2026-12-09",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "On sale: on December 9, 2026 every remaining day (December 12, 13, 19, 20, 21 and 22) had seats on every train",
+  "checked": "2026-12-14",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
+  "tickets": "On sale: on December 14 every train on the last four days, December 19 to 22, had seats (checked December 14, 2026)",
   "price": "Mistletoe Class $30 a seat; Holly Class dome, observation or lounge $45 a seat; ages 1 and up; under 1 free on a lap",
   "price_low": 30,
   "price_high": 45,
@@ -1244,7 +1246,11 @@
     "lounge seating, age 1 and up"
    ]
   ],
-  "tz": "-05:00"
+  "tz": "-05:00",
+  "sold_dates": [],
+  "few_left": null,
+  "length": "About 1 hour",
+  "season": "December 5 to 22, 2026; the last days are December 19 to 22, at 11:00 am, 1:00, 3:00 and 5:00 pm (no 11:00 am train on Sunday, December 20)"
  },
  "wv-romney": {
   "status": "update",
@@ -1312,24 +1318,26 @@
  "nj-cape-may-county": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-  "checked": "2026-12-09",
+  "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "On sale: seats on every date still to come, December 11 to December 23; the 10:45 am coach train from Tuckahoe on December 12 is sold out (checked December 9, 2026)",
-  "price": "Coach $38.95 adults (13 and up) and $34.95 children 2 to 12 through December 13, $40.95 and $36.95 from December 18; under 2 free",
-  "price_low": 34.95,
+  "tickets": "On sale: every remaining day, December 18 to December 23, had seats on the booking calendar (checked December 14, 2026)",
+  "price": "Coach $40.95 adults (13 and up) and $36.95 children 2 to 12 from December 18 (it was $38.95 and $34.95 through December 13); under 2 free",
+  "price_low": 36.95,
   "price_high": 40.95,
   "tiers": [
    [
     "Coach, child (2-12)",
-    34.95,
-    "$36.95 from December 18"
+    36.95,
+    "$34.95 through December 13"
    ],
    [
     "Coach, adult (13+)",
-    38.95,
-    "$40.95 from December 18"
+    40.95,
+    "$38.95 through December 13"
    ]
-  ]
+  ],
+  "sold_dates": [],
+  "few_left": null
  },
  "or-garibaldi": {
   "status": "update",
@@ -1382,9 +1390,9 @@
  "tn-chattanooga": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
-  "tickets": "December 18 to 21 are sold out; on December 13 only December 22 and 23 still had North Pole Limited seats (checked December 13, 2026)",
+  "tickets": "Nearly sold out: on December 14 the last seats were December 22 at 2:30 pm (2 spots) and December 23 at 12:30, 1:30 and 2:30 pm (1 spot each); December 18 to 21 and every other train were waitlist only (checked December 14, 2026)",
   "price": "Traditional $38 a person by day, $45 in the evening (ages 1 and up); Elves & Bells private table $100 to $175 per party (day only); Santa's Private Car $190 to $240 by day, $230 to $280 in the evening per party; babies under 1 free on a lap",
   "price_low": 38,
   "price_high": 280,
@@ -1461,7 +1469,15 @@
    "2026-12-21"
   ],
   "tz": "-05:00",
-  "few_left": true
+  "few_left": true,
+  "length": "About 60 minutes",
+  "minutes": 60,
+  "season": "Select dates from November 20 to December 23, 2026, with day and evening departures",
+  "included": "Hot chocolate and a homemade chocolate chip cookie, a holiday story, music and carols, a visit from Santa, and a keepsake boarding pass, ornament and bell for every ticketed rider age 1 and up",
+  "about": [
+   "The North Pole Limited leaves the Grand Junction Depot in decorated, heated vintage coaches. On the way, everyone gets hot chocolate and a homemade cookie, hears a holiday story and sings along with the music. When the train reaches the North Pole, families stay in their seats while Santa climbs aboard to greet them. Every ticketed rider age 1 and up takes home a boarding pass, an ornament and a bell.",
+   "Every rider 1 and older needs a ticket. Day trains are $38, evening trains $45. For a splurge, Santa's Private Car gives a family of up to four its own set of seats, extra time with Santa, a souvenir cup and a storybook. Arrive 30 minutes early, and remember the times are Eastern."
+  ]
  },
  "ky-new-haven-brunch-with-santa": {
   "status": "update",
@@ -2148,10 +2164,10 @@
   "price": "Adults 16 and up $84.99; children 2 to 15 $69.99; taxes and booking fees are added at checkout",
   "price_low": 69.99,
   "price_high": 84.99,
-  "tickets": "On sale: every remaining night, December 7 to January 3, had tickets on the booking calendar (checked December 7, 2026)",
-  "note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: every remaining day, December 14 to January 3, had seats on the booking calendar (checked December 14, 2026)",
+  "note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
   "source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "tiers": [
    [
     "Adults (16+)",
@@ -2163,7 +2179,9 @@
     69.99,
     ""
    ]
-  ]
+  ],
+  "sold_dates": [],
+  "few_left": null
  },
  "nc-aberdeen": {
   "status": "update",
@@ -2881,9 +2899,9 @@
  "tn-chattanooga-christmas-dinner-train": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
-  "checked": "2026-12-13",
-  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out: every remaining Christmas Dinner Train date is full on the FareHarbor calendar (checked December 13, 2026)",
+  "checked": "2026-12-14",
+  "note": "Read from the ride's FareHarbor calendar on December 14, 2026. Ticket prices from the FareHarbor listing, December 7, 2026.",
+  "tickets": "Sold out: every remaining evening, December 18 to January 3, was waitlist only on the booking calendar (checked December 14, 2026)",
   "tiers": [
    [
     "Dining Car table, 1 to 2 guests",
@@ -2926,7 +2944,7 @@
    "2026-12-30",
    "2027-01-03"
   ],
-  "few_left": true,
+  "few_left": null,
   "tz": "-05:00"
  },
  "tn-knoxville": {
@@ -3015,7 +3033,7 @@
  "mo-monett": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "price": "Coach $25 adults, $19.60 children 3 to 12; Premium and Silver Feather downstairs $35 and $24.50; Silver Feather dome $45 and $31.50; toddlers under 3 on a lap $2",
   "price_low": 19.6,
   "price_high": 45,
@@ -3066,7 +3084,10 @@
     ""
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+  "note": "Ticket prices read from the FareHarbor listing on December 14, 2026.",
+  "sold_dates": [],
+  "tickets": "On sale: every remaining day had seats on the booking calendar (checked December 14, 2026)",
+  "few_left": null
  },
  "nh-lincoln-evening": {
   "status": "update",
@@ -3167,7 +3188,7 @@
  "pa-ebt": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
-  "checked": "2026-12-09",
+  "checked": "2026-12-14",
   "price": "Coach $28 adults, $22 children 2 to 12; caboose $32 and $26; 1 and under free on a lap",
   "price_low": 22,
   "price_high": 32,
@@ -3198,9 +3219,11 @@
     ""
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "note": "Ticket prices and seats read from the FareHarbor listing on December 14, 2026.",
   "steam": true,
-  "tickets": "On sale: on December 9, 2026, 25 of the 26 remaining departures were open and the Saturday, December 12 4:00 pm train was sold out; Fridays run at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sundays at 1:00, 2:30, 4:00 and 5:30 pm"
+  "tickets": "On sale: on December 14, 2026, all 13 departures on the last weekend, December 18 to 20, had seats, with 2 spots left on the Saturday, December 19 4:00 pm train; Friday trains at 4:00, 5:30 and 7:00 pm, Saturday at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sunday at 1:00, 2:30, 4:00 and 5:30 pm",
+  "sold_dates": [],
+  "few_left": null
  },
  "pa-rockhill-santas-trolley": {
   "status": "update",

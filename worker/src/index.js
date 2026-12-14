@@ -5322,9 +5322,30 @@ function wkPoolLinks(C, nAll) {
   return `<section class="rtt-pl" aria-labelledby="rtt-pl-h"><h2 id="rtt-pl-h">Every Christmas event this weekend, region by region</h2><p>This page has the ${C.poolTop} biggest${nAll > C.poolTop ? ` of the ${nAll}` : ""} Christmas events in ${C.inName} on today and this weekend. Each region and city guide below has every event there, with times, prices and the forecast.</p><ul>${items.map(([h, n]) => `<li><a href="${h}">This weekend in ${n}</a></li>`).join("")}</ul></section><style>.rtt-pl{margin:28px 0;padding:20px;border:1px solid rgba(43,38,34,.12);border-radius:18px;background:#fff}.rtt-pl h2{margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-size:1.3em}.rtt-pl p{margin:0 0 12px;line-height:1.5}.rtt-pl ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}@media(min-width:700px){.rtt-pl ul{grid-template-columns:1fr 1fr}}.rtt-pl a{display:block;padding:10px 12px;border-radius:12px;background:#fbf8f2;color:#2b2622;font-weight:700;text-decoration:none}</style>`;
 }
 __name(wkPoolLinks, "wkPoolLinks");
+/* Dec 14 2026 (Matt: "/florida-events/best-christmas-activities/this-weekend took 23 seconds to load. fix it"): a state
+   weekend page is built from every guide in the state (Florida 20), and its copy lasts 10 minutes and starts over with
+   each deploy (the key carries BUILD). Whoever came first after that waited for the whole build. Now the last good copy
+   of the day (wk-last, no BUILD, 6 hours) is served at once while a new one is built in the background, one build per
+   page at a time in each copy of the Worker (WK_BUILD). Only a page never built today is built while the visitor waits. */
+var WK_BUILD = new Map();
 async function serveWeekend(base, path, request, ctx, env) {
-  const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
-  try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
+  const head = request.method === "HEAD", key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`;
+  const H = (x) => ({ "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": x });
+  try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: H("hit") }); } catch (e) { }
+  const last = `https://rtt-heal.internal/wk-last${path}?d=${refToday()}`;
+  const build = () => { if (WK_BUILD.has(path)) return WK_BUILD.get(path);
+    const p = buildWeekend(base, path, request, ctx, env, key, last).finally(() => WK_BUILD.delete(path)); WK_BUILD.set(path, p); return p; };
+  let old = null; try { old = await caches.default.match(last); } catch (e) { old = null; }
+  if (old) {
+    try { ctx.waitUntil(build().catch((e) => console.log("weekend rebuild", e && e.message))); } catch (e) { }
+    return new Response(head ? null : old.body, { headers: H("stale") });
+  }
+  const r = await build();
+  if (r instanceof Response) return new Response(r.status === 404 ? "Not found" : null, { status: r.status, headers: r.headers });   // a fresh one: the build may be shared by several visitors
+  return new Response(head ? null : r.page, { headers: { ...H(r.status), "x-rtt-wx": r.wx ? "1" : "0" } });
+}
+__name(serveWeekend, "serveWeekend");
+async function buildWeekend(base, path, request, ctx, env, key, last) {
   let h = await mdCityHtml(base, request, ctx, env);
   // Dec 10 2026 (Matt): a capped state page also keeps the uncapped merge of every pool guide (wkLeave ones too), for the
   // whole-state counts in its title, heading and description (poolAll; the list itself stays capped)
@@ -5357,8 +5378,11 @@ async function serveWeekend(base, path, request, ctx, env) {
   }
   // a page built without its weather (forecast down) is kept 1 minute, not 10, so the next visitor gets it rebuilt
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${wx ? 600 : 60}` } })).catch(() => { }));
-  return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status, "x-rtt-wx": wx ? "1" : "0" } });
+  // the copy served while the next one is built (only a page with its weather: one without is rebuilt soon anyway)
+  if (wx && last) ctx.waitUntil(caches.default.put(last, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=21600" } })).catch(() => { }));
+  return { page, status: h.status, wx };
 }
+__name(buildWeekend, "buildWeekend");
 async function serveMd(base, request, ctx, env, livePath) {
   const h = await mdCityHtml(base, request, ctx, env, livePath);
   let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }

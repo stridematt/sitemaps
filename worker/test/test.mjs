@@ -153,7 +153,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
       .filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
-    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-ft-js"') && !attrs.includes('id="xn-more-js"') && !attrs.includes('id="rtt-rail-fit-js"') && !attrs.includes('id="rtt-xf-hash"') && !attrs.includes('id="rtt-ha-hub"') && !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"') && !attrs.includes('id="rtt-prefetch"') && !attrs.includes('id="xn-cg-js"') && !attrs.includes('id="rtt-hp-js"'));   // Dec 9 2026: the hub's search pill (hubpill.test.mjs)   // the flagship prefetch rules (pageswr.test.mjs) and the hub's closest-guides script (hubguides.test.mjs, PR #394)   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
+    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-ft-js"') && !attrs.includes('id="xn-more-js"') && !attrs.includes('id="rtt-rail-fit-js"') && !attrs.includes('id="rtt-xf-hash"') && !attrs.includes('id="rtt-ha-hub"') && !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"') && !attrs.includes('id="rtt-prefetch"') && !attrs.includes('id="rtt-prefetch-all"') && !attrs.includes('id="xn-cg-js"') && !attrs.includes('id="rtt-hp-js"'));   // Dec 9 2026: the hub's search pill (hubpill.test.mjs)   // the flagship prefetch rules (pageswr.test.mjs) and the hub's closest-guides script (hubguides.test.mjs, PR #394)   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
     assert.equal(after.length, before.length, path);
     let changed = 0;
     after.forEach(([attrs, code], i) => {
@@ -190,6 +190,9 @@ await t('tagged pages: every inline script still compiles; only the planned line
         if (code !== want && sh2.test(code)) want = want.replace(sh2, () => code.match(sh2)[0]);
         // Dec 9 2026: the hub's "or try" cities open the site search (hubpill.js), the ones its finder script writes too
         if (code !== want) { const hp = want.replace(/<button type="button" class="xn-hint" data-xn-try="([^"]+)">/g, '<button type="button" class="xn-hint" data-rtt-ss-open data-rtt-ss-how="hub_try" data-rtt-ss-q="$1">'); if (code === hp) want = code; }
+        // the footer's cookie banner translator without a page layout per change (cookieL10nLean, every page), with its
+        // language read once where the page also gets that (mdPerfFix)
+        if (code !== want && (code === M.cookieL10nLean(want) || code === M.mdPerfFix(M.cookieL10nLean(want)) || code === M.cookieL10nLean(M.mdPerfFix(want)))) want = code;
         // Dec 13 2026: the hub's night hero and finder, cheaper on a phone (hubPerf, test/hubperf.test.mjs)
         if (code !== want) { const hm = hubMotionFix(want).text, hp = hm.replace(/<button type="button" class="xn-hint" data-xn-try="([^"]+)">/g, '<button type="button" class="xn-hint" data-rtt-ss-open data-rtt-ss-how="hub_try" data-rtt-ss-q="$1">'); if (code === hm || code === hp) want = code; }
         if (code !== want) { let d = 0; while (d < code.length && code[d] === want[d]) d++; console.log('script differs at', d, '\n  got: ', JSON.stringify(code.slice(Math.max(0, d - 120), d + 240)), '\n  want:', JSON.stringify(want.slice(Math.max(0, d - 120), d + 240))); }   // Dec 9 2026: show where, not 100 KB of script
@@ -206,7 +209,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const aan = before.filter(([, c]) => M.mdAdNoteFix(c) !== c).length;
     // ...and the hub's scripts made cheaper on a phone (hubPerf, test/hubperf.test.mjs)
     const hperf = path === '/christmas-events-for-kids' ? before.filter(([, c]) => hubMotionFix(c).text !== c).length : 0;
-    assert.ok(changed <= (r.headers.get('x-rtt-hreflang') === 'tagged' ? 2 : 1) + gated + worded + perf + aan + hperf, path + ' changed ' + changed);
+    const cl10n = path.startsWith('/christmas-events/') ? 0 : before.filter(([, c]) => M.cookieL10nLean(c) !== c || M.mdPerfFix(c) !== c).length;
+    assert.ok(changed <= (r.headers.get('x-rtt-hreflang') === 'tagged' ? 2 : 1) + gated + worded + perf + aan + hperf + cl10n, path + ' changed ' + changed);
   }
 });
 
