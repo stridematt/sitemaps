@@ -1,7 +1,7 @@
 // Phone speed of the gift hub (src/giftperf.js): hero photo priority, off-screen bands, the cookie language read once.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH } from "../src/giftperf.js";
+import { giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout } from "../src/giftperf.js";
 
 const IMG = '<img src="https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg" srcset="https://www.rallytakesthetrain.com/img/events/gift-hub-family-560.jpg 560w, https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg 960w" sizes="(max-width:820px) 92vw, 400px" width="960" height="1265" fetchpriority="high" decoding="async" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree">';
 const COOKIE = "<script id=\"rtt-cookie-l10n\">function lang(){ return 'en'; }\nfunction run(){\n  var L=lang(); if(!L) return; var tr=T[L];\n}</script>";
@@ -52,7 +52,7 @@ assert.equal(giftPerf(raw, GIFT_HUB_PATH + "/"), out, "trailing slash is the hub
 assert.equal(giftPerf(raw, "/christmas-events-for-kids"), raw, "events hub untouched");
 assert.equal(giftPerf(raw, "/"), raw, "home untouched");
 const guide = giftPerf(raw, "/gift-guides/best-christmas-gifts-for-9-year-olds");
-assert.ok(guide.includes("__rttL") && !guide.includes("rtt-gift-perf") && !guide.includes("rtt-gift-hero-pl"), "age guides: only the cookie language memo");
+assert.ok(guide.includes("__rttL") && !guide.includes("rtt-gift-perf") && !guide.includes("rtt-gift-hero-pl"), "age guides: no hub CSS or preload");
 assert.equal(giftPerf("", GIFT_HUB_PATH), "", "empty page");
 assert.equal(heroPriority("<html><head></head><body><p>x</p></body></html>"), "<html><head></head><body><p>x</p></body></html>", "no hero, no change");
 const noHigh = raw.replace(' fetchpriority="high" decoding', " decoding");
@@ -60,6 +60,29 @@ assert.ok(!heroPriority(noHigh).includes("rtt-gift-hero-pl"), "no preload when t
 assert.ok(giftPerf(page(""), GIFT_HUB_PATH).includes('<style id="rtt-gift-perf">'), "CSS goes in whenever the hub wrapper is there");
 assert.ok(!giftPerf("<html><head></head><body><p>x</p></body></html>", GIFT_HUB_PATH).includes("rtt-gift-perf"), "no hub wrapper, no CSS");
 console.log("ok giftperf");
+
+// Age and category guides (Dec 14 2026): centered on the hero, the finder slot under it, "Read more" on phones
+const G = (n, cat = "gifts") => `<!doctype html><html><head><title>g</title></head><body><div class="blog-item-top-wrapper xh-eb"><h1>Gifts</h1></div>`
+  + `<div class="gg2 rtt-gg" id="rtt-gg-${n}"><div class="gg2-wrap"><div class="gg2-main"><div class="gg2-intro"><p>Intro</p></div><a class="rtt-bf-banner" href="/x"></a>`
+  + `<aside class="gg2-kelsey" aria-label="A note from Kelsey"><p>K</p></aside><ol class="gg2-list"><li class="gg2-item">x</li></ol></div></div></div>${COOKIE}</body></html>`;
+for (const [cat, n] of [["gifts", 1], ["train-gifts", 3], ["books", 2], ["stem-toys", 8], ["art-gifts", 6], ["outdoor-toys", 5], ["games", 9], ["stocking-stuffers", 10]]) {
+  const path = `/gift-guides/best-christmas-${cat}-for-${n}-year-olds`;
+  assert.ok(GUIDE_RE.test(path), path);
+  const o = giftPerf(G(n, cat), path);
+  assert.equal((o.match(/id="rtt-guide-layout"/g) || []).length, 1, "layout CSS once " + path);
+  assert.ok(o.indexOf('id="rgs-top"') > o.indexOf('class="gg2 rtt-gg"') && o.indexOf('id="rgs-top"') < o.indexOf('<div class="gg2-wrap">'), "finder slot first in the guide body " + path);
+  assert.ok(o.includes('<input type="checkbox" id="gg2-rm" class="gg2-rm-c" hidden><div class="gg2-intro">') && o.includes('Read more</label><aside class="gg2-kelsey"'), "read more " + path);
+  assert.ok(o.includes('action="/best-christmas-gifts-for-kids"') && o.includes(`name="age" value="${n}"`), "the slot holds a working search " + path);
+  assert.ok(o.includes("<p>Intro</p>") && o.includes("<p>K</p>"), "every word kept " + path);
+  assert.equal(giftPerf(o, path), o, "idempotent " + path);
+}
+assert.ok(giftPerf(G(8), "/gift-guides/best-christmas-gifts-for-8-year-olds").includes("Find the perfect gift for an 8 year old"), "an 8");
+assert.ok(giftPerf(G(3), "/gift-guides/best-christmas-stem-toys-for-3-year-olds").includes("Find the perfect STEM toy for a 3 year old"), "category word");
+for (const p of ["/gift-guides/best-christmas-decorations", "/gift-guides/best-christmas-gifts-for-11-year-olds", "/gift-guides/best-christmas-gifts-for-0-year-olds"]) {
+  assert.ok(!giftPerf(G(5), p).includes("rtt-guide-layout"), "not a kids age guide: " + p);
+}
+assert.ok(!giftPerf("<html><head></head><body><p>x</p></body></html>", "/gift-guides/best-christmas-gifts-for-5-year-olds").includes("rtt-guide-layout"), "no guide body, no change");
+console.log("ok guide layout");
 
 // wired into discover() after siteDiet
 const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");

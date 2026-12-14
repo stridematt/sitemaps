@@ -179,6 +179,16 @@
     +'#rgs .stl .lv-img.on{height:120px;margin:0 0 8px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #f0e6dc}#rgs .stl .lv-img img{padding:6px;box-sizing:border-box}#rgs .stl .lv-pr.on{display:block;margin:0 0 6px}#rgs .stl .lv-pr .lv-p{margin-right:8px}#rgs .stl .lv-pr .lv-st{margin-left:0}'
     +'#rgs-dr .lv-img.lv-sm.on{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;border:1px solid #f0e6dc;background:#fff;margin-right:2px}#rgs-dr .lv-pr.on{display:block;font-size:.85rem;margin-top:2px}#rgs-dr .lv-pr .lv-p b{font-size:.95rem}#rgs-dr .lv-pr .lv-st,#rgs-dr .lv-pr .lv-at,#rgs-dr .lv-pr em{display:none}#rgs-dr .lv-tot{font-size:.9rem;font-weight:700;color:#1d5a34;margin:6px 0 0}'
     +'.gg2-quick a .lv-img.lv-q.on{float:right;width:44px;height:44px;margin:0 0 4px 8px;border-radius:10px;overflow:hidden;border:1px solid #f0e6dc;background:#fff}.gg2-quick a .lv-img.lv-q img{padding:3px;box-sizing:border-box}.gg2-quick .gg2-q__p.lv-qp.on{color:#1d5a34;font-weight:800}'
+    /* the guides' finder under the hero */
+    +'#rgs.compact.top{margin:0 auto 34px;max-width:1080px;padding:26px 28px 22px;border-radius:24px;background:#fffaf8;border:1px solid #efd9d2;box-shadow:0 6px 24px #3a201810}#rgs.top .in{max-width:none}#rgs.top .tey{margin:0 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b8443a}#rgs.top h2{margin:0 0 6px;font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.15}#rgs.top .sub{margin:0 0 14px}#rgs.top .ship{margin-top:14px}#rgs.top .fine{margin-top:10px}'
+    +'.rgs-again{margin:18px 0 26px}.rgs-again a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid #ecd2cb;background:#fff7f4;color:#b8443a;font-weight:800;text-decoration:none;text-align:center}'
+    +'#rgs.top .chips,#rgs.top .chiplab{display:none!important}#rgs.top .sum:empty{display:none}#rgs.compact.top{box-sizing:border-box;width:100%}#rgs.top .wg.bud{grid-template-columns:repeat(3,1fr)}#rgs.top .wb{min-height:50px;font-size:1rem}'
+    /* computers: heading, search and shipping on the left, the 3 taps on the right, results across both */
+    +'@media (min-width:901px){#rgs.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:36px;align-items:start}#rgs.top .in>*{grid-column:1}'
+    +'#rgs.top .tey{grid-row:1}#rgs.top h2{grid-row:2}#rgs.top .sub{grid-row:3}#rgs.top .or{grid-row:4}#rgs.top form.row{grid-row:5}#rgs.top .ship{grid-row:6}#rgs.top .fast{grid-row:7}'
+    +'#rgs.top .wiz{grid-column:2;grid-row:1/8}#rgs.top .wb0{grid-column:2;grid-row:8}'
+    +'#rgs.top .sum{grid-row:9;grid-column:1/-1}#rgs.top .beyond{grid-row:10;grid-column:1/-1}#rgs.top .res{grid-row:11;grid-column:1/-1}#rgs.top .more{grid-row:12;grid-column:1/-1}#rgs.top .fine{grid-row:13;grid-column:1/-1}#rgs.top .chips{grid-row:14}}'
+    +'@media (max-width:600px){#rgs.compact.top{margin:0 0 26px;padding:18px 14px 16px;border-radius:20px}#rgs.top .sub{font-size:.95rem;margin-bottom:12px}#rgs.top .wiz{padding:12px 10px 12px}#rgs.top .wq{font-size:1.1rem;margin-bottom:8px}#rgs.top .wg{gap:8px}#rgs.top .wg.bud{grid-template-columns:repeat(2,1fr)}#rgs.top .wg.bud .wb:last-child{grid-column:1/-1}#rgs.top .wb{min-height:46px;font-size:.98rem;padding:8px 6px}#rgs.top .fine{font-size:.78rem}#rgs.top .or{margin:12px 0 6px}#rgs.top .ship{margin-top:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}#rgs.top .ship .stx{display:none}#rgs.top .ship .st{flex:1;font-size:.95rem}#rgs.top .fastbtn{flex:none;min-height:44px}#rgs.top form.row{flex-direction:row;flex-wrap:nowrap}#rgs.top form.row input{min-width:0;flex:1}#rgs.top form.row .go{flex:none;padding-left:16px;padding-right:16px}}'
     +'@media (max-width:600px){#rgs .acts{flex-direction:column}#rgs .acts>*{flex:none;width:100%;box-sizing:border-box}#rgs-dr .lv-img.lv-sm.on{width:34px;height:34px;border-radius:8px}#rgs .card .ph{height:160px}.gg2-list.rgc .lv-img.rgc-ph.on{height:170px}.lv-st{margin-left:0}}';
     document.head.appendChild(s);
   }
@@ -557,7 +567,7 @@
   }
   function stripHTML(){
     var d=daysLeft();if(d<0||d>45)return '';
-    var msg=d>1?'<b>'+d+' days until Christmas.</b> Amazon shows an “Arrives before Christmas” date on every product, so check it before you buy.':(d===1?'<b>Christmas is tomorrow.</b> Kindle books and audiobooks arrive in minutes.':'<b>Merry Christmas!</b> Kindle books and audiobooks arrive in minutes.');
+    var msg=d>1?'<b>'+d+' days until Christmas.</b><span class="stx"> Amazon shows an “Arrives before Christmas” date on every product, so check it before you buy.</span>':(d===1?'<b>Christmas is tomorrow.</b> Kindle books and audiobooks arrive in minutes.':'<b>Merry Christmas!</b> Kindle books and audiobooks arrive in minutes.');
     return '<div class="ship"><div class="st">'+ic('clock')+' '+msg+'</div><button type="button" class="fastbtn" aria-expanded="false">'+ic('bolt')+' Need it fast?</button></div>'
       +'<div class="fast" hidden><h3>Gifts that do not wait for a truck</h3><p>These arrive in minutes, or you pick them up yourself.</p><div class="fgrid">'
       +'<a rel="sponsored nofollow noopener" target="_blank" href="https://www.amazon.com/prime?tag='+TAG+'" data-f="prime"><span class="fe">'+ic('truck')+'</span><span><b>Try Prime free</b><span class="fd">New members get free fast shipping on eligible gifts, so a late order can still make it. Cancel anytime. We earn a small bonus if you join.</span></span></a>'
@@ -603,18 +613,20 @@
 
   function build(box,compact){
     var ageNow=AGE||'',bud='',interest='',step=AGE?2:1,reqId=0,last='';
-    var heading=compact?('Didn’t see the one? Search more '+(KIND[kindKey]?KIND[kindKey]+' for ':'gifts for ')+AGE+' year olds'):'Find the perfect gift in 3 taps';
-    var sub=compact?'Kelsey’s other picks first, then more ideas that fit. Add what they love, or tap an idea.':'Tell us the age, your budget and what they love. Kelsey’s picks come first.';
-    box.className=compact?'compact':'hub';
-    box.innerHTML='<div class="in">'+(compact?'<h2>'+heading+'</h2><p class="sub">'+sub+'</p>':heroHTML())+(compact?stripHTML():'')
-      +(compact?'':'<div class="wb0" hidden></div><div class="wiz" aria-live="polite"></div><div class="or">Or just type it</div>')
+    /* top: the guides' gift finder under the hero (Dec 14 2026), the hub's 3-tap wizard with the page's age set */
+    var top=compact&&box.getAttribute('data-top')==='1';
+    var heading=top?('Find the perfect '+(KIND[kindKey]?KIND[kindKey].replace(/s$/,''):'gift')+' for '+(AGE===8?'an ':'a ')+AGE+' year old'):compact?('Didn’t see the one? Search more '+(KIND[kindKey]?KIND[kindKey]+' for ':'gifts for ')+AGE+' year olds'):'Find the perfect gift in 3 taps';
+    var sub=top?'Pick a budget and what they love. Kelsey’s picks come first, with today’s Amazon prices.':compact?'Kelsey’s other picks first, then more ideas that fit. Add what they love, or tap an idea.':'Tell us the age, your budget and what they love. Kelsey’s picks come first.';
+    box.className=top?'compact top':compact?'compact':'hub';
+    box.innerHTML='<div class="in">'+(compact?'<p class="tey">'+(top?'Gift finder':'')+'</p><h2>'+heading+'</h2><p class="sub">'+sub+'</p>':heroHTML())+(compact&&!top?stripHTML():'')
+      +(!compact||top?'<div class="wb0" hidden></div><div class="wiz" aria-live="polite"></div><div class="or">Or just type it</div>':'')
       +'<form class="row" role="search"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="search" aria-label="Describe who you are shopping for" placeholder="'+(compact?'e.g. loves dinosaurs and Bluey':'e.g. 6 year old who loves dinosaurs')+'">'
       +'<button class="go" type="submit">Find gifts</button></form>'
-      +(compact?'<div class="lab">Budget</div><div class="pills" data-k="bud"></div>':'')
-      +'<div class="lab chiplab">'+(compact?'Ideas to try':'Need ideas? Try one')+'</div><div class="chips"></div>'
+      +(compact&&!top?'<div class="lab">Budget</div><div class="pills" data-k="bud"></div>':'')
+      +(top?'<div class="chips" hidden></div>':'<div class="lab chiplab">'+(compact?'Ideas to try':'Need ideas? Try one')+'</div><div class="chips"></div>')
       +(compact?'':'<div class="guides" hidden></div>')
       +'<div class="beyond" hidden></div><div class="sum" role="status" aria-live="polite"></div><div class="res"></div>'
-      +'<div class="more" hidden></div>'+(compact?'':'<div class="after">'+stripHTML()+howHTML()+'</div>')
+      +'<div class="more" hidden></div>'+(top?stripHTML():compact?'':'<div class="after">'+stripHTML()+howHTML()+'</div>')
       +'<p class="fine">As an Amazon Associate we earn from qualifying purchases. Prices on this page update every hour. Amazon shows the final price and delivery date before you buy.</p></div>';
     var $=function(sel){return box.querySelector(sel)},q=$('input'),sum=$('.sum'),res=$('.res'),more=$('.more'),wizEl=$('.wiz');
 
@@ -696,7 +708,7 @@
         h='<div class="wp" aria-hidden="true"><i style="width:'+Math.round(step*100/3)+'%"></i></div><div class="wl"><span>Step '+step+' of 3</span>'+(step>1?'<button type="button" class="lnk" data-w="back">← Back</button>':'')+'</div>';
         if(step===1){h+='<h3 class="wq">How old are they?</h3><div class="wg ages">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button type="button" class="wb'+(String(n)===String(ageNow)?' on':'')+'" data-w="age" data-v="'+n+'">'+n+(n===10?'+':'')+'</button>'}).join('')+'</div>'}
         else if(step===2){h+='<h3 class="wq">What is your budget?</h3><div class="wg bud">'+BUD.map(function(b){return '<button type="button" class="wb'+(b[0]===bud?' on':'')+'" data-w="bud" data-v="'+esc(b[0])+'">'+esc(b[1])+'</button>'}).join('')+'</div>'}
-        else{var list=(CHIPS_BY_AGE[+ageNow]||CHIPS_HUB.slice(0,6));h+='<h3 class="wq">What are they into?</h3><div class="wg int">'+list.map(function(t){return '<button type="button" class="wb" data-w="int" data-v="'+esc(t)+'"><span class="we">'+ic(look(t)[1])+'</span><small>'+esc(t)+'</small></button>'}).join('')+'<button type="button" class="wb" data-w="int" data-v=""><span class="we">'+ic('gift')+'</span><small>Surprise me</small></button></div>'}
+        else{var list=(isAge&&kindKey!=='gifts'&&CHIPS_AGE[kindKey])||CHIPS_BY_AGE[+ageNow]||CHIPS_HUB.slice(0,6);h+='<h3 class="wq">What are they into?</h3><div class="wg int">'+list.map(function(t){return '<button type="button" class="wb" data-w="int" data-v="'+esc(t)+'"><span class="we">'+ic(look(t)[1])+'</span><small>'+esc(t)+'</small></button>'}).join('')+'<button type="button" class="wb" data-w="int" data-v=""><span class="we">'+ic('gift')+'</span><small>Surprise me</small></button></div>'}
       }
       wizEl.innerHTML=h}
     if(!isAge){setTimeout(function(){paintResume();paintStarter()},0)}
@@ -1025,12 +1037,20 @@
     }else{
       var list=document.querySelector('.gg2-list');
       if(!list)return false;
-      anchor=list;mode='after';
+      /* the finder goes at the top, under the hero: in the slot the Worker reserves (#rgs-top), else first in the guide */
+      anchor=document.getElementById('rgs-top');mode='slot';
+      if(!anchor){var gg=document.querySelector('.gg2.rtt-gg');if(gg){anchor=gg.firstElementChild;mode='before'}else{anchor=list;mode='after'}}
     }
     if(!anchor)return false;
     css();liveCss();
-    var box=document.createElement('div');box.id='rgs';
-    if(mode==='before')anchor.parentNode.insertBefore(box,anchor);else anchor.parentNode.insertBefore(box,anchor.nextSibling);
+    var box;
+    if(mode==='slot'){box=anchor;box.id='rgs'}
+    else{box=document.createElement('div');box.id='rgs';if(isAge&&mode==='before')box.setAttribute('data-top','1');
+      if(mode==='before')anchor.parentNode.insertBefore(box,anchor);else anchor.parentNode.insertBefore(box,anchor.nextSibling)}
+    /* where the finder used to be, under the gifts: a line back up to it */
+    if(isAge&&box.getAttribute('data-top')==='1'){var bk=document.createElement('p');bk.className='rgs-again';
+      bk.innerHTML='<a href="#rgs">'+ic('spark')+' Didn’t see the one? Find more '+(KIND[kindKey]||'gifts')+' for '+AGE+' year olds</a>';
+      list.parentNode.insertBefore(bk,list.nextSibling);bk.addEventListener('click',function(e){e.preventDefault();ga('gift_finder_jump',{surface:'age_guide'});try{box.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){box.scrollIntoView()}var i=box.querySelector('.wb');if(i)setTimeout(function(){try{i.focus({preventScroll:true})}catch(x){}},400)})}
     var ui=build(box,isAge);
     initList();
     if(isAge)enhanceCards();
