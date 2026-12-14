@@ -1,4 +1,5 @@
 import { adSpot } from "./adspot.js";
+import { joinFlight, flightLive } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
 import { liveRails } from "./liverails.js";   // Dec 12 2026: Viator banners beside the page on wide screens
 /* Dec 4 2026 (Matt, watching Christmas Live in his kitchen: "what if when someone clicked from an Encinitas event or
    city guide it could say Watch Christmas happen live in Encinitas, and took them to their city ... I want to transport
@@ -20,21 +21,35 @@ const miles = (a, b) => { const R = 3958.8, r = Math.PI / 180, dl = (b.lat - a.l
   const x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 
 // the globe's cities, read at most once every 10 minutes per data centre
-const gstate = { at: 0, data: null, p: null };
-export async function getGlobe(ctx) {
-  if (gstate.data && Date.now() - gstate.at < 10 * 60 * 1e3) return gstate.data;
-  if (gstate.p) return gstate.p;
-  gstate.p = (async () => {
+/* Dec 14 2026 (Workers Logs: "live page This promise was created by a request that has since ended, so it can never
+   settle"): the read in flight is one request's promise (src/crossreq.js). A stale globe is served while any read is in
+   flight; a request with no globe at all waits for another request's read at most GLOBE_WAIT_MS, then reads it itself;
+   a read older than FLIGHT_MS (its request ended, so its finally never ran) is replaced. */
+const gstate = { at: 0, data: null, f: null };
+const GLOBE_WAIT_MS = 5e3;
+function globeRead() {
+  const f = { at: Date.now(), p: null };
+  f.p = (async () => {
     try {
       const r = await fetch(LIVE_API, { cf: { cacheTtl: 600, cacheEverything: true } });
       if (r.ok) { const j = await r.json(); const g = globeIndex(j); if (g) { gstate.data = g; gstate.at = Date.now(); } }
     } catch (e) { console.log("globe", e && e.message); }
-    finally { gstate.p = null; }
+    finally { if (gstate.f === f) gstate.f = null; }
     return gstate.data;
   })();
-  if (gstate.data) { if (ctx && ctx.waitUntil) ctx.waitUntil(gstate.p); return gstate.data; }   // stale is fine while it refreshes
-  return gstate.p;
+  gstate.f = f;
+  return f;
 }
+export async function getGlobe(ctx) {
+  if (gstate.data && Date.now() - gstate.at < 10 * 60 * 1e3) return gstate.data;
+  const mine = !flightLive(gstate.f), f = mine ? globeRead() : gstate.f;
+  if (gstate.data) { if (mine && ctx && ctx.waitUntil) ctx.waitUntil(f.p); return gstate.data; }   // stale is fine while it refreshes
+  if (mine) return f.p;
+  const j = await joinFlight(f.p, GLOBE_WAIT_MS);
+  if (j.ok) return j.v;
+  return gstate.data || globeRead().p;
+}
+export const _globeState = gstate;   // tests
 export function globeIndex(j) {
   const list = ((j && j.cities) || []).filter((c) => c && c.hub && c.n > 0 && c.lat != null && c.lng != null);
   if (!list.length) return null;

@@ -1,4 +1,5 @@
 import { FHDN_RIDES, fhdnLink } from "./fhdn.js";
+import { waitFlight, flightLive } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
 import { trSheet, trSheetHero } from "./trainsheet.js";
 import { MUSEUM_XMAS } from "./museum-xmas.js";
 import { getGlobe, liveFor } from "./livelink.js";
@@ -46,8 +47,9 @@ var trState = { data: null, text: null, at: 0, refreshing: null, ix: null, db: n
 // Dec 13 2026 (memory): a signature of the last trains.json (length and a hash), not the 3.4 MB text itself (6.4 MB in
 // memory for the life of the isolate), is all the refresh needs to tell whether a new copy changed
 function trSig(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return t.length + ":" + (h >>> 0).toString(36); }
-function trRefresh(ctx) {
-  if (trState.refreshing) return trState.refreshing;
+function trRefresh(ctx, force) {
+  if (trState.refreshing && !force && flightLive(trState.rf)) return trState.refreshing;   // Dec 14 2026: an older one belongs to a request that ended (src/crossreq.js)
+  const rf = trState.rf = { at: Date.now() };
   trState.refreshing = (async () => {
     try {
       let text = null, fresh = false;
@@ -62,7 +64,7 @@ function trRefresh(ctx) {
           if (fresh && ctx) ctx.waitUntil(caches.default.put(TR_SAVED, new Response(text, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => { }));
         }
       }
-    } catch (e) { } finally { trState.at = Date.now(); trState.refreshing = null; }
+    } catch (e) { } finally { trState.at = Date.now(); if (trState.rf === rf) { trState.refreshing = null; trState.rf = null; } }
   })();
   return trState.refreshing;
 }
@@ -101,7 +103,7 @@ async function trDb(env, ctx) {
   return trState.db;
 }
 async function getTrains(ctx, env) {
-  if (!trState.data) await trRefresh(ctx);
+  if (!trState.data) await waitFlight((f) => trRefresh(ctx, f));
   else if (Date.now() - trState.at > TR_REFRESH && ctx) ctx.waitUntil(trRefresh(ctx));
   if (!trState.data) return null;
   const db = await trDb(env, ctx);
@@ -147,7 +149,7 @@ async function trFhCheck(t, f, now) {
 async function trFhTick(env, now, f) {
   if (!env || !env.RTT_ASSETS) return null;
   f = f || fetch; now = now || Date.now();
-  if (!trState.data) await trRefresh(null);
+  if (!trState.data) await waitFlight((f) => trRefresh(null, f));
   if (!trState.data) return null;
   let st = null; try { st = await env.RTT_ASSETS.get(TR_FH_KEY, "json"); } catch (e) { }
   st = st && st.rides ? st : { v: 0, rides: {} };

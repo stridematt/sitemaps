@@ -59,6 +59,7 @@ import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraW
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
 import { EXP_PATHS, EXP_PATH, EXP_INDEXABLE, expServe } from "./experiences.js";   // Dec 10 2026: /experiences hub (indexable since Matt asked for SEO; listed in the new-pages sitemap)
 import { heroLean, cardsLean } from "./heroperf.js";   // Dec 13 2026: the events header animation without a layout per frame, cards laid out near the screen only (flagship guides)
+import { joinFlight, flightLive, waitFlight, FLIGHT_MS } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -1794,8 +1795,9 @@ __name(sharedPageRequest, "sharedPageRequest");
    The key holds the deploy (BUILD) and the guide's day (refToday), so a deploy or a new day never serves an old page.
    Nothing about the visitor is in the page: it is built signed-out and is the same for every visitor and for Google. */
 var PAGE_FRESH_MS = 5 * 60 * 1e3, PAGE_MAX_STALE_MS = 2 * 3600 * 1e3, PAGE_KV_TTL = 2 * 86400;
-var PAGE_REFRESHING = /* @__PURE__ */ new Set();
+var PAGE_REFRESHING = /* @__PURE__ */ new Set(), PAGE_REFRESHING_AT = /* @__PURE__ */ new Map();
 var PAGE_MISS_RUN = /* @__PURE__ */ new Map();   // page key -> the build a visitor with no copy is waiting for
+var PAGE_MISS_WAIT_MS = 12e3;   // Dec 14 2026: the most a visitor waits for another request's build (src/crossreq.js)
 // response headers worth keeping with the finished page (the rest are per-response or per-visitor)
 var PAGE_DROP_HEADERS = /^(?:set-cookie|content-length|content-encoding|transfer-encoding|age|date|expires|cf-[a-z-]+|server-timing|report-to|nel|x-rtt-page|x-rtt-built)$/i;
 function pageKeys(path, day, build) {
@@ -1847,7 +1849,9 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
     return { body, headers, built, save: Promise.all([toEdge(body, headers, built), fr.kvCold && !cold ? Promise.resolve() : toKv(body, headers, built)]) };
   };
   const refresh = () => {
-    if (PAGE_REFRESHING.has(K.edge)) return;
+    // Dec 14 2026: a mark older than FLIGHT_MS was left by a request that ended before its finally ran (src/crossreq.js)
+    if (PAGE_REFRESHING.has(K.edge) && flightLive({ at: PAGE_REFRESHING_AT.get(K.edge) })) return;
+    PAGE_REFRESHING_AT.set(K.edge, Date.now());
     PAGE_REFRESHING.add(K.edge);
     try { HEAL_BG.add(fr.req); } catch (e) { }   // Dec 14 2026: nobody waits for this build (healSlot)
     ctx.waitUntil((async () => { try { const m = await make(); if (m.save) await m.save; } catch (e) { console.log("page refresh", fr.path, e && e.message); } finally { PAGE_REFRESHING.delete(K.edge); } })());
@@ -1889,7 +1893,8 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
   // Dec 14 2026: visitors who come while this page is being built with no copy anywhere wait for that one build
   // instead of each starting their own (four reloads of one page were four builds side by side in one copy)
   const inFlight = PAGE_MISS_RUN.get(K.edge);
-  if (inFlight) { try { const w = await inFlight; if (w && w.body) return serve(w.body, w.headers, "miss-shared", w.built); } catch (e) { } }
+  // Dec 14 2026: that build is another request's promise: wait for it at most PAGE_MISS_WAIT_MS, then build (src/crossreq.js)
+  if (inFlight) { const j = await joinFlight(inFlight, opt.missWaitMs || PAGE_MISS_WAIT_MS); const w = j.ok ? j.v : null; if (w && w.body) return serve(w.body, w.headers, "miss-shared", w.built); }
   const run = make(true); PAGE_MISS_RUN.set(K.edge, run);
   let m; try { m = await run; } finally { if (PAGE_MISS_RUN.get(K.edge) === run) PAGE_MISS_RUN.delete(K.edge); }
   if (m.res) return m.res;
@@ -2003,14 +2008,19 @@ var MOVES_TTL = 300000;
 // during that load got the empty map and the moved weekend pages answered Squarespace's 404 (seen on NYC, San Jose and
 // Winston-Salem). Requests now wait for a load in flight whenever the map is still empty, and a failed first load is
 // retried on the next request.
-var MOVES_P = null;
+// Dec 14 2026: the load in flight is one request's promise (src/crossreq.js): another request waits for it at most 10 s,
+// and one older than FLIGHT_MS (its request ended) is replaced
+var MOVES_P = null, MOVES_PF = null;
 async function loadMoves(env) {
   if (!env || !env.EVENTS_DB) return MOVES;
-  if (MOVES_P) return MOVES.to.size ? MOVES : MOVES_P;
-  if (Date.now() - MOVES.at < MOVES_TTL) return MOVES;
+  if (MOVES_P && flightLive(MOVES_PF)) {
+    if (MOVES.to.size) return MOVES;
+    const j = await joinFlight(MOVES_P, 10e3); if (j.ok) return j.v;
+  } else if (Date.now() - MOVES.at < MOVES_TTL) return MOVES;
   MOVES.at = Date.now();
-  MOVES_P = loadMoves1(env).finally(() => { MOVES_P = null; });
-  return MOVES_P;
+  const f = MOVES_PF = { at: Date.now() };
+  const p = MOVES_P = loadMoves1(env).finally(() => { if (MOVES_PF === f) { MOVES_P = null; MOVES_PF = null; } });
+  return p;
 }
 __name(loadMoves, "loadMoves");
 async function loadMoves1(env) {
@@ -2606,8 +2616,9 @@ function textSig(t) {
   return t.length + ":" + (h >>> 0).toString(36);
 }
 __name(textSig, "textSig");
-function refresh(ctx) {
-  if (state.refreshing) return state.refreshing;
+function refresh(ctx, force) {
+  if (state.refreshing && !force && flightLive(state.rf)) return state.refreshing;   // Dec 14 2026: an older one belongs to a request that ended (src/crossreq.js)
+  const rf = state.rf = { at: Date.now() };
   state.refreshing = (async () => {
     try {
       const got = await loadText();
@@ -2626,7 +2637,7 @@ function refresh(ctx) {
     } catch (e) {
     } finally {
       state.at = Date.now();
-      state.refreshing = null;
+      if (state.rf === rf) { state.refreshing = null; state.rf = null; }
     }
   })();
   return state.refreshing;
@@ -2634,7 +2645,7 @@ function refresh(ctx) {
 __name(refresh, "refresh");
 async function getIndex(ctx) {
   if (!state.index) {
-    await refresh(ctx);
+    await waitFlight((f) => refresh(ctx, f));
   } else if (Date.now() - state.at > REFRESH_MS) {
     ctx.waitUntil(refresh(ctx));
   }
@@ -2647,8 +2658,9 @@ var LIVE_SOURCES = [
 ];
 var LIVE_SAVED = "https://rtt-hreflang.internal/live.json";
 var lstate = { data: null, text: null, at: 0, refreshing: null };
-function refreshLive(ctx) {
-  if (lstate.refreshing) return lstate.refreshing;
+function refreshLive(ctx, force) {
+  if (lstate.refreshing && !force && flightLive(lstate.rf)) return lstate.refreshing;   // Dec 14 2026: an older one belongs to a request that ended (src/crossreq.js)
+  const rf = lstate.rf = { at: Date.now() };
   lstate.refreshing = (async () => {
     try {
       let text = null, fresh = false;
@@ -2682,14 +2694,14 @@ function refreshLive(ctx) {
     } catch (e) {
     } finally {
       lstate.at = Date.now();
-      lstate.refreshing = null;
+      if (lstate.rf === rf) { lstate.refreshing = null; lstate.rf = null; }
     }
   })();
   return lstate.refreshing;
 }
 __name(refreshLive, "refreshLive");
 async function getLive(ctx, env) {
-  if (!lstate.data) await refreshLive(ctx);
+  if (!lstate.data) await waitFlight((f) => refreshLive(ctx, f));
   else if (Date.now() - lstate.at > REFRESH_MS) ctx.waitUntil(refreshLive(ctx));
   return withDbTotals(lstate.data, await getDbCounts(ctx, env));
 }
@@ -2742,8 +2754,9 @@ async function computeDbCounts(db) {
   return events > 0 ? { events, free, countries, subs, pages, key: `${events}/${free}/${Object.keys(pages).length}` } : null;
 }
 __name(computeDbCounts, "computeDbCounts");
-function refreshDbCounts(env) {
-  if (dstate.refreshing) return dstate.refreshing;
+function refreshDbCounts(env, force) {
+  if (dstate.refreshing && !force && flightLive(dstate.rf)) return dstate.refreshing;   // Dec 14 2026: an older one belongs to a request that ended (src/crossreq.js)
+  const rf = dstate.rf = { at: Date.now() };
   dstate.refreshing = (async () => {
     const db = env.EVENTS_DB, now = Date.now();
     try {
@@ -2766,7 +2779,7 @@ function refreshDbCounts(env) {
       console.log("db counts", e && e.message);
     } finally {
       dstate.at = Date.now();
-      dstate.refreshing = null;
+      if (dstate.rf === rf) { dstate.refreshing = null; dstate.rf = null; }
     }
   })();
   return dstate.refreshing;
@@ -2774,7 +2787,7 @@ function refreshDbCounts(env) {
 __name(refreshDbCounts, "refreshDbCounts");
 async function getDbCounts(ctx, env) {
   if (!env || !env.EVENTS_DB) return null;
-  if (!dstate.data) await refreshDbCounts(env);
+  if (!dstate.data) await waitFlight((f) => refreshDbCounts(env, f));
   else if (Date.now() - dstate.at > REFRESH_MS) ctx.waitUntil(refreshDbCounts(env));
   return dstate.data;
 }
@@ -2824,8 +2837,9 @@ var SV_SOURCES = [
 ];
 var SV_SAVED = "https://rtt-hreflang.internal/live_services.json";
 var sstate = { data: null, text: null, at: 0, refreshing: null };
-function refreshServices(ctx) {
-  if (sstate.refreshing) return sstate.refreshing;
+function refreshServices(ctx, force) {
+  if (sstate.refreshing && !force && flightLive(sstate.rf)) return sstate.refreshing;   // Dec 14 2026: an older one belongs to a request that ended (src/crossreq.js)
+  const rf = sstate.rf = { at: Date.now() };
   sstate.refreshing = (async () => {
     try {
       let text = null, fresh = false;
@@ -2859,14 +2873,14 @@ function refreshServices(ctx) {
     } catch (e) {
     } finally {
       sstate.at = Date.now();
-      sstate.refreshing = null;
+      if (sstate.rf === rf) { sstate.refreshing = null; sstate.rf = null; }
     }
   })();
   return sstate.refreshing;
 }
 __name(refreshServices, "refreshServices");
 async function getServices(ctx) {
-  if (!sstate.data) await refreshServices(ctx);
+  if (!sstate.data) await waitFlight((f) => refreshServices(ctx, f));
   else if (Date.now() - sstate.at > REFRESH_MS) ctx.waitUntil(refreshServices(ctx));
   return sstate.data;
 }
@@ -5240,7 +5254,7 @@ var WK_POOL_N = new Map();
    few pages are in memory; one count per state guide runs at a time per isolate (WK_POOL_RUN); and the count's cache key
    no longer carries BUILD (it is numbers, the same for any build), with the last good count kept 12 hours
    (pool-counts-last) and used while a new one is worked out, so a deploy never puts a visitor behind 19 heals. */
-var WK_POOL_PAR = 2, WK_POOL_RUN = new Map();
+var WK_POOL_PAR = 2, WK_POOL_RUN = new Map(), WK_POOL_RUN_MS = 60e3, WK_POOL_JOIN_MS = 20e3;
 function wkPoolCards(h) {
   // the cards wkPoolMerge would take from this page (before the past events, with an id and a calendar), and nothing
   // else of it: a few hundred KB at most instead of the whole page
@@ -5288,11 +5302,12 @@ async function wkPoolOthers(pool, request, ctx, env, opt) {
     await Promise.all(pool.slice(i, i + WK_POOL_PAR).map((b, j) => wkPoolOne(b, request, ctx, env, day, gen, stale, bg)
       .then((c) => { out[i + j] = c || ""; }).catch(() => { out[i + j] = ""; })));
   }
-  const due = (stale || []).filter((b) => !WK_POOL_BG.has(b));
+  // Dec 14 2026: a mark older than FLIGHT_MS belongs to a request that ended before its finally ran (src/crossreq.js)
+  const due = (stale || []).filter((b) => !flightLive(WK_POOL_BG.get(b)));
   if (due.length) {
     const p = (async () => { for (const b of due) { try { await wkPoolOne(b, request, ctx, env, day, gen, null, true); } catch (e) { console.log("pool refresh", b, e && e.message); } } })()
       .finally(() => { for (const b of due) if (WK_POOL_BG.get(b) === p) WK_POOL_BG.delete(b); });
-    for (const b of due) WK_POOL_BG.set(b, p);
+    p.at = Date.now(); for (const b of due) WK_POOL_BG.set(b, p);
     try { ctx.waitUntil(p); } catch (e) { }
   }
   return out;
@@ -5347,9 +5362,14 @@ async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
      being built: the Worker runs one thing at a time, so the 19 heals it started in the middle of the build held the
      reader of the stale page for about 10 s (California, measured) as if there were no count at all. Its builds are
      background builds (HEAL_BG), behind any visitor's. */
+  /* Dec 14 2026 (src/crossreq.js): a count in WK_POOL_RUN is one request's promise. One older than WK_POOL_RUN_MS belongs
+     to a request that ended before its finally ran and is replaced; a reader with no count waits for another request's
+     count at most WK_POOL_JOIN_MS, then counts itself; each count clears only its own entry. */
+  const runLive = () => flightLive(WK_POOL_RUN.get(path), WK_POOL_RUN_MS);
+  const clear = (p) => { if (WK_POOL_RUN.get(path) === p) WK_POOL_RUN.delete(path); };
   const later = () => {
-    if (WK_POOL_RUN.has(path)) return;
-    let go; const p = new Promise((r) => { go = r; }).then(() => run(true)).catch((e) => console.log("pool counts", e && e.message)).finally(() => WK_POOL_RUN.delete(path)); WK_POOL_RUN.set(path, p);
+    if (runLive()) return;
+    let go; const p = new Promise((r) => { go = r; }).then(() => run(true)).catch((e) => console.log("pool counts", e && e.message)).finally(() => clear(p)); p.at = Date.now(); WK_POOL_RUN.set(path, p);
     afterPage(ctx, () => { go(); return p; });
   };
   // the last good count in this data center, while a new one is worked out in the background
@@ -5367,8 +5387,8 @@ async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
     later();
     return;
   }
-  if (WK_POOL_RUN.has(path)) { try { await WK_POOL_RUN.get(path); } catch (e) { } return; }
-  const p = run().catch((e) => console.log("pool counts", e && e.message)).finally(() => WK_POOL_RUN.delete(path)); WK_POOL_RUN.set(path, p);
+  if (runLive()) { const j = await joinFlight(WK_POOL_RUN.get(path), WK_POOL_JOIN_MS); if (j.ok) return; }
+  const p = run().catch((e) => console.log("pool counts", e && e.message)).finally(() => clear(p)); p.at = Date.now(); WK_POOL_RUN.set(path, p);
   await p;
 }
 async function wkPoolHtml(html, pool, request, ctx, env, top, opt) {
@@ -5396,7 +5416,7 @@ __name(wkPoolLinks, "wkPoolLinks");
    of the day (wk-last, no BUILD, 6 hours) is served at once while a new one is built in the background, one build per
    page at a time in each copy of the Worker (WK_BUILD). Only a page never built today is built while the visitor waits. */
 var WK_LAST_KV_AT = new Map(), WK_LAST_KV_MS = 6e5;
-var WK_BUILD = new Map();
+var WK_BUILD = new Map(), WK_BUILD_JOIN_MS = 20e3;
 function wkLastKv(path, day = refToday()) { return `wk-last:${day}:${path}`; }
 __name(wkLastKv, "wkLastKv");
 async function serveWeekend(base, path, request, ctx, env) {
@@ -5405,18 +5425,24 @@ async function serveWeekend(base, path, request, ctx, env) {
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: H("hit") }); } catch (e) { }
   const last = `https://rtt-heal.internal/wk-last${path}?d=${refToday()}`;
   // bg (Dec 14 2026): rebuilt behind the last good copy, so its builds wait behind visitors' builds (HEAL_BG)
-  const build = (bg) => { if (WK_BUILD.has(path)) return WK_BUILD.get(path);
-    const p = buildWeekend(base, path, request, ctx, env, key, last, bg).finally(() => WK_BUILD.delete(path)); WK_BUILD.set(path, p); return p; };
+  /* Dec 14 2026 (src/crossreq.js): a build in WK_BUILD is one request's promise. One older than FLIGHT_MS belongs to a
+     request that ended before its finally ran (it used to answer every later visitor of this page with an error) and is
+     replaced; a visitor waits for another request's build at most WK_BUILD_JOIN_MS, then builds; each build clears only
+     its own entry. */
+  const build = (bg, force) => { if (!force && WK_BUILD.has(path) && flightLive(WK_BUILD.get(path))) return WK_BUILD.get(path);
+    const p = buildWeekend(base, path, request, ctx, env, key, last, bg).finally(() => { if (WK_BUILD.get(path) === p) WK_BUILD.delete(path); }); p.at = Date.now(); p.mine = request; WK_BUILD.set(path, p); return p; };
   let old = null; try { old = await caches.default.match(last); } catch (e) { old = null; }
   // Dec 14 2026: a data center with no copy of its own takes today's last good copy from KV (every data center shares it,
   // and it outlives deploys), so only a page built nowhere today waits for a build
   if (!old) { const kv = env && env.RTT_ASSETS; if (kv) { try { const t = await kv.get(wkLastKv(path)); if (t) { old = new Response(t);
     ctx.waitUntil(caches.default.put(last, new Response(t, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=21600" } })).catch(() => { })); } } catch (e) { old = null; } } }
   if (old) {
-    try { ctx.waitUntil(build(true).catch((e) => console.log("weekend rebuild", e && e.message))); } catch (e) { }
+    try { const b = build(true); if (b.mine === request) ctx.waitUntil(b.catch((e) => console.log("weekend rebuild", e && e.message))); } catch (e) { }
     return new Response(head ? null : old.body, { headers: H("stale") });
   }
-  const r = await build();
+  let r; const b = build();
+  if (b.mine === request) r = await b;
+  else { const j = await joinFlight(b, WK_BUILD_JOIN_MS); r = j.ok ? j.v : await build(false, true); }
   if (r instanceof Response) return new Response(r.status === 404 ? "Not found" : null, { status: r.status, headers: r.headers });   // a fresh one: the build may be shared by several visitors
   return new Response(head ? null : r.page, { headers: { ...H(r.status), "x-rtt-wx": r.wx ? "1" : "0" } });
 }
@@ -11149,7 +11175,21 @@ var HEAL_SRC_PUT = new Map();
    full 15 s before going ahead anyway. Now a build someone is waiting for (HEAL_FG) goes before every background one
    (HEAL_BG: sharedPage's rebuilds and the cron's warm-up), waits at most HEAL_WAIT_FG_MS, and a visitor who asks for a
    page whose background rebuild is still queued moves that build to the front. Still at most 2 builds at once. */
-var HEAL_RUN = new Map(), HEAL_SLOTS = 2, HEAL_BUSY = 0, HEAL_QUEUE = [], HEAL_WAIT_MS = 15e3, HEAL_WAIT_FG_MS = 4e3;
+var HEAL_RUN = new Map(), HEAL_SLOTS = 2, HEAL_QUEUE = [], HEAL_WAIT_MS = 15e3, HEAL_WAIT_FG_MS = 4e3;
+/* Dec 14 2026 (cross-request promises, src/crossreq.js): the slots are shared by every request in the copy of the
+   Worker. A build whose request ended before its finally ran (out of time, cancelled) used to keep its slot for good
+   (HEAL_BUSY never went back down), and a waiter whose request ended stayed first in the queue, so the slot handed to it
+   was never used. Now a slot is held by a dated mark (HEAL_HOLD) that counts for HEAL_HOLD_MS at most, and a waiter
+   past its own time limit leaves the queue when the next slot is handed out (it went ahead on its timer, or its
+   request is gone). A waiter woken by another request runs in its own request (the runtime schedules it there), and
+   its own timer still lets it go ahead if the wake-up never reaches it. Builds that join one already running
+   (HEAL_RUN) wait for it at most HEAL_JOIN_MS, then build. */
+var HEAL_HOLD = new Set(), HEAL_HOLD_MS = 60e3, HEAL_JOIN_MS = 12e3, HEAL_JOIN_BG_MS = 20e3;
+function healBusy(now = Date.now()) {
+  for (const h of HEAL_HOLD) if (now - h.at >= HEAL_HOLD_MS) HEAL_HOLD.delete(h);
+  return HEAL_HOLD.size;
+}
+__name(healBusy, "healBusy");
 var HEAL_BG = new WeakSet();
 function healBg(request) {
   try { return !!request && (HEAL_BG.has(request) || /^rtt-warm\//.test(request.headers.get("user-agent") || "")); } catch (e) { return false; }
@@ -11157,14 +11197,17 @@ function healBg(request) {
 __name(healBg, "healBg");
 // tk: { bg } for this build; a waiting build is woken by tk.go, and gives up waiting after its own time limit
 async function healSlot(fn, tk = {}) {
-  if (HEAL_BUSY >= HEAL_SLOTS) await new Promise((r) => {
+  if (healBusy() >= HEAL_SLOTS) await new Promise((r) => {
     tk.go = () => { clearTimeout(tk.t); tk.go = null; const i = HEAL_QUEUE.indexOf(tk); if (i >= 0) HEAL_QUEUE.splice(i, 1); r(); };
-    tk.t = setTimeout(tk.go, tk.bg ? HEAL_WAIT_MS : HEAL_WAIT_FG_MS); HEAL_QUEUE.push(tk);
+    const ms = tk.bg ? HEAL_WAIT_MS : HEAL_WAIT_FG_MS;
+    tk.until = Date.now() + ms; tk.t = setTimeout(tk.go, ms); HEAL_QUEUE.push(tk);
   });
-  HEAL_BUSY++;
-  try { return await fn(); } finally { HEAL_BUSY--; healNext(); }
+  const hold = { at: Date.now() }; HEAL_HOLD.add(hold);
+  try { return await fn(); } finally { HEAL_HOLD.delete(hold); healNext(); }
 }
 function healNext() {
+  const now = Date.now();
+  for (let k = HEAL_QUEUE.length - 1; k >= 0; k--) if (HEAL_QUEUE[k].until && HEAL_QUEUE[k].until <= now) HEAL_QUEUE.splice(k, 1);
   if (!HEAL_QUEUE.length) return;
   const i = HEAL_QUEUE.findIndex((w) => !w.bg), w = HEAL_QUEUE[i < 0 ? 0 : i];
   if (w.go) w.go(); else HEAL_QUEUE.splice(HEAL_QUEUE.indexOf(w), 1);
@@ -11174,14 +11217,14 @@ __name(healNext, "healNext");
 function healFg(tk) {
   if (!tk || !tk.bg) return;
   tk.bg = false;
-  if (tk.go) { clearTimeout(tk.t); tk.t = setTimeout(tk.go, HEAL_WAIT_FG_MS); }
+  if (tk.go) { clearTimeout(tk.t); tk.until = Date.now() + HEAL_WAIT_FG_MS; tk.t = setTimeout(tk.go, HEAL_WAIT_FG_MS); }
 }
 __name(healFg, "healFg");
 __name(healSlot, "healSlot");
 async function healed(request, path, kind, live, ctx, env) {
   const k = `${kind} ${path} ${refToday()} ${live && live.generated || ""}`;
   const run = HEAL_RUN.get(k), bg = healBg(request);
-  if (run) { if (!bg) healFg(run.tk); try { const r = await run; if (r && r.html) return r; } catch (e) { } }
+  if (run) { if (!bg) healFg(run.tk); const j = await joinFlight(run, bg ? HEAL_JOIN_BG_MS : HEAL_JOIN_MS); const r = j.ok ? j.v : null; if (r && r.html) return r; }
   const tk = { bg }, p = healed0(request, path, kind, live, ctx, env, false, tk);
   p.tk = tk; HEAL_RUN.set(k, p);
   try { return await p; } finally { if (HEAL_RUN.get(k) === p) HEAL_RUN.delete(k); }
@@ -12940,8 +12983,8 @@ async function serveSitemap(path, request, ctx, env) {
   const head = request.method === "HEAD";
   const headers = { "content-type": "application/xml; charset=utf-8", "cache-control": "no-cache" };
   const fix = await loadSitemapFix(ctx);
-  if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
-  if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
+  if (!evg.flag) { try { await waitFlight((f) => evgRefresh(env, f)); } catch (e) { } }
+  if (!lstate.data) { try { await waitFlight((f) => refreshLive(ctx, f)); } catch (e) { } }
   if (path === MD_WK_SITEMAP) return new Response(head ? null : mdTodaySitemap(refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)), { headers: { ...headers, "x-rtt-sitemap": `today pages ${MD_PAGES.size}` } });
   if (path === NEW_PAGES_SITEMAP) {
     const r = newPagesSitemap(fix, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3));
@@ -13051,8 +13094,8 @@ async function handle(request, ctx, env) {
   if (!index) return originFetch(request);
   if (path === SITEMAP_PATH) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
-    if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
-    if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
+    if (!evg.flag) { try { await waitFlight((f) => evgRefresh(env, f)); } catch (e) { } }
+    if (!lstate.data) { try { await waitFlight((f) => refreshLive(ctx, f)); } catch (e) { } }
     let hx = index.sitemap; try { hx = evMoveLinks(hx); hx = dropEveFromSitemap(dropHeldFromSitemap(hx, null)); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
     return new Response(method === "HEAD" ? null : hx, {
       headers: {
@@ -13317,8 +13360,9 @@ var EVG_SOURCES = [
 var EVG_FLAG_KEY = "https://rtt-hreflang.internal/evg-flagship-links.json";
 var EVG_PATH = /^\/christmas-events\/([a-z0-9-]+)\/?$/;
 var evg = { counted: null, listed: null, today: "", flag: null, at: 0, refreshing: null };
-function evgRefresh(env) {
-  if (evg.refreshing) return evg.refreshing;
+function evgRefresh(env, force) {
+  if (evg.refreshing && !force && flightLive(evg.rf)) return evg.refreshing;   // Dec 14 2026: an older one belongs to a request that ended (src/crossreq.js)
+  const rf = evg.rf = { at: Date.now() };
   evg.refreshing = (async () => {
     try {
       for (const src of EVG_SOURCES) {
@@ -13366,7 +13410,7 @@ function evgRefresh(env) {
       }
       if (flag) evg.flag = flag;
     } catch (e) { console.log("evg", e && e.message); }
-    finally { evg.at = Date.now(); evg.refreshing = null; }
+    finally { evg.at = Date.now(); if (evg.rf === rf) { evg.refreshing = null; evg.rf = null; } }
   })();
   return evg.refreshing;
 }
@@ -13394,7 +13438,7 @@ async function netData(ctx, env) {
     trains: T && T.uniq ? T.uniq.length : 0, trainStates: T && T.byState ? T.byState.size : 0, churches: Number(S.churches) || 0, eveCities: Number(S.cities) || 0,
     guides: EXT_PAGES.size, list: [] };
   // the weekend list needs the flagship guides' links (pages Google may index): wait for them a moment the first time
-  if (!evg.flag) { try { await Promise.race([evgRefresh(env), new Promise((r) => setTimeout(r, 2500))]); } catch (e) { } }
+  if (!evg.flag) { try { await joinFlight(evgRefresh(env), 2500); } catch (e) { } }
   if (env && env.EVENTS_DB) {
     try {
       const rows = ((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(wk[0], wk[wk.length - 1]).all()).results) || [];
@@ -14067,3 +14111,4 @@ export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge,
 export { siteDietOnly };
 export { RTT_REDIRECTS, RTT_REDIRECT_KEYS, redirectTargets, flagshipWarm, wkPoolCountsLoad, wkPoolOthers, wkPoolCardsKey, wkPoolKvKey, wkPoolPrevDay };   // Dec 13 2026: state guide build speed (stateperf.test.mjs)
 export { healed, afterPage, afterPageOpen, afterPageRun };   // Dec 14 2026: state guide recount after the page, as a background build (staterecount.test.mjs)
+export { HEAL_HOLD, HEAL_QUEUE, healBusy };   // Dec 14 2026: promises shared between requests (crossreq.test.mjs)
