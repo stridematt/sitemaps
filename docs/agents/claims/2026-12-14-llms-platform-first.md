@@ -5,4 +5,4 @@
 - Scope: the opening of llms.txt and llms-full.txt (summary and intro paragraphs only)
 - Files I will change: tools/llms/template.md
 - Files I will regenerate: none (the hreflang workflow rebuilds llms.txt and llms-full.txt from the template)
-- Status: working
+- Status: PR open
