@@ -37,6 +37,15 @@ and events in those cities show up first to drive the page view"; before that pa
 
 Enter (with nothing picked) opens the first guide or event, never a booking row.
 
+**Near me button (Dec 14 2026).** Matt: "in the search bar can we add a near me feature and they click it and it auto
+populates results". A "Near me" pill sits in the search bar, beside the box (icon only under 380 px wide). One tap
+(`nearMe()`) fills the list at once from the visitor's approximate location (Cloudflare's, `near=1`), then asks the
+browser for the precise location and runs again with `lat`/`lng` when it is given; the precise-location row goes away
+once it is known, and a second tap uses it without asking again. Words already typed stay ("santa" then Near me is
+Santa near me). The pill shows pressed while the list is near the visitor (`aria-pressed`), pulses while the location
+is being asked for (`aria-busy`), and typing turns it off. GA4: `site_search_near_me` (`search_term`, `precise`), then
+`site_search_locate` with `from: near_me`.
+
 Partner rows are marked "Partner" and `rel="sponsored nofollow noopener"`. Since Dec 9 2026 (Matt: "for all
 fareharbor links in search change to open in new tab v.s. use lightframe", "track and search fareharbor paid") a partner
 row opens FareHarbor **in a new tab** through the counted link `/__rtt/book/<offer>?from=site_search` (with FareHarbor's
@@ -70,7 +79,7 @@ carry `data-ke-skip` and `data-no-rbo` so the email gate and the Boarding pass p
 
 **GA4 events.** `site_search_open`, `search` (key event since Dec 7: `search_term`, `source: site_search`, `results`),
 `site_search_select` (type, position, link_url), `site_search_no_results`, `site_search_filter`, `site_search_quick`,
-`site_search_locate`, `site_search_request_open`, `live_header_click` (Christmas Live row), and since Dec 9
+`site_search_locate`, `site_search_near_me` (the bar's Near me button, since Dec 14), `site_search_request_open`, `live_header_click` (Christmas Live row), and since Dec 9
 **`fareharbor_paid_click`** on every FareHarbor partner row (`from: site_search`, `offer_id`, `item_name`, `partner`,
 `search_term`, `list_position`, `value`/`currency` when the price is known, `link_url`), the same key event every other
 FareHarbor link on the site sends. `site_search_book_sheet` and `site_search_book_new_tab` stopped on Dec 9. `search` is sent **once per query** when the results have settled (1.4 s,
