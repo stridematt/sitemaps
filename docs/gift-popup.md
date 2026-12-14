@@ -77,10 +77,16 @@ Every link carries `tag=rallytakesthe-20`, opens in a new tab, and is `rel="spon
 - It waits while something else is open (an email gate, the ad-free offer, a Squarespace pop-up or cart, any dialog),
   while the visitor is typing in a field, and while the browser tab is in the background.
 - Never a third time by itself; the corner tab is there instead. A click through to Amazon ends it for that browser.
-- Never on cart, checkout, account, shop or ad-free pages, in kids mode, or on pages in other languages.
+- **Every language** (Matt, Dec 13: "i also want it shown on all pages and all languages (you dont need to translate it)
+  outside of christmas trains"). The card is in English everywhere and marked `lang="en"`. Pages in other languages
+  still have the older email pop-up (v8, Squarespace footer): the gift card waits while that is open, and if it opens
+  while the gift card is up, the gift card steps aside into the corner tab.
+- Never on cart, checkout, account, shop or ad-free pages (buying and account pages), or in kids mode. Pages
+  Squarespace serves without the Worker (its own 404 page) do not get it either.
 - Never on the Christmas train pages (Matt, Dec 13: "dont show pop up on christmas trains pages"): `/christmas-train-rides`
   and everything under it (rides, states, metros, weekend pages), `/blog/christmas-train-ride-*`,
-  `/christmas-trains-europe` and `/santa-trains-uk` and their pages. No card and no corner tab there; the tab returns on
+  `/christmas-trains-europe` and `/santa-trains-uk` and their pages, and the train pages in other languages
+  (`/weihnachtszuege`, `/adventzuege`, `/trains-de-noel`, `/treni-di-natale`). No card and no corner tab there; the tab returns on
   the next page that is not a train page. `GIFTPOP_TRAINS` in `worker/src/giftpop/index.js` (the same test is in
   `giftpop.js`). Train museum guides keep it.
 - It retires itself on Dec 26 2026 (`showEnds`).

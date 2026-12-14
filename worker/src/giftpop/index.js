@@ -12,7 +12,7 @@
      (3 days, 10 days, then for good). A click through to Amazon ends it for that browser.
    - It opens by itself twice a visit at most: once the visitor has settled in (8 seconds and some scrolling, or 15
      seconds), and once more when they are engaged (a later page, or 45 seconds on and half way down, or exit intent).
-   - English pages only; not on cart, checkout, account, shop, ad-free or in kids mode; it waits for other dialogs
+   - Every language (in English, since Dec 13); not on Christmas train pages, cart, checkout, account, shop, ad-free or in kids mode; it waits for other dialogs
      and for typing; from Dec 22 it leads with Kindle; it retires itself on Dec 26. GA4 giftpop_* events, no pixels.
    Off switch: GIFTPOP_ON below. Full write-up: docs/gift-popup.md. Tests: test/giftpop.test.mjs. */
 import { GIFTPOP_JS } from "./giftpop-assets.js";
@@ -29,7 +29,8 @@ const SKIP = /^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt|s
 // Dec 13 2026 (Matt: "dont show pop up on christmas trains pages"): the train finder, every ride, state and metro page
 // under it, the old state posts, and the Europe and UK train hubs. Not the card, and not the corner tab. The same test
 // is in giftpop.js for pages cached with the loader. Train museum guides are not train ride pages and keep it.
-export const GIFTPOP_TRAINS = /^\/(christmas-train-rides|christmas-trains-europe|santa-trains[a-z-]*)(\/|$)|^\/blog\/christmas-train-ride/;
+// and the train pages in other languages (Dec 13 2026, when the card went onto every language).
+export const GIFTPOP_TRAINS = /^\/(christmas-train-rides|christmas-trains-europe|santa-trains[a-z-]*|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale)(\/|$)|^\/blog\/christmas-train-ride/;
 export function giftpopInject(html, path) {
   if (!GIFTPOP_ON || !html || html.includes('id="rtt-giftpop0"')) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";

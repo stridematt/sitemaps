@@ -33,7 +33,8 @@ const TAG = "tag=rallytakesthe-20";
     assert.equal(giftpopInject(page, p), page, "no loader on " + p);
     assert.ok(!siteDiet(page, p).includes('id="rtt-giftpop0"'), "nor through siteDiet: " + p);
   }
-  for (const p of ["/train-museums", "/christmas-events/trainsville-tx", "/dogs-on-trains", "/blog/christmas-lights-ohio"]) assert.ok(giftpopInject(page, p).includes(GIFTPOP_LOADER), "still on " + p);
+  for (const p of ["/weihnachtszuege", "/weihnachtszuege/bayern", "/trains-de-noel", "/treni-di-natale/lombardia", "/adventzuege"]) assert.equal(giftpopInject(page, p), page, "no loader on " + p);
+  for (const p of ["/weihnachtsmaerkte", "/messes-de-noel", "/merry-christmas-in-different-languages/japanese", "/christmas-events/trainsville-tx", "/dogs-on-trains", "/blog/christmas-lights-ohio"]) assert.ok(giftpopInject(page, p).includes(GIFTPOP_LOADER), "still on " + p);
   const r = giftpopAsset(GIFTPOP_JS_PATH, "GET");
   assert.equal(await r.text(), GIFTPOP_JS);
   assert.match(r.headers.get("cache-control"), /immutable/);
@@ -173,8 +174,13 @@ function browser(path, opt = {}) {
   await quiet("/christmas-train-rides/colorado/georgetown-loop-santa", { ss: { "rgp-tab": "1", "rgp-shows": "1" } }, "a ride page, even with the tab tucked away earlier");
   await quiet("/blog/christmas-train-ride-texas", {}, "old state post");
   await quiet("/ad-free", {}, "ad-free");
-  await quiet("/weihnachtszuege", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }, "other languages");
-  await quiet("/x?lang=fr", {}, "?lang=fr");
+  await quiet("/weihnachtszuege", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }, "German train pages");
+  await quiet("/trains-de-noel/alsace", {}, "French train pages");
+  await quiet("/treni-di-natale", {}, "Italian train pages");
+  // every other language gets it, in English
+  { const de = browser("/weihnachtsmaerkte-deutschland", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }); await de.go(11);
+    assert.ok(de.card() && de.d.getElementById("rgp").getAttribute("lang") === "en" && /Order Rally Takes the Train today/.test(de.card().textContent), "German page: the card, in English, marked lang=en");
+    const fr = browser("/x?lang=fr", {}); await fr.go(11); assert.ok(fr.card(), "?lang=fr too"); }
   await quiet("/", { html: '<html lang="en-US" class="rtt-kids-mode"><head></head><body></body></html>' }, "kids mode");
   await quiet("/", { at: Date.parse("2026-12-26T12:00:00") }, "after Christmas");
   // something else open, or they are typing: it waits
@@ -189,6 +195,10 @@ function browser(path, opt = {}) {
   await bl.go(20); assert.ok(!bl.card(), "waits while the bell's card is open");
   bl.d.querySelector(".rtb").classList.remove("open"); await bl.go(9); assert.ok(bl.card(), "opens once the bell's card has been closed a while");
   assert.ok(bl.d.getElementById("rgp").hasAttribute("data-rtl-hold"), "and tells the bell to hold its card");
+  // the older email pop-up (other languages) opens while ours is up: ours steps aside into the corner
+  { const v8 = bl.d.createElement("div"); v8.id = "rxp"; v8.className = "on"; v8.setAttribute("aria-modal", "true"); bl.d.body.appendChild(v8); await bl.go(3);
+    assert.ok(!bl.card() && bl.tab() && bl.ev("minimize").pop().method === "yield", "yields to another pop-up"); v8.remove();
+    bl.tab().querySelector(".rgp-mo").click(); await wait(200); assert.ok(bl.card()); }
   bl.card().querySelector(".rgp-x").click(); await wait(110);
   assert.ok(bl.d.getElementById("rgp").hasAttribute("data-rtl-hold"), "still holding just after it is tucked away");
   // the slim strip the bell opens by itself on a first visit stays until closed: ours does not wait for that

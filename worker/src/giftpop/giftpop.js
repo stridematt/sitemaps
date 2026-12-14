@@ -41,13 +41,9 @@
   var now = Date.now(), path = location.pathname.replace(/\/+$/, '') || '/';
   if (/^\/(cart|checkout|commerce|account|config|s|shop|ad-free)(\/|$)/.test(path) || now > Date.parse(CFG.showEnds)) return;
   // not on the Christmas train pages (Matt, Dec 13 2026): the same test as GIFTPOP_TRAINS in index.js
-  if (/^\/(christmas-train-rides|christmas-trains-europe|santa-trains[a-z-]*)(\/|$)|^\/blog\/christmas-train-ride/.test(path)) return;
-  function lang() {
-    var q = (location.search.match(/[?&]lang=([a-z-]+)/i) || [])[1]; if (q) return q;
-    var t = D.querySelector('#page div[lang], main div[lang], article div[lang], section[lang], [data-ke-lang]');
-    return (t && (t.getAttribute('lang') || t.getAttribute('data-ke-lang'))) || E.getAttribute('lang') || 'en';
-  }
-  if (!/^en\b/i.test(lang())) return;              // the book links are the English edition
+  if (/^\/(christmas-train-rides|christmas-trains-europe|santa-trains[a-z-]*|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale)(\/|$)|^\/blog\/christmas-train-ride/.test(path)) return;
+  // Dec 13 2026 (Matt: "i also want it shown on all pages and all languages (you dont need to translate it) outside of
+  // christmas trains"): every language gets the card, in English. The card says lang="en" so screen readers read it right.
   W.__rgp1 = 1;
   if (E.classList.contains('rtt-kids-mode')) return;
 
@@ -527,7 +523,9 @@
 
   // when to open it by itself: once a second, look at how the visit is going
   function tick() {
-    if (done || open || shows >= 2) return;
+    // other languages still have the older email pop-up: if it (or anything else) opens while ours is up, ours steps aside
+    if (open) { if (Date.now() - shownAt > 1500 && busy()) hide('yield'); return; }
+    if (done || shows >= 2) return;
     if (D.hidden || busy()) { busyAt = Date.now(); return; }
     if (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000) return;
     var on = (Date.now() - t0) / 1000, sc = scrolled();
