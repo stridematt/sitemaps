@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T05:47Z",
+ "generated": "2026-12-14T09:24Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -2253,6 +2253,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
    "sched_checked": "2026-12-14",
    "departures": 56,
+   "sold_dates": [],
    "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
    "status_checked": "2026-12-14",
@@ -2490,8 +2491,7 @@
      "stroller_no",
      "No strollers on board"
     ]
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -7605,8 +7605,8 @@
   },
   {
    "about": [
-    "The Sacramento Valley Live Steamers run ride-on scale trains on their own track at the back of Hagan Community Park, behind the petting barn. Each December the club runs its Santa Train; in 2026 it ran on two weekends, December 5 and 6 and December 12 and 13, from 10:30 am to 2:30 pm.",
-    "Before that, the club set up a portable track at the Rancho Cordova Christmas tree lighting on Sunday, November 29, 2026, with a train to ride from 4:00 to 7:00 pm. Both are small, easy outings for toddlers who are not ready for a long evening train."
+    "The Sacramento Valley Live Steamers run ride-on scale trains on their own track at the back of Hagan Community Park, behind the petting barn. Each December the club runs its Santa Train on two weekends, December 5 and 6 and December 12 and 13, from 10:30 am to 2:30 pm.",
+    "Before that, the club sets up a portable track at the Rancho Cordova Christmas tree lighting on Sunday, November 29, with a train to ride from 4:00 to 7:00 pm. Both are small, easy outings for toddlers who are not ready for a long evening train."
    ],
    "id": "ca-ranchocordova",
    "anchor": "ride-ranchocordova",
@@ -7620,7 +7620,7 @@
    "railroad": "Sacramento Valley Live Steamers Railroad Museum",
    "railroad_url": "https://www.svlsrm.org/",
    "station": "The club’s track at the back of Hagan Community Park, 2197 Chase Dr, Rancho Cordova",
-   "season": "Saturdays and Sundays, December 5, 6, 12 and 13, 2026, 10:30 am to 2:30 pm (the 2026 season is over); the club also brought a train to ride to the Rancho Cordova Christmas tree lighting on Sunday, November 29, 4:00 to 7:00 pm",
+   "season": "Saturdays and Sundays, December 5, 6, 12 and 13, 2026, 10:30 am to 2:30 pm; the club also brings a train to ride to the Rancho Cordova Christmas tree lighting on Sunday, November 29, 4:00 to 7:00 pm",
    "times": [
     "10:30",
     "11:15",
@@ -7661,7 +7661,7 @@
    "few_left": false,
    "best_ages": "All ages",
    "ages": null,
-   "book": "https://fareharbor.com/embeds/book/svlsrm/items/679535/",
+   "book": "https://www.svlsrm.org/schedule.php",
    "santa": true,
    "steam": false,
    "evening": false,
@@ -25460,18 +25460,10 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-union-passenger-terminal-louisiana",
+   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
-   "museum_address": {
-    "name": "New Orleans Union Passenger Terminal",
-    "streetAddress": "1001 Loyola Avenue",
-    "addressLocality": "New Orleans",
-    "addressRegion": "LA",
-    "postalCode": "70113",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -34419,6 +34411,7 @@
      ""
     ]
    ],
+   "sold_dates": [],
    "status_note": "Ticket prices read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
    "status_checked": "2026-12-14",
@@ -34631,8 +34624,7 @@
     "Neosho",
     1,
     25
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -34685,18 +34677,10 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/st-louis-union-station-missouri",
+   "museum": "/museums/historic-salt-lake-city-union-pacific-depot-utah",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": {
-    "name": "St. Louis Union Station",
-    "streetAddress": "1820 Market Street",
-    "addressLocality": "St. Louis",
-    "addressRegion": "MO",
-    "postalCode": "63103",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -36780,6 +36764,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
    "sched_checked": "2026-12-14",
    "departures": 26,
+   "sold_dates": [],
    "status_note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
    "status_source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
    "status_checked": "2026-12-14",
@@ -36981,8 +36966,7 @@
     "Conway",
     0,
     3
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -39483,6 +39467,7 @@
      "$38.95 through December 13"
     ]
    ],
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar.",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
    "status_checked": "2026-12-14",
@@ -39670,8 +39655,7 @@
     "Vineland",
     2,
     6
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -51885,10 +51869,18 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-hope-railroad-pennsylvania",
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
+   "museum_address": {
+    "name": "New Hope Railroad",
+    "streetAddress": "32 West Bridge Street",
+    "addressLocality": "New Hope",
+    "addressRegion": "PA",
+    "postalCode": "18938",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -57092,6 +57084,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/calendar/2026/12/",
    "sched_checked": "2026-12-14",
    "departures": 52,
+   "sold_dates": [],
    "status_note": "Ticket prices and seats read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
    "status_checked": "2026-12-14",
@@ -57266,8 +57259,7 @@
     "Shippensburg",
     0,
     24
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -60148,6 +60140,26 @@
     "2026-12-20",
     "2026-12-21"
    ],
+   "sold_times": {
+    "2026-12-22": [
+     "12:30",
+     "13:30",
+     "15:30",
+     "16:30",
+     "17:30",
+     "18:30",
+     "19:30",
+     "20:30"
+    ],
+    "2026-12-23": [
+     "15:30",
+     "16:30",
+     "17:30",
+     "18:30",
+     "19:30",
+     "20:30"
+    ]
+   },
    "tiers": [
     [
      "Traditional Day (ages 1+)",
@@ -60465,27 +60477,7 @@
     "Chattanooga",
     8,
     0
-   ],
-   "sold_times": {
-    "2026-12-22": [
-     "12:30",
-     "13:30",
-     "15:30",
-     "16:30",
-     "17:30",
-     "18:30",
-     "19:30",
-     "20:30"
-    ],
-    "2026-12-23": [
-     "15:30",
-     "16:30",
-     "17:30",
-     "18:30",
-     "19:30",
-     "20:30"
-    ]
-   }
+   ]
   },
   {
    "about": [
@@ -61381,6 +61373,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
    "sched_checked": "2026-12-14",
    "departures": 29,
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
    "status_checked": "2026-12-14",
@@ -61615,8 +61608,7 @@
      "lead": "An hour-long Santa train from Delano Depot through the Hiwassee River Gorge."
     }
    },
-   "notes": [],
-   "sold_dates": []
+   "notes": []
   },
   {
    "about": [
@@ -92706,7 +92698,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/new-orleans-union-passenger-terminal-louisiana",
+     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
      "New Orleans City Park"
     ]
    ],
@@ -93283,6 +93275,10 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/historic-salt-lake-city-union-pacific-depot-utah",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -94274,6 +94270,10 @@
      "Strasburg Rail Road"
     ],
     [
+     "/museums/new-hope-railroad-pennsylvania",
+     "New Hope Railroad"
+    ],
+    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -94304,10 +94304,6 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
-    ],
-    [
-     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
-     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
