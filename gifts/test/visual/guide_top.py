@@ -15,9 +15,10 @@ BASE = ('.gg2{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 5
         '.gg2-intro p{font-size:18px;line-height:1.7}')
 cards = ''.join(f'<li class="gg2-item" id="p{i}"><div class="gg2-item__b"><p class="gg2-meta">LEGO</p><h3>Gift {i}</h3><p class="gg2-fit"><b>About $30</b> · Best for builders</p><p class="gg2-desc">Why it works.</p><div class="gg2-btns"><a href="https://www.amazon.com/dp/B0CCCCCCC{i}?tag=rallytakesthe-20">See it on Amazon</a></div></div></li>' for i in range(4))
 raw = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + BASE + '</style></head><body style="margin:0;background:#fffdf8">'
+       '<header id="header" style="position:fixed;top:0;left:0;right:0;height:64px;background:#fff;z-index:10;border-bottom:1px solid #eee"></header><div style="height:64px"></div>'
        '<div class="hero"><h1>The Best Christmas Gifts for 6 Year Olds</h1></div>'
        '<div class="gg2 rtt-gg" id="rtt-gg-6"><div class="gg2-wrap"><div class="gg2-main"><div class="gg2-intro">' + '<p>Six is the first-grade year, and it shows in how kids play. A six year old can follow three steps in a row and finish something on their own.</p>' * 4 + '</div>'
-       '<a class="rtt-bf-banner"></a><aside class="gg2-kelsey" aria-label="A note from Kelsey"><p>Picked by Kelsey</p></aside><ol class="gg2-list">' + cards + '</ol></div><aside class="gg2-side">side</aside></div></div></body></html>')
+       '<a class="rtt-bf-banner"></a><aside class="gg2-kelsey" aria-label="A note from Kelsey"><p>Picked by Kelsey</p></aside><ol class="gg2-list" style="padding-bottom:2400px">' + cards + '</ol></div><aside class="gg2-side">side</aside></div></div></body></html>')
 js = "import('./worker/src/giftperf.js').then(m=>process.stdout.write(m.giftPerf(require('fs').readFileSync(0,'utf8'),'/gift-guides/best-christmas-gifts-for-6-year-olds')))"
 html = subprocess.run(['node', '-e', js], input=raw, capture_output=True, text=True, cwd=ROOT).stdout
 assert 'rgs-top' in html, 'edge did not insert the slot'
@@ -46,6 +47,18 @@ async def run(p, name, w, h, mob):
     await pg.screenshot(path=os.path.join(OUT, f'top_{name}_after.png'))
     # 3 taps: budget then interest, results appear
     await pg.click('#rgs .wb'); await pg.wait_for_timeout(150)
+    # the sticky bar: shows once the Matcher has scrolled away, the corner list button steps aside
+    await pg.evaluate("window.scrollTo(0, document.getElementById('rgs').getBoundingClientRect().bottom + scrollY + 400)"); await pg.wait_for_timeout(500)
+    stk = await pg.evaluate("(()=>{const s=document.getElementById('rgs-stk'),b=s.getBoundingClientRect(),bar=document.getElementById('rgs-bar');return {on:s.classList.contains('on'),top:Math.round(b.top),left:Math.round(b.left),right:Math.round(b.right),barHidden:getComputedStyle(bar).opacity==='0',left_txt:s.querySelector('.sm b').textContent,right_txt:s.querySelector('.slb').textContent,hscroll:document.documentElement.scrollWidth>innerWidth}})()")
+    await pg.screenshot(path=os.path.join(OUT, f'top_{name}_sticky.png'))
+    assert stk['on'] and stk['top'] >= 64 and stk['barHidden'] and not stk['hscroll'], stk
+    await pg.click('#rgs-stk .sl'); await pg.wait_for_timeout(400)
+    drawer = await pg.evaluate("!!document.getElementById('rgs-dr') && !document.getElementById('rgs-dr').hidden")
+    await pg.keyboard.press('Escape'); await pg.evaluate("var d=document.getElementById('rgs-dr');if(d&&!d.hidden){var x=d.querySelector('[data-x],.x,button[aria-label*=lose]');if(x)x.click()}"); await pg.wait_for_timeout(300)
+    await pg.click('#rgs-stk .sm'); await pg.wait_for_timeout(900)
+    back = await pg.evaluate("(()=>{const r=document.getElementById('rgs').getBoundingClientRect();return {finderTop:Math.round(r.top),stickyOn:document.getElementById('rgs-stk').classList.contains('on')}})()")
+    assert drawer and 60 <= back['finderTop'] <= 120 and not back['stickyOn'], (drawer, back)
+    print(name, 'sticky ok:', stk, 'list opens:', drawer, 'back to matcher:', back)
     step3 = await pg.evaluate("(document.querySelector('#rgs .wq')||{}).textContent")
     # finish the wizard, click the result's Amazon button, add it to the list: the GA events a visit sends
     await pg.click('#rgs .wb'); await pg.wait_for_timeout(500)

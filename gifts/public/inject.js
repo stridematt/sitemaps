@@ -203,6 +203,16 @@
     +'.gg2-quick a .lv-img.lv-q.on{float:right;width:44px;height:44px;margin:0 0 4px 8px;border-radius:10px;overflow:hidden;border:1px solid #f0e6dc;background:#fff}.gg2-quick a .lv-img.lv-q img{padding:3px;box-sizing:border-box}.gg2-quick .gg2-q__p.lv-qp.on{color:#1d5a34;font-weight:800}'
     /* the guides' finder under the hero */
     +'#rgs.compact.top{margin:0 auto 34px;max-width:1080px;padding:26px 28px 22px;border-radius:24px;background:#fffaf8;border:1px solid #efd9d2;box-shadow:0 6px 24px #3a201810}#rgs.top .in{max-width:none}#rgs.top .tey{margin:0 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b8443a}#rgs.top h2{margin:0 0 6px;font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.15}#rgs.top .sub{margin:0 0 14px}#rgs.top .ship{margin-top:14px}#rgs.top .fine{margin-top:10px}'
+    +'#rgs-stk{position:fixed;left:50%;top:0;z-index:2147481200;width:min(760px,calc(100vw - 20px));transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;padding:8px;margin-top:8px;box-sizing:border-box;border-radius:18px;background:#fffaf8f2;border:1px solid #efd9d2;box-shadow:0 10px 28px #3a20182b;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:Poppins,Nunito,system-ui,sans-serif}'
+    +'#rgs-stk.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}#rgs-stk.col{transform:translateY(-14px)}#rgs-stk.col.on{transform:none}#rgs-stk[hidden]{display:none}'
+    +'#rgs-stk button{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border-radius:13px;cursor:pointer;text-align:left;font:inherit;min-width:0}'
+    +'#rgs-stk .sm{background:#b8443a;color:#fff;border:0}#rgs-stk .sm:hover{background:#a33a31}#rgs-stk .sl{background:#fff;color:#b8443a;border:2px solid #ecd2cb}#rgs-stk .sl.has{border-color:#b8443a}'
+    +'#rgs-stk svg{flex:none;width:22px;height:22px}#rgs-stk .tx{display:flex;flex-direction:column;min-width:0;line-height:1.2}#rgs-stk b{font-size:.98rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rgs-stk small{font-size:.78rem;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    +'#rgs-stk .ar{margin-left:auto;font-weight:800;font-size:1.1rem}#rgs-stk .sn{margin-left:auto;min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:#b8443a;color:#fff;font-weight:800;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}#rgs-stk .sn[hidden]{display:none}'
+    +'html.rgs-stk-on #rgs-bar{opacity:0;pointer-events:none;transform:translateY(12px)}#rgs-bar{transition:opacity .2s ease,transform .2s ease}'
+    +'@media (max-width:600px){#rgs-stk,#rgs-stk.on{left:8px;right:8px;width:auto;transform:translateY(-14px)}#rgs-stk.on{transform:none}#rgs-stk{margin-top:6px;padding:6px;gap:6px;border-radius:16px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#rgs-stk button{min-height:48px;padding:6px 10px;gap:8px}#rgs-stk small{display:none}#rgs-stk b{font-size:.9rem}#rgs-stk .ar{display:none}#rgs-stk svg{width:20px;height:20px}}'
+    +'@media (max-width:360px){#rgs-stk .sm b::after{content:""}#rgs-stk b{font-size:.84rem}}'
+    +'@media (prefers-reduced-motion:reduce){#rgs-stk{transition:none}}'
     +'.rgs-again{margin:18px 0 26px}.rgs-again a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid #ecd2cb;background:#fff7f4;color:#b8443a;font-weight:800;text-decoration:none;text-align:center}'
     +'#rgs.top .chips,#rgs.top .chiplab{display:none!important}#rgs.top .sum:empty{display:none}#rgs.compact.top{box-sizing:border-box;width:100%}#rgs.top .wg.bud{grid-template-columns:repeat(3,1fr)}#rgs.top .wb{min-height:50px;font-size:1rem}'
     /* computers: heading, search and shipping on the left, the 3 taps on the right, results across both */
@@ -418,7 +428,7 @@
     [].forEach.call(document.querySelectorAll('[data-heart]'),function(b){var on=idx(b.getAttribute('data-p'))>=0,was=b.getAttribute('aria-pressed')==='true',lg=b.getAttribute('data-lbl')==='long';if(on&&!was&&b.innerHTML){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=(on?ic('check'):ic('plus'))+(b.hasAttribute('data-lbl')?'<span class="lb">'+(lg?'<span class="l1">'+(on?'Added to my list':'Add to my list')+'</span><span class="l2">'+(on?'Added':'Add to list')+'</span>':(on?'Added':'Add to list'))+'</span>':'');b.setAttribute('aria-label',(on?'Remove from my list: ':'Add to my list: ')+b.getAttribute('data-t'))});
     var bar=document.getElementById('rgs-bar');
     if(bar){var n=LIST.length;bar.hidden=false;bar.classList.toggle('empty',!n);bar.querySelector('.hi').innerHTML=ic('heart',!!n);bar.querySelector('.lb').textContent=n?'My gift list':'Start a gift list';bar.querySelector('.n').textContent=n;bar.setAttribute('aria-label',n?'Open my gift list, '+n+(n===1?' gift':' gifts')+' saved':'Start a gift list: see how it works');placeBar()}
-    syncCoach();
+    syncCoach();stkSync();
     var jl=document.getElementById('rgs-jl');if(jl)jl.innerHTML=ic('heart',!!LIST.length)+' My list'+(LIST.length?' ('+LIST.length+')':'');
     syncCards();
   }
@@ -640,7 +650,7 @@
     var heading=top?('Find the perfect '+(KIND[kindKey]?KIND[kindKey].replace(/s$/,''):'gift')+' for '+(AGE===8?'an ':'a ')+AGE+' year old'):compact?('Didn’t see the one? Search more '+(KIND[kindKey]?KIND[kindKey]+' for ':'gifts for ')+AGE+' year olds'):'Find the perfect gift in 3 taps';
     var sub=top?'Pick a budget and what they love. Kelsey’s picks come first, with today’s Amazon prices.':compact?'Kelsey’s other picks first, then more ideas that fit. Add what they love, or tap an idea.':'Tell us the age, your budget and what they love. Kelsey’s picks come first.';
     box.className=top?'compact top':compact?'compact':'hub';
-    box.innerHTML='<div class="in">'+(compact?'<p class="tey">'+(top?'Gift finder':'')+'</p><h2>'+heading+'</h2><p class="sub">'+sub+'</p>':heroHTML())+(compact&&!top?stripHTML():'')
+    box.innerHTML='<div class="in">'+(compact?'<p class="tey">'+(top?'Rally’s Gift Matcher':'')+'</p><h2>'+heading+'</h2><p class="sub">'+sub+'</p>':heroHTML())+(compact&&!top?stripHTML():'')
       +(!compact||top?'<div class="wb0" hidden></div><div class="wiz" aria-live="polite"></div><div class="or">Or just type it</div>':'')
       +'<form class="row" role="search"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="search" aria-label="Describe who you are shopping for" placeholder="'+(compact?'e.g. loves dinosaurs and Bluey':'e.g. 6 year old who loves dinosaurs')+'">'
       +'<button class="go" type="submit">Find gifts</button></form>'
@@ -1053,6 +1063,41 @@
     syncHearts();
   }
 
+  /* Guides (Dec 14 2026): a two-sided bar under the site header once the Gift Matcher has scrolled away.
+     Left: back to Rally's Gift Matcher. Right: the gift list (start one, or open it with its count). While it shows,
+     the corner list button steps aside, so the screen carries one bar, not two. GA: gift_sticky_view, gift_sticky_click. */
+  var stkSync=function(){};
+  function stickyMatcher(box){
+    if(document.getElementById('rgs-stk'))return;
+    var st=document.createElement('div');st.id='rgs-stk';st.setAttribute('role','region');st.setAttribute('aria-label','Gift shortcuts');st.hidden=true;
+    var who='a'+(AGE===8?'n ':' ')+AGE+' year old';
+    st.innerHTML='<button type="button" class="sm">'+ic('gift')+'<span class="tx"><b>Rally’s Gift Matcher</b><small>The perfect gift for '+who+' in 3 taps</small></span><span class="ar" aria-hidden="true">→</span></button>'
+      +'<button type="button" class="sl">'+ic('heart')+'<span class="tx"><b class="slb">Start a gift list</b><small class="sls">Save gifts, share them</small></span><span class="sn" hidden></span></button>';
+    document.body.appendChild(st);
+    var hdr=document.querySelector('header#header')||document.querySelector('header'),shown=false,viewed=false,raf=0;
+    function place(){raf=0;var hb=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom)):0,r=box.getBoundingClientRect(),list=document.querySelector('.gg2-list'),lb=list?list.getBoundingClientRect().bottom:1e9;
+      var on=r.bottom<hb+8&&lb>hb+120;
+      st.style.top=hb+'px';
+      /* computers: over the guide's main column, so the sticky "On this page" sidebar stays clear */
+      var mc=window.innerWidth>980&&document.querySelector('.gg2-main');
+      if(mc){var mr=mc.getBoundingClientRect();st.classList.add('col');st.style.left=Math.round(mr.left)+'px';st.style.width=Math.round(mr.width)+'px'}
+      else{st.classList.remove('col');st.style.left='';st.style.width=''}
+      if(on!==shown){shown=on;st.hidden=false;st.classList.toggle('on',on);document.documentElement.classList.toggle('rgs-stk-on',on);if(!on)setTimeout(function(){if(!shown)st.hidden=true},260);
+        if(on&&!viewed){viewed=true;ga('gift_sticky_view',{list_count:LIST.length})}}}
+    function req(){if(!raf)raf=requestAnimationFrame(place)}
+    window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);setTimeout(place,300);
+    stkSync=function(){var n=LIST.length,sl=st.querySelector('.sl');st.querySelector('.slb').textContent=n?'My gift list':'Start a gift list';
+      st.querySelector('.sls').textContent=n?'Open it, share it, or add all to Amazon':'Save gifts, share them';var sn=st.querySelector('.sn');sn.hidden=!n;sn.textContent=n;
+      sl.querySelector('svg').outerHTML=ic('heart',!!n);sl.classList.toggle('has',!!n);sl.setAttribute('aria-label',n?'Open my gift list, '+n+(n===1?' gift':' gifts'):'Start a gift list');
+      var res=box.querySelector('.res');st.querySelector('.sm small').textContent=res&&res.children.length?'Back to your matches':'The perfect gift for '+who+' in 3 taps'};
+    stkSync();
+    st.addEventListener('click',function(e){
+      if(e.target.closest('.sm')){ga('gift_sticky_click',{side:'matcher',list_count:LIST.length});
+        var hb=hdr?Math.max(0,hdr.getBoundingClientRect().bottom):0;window.scrollTo({top:window.scrollY+box.getBoundingClientRect().top-hb-12,behavior:'smooth'});
+        var b=box.querySelector('.wiz .wb:not(.on)')||box.querySelector('input');if(b)setTimeout(function(){try{b.focus({preventScroll:true})}catch(x){}},500);return}
+      if(e.target.closest('.sl')){ga('gift_sticky_click',{side:'list',list_count:LIST.length});var bar=document.getElementById('rgs-bar');if(bar)bar.click()}
+    });
+  }
   function mount(){
     if(document.getElementById('rgs'))return true;
     var anchor,mode;
@@ -1073,6 +1118,7 @@
     if(mode==='slot'){box=anchor;box.id='rgs'}
     else{box=document.createElement('div');box.id='rgs';if(isAge&&mode==='before')box.setAttribute('data-top','1');
       if(mode==='before')anchor.parentNode.insertBefore(box,anchor);else anchor.parentNode.insertBefore(box,anchor.nextSibling)}
+    if(isAge&&box.getAttribute('data-top')==='1')stickyMatcher(box);
     /* where the finder used to be, under the gifts: a line back up to it */
     if(isAge&&box.getAttribute('data-top')==='1'){var bk=document.createElement('p');bk.className='rgs-again';
       bk.innerHTML='<a href="#rgs">'+ic('spark')+' Didn’t see the one? Find more '+(KIND[kindKey]||'gifts')+' for '+AGE+' year olds</a>';
