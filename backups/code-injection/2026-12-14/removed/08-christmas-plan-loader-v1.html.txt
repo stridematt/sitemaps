@@ -1,0 +1,90 @@
+<!-- Rally Takes the Train: Christmas plan. Loads on Christmas pages only. Remove this block to switch the feature off everywhere. -->
+<script id="rtt-plan-loader">
+(function () {
+  if (!/^\/christmas-events(\/|-for-kids|$)/.test(location.pathname)) return;
+  window.RTT_PLAN_CONFIG = {
+    email: false,          // launch setting: plans save on the device, nothing is sent to Zapier. Delete this line to switch email on.
+    i18n: {
+      da: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d64217aac5ceb9a56a9/1794911588205/rtt-plan-lang6-da.js",
+      de: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d68e82b2258722decf8/1794911592405/rtt-plan-lang6-de.js",
+      el: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d6c217aac5ceb9a5766/1794911596366/rtt-plan-lang6-el.js",
+      es: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d7a8ab8b133f25a3c32/1794911610922/rtt-plan-lang6-es.js",
+      fi: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d7e217aac5ceb9a582a/1794911614984/rtt-plan-lang6-fi.js",
+      fr: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d833ab81351ca49d63f/1794911619111/rtt-plan-lang6-fr.js",
+      hu: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d870a6c6c71a392252c/1794911623226/rtt-plan-lang6-hu.js",
+      it: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d988ab8b133f25a4010/1794911640596/rtt-plan-lang6-it.js",
+      ja: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d9c6f88a86414c29990/1794911644817/rtt-plan-lang6-ja.js",
+      ko: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2da08ab8b133f25a4099/1794911648928/rtt-plan-lang6-ko.js",
+      nb: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2da5f0d7fa52a62af388/1794911653096/rtt-plan-lang6-nb.js",
+      nl: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2db44d3ae00a516031ec/1794911668696/rtt-plan-lang6-nl.js",
+      pl: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2db87ab73a557da0214d/1794911672810/rtt-plan-lang6-pl.js",
+      pt: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2dbc0123fb094fd151d5/1794911676957/rtt-plan-lang6-pt.js",
+      sv: "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2dc0763d8f4388c9dfe7/1794911680934/rtt-plan-lang6-sv.js"
+    }
+  };
+  // #1 Featured (Nov 17, 2026, dashboard chat). Please keep this block when changing the loader: it starts the planner core below.
+  // #1 Featured: the paid #1 event in a city is added to the plan of every family who opens that city page
+  // (once; if the family removes it, it stays removed) and is labelled "Featured" in the plan. New families get it as the
+  // first event in their plan. The city -> event list comes from the organizer backend and is kept on the device for 30 minutes.
+  var CFG = window.RTT_PLAN_CONFIG, FK = 'rtt-plan-feat', DK = 'rtt-plan-feat-added', started = false;
+  var CITY = location.pathname.replace(/\/+$/, '').split('/').pop();
+  CFG.featured = {};
+  function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function addFeatured() {
+    var k = CFG.featured[CITY]; if (!k) return;
+    var a = document.querySelector('a[data-rtt-evp="' + k.replace(/[^a-z0-9-]/g, '') + '"]'), sec = a && a.closest('section[data-cal]');
+    if (!sec) return;                                                 // only on the city page where the event is listed
+    var done = ls(DK) || []; if (done.indexOf(k) >= 0) return;
+    var p = ls('rtt-plan-v1');
+    if (p && p.items) {
+      if (!p.items[k]) {
+        var cal; try { cal = JSON.parse(sec.getAttribute('data-cal')); } catch (e) { return; }
+        if (!cal || !cal.n || !cal.d) return;
+        p.items[k] = { k: k, n: cal.n, l: cal.l || '', m: cal.m || '', d: cal.d, c: CITY, f: /\bfree\b/.test(sec.getAttribute('data-xf-fl') || '') ? 1 : 0,
+                       ty: sec.getAttribute('data-xf-ty') || '', p: null, t: Date.now(), s: 1 };
+        p.seeded = 1; ls('rtt-plan-v1', p);
+      }
+    }                                                                 // no saved plan yet: the planner starts it with this event
+    done.push(k); ls(DK, done.slice(-50));
+    try { window.gtag && window.gtag('event', 'plan_featured_added', { event_slug: k, city: CITY }); } catch (e) {}
+  }
+  var LBL = { en: 'Featured', da: 'Fremhævet', de: 'Hervorgehoben', el: 'Προβεβλημένο', es: 'Destacado', fi: 'Nostettu', fr: 'En vedette', hu: 'Kiemelt',
+              it: 'In evidenza', ja: '注目', ko: '주목 행사', nb: 'Fremhevet', nl: 'Uitgelicht', pl: 'Wyróżnione', pt: 'Destaque', sv: 'Utvalt' };
+  function label() {                                                  // "Featured" next to the paid #1 event in the plan
+    var keys = {}; for (var c in CFG.featured) keys[CFG.featured[c]] = 1;
+    if (!Object.keys(keys).length) return;
+    var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase(), txt = LBL[lang] || LBL.en;
+    var tag = function () {
+      [].forEach.call(document.querySelectorAll('a.rpl-nm[data-rpl-go]'), function (a) {
+        if (!keys[a.getAttribute('data-rpl-go')] || (a.previousElementSibling && a.previousElementSibling.className === 'rpl-feat')) return;
+        var s = document.createElement('span'); s.className = 'rpl-feat'; s.textContent = txt;
+        s.style.cssText = 'display:inline-block;margin:0 0 4px 6px;padding:2px 10px;border-radius:999px;background:#172235;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em';
+        a.parentNode.insertBefore(s, a);
+      });
+    };
+    var q = 0; tag(); try { new MutationObserver(function () { if (!q) { q = 1; setTimeout(function () { q = 0; tag(); }, 50); } }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  }
+  function start() {
+    if (started) return; started = true;
+    try { addFeatured(); } catch (e) {}
+    var s = document.createElement('script');
+    s.src = "https://static1.squarespace.com/static/6219161966192064132104f7/t/6afc2d5e0a6c6c71a39222b2/1794911582667/rtt-plan-core-1i.js";
+    s.defer = true;
+    document.head.appendChild(s);
+    try { label(); } catch (e) {}
+  }
+  var c = ls(FK);
+  if (c && c.f && typeof c.f === 'object') { CFG.featured = c.f; if (Date.now() - c.t < 18e5) return start(); }
+  setTimeout(start, 3500);                                          // never hold the planner back more than 3.5 seconds
+  try {
+    fetch("https://script.google.com/macros/s/AKfycbxeb_h_2dpb0QZ8tfB0yszdTXEhLXdWM8-cXatxqKzEKLtC0elvmkWU5WSZD4Hf5rOcIg/exec", { method: 'POST', body: '{"action":"plan_featured"}', credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r && r.ok && r.f && typeof r.f === 'object' && !started) { CFG.featured = r.f; ls(FK, { t: Date.now(), f: r.f }); }
+        else if (r && r.ok && r.f) ls(FK, { t: Date.now(), f: r.f });
+        start();
+      }, start);
+  } catch (e) { start(); }
+})();
+</script>
+

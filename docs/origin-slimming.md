@@ -115,6 +115,11 @@ block adds to every page of the site.
 Rows 1 to 10 take about 205 K off every page with almost no risk (rows 1, 3, 4 and 8 the Worker strips already, so
 visitors see nothing change). Rows 1 to 13 take about 335 K and 15,900 of the 18,000 characters outside Latin-1.
 
+**Done Dec 14 2026:** rows 1, 2, 3, 4, 6, 7, 8, 9 and 10 were removed from the boxes (about 167 K off every page from
+Squarespace). Row 2 kept its 12 seasonal bar feed rules and `@keyframes rhfeed` as "RTT seasonal bar feed styles". Row 5
+stays: the block also restyles the sign-up window (`#accountFrame`), which would not get the /ad-free page's own code
+injection. The boxes before and after, and each removed block, are in `backups/code-injection/2026-12-14/`.
+
 In the posts themselves (the guides' code blocks), the large parts are JSON-LD (146 to 417 K: the Worker already caps
 and rewrites it, `ldcap`), inline SVG icons (42 to 292 K: repeated icons could be one sprite in the post, as
 `spriteIcons` does at the end) and per-post styles (32 to 146 K: the same guide styles in every post could be one
