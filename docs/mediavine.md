@@ -112,3 +112,21 @@ stops matching and the page behaves as before.
 **At Mediavine launch** (when Mediavine says AdSense can come out), remove in Squarespace's header code injection:
 the AdSense loader and preload, and the "Ad-blocking recovery v1" block (Mediavine runs its own ad block recovery,
 switched on in its dashboard), and empty `ADS_OWN` (the AdSense line in ads.txt). Then delete `fcOnce`.
+
+## Jacob's review, Dec 14 2026: two top pages and the cookie banner
+
+Jacob DiBiase (Dec 14) confirmed the homepage (adhesion and video player only), mv-ad-slot only on display ad containers,
+mv-dual-edge and the slots added after load. Two items were left:
+
+- **No mv-ad-slot on two top pages**, the organizer page (`/christmas-events/organizer`) and Our Story (`/our-story`).
+  Our Story had been left out on purpose as the book's page; Matt chose "Add ads to Our Story". Both are now in `LIST`
+  in `MV_JS`, so they get a Mediavine slot before a heading every screen and a bit (at most 10), and Our Story gets the
+  script and the dual edge wrapper like every other page.
+- **The cookie banner was still at the bottom.** The banner moved on Dec 13 was our own (`#rtt-cc`), which only shows
+  to visitors whose browser time zone is in Europe. Everyone else, Mediavine's reviewers included, gets Squarespace's
+  own banner, and its Position was Bottom. Fixed in Squarespace (Site Styles, Cookie Banner, Position: Top, saved Dec
+  14; the page now carries `"cookieBannerPosition":"TOP"`). It sits inside the header, under the announcement bar.
+  `SQ_CSS` in `worker/src/cookiebar.js` moves its yellow line and shadow to its bottom edge and, on phones, puts the
+  three buttons on one row with smaller text (234px tall on a 390px phone before, 164px after).
+
+To check: any page with `?test=placeholders`, in a private window so no cookie choice is saved.

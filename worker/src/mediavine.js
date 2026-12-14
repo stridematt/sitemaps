@@ -34,7 +34,10 @@
       Tags go on as soon as the page is parsed (and on ads added later); new slots are placed 1.2 seconds after the page
       has loaded, once the site's own ad code has put its ads in, so they are spaced around them.
       Nothing is tagged or added on the homepage, on kids-facing pages (rttNoAds, apart from the grown-ups view of
-      museum pages, which has ads), in the kids view, for Ad-Free pass holders, or on Our Story (the book's sales page).
+      museum pages, which has ads), in the kids view, or for Ad-Free pass holders.
+      Dec 14 2026 (Jacob: these two top pages had no mv-ad-slot; Matt: "Add ads to Our Story"): the organizer page
+      (/christmas-events/organizer) and Our Story get slots before headings like the train hubs, and Our Story is no
+      longer left out.
    test/mediavine.test.mjs */
 
 export const MV_HOME_SKIP = "(function(d){if(/^\\/?$/.test(location.pathname))return;var s=d.createElement('script');";
@@ -43,7 +46,7 @@ const MV_TAG = "scripts.mediavine.com/tags/";
 
 export const MV_JS = `<script data-cfasync="false" id="rtt-mv-js">(function(w,d){
 var H=d.documentElement,P=location.pathname.replace(/\\/+$/,"")||"/";
-if(P==="/"||P==="/our-story")return;
+if(P==="/")return;
 var MUS=/^\\/museums\\/[^\\/]+$/.test(P)||P==="/train-museums";
 function off(){return (w.rttNoAds&&!MUS)||H.classList.contains("rtt-kids-mode")||H.classList.contains("rtt-adfree")}
 var HOUSE=/\\brtt-ad--(book|gg|lf)\\b/;
@@ -56,7 +59,7 @@ function mk(){var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-a
 function vis(e){return e.offsetHeight>0||e.getClientRects().length>0}
 function y(e){return e.getBoundingClientRect().top+(w.scrollY||0)}
 function isAd(e){return !!(e&&e.matches&&e.matches("aside.rtt-ad,aside.rtt-vb,.rtt-house-ad"))}
-var LIST=/^\\/(amtrak-routes-with-kids|dogs-on-trains|halloween-train-rides|thanksgiving-train-rides|merry-christmas-in-different-languages|merry-christmas\\/.+|whistle-stop|losing-a-parent|pain-of-losing-a-parent|dead-parents-club|holidays-without-parents|finding-home-again|parenting-without-parents|new-family-traditions|helping-children-with-grief)$/;
+var LIST=/^\\/(christmas-events\\/organizer|our-story|amtrak-routes-with-kids|dogs-on-trains|halloween-train-rides|thanksgiving-train-rides|merry-christmas-in-different-languages|merry-christmas\\/.+|whistle-stop|losing-a-parent|pain-of-losing-a-parent|dead-parents-club|holidays-without-parents|finding-home-again|parenting-without-parents|new-family-traditions|helping-children-with-grief)$/;
 function display(){var n=0,l=d.querySelectorAll("aside.rtt-ad");for(var i=0;i<l.length;i++)if(slot(l[i])||l[i].classList.contains("mv-ad-slot"))n++;return n}
 function cards(){var made=0,groups=[],seen=[],l=d.querySelectorAll("section.rtt-pe-ride");
 for(var i=0;i<l.length;i++){var p=l[i].parentElement,k=seen.indexOf(p);if(k<0){seen.push(p);groups.push([])}groups[k<0?groups.length-1:k].push(l[i])}
@@ -109,7 +112,7 @@ export function mvInject(html, p) {
     if (i > -1 && out.slice(i, i + 600).includes(MV_TAG)) out = out.slice(0, i) + MV_HOME_ON + out.slice(i + MV_HOME_SKIP.length);
     return out;
   }
-  if (p === "/our-story" || out.includes('id="rtt-mv-js"')) return out;
+  if (out.includes('id="rtt-mv-js"')) return out;
   const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_CSS + out.slice(h);
   const b = out.lastIndexOf("</body>");
   return out.slice(0, b) + MV_JS + out.slice(b);
