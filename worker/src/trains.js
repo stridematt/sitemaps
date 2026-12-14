@@ -7060,7 +7060,14 @@ function trHubTowns(sec, T) {
     return `<details class="rtt-hx__grp"><summary>${h3}<small>${trPlural(st, "state")} &middot; ${trPlural(n, "ride")}</small></summary><div class="rtt-hx__in">${block}</div></details>`;
   });
 }
-var TR_HUB_CSS = `<style id="rtt-hub-css">
+/* Dec 13 2026 (PageSpeed mobile on /christmas-train-rides: 7,300 elements, 3.8 s of style and layout before the first
+   ride card showed): the sections below the first screen are laid out only when they come near the screen
+   (content-visibility). Their text and links stay in the HTML for search and for find in page. Jump links need the
+   real heights, so the first in-page jump (or an address with a #section) turns it off for the rest of the visit. */
+export var TR_CV_JS = `<script id="rtt-cv-js">(function(){var d=document.documentElement;function off(){if(d.classList.contains("rtt-cv-off"))return;d.classList.add("rtt-cv-off");void d.offsetHeight}if(location.hash)off();document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href*=\x27#\x27]"):null;if(a&&a.hash&&a.pathname===location.pathname)off()},true);addEventListener("hashchange",off)})();</script>`;
+export var TR_CV_CSS = "html:not(.rtt-cv-off) #rtt-tr-hub,html:not(.rtt-cv-off) section.xm-map,html:not(.rtt-cv-off) #book-now,html:not(.rtt-cv-off) #by-kind,html:not(.rtt-cv-off) #states,html:not(.rtt-cv-off) #by-town,html:not(.rtt-cv-off) #faq{content-visibility:auto;contain-intrinsic-size:auto 900px}";
+var TR_HUB_CSS = TR_CV_JS + `<style id="rtt-hub-css">
+${TR_CV_CSS}
 .rtt-hx .rtt-hf,.rtt-hx .rtt-cx{margin:0 0 22px!important;padding:26px 22px 20px!important;border-radius:22px!important;background:#fbf8f2!important;border:1px solid rgba(43,38,34,.08)!important;scroll-margin-top:calc(var(--header-height,72px) + 72px)}
 .rtt-hx .xm-sec-h{margin:0 0 6px!important;font:600 clamp(24px,4vw,34px)/1.15 "Fraunces",Georgia,serif!important;color:#2b2622!important}
 .rtt-hx .xm-sec-p{margin:0 0 16px!important;max-width:720px;font:400 16px/1.55 "Nunito",sans-serif!important;color:#4a423c!important}

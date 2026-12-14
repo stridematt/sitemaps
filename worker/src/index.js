@@ -1837,6 +1837,20 @@ function sitePrefetch(html) {
   return h < 0 ? html : html.slice(0, h) + SITE_PREFETCH + html.slice(h);
 }
 __name(sitePrefetch, "sitePrefetch");
+/* Dec 13 2026 (PageSpeed mobile on /christmas-train-rides): the cookie banner translator in Squarespace's footer code
+   (script#rtt-cookie-l10n) watches every change to the page and, on each one, read the main column's innerText to
+   decide the page language, which forces a full layout of the page every time (339 ms of forced layout on a
+   throttled phone, on every page that has it). Same answer, no layout: a foreign-language block can only count when
+   it holds at least 600 characters, so the page text is measured only when one does, and then at most every 3 s. */
+var COOKIE_L10N_OLD = "need=Math.max(600,0.15*((mm.innerText||mm.textContent||'').length));";
+var COOKIE_L10N_NEW = "need=rttNeed(cs,mm);";
+var COOKIE_L10N_FN_AT = "function lang(){\n  var h=(document.documentElement.lang||'').toLowerCase()";
+var COOKIE_L10N_FN = "var rttLen=0,rttAt=0;function rttNeed(cs,mm){var m=0;for(var i=0;i<cs.length;i++){var l=(cs[i].textContent||'').length;if(l>m)m=l}if(m<600)return Infinity;var t=Date.now();if(!rttAt||t-rttAt>3000){rttLen=(mm.innerText||mm.textContent||'').length;rttAt=t}return Math.max(600,0.15*rttLen)}\n";
+function cookieL10nLean(html) {
+  if (!html || html.indexOf(COOKIE_L10N_OLD) < 0 || html.indexOf(COOKIE_L10N_FN_AT) < 0) return html;
+  return html.replace(COOKIE_L10N_FN_AT, () => COOKIE_L10N_FN + COOKIE_L10N_FN_AT).replace(COOKIE_L10N_OLD, () => COOKIE_L10N_NEW);
+}
+__name(cookieL10nLean, "cookieL10nLean");
 /* Dec 2 2026: from Dec 2 on, Squarespace sometimes holds a request open past Cloudflare's 100-second limit, and the
    visitor (Googlebot included: 106 of its 8,506 requests that day) gets a 524 after waiting 100 s. The hangs are rare
    (about 1 in 3,000 requests, any path, favicon.ico and robots.txt too) and a second request goes through, so a GET or
@@ -2409,7 +2423,7 @@ async function edgeAsset(du, method, env, ctx, cache = caches.default) {
   return res;
 }
 __name(edgeAsset, "edgeAsset");
-export { sharedPage, pageKeys, pageHeaders, flagshipPrefetch, sitePrefetch, edgeAsset };
+export { sharedPage, pageKeys, pageHeaders, flagshipPrefetch, sitePrefetch, cookieL10nLean, edgeAsset };
 function normPath(p) {
   return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
 }
@@ -13469,6 +13483,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }
           // Dec 13 2026: every page: fetch any page of the site as soon as a reader is about to open it (sitePrefetch)
           try { out = sitePrefetch(out); } catch (e) {}
+          // Dec 13 2026: the footer's cookie banner translator without a full page layout on every change (cookieL10nLean)
+          try { out = cookieL10nLean(out); } catch (e) {}
           if (/^\/christmas-events\//.test(new URL(req.url).pathname) || MOVES.from.has(normPath(new URL(req.url).pathname))) { try { out = mdPerf(out); } catch (e) {} }
           // Dec 4 2026: city and event pages open Christmas Live on their own city ("Watch Christmas happen live in Encinitas")
           let vbPlace = null;   // Dec 8 2026: the event's place, kept for the Viator banner below
