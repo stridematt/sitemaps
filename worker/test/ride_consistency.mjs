@@ -20,7 +20,7 @@ export function checkRide(t, T, day, deps) {
   const h = TR.trRidePage(GUIDE, t, T, day, deps, null);
   if (!h) return { id: t.id, errors: [], warnings: ["no page rendered"] };
   // only this ride's own words: leave out the blocks that list other rides (nearby, sister ride table, previous and next)
-  const own = h.replace(/<section class="rtt-rpmt[\s\S]*?<\/section>/g, " ").replace(/<table class="rtt-sis__t[\s\S]*?<\/table>/g, " ").replace(/<nav class="rtt-wk__nx[\s\S]*?<\/nav>/g, " ");
+  const own = h.replace(/<section class="rtt-rpmt[\s\S]*?<\/section>/g, " ").replace(/<table class="rtt-sis__t[\s\S]*?<\/table>/g, " ").replace(/<ul class="rtt-sis__l[\s\S]*?<\/ul>/g, " ").replace(/<nav class="rtt-wk__nx[\s\S]*?<\/nav>/g, " ");
   const v = text(own), errors = [], warnings = [], yr = day.slice(0, 4);
   const sold = new Set(t.sold_dates || []);
   const all = [...new Set(TR.trDeps(t).map(([d]) => d))].sort();

@@ -4956,18 +4956,32 @@ function trStoryOwn(t, T) {
 function trSisterHtml(t, T, day, moved) {
   const sis = trSisters(t, T); if (!sis.length) return "";
   // this ride against the nearest sister only (pages with several sisters each compare a different pair)
-  const sisN = sis.slice().sort((a, b) => trMiles(t, a) - trMiles(t, b) || a.id.localeCompare(b.id)), all = [t, sisN[(trSisIdx(t, T)) % sisN.length]], nm = (x) => trShortName(x);
+  // Dec 14 2026 (Matt, Tennessee Valley: "make sure the pages link to each other clearly"): a sister that is sold out or
+  // over is compared only when no sister has seats, so a reader is pointed at a train they can still book
+  const sisL = sis.filter((x) => trCmpState(x, day)[0] <= 1), sisP = sisL.length ? sisL : sis.filter((x) => trDayState(x, day) !== "ended").length ? sis.filter((x) => trDayState(x, day) !== "ended") : sis;
+  const sisN = sisP.slice().sort((a, b) => trMiles(t, a) - trMiles(t, b) || a.id.localeCompare(b.id)), all = [t, sisN[(trSisIdx(t, T)) % sisN.length]], nm = (x) => trShortName(x);
   const row = (l, f) => `<tr><th scope="row">${l}</th>${all.map((x) => `<td>${trEsc(f(x) || "")}</td>`).join("")}</tr>`;
   const nx = (x) => { const n = trNextRun(x, day); return trDayState(x, day) === "ended" ? `Over for ${TR_YEAR}` : n ? (n === day ? "Today" : trDateShort(n)) : trSpan(x); };
   const tbl = `<div class="rtt-sis__tw" tabindex="0" role="region" aria-label="${trEsc(nm(t))} compared"><table class="rtt-sis__t"><thead><tr><th scope="col"></th>${all.map((x, i) => `<th scope="col">${i ? `<a href="${trEsc(x.page)}" data-tr-go>${trEsc(nm(x))}</a>` : trEsc(nm(x))}</th>`).join("")}</tr></thead><tbody>
 ${row("Next train", nx)}${row("Season", (x) => trSpan(x))}${row("Departures", (x) => (x.times || []).length ? x.times.map(trTime).join(", ") : "")}${row("Ride length", (x) => trMinLabel(x.minutes) || x.length)}${row("Price", (x) => trPrice(x))}${row("Tickets", (x) => trCmpState(x, day)[1])}${row("After dark", (x) => x.evening ? "Yes" : "No")}${row("Best ages", (x) => String(x.best_ages || "").split(/;\s*/)[0])}</tbody></table></div>`;
   const same = String(sis[0].railroad || "").toLowerCase() === String(t.railroad || "").toLowerCase();
-  const head = same ? `${trPlural(all.length, "ride")} from ${t.railroad}` : `Also leaving from ${t.station || t.town || "here"}`;
+  const head = same ? `${trPlural(sis.length + 1, "ride")} from ${t.railroad}` : `Also leaving from ${t.station || t.town || "here"}`;
+  // a railroad with three or more ride pages lists every other one, with its town, next train and fare, so a reader on
+  // any of them can reach the rest (the table compares just one pair); rides still running first, by their next train
+  const more = sis.length < 2 ? "" : (() => {
+    // the next day with seats (a sold-out day is skipped), so "next Dec 22" means a train a reader can still book
+    const nxo = (x) => { const sold = new Set(x.sold_dates || []); return x.exact && x.dates ? x.dates.find((d) => d >= day && !sold.has(d)) || null : trNextRun(x, day); };
+    const key = (x) => { const r = trCmpState(x, day)[0]; return `${r <= 1 ? 0 : r === 2 ? 1 : 2}|${nxo(x) || "9999"}`; };
+    const li = sis.slice().sort((a, b) => key(a).localeCompare(key(b)) || a.id.localeCompare(b.id)).map((x) => { const st = trCmpState(x, day), n = st[0] < 2 ? nxo(x) : null, over = st[2] === "ended";
+      return `<li><a href="${trEsc(x.page)}" data-tr-go>${trEsc(nm(x))}</a> <span>${trEsc([`${String(x.town || "").split(" to ")[0]}, ${x.st}`, n ? `next seats ${n === day ? "today" : trDateShort(n)}` : "", over ? "" : trPrice(x), st[1]].filter(Boolean).join(" · "))}</span></li>`; }).join("");
+    return `<p class="rtt-wk__a" style="margin:14px 0 4px!important"><b>${same ? `Every other ${trEsc(t.railroad)} ride` : `Every other ride from ${trEsc(t.station || t.town || "here")}`}:</b></p><ul class="rtt-sis__l" role="list">${li}</ul>`;
+  })();
   const pk = moved.length ? `<p class="rtt-wk__a">${trEsc(moved.map(([h]) => h).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3).join(", "))}: these are the same for both rides, so they are written up once, on the <a href="${trEsc(moved[0][1].page)}">${trEsc(nm(moved[0][1]))} page</a>.</p>` : "";
   const diff = (() => { const o = all[1], d = []; if (t.evening !== o.evening) d.push(t.evening ? `${nm(t)} runs after dark; ${nm(o)} is a daytime ride` : `${nm(t)} runs in daylight; ${nm(o)} is the after-dark ride`); if (t.minutes && o.minutes && t.minutes !== o.minutes) d.push(`${nm(t)} takes ${trMinLabel(t.minutes)} against ${trMinLabel(o.minutes)}`); if (t.price_low && o.price_low && t.price_low !== o.price_low) d.push(`fares start at ${trMoney(t.price_low)} here and ${trMoney(o.price_low)} on ${nm(o)}`); if (t.licensed !== o.licensed) d.push(t.licensed ? `${nm(t)} is the licensed Polar Express` : `${nm(o)} is the licensed Polar Express`); return d.length ? `<p class="rtt-wk__a">The short version: ${trEsc(d.join("; "))}.</p>` : ""; })();
-  return trAcc("sis", "rtt-rp__sissec", "tr-sis", trEsc(head), trEsc(`${nm(t)} or ${nm(all[1])}: which to pick`), `${diff}${pk}${tbl}`);
+  return trAcc("sis", "rtt-rp__sissec", "tr-sis", trEsc(head), trEsc(`${nm(t)} or ${nm(all[1])}: which to pick`), `${diff}${pk}${tbl}${more}`);
 }
 var TR_SIS_CSS = `<style id="rtt-sis-css">.rtt-sis__tw{overflow-x:auto;margin:10px 0 0;border-radius:14px;border:1px solid rgba(43,38,34,.1)}.rtt-sis__t{width:100%;border-collapse:collapse;font:600 14px/1.45 "Nunito",sans-serif;background:#fff}.rtt-sis__t th,.rtt-sis__t td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid rgba(43,38,34,.08)}.rtt-sis__t thead th{background:#152033;color:#f2c14e;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.06em;border:0}.rtt-sis__t thead a{color:#fff!important}.rtt-sis__t tbody th{color:#6b5f55;font-weight:800;white-space:nowrap}
+.rtt-sis__l{list-style:none;margin:0!important;padding:0!important;display:grid;gap:6px}.rtt-sis__l li{margin:0!important;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid rgba(43,38,34,.1);font:500 14.5px/1.45 "Nunito",sans-serif;color:#6b5f55}.rtt-sis__l a{font-weight:800;color:#152033!important}
 .rtt-wk__nx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}.rtt-wk__nx a{display:block;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid rgba(43,38,34,.1);text-decoration:none!important;color:#2b2622!important}.rtt-wk__nx small{display:block;font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8443a}.rtt-wk__nx b{font:600 16px/1.3 "Fraunces",Georgia,serif}.rtt-wk__nx a:last-child{text-align:right}
 </style>`;
 // the state's rides in order of town, for previous and next links

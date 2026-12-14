@@ -1,6 +1,6 @@
 {
  "tn-chattanooga-christmas-dinner-train": {
-  "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When the booking calendar was checked on December 9, 2026, Friday, December 11 was the only evening left with tables; the rest of December and January 3 were full.",
+  "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When we checked the booking calendar on December 14, 2026, every remaining evening, December 18 to January 3, was waitlist only.",
   "sections": [
    {
     "h": "Prices and seating",
@@ -17,7 +17,7 @@
    {
     "h": "Is it right for your family",
     "p": [
-     "With older children who can sit through a long dinner, it can work well; the museum's minimum age is 10. There is no Santa on this train. For younger children, the museum's North Pole Limited has Santa and cocoa in 75 minutes, though most of its dates are sold out, and Santa's Hiwassee Holiday from Delano had seats on every date. After Christmas, the Holiday Christmas Lights Train is a cheaper, shorter evening ride."
+     "With older children who can sit through a long dinner, it can work well; the museum's minimum age is 10. There is no Santa on this train. For younger children, the museum's North Pole Limited has Santa and cocoa in about an hour, though most of its dates are sold out, and Santa's Hiwassee Holiday from Delano had seats on every date. After Christmas, the Holiday Christmas Lights Train is a cheaper, shorter evening ride."
     ]
    },
    {
@@ -30,7 +30,7 @@
   "qa": [
    [
     "When is the Chattanooga Christmas Dinner Train?",
-    "Select evenings through January 3, 2027, boarding at 6:45 pm from Grand Junction Depot, 4119 Cromwell Road. On December 7, only Friday, December 11 still had tables."
+    "Select evenings through January 3, 2027, boarding at 6:45 pm from Grand Junction Depot, 4119 Cromwell Road. On December 14 every remaining evening was waitlist only."
    ],
    [
     "How much is the Chattanooga Christmas Dinner Train?",
@@ -54,7 +54,7 @@
    "https://www.tvrail.com/train-rides/christmas-special-dinner-train/",
    "https://fareharbor.com/embeds/book/tvrail/items/257266/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "book": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes",
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
@@ -130,7 +130,7 @@
   },
   "seats": {
    "title": "Which tickets to book",
-   "note": "Seating options and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (checked December 7, 2026). Prices are per table or per car, not per person. Gratuity is extra.",
+   "note": "Seating options and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (read December 7, 2026). Prices are per table or per car, not per person. Gratuity is extra.",
    "lap": "Recommended for ages 10 and up, though younger guests are allowed. Guests under 16 must be with an adult.",
    "cards": [
     {
@@ -219,13 +219,13 @@
   }
  },
  "tn-chattanooga-holiday-lights-train": {
-  "lede": "The Holiday Christmas Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over four historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027, and every date was bookable when this page was checked.",
+  "lede": "The Holiday Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027. When we checked on December 14, every night still had seats, though December 26 to 28 were down to a spot or two on several trains.",
   "sections": [
    {
     "h": "Dates and prices",
     "p": [
      "The calendar showed trains on December 26 to 31 and January 1, 2, 3, 8, 9 and 10. Adults 13 and up are $26 and children 2 to 12 are $17. Every rider gets a souvenir boarding pass.",
-     "Children under 2 are not listed with a price on the ticket page, so ask the museum when you book if you are bringing a baby. Book online to see live seats for each night."
+     "Children under 2 ride free on an adult's lap, without a reserved seat. Book online to see live seats for each night."
     ]
    },
    {
@@ -251,7 +251,7 @@
   "qa": [
    [
     "When is the Holiday Christmas Lights Train in 2026?",
-    "December 26, 2026 to January 10, 2027, from 4119 Cromwell Road, Chattanooga. Every date was bookable when checked."
+    "December 26, 2026 to January 10, 2027, from 4119 Cromwell Road, Chattanooga. On December 14 every night had seats; December 26 to 28 were nearly full."
    ],
    [
     "How much is the TVRM Christmas lights train?",
@@ -272,6 +272,10 @@
    [
     "Does the lights train go through a tunnel?",
     "Yes. It goes through the pre-Civil War Missionary Ridge Tunnel and crosses four historic bridges."
+   ],
+   [
+    "Is there a Tennessee Valley Railroad Santa train before Christmas?",
+    "Yes. The North Pole Limited leaves this same Chattanooga depot through December 23, though it was nearly sold out on December 14, and Santa's Hiwassee Holiday leaves Delano December 19 to 22 and had seats on every train."
    ]
   ],
   "teaser": "An hour-long after-Christmas ride through the Missionary Ridge Tunnel with depot lights and a turntable demo, $17 for kids. No Santa.",
@@ -280,7 +284,7 @@
    "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
    "https://fareharbor.com/embeds/book/tvrail/items/331580/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "book": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
@@ -393,12 +397,12 @@
   }
  },
  "tn-chattanooga": {
-  "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When the booking calendar was checked on December 9, seats were left only on December 11 (4:30 pm), December 21 (12:30 and 1:30 pm), December 22 (2:30 pm) and December 23 (12:30, 1:30 and 2:30 pm); every other train was full or waitlist only. Book one of the open days now, or join the waitlist for a full departure.",
+  "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 60-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When we checked the booking calendar on December 14, 2026, the last seats were on Tuesday, December 22 (2:30 pm, 2 spots left) and Wednesday, December 23 (12:30, 1:30 and 2:30 pm, 1 spot left on each); December 18 to 21 and every other train were waitlist only. If those go, the museum's other Santa train, Santa's Hiwassee Holiday from Delano, still had seats on every train December 19 to 22.",
   "sections": [
    {
     "h": "What happens on board",
     "p": [
-     "You sit in assigned seats in a decorated, heated vintage railcar. Holiday hosts serve hot chocolate and a cookie, there is a story, carols and music, and when the train reaches the North Pole you stay seated while Santa comes aboard and visits each family for greetings and photos. Every family gets a keepsake ornament and every ticketed child a jingle bell. The museum is clear that the lights are near the depot and the North Pole rather than all along the route, so it is not a light-show ride."
+     "You sit in a decorated, heated vintage coach. Holiday hosts serve hot chocolate and a homemade chocolate chip cookie, there is a story, carols and music, and when the train reaches the North Pole you stay seated while Santa comes aboard to greet each family. Every ticketed rider age 1 and up takes home a keepsake boarding pass, an ornament and a bell. The museum is clear that the lights are near the depot and the North Pole rather than all along the route, so it is not a light-show ride."
     ]
    },
    {
@@ -410,20 +414,21 @@
    {
     "h": "Before you go",
     "p": [
-     "Check in at the Ticket Tent at Grand Junction Depot at least 30 minutes before departure. All times are Eastern. Historic railcars have limited accessibility, so contact the museum before booking if anyone needs help boarding. If someone has a food allergy, ask about the cocoa and cookies ahead of time; substitutions cannot be guaranteed. Bring your own phone or camera for the Santa photo. Check the cancellation terms and trip protection option at checkout."
+     "Arrive at Grand Junction Depot at least 30 minutes before departure. All times are Eastern. The historic coaches are not wheelchair accessible and are boarded by steps, so contact the museum before booking if anyone needs help. If someone has a food allergy, ask about the cocoa and cookies ahead of time. Bring your own phone or camera for Santa. Tickets are non-refundable, but cancelling 24 hours or more ahead gets you a museum ride credit that does not expire, and the Trip Protection option at checkout allows a refund, less its fee."
     ]
    },
    {
     "h": "If your date is full",
     "p": [
-     "The museum points families to Santa's Hiwassee Holiday, a shorter Santa train through the Hiwassee River Gorge from Delano, about an hour's drive from Chattanooga. It runs December 5, 6, 12, 13, 19, 20, 21 and 22 from $30 a seat, and every date was still bookable when this page was checked."
+     "We would look at the museum's two other family trains. Santa's Hiwassee Holiday is the museum's other Santa train, about an hour through the Hiwassee River Gorge from Delano, roughly an hour's drive from Chattanooga. It runs December 19, 20, 21 and 22 from $30 a seat, and on December 14 every one of its trains still had seats.",
+     "After Christmas, the Holiday Lights Train leaves this same depot nightly from December 26 to January 3 and again January 8 to 10, for $26 an adult and $17 a child. It has no Santa, but it has the lights, the Missionary Ridge Tunnel and a turntable demonstration, and most nights had plenty of seats on December 14."
     ]
    }
   ],
   "qa": [
    [
     "When is the North Pole Limited in 2026?",
-    "Select dates through December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 9, seats remained only on December 11, 21, 22 and 23."
+    "Select dates through Wednesday, December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 14, seats were left only on December 22 at 2:30 pm and December 23 at 12:30, 1:30 and 2:30 pm."
    ],
    [
     "How much is the North Pole Limited?",
@@ -431,11 +436,11 @@
    ],
    [
     "Is the North Pole Limited sold out?",
-    "Most dates are. On December 9, only seven departures still took bookings (December 11, 21, 22 and 23); full trains keep a waitlist."
+    "Nearly. On December 14, only four departures still took bookings (December 22 at 2:30 pm and December 23 at 12:30, 1:30 and 2:30 pm), with one or two spots each; full trains keep a waitlist."
    ],
    [
     "How long is the North Pole Limited?",
-    "About 75 minutes. Arrive at least 30 minutes early."
+    "About 60 minutes. Arrive at least 30 minutes early."
    ],
    [
     "Do babies need a ticket on the North Pole Limited?",
@@ -444,16 +449,21 @@
    [
     "Do you get off the train at the North Pole?",
     "No. You stay seated while Santa boards and visits each family."
+   ],
+   [
+    "What else does the museum run if the North Pole Limited is full?",
+    "Santa's Hiwassee Holiday from Delano (December 19 to 22, from $30, seats on every train on December 14) and, after Christmas, the Holiday Lights Train from the same Chattanooga depot (December 26 to January 10, $17 to $26, no Santa)."
    ]
   ],
-  "teaser": "Chattanooga's 75-minute Santa train since 1999, with cocoa, cookies and Santa at your seat. Weekends are full; a few weekdays still had seats.",
+  "teaser": "Chattanooga's 60-minute Santa train, with cocoa, a cookie and Santa at your seat. On December 14 only a few seats were left on December 22 and 23.",
   "sources": [
    "https://www.tvrail.com/train-rides/north-pole-limited/",
    "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
    "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
-   "https://fareharbor.com/embeds/book/tvrail/items/257268/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/tvrail/items/257268/?full-items=yes&flow=no",
+   "https://www.tvrail.com/train-rides/holiday-christmas-light-train/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "book": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
@@ -533,7 +543,7 @@
   },
   "seats": {
    "title": "Which tickets to book",
-   "note": "Ticket types and prices on the Tennessee Valley Railroad Museum's North Pole Limited page (checked December 7, 2026). Private table prices are for the whole party of up to four, not per person.",
+   "note": "Ticket types and prices on the Tennessee Valley Railroad Museum's North Pole Limited page (read December 7, 2026). Private table prices are for the whole party of up to four, not per person.",
    "lap": "Babies under 1 ride free on a lap, without a seat, cocoa, cookie or bell.",
    "cards": [
     {
@@ -561,7 +571,7 @@
      "facts": [
       "$45 per person on evening trains",
       "Priced for everyone age 1 and up",
-      "One ornament per family and a bell per ticketed child"
+      "A boarding pass, ornament and bell for every rider 1 and up"
      ]
     },
     {
@@ -592,8 +602,8 @@
     },
     {
      "when": "30 minutes before",
-     "h": "Check in at the Ticket Tent",
-     "p": "Check in at the Ticket Tent at Grand Junction Depot, 4119 Cromwell Road, at least 30 minutes early to allow for parking. Trains leave on time and cannot wait for late arrivals."
+     "h": "Check in at Grand Junction Depot",
+     "p": "Arrive at Grand Junction Depot, 4119 Cromwell Road, at least 30 minutes early to allow for parking. Trains leave on time and cannot wait for late arrivals."
     },
     {
      "when": "Boarding",
@@ -601,7 +611,7 @@
      "p": "The museum assigns seats and keeps everyone on one booking together. Strollers may need to be folded to board."
     },
     {
-     "when": "About 75 minutes on board",
+     "when": "About 60 minutes on board",
      "h": "Cocoa, a story and Santa",
      "p": "Hosts bring hot chocolate and a cookie, then there is a story, carols and music. At the North Pole you stay seated while Santa comes aboard to greet each family and pose for photos, so have a phone or camera ready."
     },
@@ -612,7 +622,7 @@
     }
    ]
   },
-  "share_pitch": "A 75-minute ride from Chattanooga's Grand Junction Depot in a decorated, heated vintage coach, with cocoa, a cookie, a story and carols, and Santa coming to your seat at the North Pole.",
+  "share_pitch": "A 60-minute ride from Chattanooga's Grand Junction Depot in a decorated, heated vintage coach, with cocoa, a cookie, a story and carols, and Santa coming to your seat at the North Pole.",
   "lightframe": true,
   "seo": {
    "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Chattanooga, Christmas train and the ride's name, North Pole Limited.",
@@ -621,16 +631,16 @@
     "Chattanooga North Pole Limited {year}",
     "Chattanooga Christmas Train {year}: North Pole Limited"
    ],
-   "lead": "A 75-minute Christmas train ride from Grand Junction Depot in Chattanooga, with Santa."
+   "lead": "A 60-minute Christmas train ride from Grand Junction Depot in Chattanooga, with Santa."
   }
  },
  "tn-delano-hiwassee-holiday": {
-  "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's shorter, cheaper Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is under an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. The days still to come are December 12, 13, 19, 20, 21 and 22, 2026, and every one had seats when the booking calendar was checked on December 9.",
+  "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's other Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is about an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. The last four days are Saturday, December 19 to Tuesday, December 22, 2026, and when we checked the booking calendar on December 14, 2026, every train on all four days still had seats.",
   "sections": [
    {
     "h": "Which seat to buy",
     "p": [
-     "Mistletoe Class is coach seating at $30 a seat, for everyone age 1 and up. Holly Class is $45 a seat for premium dome, lounge or observation seating plus one keepsake ornament per family, but those historic cars can be hard to manage for anyone with limited mobility. Both include the Santa visit, the letter-writing activity, a chocolate-chip cookie and chocolate milk, a holiday bell and a commemorative boarding pass. The museum's North Pole Limited page also mentions a Family 4-Pack for $120."
+     "Mistletoe Class is coach seating at $30 a seat, for everyone age 1 and up. Holly Class is $45 a seat for premium dome, lounge or observation seating plus one keepsake ornament per family, but those historic cars can be hard to manage for anyone with limited mobility. Both include the Santa visit, the letter-writing activity, a chocolate-chip cookie and chocolate milk, a holiday bell and a commemorative boarding pass."
     ]
    },
    {
@@ -642,20 +652,21 @@
    {
     "h": "Before you go",
     "p": [
-     "Delano is about an hour's drive from Chattanooga, so plan for the trip. Arrive 20 to 30 minutes before departure. You may wait outdoors briefly before boarding, so dress children warmly. Popular weekend departures often sell out, so book ahead even though dates were open when this page was checked."
+     "Delano is about an hour's drive from Chattanooga, so plan for the trip. Arrive at least 30 minutes before departure. You may wait outdoors briefly before boarding, so dress children warmly. With only four days left, we would book now rather than count on seats the weekend before Christmas."
     ]
    },
    {
     "h": "Why choose it over the North Pole Limited",
     "p": [
-     "The museum's Chattanooga Santa train, the North Pole Limited, is longer at about 75 minutes and costs $38 to $45 a seat, but most of its dates, including every December weekend, were sold out when this page was checked. Hiwassee Holiday is the museum's own suggestion for families who still want a Santa train this year."
+     "The museum's Chattanooga Santa train, the North Pole Limited, is also about an hour and costs $38 to $45 a seat, but on December 14 it was down to a few single seats on December 22 and 23. Hiwassee Holiday costs less, adds the letter to Santa and the river gorge, and is the museum's own suggestion for families who still want a Santa train this year.",
+     "If you miss both, the museum's Holiday Lights Train runs from Chattanooga after Christmas, December 26 to January 10, with lights, a tunnel and a turntable but no Santa."
     ]
    }
   ],
   "qa": [
    [
     "When is Santa's Hiwassee Holiday in 2026?",
-    "Still to come: December 12, 13, 19, 20, 21 and 22, 2026, from Delano Depot, 9406 Highway 411, Delano, Tennessee. Weekday and Saturday trains leave at 11:00 am, 1:00, 3:00 and 5:00 pm; Sundays at 1:00, 3:00 and 5:00 pm."
+    "The last days are December 19, 20, 21 and 22, 2026, from Delano Depot, 9406 Highway 411, Delano, Tennessee. Trains leave at 11:00 am, 1:00, 3:00 and 5:00 pm, except Sunday, December 20, which starts at 1:00 pm. Every train had seats on December 14."
    ],
    [
     "How much is the Hiwassee Holiday train?",
@@ -667,21 +678,25 @@
    ],
    [
     "How long is Santa's Hiwassee Holiday?",
-    "Less than an hour."
+    "About an hour."
    ],
    [
     "What do kids get on the Hiwassee Holiday train?",
     "A Santa visit, a letter to Santa, a chocolate-chip cookie, chocolate milk, a holiday bell and a boarding pass."
+   ],
+   [
+    "Is Santa's Hiwassee Holiday the same as the North Pole Limited?",
+    "No. Both are Tennessee Valley Railroad Museum Santa trains, but the North Pole Limited leaves from Chattanooga and was nearly sold out on December 14, while Hiwassee Holiday leaves from Delano and had seats on every train."
    ]
   ],
-  "teaser": "A shorter Santa train through the Hiwassee River Gorge from Delano, from $30 a seat. Every December date still had seats.",
+  "teaser": "The museum's other Santa train, about an hour through the Hiwassee River Gorge from Delano, from $30 a seat. Every train December 19 to 22 still had seats on December 14.",
   "sources": [
    "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
    "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
    "https://www.tvrail.com/train-rides/north-pole-limited/",
    "https://fareharbor.com/embeds/book/tvrail/items/262994/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "book": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
@@ -759,7 +774,7 @@
   },
   "seats": {
    "title": "Which tickets to book",
-   "note": "Seat classes and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (checked December 7, 2026). Every rider age 1 and up pays the same price for a class.",
+   "note": "Seat classes and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (checked December 14, 2026). Every rider age 1 and up pays the same price for a class.",
    "lap": "Babies under 1 ride free on a lap, but get no seat, cookie, milk or bell.",
    "cards": [
     {
@@ -847,7 +862,7 @@
     "Hiwassee Holiday Train {year}: Santa's Ride from Delano",
     "Delano Christmas Train {year}: Santa's Hiwassee Holiday"
    ],
-   "lead": "A Santa train of under an hour from Delano Depot through the Hiwassee River Gorge."
+   "lead": "An hour-long Santa train from Delano Depot through the Hiwassee River Gorge."
   }
  },
  "tn-knoxville": {

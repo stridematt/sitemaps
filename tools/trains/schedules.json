@@ -15616,8 +15616,28 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-13",
-"departures": 111
+"checked": "2026-12-14",
+"departures": 111,
+"sold_times": {
+"2026-12-22": [
+"12:30",
+"13:30",
+"15:30",
+"16:30",
+"17:30",
+"18:30",
+"19:30",
+"20:30"
+],
+"2026-12-23": [
+"15:30",
+"16:30",
+"17:30",
+"18:30",
+"19:30",
+"20:30"
+]
+}
 },
 "tn-chattanooga-christmas-dinner-train": {
 "sched": {
@@ -15701,7 +15721,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-13",
+"checked": "2026-12-14",
 "departures": 11
 },
 "tn-chattanooga-holiday-lights-train": {
@@ -15783,7 +15803,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-13",
+"checked": "2026-12-14",
 "departures": 32,
 "sold_times": {
 "2026-12-26": [
@@ -15862,7 +15882,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-14",
 "departures": 29
 },
 "tn-knoxville": {
