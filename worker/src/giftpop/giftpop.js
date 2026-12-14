@@ -58,8 +58,9 @@
   var pages = (+SS.get(K.pages) || 0) + 1; SS.set(K.pages, String(pages));
   var shows = +SS.get(K.shows) || 0;
 
-  function phone() { return W.matchMedia('(max-width:719px)').matches; }
+  function phone() { return W.matchMedia('(max-width:719px)').matches || W.matchMedia('(max-height:520px)').matches; }
   function link(u, place) { return u + '?tag=' + CFG.tag + '&utm_source=rallytakesthetrain&utm_medium=popup&utm_campaign=christmas_gift_' + place; }
+  var small = false;   // phones: the card first comes up as a small sheet that leaves the page usable; Look inside opens the rest
   var t0 = now, shownAt = 0, trigger = '', maxScroll = 0, maxPx = 0;
   // how long the page had been loading when this script started (capped: a tab opened in the background can sit for minutes)
   var lead = 0; try { lead = Math.max(0, Math.min(8000, W.performance.now())) || 0; } catch (e) { lead = 0; }
@@ -72,7 +73,7 @@
   }
   function track(name, extra) {
     if (quiet) return;
-    var p = { popup_name: 'christmas_book_gift', popup_copy: 'v3', popup_device: phone() ? 'mobile' : 'desktop', page_path: path, session_page: pages, show_number: shows, popup_trigger: trigger, engagement_type: trigger || '(none)', lead_source: 'christmas gift pop-up', scroll_pct: Math.round(maxScroll * 100), time_on_page_s: Math.round((Date.now() - t0) / 1000) }, k;
+    var p = { popup_name: 'christmas_book_gift', popup_copy: 'v3', popup_device: phone() ? 'mobile' : 'desktop', popup_state: small ? 'small' : 'full', page_path: path, session_page: pages, show_number: shows, popup_trigger: trigger, engagement_type: trigger || '(none)', lead_source: 'christmas gift pop-up', scroll_pct: Math.round(maxScroll * 100), time_on_page_s: Math.round((Date.now() - t0) / 1000) }, k;
     for (k in extra || {}) p[k] = extra[k];
     try { W.dataLayer = W.dataLayer || []; var o = { event: 'rgp_' + name }; for (k in p) o[k] = p[k]; W.dataLayer.push(o); } catch (e) { }
     try { if (W.gtag) { p.send_to = CFG.ga4; W.gtag('event', 'giftpop_' + name, p); } } catch (e) { }
@@ -110,7 +111,7 @@
     + '#rgp .rgp-rv blockquote{margin:0;padding:0;border:0;background:none;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:15px;line-height:1.38;color:var(--ink)}'
     + '#rgp .rgp-rv figcaption{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--soft)}'
     // look inside: the homepage's book, one page at a time (its phone form), with the homepage's page curl
-    + '#rgp .rgp-lk{margin:0 0 12px}#rgp .rgp-lk .rgp-k{margin-bottom:8px}#rgp .rgp-lk .rgp-k span{display:block;margin-top:2px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--soft)}'
+    + '#rgp .rgp-lk{margin:0;padding:14px 18px 0;text-align:center}#rgp .rgp-mini{display:none}#rgp .rgp-lk .rgp-k{margin-bottom:8px}#rgp .rgp-lk .rgp-k span{display:block;margin-top:2px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--soft)}'
     + '#rgp .rgp-stage{position:relative;padding:4px 0 6px}'
     + '#rgp .rgp-book{position:relative;margin:0 auto;width:100%;max-width:430px;aspect-ratio:1/1;perspective:1800px;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:pan-y}'
     + '#rgp .rgp-book:focus-visible{outline:3px solid var(--green);outline-offset:5px;border-radius:12px}'
@@ -159,9 +160,21 @@
     + '#rgp-m .rgp-mt span{display:block;margin-top:2px;font-size:12.5px;line-height:1.2;font-weight:800;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
     + '#rgp-m .rgp-mx{flex:none;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#6b6157;display:flex;align-items:center;justify-content:center;cursor:pointer;min-width:0}'
     + '#rgp-m .rgp-mx svg{width:14px;height:14px}#rgp-m .rgp-mx:hover{color:var(--ink)}#rgp-m button:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
-    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp .rgp-rvw{margin-left:-26px;margin-right:-26px}#rgp .rgp-rvs{padding-left:26px;padding-right:26px;scroll-padding:0 26px}#rgp-m{right:20px;bottom:20px;max-width:calc(100% - 40px);min-height:0}}'
-    + '@media (max-width:359px){#rgp .rgp-cv{width:72px;height:72px}#rgp .rgp-h{font-size:18.5px}#rgp-m .rgp-mo{gap:8px;padding-right:0}#rgp-m .rgp-mc{width:40px;height:40px}#rgp-m .rgp-mt b{font-size:13.5px}#rgp-m .rgp-mt span{font-size:11.5px}}'
-    + '@media (max-height:620px) and (max-width:719px){#rgp .rgp-rv blockquote{font-size:14px}#rgp .rgp-cv{width:72px;height:72px}}'
+    // phones: the small sheet. The page behind stays usable; nothing is dimmed or locked.
+    + '#rgp.sm{background:none!important;pointer-events:none}#rgp.sm .rgp-c{pointer-events:auto;max-height:none;overflow:visible;box-shadow:0 -10px 34px -8px rgba(0,0,0,.45),0 0 0 1px rgba(201,163,90,.45)}'
+    + '#rgp.sm .rgp-hd,#rgp.sm .rgp-lk,#rgp.sm .rgp-b{display:none}'
+    + '#rgp.sm .rgp-u{padding-top:7px;padding-bottom:7px;font-size:12.5px;border-radius:22px 22px 0 0}#rgp.sm .rgp-u b{font-size:11.5px}'
+    + '#rgp.sm .rgp-mini{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}'
+    + '#rgp .rgp-mini .rgp-cv{width:58px;height:58px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.6),0 0 0 2px #fff,0 0 0 3px var(--gold)}'
+    + '#rgp .rgp-mi{min-width:0;text-align:left}#rgp .rgp-mh{margin:0;font-family:Fraunces,Georgia,serif;font-size:18.5px;line-height:1.15;font-weight:600;color:var(--green);text-wrap:balance}#rgp .rgp-mh em{font-style:italic}'
+    + '#rgp .rgp-mini .rgp-st{margin:4px 0 0;color:var(--soft);font-size:12px}#rgp .rgp-mini .rgp-st svg{fill:var(--gold)}'
+    + '#rgp .rgp-mb{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:8px}#rgp .rgp-mb .rgp-go{min-height:48px;padding:6px 10px}#rgp .rgp-mb .rgp-go b{font-size:16px}'
+    + '#rgp .rgp-ex{min-height:48px;margin:0;padding:6px 10px;border:1.5px solid var(--green);border-radius:14px;background:#fff;color:var(--green);font:inherit;font-size:15px;font-weight:800;cursor:pointer}#rgp .rgp-ex:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
+    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp .rgp-rvw{margin-left:-26px;margin-right:-26px}#rgp .rgp-rvs{padding-left:26px;padding-right:26px;scroll-padding:0 26px}#rgp-m{right:20px;bottom:20px;max-width:calc(100% - 40px);min-height:0}#rgp .rgp-lk{padding:16px 26px 0}}'
+    + '@media (min-width:720px) and (max-width:919px){#rgp .rgp-c{width:600px}#rgp .rgp-book{max-width:400px}#rgp.sm .rgp-c{width:440px}}'
+    + '@media (min-width:920px) and (min-height:521px){#rgp .rgp-c{width:min(960px,calc(100vw - 48px));height:min(600px,calc(100vh - 48px));max-height:none;overflow:hidden;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);grid-template-rows:auto auto minmax(0,1fr)}#rgp .rgp-u{grid-column:1/-1;grid-row:1}#rgp .rgp-lk{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;justify-content:center;padding:18px 26px;background:var(--sand);border-right:1px solid var(--line);min-height:0}#rgp .rgp-book{max-width:min(360px,calc(100vh - 290px))}#rgp .rgp-bc{margin-top:10px}#rgp .rgp-hd{grid-column:2;grid-row:2;padding:16px 56px 16px 24px}#rgp .rgp-hd .rgp-cv{display:none}#rgp .rgp-h{font-size:27px}#rgp .rgp-b{grid-column:2;grid-row:3;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:96px;padding:14px 24px 12px}#rgp .rgp-cta{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}#rgp .rgp-rvw{margin-left:-24px;margin-right:-24px}#rgp .rgp-rvs{padding-left:24px;padding-right:24px;scroll-padding:0 24px}#rgp .rgp-who li{padding:5px 10px;font-size:12.5px}#rgp .rgp-p{font-size:14px}}'
+    + '@media (max-width:359px){#rgp .rgp-hd .rgp-cv{width:72px;height:72px}#rgp .rgp-h{font-size:18.5px}#rgp .rgp-mh{font-size:17px}#rgp-m .rgp-mo{gap:8px;padding-right:0}#rgp-m .rgp-mc{width:40px;height:40px}#rgp-m .rgp-mt b{font-size:13.5px}#rgp-m .rgp-mt span{font-size:11.5px}}'
+    + '@media (max-height:620px) and (max-width:719px){#rgp .rgp-rv blockquote{font-size:14px}#rgp .rgp-hd .rgp-cv{width:72px;height:72px}}'
     + '@media (prefers-reduced-motion:reduce){#rgp,#rgp .rgp-c,#rgp-m{transition:none}#rgp .rgp-dot{animation:none}}';
   var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>';
@@ -186,11 +199,15 @@
     return '<div class="rgp-c" role="dialog" aria-modal="true" aria-labelledby="rgp-h" aria-describedby="rgp-p" tabindex="-1">'
       + '<button type="button" class="rgp-x" aria-label="Close">' + X + '</button>'
       + '<p class="rgp-u"><span class="rgp-dot" aria-hidden="true"></span><b>' + left + '</b><span>' + (early ? 'Order today, get it before Christmas' : 'The Kindle edition arrives today') + '</span></p>'
+      + '<div class="rgp-mini"><span class="rgp-cv">' + img(140) + '</span><div class="rgp-mi"><p class="rgp-mh">' + (early ? 'Gift <em>Rally Takes the Train</em> this Christmas' : 'Send <em>Rally Takes the Train</em> today') + '</p>'
+      + '<p class="rgp-st"><i role="img" aria-label="5 out of 5 stars">' + STAR + STAR + STAR + STAR + STAR + '</i>Reedsy “Must Read”</p></div>'
+      + '<div class="rgp-mb">' + a('rgp-go', link(early ? CFG.book : CFG.kindle, early ? 'paperback' : 'kindle'), early ? 'paperback' : 'kindle', '<b>' + (early ? 'Order on Amazon' : 'Get it on Kindle') + '</b>')
+      + '<button type="button" class="rgp-ex" aria-expanded="false">Look inside</button></div></div>'
       + '<div class="rgp-hd"><span class="rgp-cv">' + img(140) + '</span><div class="rgp-ht">'
       + '<p class="rgp-st"><i role="img" aria-label="5 out of 5 stars">' + STAR + STAR + STAR + STAR + STAR + '</i>Reedsy Discovery “Must Read”</p>'
       + '<h2 class="rgp-h" id="rgp-h">' + h + '</h2></div></div>'
-      + '<div class="rgp-b">'
       + look()
+      + '<div class="rgp-b">'
       + '<div class="rgp-sy"><p class="rgp-k">The book that inspired this site</p>'
       + '<p class="rgp-p" id="rgp-p">Kelsey’s mom talked about this story for years. She passed away in 2021 before she could write it, so Kelsey wrote it for her, in memory of her parents and of Rally, our real corgi.</p>'
       + '<p class="rgp-p">Rally rides the train up the coast to his grand-paw-rents and finds his courage in a dark tunnel. A 5-minute rhyming read-aloud, painted in real watercolor. <a class="rgp-os" href="/our-story" data-rgp-in="our_story">Read our story</a></p></div>'
@@ -215,7 +232,7 @@
       + '<span class="rgp-bl" data-rgp-label aria-live="polite"></span>'
       + '<button type="button" class="rgp-bb" data-rgp-turn="1" aria-label="Next page">' + ARR + '</button></div></section>';
   }
-  var turned = false, ended = false;
+  var turned = false, ended = false, invite = null;
   // how far they read (Matt, Dec 13: "i want to see how many pages they flip through in google analytics").
   // giftpop_page_turn: once for each page the first time it comes up (method page_2 ... page_7, then last_page).
   // giftpop_preview_done: once when the card closes, with how far they got (method read_3_pages, read_all_7).
@@ -388,7 +405,8 @@
       sx = sy = null;
     }, { passive: true });
     render();
-    setTimeout(peek, 1600);
+    invite = function () { setTimeout(peek, 1600); };
+    if (!small) invite();
     var rvs = root.querySelector('.rgp-rvs'), rd = root.querySelectorAll('.rgp-rd i'), seen = false;
     if (rvs) rvs.addEventListener('scroll', function () {
       var f = rvs.querySelector('.rgp-rv'), st = f ? f.getBoundingClientRect().width + 10 : 300, end = rvs.scrollLeft > rvs.scrollWidth - rvs.clientWidth - 8, at = end ? rd.length - 1 : Math.round(rvs.scrollLeft / st);
@@ -473,11 +491,26 @@
     root.innerHTML = html(why === 'again' || why === 'exit_intent');
     last = D.activeElement;
     clearTimeout(holdTimer); root.setAttribute('data-rtl-hold', '');
-    root.classList.add('on'); lock(true); inert(true);
+    // phones: by itself it comes up small (Matt, Dec 13: "make it smaller on mobile so it is expandable if they are
+    // interested so it is less intrusive"). A tap on the corner tab is interest already: that opens the whole card.
+    small = phone() && why !== 'tab';
+    root.classList.toggle('sm', small);
+    root.classList.add('on');
+    var card = root.querySelector('.rgp-c');
+    if (small) { card.setAttribute('role', 'region'); card.removeAttribute('aria-modal'); card.removeAttribute('aria-labelledby'); card.removeAttribute('aria-describedby'); card.setAttribute('aria-label', 'Gift Rally Takes the Train'); }
+    else { lock(true); inert(true); setTimeout(function () { try { card.focus({ preventScroll: true }); } catch (e) { } }, 60); }
     W.requestAnimationFrame(function () { W.requestAnimationFrame(function () { root.classList.add('in'); }); });
-    setTimeout(function () { try { root.querySelector('.rgp-c').focus({ preventScroll: true }); } catch (e) { } }, 60);
     swipe(); wire();
     track('view', {});
+  }
+  function expand() {
+    if (!open || !small) return;
+    small = false; root.classList.remove('sm');
+    var card = root.querySelector('.rgp-c');
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.removeAttribute('aria-label'); card.setAttribute('aria-labelledby', 'rgp-h'); card.setAttribute('aria-describedby', 'rgp-p');
+    lock(true); inert(true);
+    setTimeout(function () { try { card.focus({ preventScroll: true }); } catch (e) { } if (invite) invite(); }, 80);
+    track('expand', { time_in_popup_ms: Date.now() - shownAt });
   }
   // closing the card tucks it into the corner; only the corner tab's X is a "no"
   function hide(how, clicked) {
@@ -505,13 +538,20 @@
     hd.addEventListener('touchstart', function (e) { y0 = c.scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
     hd.addEventListener('touchmove', function (e) { if (y0 === null) return; var dy = e.touches[0].clientY - y0; if (dy > 0) c.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
     hd.addEventListener('touchend', function (e) { if (y0 === null) return; var dy = ((e.changedTouches[0] || {}).clientY || 0) - y0; y0 = null; c.style.transform = ''; if (dy > 80) hide('swipe'); });
+    // the small sheet: pull it up to open it, push it down to tuck it away
+    var mi = root.querySelector('.rgp-mini'), m0 = null;
+    if (mi) {
+      mi.addEventListener('touchstart', function (e) { m0 = e.touches[0].clientY; }, { passive: true });
+      mi.addEventListener('touchend', function (e) { if (m0 === null) return; var dy = ((e.changedTouches[0] || {}).clientY || 0) - m0; m0 = null; if (dy < -40) expand(); else if (dy > 50) hide('swipe'); });
+    }
   }
   root.addEventListener('click', function (e) {
     var t = e.target, go = t.closest && t.closest('[data-rgp-go]');
     var into = t.closest && t.closest('[data-rgp-in]');
     if (into) { track('link', { destination: into.getAttribute('data-rgp-in'), link_url: into.href, time_in_popup_ms: Date.now() - shownAt }); hide('link_' + into.getAttribute('data-rgp-in')); return; }
     if (go) { track('click', { destination: go.getAttribute('data-rgp-go'), placement: 'giftpop_' + go.getAttribute('data-rgp-go'), link_url: go.href, store: 'amazon', time_in_popup_ms: Date.now() - shownAt }); hide('link', true); return; }
-    if (t === root) { hide('backdrop'); return; }
+    if (t === root) { if (!small) hide('backdrop'); return; }
+    if (t.closest && t.closest('.rgp-ex')) { expand(); return; }
     if (t.closest && t.closest('.rgp-x')) { hide('close'); return; }
     if (t.closest && t.closest('.rgp-no')) hide('not_now');
   });
@@ -523,7 +563,7 @@
   D.addEventListener('keydown', function (e) {
     if (!open) return;
     if (e.key === 'Escape') { hide('escape'); return; }
-    if (e.key === 'Tab') {
+    if (e.key === 'Tab' && !small) {
       var f = [].slice.call(root.querySelectorAll('button:not([hidden]):not([disabled]),a[href]:not([tabindex="-1"]),.rgp-book,.rgp-rvs')), first = f[0], end = f[f.length - 1];
       if (e.shiftKey && (D.activeElement === first || D.activeElement === root.querySelector('.rgp-c'))) { e.preventDefault(); end.focus(); }
       else if (!e.shiftKey && D.activeElement === end) { e.preventDefault(); first.focus(); }

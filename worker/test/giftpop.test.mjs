@@ -67,7 +67,15 @@ function browser(path, opt = {}) {
   await b.go(6); assert.ok(!b.d.getElementById("rgp"), "nothing in the first 6 seconds");
   await b.go(1.5);
   const root = b.card(); assert.ok(root, "it opens once they have settled in (7 seconds, scrolled)");
-  const card = root.querySelector('[role="dialog"]'); assert.equal(card.getAttribute("aria-modal"), "true");
+  // phones: it comes up as a small sheet first, and the page stays theirs
+  assert.ok(root.classList.contains("sm") && !root.querySelector('[role="dialog"]') && root.querySelector('.rgp-c[role="region"]').getAttribute("aria-label"), "the small sheet is not a dialog");
+  assert.ok(!b.d.getElementById("page").inert && b.d.documentElement.style.overflow !== "hidden", "nothing is locked behind the small sheet");
+  assert.match(root.querySelector(".rgp-mh").textContent, /^Gift Rally Takes the Train this Christmas$/);
+  const mgo = root.querySelector('.rgp-mini a[data-rgp-go="paperback"]'); assert.ok(mgo.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && mgo.href.includes(TAG) && /Order on Amazon/.test(mgo.textContent), "order straight from the small sheet");
+  assert.equal(b.ev("view")[0].popup_state, "small");
+  root.querySelector(".rgp-ex").click(); await wait(150);
+  assert.ok(!root.classList.contains("sm") && b.ev("expand").length === 1, "Look inside opens the whole card");
+  const card = root.querySelector('[role="dialog"]'); assert.equal(card.getAttribute("aria-modal"), "true"); assert.equal(card.getAttribute("aria-labelledby"), "rgp-h");
   assert.match(root.querySelector(".rgp-h").textContent, /^Order Rally Takes the Train today, get it before Christmas$/);
   assert.match(root.querySelector(".rgp-u").textContent, /^12 days until Christmas\s*Order today, get it before Christmas$/, "the urgency bar");
   assert.equal(root.querySelectorAll(".rgp-who li").length, 6, "who it is for");
@@ -97,7 +105,7 @@ function browser(path, opt = {}) {
   assert.match(root.querySelector(".rgp-sy").textContent, /grand-paw-rents and finds his courage in a dark tunnel\. A 5-minute rhyming read-aloud, painted in real watercolor\./);
   const story = root.querySelector('a[data-rgp-in="our_story"]');
   assert.ok(story.getAttribute("href") === "/our-story" && !story.target, "our story opens on the site, in the same tab");
-  const links = [...root.querySelectorAll("a[href]")].filter((a) => a !== endLink && a !== story);
+  const links = [...root.querySelectorAll("a[href]")].filter((a) => a !== endLink && a !== story && !a.closest(".rgp-mini"));
   assert.equal(links.length, 3, "three ways to give it");
   for (const a of links) {
     assert.ok(a.href.startsWith("https://www.amazon.com/") && a.href.includes(TAG), "Amazon, with our tag: " + a.href);
@@ -164,7 +172,7 @@ function browser(path, opt = {}) {
   const lr = late.card();
   assert.ok(lr.querySelector('.rgp-go[data-rgp-go="kindle"]') && !/before Christmas/.test(lr.textContent), "late: Kindle first, no delivery promise");
   assert.match(lr.querySelector(".rgp-u").textContent, /^2 days until Christmas/);
-  assert.equal(lr.querySelectorAll("a[href*='tag=rallytakesthe-20']").length, 4);
+  assert.equal(lr.querySelectorAll("a[href*='tag=rallytakesthe-20']").length, 5);
   assert.ok(lr.querySelector('.rgp-pg--cta a').href.startsWith("https://www.amazon.com/dp/B0HN8Z34LP?"), "late: the preview ends at Kindle");
   console.log("ok giftpop next page, click, exit intent, late");
 }
