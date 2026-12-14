@@ -40789,7 +40789,7 @@
    "price_low": 39,
    "price_high": 72,
    "free": false,
-   "tickets": "On sale, selling fast: on December 9, 2026 every remaining day, December 10 to 21, still had seats in at least one class, but the 4:30 pm shows of December 10 to 13 were sold out in every class and Coach was gone on every 4:30 pm show",
+   "tickets": "Nearly sold out: seats on 4 of the 5 remaining days; December 18 was full and some single departures were full on December 17 and December 19 (checked December 14, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 9",
@@ -40879,20 +40879,16 @@
    },
    "sold_dates": [
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-18"
    ],
    "sold_times": {
-    "2026-12-10": [
+    "2026-12-17": [
      "16:30"
     ],
-    "2026-12-11": [
-     "16:30"
-    ],
-    "2026-12-12": [
-     "16:30"
-    ],
-    "2026-12-13": [
-     "16:30"
+    "2026-12-19": [
+     "13:30",
+     "19:00"
     ]
    },
    "tiers": [
@@ -40933,13 +40929,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-   "sched_checked": "2026-12-09",
+   "sched_checked": "2026-12-14",
    "departures": 57,
    "status_note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "The Adirondack Railroad starts its Polar Express with an opening scene in the lobby of Utica's Union Station at 321 Main Street, then boards for a trip north on the old New York Central Adirondack Division. Shows begin at 4:30 and 7:00 pm, with 1:30 pm shows on select December weekends, and the whole evening runs about two hours. The days still to come are December 10 to 13 and 17 to 21, 2026; on December 7 every one had tickets, though some classes were down to a seat or two.",
+    "lede": "The Adirondack Railroad starts its Polar Express with an opening scene in the lobby of Utica's Union Station at 321 Main Street, then boards for a trip north on the old New York Central Adirondack Division. Shows begin at 4:30 and 7:00 pm, with 1:30 pm shows on select December weekends, and the whole evening runs about two hours. The last shows are December 17 to 21, 2026. When we checked the booking calendar on December 14, December 18 was already full and the other four days were down to a few seats in one or two classes, so we would book soon.",
     "sections": [
      {
       "h": "The show starts in the station lobby",
