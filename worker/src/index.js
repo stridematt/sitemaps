@@ -1702,6 +1702,14 @@ var SHARED_SKIP_COOKIES = /(?:^|;\s*)(?:Locked|SQ_LANGUAGE_SESSION)=/i;
 /* Dec 3 2026 (Matt: "when you click on any of the flagship pages it is super slow to load"): the hub itself is
    shared the same way (built signed-out, the same page for every visitor and for Googlebot). */
 var SHARED_MORE = /* @__PURE__ */ new Set(["/christmas-events-for-kids"]);
+/* Dec 14 2026 (Workers Logs: GET /christmas-events-for-kids?q=Spring, CPU 1.56 s, wall 24.8 s, the visitor gave up):
+   the site search's Enter, the experience links and the hub's own number links open the hub with its finder's state
+   in the address (q the search, k the kind, w when, f free). Only the page's script reads them (hubsearch.js, hubpill.js);
+   the HTML is the same with or without them. But any query skipped the shared finished page, so every one of those
+   visits waited for a full hub build (2 to 6 s measured, much longer while other pages were building in the same copy
+   of the Worker). These are dropped from the shared request like tracking tags, so the visit gets the shared page
+   at once and the script still reads them from the address bar. Any other query (?x=1) still builds fresh. */
+var HUB_CLIENT_PARAMS = { "/christmas-events-for-kids": /* @__PURE__ */ new Set(["q", "k", "w", "f"]) };
 /* Dec 7 2026 (QA: the first visitor after a rebuild waited 3.4 s, cached visitors 0.5 s): the moved this-weekend pages
    use the shared finished page too (sharedPage: this data center's copy, then the copy every data center shares in KV,
    rebuilt after the response has gone out), and the 10-minute cron rebuilds them (warmWeekend), so after a deploy or at
@@ -1760,7 +1768,8 @@ function sharedPageRequest(request, path) {
   if (wide && !sharedEverywhere(path)) return null;
   if (request.headers.has("authorization") || SHARED_SKIP_COOKIES.test(request.headers.get("cookie") || "")) return null;
   const url = new URL(request.url);
-  for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k)) url.searchParams.delete(k); }
+  const clientOnly = HUB_CLIENT_PARAMS[path];
+  for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k) || (clientOnly && clientOnly.has(k))) url.searchParams.delete(k); }
   if (url.search) return null;
   const headers = new Headers(request.headers); headers.delete("cookie");
   // Dec 13 2026: event and city pages get few visits each, so most search visitors were the first in their data center
@@ -1785,6 +1794,7 @@ __name(sharedPageRequest, "sharedPageRequest");
    Nothing about the visitor is in the page: it is built signed-out and is the same for every visitor and for Google. */
 var PAGE_FRESH_MS = 5 * 60 * 1e3, PAGE_MAX_STALE_MS = 2 * 3600 * 1e3, PAGE_KV_TTL = 2 * 86400;
 var PAGE_REFRESHING = /* @__PURE__ */ new Set();
+var PAGE_MISS_RUN = /* @__PURE__ */ new Map();   // page key -> the build a visitor with no copy is waiting for
 // response headers worth keeping with the finished page (the rest are per-response or per-visitor)
 var PAGE_DROP_HEADERS = /^(?:set-cookie|content-length|content-encoding|transfer-encoding|age|date|expires|cf-[a-z-]+|server-timing|report-to|nel|x-rtt-page|x-rtt-built)$/i;
 function pageKeys(path, day, build) {
@@ -1874,7 +1884,12 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
     if (now - best.built > PAGE_FRESH_MS) refresh();
     return serve(best.body, best.headers, best.state, best.built);
   }
-  const m = await make(true);
+  // Dec 14 2026: visitors who come while this page is being built with no copy anywhere wait for that one build
+  // instead of each starting their own (four reloads of one page were four builds side by side in one copy)
+  const inFlight = PAGE_MISS_RUN.get(K.edge);
+  if (inFlight) { try { const w = await inFlight; if (w && w.body) return serve(w.body, w.headers, "miss-shared", w.built); } catch (e) { } }
+  const run = make(true); PAGE_MISS_RUN.set(K.edge, run);
+  let m; try { m = await run; } finally { if (PAGE_MISS_RUN.get(K.edge) === run) PAGE_MISS_RUN.delete(K.edge); }
   if (m.res) return m.res;
   ctx.waitUntil(m.save);
   return serve(m.body, m.headers, "miss", m.built);
