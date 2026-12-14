@@ -116,6 +116,8 @@ const names = (evs) => evs.map((e) => e[0]);
   for (const k of ["sms", "email", "whatsapp", "facebook", "x", "threads", "pinterest", "reddit", "linkedin", "telegram", "copy"]) assert.ok(box.includes(`data-sh="${k}"`), k);
   assert.ok(box.includes("https://hooks.zapier.com/hooks/catch/29219243/4rxgqhk/"), "posts to the share zap");
   assert.ok(!box.includes("__SHARE_HOOK__"));
+  assert.ok(box.indexOf("rtt-shb-css") < box.indexOf('id="tr-share"'), "styles come before the box, so it never paints unstyled (layout shift)");
+  assert.ok(!box.includes(`data-sh="messenger"]').hidden=false`), "Messenger is shown by CSS, not by script after load");
   assert.equal(TR.trShareBox({ ...ride, fh_open: 0 }, day), "", "no open days: no share box");
   assert.equal(TR.trShareBox({ ...ride, fhdn: false }, day), "", "no referral link: no share box");
   const posts = [], evs = [], opened = [];

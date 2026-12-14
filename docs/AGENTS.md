@@ -178,6 +178,11 @@ The repo is laid out so agents on different cities or features touch different l
   scroll on phones (0.1 is good); it is now open from the start. Test any guide at 390px on three fresh loads with the
   script in [agents/reviews/2026-12-09-alabama-state-guide-mobile.md](agents/reviews/2026-12-09-alabama-state-guide-mobile.md).
 
+- A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
+  styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
+  everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,
+  and don't show or hide buttons from script after load (use CSS media queries).
+
 ## 9. Keep this current
 
 When you ship something new or change how something works: update the feature's doc, add a row to section 5 if it's a
