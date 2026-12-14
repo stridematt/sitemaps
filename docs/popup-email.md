@@ -42,7 +42,12 @@ The browser posts to the site's Zapier hook (the same one as the ride gates), wi
 `season` 2027, `ride_id`, `ride`, `railroad`, `town`, `state`, `book_link`, `ride_page`, `ad_campaign`,
 `traffic_type`, `trigger`, `page`, `page_url`, `page_type`, plus the location fields from `__keGeo` when present.
 
-**Zapier needs one change:** route `list = christmas-train-link` to the English Christmas group (it is new), and map
+**Live setup (Dec 13 2026, Zapier "Global Email Sales" v20):** Catch Hook, Google Sheets log, then a Filter
+(`gate_version` exactly `cp-email-1`) and Gmail Send Email from hello@rallytakesthetrain.com (From Name "Matt at
+Rally Takes the Train", reply to hello@, subject "Your booking link for {ride}", HTML body with the red "See current
+price and availability" button on `book_link`, the ride page link and the coloring pages link). Other signups stop at
+the filter (filters use no tasks). Note: that zap had no Sender step; the full routing version is the paused draft
+"Backup - Global Email Sales". Later, for Sender: route `list = christmas-train-link` to the English Christmas group (it is new), and map
 `book_link`, `ride`, `ride_page` and `wants_next_season` to Sender custom fields so the emails can use them.
 
 ## The booking link in the email
