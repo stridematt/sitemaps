@@ -178,6 +178,14 @@ The repo is laid out so agents on different cities or features touch different l
   scroll on phones (0.1 is good); it is now open from the start. Test any guide at 390px on three fresh loads with the
   script in [agents/reviews/2026-12-09-alabama-state-guide-mobile.md](agents/reviews/2026-12-09-alabama-state-guide-mobile.md).
 
+- **Memory: never build many guides in one request.** A Worker has 128 MB. The state guides counted the state by healing
+  every pool guide at once (California 19, Florida 20, Texas 16) and holding each whole page; with the heal cache keyed by
+  `BUILD`, every deploy started it over. On Dec 13 2026 that was about 43,000 "Worker exceeded memory limit" errors in a
+  week and the four biggest state guides answering 500 every time (one isolate over the limit also kills the other
+  requests it is serving, so small pages failed with it). Pool guides are now read `WK_POOL_PAR` (2) at a time and only
+  their cards kept (`wkPoolCards`, `wkPoolOthers`); the count is cached without `BUILD`, with a 12 hour last good copy
+  (`wkPoolCountsLoad`). Anything new that reads other pages inside a request: a few at a time, keep only what you need.
+  Check Workers Logs (Observability, search "exceeded memory limit") after a big merge.
 - A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,
