@@ -66,6 +66,11 @@ styles, 250 to 400 KB of inline SVG), and about 18,000 characters outside Latin-
 the whole page as two bytes a character, so each copy is 4.5 to 6.8 MB. Fewer, smaller copies (moving inline scripts
 and styles out of the Squarespace post into files) is the next step if the errors come back.
 
+Dec 14 2026: the SITE_DIET blocks that can never run on a healed page now leave it as soon as it is read (`originDiet`,
+201 K and 7,955 of the 18,000 characters outside Latin-1): 4 to 10% less CPU per build, served pages the same. Making
+the page Latin-1 does not help (the heal writes its own ’ ✓ → characters, and the measured heap did not change).
+The inventory and the ordered list of what to move or delete in Squarespace: [origin-slimming.md](origin-slimming.md).
+
 ## Build time, not only memory (Dec 14 2026)
 
 Profile a build's time with `node --cpu-prof` on the same `run.mjs` and sort the profile by self time. On French city
