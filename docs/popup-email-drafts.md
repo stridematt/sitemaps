@@ -24,22 +24,22 @@ Merry Christmas,
 Matt
 Rally Takes the Train
 
-## 2. About a day later (only if seats are still open; stop if the ride sells out)
+## 2. About a day later (Sender sends to everyone in the flow; the link sends a sold out ride to its page)
 
 **Subject:** Seats for {ride} are still open
 **Preview:** Your link, in case you're ready now.
 
 Hi,
 
-Just a quick note: seats for {ride} were still open when we checked this morning. Christmas is close, so if you're
-thinking about it, now is a good time to look.
+Christmas is close and seats for {ride} sell in real time, so if you're still thinking about it, now is a good
+time to look. The link shows what's open right now.
 
 [Check open dates] → {book_link}
 
 Merry Christmas,
 Matt
 
-## 3. When seats run low (only once; stop at Christmas or when the ride sells out)
+## 3. When seats run low (needs a low seats signal from the site; a later build)
 
 **Subject:** Only a few dates left for {ride}
 **Preview:** The last open days are going.

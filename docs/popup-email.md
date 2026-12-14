@@ -54,11 +54,14 @@ instead; an unknown ride goes to the hub. Noindex, no cache.
 
 ## The emails (Sender)
 
-Sent as Matt from hello@rallytakesthetrain.com (that address has to be a verified sender in Sender). Three steps, all
-stopping at Christmas or when the ride sells out:
+Sent as Matt from hello@rallytakesthetrain.com (that address has to be a verified sender in Sender). Drafts:
+[popup-email-drafts.md](popup-email-drafts.md).
 
-1. Right away: the booking link for their train.
-2. About a day later, only if they have not booked and seats are open: a reminder with the link.
-3. When the ride's seats run low: a last-call alert with the link.
+1. Right away: the booking link for their train (Sender automation on the new subscriber).
+2. About a day later: a reminder with the link. Sender cannot see seats, so it sends to everyone in the flow; the link
+   itself protects them, because `/go/<ride>` sends a sold out or finished ride to its page instead of FareHarbor.
+3. When seats run low: needs the site to tell Sender (a later build: the Worker already knows `fh_open` and seat
+   status, and could post a "low seats" tag for that ride's subscribers through Zapier). Not live yet.
 
-Subscribers who ticked the 2027 box stay on the 2027 alerts list after Christmas; the others get nothing more.
+All of them should stop after December 25. Subscribers who ticked the 2027 box stay on the 2027 alerts list after
+Christmas; the others get nothing more.
