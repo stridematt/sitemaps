@@ -71,7 +71,11 @@ function browser(path, opt = {}) {
   assert.match(root.querySelector(".rgp-h").textContent, /^Order Rally Takes the Train today, get it before Christmas$/);
   assert.match(root.querySelector(".rgp-u").textContent, /^12 days until Christmas\s*Order today, get it before Christmas$/, "the urgency bar");
   assert.equal(root.querySelectorAll(".rgp-who li").length, 6, "who it is for");
-  assert.match(root.querySelector(".rgp-rv").textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
+  const rv = [...root.querySelectorAll(".rgp-rv")];
+  assert.equal(rv.length, 2, "two reviews");
+  assert.match(rv[0].textContent, /^“The view from the train as it approaches the tunnel’s end, emerging from darkness, is an artistic triumph\.”Kirkus Reviews$/, "the Kirkus line, word for word");
+  assert.ok(!rv[0].querySelector("a") && !/kirkusreviews\.com/.test(GIFTPOP_JS), "no link to Kirkus");
+  assert.match(rv[1].textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
   assert.equal(root.querySelector(".rgp-st i").getAttribute("aria-label"), "5 out of 5 stars");
   assert.ok(root.querySelector('.rgp-cta .rgp-go[data-rgp-go="paperback"]'), "the paperback is the red button, pinned");
   // look inside: the homepage's book, a page at a time; the cover, seven pages, then a way to the book

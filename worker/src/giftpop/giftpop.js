@@ -106,7 +106,7 @@
     + '#rgp .rgp-sy .rgp-p+.rgp-p{margin-top:8px}#rgp .rgp-os{display:inline-block;padding:12px 6px;margin:-8px 0;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#rgp .rgp-k{margin:0 0 7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
     + '#rgp .rgp-who{margin:12px 0 0}#rgp .rgp-who ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}'
     + '#rgp .rgp-who li{margin:0;padding:6px 11px;border-radius:99px;background:var(--sand);border:1px solid var(--line);font-size:13px;line-height:1.2;font-weight:700;color:var(--green)}#rgp .rgp-who li::before,#rgp .rgp-who li::marker{content:none}'
-    + '#rgp .rgp-rv{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}'
+    + '#rgp .rgp-rv+.rgp-rv{margin-top:8px}#rgp .rgp-rv{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}'
     + '#rgp .rgp-rv blockquote{margin:0;padding:0;border:0;background:none;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:15px;line-height:1.38;color:var(--ink)}'
     + '#rgp .rgp-rv figcaption{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--soft)}'
     // look inside: the homepage's book, one page at a time (its phone form), with the homepage's page curl
@@ -191,6 +191,9 @@
       + '<p class="rgp-p" id="rgp-p">Kelsey’s mom talked about this story for years. She passed away in 2021 before she could write it, so Kelsey wrote it for her, in memory of her parents and of Rally, our real corgi.</p>'
       + '<p class="rgp-p">Rally rides the train up the coast to his grand-paw-rents and finds his courage in a dark tunnel. A 5-minute rhyming read-aloud, painted in real watercolor. <a class="rgp-os" href="/our-story" data-rgp-in="our_story">Read our story</a></p></div>'
       + '<div class="rgp-who"><p class="rgp-k" id="rgp-w">Who is on your list?</p><ul aria-labelledby="rgp-w">' + WHO.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
+      // two reviews (Matt, Dec 13: Reedsy was there twice, so the Kirkus line too; no link to Kirkus)
+      + '<figure class="rgp-rv"><blockquote>“The view from the train as it approaches the tunnel’s end, emerging from darkness, is an artistic triumph.”</blockquote>'
+      + '<figcaption>Kirkus Reviews</figcaption></figure>'
       + '<figure class="rgp-rv"><blockquote>“This is one book my daughter requests to reread multiple times in one sitting… the perfect read-aloud for the dog-loving child.”</blockquote>'
       + '<figcaption>Kathryn Bettendorf, Reedsy Discovery</figcaption></figure>'
       + '<div class="rgp-cta">' + (early ? paper : kindle) + '</div><div class="rgp-two">' + (early ? kindle : paper) + ku + '</div>'

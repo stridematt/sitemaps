@@ -45,7 +45,9 @@ then show it a second time once they are engaged on the site."
     `destination` `preview_end`.
   - Not carried over from the homepage: the two-page spread and the closed cover that slides open (they need a wide
     screen), and the row of thumbnails. If the homepage pages change, update `CFG.pages` here.
-- **The Reedsy review** quote (the one the homepage uses), Kathryn Bettendorf, Reedsy Discovery.
+- **Two reviews**: Kirkus Reviews, "The view from the train as it approaches the tunnel's end, emerging from darkness, is
+  an artistic triumph." (Matt, Dec 13; credited by name, with no link, at his request), then the Reedsy quote the
+  homepage uses, Kathryn Bettendorf, Reedsy Discovery. The header keeps Reedsy's five stars and "Must Read".
 - **Order today on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`), pinned to the bottom of the card on small
   screens so it is always in view.
 - **Read it free on Kindle**, "Included with Kindle Unlimited" (`amazon.com/dp/B0HN8Z34LP`; Matt, Dec 13: the book is
