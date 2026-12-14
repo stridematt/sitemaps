@@ -102,7 +102,7 @@ if(d.readyState==="complete")later();else w.addEventListener("load",later);
 export const MV_CSS = `<style id="rtt-mv-css">aside.rtt-ad.rtt-ad--mv{display:block;margin:0;padding:0;border:0;min-height:0;clear:both}aside.rtt-ad.rtt-ad--mv:not(:has(*)){height:0;overflow:hidden}html.rtt-adfree aside.rtt-ad--mv,html.rtt-kids-mode aside.rtt-ad--mv{display:none!important}</style>`;
 
 export function mvInject(html, p) {
-  let out = String(html);
+  let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);
@@ -153,4 +153,24 @@ export async function serveAdsTxt(request, ctx) {
   }
   const body = adsTxtMerge(mv || "", ADS_OWN);
   return new Response(request.method === "HEAD" ? null : body, { headers: { ...headers, "x-rtt-ads": from } });
+}
+
+/* Google's consent and messaging library (Funding Choices) loaded twice (Dec 14 2026, Matt: "Fix the double consent
+   script now"). The site's ad-blocking recovery tag (Squarespace header code injection, "Ad-blocking recovery v1",
+   Nov 29: the "Make it magical for $1" message) loaded fundingchoicesmessages.google.com/i/pub-<id>?ers=1, and AdSense's
+   own adsbygoogle.js loads the same library again (/i/ca-pub-<id>) for its privacy messages: two 70 KB downloads and
+   about 15 requests on every ad page. The recovery tag is only needed when an ad blocker stopped adsbygoogle.js (then
+   AdSense's copy never loads). So the Worker makes the tag wait: if adsbygoogle.js loads and runs, the tag is skipped;
+   if it is blocked (error, or never runs) the tag loads as before; a page with no AdSense script loads it after 6 s
+   as before. Still only through rttAdGate. If the block in Squarespace changes, the text stops matching and the page
+   keeps its old behaviour. When Mediavine launches and AdSense comes out, remove the recovery block in Squarespace
+   (Mediavine has its own ad block recovery, switched on in its dashboard). test/mediavine.test.mjs */
+export const FC_LOAD_OLD = "if(typeof w.rttAdGate==='function')w.rttAdGate(load);";
+export const FC_LOAD_NEW = "if(typeof w.rttAdGate==='function')w.rttAdGate(function(){var done=0,n=0;function go(){if(!done){done=1;load()}}function ran(){return !!(w.adsbygoogle&&w.adsbygoogle.loaded===true)}function ads(e){var t=e&&e.target;return !!(t&&t.tagName==='SCRIPT'&&/adsbygoogle\\.js/.test(t.src||''))}"
+  + "d.addEventListener('error',function(e){if(ads(e))go()},true);d.addEventListener('load',function(e){if(ads(e))setTimeout(function(){if(ran())done=1;else go()},400)},true);"
+  + "(function look(){if(done)return;if(ran()){done=1;return}if(d.querySelector('script[src*=\"adsbygoogle.js\"]')){if((n+=250)>=8000)return go()}else if((n+=250)>=6000)return go();setTimeout(look,250)})()});";
+export function fcOnce(html) {
+  const s = String(html), i = s.indexOf(FC_LOAD_OLD);
+  if (i < 0 || !s.slice(Math.max(0, i - 1500), i).includes("data-rtt-fc")) return s;
+  return s.slice(0, i) + FC_LOAD_NEW + s.slice(i + FC_LOAD_OLD.length);
 }
