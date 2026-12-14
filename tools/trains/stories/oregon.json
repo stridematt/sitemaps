@@ -69,7 +69,42 @@
   ],
   "checked": "2026-12-02",
   "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel.",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Mount Hood Railroad",
+   "credit_url": "https://www.mthoodrr.com/",
+   "social": "or-hood-river-v2-social",
+   "photos": [
+    {
+     "file": "or-hood-river-v2-1",
+     "w": 2000,
+     "h": 1333,
+     "alt": "The Hood River depot at night with a tall lit Christmas tree and falling snow",
+     "cap": "The Hood River depot and its Christmas tree."
+    },
+    {
+     "file": "or-hood-river-v2-2",
+     "w": 2000,
+     "h": 1198,
+     "alt": "Families boarding a red and yellow passenger car at night beside the lit Christmas tree",
+     "cap": "Boarding beside the depot tree."
+    },
+    {
+     "file": "or-hood-river-v2-3",
+     "w": 2048,
+     "h": 1365,
+     "alt": "A two story house trimmed in colored lights beside a huge lit tree at night",
+     "cap": "One of the lit scenes along the ride."
+    },
+    {
+     "file": "or-hood-river-v2-4",
+     "w": 2560,
+     "h": 1920,
+     "alt": "The long depot building outlined in white lights on a snowy night",
+     "cap": "The depot lit up for the season."
+    }
+   ]
+  }
  },
  "or-garibaldi-tree-lighting": {
   "lede": "The Rockaway Beach Tree Lighting Train has already run for 2026: it was one night only, Friday, November 27. Families who want a holiday steam train on the north Oregon coast this month should book the same railroad's Candy Cane Express from Garibaldi, which was still bookable on twelve December dates when this page was checked.",

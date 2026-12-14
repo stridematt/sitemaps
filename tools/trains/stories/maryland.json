@@ -194,7 +194,35 @@
   ],
   "checked": "2026-12-04",
   "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates.",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Western Maryland Scenic Railroad",
+   "credit_url": "https://wmsr.com/",
+   "social": "md-cumberland-v2-social",
+   "photos": [
+    {
+     "file": "md-cumberland-v2-1",
+     "w": 2560,
+     "h": 1920,
+     "alt": "A long first class car with rows of brown leather armchairs and big windows",
+     "cap": "First class seating."
+    },
+    {
+     "file": "md-cumberland-v2-2",
+     "w": 2048,
+     "h": 1335,
+     "alt": "Two young girls in pajamas looking up at a conductor holding a lantern",
+     "cap": "A visit from the conductor."
+    },
+    {
+     "file": "md-cumberland-v2-3",
+     "w": 800,
+     "h": 421,
+     "alt": "A dome car glowing green with garland lights along the curved ceiling",
+     "cap": "A dome car lit in green."
+    }
+   ]
+  }
  },
  "md-colesville": {
   "lede": "Holly TrolleyFest at the National Capital Trolley Museum in Colesville is a ride on a historic streetcar along the museum's mile-long woodland railway, with Santa and Mrs. Claus waiting to greet visitors, a holiday model railroad, children's crafts, hot chocolate and treats. It runs Saturdays and Sundays through December 23, 2026, from 10:30 am to 5:00 pm. Admission is $15 a person and must be bought in advance.",

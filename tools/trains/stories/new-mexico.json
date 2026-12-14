@@ -159,6 +159,34 @@
   ],
   "checked": "2026-12-09",
   "book": "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Sky Railway",
+   "credit_url": "https://www.skyrailway.com/",
+   "social": "nm-lamy-v2-social",
+   "photos": [
+    {
+     "file": "nm-lamy-v2-1",
+     "w": 1600,
+     "h": 1236,
+     "alt": "A blue and white diesel locomotive numbered 93 with a large wreath and red bows on its nose",
+     "cap": "Locomotive 93 with its wreath."
+    },
+    {
+     "file": "nm-lamy-v2-2",
+     "w": 1920,
+     "h": 2560,
+     "alt": "Children sitting on a rug listening to a story in a train car decorated with a tree and toys",
+     "cap": "Story time in a decorated car."
+    },
+    {
+     "file": "nm-lamy-v2-3",
+     "w": 1081,
+     "h": 1016,
+     "alt": "A purple dragon character, a woman in a red coat and Santa waving from the back platform of a silver railcar",
+     "cap": "Waving from the back platform."
+    }
+   ]
+  }
  }
 }

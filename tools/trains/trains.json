@@ -8146,7 +8146,7 @@
    "museum": "/museums/yosemite-mountain-sugar-pine-railroad-fish-camp-california",
    "lat": 37.4799,
    "lng": -119.64091,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-fishcamp-v2-1-1280.jpg",
    "museum_address": {
     "name": "Yosemite Mountain Sugar Pine Railroad",
     "streetAddress": "56001 Highway 41",
@@ -8346,7 +8346,42 @@
      "https://ymsprr.com/about/"
     ],
     "checked": "2026-12-02",
-    "lightframe": true
+    "lightframe": true,
+    "media": {
+     "credit": "Yosemite Mountain Sugar Pine Railroad",
+     "credit_url": "https://ymsprr.com/",
+     "social": "ca-fishcamp-v2-social",
+     "photos": [
+      {
+       "file": "ca-fishcamp-v2-1",
+       "w": 2560,
+       "h": 1707,
+       "alt": "A small steam locomotive and green cars wrapped in colored lights, puffing steam among tall pines at night",
+       "cap": "The steam train in the pines after dark."
+      },
+      {
+       "file": "ca-fishcamp-v2-2",
+       "w": 2234,
+       "h": 1175,
+       "alt": "A string of green open cars outlined in colored lights at the station at night",
+       "cap": "The train wrapped in lights at the station."
+      },
+      {
+       "file": "ca-fishcamp-v2-3",
+       "w": 2560,
+       "h": 1707,
+       "alt": "Inside an open sided car with wooden benches and posts wrapped in colored lights",
+       "cap": "Open air seating under the lights."
+      },
+      {
+       "file": "ca-fishcamp-v2-4",
+       "w": 2560,
+       "h": 1707,
+       "alt": "The Yosemite Mountain Sugar Pine Railroad station building trimmed in colored lights at dusk",
+       "cap": "The station at dusk."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -9785,7 +9820,7 @@
    "museum": "/museums/georgetown-loop-railroad-colorado",
    "lat": 39.71789,
    "lng": -105.69449,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/co-georgetown-day-v2-1-1280.jpg",
    "museum_address": {
     "name": "Georgetown Loop Railroad",
     "streetAddress": "646 Loop Drive",
@@ -10049,7 +10084,35 @@
      "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/?full-items=yes&flow=1481525"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "media": {
+     "credit": "Georgetown Loop Railroad",
+     "credit_url": "https://www.georgetownlooprr.com/",
+     "social": "co-georgetown-day-v2-social",
+     "photos": [
+      {
+       "file": "co-georgetown-day-v2-1",
+       "w": 1024,
+       "h": 538,
+       "alt": "Santa in a red suit walking down the aisle of a decorated coach as passengers take photos",
+       "cap": "Santa visits each car."
+      },
+      {
+       "file": "co-georgetown-day-v2-2",
+       "w": 650,
+       "h": 433,
+       "alt": "A parlor car with red chairs, small tables and green garland along the windows",
+       "cap": "The parlor car trimmed with garland."
+      },
+      {
+       "file": "co-georgetown-day-v2-3",
+       "w": 650,
+       "h": 488,
+       "alt": "A historic car with carved wooden arches, red seats and garland, with the name Waldorf above the door",
+       "cap": "The Waldorf car."
+      }
+     ]
+    }
    },
    "notes": [
     [
@@ -27634,7 +27697,7 @@
    "museum": "/museums/western-maryland-scenic-railroad-cumberland",
    "lat": 39.65131,
    "lng": -78.75796,
-   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md-christmas-nov-21-to-dec-24-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/md-cumberland-v2-1-1280.jpg",
    "ev_name": "THE POLAR EXPRESS Train Ride at Western Maryland Scenic Railroad",
    "ev_start": "2026-11-22T15:00:00-05:00",
    "ev_end": "2026-12-24",
@@ -27878,7 +27941,35 @@
     ],
     "checked": "2026-12-04",
     "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates.",
-    "lightframe": true
+    "lightframe": true,
+    "media": {
+     "credit": "Western Maryland Scenic Railroad",
+     "credit_url": "https://wmsr.com/",
+     "social": "md-cumberland-v2-social",
+     "photos": [
+      {
+       "file": "md-cumberland-v2-1",
+       "w": 2560,
+       "h": 1920,
+       "alt": "A long first class car with rows of brown leather armchairs and big windows",
+       "cap": "First class seating."
+      },
+      {
+       "file": "md-cumberland-v2-2",
+       "w": 2048,
+       "h": 1335,
+       "alt": "Two young girls in pajamas looking up at a conductor holding a lantern",
+       "cap": "A visit from the conductor."
+      },
+      {
+       "file": "md-cumberland-v2-3",
+       "w": 800,
+       "h": 421,
+       "alt": "A dome car glowing green with garland lights along the curved ceiling",
+       "cap": "A dome car lit in green."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -39980,7 +40071,7 @@
    "museum": "/museums/sky-railway-santa-fe-new-mexico",
    "lat": 35.48549,
    "lng": -105.88629,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nm-lamy-v2-1-1280.jpg",
    "museum_address": {
     "name": "Sky Railway",
     "streetAddress": "430 W Manhattan Ave",
@@ -40210,7 +40301,35 @@
     ],
     "checked": "2026-12-09",
     "book": "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com",
-    "lightframe": true
+    "lightframe": true,
+    "media": {
+     "credit": "Sky Railway",
+     "credit_url": "https://www.skyrailway.com/",
+     "social": "nm-lamy-v2-social",
+     "photos": [
+      {
+       "file": "nm-lamy-v2-1",
+       "w": 1600,
+       "h": 1236,
+       "alt": "A blue and white diesel locomotive numbered 93 with a large wreath and red bows on its nose",
+       "cap": "Locomotive 93 with its wreath."
+      },
+      {
+       "file": "nm-lamy-v2-2",
+       "w": 1920,
+       "h": 2560,
+       "alt": "Children sitting on a rug listening to a story in a train car decorated with a tree and toys",
+       "cap": "Story time in a decorated car."
+      },
+      {
+       "file": "nm-lamy-v2-3",
+       "w": 1081,
+       "h": 1016,
+       "alt": "A purple dragon character, a woman in a red coat and Santa waving from the back platform of a silver railcar",
+       "cap": "Waving from the back platform."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -49222,7 +49341,7 @@
    "museum": "/museums/mount-hood-railroad-hood-river-oregon",
    "lat": 45.70911,
    "lng": -121.52602,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-hood-river-v2-1-1280.jpg",
    "museum_address": {
     "name": "Mount Hood Railroad",
     "streetAddress": "110 Railroad Avenue",
@@ -49377,7 +49496,42 @@
     ],
     "checked": "2026-12-02",
     "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel.",
-    "lightframe": true
+    "lightframe": true,
+    "media": {
+     "credit": "Mount Hood Railroad",
+     "credit_url": "https://www.mthoodrr.com/",
+     "social": "or-hood-river-v2-social",
+     "photos": [
+      {
+       "file": "or-hood-river-v2-1",
+       "w": 2000,
+       "h": 1333,
+       "alt": "The Hood River depot at night with a tall lit Christmas tree and falling snow",
+       "cap": "The Hood River depot and its Christmas tree."
+      },
+      {
+       "file": "or-hood-river-v2-2",
+       "w": 2000,
+       "h": 1198,
+       "alt": "Families boarding a red and yellow passenger car at night beside the lit Christmas tree",
+       "cap": "Boarding beside the depot tree."
+      },
+      {
+       "file": "or-hood-river-v2-3",
+       "w": 2048,
+       "h": 1365,
+       "alt": "A two story house trimmed in colored lights beside a huge lit tree at night",
+       "cap": "One of the lit scenes along the ride."
+      },
+      {
+       "file": "or-hood-river-v2-4",
+       "w": 2560,
+       "h": 1920,
+       "alt": "The long depot building outlined in white lights on a snowy night",
+       "cap": "The depot lit up for the season."
+      }
+     ]
+    }
    },
    "notes": [
     [
