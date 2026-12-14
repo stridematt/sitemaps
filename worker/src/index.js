@@ -1702,6 +1702,14 @@ var SHARED_SKIP_COOKIES = /(?:^|;\s*)(?:Locked|SQ_LANGUAGE_SESSION)=/i;
 /* Dec 3 2026 (Matt: "when you click on any of the flagship pages it is super slow to load"): the hub itself is
    shared the same way (built signed-out, the same page for every visitor and for Googlebot). */
 var SHARED_MORE = /* @__PURE__ */ new Set(["/christmas-events-for-kids"]);
+/* Dec 14 2026 (Workers Logs: GET /christmas-events-for-kids?q=Spring, CPU 1.56 s, wall 24.8 s, the visitor gave up):
+   the site search's Enter, the experience links and the hub's own number links open the hub with its finder's state
+   in the address (q the search, k the kind, w when, f free). Only the page's script reads them (hubsearch.js, hubpill.js);
+   the HTML is the same with or without them. But any query skipped the shared finished page, so every one of those
+   visits waited for a full hub build (2 to 6 s measured, much longer while other pages were building in the same copy
+   of the Worker). These are dropped from the shared request like tracking tags, so the visit gets the shared page
+   at once and the script still reads them from the address bar. Any other query (?x=1) still builds fresh. */
+var HUB_CLIENT_PARAMS = { "/christmas-events-for-kids": /* @__PURE__ */ new Set(["q", "k", "w", "f"]) };
 /* Dec 7 2026 (QA: the first visitor after a rebuild waited 3.4 s, cached visitors 0.5 s): the moved this-weekend pages
    use the shared finished page too (sharedPage: this data center's copy, then the copy every data center shares in KV,
    rebuilt after the response has gone out), and the 10-minute cron rebuilds them (warmWeekend), so after a deploy or at
@@ -1760,7 +1768,8 @@ function sharedPageRequest(request, path) {
   if (wide && !sharedEverywhere(path)) return null;
   if (request.headers.has("authorization") || SHARED_SKIP_COOKIES.test(request.headers.get("cookie") || "")) return null;
   const url = new URL(request.url);
-  for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k)) url.searchParams.delete(k); }
+  const clientOnly = HUB_CLIENT_PARAMS[path];
+  for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k) || (clientOnly && clientOnly.has(k))) url.searchParams.delete(k); }
   if (url.search) return null;
   const headers = new Headers(request.headers); headers.delete("cookie");
   // Dec 13 2026: event and city pages get few visits each, so most search visitors were the first in their data center
@@ -1785,6 +1794,7 @@ __name(sharedPageRequest, "sharedPageRequest");
    Nothing about the visitor is in the page: it is built signed-out and is the same for every visitor and for Google. */
 var PAGE_FRESH_MS = 5 * 60 * 1e3, PAGE_MAX_STALE_MS = 2 * 3600 * 1e3, PAGE_KV_TTL = 2 * 86400;
 var PAGE_REFRESHING = /* @__PURE__ */ new Set();
+var PAGE_MISS_RUN = /* @__PURE__ */ new Map();   // page key -> the build a visitor with no copy is waiting for
 // response headers worth keeping with the finished page (the rest are per-response or per-visitor)
 var PAGE_DROP_HEADERS = /^(?:set-cookie|content-length|content-encoding|transfer-encoding|age|date|expires|cf-[a-z-]+|server-timing|report-to|nel|x-rtt-page|x-rtt-built)$/i;
 function pageKeys(path, day, build) {
@@ -1874,7 +1884,12 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
     if (now - best.built > PAGE_FRESH_MS) refresh();
     return serve(best.body, best.headers, best.state, best.built);
   }
-  const m = await make(true);
+  // Dec 14 2026: visitors who come while this page is being built with no copy anywhere wait for that one build
+  // instead of each starting their own (four reloads of one page were four builds side by side in one copy)
+  const inFlight = PAGE_MISS_RUN.get(K.edge);
+  if (inFlight) { try { const w = await inFlight; if (w && w.body) return serve(w.body, w.headers, "miss-shared", w.built); } catch (e) { } }
+  const run = make(true); PAGE_MISS_RUN.set(K.edge, run);
+  let m; try { m = await run; } finally { if (PAGE_MISS_RUN.get(K.edge) === run) PAGE_MISS_RUN.delete(K.edge); }
   if (m.res) return m.res;
   ctx.waitUntil(m.save);
   return serve(m.body, m.headers, "miss", m.built);
@@ -11810,14 +11825,31 @@ __name(guardMerge, "guardMerge");
 var guideBase = (to) => to.replace(/\/this-weekend$/, "");
 function guardKnown(to) { const v = GUARD_LIVE.get(guideBase(to)); return !!(v && v.ok); }
 __name(guardKnown, "guardKnown");
+/* Dec 14 2026 (Matt: requests taking 20 to 35 seconds, the home page, the hub, church pages and even 70 ms page files):
+   the sweep below asked Squarespace about all 220 guides one after another, about 0.3 s each, every 5 minutes in every
+   copy of the Worker, inside whichever visitor's request came next. That is about 65 s of waiting, so it ran into the
+   30 s limit for work after the response ("waitUntil() tasks did not complete ... cancelled") every time, took that
+   request's own saves (page refreshes, cache writes) down with it, and started over 5 minutes later. Every one of the
+   220 guides answered 200 that night. Now:
+   - a guide that answered 200 is believed for GUARD_OK_MS (1 hour); one that did not is asked again after GUARD_MS
+     (5 minutes, as before), so a guide that goes live is still picked up within 5 minutes
+   - the sweep asks GUARD_PAR (6) guides at a time, each check gives up after GUARD_FETCH_MS (the last answer stands),
+     and no new check starts after GUARD_SWEEP_MS, so the sweep always ends well inside the 30 s
+   - the answers are kept in this data center's cache (GUARD_SNAP_KEY), so a new copy of the Worker (every deploy) starts
+     from them instead of asking about every guide again */
+var GUARD_OK_MS = 60 * 60 * 1000, GUARD_PAR = 6, GUARD_FETCH_MS = 5000, GUARD_SWEEP_MS = 20000;
+var GUARD_SNAP_KEY = "https://rtt-guard.internal/live?v=1";
+function guardFresh(v, now) { return !!v && now - v.at < (v.ok ? GUARD_OK_MS : GUARD_MS); }
+__name(guardFresh, "guardFresh");
 async function guideLive(to, now = Date.now(), fetcher = fetch) {
   const g = guideBase(to), v = GUARD_LIVE.get(g);
-  if (v && now - v.at < GUARD_MS) return v.ok;
+  if (guardFresh(v, now)) return v.ok;
   // Dec 9 2026: the Massachusetts guides were public but the check kept failing (the Worker's own-zone subrequest, sent
   // with no user-agent, never answered 200), so the town pages answered 410. It now asks the Squarespace site domain
   // first, with our own user-agent, and falls back to the www address.
   let ok = false, err = 0;
   const init = { headers: { "user-agent": GUARD_UA, accept: "application/json" }, cf: { cacheTtl: 60, cacheEverything: true } };
+  if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(GUARD_FETCH_MS);
   // Dec 13 2026: only the status is read; the page itself (about 1 MB of JSON per guide, 220 guides every 5 minutes in
   // every copy of the Worker, 0.6 s of CPU in a cold state guide build) is left unread and dropped
   for (const o of GUARD_ORIGINS) { try { const r = await fetcher(o + g + "?format=json", init); try { if (r.body && r.body.cancel) r.body.cancel().catch(() => { }); } catch (e) { } if (r.status === 200) { ok = true; break; } } catch (e) { err++; } }
@@ -11835,9 +11867,29 @@ async function guardedRedirect(path, now, fetcher) {
 }
 __name(guardedRedirect, "guardedRedirect");
 var guardSweep = 0;
-async function refreshGuards(now = Date.now(), fetcher = fetch) {
+var guardSnapRead = false;
+async function refreshGuards(now = Date.now(), fetcher = fetch, opt = {}) {
   guardSweep = now;
-  for (const g of new Set(Object.values(RTT_GUARDED).map(guideBase))) await guideLive(g, now, fetcher);
+  const cache = opt.cache !== undefined ? opt.cache : (typeof caches !== "undefined" ? caches.default : null);
+  const clock = opt.clock || Date.now, t0 = clock();
+  // a new copy of the Worker: start from this data center's last answers
+  if (cache && (!guardSnapRead || !GUARD_LIVE.size)) {
+    guardSnapRead = true;
+    try { const r = await cache.match(GUARD_SNAP_KEY); const j = r ? await r.json() : null;
+      if (j && typeof j === "object") for (const [g, v] of Object.entries(j)) { const o = GUARD_LIVE.get(g); if (v && typeof v.at === "number" && (!o || v.at > o.at)) GUARD_LIVE.set(g, { ok: !!v.ok, at: v.at }); }
+    } catch (e) { }
+  }
+  const todo = [...new Set(Object.values(RTT_GUARDED).map(guideBase))].filter((g) => !guardFresh(GUARD_LIVE.get(g), now));
+  if (!todo.length) return 0;
+  let i = 0, n = 0;
+  const lane = async () => { while (i < todo.length && clock() - t0 < GUARD_SWEEP_MS) { const g = todo[i++]; n++; try { await guideLive(g, now, fetcher); } catch (e) { } } };
+  await Promise.all(Array.from({ length: Math.min(GUARD_PAR, todo.length) }, lane));
+  if (cache) {
+    const snap = {}; for (const [g, v] of GUARD_LIVE) snap[g] = v;
+    try { await cache.put(GUARD_SNAP_KEY, new Response(JSON.stringify(snap), { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } })); } catch (e) { }
+  }
+  console.log("guard sweep", n, "of", todo.length, "in", clock() - t0, "ms");
+  return n;
 }
 __name(refreshGuards, "refreshGuards");
 /* Dec 13 2026 (state guides took 12 s to build): this looked for each of the 3,718 guarded town paths in the whole page

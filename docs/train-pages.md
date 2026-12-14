@@ -175,3 +175,13 @@ hidden tab. Arrow keys move it when a photo has focus. A photo opens the viewer 
 it at the first. One or two photos: no motion and no controls. The first photo is the only high priority image; photos
 3 and on load lazily; phones get the 640 or 960 files (`sizes` 50vw). Its CSS is in `TR_SB_CSS` at the top of the page,
 so it adds no layout shift. GA4: `ride_photo_carousel` {action: pause, play, next, previous, swipe}. Test: `ridehero`.
+
+## Other rides from the same railroad (Dec 14 2026)
+
+Matt, on the Chattanooga pages: a reader who lands on the wrong ride should see the railroad's other options and book
+them from where they are. `trOtherRidesBox` (trains.js) puts a box right under the ticket box on every ride page whose
+railroad has two or more ride pages. It lists each other ride still running this season (over, postponed and cancelled
+rides are left out): the town, the fare, the seat state, the days it has left, the days with seats, and its own
+"Book instantly" button (`trBookBtn`, the FareHarbor referral link) or a link to its page ("See the waitlist" when it
+is sold out). Rides with seats come first, then by their next open day. The side by side table further down the page
+(`trSisterHtml`) is unchanged.
