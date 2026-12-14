@@ -3,8 +3,8 @@
 
    The banner (#rtt-cc) is drawn by "Europe: one consent prompt v1" in Squarespace's site-wide header code injection
    (docs/squarespace-code-injection.md): visitors whose browser time zone is in Europe, until they choose. It was a card
-   198px tall on a phone (a quarter of the screen) and 440 by 170px on a computer. Squarespace's own cookie banner is
-   off, so this is the only one.
+   198px tall on a phone (a quarter of the screen) and 440 by 170px on a computer. Everyone else gets Squarespace's own
+   cookie banner (SQ_CSS below).
 
    The Worker changes two things and nothing else, on every page it serves (siteDietOnly in index.js):
    - the banner's words: a short line for phones and tablets, "Cookies for stats and ads?", where "Cookies" is the link
@@ -34,9 +34,25 @@ export const CC_CSS = `<style id="rtt-cc-slim">`
   + `@media (min-width:1100px){${S} .rtt-cc-l{display:inline}${S} .rtt-cc-s{display:none}}`
   + `</style>`;
 
+/* Squarespace's own cookie banner (Dec 14 2026). It is on (Settings, Cookies and Data Privacy, "Cookie banner"), and it is
+   the one visitors outside Europe see: the Europe script above stands down for everyone else. Jacob DiBiase (Mediavine)
+   still saw it at the bottom on Dec 14, so its Position (Site Styles, Cookie Banner) is now Top. Its look comes from "RTT
+   cookie banner style" in the header code injection, made for the bottom: a yellow line and a shadow on its top edge,
+   234px tall on a phone. On top it sits inside the header, under the announcement bar, so the line and shadow go to its
+   bottom edge, and on phones it is tighter: smaller text, the three buttons on one row. */
+const Q = "html body .gdpr-cookie-banner";
+export const SQ_CSS = `<style id="rtt-sq-cc">`
+  + `${Q}.TOP{border-top:0!important;border-bottom:3px solid #f2b705!important;box-shadow:0 6px 24px rgba(0,0,0,.25)!important}`
+  + `@media (max-width:640px){${Q}.TOP{padding:10px 14px!important}${Q}.TOP .disclaimer-text,${Q}.TOP .disclaimer-text p{font-size:13px!important;line-height:1.4!important}`
+  + `${Q}.TOP .button-group{flex-wrap:nowrap!important;gap:6px!important;margin-top:8px!important}${Q}.TOP .button-group button{min-width:0!important;min-height:40px!important;padding:4px 6px!important;font-size:13px!important;line-height:1.15!important;white-space:normal!important}}`
+  + `</style>`;
+
 // pages that carry the banner's script get the new words and the style block (once)
 export function cookieSlim(html) {
   let out = String(html);
+  if (out.includes('"isCookieBannerEnabled":true') && !out.includes('id="rtt-sq-cc"')) {
+    const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + SQ_CSS + out.slice(h);
+  }
   if (!out.includes("#rtt-cc{")) return out;
   if (out.includes(CC_OLD)) out = out.split(CC_OLD).join(CC_NEW);
   if (!out.includes('id="rtt-cc-slim"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + CC_CSS + out.slice(h); }

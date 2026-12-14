@@ -16,12 +16,19 @@ await t("homepage: an edited wrapper or another script with the same start is le
   const other = `<script>${MV_HOME_SKIP}s.src='/other.js';</script>`;
   assert.equal(mvInject(page("", other), "/"), page("", other));
 });
-await t("other pages: the wrapper is untouched, the style and the script go in once; Our Story gets nothing", () => {
+await t("other pages: the wrapper is untouched, the style and the script go in once; Our Story too (Dec 14)", () => {
   const out = mvInject(page("<main></main>", WRAP), "/blog/x");
   assert.ok(out.includes(MV_HOME_SKIP));
   assert.equal(out.split('id="rtt-mv-js"').length, 2); assert.equal(out.split('id="rtt-mv-css"').length, 2);
   assert.equal(mvInject(out, "/blog/x"), out);
-  assert.equal(mvInject(page("<main></main>"), "/our-story"), page("<main></main>"));
+  const os = mvInject(page("<main></main>"), "/our-story");
+  assert.equal(os.split('id="rtt-mv-js"').length, 2);
+});
+await t("the organizer page and Our Story get slots before headings (Jacob, Dec 14: no mv-ad-slot on either)", () => {
+  const list = new RegExp(MV_JS.match(/var LIST=\/(.+?)\/;/)[1].replace(/\\\\/g, "\\"));
+  for (const p of ["/christmas-events/organizer", "/our-story", "/whistle-stop"]) assert.ok(list.test(p), p);
+  for (const p of ["/christmas-events/organizer/x", "/christmas-events", "/our-story-2"]) assert.ok(!list.test(p), p);
+  assert.ok(!MV_JS.includes('"/our-story")return'));
 });
 
 const open = async (path, body, setup, cls) => {

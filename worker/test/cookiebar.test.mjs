@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cookieSlim, CC_OLD, CC_NEW, CC_CSS } from '../src/cookiebar.js';
+import { cookieSlim, CC_OLD, CC_NEW, CC_CSS, SQ_CSS } from '../src/cookiebar.js';
 
 // the banner's script as Squarespace injects it (shortened around the parts the Worker touches)
 const script = "<script type=\"text/javascript\">\n(function(w,d){\nvar CSS='#rtt-cc{position:fixed;left:16px}#rtt-cc p{margin:0 0 12px}';\nfunction show(){var b=d.createElement('div');b.id='rtt-cc';\n  b.innerHTML='" + CC_OLD + "';\n  d.body.appendChild(b)}\nshow();\n})(window,document);</script>";
@@ -47,4 +47,15 @@ test('the Worker runs it on every page it serves (siteDietOnly)', () => {
   const src = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
   assert.match(src, /import \{ cookieSlim \} from "\.\/cookiebar\.js";/);
   assert.match(src, /function siteDietOnly\(html, p\) \{\n  const mu = MUSEUM_PATH_RE\.test\(p\);\n  return mvInject\(cookieSlim\(noSticky\(noAdTips\(html\)\)\)/);
+});
+
+test("Squarespace's own banner (on top since Dec 14): its edge styles go in once, only when it is switched on", () => {
+  const on = '<html><head><script>var Static={"cookieSettings":{"isCookieBannerEnabled":true,"cookieBannerPosition":"TOP"}}</script></head><body></body></html>';
+  const o = cookieSlim(on);
+  assert.equal(o.split('id="rtt-sq-cc"').length, 2);
+  assert.ok(o.indexOf(SQ_CSS) < o.indexOf('</head>'));
+  assert.equal(cookieSlim(o), o);
+  assert.match(SQ_CSS, /\.gdpr-cookie-banner\.TOP\{border-top:0!important;border-bottom:3px solid #f2b705/);
+  const off = on.replace('"isCookieBannerEnabled":true', '"isCookieBannerEnabled":false');
+  assert.equal(cookieSlim(off), off);
 });
