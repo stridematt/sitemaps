@@ -138,6 +138,15 @@ Categories: `christmas-books` for books, `box-pajamas`, `box-treats`, `box-activ
   interest and age combinations). The grid is the queue for the bulk catalog job below. These were loaded from
   generated SQL and are not in this repo.
 
+## Buttons: "Get it before Christmas" and "Add to list" (Dec 14 2026)
+
+With live prices on the cards, "Check price" no longer fit. The buy button now reads **Get it before Christmas** (result
+cards, Kelsey's #1 row, and the age guides' own "See it on Amazon" buttons, relabelled by the widget) until Dec 21,
+then **Get it on Amazon** (`GETIT` in `inject.js`), so the site never promises a delivery Amazon can't make. Compact
+rows and the gift list use a short **Get it**. The heart save button is now **+ Add to list** (a check and **Added**
+once saved); the heart stays only on the My gift list button. On phones the two buttons on cards and #1 tiles stack
+full width. GA events are unchanged.
+
 ## Creators API: photos, live prices and stars (Dec 14 2026)
 
 Amazon retired the Product Advertising API on May 15 2026. Its replacement, the Creators API, is wired in
