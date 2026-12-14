@@ -21,7 +21,7 @@ console.log("ok   cards only, same merge");
 const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
 assert.ok(!/Promise\.all\(\s*(?:PC\.)?pool\.map\(\(b\) => mdCityHtml/.test(src), "no Promise.all over the whole pool");
 assert.match(src, /var WK_POOL_PAR = 2,/);
-assert.match(src, /const others = await wkPoolOthers\(PC\.pool, request, ctx, env\);/);
+assert.match(src, /const others = await wkPoolOthers\(PC\.pool, request, ctx, env(?:, \{ stale: true \})?\);/);   // Dec 14 2026: the weekend build takes today's last cards at once (wkbuild.test.mjs)
 const load = src.slice(src.indexOf("async function wkPoolCountsLoad"), src.indexOf("async function wkPoolHtml"));
 assert.ok(!load.includes("BUILD"), "pool count keys do not carry BUILD");
 assert.match(load, /pool-counts-last\$\{path\}/); assert.match(load, /WK_POOL_RUN/);
