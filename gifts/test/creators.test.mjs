@@ -21,7 +21,7 @@ const item = (asin, o = {}) => ({
 });
 
 // Minimal D1 stand-in for the statements the Worker uses on gift_api_cache and gift_items.
-function fakeDB(asins = []) {
+function fakeDB(asins = [], watch = null) {
   const cache = new Map();
   const stmt = (sql) => ({
     _sql: sql, _args: [],
@@ -29,6 +29,7 @@ function fakeDB(asins = []) {
     async all() {
       if (/FROM gift_api_cache/.test(sql)) return { results: this._args.filter((k) => cache.has(k)).map((k) => ({ cache_key: k, payload: cache.get(k) })) };
       if (/FROM gift_items/.test(sql)) return { results: asins.map((asin) => ({ asin })) };
+      if (/FROM gift_watch/.test(sql)) { if (!watch) throw new Error("no such table: gift_watch"); return { results: watch.map((asin) => ({ asin })) }; }
       return { results: [] };
     },
     async run() { return { meta: {} }; },
@@ -168,6 +169,17 @@ await t("/go/find/<name> sends search-link gifts to an Amazon search with the ta
   assert.equal((await go("/go/find/x")).status, 404);
   const evil = await go("/go/find/%22onload%3Dalert(1)");
   assert.ok(!/["<>]/.test(decodeURIComponent(evil.headers.get("Location") || "")), "no markup characters reach Amazon");
+});
+
+await t("hourly refresh also keeps the decoration watch list warm, and works before that table exists", async () => {
+  const kids = ["B0F2ABCD01", "B0F2ABCD02"], decor = ["B0F3DECO01", "B0F2ABCD02"];
+  const db = fakeDB(kids, decor);
+  calls.length = 0;
+  const r = await refreshAll(env(db), fakeNet(calls));
+  assert.equal(r.refreshed, 3, "kids and decoration, duplicates once");
+  assert.ok(db.cache.has("a:B0F3DECO01"));
+  const r2 = await refreshAll(env(fakeDB(kids)), fakeNet(calls));
+  assert.equal(r2.refreshed, 2, "no gift_watch table yet: kids only, no error");
 });
 
 console.log(`ALL PASS (${n})`);
