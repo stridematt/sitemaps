@@ -275,3 +275,23 @@ Fixed in this pass:
 
 Not checked: a real phone with VoiceOver or TalkBack. An automated scan and keyboard walk-through find most problems
 but are not a full accessibility audit, and nothing here is a legal statement of ADA compliance.
+
+## Softer timing, Dec 14 2026
+
+Matt: "the pop up is happening too fast. i just closed it myself. make it a little softer." These replace the timings
+in "When it opens by itself" above.
+
+| | Was | Now |
+|---|---|---|
+| First showing, if they have scrolled | 7 seconds, 300 pixels down | **20 seconds**, 600 pixels down (or 30% of a short page) |
+| First showing, regardless | 10 seconds | **30 seconds** |
+| Earliest after the script arrives | 3 seconds | 5 seconds |
+| Second showing, a later page | 10 seconds in | **20 seconds** in |
+| Second showing, same page | 45 seconds after closing, half way down | **90 seconds** after closing, half way down |
+| Second showing, mouse heading for the tabs (computers) | 5 seconds after closing | **20 seconds** after closing |
+| Arrival | card slides in over 0.35 to 0.45 seconds, page dimmed 55% | card eases in over 0.6 to 0.7 seconds, page dimmed 42% |
+
+All in `CFG` at the top of `giftpop.js` (`firstSeconds`, `firstScrollPx`, `firstScroll`, `firstMax`, `firstMin`,
+`againPageSeconds`, `againSeconds`, `exitSeconds`). Clocks count from when the page started loading. `?rgp=show` still
+opens it at once for checking. `giftpop_view` carries `time_on_page_s` and `popup_trigger`, so GA4 shows how the later
+timing changes views against clicks.

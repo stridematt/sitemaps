@@ -64,8 +64,8 @@ function browser(path, opt = {}) {
 }
 {
   const b = browser("/christmas-events/san-diego-ca", { mobile: true });
-  await b.go(6); assert.ok(!b.d.getElementById("rgp"), "nothing in the first 6 seconds");
-  await b.go(1.5);
+  await b.go(18); assert.ok(!b.d.getElementById("rgp"), "nothing in the first 18 seconds");
+  await b.go(2.5);
   const root = b.card(); assert.ok(root, "it opens once they have settled in (7 seconds, scrolled)");
   // phones: it comes up as a small sheet first, and the page stays theirs
   assert.ok(root.classList.contains("sm") && !root.querySelector('[role="dialog"]') && root.querySelector('.rgp-c[role="region"]').getAttribute("aria-label"), "the small sheet is not a dialog");
@@ -122,7 +122,7 @@ function browser(path, opt = {}) {
   assert.ok(b.d.getElementById("page").inert && b.d.documentElement.style.overflow === "hidden", "the page behind is held");
   assert.equal(b.ev("view")[0].popup_trigger, "first");
   // "Read our story" is neither a click to Amazon nor a "no": the card tucks away and comes along to that page
-  { const s2 = browser("/", {}); await s2.go(11); const l = s2.card().querySelector('a[data-rgp-in]'); l.addEventListener("click", (e) => e.preventDefault()); l.click(); await wait(110);
+  { const s2 = browser("/", {}); await s2.go(21); const l = s2.card().querySelector('a[data-rgp-in]'); l.addEventListener("click", (e) => e.preventDefault()); l.click(); await wait(110);
     assert.ok(!s2.w.localStorage.getItem("rgp-clicked") && !s2.w.localStorage.getItem("rgp-snooze") && s2.w.sessionStorage.getItem("rgp-tab") === "1" && s2.ev("link")[0].destination === "our_story"); }
   // closing it tucks it into the corner: not a "no"
   root.querySelector(".rgp-x").click(); await wait(110);
@@ -138,8 +138,8 @@ function browser(path, opt = {}) {
   b.d.dispatchEvent(new b.w.KeyboardEvent("keydown", { key: "Escape" })); await wait(110);
   assert.ok(!b.card() && b.tab(), "Escape tucks it away again");
   // the second time, by itself: 45 seconds later, engaged
-  await b.go(30); assert.ok(!b.card(), "not yet");
-  await b.go(20);
+  await b.go(80); assert.ok(!b.card(), "not yet");
+  await b.go(12);
   assert.ok(b.card(), "the second showing");
   assert.match(b.card().querySelector(".rgp-h").textContent, /^Still thinking of someone\? Order Rally Takes the Train now so it arrives before Christmas/);
   assert.equal(b.ev("view").filter((v) => v.popup_trigger === "again").length, 1);
@@ -159,18 +159,18 @@ function browser(path, opt = {}) {
   const ss = { "rgp-shows": "1", "rgp-tab": "1", "rgp-tab-at": String(Date.parse("2026-12-13T14:59:00")), "rgp-p1": "1", "rgp-pages": "1" };
   const b = browser("/our-story", { ss }); await wait(1300);
   assert.ok(b.tab() && !b.card(), "tucked away earlier: still in the corner");
-  await b.go(11); assert.ok(b.card(), "second showing on the next page");
+  await b.go(12); assert.ok(!b.card(), "not in the first seconds of the next page"); await b.go(9); assert.ok(b.card(), "second showing on the next page");
   // a click to Amazon ends it for good
   const a = b.card().querySelector('[data-rgp-go="paperback"]'); a.addEventListener("click", (e) => e.preventDefault()); a.click(); await wait(110);
   assert.ok(b.w.localStorage.getItem("rgp-clicked") && !b.w.localStorage.getItem("rgp-snooze") && !b.tab() && !b.card(), "a click is not a no, and nothing is left on the page");
   assert.equal(b.ev("click")[0].destination, "paperback");
   { const c0 = b.ev("click")[0]; assert.equal(c0.placement, "giftpop_paperback"); assert.equal(c0.store, "amazon"); assert.equal(c0.engagement_type, "again"); assert.equal(c0.send_to, "G-XZGK9M350Q"); assert.equal(c0.show_number, 2); }   // the GA4 key event, with the property's registered dimensions
   // computers: the mouse leaving for the tabs brings the second showing early
-  const c = browser("/", {}); await c.go(9); c.card().querySelector(".rgp-x").click(); await c.go(6);
+  const c = browser("/", {}); await c.go(21); c.card().querySelector(".rgp-x").click(); await c.go(21);
   c.d.dispatchEvent(new c.w.MouseEvent("mouseout", { clientY: 0, relatedTarget: null })); await wait(110);
   assert.equal(c.ev("view").pop().popup_trigger, "exit_intent");
   // Dec 22 on: too late to promise the paperback, so Kindle leads and nothing says "before Christmas"
-  const late = browser("/", { at: Date.parse("2026-12-23T09:00:00") }); await late.go(9);
+  const late = browser("/", { at: Date.parse("2026-12-23T09:00:00") }); await late.go(21);
   const lr = late.card();
   assert.ok(lr.querySelector('.rgp-go[data-rgp-go="kindle"]') && !/before Christmas/.test(lr.textContent), "late: Kindle first, no delivery promise");
   assert.match(lr.querySelector(".rgp-u").textContent, /^2 days until Christmas/);
@@ -180,7 +180,7 @@ function browser(path, opt = {}) {
 }
 {
   // when it stays away
-  const quiet = async (path, opt, why) => { const b = browser(path, opt); await b.go(20); assert.ok(!b.d.getElementById("rgp") && !b.d.getElementById("rgp-m"), why); };
+  const quiet = async (path, opt, why) => { const b = browser(path, opt); await b.go(35); assert.ok(!b.d.getElementById("rgp") && !b.d.getElementById("rgp-m"), why); };
   await quiet("/", { ss: { "rgp-tab": "x" } }, "closed this visit");
   await quiet("/", { ls: { "rgp-snooze": String(Date.parse("2026-12-14T15:00:00")) } }, "snoozed");
   await quiet("/", { ls: { "rgp-closes": "3" } }, "closed three times");
@@ -194,21 +194,21 @@ function browser(path, opt = {}) {
   await quiet("/trains-de-noel/alsace", {}, "French train pages");
   await quiet("/treni-di-natale", {}, "Italian train pages");
   // every other language gets it, in English
-  { const de = browser("/weihnachtsmaerkte-deutschland", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }); await de.go(11);
+  { const de = browser("/weihnachtsmaerkte-deutschland", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }); await de.go(21);
     assert.ok(de.card() && de.d.getElementById("rgp").getAttribute("lang") === "en" && /Order Rally Takes the Train now/.test(de.card().textContent), "German page: the card, in English, marked lang=en");
-    const fr = browser("/x?lang=fr", {}); await fr.go(11); assert.ok(fr.card(), "?lang=fr too"); }
+    const fr = browser("/x?lang=fr", {}); await fr.go(21); assert.ok(fr.card(), "?lang=fr too"); }
   await quiet("/", { html: '<html lang="en-US" class="rtt-kids-mode"><head></head><body></body></html>' }, "kids mode");
   await quiet("/", { at: Date.parse("2026-12-26T12:00:00") }, "after Christmas");
   // something else open, or they are typing: it waits
   const b = browser("/", { html: '<html lang="en-US"><head></head><body><div id="ke-gate" style="display:block">gate</div></body></html>', before: (w) => { w.Element.prototype.getBoundingClientRect = function () { return { width: 300, height: 300, top: 0, left: 0 }; }; } });
-  await b.go(20); assert.ok(!b.card(), "waits behind the email gate");
+  await b.go(35); assert.ok(!b.card(), "waits behind the email gate");
   const ty = browser("/", { html: '<html lang="en-US"><head></head><body><input id="q"></body></html>' }); ty.d.getElementById("q").focus();
-  await ty.go(20); assert.ok(!ty.card(), "waits while they type");
+  await ty.go(35); assert.ok(!ty.card(), "waits while they type");
   ty.d.getElementById("q").blur(); await ty.go(3); assert.ok(!ty.card(), "not the moment they stop: a pause first");
   await ty.go(8); assert.ok(ty.card(), "then opens");
   // the Christmas Live bell: ours waits while the bell's card is open, and holds the bell's card while ours is
   const bl = browser("/", { html: '<html lang="en-US"><head></head><body><div class="rtb open">bell<div class="rtn">card</div></div></body></html>', before: (w) => { w.__bellH = 420; w.Element.prototype.getBoundingClientRect = function () { return { width: 58, height: this.className === "rtn" ? w.__bellH : 58, top: 0, left: 0 }; }; } });
-  await bl.go(20); assert.ok(!bl.card(), "waits while the bell's card is open");
+  await bl.go(35); assert.ok(!bl.card(), "waits while the bell's card is open");
   bl.d.querySelector(".rtb").classList.remove("open"); await bl.go(9); assert.ok(bl.card(), "opens once the bell's card has been closed a while");
   assert.ok(bl.d.getElementById("rgp").hasAttribute("data-rtl-hold"), "and tells the bell to hold its card");
   // the older email pop-up (other languages) opens while ours is up: ours steps aside into the corner
@@ -219,20 +219,20 @@ function browser(path, opt = {}) {
   assert.ok(bl.d.getElementById("rgp").hasAttribute("data-rtl-hold"), "still holding just after it is tucked away");
   // the slim strip the bell opens by itself on a first visit stays until closed: ours does not wait for that
   const st = browser("/", { html: '<html lang="en-US"><head></head><body><div class="rtb open">bell<div class="rtn">strip</div></div></body></html>', before: (w) => { w.Element.prototype.getBoundingClientRect = function () { return { width: 58, height: this.className === "rtn" ? 62 : 58, top: 0, left: 0 }; }; } });
-  await st.go(9); assert.ok(st.card(), "opens over the bell's slim strip");
+  await st.go(21); assert.ok(st.card(), "opens over the bell's slim strip");
   console.log("ok giftpop quiet");
 }
 {
   // a long guide, not scrolled at all: still by 10 seconds. And the time the page took to load counts.
   const tall = (w) => { Object.defineProperty(w.Element.prototype, "scrollHeight", { get: () => 20000 }); };
   const a = browser("/christmas-events-for-kids", { before: tall });
-  await a.go(9); assert.ok(!a.card(), "long page, no scrolling: not at 9 seconds");
-  await a.go(1.2); assert.ok(a.card(), "but by 10");
+  await a.go(29); assert.ok(!a.card(), "long page, no scrolling: not at 29 seconds");
+  await a.go(1.5); assert.ok(a.card(), "but by 30");
   const s = browser("/christmas-events-for-kids", { before: (w) => { tall(w); w.performance.now = () => 5000; } });
-  await s.go(2.5); assert.ok(!s.card(), "a slow page: never in the script's first 3 seconds");
-  await s.go(3); assert.ok(s.card(), "10 seconds after the page started, not after the script did");
-  const px = browser("/christmas-events-for-kids", { before: (w) => { tall(w); Object.defineProperty(w, "scrollY", { get: () => 400 }); } });
-  await px.go(7.5); assert.ok(px.card(), "400px down a long page counts as scrolled");
+  await s.go(4); assert.ok(!s.card(), "a slow page: never in the script's first 5 seconds");
+  await s.go(20); assert.ok(!s.card()); await s.go(2); assert.ok(s.card(), "30 seconds after the page started, not after the script did");
+  const px = browser("/christmas-events-for-kids", { before: (w) => { tall(w); Object.defineProperty(w, "scrollY", { get: () => 700 }); } });
+  await px.go(19); assert.ok(!px.card()); await px.go(1.5); assert.ok(px.card(), "700px down a long page counts as scrolled: 20 seconds");
   // ?rgp=show opens it at once, whatever is stored
   const f = browser("/?rgp=show", { ls: { "rgp-clicked": "1", "rgp-closes": "3" }, ss: { "rgp-tab": "x" } }); await wait(1100);
   assert.ok(f.card() && !f.w.localStorage.getItem("rgp-clicked"), "?rgp=show");
