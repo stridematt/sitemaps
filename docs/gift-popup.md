@@ -320,3 +320,20 @@ button (`bookAd()` in `worker/src/bell/bell.js`).
   corner tab still stay off those pages.
 - Someone who answered "No thanks" to the bell does not get the bell on later pages, so they do not see the row.
 - The row sits under the heading, not at the foot, because the bell's own code and tests expect its buttons last.
+
+## Closed until they open it (Dec 14 2026, afternoon)
+
+Matt: "for the pop up lets keep it closed and just let them tap or click it to open since we have so much going on
+with the page."
+
+- **The card never opens by itself now.** No timed first showing, no second showing, no exit intent, on any screen.
+- **The corner tab is the way in**: "Get the book" with the countdown, bottom right, three seconds after a page is
+  ready. A tap or click opens the whole card (on phones too; the small sheet was only for the card arriving by
+  itself, so it is not seen now). Closing the card returns it to the tab. The tab's X sends it away (3 days, then 10,
+  then for good), and a click through to Amazon ends it.
+- The book's row in the Christmas Live bell is unchanged.
+- One switch: `auto: false` in `CFG` (`giftpop.js`). `true` brings back the showings exactly as they were; everything
+  above about timing, the small sheet and waiting for other pop-ups describes that mode, and the tests still run it
+  (`window.__rgpAuto = 1`, set before the script, turns it on for one page view).
+- `?rgp=show` still opens the card at once for checking.
+- GA4: `giftpop_view` now always has `popup_trigger` `tab`, so views are people who chose to open it.

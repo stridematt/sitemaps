@@ -51,6 +51,8 @@ function browser(path, opt = {}) {
     beforeParse(w) {
       w.matchMedia = (q) => ({ matches: (!!opt.mobile && /max-width:719px/.test(q)) || (!!opt.calm && /prefers-reduced-motion/.test(q)), addListener() {}, removeListener() {} });
       w.gtag = (...a) => events.push(a);
+      if (opt.auto !== false) w.__rgpAuto = 1;   // most of these tests are of the card opening by itself (CFG.auto), which is off on the site since Dec 14: the switch that brings it back
+      if (opt.fastTab) { const st0 = w.setTimeout.bind(w); w.setTimeout = (fn, ms) => st0(fn, ms === 3000 ? 30 : ms); }
       w.Date.now = () => clock.at;
       const si = w.setInterval.bind(w); w.setInterval = (fn, ms) => si(fn, ms === 1000 ? 5 : ms);
       for (const [k, v] of Object.entries(opt.ls || {})) w.localStorage.setItem(k, v);
@@ -281,6 +283,18 @@ function browser(path, opt = {}) {
     assert.ok(ct.card() && !ct.d.getElementById("rgp").classList.contains("sm") && ct.ev("view")[0].popup_trigger === "tab", "a tap opens the whole card");
     const off = browser("/christmas-train-rides", {}); await wait(3400); assert.ok(!off.d.getElementById("rgp-m"), "no tab on the train pages");
     const sn = browser("/", { ls: { "rgp-snooze": String(Date.parse("2026-12-14T15:00:00")) } }); await wait(3400); assert.ok(!sn.d.getElementById("rgp-m"), "nor for someone who closed the tab"); }
+  // as the site runs it (Dec 14): the card never opens by itself; the corner tab is the way in
+  { const q = browser("/christmas-events/denver-co", { auto: false, fastTab: true }); await q.go(40); await q.go(200);
+    assert.ok(!q.card() && q.tab() && q.ev("view").length === 0, "minutes on the page: no card by itself, the tab is there");
+    q.d.dispatchEvent(new q.w.MouseEvent("mouseout", { clientY: 0, relatedTarget: null })); await wait(120); assert.ok(!q.card(), "nor when the mouse leaves");
+    q.tab().querySelector(".rgp-mo").click(); await wait(200);
+    assert.ok(q.card() && q.ev("view")[0].popup_trigger === "tab", "a click on the tab opens it");
+    q.card().querySelector(".rgp-x").click(); await wait(150); await q.go(400); assert.ok(!q.card() && q.tab(), "closed: it stays closed, the tab stays");
+    const ph = browser("/", { auto: false, fastTab: true, mobile: true }); await ph.go(60); assert.ok(!ph.card() && ph.tab(), "phones too");
+    ph.tab().querySelector(".rgp-mo").click(); await wait(200); assert.ok(ph.card() && !ph.d.getElementById("rgp").classList.contains("sm"), "a tap opens the whole card");
+    const nx = browser("/our-story", { auto: false, fastTab: true, ss: { "rgp-shows": "1", "rgp-tab": "1", "rgp-tab-at": "1", "rgp-p1": "1", "rgp-pages": "1" } }); await nx.go(60); assert.ok(!nx.card(), "nor on a later page");
+    const fs = browser("/?rgp=show", { auto: false }); await wait(1100); assert.ok(fs.card(), "?rgp=show still opens it for checking"); }
+  console.log("ok giftpop tap to open");
   console.log("ok giftpop corner tab from the start");
   console.log("ok giftpop first showing by 10 seconds");
 }
