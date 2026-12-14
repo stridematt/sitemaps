@@ -1754,6 +1754,18 @@ function pageHeaders(h) {
   return o;
 }
 __name(pageHeaders, "pageHeaders");
+/* Dec 13 2026 (state guides took 12 s to build): in a new copy of the Worker (every deploy) a flagship guide's build read
+   its data files one after another as each step first needed them: the hreflang clusters, live.json, the services, the
+   train rides and the Christmas Live globe (about 1.2 s of waiting in a row, measured). They are all needed by every
+   flagship build, so they are asked for together at its start; each loader shares one request in flight, so the steps
+   that need them later wait on the same request. A copy that already has them does nothing new. */
+function flagshipWarm(path, ctx, env) {
+  if (!EXT_PAGES.has(path)) return 0;
+  const jobs = [() => getIndex(ctx), () => getLive(ctx, env), () => getServices(ctx), () => getTrains(ctx, env), () => getGlobe(ctx)];
+  for (const j of jobs) { try { Promise.resolve(j()).catch(() => { }); } catch (e) { } }
+  return jobs.length;
+}
+__name(flagshipWarm, "flagshipWarm");
 async function sharedPage(fr, build, ctx, env, opt = {}) {
   const now = opt.now || Date.now(), cache = opt.cache || caches.default, kv = fr.wide && !fr.kvCold ? null : env && env.RTT_ASSETS;
   const K = pageKeys(fr.path, opt.day || refToday(now), opt.build || BUILD);
@@ -5162,31 +5174,76 @@ function wkPoolCards(h) {
   return out.join("");
 }
 __name(wkPoolCards, "wkPoolCards");
+/* Dec 13 2026 (Matt waited 10 s for the Arizona guide; x-rtt-build-ms 12,344): each pool guide's cards are kept for ten
+   minutes on their own (a few KB, wkPoolCards), keyed by the day and the events data but not by the deploy, so a deploy
+   or a second reader of the same pool (the state guide and its weekend page) does not heal every pool guide again. */
+var WK_POOL_CARDS_MS = 6e5;
+function wkPoolCardsKey(base, day, gen, now = Date.now()) {
+  return `https://rtt-heal.internal/pool-cards${base}?d=${day}&v=${encodeURIComponent(gen || "")}&t=${Math.floor(now / WK_POOL_CARDS_MS)}`;
+}
+__name(wkPoolCardsKey, "wkPoolCardsKey");
+async function wkPoolOne(b, request, ctx, env, day, gen) {
+  const key = wkPoolCardsKey(b, day, gen);
+  try { const hit = await caches.default.match(key); if (hit) return await hit.text(); } catch (e) { }
+  const x = await mdCityHtml(b, request, ctx, env), cards = wkPoolCards((x && x.html) || "");
+  if (x && x.html) { try { ctx.waitUntil(caches.default.put(key, new Response(cards, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${WK_POOL_CARDS_MS / 1e3}` } })).catch(() => { })); } catch (e) { } }
+  return cards;
+}
+__name(wkPoolOne, "wkPoolOne");
 async function wkPoolOthers(pool, request, ctx, env) {
   const out = new Array(pool.length).fill("");
+  let gen = ""; try { const lv = await getLive(ctx, env); gen = (lv && lv.generated) || ""; } catch (e) { gen = ""; }
+  const day = refToday();
   for (let i = 0; i < pool.length; i += WK_POOL_PAR) {
-    await Promise.all(pool.slice(i, i + WK_POOL_PAR).map((b, j) => mdCityHtml(b, request, ctx, env)
-      .then((x) => { out[i + j] = wkPoolCards((x && x.html) || ""); }).catch(() => { out[i + j] = ""; })));
+    await Promise.all(pool.slice(i, i + WK_POOL_PAR).map((b, j) => wkPoolOne(b, request, ctx, env, day, gen)
+      .then((c) => { out[i + j] = c || ""; }).catch(() => { out[i + j] = ""; })));
   }
   return out;
 }
 __name(wkPoolOthers, "wkPoolOthers");
+/* Dec 13 2026 (Matt: "clicked Arizona guide and waited 10 seconds"): a state guide built in a data center with no count
+   of its own (a new data center, a quiet guide, a new day) still waited for every pool guide to be healed (Arizona 6,
+   California 19, Florida 20) before its first byte. The count now also lives in KV, shared by every data center and kept
+   across deploys, with the time it was made: a count younger than WK_POOL_SHARED_MS is used as it is (one data center
+   recounts every ten minutes, not every isolate), an older one, or yesterday's in the first minutes of a new day, is used
+   while a new count is made after the page has gone out. A reader waits for the pool only when no count exists at all. */
+var WK_POOL_SHARED_MS = 6e5, WK_POOL_KV_TTL = 3 * 86400;
+function wkPoolKvKey(path) { return `pool-counts:${path}`; }
+__name(wkPoolKvKey, "wkPoolKvKey");
+function wkPoolPrevDay(day) { const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
+__name(wkPoolPrevDay, "wkPoolPrevDay");
 async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
-  const L = mdLocalNow(html), day = L ? L.day : refToday(), had = WK_POOL_N.get(path);
-  if (had && had.day === day && Date.now() - had.at < 6e5) return;
-  const key = `https://rtt-heal.internal/pool-counts${path}?d=${day}&t=${Math.floor(Date.now() / 6e5)}`, last = `https://rtt-heal.internal/pool-counts-last${path}?d=${day}`;
-  try { const hit = await caches.default.match(key); if (hit) { const j = await hit.json(); if (j && j.n) { WK_POOL_N.set(path, { ...j, at: Date.now() }); return; } } } catch (e) { }
+  const L = mdLocalNow(html), day = L ? L.day : refToday(), had = WK_POOL_N.get(path), now = Date.now();
+  if (had && had.day === day && now - had.at < 6e5) return;
+  const key = `https://rtt-heal.internal/pool-counts${path}?d=${day}&t=${Math.floor(now / 6e5)}`, last = `https://rtt-heal.internal/pool-counts-last${path}?d=${day}`;
+  try { const hit = await caches.default.match(key); if (hit) { const j = await hit.json(); if (j && j.n) { WK_POOL_N.set(path, { ...j, at: now }); return; } } } catch (e) { }
+  const kv = env && env.RTT_ASSETS;
+  const put = (k, v, age) => caches.default.put(k, new Response(JSON.stringify(v), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${age}` } })).catch(() => { });
   const run = async () => {
     const g = wkGuideCounts(await wkPoolHtml(html, pool, request, ctx, env)); if (!g || !g.n) return;
     const v = { day, n: g.n, fr: g.fr }; WK_POOL_N.set(path, { ...v, at: Date.now() });
-    const put = (k, age) => caches.default.put(k, new Response(JSON.stringify(v), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${age}` } })).catch(() => { });
-    try { ctx.waitUntil(Promise.all([put(key, 600), put(last, 43200)])); } catch (e) { }
+    const jobs = [put(key, v, 600), put(last, v, 43200)];
+    if (kv) jobs.push(kv.put(wkPoolKvKey(path), JSON.stringify({ ...v, at: Date.now() }), { expirationTtl: WK_POOL_KV_TTL }).catch((e) => console.log("pool counts kv", e && e.message)));
+    try { ctx.waitUntil(Promise.all(jobs)); } catch (e) { }
   };
-  // the last good count, while a new one is worked out in the background
+  const later = () => {
+    if (WK_POOL_RUN.has(path)) return;
+    const p = run().catch((e) => console.log("pool counts", e && e.message)).finally(() => WK_POOL_RUN.delete(path)); WK_POOL_RUN.set(path, p);
+    try { ctx.waitUntil(p); } catch (e) { }
+  };
+  // the last good count in this data center, while a new one is worked out in the background
   let stale = null; try { const s = await caches.default.match(last); if (s) { const j = await s.json(); if (j && j.n) stale = j; } } catch (e) { }
+  // the count every data center shares (KV): fresh enough to use as it is, or the best stale one there is
+  let shared = null; if (kv) { try { const j = await kv.get(wkPoolKvKey(path), { type: "json" }); if (j && j.n && (j.day === day || j.day === wkPoolPrevDay(day))) shared = j; } catch (e) { shared = null; } }
+  if (shared && shared.day === day && now - (+shared.at || 0) < WK_POOL_SHARED_MS) {
+    const v = { day, n: shared.n, fr: shared.fr }; WK_POOL_N.set(path, { ...v, at: +shared.at });
+    try { ctx.waitUntil(Promise.all([put(key, v, Math.max(60, Math.round((WK_POOL_SHARED_MS - (now - shared.at)) / 1e3))), put(last, v, 43200)])); } catch (e) { }
+    return;
+  }
+  if (!stale && shared) stale = { day: shared.day, n: shared.n, fr: shared.fr };
   if (stale) {
-    WK_POOL_N.set(path, { ...stale, at: Date.now() - 3e5 });   // counted fresh for five minutes, then looked up again
-    if (!WK_POOL_RUN.has(path)) { const p = run().catch((e) => console.log("pool counts", e && e.message)).finally(() => WK_POOL_RUN.delete(path)); WK_POOL_RUN.set(path, p); try { ctx.waitUntil(p); } catch (e) { } }
+    WK_POOL_N.set(path, { ...stale, day, at: now - 3e5 });   // counted fresh for five minutes, then looked up again
+    later();
     return;
   }
   if (WK_POOL_RUN.has(path)) { try { await WK_POOL_RUN.get(path); } catch (e) { } return; }
@@ -11592,7 +11649,9 @@ async function guideLive(to, now = Date.now(), fetcher = fetch) {
   // first, with our own user-agent, and falls back to the www address.
   let ok = false, err = 0;
   const init = { headers: { "user-agent": GUARD_UA, accept: "application/json" }, cf: { cacheTtl: 60, cacheEverything: true } };
-  for (const o of GUARD_ORIGINS) { try { const r = await fetcher(o + g + "?format=json", init); if (r.status === 200) { ok = true; break; } } catch (e) { err++; } }
+  // Dec 13 2026: only the status is read; the page itself (about 1 MB of JSON per guide, 220 guides every 5 minutes in
+  // every copy of the Worker, 0.6 s of CPU in a cold state guide build) is left unread and dropped
+  for (const o of GUARD_ORIGINS) { try { const r = await fetcher(o + g + "?format=json", init); try { if (r.body && r.body.cancel) r.body.cancel().catch(() => { }); } catch (e) { } if (r.status === 200) { ok = true; break; } } catch (e) { err++; } }
   if (!ok && err === GUARD_ORIGINS.length) ok = v ? v.ok : false;
   GUARD_LIVE.set(g, { ok, at: now }); return ok;
 }
@@ -11612,15 +11671,17 @@ async function refreshGuards(now = Date.now(), fetcher = fetch) {
   for (const g of new Set(Object.values(RTT_GUARDED).map(guideBase))) await guideLive(g, now, fetcher);
 }
 __name(refreshGuards, "refreshGuards");
+/* Dec 13 2026 (state guides took 12 s to build): this looked for each of the 3,718 guarded town paths in the whole page
+   (3,718 searches of a 1.7 MB page, 3.3 s of CPU on the Arizona guide, on every page the Worker builds). Every guarded
+   path is /christmas-events/<slug> or /christmas-events/<slug>/this-weekend, so one pass over the page's links finds
+   them all; the same links are rewritten to the same guides (a guide path is never itself guarded, so nothing chains). */
+var GUARDED_LINK_RE = /(href=["']|"(?:url|item)"\s*:\s*")((?:https:\/\/www\.rallytakesthetrain\.com)?)(\/christmas-events\/[a-z0-9-]+(?:\/this-weekend)?)\/?(?=["'#?])/g;
 function guardedLinks(html) {
-  if (!html) return html;
-  let out = html;
-  for (const k of Object.keys(RTT_GUARDED)) {
-    if (!out.includes(k)) continue; const to = RTT_GUARDED[k]; if (!guardKnown(to)) continue;
-    const esc = k.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-    out = out.replace(new RegExp('(href=["\']|"(?:url|item)"\\s*:\\s*")((?:https://www\\.rallytakesthetrain\\.com)?)' + esc + '/?(?=["\'#?])', "g"), (m, a, host) => a + host + to);
-  }
-  return out;
+  if (!html || html.indexOf("/christmas-events/") < 0) return html;
+  return html.replace(GUARDED_LINK_RE, (m, a, host, k) => {
+    const to = Object.prototype.hasOwnProperty.call(RTT_GUARDED, k) ? RTT_GUARDED[k] : null;
+    return to && guardKnown(to) ? a + host + to : m;
+  });
 }
 __name(guardedLinks, "guardedLinks");
 /* Dec 9 2026 (Matt, state autopilot pass 1, Orlando and Central Florida; docs/florida-regions.md): Central Florida's town
@@ -12410,12 +12471,28 @@ guardMerge("vt", {
 Object.assign(VA_GUIDE_NAMES, { "/vermont-events/best-christmas-activities": "Vermont" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:vermont|"));   // Vermont's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
+/* Dec 13 2026 (state guides took 12 s to build): the 271 merged paths were each looked for in the whole page (0.3 s on
+   the Arizona guide). The page's link targets are read once instead (redirectTargets) and only the merged paths among
+   them go through the rewrite below, in the same order as before, so a path rewritten to another merged path is still
+   rewritten again. A merged path not shaped like a plain path (RTT_REDIRECT_ODD) is still looked for the old way. */
+var REDIRECT_TARGET_RE = /(?:href=["']|"(?:url|item)"\s*:\s*")(?:https:\/\/www\.rallytakesthetrain\.com)?(\/[a-z0-9\/-]+)/g;
+var RTT_REDIRECT_ODD = RTT_REDIRECT_KEYS.filter((k) => !/^\/[a-z0-9\/-]*[a-z0-9-]$/.test(k));
+function redirectTargets(html) {
+  const hit = new Set();
+  for (const m of html.matchAll(REDIRECT_TARGET_RE)) { const p = m[1].replace(/\/+$/, ""); if (Object.prototype.hasOwnProperty.call(RTT_REDIRECTS, p)) hit.add(p); }
+  for (const k of RTT_REDIRECT_ODD) if (html.includes(k)) hit.add(k);
+  return hit;
+}
+__name(redirectTargets, "redirectTargets");
 function redirectLinks(html) {
   html = guardedLinks(html);
-  if (!html || !RTT_REDIRECT_KEYS.some((k) => html.includes(k))) return html;
+  if (!html) return html;
+  const hit = redirectTargets(html);
+  if (!hit.size) return html;
   let out = html;
   for (const k of RTT_REDIRECT_KEYS) {
-    if (!out.includes(k)) continue;
+    if (!hit.has(k) || !out.includes(k)) continue;
+    if (Object.prototype.hasOwnProperty.call(RTT_REDIRECTS, RTT_REDIRECTS[k])) hit.add(RTT_REDIRECTS[k]);   // a merged path that went on to merge again
     const to = RTT_REDIRECTS[k], esc = k.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
     out = out.replace(new RegExp('(href=["\']|"(?:url|item)"\\s*:\\s*")((?:https://www\\.rallytakesthetrain\\.com)?)' + esc + '/?(?=["\'#?])', "g"), (m, a, host) => a + host + to);
   }
@@ -13455,7 +13532,7 @@ try { await loadWkImgs(env); } catch (e) { }
       { const fr = sharedPageRequest(request, normPath(du.pathname));
         if (fr) {
           // stale-while-revalidate from this data center's copy, then the copy all data centers share (sharedPage)
-          return await sharedPage(fr, async () => discover(fr.req, await goLive(fr.req, await slimLive(fr.req, await trainsLayer(fr.req, await handle(fr.req, ctx, env), ctx, env)), ctx)), ctx, env);
+          return await sharedPage(fr, async () => { flagshipWarm(fr.path, ctx, env); return discover(fr.req, await goLive(fr.req, await slimLive(fr.req, await trainsLayer(fr.req, await handle(fr.req, ctx, env), ctx, env)), ctx)); }, ctx, env);
         } }
 return await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
@@ -13659,3 +13736,4 @@ export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
 export { siteDietOnly };
+export { RTT_REDIRECTS, RTT_REDIRECT_KEYS, redirectTargets, flagshipWarm, wkPoolCountsLoad, wkPoolOthers, wkPoolCardsKey, wkPoolKvKey, wkPoolPrevDay };   // Dec 13 2026: state guide build speed (stateperf.test.mjs)
