@@ -2,6 +2,7 @@ import { TRAIN_EVENT_REDIRECTS } from "./train-event-redirects.js";
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, ukCitySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
+import { hubPerf } from "./hubperf.js";   // Dec 13 2026: the hub on a phone (no layout every animation frame, CLS, content-visibility)
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, liveBelow, homeFind } from "./livelink.js";
 import { addKirkus, isKirkusPath } from "./kirkus.js";
@@ -13415,7 +13416,10 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             // to their guides (the city list and the numbers are added after redirectLinks ran, and a guarded link is only
             // rewritten once its guide has been seen live, so each guarded target is checked here)
             try { out = redirectLinks(out); const tos = new Set([...out.matchAll(/href="(\/christmas-events\/[a-z0-9-]+)\/?"/g)].map((m) => RTT_GUARDED[m[1]]).filter((to) => to && !guardKnown(to)).map(guideBase)); await Promise.all([...tos].map((g) => guideLive(g).catch(() => false))); out = guardedLinks(out); } catch (e) { console.log("hub links", e && e.message); }
-            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const bd = out.lastIndexOf("</body>"), hd = out.indexOf("</head>"); if (bd > 0 && hd > 0 && !out.includes('id="xn-more-js"')) out = out.slice(0, hd) + HUB_MORE_CSS + out.slice(hd, bd) + HUB_MORE_JS + out.slice(bd); } if (!out.includes('id="rtt-rail-js"')) { const bd2 = out.lastIndexOf("</body>"); if (bd2 > 0) out = out.slice(0, bd2) + MD_RAIL_HUB + HUB_RAIL_FIT + out.slice(bd2); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); } }
+            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const bd = out.lastIndexOf("</body>"), hd = out.indexOf("</head>"); if (bd > 0 && hd > 0 && !out.includes('id="xn-more-js"')) out = out.slice(0, hd) + HUB_MORE_CSS + out.slice(hd, bd) + HUB_MORE_JS + out.slice(bd); } if (!out.includes('id="rtt-rail-js"')) { const bd2 = out.lastIndexOf("</body>"); if (bd2 > 0) out = out.slice(0, bd2) + MD_RAIL_HUB + HUB_RAIL_FIT + out.slice(bd2); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); }
+            // Dec 13 2026 (Matt: mobile PageSpeed): the hub's night hero and finder without a forced layout every frame, no
+            // early jump of the hero, and the long parts below the first screen rendered only when near (src/hubperf.js)
+            try { out = hubPerf(out).html; } catch (e) { console.log("hub perf", e && e.message); } }
           // the train and Christmas Eve hubs: one line with the same numbers, linking back to the events hub
           { const np = normPath(new URL(req.url).pathname); if ((np === "/christmas-train-rides" || np === SERVICES_HUB) && !out.includes('class="rtt-net"')) { try { const N = await netData(ctx, env); const line = networkLine(N); if (line) { const k = out.search(/<footer\b/); if (k > 0) out = out.slice(0, k) + line + out.slice(k); } } catch (e) { console.log("net line", e && e.message); } } }
           try { out = mdTopBar(out); } catch (e) {}

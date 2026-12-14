@@ -5,6 +5,9 @@ import { getGlobe, liveFor } from "./livelink.js";
 import { XN_Z3 } from "./hubsearch.js";
 import { BK_TRACK } from "./bktrack.js";
 import { TR_NIGHT_CSS, TR_NIGHT_SCENE, TR_NIGHT_STILL, TR_NIGHT_STAMP, TR_NIGHT_ICONS, TR_NIGHT_JS } from "./trains-night.js";
+import { hubMotionFix, HUB_PAUSE_CSS } from "./hubperf.js";
+// Dec 13 2026: the same phone fixes as the events hub (no layout every animation frame; src/hubperf.js)
+const TR_NIGHT_JS_FAST = hubMotionFix(TR_NIGHT_JS).text;
 import { sharedRows } from "./dbcache.js";
 import { adSpot } from "./adspot.js";
 // Christmas trains (Dec 1 2026): one dataset for every Christmas train page on the site.
@@ -7230,11 +7233,11 @@ function trHubNight(html, T, c, nS, day) {
   // Dec 9 2026 (Matt, a screenshot of the ticket above the results: "put an ad between book christmas train instantly
   // and the main box"): one in-feed ad between the search ticket and the list of trains (adspot.js)
   const ad = adSpot({ id: "rtt-tr-ad", cls: "rtt-ad--trh", css: "margin:clamp(24px,3.4vw,40px) 0 0", event: "trains_top_ad" });
-  let out = html.slice(0, crumb) + night + TR_TICKET_CSS + `<style id="rtt-tr-night-css">${TR_NIGHT_CSS}</style>` + ticket + ad + html.slice(hero[1]);
+  let out = html.slice(0, crumb) + night + TR_TICKET_CSS + `<style id="rtt-tr-night-css">${TR_NIGHT_CSS}${HUB_PAUSE_CSS}</style>` + ticket + ad + html.slice(hero[1]);
   // the search script: a hook for the state menu (pick a whole state, or all of them)
   out = out.replace("$('xm-go').addEventListener('click', submit);", "window.rttTrainState = function (st) { if (!st) { state.stateFilter = null; state.origin = null; state.label = ''; input.value = ''; state.sort = 'soon'; sortSel.value = 'soon'; state.shown = 12; render(true); return; } if (G.s[st]) pick({ type: 'state', st: st, label: G.s[st] }); };\n  $('xm-go').addEventListener('click', submit);");
   const b = out.lastIndexOf("</body>");
-  const js = `<script id="rtt-tr-night-js">${TR_NIGHT_JS}\n(function(){var s=document.getElementById("tr-state");if(!s)return;s.addEventListener("change",function(){if(window.rttTrainState)window.rttTrainState(s.value);try{if(window.gtag)window.gtag("event","train_state_pick",{st:s.value||"all"});}catch(e){}});})();</script>`;
+  const js = `<script id="rtt-tr-night-js">${TR_NIGHT_JS_FAST}\n(function(){var s=document.getElementById("tr-state");if(!s)return;s.addEventListener("change",function(){if(window.rttTrainState)window.rttTrainState(s.value);try{if(window.gtag)window.gtag("event","train_state_pick",{st:s.value||"all"});}catch(e){}});})();</script>`;
   return b > 0 ? out.slice(0, b) + js + out.slice(b) : out;
 }
 

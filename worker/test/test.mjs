@@ -16,6 +16,7 @@ const clustersText = readFileSync(ROOT + 'tools/clusters.json', 'utf8');
 
 import { DYN } from './paths.mjs';
 import { hubAdsLean } from '../src/hubads.js';
+import { hubMotionFix } from '../src/hubperf.js';
 import { stripAds } from '../src/topstrip.js';
 import { passPrice } from '../src/pass-price.js';
 const pages = {
@@ -189,6 +190,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
         if (code !== want && sh2.test(code)) want = want.replace(sh2, () => code.match(sh2)[0]);
         // Dec 9 2026: the hub's "or try" cities open the site search (hubpill.js), the ones its finder script writes too
         if (code !== want) { const hp = want.replace(/<button type="button" class="xn-hint" data-xn-try="([^"]+)">/g, '<button type="button" class="xn-hint" data-rtt-ss-open data-rtt-ss-how="hub_try" data-rtt-ss-q="$1">'); if (code === hp) want = code; }
+        // Dec 13 2026: the hub's night hero and finder, cheaper on a phone (hubPerf, test/hubperf.test.mjs)
+        if (code !== want) { const hm = hubMotionFix(want).text, hp = hm.replace(/<button type="button" class="xn-hint" data-xn-try="([^"]+)">/g, '<button type="button" class="xn-hint" data-rtt-ss-open data-rtt-ss-how="hub_try" data-rtt-ss-q="$1">'); if (code === hm || code === hp) want = code; }
         if (code !== want) { let d = 0; while (d < code.length && code[d] === want[d]) d++; console.log('script differs at', d, '\n  got: ', JSON.stringify(code.slice(Math.max(0, d - 120), d + 240)), '\n  want:', JSON.stringify(want.slice(Math.max(0, d - 120), d + 240))); }   // Dec 9 2026: show where, not 100 KB of script
         assert.equal(code, want, path);
       }
@@ -201,7 +204,9 @@ await t('tagged pages: every inline script still compiles; only the planned line
     // ...and so may the scripts the mobile perf layer touches (mdPerfFix), on /christmas-events/ pages only
     const perf = path.startsWith('/christmas-events/') ? before.filter(([, c]) => M.mdPerfFix(c) !== c).length : 0;
     const aan = before.filter(([, c]) => M.mdAdNoteFix(c) !== c).length;
-    assert.ok(changed <= (r.headers.get('x-rtt-hreflang') === 'tagged' ? 2 : 1) + gated + worded + perf + aan, path + ' changed ' + changed);
+    // ...and the hub's scripts made cheaper on a phone (hubPerf, test/hubperf.test.mjs)
+    const hperf = path === '/christmas-events-for-kids' ? before.filter(([, c]) => hubMotionFix(c).text !== c).length : 0;
+    assert.ok(changed <= (r.headers.get('x-rtt-hreflang') === 'tagged' ? 2 : 1) + gated + worded + perf + aan + hperf, path + ' changed ' + changed);
   }
 });
 
