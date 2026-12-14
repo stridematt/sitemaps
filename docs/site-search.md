@@ -23,14 +23,19 @@ is centered"). It had been left out because it has its own finder, which left it
 
 **What a parent sees.** A search button in the header (desktop next to Login, phone beside the menu button). It opens
 a sheet: type a city, ZIP, event or kind ("santa austin", "polar express", "nutcracker near me"). Results come back
-grouped, partner experiences first:
+grouped, city guides and their events first (since Dec 14 2026; Matt: "update search on the site so that city guides
+and events in those cities show up first to drive the page view"; before that partner experiences led):
 
-1. **The best Christmas experiences to book now** (`ex`): FareHarbor partners near the place, with price and next date.
-2. **Christmas trains** (`tr`) near the place, then **More train experiences to book** (`xt`, FareHarbor trains).
-3. **City guides** (`g`): city, state and country guides by name (typeahead: "manch" finds Manchester).
-4. **Events** (`ev`): around the named place, filtered by kind or other words; else by title.
-5. **Christmas Eve services** (`ch`).
+1. **City guides** (`g`): city, state and country guides by name (typeahead: "manch" finds Manchester). A matched
+   place's guide is the top card.
+2. **Events** (`ev`): around the named place, filtered by kind or other words; else by title.
+3. **The best Christmas experiences to book now** (`ex`): FareHarbor partners near the place, with price and next date.
+4. **Christmas trains** (`tr`) near the place, then **More train experiences to book** (`xt`, FareHarbor trains).
+5. **Christmas Eve services** (`ch`). A Christmas Eve search (`kind: eve`) keeps services first, then guides and
+   events, then the rest.
 6. "See all results" (Enter): the hub finder, `/christmas-events-for-kids?q=`.
+
+Enter (with nothing picked) opens the first guide or event, never a booking row.
 
 Partner rows are marked "Partner" and `rel="sponsored nofollow noopener"`. Since Dec 9 2026 (Matt: "for all
 fareharbor links in search change to open in new tab v.s. use lightframe", "track and search fareharbor paid") a partner
