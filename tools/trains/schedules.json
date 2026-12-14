@@ -102,7 +102,11 @@
 "20:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
 "tiers": [
 [
 "Coach",
@@ -132,7 +136,7 @@
 "source": "https://www.hodrrm.org/north-pole-express",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
+"checked": "2026-12-14",
 "departures": 54
 },
 "al-calera-day": {
@@ -159,7 +163,7 @@
 "source": "https://www.hodrrm.org/christmas-at-the-station",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
+"checked": "2026-12-14",
 "departures": 6
 },
 "al-huntsville-santa": {

@@ -726,7 +726,7 @@
    "price_low": 30.0,
    "price_high": 50.0,
    "free": false,
-   "tickets": "Sold out: every 2026 North Pole Express train is full, with a waitlist on FareHarbor (checked December 9, 2026); 2027 general tickets go on sale the fourth Monday of July at 9:00 am Central",
+   "tickets": "Sold out: every remaining 2026 North Pole Express train, December 18 to 20, shows Waitlist on FareHarbor (checked December 14, 2026); 2027 general tickets go on sale the fourth Monday of July at 9:00 am Central",
    "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; under 2 ride free on a lap (not in the table car)",
@@ -869,7 +869,7 @@
     ]
    ],
    "sched_src": "https://www.hodrrm.org/north-pole-express",
-   "sched_checked": "2026-12-02",
+   "sched_checked": "2026-12-14",
    "departures": 54,
    "sold_dates": [
     "2026-11-13",
@@ -891,9 +891,9 @@
     "2026-12-19",
     "2026-12-20"
    ],
-   "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026: all 21 remaining departures (December 11, 12, 13, 17, 18, 19 and 20 at 5:00, 6:30 and 8:00 pm) show Waitlist. FareHarbor also lists Thursday, December 17, which the schedule data does not have. Fares from hodrrm.org/north-pole-express.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: December 17, 18, 19 and 20 are full, every departure showing Waitlist. FareHarbor also lists Thursday, December 17, which the schedule data does not have. Fares from hodrrm.org/north-pole-express.",
    "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/332585/calendar/2026/12/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "The North Pole Express runs on a railroad that a group of Birmingham rail fans saved one rail at a time, and the cars you ride in are the real thing: a 1910 Frisco coach, a Long Island commuter car and a Burlington diner among them. It is an evening ride of about an hour and a half out of the old Calera depot, with Santa, Mrs. Claus and the elves coming aboard at the North Pole lights.",
     "sections": [
@@ -991,7 +991,7 @@
    "price_low": 20,
    "price_high": 20,
    "free": false,
-   "tickets": "On sale: December 12 and 19 at 10:00 am and 1:00 pm were still bookable on December 9, 2026; leftover tickets sold at the depot before boarding",
+   "tickets": "On sale: both Saturday, December 19 trains (10:00 am and 1:00 pm) had plenty of seats on the FareHarbor calendar (checked December 14, 2026); December 19 is the last Christmas at the Station day of 2026, and leftover tickets are sold at the depot before boarding",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; good for toddlers and kids who cannot stay up late",
@@ -1034,7 +1034,7 @@
     ]
    },
    "sched_src": "https://www.hodrrm.org/christmas-at-the-station",
-   "sched_checked": "2026-12-02",
+   "sched_checked": "2026-12-14",
    "departures": 6,
    "tiers": [
     [
@@ -1053,104 +1053,217 @@
      ""
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar and book page on December 9, 2026: December 12 and 19 at 10:00 am and 1:00 pm on sale, $20 for every age. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar and book page on December 14, 2026: December 19 at 10:00 am and 1:00 pm on sale, $20 for every age; December 5 and 12 have run. Ticket prices read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "Christmas at the Station is the Calera museum's daylight answer to the North Pole Express, and it is the one with steam. After a 45-minute ride on the decorated standard-gauge train, kids board the little Shelby and Southern, the museum's two-foot narrow gauge steam line, for a run down Candy Cane Lane.",
+    "lede": "Christmas at the Station is the Heart of Dixie Railroad Museum's daylight Christmas: a ride on the decorated Calera & Shelby train, a photo with Santa on the museum grounds and a short steam run on the narrow gauge Shelby & Southern down Candy Cane Lane, all for one $20 ticket. Only Saturday, December 19 is left in 2026, and when we read the FareHarbor calendar on December 14 both trains that day, 10:00 am and 1:00 pm, still had plenty of open seats.",
     "sections": [
      {
-      "h": "Two railroads in one morning",
+      "h": "December 19 is the last chance this year",
       "p": [
-       "Heart of Dixie runs two gauges on the same grounds. The big train uses the old L&N Alabama Mineral branch out of Calera, a line the museum rebuilt from bare roadbed. The Shelby and Southern is narrow gauge, small enough that a four-year-old can stand eye to eye with the engine, and it only runs on special days like these. That narrow gauge ride is the reason a train family should pick this event over the night train.",
-       "Santa is on the museum grounds rather than on the train, so you set your own pace for photos. Craft and gift vendors and food trucks fill the grounds, and there is time to walk the outdoor collection of cars, locomotives and cabooses while you wait."
+       "The museum ran this event on the first three Saturdays of December 2026: the 5th, the 12th and the 19th. The first two have gone, so the 19th is the whole remaining season, with two trains. Our December 14 look at the booking calendar showed both of them open, with plenty of seats on each.",
+       "The museum's 2026 operating season closes on December 20, and every remaining evening North Pole Express train showed only a waitlist when we checked on December 14, so this Saturday is the one remaining way to ride a Calera train with Santa before Christmas. If the date works for you, book it now rather than counting on the walk-up window."
       ]
      },
      {
-      "h": "What it is not",
+      "h": "Morning train or afternoon train",
       "p": [
-       "It helps to know what you give up compared with the evening North Pole Express. The carols on board are recorded, not live. The train keeps moving the whole 45 minutes with no North Pole stop. Nothing is served on board, and there is no first class. If your kids are set on Santa walking down the aisle, book the night train; if they nap at 7 pm, this is the better day."
+       "The 10:00 am departure suits toddlers who nap after lunch: you are on the platform by 9:45, and the full two hour visit wraps up around noon, with lunch from the food trucks before the drive home. The museum's depot, exhibits and gift shop open at 9:00 am on Saturdays, so an early arrival has something to fill it.",
+       "The 1:00 pm train fits families coming from farther away or kids who are freshest after a nap. FareHarbor lists the afternoon visit as running until 3:00 pm, which is also when the depot and gift shop close for the day, so do any gift shopping before you board."
       ]
      },
      {
-      "h": "Getting a good seat",
+      "h": "Open air railcar or enclosed coach, you choose on the platform",
       "p": [
-       "Departures are at 10:00 am and 1:00 pm on December 5, 12 and 19. Cars and seats are unassigned and boarding starts 15 minutes before departure, so be at the platform early if you want a window for each child. Ask at the depot about caboose and locomotive cab tickets: the museum sometimes sells a few, and riding in the cupola or the cab is the best seat on any museum train. Tickets are sold online, and any left on the day are sold at the Calera depot before boarding."
+       "Everyone pays $20, whether grown-up, child from 2 to 11, or senior, and the ticket covers a seat in either an open air railcar or one of the museum's historic enclosed coaches. You do not pick the car when you book. Cars and seats are unassigned, and boarding opens 15 minutes before departure, so the families at the front of the line choose first.",
+       "On a sunny December morning the open air car gives the best look at the decorations and the woods of Shelby County. If the forecast is cold or wet, head for an enclosed coach as soon as boarding starts. The museum also says caboose and locomotive tickets may be available for this event; ask at the ticket window, since those are the spots train fans remember."
       ]
      },
      {
-      "h": "Walk-up tickets, cabooses and the depot",
+      "h": "Plan the Saturday in the right order",
       "p": [
-       "The museum asks families to buy ahead online, but if seats remain it sells walk-up tickets at the Calera Depot, 1919 9th Street, before each train on the day. Boarding starts 15 minutes before the 10:00 am and 1:00 pm departures, and cars and seats are not assigned. The museum also says caboose and locomotive tickets may be available, a ride children who love engines will remember.",
-       "The depot's exhibits and gift shop are open on Saturdays from 9:00 am to 3:00 pm, so there is time to look around before the morning train or after the afternoon one. The food trucks on the grounds cover lunch, since nothing to eat or drink is served on this train."
+       "Three things happen on one ticket, and only the decorated train runs on a fixed clock. That makes the order easy: arrive with time to spare, get the restroom stop and the ticket window done, ride the 10:00 or 1:00 train, and then do Santa, the steam train and the vendors at your own pace while the grounds are busy.",
+       "For a morning visit, that means Santa and Candy Cane Lane right after the ride and lunch from the food trucks to finish. For the 1:00 pm train, eat first on the grounds or at the picnic tables, then board with full stomachs, since the museum asks that food is finished before boarding.",
+       "There are no restrooms on the vintage cars, so take everyone to the ones by the gift shop before boarding. Food trucks set up on the grounds for lunch and sweet snacks, the gift shop sells drinks and snacks, and picnic tables are free to use. The museum asks that food and drinks are finished before you get on the train.",
+       "Tickets are collected at the red and yellow depot's ticket window at 1919 9th Street in Calera. While you wait, the outdoor railroad displays and the depot museum are open to look around. If anyone in your group uses a wheelchair, the $20 wheelchair spaces are only in certain coaches and are booked by phone with the museum, not online."
+      ]
+     },
+     {
+      "h": "A zoo train that now pulls Christmas riders",
+      "p": [
+       "The steam ride is the part that only happens in daylight. The Shelby & Southern is a narrow gauge steam train that used to be the park train at the Birmingham Zoo, and the museum now runs it on its own campus. During Christmas at the Station it makes a quick trip down Candy Cane Lane, and that run is included in the $20 ticket. The museum says this second railroad runs only for the daytime event, never on the North Pole Express.",
+       "The big train is the Calera & Shelby, which uses part of the old L&N Alabama Mineral Railroad, a line established in 1891. On regular weekends it runs behind a first generation diesel electric locomotive through the woods south of Calera, and for December the train is dressed for the season."
+      ]
+     },
+     {
+      "h": "How the daytime visit differs from the night train",
+      "p": [
+       "The museum spells out the differences itself. Santa poses for photos on the grounds instead of walking the aisles. Carols on board are recorded rather than sung live. The train keeps rolling for the whole ride with no long stop at a North Pole display. Nothing to eat or drink is handed out on board, and there is no first class upgrade.",
+       "What you gain is the steam ride, a craft and holiday gift fair that is only set up in the daytime, and a price of $20 a head. For a family of four that is $80, with no seat class to weigh up."
+      ]
+     },
+     {
+      "h": "Last-minute Christmas shopping on the grounds",
+      "p": [
+       "December 19 is the Saturday before Christmas, and the museum pitches the vendor fair partly as a place to finish your list. Craft and holiday gift vendors come only to the daytime event, and the FareHarbor listing says the vendors and activities on the grounds change from week to week, so the final Saturday will have its own mix rather than a repeat of the 5th or the 12th.",
+       "The depot gift shop is open on Saturdays from 9:00 am to 3:00 pm as well, so a quick look inside fits around either train. If a child in your family is the train fan, this is an easy morning to shop for Christmas and ride with them on the same visit."
+      ]
+     },
+     {
+      "h": "The only Calera ride on the December calendar",
+      "p": [
+       "Outside the holidays the museum's regular Calera & Shelby excursion is a 12-mile round trip of about 75 minutes through the woods of Shelby County, sold on its own FareHarbor listing. That listing shows no December dates, and the Saturday steam train is otherwise an extra paid at the site, so for 2026 this event is the way to ride both trains in one go.",
+       "Families new to the museum get a gentle first look at it: a shorter ride than the regular excursion, in daylight, for one flat price, with the depot museum and the outdoor displays to explore before or after."
       ]
      }
     ],
     "qa": [
      [
+      "When is Christmas at the Station in 2026?",
+      "Saturdays December 5, 12 and 19, 2026, with trains at 10:00 am and 1:00 pm Central. Only December 19 remains, and both of its trains had open seats when we checked the FareHarbor calendar on December 14."
+     ],
+     [
+      "How much are Christmas at the Station tickets?",
+      "$20 for every rider: adults 12 and up, children 2 to 11 and seniors 65 and up all pay the same. Wheelchair spaces are also $20 and are booked by calling the museum."
+     ],
+     [
       "Is there a steam train at Christmas at the Station?",
-      "Yes. The ticket includes a ride on the museum's narrow gauge Shelby and Southern steam train down Candy Cane Lane, which only runs on special event days."
+      "Yes. The ticket includes a ride on the narrow gauge Shelby & Southern, the former Birmingham Zoo park train, for a short trip down Candy Cane Lane. It runs only during this daytime event."
      ],
      [
-      "How is Christmas at the Station different from the North Pole Express?",
-      "It runs in the daytime, Santa is on the grounds instead of on the train, the carols are recorded, the train does not stop at the North Pole, and nothing is served on board. It also includes the narrow gauge steam ride and the vendor fair."
+      "Where is Santa during Christmas at the Station?",
+      "On the museum grounds. Families visit him for a photo before or after the train ride, rather than on board as on the evening North Pole Express."
      ],
      [
-      "Can you ride in the caboose or the locomotive?",
-      "Sometimes. The museum says caboose and locomotive tickets may be available for this event; ask at the depot or check the ticket page."
+      "How long does Christmas at the Station take?",
+      "Plan on about two hours at the depot. The museum's event page puts the decorated train ride at about 45 minutes and the booking listing says 30, so allow for either."
      ],
      [
-      "Can we buy Christmas at the Station tickets at the door?",
-      "If any remain, yes, at the Calera Depot before boarding on the day. Buying ahead online is safer."
+      "Can we pick an open air car or a coach?",
+      "Not when you book. Every ticket is good for either the open air railcar or a historic enclosed coach, and seats are first come, first served once boarding opens 15 minutes before departure."
+     ],
+     [
+      "Is there food at Christmas at the Station?",
+      "Food trucks on the grounds sell lunch and sweet snacks and the gift shop has drinks and snacks, but nothing is served on the train, and food should be finished before boarding."
+     ],
+     [
+      "Can we buy tickets at the depot on the day?",
+      "Only if seats are left. The museum sells walk-up tickets at the Calera depot before boarding, but it asks families to buy online in advance."
+     ],
+     [
+      "Are there restrooms on the train?",
+      "No. Use the restrooms at the gift shop before boarding."
+     ],
+     [
+      "Can we ride the Shelby & Southern steam train without Christmas at the Station?",
+      "On some Saturdays the museum sells it as a separate ride, paid on site. During Christmas at the Station it is included with the $20 ticket."
+     ],
+     [
+      "Is Christmas at the Station good for toddlers?",
+      "It is the Calera option built for them: daytime departures, a ride of 30 to 45 minutes, Santa on the grounds at your own pace and no late night. Children 2 and up need a $20 ticket."
+     ],
+     [
+      "Is Christmas at the Station sold out?",
+      "Not on our last check. On December 14, 2026 the FareHarbor calendar still showed open seats on both remaining trains, Saturday December 19 at 10:00 am and 1:00 pm. Seats can go quickly in the final week, so check the calendar again before you drive."
+     ],
+     [
+      "What time should we get to the Calera depot?",
+      "Boarding starts 15 minutes before each train. The museum asks riders on its regular Calera & Shelby excursions to come about an hour early, and for this event we would allow 30 to 60 minutes to park, collect tickets at the depot window and use the gift shop restrooms."
      ]
     ],
-    "teaser": "A daytime Christmas ride from the Calera depot on three December Saturdays, with Santa on the grounds and a trip on the narrow gauge steam train. The easy pick for toddlers and early bedtimes.",
+    "teaser": "A daytime Christmas ride from the Calera depot with Santa photos on the grounds and a steam run on the former Birmingham Zoo train. Only Saturday, December 19 is left in 2026, at 10:00 am and 1:00 pm, $20 a person.",
     "sources": [
      "https://www.hodrrm.org/christmas-at-the-station",
+     "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/calendar/",
+     "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/332379/calendar/",
      "https://www.hodrrm.org/body.cfm?id=6"
     ],
-    "checked": "2026-12-03",
+    "checked": "2026-12-14",
     "lightframe": true,
     "seo": {
-     "why": "Search Console, 28 days to Dec 7 2026: 155 impressions, 3.2% CTR at position 6.9. 'calera christmas train' and 'calera train ride christmas' lead.",
+     "why": "Search Console, 28 days to Dec 7 2026: 155 impressions, 3.2% CTR at position 6.9; 'calera christmas train' and 'calera train ride christmas' lead. Dec 14 2026 upgrade: titles keep the Calera query first and add the $20 price; the lead names the steam train and Santa, which the museum's own result does not put in its snippet.",
      "titles": [
+      "Calera Christmas Train {year}: Santa and Steam, {from}",
       "Calera Christmas Train Ride {year}: Christmas at the Station",
-      "Calera Christmas Train {year}: Christmas at the Station",
-      "Christmas at the Station Calera {year}"
+      "Christmas at the Station Calera {year}: {from}"
      ],
-     "lead": "The Calera Christmas train ride: a decorated daytime train, a steam run down Candy Cane Lane and Santa."
+     "lead": "Calera's daytime Christmas train: a decorated ride, Santa photos and a steam run down Candy Cane Lane."
     },
-    "share_pitch": "A daytime Christmas train in Calera with a decorated train ride, a narrow gauge steam run down Candy Cane Lane, Santa photos and a vendor fair.",
+    "share_pitch": "A daytime Christmas train in Calera: a decorated train ride, a photo with Santa, a steam train run down Candy Cane Lane and a gift fair, $20 a person, Saturday December 19 at 10 am or 1 pm.",
+    "seats": {
+     "title": "One ticket, two kinds of car",
+     "note": "Every rider pays the same $20 on the museum's FareHarbor listing (checked December 14, 2026), and the ticket is good for either kind of car. Seats are not assigned, so you choose when boarding opens.",
+     "lap": "The listing's youngest ticket is for children 2 to 11; ask the museum about children under 2.",
+     "cards": [
+      {
+       "name": "Open air railcar",
+       "short": "the open air car",
+       "each": 20,
+       "each_label": "per person",
+       "badge": "Best view",
+       "top": true,
+       "who": "For a mild, dry day: nothing between you and the decorations or the Shelby County woods.",
+       "facts": [
+        "Same $20 ticket as the coaches",
+        "First come, first served at boarding",
+        "Santa photo and steam ride included"
+       ],
+       "photo": "al-calera-day-v2-3",
+       "photo_alt": "Calera & Shelby locomotive with its yellow striped nose beside a vintage coach"
+      },
+      {
+       "name": "Historic enclosed coach",
+       "short": "a coach",
+       "each": 20,
+       "each_label": "per person",
+       "badge": "Out of the weather",
+       "who": "For a cold or wet Saturday: windows, walls and vintage seats.",
+       "facts": [
+        "Restored vintage passenger coaches",
+        "Wheelchair spaces only in select coaches, booked by phone",
+        "Santa photo and steam ride included"
+       ],
+       "photo": "al-calera-day-v2-1",
+       "photo_alt": "Inside a vintage coach beside locomotive number 1062"
+      }
+     ]
+    },
     "expect": {
-     "title": "What to expect",
-     "intro": "A Christmas at the Station morning or afternoon, from the museum's booking page.",
-     "source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
+     "title": "How a Christmas at the Station visit goes",
+     "intro": "About two hours at the Calera depot, pieced together from the museum's event page and its FareHarbor listings.",
+     "source": "https://www.hodrrm.org/christmas-at-the-station",
      "steps": [
       {
        "when": "When you book",
-       "h": "One price for everyone",
-       "p": "Adults, children 2 to 11 and seniors are all $20, and you ride in an open-air railcar or a historic enclosed coach. Wheelchair spaces are in select coaches only; call the museum for details."
+       "h": "One price, any car",
+       "p": "Adults, children 2 to 11 and seniors are all $20. Wheelchair spaces are in select coaches only and are booked by calling the museum."
       },
       {
-       "when": "At the depot",
-       "h": "Meet at 1919 9th Street",
-       "p": "The event starts at the Calera depot, 1919 9th Street, and the whole visit takes about two hours."
+       "when": "On arrival",
+       "h": "Park and visit the ticket window",
+       "p": "Pick up tickets at the red and yellow depot, 1919 9th Street, and use the gift shop restrooms, since the cars have none."
+      },
+      {
+       "when": "15 minutes before",
+       "h": "Boarding opens",
+       "p": "Cars and seats are unassigned. Choose an open air railcar or an enclosed coach, and ask about caboose or locomotive tickets."
       },
       {
        "when": "On the train",
-       "h": "A 30-minute decorated train ride",
-       "p": "The Calera & Shelby train, decorated for the season, makes a 30-minute daytime run."
+       "h": "The decorated Calera & Shelby",
+       "p": "A ride of 30 to 45 minutes with recorded carols. The train keeps moving the whole way, with no North Pole stop."
       },
       {
-       "when": "On the grounds",
-       "h": "Santa, steam and vendors",
-       "p": "Visit Santa for a photo, ride the narrow gauge steam train of the Shelby & Southern down Candy Cane Lane, and browse the vendors and activities, which change each week. All of it is included in the ticket."
+       "when": "Back at the depot",
+       "h": "Santa, steam and the gift fair",
+       "p": "Take your photo with Santa on the grounds, ride the narrow gauge Shelby & Southern down Candy Cane Lane, then lunch at the food trucks and browse the vendors."
       }
      ]
     },
     "media": {
      "credit": "Heart of Dixie Railroad Museum",
-     "credit_url": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
+     "credit_url": "https://www.hodrrm.org/",
      "social": "al-calera-day-v2-social",
      "photos": [
       {
@@ -1166,17 +1279,37 @@
        "h": 674,
        "alt": "A smiling Calera & Shelby crew member in a vest at the Calera depot",
        "cap": "A Calera & Shelby Railroad crew member at the depot."
+      },
+      {
+       "file": "al-calera-day-v2-3",
+       "w": 1280,
+       "h": 728,
+       "alt": "A black Calera & Shelby diesel locomotive with a yellow striped nose pulling vintage coaches past a wooden fence",
+       "cap": "The Calera & Shelby train, which carries Christmas at the Station riders."
+      },
+      {
+       "file": "al-calera-day-v2-4",
+       "w": 1280,
+       "h": 728,
+       "alt": "A Calera & Shelby locomotive wrapped in Christmas lights and a wreath, pulling dark coaches beside a snowy bank at dusk",
+       "cap": "The Calera & Shelby train in its Christmas lights, from the museum's FareHarbor listings."
       }
      ]
     }
    },
-   "notes": [],
+   "notes": [
+    [
+     "restroom_no",
+     "No restroom on the train"
+    ]
+   ],
    "near_city": [
     "/christmas-events/alabaster-al",
     "Alabaster",
     1,
     9
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
