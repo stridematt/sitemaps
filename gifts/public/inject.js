@@ -103,6 +103,76 @@
   function ga(n,p){try{if(window.gtag){if(FROM){p=p||{};p.entry=FROM}gtag('event',n,p)}}catch(e){}}
   function az(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag='+TAG}
 
+  /* ---------- live Amazon details (Creators API, through /api/gifts/items) ----------
+     Photo, today's price, savings and stars for any ASIN. Slots are marked data-la="<ASIN>":
+     .lv-img gets the photo, .lv-pr gets the price line. Nothing shows until Amazon answers, so a slow or
+     failed call leaves the page as it was. Prices always carry the time they were checked. */
+  var LIVE={},LIVEQ={};
+  function la(p){var m=/^\/go\/([A-Z0-9]{10})$/.exec(p||'');return m?m[1]:''}
+  function asOf(iso){try{var d=new Date(iso);if(isNaN(d))return '';return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
+  function starsHtml(x){if(!x||!x.stars)return '';var w=Math.round(x.stars/5*100);
+    return '<span class="lv-st" aria-label="'+x.stars+' out of 5 stars'+(x.reviews?', '+x.reviews.toLocaleString()+' ratings':'')+'"><span class="lv-sb" aria-hidden="true"><i style="width:'+w+'%"></i></span>'+x.stars+(x.reviews?' <small>('+x.reviews.toLocaleString()+')</small>':'')+'</span>'}
+  function priceHtml(x,fallback){
+    if(x&&x.livePrice)return '<span class="lv-p"><b>'+esc(x.livePrice)+'</b>'+(x.was?'<s>'+esc(x.was)+'</s>':'')+(x.savePct?'<em>Save '+x.savePct+'%</em>':'')+'</span>'+starsHtml(x)+'<span class="lv-at">Amazon price as of '+esc(asOf(x.asOf))+'</span>';
+    if(x&&x.inStock===false)return '<span class="lv-p lv-out">Check availability on Amazon</span>'+starsHtml(x);
+    return fallback||'';
+  }
+  function liveGet(asins,cb){
+    var need=[];asins.forEach(function(a){if(a&&!(a in LIVE)&&!LIVEQ[a]&&need.indexOf(a)<0)need.push(a)});
+    if(!need.length){cb();return}
+    need.forEach(function(a){LIVEQ[a]=1});
+    var parts=[];for(var i=0;i<need.length;i+=40)parts.push(need.slice(i,i+40));
+    var left=parts.length;
+    parts.forEach(function(pt){
+      fetch('/api/gifts/items?asins='+pt.join(',')).then(function(r){return r.ok?r.json():{items:{}}}).catch(function(){return {items:{}}}).then(function(j){
+        pt.forEach(function(a){LIVE[a]=(j&&j.items||{})[a]||null;delete LIVEQ[a]});
+        if(--left===0)cb();
+      });
+    });
+  }
+  function paintLive(root){
+    root=root||document;var asins=[];
+    [].forEach.call(root.querySelectorAll('[data-la]'),function(n){asins.push(n.getAttribute('data-la'))});
+    if(!asins.length)return;
+    liveGet(asins,function(){
+      [].forEach.call(root.querySelectorAll('[data-la]'),function(n){
+        var x=LIVE[n.getAttribute('data-la')];if(!x||n.getAttribute('data-lv'))return;
+        if(n.classList.contains('lv-img')){var src=n.classList.contains('lv-sm')?(x.thumb||x.image):(x.image||x.thumb);if(!src)return;
+          n.innerHTML='<img loading="lazy" decoding="async" alt="'+esc(n.getAttribute('data-alt')||'')+'" src="'+esc(src)+'">';n.classList.add('on')}
+        else if(n.classList.contains('lv-pr')){var h=priceHtml(x,'');if(!h)return;n.innerHTML=h;n.classList.add('on');
+          /* Age guides: today's price replaces Kelsey's "About $90" tier so the card never shows two prices. */
+          var f=n.previousElementSibling;if(x.livePrice&&f&&f.classList.contains('gg2-fit')){var fb=f.firstElementChild;
+            if(fb&&fb.tagName==='B'&&/^\s*(about|under|around)?\s*\$/i.test(fb.textContent)){var nx=fb.nextSibling;fb.remove();if(nx&&nx.nodeType===3)nx.textContent=nx.textContent.replace(/^\s*·\s*/,'')}}}
+        n.setAttribute('data-lv','1');
+      });
+      liveTotals();
+    });
+  }
+  /* Running total of what is left to buy on the list, from today's Amazon prices. */
+  function liveTotals(){
+    var el=document.querySelector('#rgs-dr .lv-tot');if(!el)return;
+    var items=[];try{items=JSON.parse(localStorage.getItem('rgs_list_v1')||'[]')}catch(e){}
+    var sum=0,k=0,all=0;items.forEach(function(x){if(x.b)return;var a=la(x.p);if(!a)return;all++;var d=LIVE[a];if(d&&typeof d.amount==='number'&&d.livePrice){sum+=d.amount;k++}});
+    if(!k){el.hidden=true;return}
+    el.hidden=false;el.textContent='About $'+sum.toFixed(2)+' on Amazon today for '+(k===all?(k===1?'this gift':'these '+k+' gifts'):k+' of '+all+' gifts')+', before tax and shipping.';
+  }
+  function liveCss(){
+    if(document.getElementById('rgs-lv-css'))return;
+    var star="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 13'%3E%3Cg%3E%3Cpath id='s' d='M6.5 0l1.9 4.2 4.6.4-3.5 3 1 4.4-4-2.3-4 2.3 1-4.4L0 4.6l4.6-.4z'/%3E%3Cuse href='%23s' x='14'/%3E%3Cuse href='%23s' x='28'/%3E%3Cuse href='%23s' x='42'/%3E%3Cuse href='%23s' x='56'/%3E%3C/g%3E%3C/svg%3E\") center/70px 13px no-repeat";
+    var s=document.createElement('style');s.id='rgs-lv-css';s.textContent=
+    '.lv-p{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:6px;font-family:Nunito,-apple-system,system-ui,sans-serif}.lv-p b{font-size:1.15rem;font-weight:800;color:#1d5a34}.lv-p s{color:#8a7f78;font-size:.9rem}.lv-p em{font-style:normal;font-size:.78rem;font-weight:800;color:#fff;background:#b3261e;border-radius:999px;padding:2px 8px}.lv-out{color:#6b615b;font-weight:700;font-size:.92rem}'
+    +'.lv-st{display:inline-flex;align-items:center;gap:5px;font-size:.88rem;font-weight:700;color:#4a3f3a;margin-left:8px}.lv-st small{font-weight:600;color:#8a7f78}'
+    +'.lv-sb{position:relative;display:inline-block;width:70px;height:13px;background:#e6dcd2;-webkit-mask:'+star+';mask:'+star+'}.lv-sb i{position:absolute;left:0;top:0;bottom:0;background:#e3a21a}'
+    +'.lv-at{display:block;width:100%;font-size:.74rem;color:#8a7f78;margin-top:2px}'
+    +'.lv-img{display:none}.lv-img.on{display:block}.lv-img img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}'
+    +'#rgs .card .ph{display:block;margin:-4px -4px 12px;height:190px;border-radius:14px;background:#fff;border:1px solid #f0e6dc;overflow:hidden}#rgs .card .ph img{display:block;width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box}#rgs .card .lvb{margin:2px 0 10px}#rgs .lvr{color:#1d5a34}'
+    +'.gg2-list.rgc .lv-img.rgc-ph.on{order:0;height:200px;margin:0 0 12px;border-radius:14px;border:1px solid var(--line,#ece1cf);overflow:hidden;background:#fff}.gg2-list.rgc .lv-img.rgc-ph img{padding:10px;box-sizing:border-box}.gg2-list.rgc .lv-pr.on{order:3;display:flex;flex-wrap:wrap;align-items:center;margin:-4px 0 12px}'
+    +'#rgs .stl .lv-img.on{height:120px;margin:0 0 8px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #f0e6dc}#rgs .stl .lv-img img{padding:6px;box-sizing:border-box}#rgs .stl .lv-pr.on{display:block;margin:0 0 6px}#rgs .stl .lv-pr .lv-p{margin-right:8px}#rgs .stl .lv-pr .lv-st{margin-left:0}'
+    +'#rgs-dr .lv-img.lv-sm.on{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;border:1px solid #f0e6dc;background:#fff;margin-right:2px}#rgs-dr .lv-pr.on{display:block;font-size:.85rem;margin-top:2px}#rgs-dr .lv-pr .lv-p b{font-size:.95rem}#rgs-dr .lv-pr .lv-st,#rgs-dr .lv-pr .lv-at,#rgs-dr .lv-pr em{display:none}#rgs-dr .lv-tot{font-size:.9rem;font-weight:700;color:#1d5a34;margin:6px 0 0}'
+    +'@media (max-width:600px){#rgs-dr .lv-img.lv-sm.on{width:34px;height:34px;border-radius:8px}#rgs .card .ph{height:160px}.gg2-list.rgc .lv-img.rgc-ph.on{height:170px}.lv-st{margin-left:0}}';
+    document.head.appendChild(s);
+  }
+
   /* ---------- styles ---------- */
   function css(){
     if(document.getElementById('rgs-css'))return;
@@ -408,14 +478,15 @@
       var todo=left(items),nb=items.length-todo.length;
       if(!shared&&nb)dr.querySelector('h3').innerHTML='My gift list<small>'+nb+' of '+n0+' bought</small>';
       var as=cartAsins(todo),dl=daysLeft(),rest=todo.length-as.length;
-      cb.innerHTML=(as.length?'<div class="cart"><a class="cb" rel="sponsored nofollow noopener" target="_blank" data-cart="'+as.length+'" href="'+esc(cartUrl(as))+'">'+ic('cart')+' Add '+(nb?(as.length===1?'the 1 gift left':'the '+as.length+' gifts left'):(as.length===1?'this gift':'all '+as.length+' gifts'))+' to my Amazon cart</a><p>Checks out once on Amazon. Look for the “Arrives by” date on each item'+(dl>0&&dl<=45?' ('+dl+(dl===1?' day':' days')+' until Christmas)':'')+'.'+(rest>0?' '+rest+(rest===1?' idea has':' ideas have')+' no single listing, so use Check price below.':'')+'</p></div>':'')
+      cb.innerHTML=(as.length?'<div class="cart"><a class="cb" rel="sponsored nofollow noopener" target="_blank" data-cart="'+as.length+'" href="'+esc(cartUrl(as))+'">'+ic('cart')+' Add '+(nb?(as.length===1?'the 1 gift left':'the '+as.length+' gifts left'):(as.length===1?'this gift':'all '+as.length+' gifts'))+' to my Amazon cart</a><p>Checks out once on Amazon. Look for the “Arrives by” date on each item'+(dl>0&&dl<=45?' ('+dl+(dl===1?' day':' days')+' until Christmas)':'')+'.'+(rest>0?' '+rest+(rest===1?' idea has':' ideas have')+' no single listing, so use Check price below.':'')+'</p><p class="lv-tot" hidden></p></div>':'')
         +(dl>0&&dl<=30?'<a class="prime" rel="sponsored nofollow noopener" target="_blank" data-prime="1" href="https://www.amazon.com/prime?tag='+TAG+'">'+ic('truck')+' <b>Short on time?</b> New Prime members get free fast shipping, so a late order can still make it. Try Prime free →</a>':'');
       if(!shared&&nb&&nb===n0)cb.innerHTML='<div class="alld">'+ic('check')+' <b>All '+n0+' bought.</b> Nice work. Shopping for someone else? Keep adding gifts.</div>';
       var ages={},na=0;items.forEach(function(x){var k=x.a||0;if(!ages[k]){ages[k]=1;na++}});
       var ord=items.slice();if(na>1)ord.sort(function(x,y){return (x.a||99)-(y.a||99)});
       var lastA=-1;
       ls.innerHTML=ord.map(function(x){var hd='';if(na>1&&(x.a||0)!==lastA){lastA=x.a||0;hd='<li class="gh">'+(x.a?'For the '+x.a+' year old':'Other gifts')+'</li>'}
-        return hd+'<li'+(x.b?' class="bt1"':'')+'>'+(shared?'':'<button type="button" class="bk" role="checkbox" aria-checked="'+(x.b?'true':'false')+'" aria-label="'+(x.b?'Bought: ':'Mark as bought: ')+esc(x.t)+'" data-p="'+esc(x.p)+'">'+(x.b?ic('check'):'')+'</button>')+'<span class="t">'+esc(x.t)+(x.b?'<small>Bought</small>':'')+'</span><a rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(x.t)+' on Amazon" href="'+esc(x.p)+'?src=list" data-p="'+esc(x.p)+'" data-t="'+esc(x.t)+'">Check price →</a>'+(shared?'':'<button type="button" class="rm" aria-label="Remove '+esc(x.t)+'" data-p="'+esc(x.p)+'">×</button>')+'</li>'}).join('')+(shared||!items.length?'':planRow())+(shared||!items.length?'':'<li class="tip">Tap the circle when you have bought a gift. It stays on your list, checked off.</li>');
+        return hd+'<li'+(x.b?' class="bt1"':'')+'>'+(shared?'':'<button type="button" class="bk" role="checkbox" aria-checked="'+(x.b?'true':'false')+'" aria-label="'+(x.b?'Bought: ':'Mark as bought: ')+esc(x.t)+'" data-p="'+esc(x.p)+'">'+(x.b?ic('check'):'')+'</button>')+(la(x.p)?'<span class="lv-img lv-sm" data-la="'+la(x.p)+'"></span>':'')+'<span class="t">'+esc(x.t)+(x.b?'<small>Bought</small>':'')+(la(x.p)&&!x.b?'<span class="lv-pr" data-la="'+la(x.p)+'"></span>':'')+'</span><a rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(x.t)+' on Amazon" href="'+esc(x.p)+'?src=list" data-p="'+esc(x.p)+'" data-t="'+esc(x.t)+'">Check price →</a>'+(shared?'':'<button type="button" class="rm" aria-label="Remove '+esc(x.t)+'" data-p="'+esc(x.p)+'">×</button>')+'</li>'}).join('')+(shared||!items.length?'':planRow())+(shared||!items.length?'':'<li class="tip">Tap the circle when you have bought a gift. It stays on your list, checked off.</li>');
+      paintLive(ls);liveTotals();
       if(shared){ft.innerHTML='<button type="button" class="s" data-a="addall">Save all to my list</button><button type="button" class="s" data-a="close">Close</button>'}
       else if(shareMode){
         dr.querySelector('h3').innerHTML='Share this list';nt.textContent='Add a name and we will write a warm note for you. You can edit it before you send.';
@@ -592,7 +663,7 @@
       if(isAge||st)return;var rows=document.querySelectorAll('.rh-board__row'),cards=[],tail=[];
       [].forEach.call(rows,function(r){var c=r.querySelector('.rh-board__gift a[href*="amazon."]');if(!c)return;var m=ASININ.exec(c.getAttribute('href')||'');if(!m)return;
         var ag=(r.querySelector('.rh-board__age')||{}).textContent||'',why=(r.querySelector('.rh-board__why')||{}).textContent||'',t=c.textContent.replace(/\s+/g,' ').trim(),n=parseInt(ag,10);
-        (n?cards:tail).push('<li><span class="sa">'+(n?'Age '+n:'All ages')+'</span><b>'+esc(t)+'</b><span class="sw">'+esc(why.trim())+'</span><div class="sb"><button type="button" class="heart sv" data-heart data-lbl="1" data-age="'+(n||'')+'" data-p="/go/'+m[1]+'" data-t="'+esc(t)+'" aria-pressed="false"></button><a class="go2" rel="sponsored nofollow noopener" target="_blank" data-asin="'+m[1]+'" href="/go/'+m[1]+'?src=starter" aria-label="Check the current price of '+esc(t)+' on Amazon">Check price →</a></div></li>')});
+        (n?cards:tail).push('<li><span class="lv-img" data-la="'+m[1]+'" data-alt="'+esc(t)+'"></span><span class="sa">'+(n?'Age '+n:'All ages')+'</span><b>'+esc(t)+'</b><span class="lv-pr" data-la="'+m[1]+'"></span><span class="sw">'+esc(why.trim())+'</span><div class="sb"><button type="button" class="heart sv" data-heart data-lbl="1" data-age="'+(n||'')+'" data-p="/go/'+m[1]+'" data-t="'+esc(t)+'" aria-pressed="false"></button><a class="go2" rel="sponsored nofollow noopener" target="_blank" data-asin="'+m[1]+'" href="/go/'+m[1]+'?src=starter" aria-label="Check the current price of '+esc(t)+' on Amazon">Check price →</a></div></li>')});
       cards=cards.concat(tail);if(cards.length<4)return;
       st=document.createElement('div');st.className='stx';st.innerHTML='<div class="sth"><div><b>In a hurry? Kelsey’s #1 pick for every age</b><span>Swipe to your kid’s age. Tap Save to start a list.</span></div><div class="stn"><button type="button" aria-label="Scroll back" data-s="-1">←</button><button type="button" aria-label="Scroll forward" data-s="1">→</button></div></div><ul class="stl" tabindex="0" aria-label="Number one pick for each age">'+cards.join('')+'</ul>';
       sum.parentNode.insertBefore(st,sum);
@@ -600,7 +671,7 @@
         var a=e.target.closest('[data-s]');if(a){var l=st.querySelector('.stl');l.scrollBy({left:+a.getAttribute('data-s')*Math.max(240,l.clientWidth*.8),behavior:'smooth'});return}
         var h=e.target.closest('[data-heart]');if(h){toggle(h.getAttribute('data-t'),h.getAttribute('data-p'),'hub_starter',h.getAttribute('data-age'));return}
         var g=e.target.closest('a.go2');if(g)ga('gift_click',{asin:g.getAttribute('data-asin'),href:g.getAttribute('href'),surface:'hub_starter'})});
-      syncHearts();
+      syncHearts();paintLive(st);
     }
     function stSync(){if(st)st.hidden=!!res.children.length}
 
@@ -639,16 +710,18 @@
     function pr(r){return esc(String(r.price).replace(/^about\s+/i,''))}
     function buyLink(r,cls){return '<a class="'+cls+'" rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(r.title)+' on Amazon" href="'+esc(r.href)+'" data-asin="'+esc(r.asin||'')+'">'+(cls==='buy'?'Check price on Amazon →':'Check price →')+'</a>'}
     function row(r){
-      var a=acc(r),ico=r.image?'<img loading="lazy" alt="" src="'+esc(r.image)+'" style="width:100%;height:100%;object-fit:cover">':ic(r.emo||a[1]);
+      var a=acc(r),ico=(r.thumb||r.image)?'<img loading="lazy" alt="" src="'+esc(r.thumb||r.image)+'" style="width:100%;height:100%;object-fit:contain;background:#fff">':ic(r.emo||a[1]);
       var cat=r.category?esc(String(r.category).replace(/-/g,' ')):'';
-      var meta=[cat,ageText(r),r.price?'about '+pr(r):''].filter(Boolean).join(' · ');
+      var meta=[cat,ageText(r),r.livePrice?'<b class="lvr">'+esc(r.livePrice)+'</b>'+(r.savePct?' (save '+r.savePct+'%)':''):r.price?'about '+pr(r):''].filter(Boolean).join(' · ');
       return '<li style="--t:'+a[3]+';--c:'+a[2]+'"><span class="ico" aria-hidden="true">'+ico+'</span><span class="txt"><b>'+esc(r.title)+'</b>'+(meta?'<span>'+meta+'</span>':'')+'</span>'+heart(r)+buyLink(r,'go2')+'</li>'}
     function card(r){
-      var a=acc(r),pic=r.image?'<img loading="lazy" alt="'+esc(r.title)+'" src="'+esc(r.image)+'">':ic(a[1]);
+      var a=acc(r),pic=ic(a[1]);
       var cat=r.category?String(r.category).replace(/-/g,' '):'';
-      var facts=[];if(r.price)facts.push('<span class="fact pr" title="Approximate. Amazon shows today’s price.">about '+pr(r)+'</span>');if(ageText(r))facts.push('<span class="fact">'+ageText(r)+'</span>');if(r.brand)facts.push('<span class="fact">'+esc(r.brand)+'</span>');
-      return '<article class="card" style="--c:'+a[2]+';--t:'+a[3]+'"><div class="ct"><span class="em" aria-hidden="true">'+pic+'</span><div class="cl">'+(cat?'<span class="cat">'+esc(cat)+'</span>':'')+'<span class="badge'+(r.picked?'':' alt')+'">'+(r.picked?'Kelsey’s pick':'Good fit')+'</span></div></div>'
-      +'<h3>'+esc(r.title)+'</h3>'+(facts.length?'<div class="facts">'+facts.join('')+'</div>':'')
+      var photo=r.image?'<a class="ph" rel="sponsored nofollow noopener" target="_blank" tabindex="-1" aria-hidden="true" href="'+esc(r.href)+'" data-asin="'+esc(r.asin||'')+'"><img loading="lazy" decoding="async" alt="" src="'+esc(r.image)+'"></a>':'';
+      var live=(r.livePrice||r.inStock===false)?'<div class="lvb">'+priceHtml(r)+'</div>':'';
+      var facts=[];if(r.price&&!r.livePrice)facts.push('<span class="fact pr" title="Approximate. Amazon shows today’s price.">about '+pr(r)+'</span>');if(ageText(r))facts.push('<span class="fact">'+ageText(r)+'</span>');if(r.brand)facts.push('<span class="fact">'+esc(r.brand)+'</span>');
+      return '<article class="card'+(photo?' hasph':'')+'" style="--c:'+a[2]+';--t:'+a[3]+'">'+photo+'<div class="ct">'+(photo?'':'<span class="em" aria-hidden="true">'+pic+'</span>')+'<div class="cl">'+(cat?'<span class="cat">'+esc(cat)+'</span>':'')+'<span class="badge'+(r.picked?'':' alt')+'">'+(r.picked?'Kelsey’s pick':'Good fit')+'</span></div></div>'
+      +'<h3>'+esc(r.title)+'</h3>'+live+(facts.length?'<div class="facts">'+facts.join('')+'</div>':'')
       +(r.bestFor?'<p class="best">'+(/^best for/i.test(r.bestFor)?'':'<b>Best for:</b> ')+esc(r.bestFor)+'</p>':'')
       +(r.kelsey?'<blockquote><span class="kav" aria-hidden="true">K</span>'+esc(r.kelsey)+'</blockquote>':'')
       +(r.worthKnowing?'<div class="know"><strong>Worth knowing:</strong> '+esc(r.worthKnowing)+'</div>':'')
@@ -695,7 +768,7 @@
         }
         stSync();
         syncHearts();
-        if(!res.querySelector('.rdisc'))res.insertAdjacentHTML('afterbegin','<p class="rdisc">Links go to Amazon. We earn a small commission on qualifying purchases at no extra cost to you. Prices are approximate, so check Amazon for today’s price.</p>');
+        if(!res.querySelector('.rdisc'))res.insertAdjacentHTML('afterbegin','<p class="rdisc">Links go to Amazon. We earn a small commission on qualifying purchases at no extra cost to you. Prices and availability are shown as of the time listed and can change. The price on Amazon when you buy is the one that applies.</p>');
         if(!isAge&&a){more.hidden=false;more.innerHTML='Want the whole list? <a href="'+guideLink(a)+'">See all the best gifts for '+esc(a)+' year olds →</a>'}
         else if(!isAge){more.hidden=false;more.innerHTML='Want the whole list? <a href="#ages">Browse every age ↓</a>'}
         var rect=sum.getBoundingClientRect();
@@ -857,6 +930,11 @@
       if(m){
         var sv=document.createElement('button');sv.type='button';sv.className='rgc-save';sv.setAttribute('data-heart','');sv.setAttribute('data-lbl','1');sv.setAttribute('data-p','/go/'+m[1]);sv.setAttribute('data-t',title);sv.setAttribute('aria-pressed','false');
         btns.appendChild(sv);
+        if(!/gg2-item--rally/.test(li.className)){
+          var ph=document.createElement('span');ph.className='lv-img rgc-ph';ph.setAttribute('data-la',m[1]);ph.setAttribute('data-alt',title);b.insertBefore(ph,b.firstChild);
+          var lp=document.createElement('span');lp.className='lv-pr';lp.setAttribute('data-la',m[1]);
+          var fit=b.querySelector('.gg2-fit');if(fit&&fit.nextSibling)b.insertBefore(lp,fit.nextSibling);else b.insertBefore(lp,h.nextSibling);
+        }
       }
       if(/gg2-item--rally/.test(li.className))return;
       var take=b.querySelector('.gg2-take'),desc=b.querySelector('.gg2-desc'),why=b.querySelector('.gg2-why'),note=b.querySelector('.gg2-note');
@@ -869,6 +947,7 @@
         btns.parentNode.insertBefore(tg,btns);btns.parentNode.insertBefore(more,btns);
       }
     });
+    paintLive(list);
     var all=cardItems();if(!all.length)return;
     var top=document.createElement('div');top.id='rgc-top';top.className='rgc-top';
     top.innerHTML='<div class="tx"><b>Make a gift list in one tap</b><span>Tap Save on the gifts you like. Then add them all to your Amazon cart at once, or text the list to family.</span></div><div class="ac"><button type="button" class="rgc-pri rgc-all" data-rgc="all"></button><button type="button" class="rgc-sec rgc-open" data-rgc="open" hidden></button></div>';
@@ -924,7 +1003,7 @@
       anchor=list;mode='after';
     }
     if(!anchor)return false;
-    css();
+    css();liveCss();
     var box=document.createElement('div');box.id='rgs';
     if(mode==='before')anchor.parentNode.insertBefore(box,anchor);else anchor.parentNode.insertBefore(box,anchor.nextSibling);
     var ui=build(box,isAge);

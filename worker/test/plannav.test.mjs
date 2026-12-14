@@ -1,0 +1,69 @@
+// Dec 14 2026 (Matt: "move my christmas plan to the header menu and not load it on the page unless they click on it.
+// Have the text be start my christmas plan"): the planner core loads only after the header item is clicked, for a
+// parent who already has a plan, from a shared plan link, or on Christmas Live.
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { PLAN_LOADER } from "../src/plan.js";
+import { HN_HTML } from "../src/headnav.js";
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const HEADER = `<header id="header"><div class="header-display-desktop"><nav class="header-nav"><div class="header-nav-list"><div class="header-nav-item"><a href="/christmas-live-around-the-world">Live</a></div><div class="header-nav-item"><a href="/christmas-events-for-kids">Christmas Events</a></div><div class="header-nav-item"><a href="/our-story">Our Story</a></div></div></nav><div class="header-actions"></div></div></header>
+<div class="header-menu"><div data-folder="root"><div class="header-menu-nav-wrapper"><div class="header-menu-nav-item"><a href="/christmas-events-for-kids">Christmas Events</a></div><div class="header-menu-nav-item"><a href="/our-story">Our Story</a></div></div></div></div>`;
+const CARD = `<section class="rtt-pe-ride" data-cal='{"n":"Tree lighting","d":[["2026-12-20","17:00","19:00",""]]}'><h3>Tree lighting</h3></section>`;
+
+async function page(path, body, { lang = "en-US", setup, noPlan } = {}) {
+  const dom = new JSDOM(`<!doctype html><html lang="${lang}" class="rtt-ss-on"><head></head><body>${HEADER}${body}${noPlan ? "" : PLAN_LOADER}${HN_HTML}</body></html>`,
+    { url: "https://www.rallytakesthetrain.com" + path, runScripts: "dangerously", beforeParse(w) { w.gtag = (...a) => (w.__ev = w.__ev || []).push(a); if (setup) setup(w); } });
+  await wait(30);
+  return dom.window;
+}
+const core = (w) => w.document.querySelector('script[src*="rtt-plan-core"]');
+
+{
+  const w = await page("/christmas-events/new-york-ny", CARD);
+  const d = w.document;
+  assert.ok(!core(w), "an events page no longer loads the planner by itself");
+  const row = d.querySelector('#header .rtt-hn-live > [data-plan-nav="row"] a');
+  assert.ok(row, "computer header: the item sits before Christmas Live");
+  assert.equal(row.textContent, "Start my Christmas plan");
+  assert.ok(row.nextElementSibling === null && row.parentNode.nextElementSibling.querySelector('a[href^="/christmas-live"]'), "then Christmas Live");
+  const menu = d.querySelector('.header-menu [data-plan-nav="menu"]');
+  assert.ok(menu && menu.nextElementSibling.classList.contains("rtt-hn-af") && menu.previousElementSibling.textContent === "Christmas Experiences", "phone menu: after the main sections, before Remove Ads");
+  assert.equal(menu.textContent, "Start my Christmas plan");
+  row.click();
+  assert.ok(core(w), "a click loads the planner");
+  assert.equal(w.localStorage.getItem("rtt-plan-on"), "1", "and keeps it on for the next pages");
+  assert.ok((w.__ev || []).some((e) => e[1] === "plan_nav_start" && e[2].where === "row"), "the click is tracked");
+  console.log("ok - click loads the planner");
+}
+{
+  const w = await page("/our-story", "", { setup: (w) => w.localStorage.setItem("rtt-plan-on", "1") });
+  assert.ok(core(w), "a parent who started a plan gets it on every page");
+  const w2 = await page("/our-story", "", { setup: (w) => w.localStorage.setItem("rtt-plan-v1", JSON.stringify({ v: 1, items: { a: { k: "a" } } })) });
+  assert.ok(core(w2), "and so does one with an event in it");
+  assert.equal(w2.document.querySelector("[data-plan-nav] a").textContent, "My Christmas plan", "the item names their plan");
+  const w3 = await page("/our-story", "");
+  assert.ok(!core(w3), "no plan, no click: nothing loads");
+  console.log("ok - started and existing plans");
+}
+{
+  const w = await page("/christmas-events/new-york-ny?plan=x", CARD);
+  assert.ok(core(w), "a shared plan link opens the planner");
+  const w2 = await page("/our-story#christmas-plan", "");
+  assert.ok(core(w2), "#christmas-plan starts it (for emails and links)");
+  const w3 = await page("/christmas-live-around-the-world", "");
+  assert.ok(core(w3), "Christmas Live keeps it (its video cards add to the plan)");
+  const w5 = await page("/christmas-train-rides", "", { noPlan: true });
+  const a5 = w5.document.querySelector('[data-plan-nav="row"] a');
+  assert.equal(a5.getAttribute("href"), "/christmas-events-for-kids#christmas-plan", "no planner here: the item starts it on the events hub");
+  const w4 = await page("/fr/noel", "", { lang: "fr-FR" });
+  assert.ok(!w4.document.querySelector("[data-plan-nav]"), "English pages only");
+  console.log("ok - links, Christmas Live, languages");
+}
+{
+  const w = await page("/christmas-events/x/this-weekend", `<div><button data-wk-plan="a">Add</button></div>`);
+  assert.ok(!core(w));
+  w.document.querySelector("[data-wk-plan]").click();
+  assert.ok(core(w), "a weekend page's own Add button starts the planner");
+  console.log("ok - weekend Add buttons");
+}
