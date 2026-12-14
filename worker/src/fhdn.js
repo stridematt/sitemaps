@@ -108,7 +108,11 @@ export const FHDN_RIDES = {
  ],
  "nj-cape-may-county": [
   "capemayseashorelines",
-  171112
+  [
+   171112,
+   171108,
+   564841
+  ]
  ],
  "nj-woodstown": [
   "woodstowncentral",
