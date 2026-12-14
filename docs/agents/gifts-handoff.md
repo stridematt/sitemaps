@@ -249,7 +249,7 @@ errors, and on age pages the Product schema still comes out (12 items on the age
 | Christmas Live card: the "gift guides · N days to go" line wraps to two lines on desktop | Small CSS fix in `LIVE_GIFTS_HTML` |
 | Decide whether pass holders should see the Christmas Live card | Hidden for them now; Matt has not decided |
 | Black Friday and Cyber Monday guides | 15 mappings were added December 4. Check which old pages are still published before assuming they redirect |
-| Creators API | Photos and live prices for picks; off until Amazon approves credentials (gift-search.md) |
+| Creators API | Live once deployed (Dec 14 2026): photos, live prices and stars on results, age guides, the #1 row and the list; hourly cron refresh. Next: resolve the 195 picks to ASINs (gift-search.md "Creators API") |
 | Translate the gift pieces in the planner | Only if the gift guides themselves are translated first |
 
 ## 9. History, shortest form
