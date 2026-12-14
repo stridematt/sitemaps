@@ -1,0 +1,45 @@
+# Finding what uses the Worker's memory (Dec 13 2026)
+
+The Worker gets 128 MB per copy (isolate). Going over ends every request that copy is serving, with "Worker exceeded
+memory limit" in Workers Logs (dashboard: Workers & Pages, rtt-hreflang, Observability, Invocations, search
+`"exceeded memory limit"`). The trigger listed is often not the page that used the memory: look for the slow, big pages
+in the same second.
+
+## Measure one page build
+
+1. Save the page as Squarespace sends it (before the Worker):
+   `curl -s -A "Mozilla/5.0 rtt-worker-tests" https://rally-takes-the-train-site.squarespace.com/<path> -o page.html`
+2. Run the healer on it under a heap cap, and lower the cap until it fails:
+
+```js
+// run.mjs: node --max-old-space-size=<MB> run.mjs page.html /christmas-events/<old base>
+import { readFileSync } from "node:fs";
+const M = await import("<repo>/worker/src/index.js");
+const live = JSON.parse(readFileSync("<repo>/tools/truth/live.json", "utf8"));
+const [file, path] = process.argv.slice(2);
+console.log(M.runHealer("city", readFileSync(file, "utf8"), live, path, M.refToday(), null).length);
+```
+
+Node needs about 25 MB for the Worker's own code. A guide that needs more than about 100 MB here is at risk.
+
+3. When it fails, take a heap snapshot near the cap
+   (`node --max-old-space-size=<MB> --heapsnapshot-near-heap-limit=1 run.mjs ...`) and list the biggest strings and
+   what holds them. Many copies of `<!doctype html>` of slowly falling size mean a loop that rebuilds the page per item.
+
+## Dec 13 2026 results (smallest heap that builds the page, in Node)
+
+| Page (origin size) | Before | After |
+|---|---|---|
+| Los Angeles guide (2.3 MB) | 256 MB | 96 MB |
+| Texas state guide (3.3 MB) | 256 MB | 128 MB |
+| Chicago guide (2.7 MB) | 256 MB | 128 MB |
+| Dublin city page (3.1 MB) | 400 MB | 128 MB |
+
+The output is byte for byte the same before and after on all four.
+
+## What is left
+
+The pages themselves are big: Squarespace sends 2.3 to 3.3 MB per guide (about 1 MB of inline scripts, 350 KB of
+styles, 250 to 400 KB of inline SVG), and about 18,000 characters outside Latin-1 (curly quotes, emoji) make V8 store
+the whole page as two bytes a character, so each copy is 4.5 to 6.8 MB. Fewer, smaller copies (moving inline scripts
+and styles out of the Squarespace post into files) is the next step if the errors come back.
