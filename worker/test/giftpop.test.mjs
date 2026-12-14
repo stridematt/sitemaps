@@ -128,7 +128,7 @@ function browser(path, opt = {}) {
   root.querySelector(".rgp-x").click(); await wait(110);
   assert.ok(!b.card() && !b.d.getElementById("page").inert && b.d.documentElement.style.overflow !== "hidden", "the page is theirs again");
   const tab = b.tab(); assert.ok(tab, "the corner tab is there");
-  assert.match(tab.textContent, /Gift the book\s*12 days until Christmas/);
+  assert.match(tab.textContent, /Get the book\s*12 days until Christmas/);
   assert.ok(!b.w.localStorage.getItem("rgp-snooze") && b.w.sessionStorage.getItem("rgp-tab") === "1", "no snooze for closing the card");
   assert.equal(b.ev("minimize")[0].method, "close");
   assert.equal(b.ev("preview_done").length, 0, "never turned a page: no reading summary");
@@ -273,6 +273,15 @@ function browser(path, opt = {}) {
     assert.ok(au.ev("preview").length === 0 && au.ev("page_turn").length === 0, "and GA4 does not count it as a turn");
     const st = browser("/?rgp=show", { calm: true }); await wait(3600); assert.equal(st.card().querySelector("[data-rgp-label]").textContent, "Title page", "reduced motion: nothing moves by itself"); }
   console.log("ok giftpop page turning");
+  // the corner tab is there from the first page, before the card has opened by itself; a tap opens the card
+  { const ct = browser("/christmas-events/denver-co", { mobile: true }); await wait(900); assert.ok(!ct.tab(), "not in the first moments");
+    await wait(2500); assert.ok(ct.tab() && !ct.card(), "then Get the book sits in the corner");
+    assert.match(ct.tab().textContent, /Get the book/);
+    ct.tab().querySelector(".rgp-mo").click(); await wait(200);
+    assert.ok(ct.card() && !ct.d.getElementById("rgp").classList.contains("sm") && ct.ev("view")[0].popup_trigger === "tab", "a tap opens the whole card");
+    const off = browser("/christmas-train-rides", {}); await wait(3400); assert.ok(!off.d.getElementById("rgp-m"), "no tab on the train pages");
+    const sn = browser("/", { ls: { "rgp-snooze": String(Date.parse("2026-12-14T15:00:00")) } }); await wait(3400); assert.ok(!sn.d.getElementById("rgp-m"), "nor for someone who closed the tab"); }
+  console.log("ok giftpop corner tab from the start");
   console.log("ok giftpop first showing by 10 seconds");
 }
 console.log("giftpop tests passed");

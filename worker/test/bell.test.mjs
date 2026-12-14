@@ -14,7 +14,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
   new Function(BELL_JS);
   // Dec 9 2026: 39,000 to 40,000 for the anchor ad watch (lift follows the ad the moment it moves; about 400 bytes compressed),
   // then to 41,000 for the slim card on phones (a card that opens by itself is one line; about 300 bytes compressed)
-  assert.ok(BELL_JS.length < 41000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 44000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
@@ -182,7 +182,13 @@ const push = (perm, answer) => (w) => {
   assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
   assert.equal(b.getAttribute("aria-expanded"), "true");
   assert.ok(t.q(".rtb").classList.contains("seen"), "pressed: the phone pulse stops");
-  assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn-i img") && !/cloudinary/.test(BELL_JS), "the card's circle is the bell in its hat, not a picture to download");
+  assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn-i img") && (BELL_JS.match(/cloudinary/g) || []).length === 1, "the card's circle is the bell in its hat, not a picture to download (the one picture in the bell is the book's cover in its own row, loaded lazily)");
+  // Dec 14 2026: the book has a standing row under the card's heading, to Amazon with the Associates tag
+  { const bk = t.q(".rtn a.rtn-bk");
+    assert.ok(bk && bk.href.startsWith("https://www.amazon.com/dp/") && bk.href.includes("tag=rallytakesthe-20") && bk.target === "_blank" && /sponsored/.test(bk.rel) && /noopener/.test(bk.rel), "the book's row goes to Amazon, tagged");
+    assert.match(bk.textContent, /Gift Rally Takes the Train/); assert.match(bk.textContent, /opens in a new tab/);
+    assert.ok(bk.querySelector("img").getAttribute("loading") === "lazy" && bk.querySelector("img").alt === "", "its cover is decoration and loads lazily");
+    assert.ok(!/[–—!]/.test(bk.textContent), "voice"); assert.ok(/\.rtn\.mini \.rtn-bk\{display:none/.test(BELL_JS), "not in the short phone card that opens by itself"); }
   // Dec 8 2026: the card says what Christmas Live is and links to it twice (the title and "Watch now")
   assert.match(t.q(".rtn b").textContent, /^Watch Christmas happen in real time on Christmas Live$/);
   assert.match(t.q(".rtn-d").textContent, /more than 700 cities around the world\. See what an event is like before you go\./);

@@ -295,3 +295,28 @@ All in `CFG` at the top of `giftpop.js` (`firstSeconds`, `firstScrollPx`, `first
 `againPageSeconds`, `againSeconds`, `exitSeconds`). Clocks count from when the page started loading. `?rgp=show` still
 opens it at once for checking. `giftpop_view` carries `time_on_page_s` and `popup_trigger`, so GA4 shows how the later
 timing changes views against clicks.
+
+## "Get the book" in the corner, and the book in the bell (Dec 14 2026)
+
+Matt: "can the get the book be in the bottom right hand corner for them to see and open it. also, can we add an ad for
+it as a notification permanently in the bell?"
+
+**The corner tab is there from the start.** Three seconds after a page is ready (`tabSeconds`) the tab comes up in the
+bottom right corner: the cover, "Get the book", "11 days until Christmas". It no longer waits for the card to have
+been opened and closed. A tap opens the whole card (also on phones). The card still opens by itself later, on the
+softer timing above; the tab steps aside while it is open and returns when it is closed. Same rules as before: its X
+sends it away (3 days, then 10, then for good), a click through to Amazon ends it, and it is not on the Christmas
+train pages, cart, checkout, account, shop, ad-free or in kids mode.
+
+**The book in the bell.** Every card the Christmas Live bell opens has a standing row under its heading: the cover,
+"11 days until Christmas", "Gift Rally Takes the Train", "Order now so it arrives before Christmas" and an Order
+button (`bookAd()` in `worker/src/bell/bell.js`).
+- It goes to Amazon with the Associates tag (`utm_medium=bell`, `utm_campaign=christmas_gift_bell`), in a new tab,
+  `rel="sponsored"`. From Dec 22 it is the Kindle edition ("Read it today on Kindle").
+- GA4 counts it with the pop-up's clicks: `giftpop_click` (the key event) with `placement` `bell_book`.
+- Not in the short card the bell opens by itself on phones (that one is only a title and a button); it is there once
+  that card is tapped open or the bell is pressed.
+- The bell is on the Christmas train pages too, so the book's row is seen there inside the bell. The pop-up and the
+  corner tab still stay off those pages.
+- Someone who answered "No thanks" to the bell does not get the bell on later pages, so they do not see the row.
+- The row sits under the heading, not at the foot, because the bell's own code and tests expect its buttons last.

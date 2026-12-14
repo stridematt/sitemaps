@@ -35,6 +35,7 @@
     // 45 seconds after tucking it away and half way down, or (computers) when the mouse leaves for the tabs
     againPageSeconds: 20, againSeconds: 90, againScroll: 0.5, exitSeconds: 20,
     afterOtherSeconds: 8,                          // something else was just open (the bell's card, an email gate): give them this long before ours
+    tabSeconds: 3,                                 // the corner tab ("Get the book") comes up this long after the page is ready
     titleSeconds: 2.2,                             // how long the book rests on its title page before turning it by itself
     bellHoldSeconds: 30,                           // after the card is tucked away, the Christmas Live bell waits this long before opening its own card
     orderBy: '2026-12-22T00:00:00',                // until then: "order today, get it before Christmas"; after: Kindle first
@@ -433,7 +434,7 @@
     }, { passive: true });
   }
   function tabHtml() {
-    return '<button type="button" class="rgp-mo" aria-haspopup="dialog"><span class="rgp-mc">' + img(46) + '</span><span class="rgp-mt"><b>Gift the book</b><span>' + left + '</span></span><span class="rgp-sr">Open: gift Rally Takes the Train</span></button>'
+    return '<button type="button" class="rgp-mo" aria-haspopup="dialog"><span class="rgp-mc">' + img(46) + '</span><span class="rgp-mt"><b>Get the book</b><span>' + left + '</span></span><span class="rgp-sr">Open: get Rally Takes the Train</span></button>'
       + '<button type="button" class="rgp-mx" aria-label="Close">' + X + '</button>';
   }
 
@@ -634,7 +635,9 @@
     if (pages > p1 ? on >= CFG.againPageSeconds : (tabAt && (Date.now() - tabAt) / 1000 >= CFG.againSeconds && sc >= CFG.againScroll)) show('again');
   }
   function start() {
-    if (SS.get(K.tab) === '1' || shows > 0) setTimeout(function () { if (!open) showTab(false); }, 1200);   // tucked away earlier in the visit: it is still there
+    // Dec 14 2026 (Matt: "can the get the book be in the bottom right hand corner for them to see and open it"): the
+    // corner tab is there from the first page, a few seconds in, before the card has ever opened. A tap opens the card.
+    setTimeout(function () { if (!open && !done) showTab(false); }, shows > 0 || SS.get(K.tab) === '1' ? 1200 : CFG.tabSeconds * 1000);
     W.addEventListener('scroll', scrolled, { passive: true });
     setInterval(tick, 1000);
     if (force) setTimeout(function () { show('forced'); }, 800);
