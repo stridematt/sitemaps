@@ -225,7 +225,7 @@ export async function addLive(out, ctx, deps) {
   const hubs = [];
   for (const o of evs) { const L = liveFor(G, { evslug: o.slug }); if (L && !L.near) { o.hub = L.hub; if (!hubs.includes(L.hub)) hubs.push(L.hub); } }
   const want = hubs.slice(0, 4), get = deps.livePages || livePages;
-  const sets = await within(Promise.all(want.map((h) => Promise.resolve(get(h)).catch(() => new Set()))), 900, []);
+  const sets = await within(Promise.all(want.map((h) => Promise.resolve(get(h)).catch(() => new Set()))), deps.liveWait || 900, []);
   const by = new Map(want.map((h, i) => [h, sets[i]]));
   for (const o of evs) { const S = o.hub && by.get(o.hub); if (S && S.has(o.slug)) o.x.lv = o.hub; }
   return out;
@@ -309,7 +309,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v1/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
+  const key = `https://rtt-ss.internal/v2/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -332,6 +332,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   }
   tm.place = Date.now() - T0;
   if (top) { topPt = await coordsFor(env, top.e); if (!topPt) top = null; }
+  tm.coords = Date.now() - T0 - tm.place;
   // a U.S. ZIP code: the middle of its area (the hub finder's ZIP3 table)
   const zip = /^\d{5}$/.test(toks[0] || "") && toks.length <= 2 ? toks[0] : "", zpt = zip && XN_Z3[zip.slice(0, 3)];
   const rest = top ? toks.filter((_, i) => !top.used.has(i)) : zpt ? toks.slice(1) : town ? toks.filter((w) => !town.used.has(norm(w)) && !STATE_OF[norm(w)]) : toks;
@@ -397,7 +398,9 @@ export async function siteSearchJson(request, env, ctx, deps) {
   }
   const pg = pagesFor(toks);
   const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg };
-  try { await addLive(out, ctx, globeP ? Object.assign({}, deps, { getGlobe: () => globeP }) : deps); } catch (e) { console.log("ss live", e && e.message); }
+  const T2 = Date.now();
+  try { await addLive(out, ctx, Object.assign({}, deps, globeP ? { getGlobe: () => globeP } : {}, { liveWait: 250 })); } catch (e) { console.log("ss live", e && e.message); }
+  tm.live = Date.now() - T2;
   tm.all = Date.now() - T0; out.t = tm;   // where the time went, for checking speed live
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": `public, max-age=${near ? 600 : 1800}` } })).catch(() => { }));
   return out;

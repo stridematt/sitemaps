@@ -130,6 +130,10 @@ search, about 3 ms repeated):
   for the sellers to leave out, `opt.skipP`); the Christmas Live globe is read from the start (it could add up to
   900 ms at the end); the sheet waits 130 ms after a keystroke instead of 180. Each answer carries `t` (ms for place,
   events, offers, all) to check speed live.
+- Follow-up the same day, from the live timings (server 50 to 280 ms, most of it after the offers): the event LIVE
+  pills wait at most 250 ms for a city's video list (they waited up to 900; the globe and the guides' LIVE rows are
+  unchanged), `t` also has `coords` and `live`, and the edge cache key is `v2` so a change to search shows at once
+  instead of after the day's cached answers.
 - **A U.S. town without a guide** ("winnemucca", "elkin", "seneca sc", "mullica hill") is found in the U.S. place
   list (`geoTown`, the same `/rtt/geo/us` files as the hub finder) before any near spelling, and answered with the
   guides and events around it ("City guides near Elkin, NC"); guides up to 300 miles when none are within 120.
