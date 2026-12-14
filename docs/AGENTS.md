@@ -192,6 +192,11 @@ The repo is laid out so agents on different cities or features touch different l
   256 MB to build, Dublin 400 MB; now 96 and 128 in Node, which counts more than the Worker). Collect the pieces and
   `join` once (`cutCards`). Builds also go through `healSlot` (2 at a time per copy of the Worker) and `HEAL_RUN` (the
   same page asked for twice is built once). To find the next one: `docs/memory-profiling.md`.
+- **Time: a page that is slow to arrive is usually waiting, not working.** Workers Logs show CPU and wall time per
+  request: Kaunas used 765 ms of CPU in 18 s (Dec 14 2026), queued in `healSlot` behind background rebuilds. Builds
+  someone waits for now go first (`HEAL_BG`, `healFg`, at most 4 s of waiting). And a regular expression that starts with
+  an optional part and runs over a whole 2 MB page is tried at every position: `mdFrStale` was 60% of a French city
+  page's build. Run such rules only where they can match (`segReplace`). [city-pages.md](city-pages.md), "Build speed".
 - A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,

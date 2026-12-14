@@ -1838,6 +1838,7 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
   const refresh = () => {
     if (PAGE_REFRESHING.has(K.edge)) return;
     PAGE_REFRESHING.add(K.edge);
+    try { HEAL_BG.add(fr.req); } catch (e) { }   // Dec 14 2026: nobody waits for this build (healSlot)
     ctx.waitUntil((async () => { try { const m = await make(); if (m.save) await m.save; } catch (e) { console.log("page refresh", fr.path, e && e.message); } finally { PAGE_REFRESHING.delete(K.edge); } })());
   };
   let best = null;
@@ -5946,7 +5947,8 @@ function mdFrTrust(html, today) {
     .replace(/Nous avons vérifié \d+ activités?/g, () => `Nous avons vérifié ${sg(N, "activité")}`)
     .replace(/(Oui[.,]\s*)\d+ sur \d+(\s*(?:sont gratuites|:|,|et dont|dont))?/g, (m, a, b) => `${a}${F} sur ${N}${b && /dont/.test(b) ? ", dont" : b || ""}`)
     .replace(/(?:L’une|L'une|l’une|l'une) des \d+ activités est gratuite/g, () => (F === 1 ? `L’une des ${N} activités est gratuite` : `${F} des ${N} activités sont gratuites`))
-    .replace(/\s*\((?:dates? encore provisoires?|date à confirmer)\)/g, "");
+;
+  out = segReplace(out, /\((?:dates? encore provisoires?|date à confirmer)\)/g, /\s*\((?:dates? encore provisoires?|date à confirmer)\)/g, "");   // Dec 14 2026: only where it can match (segReplace)
   out = cm.restore(out);
   // the jump links count the sections under them: what is still to come
   out = out.replace(/(<p class="rtt-fp__jump"[^>]*>[\s\S]*?<\/p>)/, (j) => j.replace(/>Gratuit </, ">Gratuites à venir <").replace(/>Payant ou tarif à vérifier </, ">Payantes à venir <"));
@@ -6014,20 +6016,46 @@ function mdFrTrust(html, today) {
 }
 /* Dec 1 2026: sentences written while the season was being researched ("n'étaient pas encore publiés début
    novembre", "Au 7 novembre 2026, …", "attendu le 13 novembre") lose their past date stamps and speak in the present */
+/* Dec 14 2026 (Matt: "fix this one 6.2 second load time", the Luxembourg page; Rouen took 10 s): these rules ran over
+   the whole 1.9 MB page, 750 KB of inline scripts and 350 KB of styles included. The sentence rule tries up to 400
+   characters forward at every one of the page's 1.9 million positions: about 600 ms of a French city page's 1 s heal in
+   Node, and on Rouen the ": programme ... attendu" rule (its leading spaces are tried at every position) and the
+   "(date à confirmer)" rule in mdFrTrust added 200 ms more. No match of any of these rules can hold a < or a >, so each
+   rule now runs only on the stretches between two tags that hold a word every match needs (segReplace). The page comes
+   out byte for byte the same (test/frstale.test.mjs). */
+function segReplace(html, needle, re, to, ends = "") {
+  // needle: a global regex for a piece of text every match of re contains; re: global, its matches never hold < or >,
+  // and to never reads the match's offset or the whole string (a stretch is not the whole page). ends: characters a
+  // match can only hold as its last one (the sentence rule's . ! ?): a stretch also stops just after one of them.
+  needle.lastIndex = 0; let parts = null, last = 0, m;
+  const E = [...ends].map((c) => c.charCodeAt(0)), stop = (c) => c === 60 || c === 62, end = (c) => E.includes(c);
+  while ((m = needle.exec(html))) {
+    const i = m.index; let s = i, e = i;
+    while (s > last) { const c = html.charCodeAt(s - 1); if (stop(c) || end(c)) break; s--; }
+    while (e < html.length) { const c = html.charCodeAt(e); if (stop(c)) break; e++; if (end(c)) break; }
+    const seg = html.slice(s, e), r = seg.replace(re, to);
+    if (r !== seg) { (parts || (parts = [])).push(html.slice(last, s), r); last = e; }
+    needle.lastIndex = Math.max(e, i + 1);
+  }
+  if (!parts) return html;
+  parts.push(html.slice(last));
+  return parts.join("");
+}
+__name(segReplace, "segReplace");
 function mdFrStale(html) {
   const A = "(?:’|'|&rsquo;|&#x27;|&#39;)", S = "(?:\\s|&nbsp;|\u00a0|\u202f)";
-  const R = (re, to) => (html = html.replace(new RegExp(re, "g"), to));
-  R(`(?:Début|Fin|Au début de|À la fin de) (?:novembre|octobre)(?: 2026)?, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
-  R(`Au \\d{1,2} (?:novembre|octobre) 2026, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
-  html = html.replace(/[^.!?<>]{0,400}?(?:\bpas\b|\baucune?\b|\bn’a été\b)[^.!?<>]{0,400}?[.!?]/g, (sent) => sent
+  const R = (needle, re, to) => (html = segReplace(html, needle, new RegExp(re, "g"), to));
+  R(/ (?:novembre|octobre)/g, `(?:Début|Fin|Au début de|À la fin de) (?:novembre|octobre)(?: 2026)?, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
+  R(/ (?:novembre|octobre)/g, `Au \\d{1,2} (?:novembre|octobre) 2026, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
+  html = segReplace(html, /\bpas\b|\baucune?\b|\bn’a été\b/g, /[^.!?<>]{0,400}?(?:\bpas\b|\baucune?\b|\bn’a été\b)[^.!?<>]{0,400}?[.!?]/g, (sent) => sent
     .replace(new RegExp(`${S}+(?:en${S}+)?(?:au début de|début|fin|en|à la mi-|mi-)${S}*(?:novembre|octobre)(?:${S}2026)?(?=${S}*(?:dans les sources consultées)?${S}*[.;:,)])`, "g"), "")
-    .replace(new RegExp(`${S}+(?:au moment de la consultation|dans les sources consultées|à ce jour|à ce stade)(?=${S}*[.;:,)])`, "g"), ""));
-  R(`n${A}étai(t|ent)${S}+pas${S}+(encore${S}+)?`, (m, t) => (t === "t" ? "n’est pas " : "ne sont pas ") + (m.includes("encore") ? "encore " : ""));
-  R(`n${A}avai(t|ent)${S}+pas${S}+(encore${S}+)?publié`, (m, t) => (t === "t" ? "n’a pas " : "n’ont pas ") + "encore publié");
-  R(`Le programme (complet|détaillé)(?: de l${A}édition 2026)? est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)\\.`, (m, k) => `Le programme ${k} est sur le site de l’organisateur.`);
-  R(`Programme complet attendu le \\d{1,2} novembre(?: 2026)?\\.`, "Programme complet sur le site de l’organisateur.");
-  R(`${S}*[:;]${S}*(?:le )?programme (?:complet|détaillé) (?:de l${A}édition 2026 )?est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)`, "");
-  R(`les fêtes d${A}Antibes commencent le 5 décembre`, "les fêtes d’Antibes commencent le 5 décembre");
+    .replace(new RegExp(`${S}+(?:au moment de la consultation|dans les sources consultées|à ce jour|à ce stade)(?=${S}*[.;:,)])`, "g"), ""), ".!?");
+  R(/étai/g, `n${A}étai(t|ent)${S}+pas${S}+(encore${S}+)?`, (m, t) => (t === "t" ? "n’est pas " : "ne sont pas ") + (m.includes("encore") ? "encore " : ""));
+  R(/avai/g, `n${A}avai(t|ent)${S}+pas${S}+(encore${S}+)?publié`, (m, t) => (t === "t" ? "n’a pas " : "n’ont pas ") + "encore publié");
+  R(/programme/g, `Le programme (complet|détaillé)(?: de l${A}édition 2026)? est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)\\.`, (m, k) => `Le programme ${k} est sur le site de l’organisateur.`);
+  R(/Programme/g, `Programme complet attendu le \\d{1,2} novembre(?: 2026)?\\.`, "Programme complet sur le site de l’organisateur.");
+  R(/programme/g, `${S}*[:;]${S}*(?:le )?programme (?:complet|détaillé) (?:de l${A}édition 2026 )?est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)`, "");
+  R(/Antibes/g, `les fêtes d${A}Antibes commencent le 5 décembre`, "les fêtes d’Antibes commencent le 5 décembre");
   return html;
 }
 /* the same box in French, built from the cards (the French pages' own summary box is written differently) */
@@ -11015,23 +11043,52 @@ var HEAL_SRC_PUT = new Map();
    - The same page asked for again while it is being built waits for that build (HEAL_RUN) instead of building it again.
    - At most HEAL_SLOTS (2) page builds run at once in one copy of the Worker; the rest wait their turn (never more
      than HEAL_WAIT_MS, then they go ahead). A page already in the cache never waits. */
-var HEAL_RUN = new Map(), HEAL_SLOTS = 2, HEAL_BUSY = 0, HEAL_QUEUE = [], HEAL_WAIT_MS = 15e3;
-async function healSlot(fn) {
-  if (HEAL_BUSY >= HEAL_SLOTS) await new Promise((r) => { const t = setTimeout(() => { const i = HEAL_QUEUE.indexOf(go); if (i >= 0) HEAL_QUEUE.splice(i, 1); r(); }, HEAL_WAIT_MS); const go = () => { clearTimeout(t); r(); }; HEAL_QUEUE.push(go); });
-  HEAL_BUSY++;
-  try { return await fn(); } finally { HEAL_BUSY--; const next = HEAL_QUEUE.shift(); if (next) next(); }
+/* Dec 14 2026 (Matt: Luxembourg 6.2 s, Rouen 10 s, Kaunas 18 s; Workers Logs: Kaunas 765 ms of CPU in 18.05 s, Southampton
+   1.45 s of CPU in 14.38 s): a city page build mostly waited for a slot. Every page is shared now (sharedPage), and a page
+   older than 5 minutes is rebuilt after its response has gone out, so most builds in a copy of the Worker are these
+   background rebuilds, and a visitor with no copy to serve queued behind them, first come first served, for up to the
+   full 15 s before going ahead anyway. Now a build someone is waiting for (HEAL_FG) goes before every background one
+   (HEAL_BG: sharedPage's rebuilds and the cron's warm-up), waits at most HEAL_WAIT_FG_MS, and a visitor who asks for a
+   page whose background rebuild is still queued moves that build to the front. Still at most 2 builds at once. */
+var HEAL_RUN = new Map(), HEAL_SLOTS = 2, HEAL_BUSY = 0, HEAL_QUEUE = [], HEAL_WAIT_MS = 15e3, HEAL_WAIT_FG_MS = 4e3;
+var HEAL_BG = new WeakSet();
+function healBg(request) {
+  try { return !!request && (HEAL_BG.has(request) || /^rtt-warm\//.test(request.headers.get("user-agent") || "")); } catch (e) { return false; }
 }
+__name(healBg, "healBg");
+// tk: { bg } for this build; a waiting build is woken by tk.go, and gives up waiting after its own time limit
+async function healSlot(fn, tk = {}) {
+  if (HEAL_BUSY >= HEAL_SLOTS) await new Promise((r) => {
+    tk.go = () => { clearTimeout(tk.t); tk.go = null; const i = HEAL_QUEUE.indexOf(tk); if (i >= 0) HEAL_QUEUE.splice(i, 1); r(); };
+    tk.t = setTimeout(tk.go, tk.bg ? HEAL_WAIT_MS : HEAL_WAIT_FG_MS); HEAL_QUEUE.push(tk);
+  });
+  HEAL_BUSY++;
+  try { return await fn(); } finally { HEAL_BUSY--; healNext(); }
+}
+function healNext() {
+  if (!HEAL_QUEUE.length) return;
+  const i = HEAL_QUEUE.findIndex((w) => !w.bg), w = HEAL_QUEUE[i < 0 ? 0 : i];
+  if (w.go) w.go(); else HEAL_QUEUE.splice(HEAL_QUEUE.indexOf(w), 1);
+}
+__name(healNext, "healNext");
+// a visitor now waits for this build: it goes before the background ones, with a visitor's time limit
+function healFg(tk) {
+  if (!tk || !tk.bg) return;
+  tk.bg = false;
+  if (tk.go) { clearTimeout(tk.t); tk.t = setTimeout(tk.go, HEAL_WAIT_FG_MS); }
+}
+__name(healFg, "healFg");
 __name(healSlot, "healSlot");
 async function healed(request, path, kind, live, ctx, env) {
   const k = `${kind} ${path} ${refToday()} ${live && live.generated || ""}`;
-  const run = HEAL_RUN.get(k);
-  if (run) { try { const r = await run; if (r && r.html) return r; } catch (e) { } }
-  const p = healed0(request, path, kind, live, ctx, env, false);
-  HEAL_RUN.set(k, p);
+  const run = HEAL_RUN.get(k), bg = healBg(request);
+  if (run) { if (!bg) healFg(run.tk); try { const r = await run; if (r && r.html) return r; } catch (e) { } }
+  const tk = { bg }, p = healed0(request, path, kind, live, ctx, env, false, tk);
+  p.tk = tk; HEAL_RUN.set(k, p);
   try { return await p; } finally { if (HEAL_RUN.get(k) === p) HEAL_RUN.delete(k); }
 }
 __name(healed, "healed");
-async function healed0(request, path, kind, live, ctx, env, inSlot) {
+async function healed0(request, path, kind, live, ctx, env, inSlot, tk) {
   const today = refToday();
   // Dec 2 2026 (Matt: "auto updates like the today pages"): explorer pages are rebuilt every 10 minutes, the same
   // rhythm as the today pages, so what's on today, the open/closed lines and the dates in the page stay current
@@ -11044,7 +11101,7 @@ async function healed0(request, path, kind, live, ctx, env, inSlot) {
   }
   // not in the cache: build it in one of the slots (the cache is looked at again there: a build that finished while
   // this one waited has put the page in it)
-  if (!inSlot) return healSlot(() => healed0(request, path, kind, live, ctx, env, true));
+  if (!inSlot) return healSlot(() => healed0(request, path, kind, live, ctx, env, true, tk), tk);
   let origin = await originFetch(request);
   let html;
   // Dec 4 2026: Squarespace answers the Worker's own requests (the today pages, the .md copies) with 429 while
@@ -13852,6 +13909,6 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, healBg, healFg, HEAL_BG, segReplace, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
 export { siteDietOnly };
 export { RTT_REDIRECTS, RTT_REDIRECT_KEYS, redirectTargets, flagshipWarm, wkPoolCountsLoad, wkPoolOthers, wkPoolCardsKey, wkPoolKvKey, wkPoolPrevDay };   // Dec 13 2026: state guide build speed (stateperf.test.mjs)
