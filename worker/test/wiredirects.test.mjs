@@ -19,9 +19,10 @@ for (const t of ["eau-claire-wi", "baraboo-wi", "hudson-wi", "hammond-wi", "la-c
   assert.equal(M.RTT_GUARDED["/christmas-events/" + t], SG, t + " goes to the state guide");
   assert.equal(M.RTT_GUARDED["/christmas-events/" + t + "/this-weekend"], SG + "/this-weekend", t + " weekend");
 }
-assert.equal(await M.guardedRedirect("/christmas-events/kenosha-wi", 40 * 60 * 1000, async () => ({ status: 404 })), null, "Kenosha waits for the state guide");
-await M.refreshGuards(60 * 60 * 1000, live);
-assert.equal(await M.guardedRedirect("/christmas-events/kenosha-wi", 61 * 60 * 1000, live), SG, "Kenosha goes once the state guide is live");
+// Dec 14 2026: a guide seen live is believed for an hour (GUARD_OK_MS), so "not live" is tested after that hour
+assert.equal(await M.guardedRedirect("/christmas-events/kenosha-wi", 81 * 60 * 1000, async () => ({ status: 404 })), null, "Kenosha waits for the state guide");
+await M.refreshGuards(90 * 60 * 1000, live);
+assert.equal(await M.guardedRedirect("/christmas-events/kenosha-wi", 91 * 60 * 1000, live), SG, "Kenosha goes once the state guide is live");
 // pass 1 towns still go to their own guides
 assert.equal(M.RTT_GUARDED["/christmas-events/madison-wi"], "/wisconsin-events/madison/best-christmas-activities");
 // event pages whose slugs end like a town are not touched

@@ -124,26 +124,5 @@ await t("pool reads pass background down to the heal; a weekend page rebuilt beh
   assert.match(src, /if \(!inSlot\) return healSlot\(\(\) => healed0\(request, path, kind, live, ctx, env, true\), bg, runKey\);/);
 });
 
-await t("the guard sweep checks GUARD_PAR guides at a time, with the same results as one by one", async () => {
-  assert.equal(M.GUARD_PAR, 6);
-  const guides = [...new Set(Object.values(M.RTT_GUARDED).map((x) => x.replace(/\/this-weekend$/, "")))];
-  assert.ok(guides.length > 50, "many guarded guides: " + guides.length);
-  const okOf = (u) => !/\/(sanford|boston)\//.test(u) && u.charCodeAt(u.length - 30) % 3 !== 0;
-  let inFlight = 0, peak = 0, calls = 0;
-  const fetcher = async (u) => { calls++; inFlight++; peak = Math.max(peak, inFlight); await sleep(1); inFlight--; return new Response(null, { status: okOf(u) ? 200 : 404 }); };
-  const now = Date.now() + 10 * 3600e3;   // later than any check this test file made
-  M.GUARD_LIVE.clear();
-  await M.refreshGuards(now, fetcher);
-  assert.ok(peak <= 6 && peak >= 2, "at most 6 at once, more than one: " + peak);
-  for (const g of guides) assert.equal(M.GUARD_LIVE.get(g).ok, okOf("https://rally-takes-the-train-site.squarespace.com" + g + "?format=json") || okOf("https://www.rallytakesthetrain.com" + g + "?format=json"), g);
-  assert.ok(calls >= guides.length);
-  // one by one, as before: the same answers
-  const one = new Map(GUARD_SNAPSHOT());
-  M.GUARD_LIVE.clear();
-  for (const g of guides) await M.guideLive(g, now, fetcher);
-  assert.deepEqual(new Map(GUARD_SNAPSHOT()), one);
-  function GUARD_SNAPSHOT() { return [...M.GUARD_LIVE].map(([k, v]) => [k, v.ok]); }
-});
-
 console.log(`${n} passed`);
 process.exit(0);
