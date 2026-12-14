@@ -43,7 +43,7 @@ map, recipes, tests and open work).
   URL pre-fill it.
 - **Age and category guide pages** (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`): a compact search under
   the list with budget pills and prompts that match the guide. Gifts already on that page are left out.
-- **Cards without photos** (until the Creators API works): a coloured accent bar and an emoji tile by kind of gift,
+- **Cards** (photos and live prices: see "Creators API" below): a coloured accent bar and an emoji tile by kind of gift,
   category, a "Kelsey's pick" or "Good fit" badge, price, ages and brand chips, "Best for", Kelsey's note with her
   initial, "Worth knowing", and a "Check price on Amazon" button. Lower-ranked ideas are compact rows with a
   "Check price" button. When `image` is present in the API result it is shown in place of the emoji.
@@ -138,23 +138,54 @@ Categories: `christmas-books` for books, `box-pajamas`, `box-treats`, `box-activ
   interest and age combinations). The grid is the queue for the bulk catalog job below. These were loaded from
   generated SQL and are not in this repo.
 
-## Creators API (not live yet)
+## Creators API: photos, live prices and stars (Dec 14 2026)
 
-Amazon retired the Product Advertising API on May 15 2026. Its replacement is the Creators API (OAuth2 client
-credentials), and `gifts/worker/src/creators.js` talks to it. Status on Dec 4 2026:
+Amazon retired the Product Advertising API on May 15 2026. Its replacement, the Creators API, is wired in
+(`gifts/worker/src/creators.js`). Request and response shapes were checked against Amazon's docs on Dec 14 2026 and are
+covered by `gifts/test/creators.test.mjs` (no network). Matt has the credential (NA, version 3.x).
 
-- Associates Central shows "Have an Approved Associates Account" as not met for `rallytakesthe-20`, so no
-  credential can be created yet. A support request is open with Amazon.
-- The primary account owner creates the application and credential (Tools, Creators API). Credentials go in as
-  Worker secrets: `npx wrangler secret put CREATORS_CLIENT_ID` and `CREATORS_CLIENT_SECRET`. Never in chat, a repo
-  or `wrangler.toml`.
-- The `searchItems` request and response shapes in `creators.js` are marked `VERIFY`. They have not been run
-  against the real API.
-- Limits to plan around: 1 request a second and 8,640 a day for the first 30 days.
+What visitors see once the credential is in:
 
-Plan once it is live: run the `gift_keyword_grid` queue through `searchItems`, store only ASIN, tags and age range
-(no stored Amazon prices, titles or images, which Amazon's terms limit), fetch live details when a card is shown,
-and badge these as "More ideas". Confirm the current caching rules in the Operating Agreement first.
+- **Hub search results:** a product photo on every card (tapping it goes to Amazon through `/go/`), today's Amazon
+  price, the list price struck through with "Save N%" when Amazon reports 5% or more off, star rating and count when
+  Amazon returns them, and "Amazon price as of 9:07 AM". Kelsey's "About $X" text shows only when there is no live
+  price. Out of stock reads "Check availability on Amazon". Compact rows get a thumbnail and the live price.
+- **Kelsey's #1 pick for every age** (hub): photo, price and stars on each tile.
+- **80 age guides:** a photo at the top of each `.gg2-item` card and the live price line under "Best for". When a live
+  price loads, Kelsey's "About $90" tier is removed from that card so it never shows two prices. The page's own
+  HTML and schema are untouched (live prices are never put in JSON-LD).
+- **My gift list:** a thumbnail and today's price per gift, and "About $N on Amazon today for these N gifts, before tax
+  and shipping" under the cart button (gifts ticked as bought are left out).
+- If Amazon is slow or down, every surface looks exactly as it did before: nothing renders until data arrives.
+
+Not available from Amazon, so not shown: **Prime eligibility** (dropped from OffersV2). Stars depend on the account:
+Amazon returns `customerReviews` only to some Associates, and the widget hides stars when they are missing.
+
+How it works:
+
+| Piece | What it does |
+|---|---|
+| `getItems` (`creators.js`) | 10 ASINs a call, calls spaced 1.1 s apart (Amazon allows 1 a second to start). Token cached until 2 minutes before its hour is up. Resources: `images.primary.large/medium`, `itemInfo.title`, `itemInfo.byLineInfo`, `offersV2.listings.price`, `offersV2.listings.availability`, `customerReviews.count`, `customerReviews.starRating` |
+| Per-gift cache | `gift_api_cache`, key `a:<ASIN>`, 75 minutes (`API_CACHE_MINUTES`). Only the fields shown are stored. ASINs Amazon returns nothing for are cached as blank so they are not asked for on every view |
+| Hourly refresh | Cron `7 * * * *` (`scheduled` → `refreshAll`) rewrites every active `gift_items` row: 702 gifts = 71 calls, about 1,700 a day (limit 8,640 a day for the first 30 days). Also deletes cache rows a day past expiry |
+| Visitor requests | Served from the cache. A request fetches at most 20 missing ASINs itself, so a cold cache cannot flood Amazon |
+| `GET /api/gifts/items?asins=A,B` | Up to 40 ASINs, returns `{items:{ASIN:{image,thumb,livePrice,amount,was,savePct,stars,reviews,inStock,asOf}}}`, `Cache-Control: public, max-age=300`. Used by the age guides, the #1 row and the list |
+| Search results | `/api/gifts/search` cards carry the same fields |
+| Discovery | Amazon search results as "More ideas" (`searchItems`, Toys and Games, prices in cents) stay **off** until `CREATORS_DISCOVER = "1"` |
+
+Rules followed: prices always carry the time they were checked; the results disclosure says prices and availability
+can change and the price on Amazon at purchase applies; images are Amazon's own URLs (never copied to R2); every link
+carries `rallytakesthe-20`. Amazon requires at least 10 qualifying sales in the past 30 days to keep API access.
+
+Credentials are Worker secrets only, typed by Matt: `npx wrangler secret put CREATORS_CLIENT_ID` and
+`CREATORS_CLIENT_SECRET`. Never in chat, the repo or `wrangler.toml`.
+
+Check it after deploy, from any page on the site:
+`fetch('/api/gifts/items?asins=B0G2T3YJ43').then(r=>r.json())` returns a `livePrice`; `npx wrangler tail rally-gift-hub`
+shows the hourly cron.
+
+Next, once this is live: resolve the 195 `gift_picks` to ASINs with `searchItems`, so they link to product pages and
+get photos (they still link to an Amazon search).
 
 ## Every product on our pages is in the database
 
@@ -294,7 +325,6 @@ Not touched, on purpose:
 
 ## Known limits
 
-- No product photos or live prices until the Creators API is approved.
 - Picks link to an Amazon search, not a product page, so they convert worse than ASIN links will.
 - Only the 108 curated gifts have Kelsey's notes. Budget filtering ignores picks (they have no price tier).
 - The guide page and the box are two separate things: the box is injected from the footer, not part of the page's
