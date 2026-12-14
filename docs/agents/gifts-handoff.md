@@ -102,6 +102,18 @@ not yet bought are shared.
 `plan-core.js` is one JavaScript string inside a template literal: no backticks and no `${` in anything you add.
 The planner is in 15 languages; the gift pieces are English only (`giftOn()`), like the guides.
 
+### Phone speed of the hub (Worker `rtt-hreflang`, Dec 13 2026)
+
+`worker/src/giftperf.js` (`giftPerf`, run in `discover()` right after `siteDiet`), test `worker/test/giftperf.test.mjs`.
+It deploys with the Worker on merge, no upload. On the hub only: the hero photo's `fetchpriority="high"` moves to a
+preload limited to `(min-width:821px)` (on phones the photo is a screen below the fold); the bands `#ages`,
+`#top-picks`, `#categories`, `#how-to-pick`, `#story`, `#faq` and the site footer get `content-visibility:auto` with
+placeholder heights measured at 390, 412, 768 and 1280px. On the hub and every `/gift-guides/` page: the cookie
+banner's language check runs once (the same rewrite `mdPerfFix` makes on `/christmas-events/`). If you add a band to
+the hub, give it an id and a height in `SIZES`, or leave it out. If a band's height changes a lot (new rows), update
+its numbers: the reader never sees a jump either way (`auto` keeps the real height once drawn), but a close guess keeps
+the scroll bar honest.
+
 ### Gift API, data, Squarespace
 
 | What | Where |

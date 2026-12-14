@@ -45,6 +45,7 @@ import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with 
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
+import { giftPerf } from "./giftperf.js";   // Dec 13 2026: phone speed of the gift hub (hero photo priority, bands off screen)
 import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, popupPlace, afBook, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { stripAds } from "./topstrip.js";
@@ -13479,6 +13480,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // Dec 7 2026: the home page's find band, with the hub's live numbers (src/livelink.js)
           if (normPath(new URL(req.url).pathname) === "/") { try { let N = null; try { N = await netData(ctx, env); } catch (e) {} out = homeFind(out, N); } catch (e) { console.log("home find", e && e.message); } }
           try { out = siteDiet(out, new URL(req.url).pathname); } catch (e) {}
+          try { out = giftPerf(out, new URL(req.url).pathname); } catch (e) {}   // Dec 13 2026: the gift hub and guides on phones (src/giftperf.js)
           // the hub and the flagship guides: fetch a flagship guide as soon as a reader is about to open it
           { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }
           // Dec 13 2026: every page: fetch any page of the site as soon as a reader is about to open it (sitePrefetch)

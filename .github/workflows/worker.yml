@@ -97,6 +97,7 @@ jobs:
           node test/hubads.test.mjs || rc=1
           node test/viatorbanner.test.mjs || rc=1
           node test/livelink.test.mjs || rc=1
+          node test/giftperf.test.mjs || rc=1
           node --no-warnings test/uniqueness.test.mjs || rc=1
           node --no-warnings test/guidepage.test.mjs || rc=1
           node --no-warnings test/church.test.mjs || rc=1
