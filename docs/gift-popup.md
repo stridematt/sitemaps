@@ -28,11 +28,16 @@ then show it a second time once they are engaged on the site."
   Toddlers and preschoolers, Kids who love trains, Dog and corgi lovers, A new baby, Grandparents (`WHO`).
 - **Look inside**: the homepage's book ("Turn a few pages with Rally"), with its page curl (Matt, Dec 13: "i want the
   book preview to flip like a book and look exactly like it does on the home page with the pages peeling and
-  everything"). It is the homepage's one-page phone form, because the card is narrow: the cover, pages 1 to 7 and a
-  last page, one at a time. Turning a page peels its corner from the bottom right up and over to the left, with the
+  everything"). It is the homepage's one-page phone form, because the card is narrow: the title page, pages 1 to 7 and a
+  last page, one at a time (the cover is in the card's header, so the book does not repeat it). Turning a page peels its corner from the bottom right up and over to the left, with the
   back of the paper, the light on the curl and the shadow on the page below. The curl code is the homepage's own
   (same maths, same shading, 1.15 seconds a turn), copied into `wire()` in `giftpop.js`.
-  - It opens on page 1 and lifts the corner once as an invitation, as the homepage does.
+  - It opens on the **title page** (Rally's portrait under the hand-lettered title, the homepage's own image), rests
+    there 2.2 seconds (`titleSeconds`), **turns that page by itself** to page 1, then lifts the corner of page 1 once
+    as an invitation: the homepage's sequence (Matt, Dec 13: "for the first page have it be like the homepage and make
+    this the first. also make the first page auto turn"). It waits until the book can be seen (on phones, after Look
+    inside), stops if they touch the book first, and does nothing for people who ask for reduced motion. GA4 does not
+    count it as a page turned.
   - Turn by tapping the page (right two thirds forward, left third back), swiping, the round arrow buttons, or the left
     and right arrow keys. The label under the book reads "Page 2 of 7".
   - The last page: "That is 7 of 25 pages. See who is waiting at the station" and **Order the book** (the paperback,

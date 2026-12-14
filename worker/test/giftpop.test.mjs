@@ -90,12 +90,13 @@ function browser(path, opt = {}) {
   assert.ok(root.querySelector('.rgp-cta .rgp-go[data-rgp-go="paperback"]'), "the paperback is the red button, pinned");
   // look inside: the homepage's book, a page at a time; the cover, seven pages, then a way to the book
   const leaves = [...root.querySelectorAll(".rgp-book .rgp-leaf")];
-  assert.equal(leaves.length, 9, "cover, seven pages, the last page");
+  assert.equal(leaves.length, 9, "title page, seven pages, the last page");
+  { const tp = leaves[0].querySelector(".rgp-front img"); assert.ok((tp.getAttribute("src") || "").includes("TitlePage.png") && /^Title page of Rally Takes the Train/.test(tp.alt), "the homepage's title page comes first"); }
   const pg = leaves.slice(1, 8).map((l) => l.querySelector(".rgp-front img"));
   pg.forEach((im, i) => { const u = im.getAttribute("src") || im.getAttribute("data-src"); assert.ok(u.includes("Page%2B" + (i + 1) + ".png") && u.startsWith("https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_1000/"), "page " + (i + 1) + ", the homepage's own file"); assert.match(im.alt, new RegExp("^Page " + (i + 1) + ": .+ Text: "), "alt says what the page says"); });
-  assert.ok(pg[0].getAttribute("src") && pg[1].getAttribute("src") && !pg[4].getAttribute("src") && pg[4].getAttribute("data-src"), "only the pages about to be seen are loaded");
-  assert.equal(root.querySelector("[data-rgp-label]").textContent, "Page 1 of 7", "it opens on page 1");
-  assert.ok(!leaves[1].hasAttribute("aria-hidden") && leaves[2].getAttribute("aria-hidden") === "true" && leaves[0].classList.contains("is-flipped"), "one page showing");
+  assert.ok(pg[0].getAttribute("src") && !pg[4].getAttribute("src") && pg[4].getAttribute("data-src"), "only the pages about to be seen are loaded");
+  assert.equal(root.querySelector("[data-rgp-label]").textContent, "Title page", "it opens on the title page");
+  assert.ok(!leaves[0].hasAttribute("aria-hidden") && leaves[1].getAttribute("aria-hidden") === "true" && !leaves[0].classList.contains("is-flipped"), "one page showing");
   const endLink = root.querySelector('.rgp-pg--cta a[data-rgp-go="preview_end"]');
   assert.ok(endLink.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && endLink.href.includes(TAG) && endLink.getAttribute("tabindex") === "-1", "the last page sends them to the book (out of the tab order until it shows)");
   assert.match(root.querySelector(".rgp-pg--cta").textContent, /That is 7 of 25 pages/);
@@ -238,14 +239,17 @@ function browser(path, opt = {}) {
   for (const calm of [true, false]) {
     const k = browser("/?rgp=show", { calm }); await wait(1100);
     const r = k.card(), lab = () => r.querySelector("[data-rgp-label]").textContent, nx = r.querySelectorAll("[data-rgp-turn]")[1], pv = r.querySelectorAll("[data-rgp-turn]")[0];
+    assert.equal(lab(), "Title page");
     nx.click(); await wait(calm ? 30 : 1500);
-    assert.equal(lab(), "Page 2 of 7", "next turns the page (calm " + calm + ")");
+    assert.equal(lab(), "Page 1 of 7", "next turns the title page (calm " + calm + ")");
+    nx.click(); await wait(calm ? 30 : 1500);
+    assert.equal(lab(), "Page 2 of 7");
     assert.ok(!r.querySelector(".rgp-curl") && !r.querySelector(".is-peeling"), "the peel cleans up after itself");
     assert.equal(k.ev("preview").length, 1, "GA4 hears the first turn");
     r.querySelector(".rgp-book").dispatchEvent(new k.w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })); await wait(calm ? 30 : 1500);
     assert.equal(lab(), "Page 1 of 7", "the left arrow key turns back");
     if (calm) {
-      pv.click(); await wait(30); assert.equal(lab(), "Front cover"); assert.ok(pv.disabled, "nothing before the cover");
+      pv.click(); await wait(30); assert.equal(lab(), "Title page"); assert.ok(pv.disabled, "nothing before the title page");
       for (let i = 0; i < 8; i++) { nx.click(); await wait(20); }
       assert.equal(lab(), "The rest of the ride"); assert.ok(nx.disabled && k.ev("preview_end").length === 1);
       assert.ok(!r.querySelector('.rgp-pg--cta a').hasAttribute("tabindex"), "the last page's button can be reached now");
@@ -261,6 +265,12 @@ function browser(path, opt = {}) {
       assert.equal(k.ev("preview_done").length, 1, "reopened and closed without reading further: not counted twice");
     }
   }
+  // left alone, the book turns its title page by itself, then waits; that is not the reader turning a page
+  { const au = browser("/?rgp=show", {}); await wait(1000); const lab = () => au.card().querySelector("[data-rgp-label]").textContent;
+    assert.equal(lab(), "Title page"); await wait(3200);
+    assert.equal(lab(), "Page 1 of 7", "the first page turns by itself");
+    assert.ok(au.ev("preview").length === 0 && au.ev("page_turn").length === 0, "and GA4 does not count it as a turn");
+    const st = browser("/?rgp=show", { calm: true }); await wait(3600); assert.equal(st.card().querySelector("[data-rgp-label]").textContent, "Title page", "reduced motion: nothing moves by itself"); }
   console.log("ok giftpop page turning");
   console.log("ok giftpop first showing by 10 seconds");
 }
