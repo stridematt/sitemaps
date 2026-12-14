@@ -88,3 +88,33 @@ Every link carries `tag=rallytakesthe-20`, opens in a new tab, and is `rel="spon
   book is enrolled in Kindle Unlimited, the line can say "Read it free with Kindle Unlimited" instead.
 - Merge the pop-up off PR (#1188) first or together with this one, so the email bar and this card never show on the
   same page.
+
+## QA, Dec 13 2026 (accessibility and phones)
+
+Checked on the build with the page preview, at 390, 320 and 1280 pixels wide and a phone on its side (844 by 390).
+
+| Check | Result |
+|---|---|
+| axe-core, WCAG 2.0, 2.1 and 2.2 A and AA rules plus best practices, card open and tucked into the corner tab | 0 violations at every size |
+| Keyboard | Tab walks close, pages, arrows, the three Amazon links, Not now, and stays inside the card; every stop has a visible focus ring; Escape tucks it away and puts focus on the corner tab; Enter on the tab reopens it |
+| Screen readers | a labelled dialog; the page behind is inert; every book page has alt text with the words on the page; links say they open Amazon in a new tab; stars are "5 out of 5 stars" |
+| Colour contrast | all text passes AA (white on the red and green, red and grey on the cream) |
+| Reflow | nothing runs off the side at 320 pixels |
+| Motion | the nudge and transitions are off for people who ask for reduced motion |
+
+Fixed in this pass:
+- tap targets under 44 pixels ("Not now", the page arrows, the corner tab's X) are now 44;
+- the pulsing dot in the countdown bar pulsed forever; it stops after three pulses (WCAG 2.2.2: nothing moves by
+  itself for more than five seconds);
+- small print and button captions raised from 11 and 11.5 to 12 pixels;
+- the pinned order button clears the iPhone home bar, and the card scrolls so the button never covers the item the
+  keyboard is on (WCAG 2.4.11);
+- card height follows the phone's real visible height (`dvh`), so the browser's address bar never hides the button;
+- buttons give a small press response, and double-tap zoom is off on them.
+
+Not checked: a real phone with VoiceOver or TalkBack, and the pull-down gesture.
+
+Open design question: on phones the first showing covers most of the screen 8 to 15 seconds after landing. Google's
+guidance treats pop-ups that cover the main content on a phone as intrusive for visitors arriving from search. If that
+matters more than the extra sales, show only the corner tab first on phones and keep the full card for a tap and for
+the second showing.
