@@ -33,6 +33,11 @@ before touching a block.
 - Many HEADER and FOOTER scripts are also found by the Worker's `externalize` step on flagship pages and served as
   `/rtt/s/<hash>.js|css` files; the source of truth is still this box.
 
+**Dec 14 2026:** nine dead blocks were removed (Thanksgiving translations and pop-up styles, Black Friday Kindle
+pop-up, auto ad note v6, ad-free Christmas sale, Halloween inline widgets, plan loader v1, Stay22 test, mobile tap fix).
+The tables below still list some of them; the boxes as they are now, and each removed block, are in
+`backups/code-injection/2026-12-14/` (docs/origin-slimming.md, section 3).
+
 ## HEADER blocks (in order, Dec 7 2026)
 
 | Offset | id or tag | What (from its comment) |

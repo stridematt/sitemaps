@@ -1,0 +1,40 @@
+<!-- Stay22: loads only on the moved this-weekend pages listed in CITY below (NYC, Chicago). Add a city: its path, the map center (lat, lng), the area name and a map campaign. -->
+<script>
+(function(w,d){
+  var p=location.pathname.replace(/\/+$/,'');
+  var CITY={'/new-york-events/new-york-city/best-christmas-activities/this-weekend':{lat:'40.7587',lng:'-73.9787',v:'Midtown Manhattan',c:'nyc-this-weekend-map'},
+    '/illinois-events/chicago/best-christmas-activities/this-weekend':{lat:'41.8827',lng:'-87.6233',v:'the Loop, Chicago',c:'chicago-this-weekend-map'}};
+  var K=CITY[p];if(!K)return;
+  /* Stay22 script (Lift, Spark, Nova) */
+  (function (s, t, a, y, twenty, two) {
+    s.Stay22 = s.Stay22 || {};
+    s.Stay22.params = { lmaID: '6b170dcaf342616f8850c21d' };
+    twenty = t.createElement(a);
+    two = t.getElementsByTagName(a)[0];
+    twenty.async = 1;
+    twenty.src = y;
+    two.parentNode.insertBefore(twenty, two);
+  })(w, d, 'script', 'https://lma.stay22.com/letmeallez.js');
+  /* Stay22 hotel map in "Where to stay": Midtown, this weekend's Saturday night */
+  function map(){try{
+    var sec=d.querySelector('.rtt-wk__stay'); if(!sec||sec.querySelector('.rtt-s22'))return;
+    var t=new Date(); t.setHours(12,0,0,0);
+    var day=t.getDay(), ci=new Date(t);
+    if(day!==0){ ci.setDate(t.getDate()+((6-day+7)%7)); }
+    var co=new Date(ci); co.setDate(ci.getDate()+1);
+    var f=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)};
+    var q=new URLSearchParams({aid:'rallytakesthetrain',lat:K.lat,lng:K.lng,venue:'Christmas in '+K.v,checkin:f(ci),checkout:f(co),adults:'2',campaign:K.c});
+    var box=d.createElement('div'); box.className='rtt-s22'; box.style.cssText='margin:20px 0 16px';
+    var fr=d.createElement('iframe');
+    fr.src='https://www.stay22.com/embed/gm?'+q.toString();
+    fr.title='Map of hotels near Christmas events in '+K.v;
+    fr.loading='lazy'; fr.setAttribute('frameborder','0');
+    fr.style.cssText='width:100%;height:440px;border:0;border-radius:12px';
+    box.appendChild(fr);
+    var ul=sec.querySelector('.rtt-wk__sts');
+    if(ul&&ul.nextSibling)sec.insertBefore(box,ul.nextSibling); else sec.appendChild(box);
+  }catch(e){}}
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',map); else map();
+})(window,document);
+</script>
+<!-- /Stay22 (TEST) -->

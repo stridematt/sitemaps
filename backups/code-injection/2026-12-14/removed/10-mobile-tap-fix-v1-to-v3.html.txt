@@ -1,0 +1,14 @@
+<!-- RTT mobile tap fix v1 (Dec 12, 2026): on phones, ads loaded into the event results and above the search box with no space saved, so cards and buttons jumped under people's fingers. This saves the top ad's space on phones and keeps the results ad at the end of the results, below every card. Remove this block to undo. -->
+<style id="rtt-tapfix-css">@media (max-width:759px){aside.rtt-ad--hub{min-height:170px}}</style>
+<!-- v2 (Dec 12, 2026), /christmas-train-rides on phones: filter chips keep the same width when turned on (the checkmark used to widen them and push the next chips sideways), and the page gets side margins like the events hub so cards and buttons no longer sit at the screen edge, where iPhone reads taps as a back swipe. -->
+<style id="rtt-tapfix-css2">.xm-chip{position:relative}.xm-chip[aria-pressed="true"]{padding-left:22px;padding-right:6px}.xm-chip[aria-pressed="true"]::before{position:absolute;left:8px;margin:0}@media (max-width:767px){#rtt-christmas-train-rides{padding-left:12px;padding-right:12px;box-sizing:border-box}}</style>
+<script id="rtt-tapfix-js">(function(d){
+function fix(root){var as=root.getElementsByClassName("rtt-ad--feed");for(var i=0;i<as.length;i++){var b=as[i];if(b.parentNode!==root||b!==root.lastElementChild){root.appendChild(b);return}}}
+function watch(id){var r=d.getElementById(id);if(!r||!window.MutationObserver)return;new MutationObserver(function(){fix(r)}).observe(r,{childList:true,subtree:true});fix(r)}
+function go(){watch("xn-out");watch("xn-find")}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",go);else go();
+})(document);</script>
+<!-- v3 (Dec 12, 2026), /christmas-live-around-the-world: the intro starts at 2 lines with room saved for Read more (it used to load in full, then collapse about 2 seconds later and jump the page up about 200px); the "Scroll down for the live globe" button sits above the Christmas plan bar instead of hidden behind it; the 4 feature tiles get side margins on phones; while a city fact card is open on the globe, the zoom buttons hide (the card covered Zoom out and its close button sat on Zoom in), and the card close button gets a 44px tap area. -->
+<style id="rtt-tapfix-css3">#rlg-top > p:not(.rtl-intro){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:59px}@media (min-width:768px){#rlg-top > p:not(.rtl-intro){margin-bottom:65px}}body:has(.rpl-bar.is-on) a.rg-sc{bottom:calc(84px + var(--rtt-anch,0px) + var(--rtt-anch-gap,0px))!important}@media (max-width:767px){html body #rlg-top ul.rlg-hi{padding-left:12px;padding-right:12px;box-sizing:border-box}}.rally-globe .gbox:has(> .fact.in:not([hidden])) > .zm{opacity:0;visibility:hidden;pointer-events:none}.rally-globe .fact .fc::after{content:"";position:absolute;inset:-8px}</style>
+<!-- /RTT mobile tap fix -->
+

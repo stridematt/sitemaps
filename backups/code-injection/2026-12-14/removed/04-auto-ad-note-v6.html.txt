@@ -1,0 +1,182 @@
+<!-- RTT auto ad note v6 (Nov 27, 2026, owner request). A message next to every AdSense AUTO ad (the ones Google places itself) offering the $1 Ad-Free pass, linking to /ad-free. In-page auto ads: the first on a page gets a cream story card in Kelsey's words (dedication to her mom, dad and Rally, Christmas Day 2020, why the guide exists, button "Read our story", pass name "Lifetime Christmas Event Pass" under it), later ones a slim pill, each followed by an "Advertisement" label. Sticky bottom/top ad bar: a pill beside it. Side rail ads: a small card under or above each rail. Floating notes sit outside the ad, clear of Google's close/collapse controls, and have an x that hides them for the visit. v6 = story copy and the pass name Lifetime Christmas Event Pass (v5 was the family-built copy). SEO-safe loading: nothing runs until the page has fully loaded and the browser is idle (styles are added by the script then, not in the HTML); search crawlers are skipped; links are rel=nofollow and the notes are data-nosnippet; an in-page note is only added or removed while its ad is OFF screen (below it, or above it with the scroll position held), and floating notes are hidden while they move, so there is no layout shift (CLS). Wording note: AdSense forbids "support us"-style lines next to ads, so the copy says "Ads keep it free". Skips our own .rtt-ad slots, church page slots and vignettes. Never shown to pass holders or in the museum kids view. Events: adfree_offer_view, adfree_cta_click {cta:'auto_ad_note', variant:'<lang>_story_v5', placement: inpage_hero | inpage_slim | bottom_bar | side_rail}, adfree_offer_dismiss. Keep AFTER the Ad-Free Season Pass check. To remove: delete this block. -->
+<script type="text/javascript">
+(function(w,d){
+  if(/^\/(ad-free|shop|cart|checkout|account)(\/|$)/.test(location.pathname))return;
+  if(/googlebot|bingbot|yandex|baiduspider|duckduckbot|applebot|gptbot|claudebot|perplexitybot|ahrefsbot|semrushbot|adsbot|mediapartners-google|inspectiontool|bingpreview|facebookexternalhit|crawler|spider|slurp/i.test(navigator.userAgent||''))return; /* search crawlers never get the notes */
+  var CSS='.rtt-aan{max-width:760px;margin:28px auto 6px;padding:0 12px;clear:both;box-sizing:border-box;font-family:Nunito,system-ui,sans-serif;text-align:left}'+
+  '.rtt-aan *,.rtt-aan-fx,.rtt-aan-fx *{box-sizing:border-box}'+
+  '.rtt-aan__c{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #f1e8d8;border-radius:18px;background:#fffaf1;box-shadow:0 12px 26px -20px rgba(43,38,34,.55)}'+
+  '.rtt-aan__i{flex:0 0 52px;width:52px!important;height:52px!important;max-width:none!important;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1.5px #e3c489;background:#f6ead2}'+
+  '.rtt-aan__t{flex:1 1 auto;min-width:0}'+
+  '.rtt-aan__t b{display:block;font:800 16.5px/1.25 Nunito,system-ui,sans-serif;color:#24301f}'+
+  '.rtt-aan__t span{display:block;margin-top:3px;font:600 13.5px/1.45 Nunito,system-ui,sans-serif;color:#5f574e}'+
+  '.rtt-aan__a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px}'+
+  '.rtt-aan__a small{font:700 11.5px/1.35 Nunito,system-ui,sans-serif;color:#6f675e;white-space:nowrap;text-align:center}'+
+  '.rtt-aan__a small strong{display:block;font-weight:800;color:#3d362f}'+
+  '.rtt-aan--hero .rtt-aan__c{padding:16px 18px;gap:16px}'+
+  '.rtt-aan--hero .rtt-aan__i{flex-basis:68px;width:68px!important;height:68px!important}'+
+  '.rtt-aan--hero .rtt-aan__t b{font:600 18.5px/1.25 Fraunces,Georgia,serif;color:#2b2622}'+
+  '.rtt-aan--hero .rtt-aan__t span{margin-top:5px}'+
+  '.rtt-aan__t i{display:block;margin-top:6px;font:italic 600 13px/1.3 Fraunces,Georgia,serif;color:#9a3229}'+
+  '.rtt-aan__g,.rtt-aan-fx__g{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;background:#c8432f;color:#fff!important;font:800 14px/1.2 Nunito,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(200,67,47,.9);transition:background .15s,transform .15s}'+
+  '.rtt-aan__g:hover,.rtt-aan-fx__g:hover{background:#ad3826;transform:translateY(-1px)}'+
+  '.rtt-aan__g:focus-visible,.rtt-aan-fx__g:focus-visible,.rtt-aan-fx__x:focus-visible{outline:3px solid #1f2a44;outline-offset:2px}'+
+  '.rtt-aan__l{margin:12px 0 0!important;padding:0!important;text-align:center!important;font:700 10.5px/1.6 Nunito,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#6f675e!important}'+
+  '.rtt-aan--slim .rtt-aan__c{width:fit-content;max-width:100%;margin:0 auto;gap:10px;padding:6px 6px 6px 8px;border-radius:999px}'+
+  '.rtt-aan--slim .rtt-aan__i{flex-basis:30px;width:30px!important;height:30px!important}'+
+  '.rtt-aan--slim .rtt-aan__t span{margin:0;font-weight:700;font-size:13px;line-height:1.3;color:#3d362f}'+
+  '.rtt-aan--slim .rtt-aan__g{padding:7px 13px;font-size:12.5px!important}'+
+  '.rtt-aan--narrow.rtt-aan--hero .rtt-aan__c{display:block;padding:14px 15px}'+
+  '.rtt-aan--narrow.rtt-aan--hero .rtt-aan__i{float:left;margin:2px 12px 4px 0;width:58px!important;height:58px!important}'+
+  '.rtt-aan--narrow.rtt-aan--hero .rtt-aan__t b{font-size:17.5px}'+
+  '.rtt-aan--narrow.rtt-aan--hero .rtt-aan__a{clear:both;padding-top:12px}'+
+  '.rtt-aan--narrow.rtt-aan--hero .rtt-aan__g{width:100%}'+
+  '.rtt-aan--narrow.rtt-aan--slim .rtt-aan__c{flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px;border-radius:20px;text-align:center}'+
+  '.rtt-aan--narrow.rtt-aan--slim .rtt-aan__i{display:none}'+
+  '.rtt-aan--narrow.rtt-aan--slim .rtt-aan__t{flex:1 1 100%}'+
+  'html.rtt-adfree .rtt-aan,html.rtt-kids-mode .rtt-aan,html.rtt-adfree .rtt-aan-fx,html.rtt-kids-mode .rtt-aan-fx{display:none!important}'+
+  '.rtt-aan-fx{position:fixed;z-index:2147483000;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 16px);padding:6px 6px 6px 7px;border-radius:999px;background:#fffaf1;box-shadow:0 12px 28px -10px rgba(0,0,0,.5),0 0 0 1px rgba(201,163,90,.55);font:700 13px/1.3 Nunito,system-ui,sans-serif;color:#3d362f;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility 0s .25s}'+
+  '.rtt-aan-fx.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}'+
+  '.rtt-aan-fx--mv{transition:none!important}'+
+  '.rtt-aan-fx .rtt-aan__i{flex-basis:30px;width:30px!important;height:30px!important}'+
+  '.rtt-aan-fx b{font:800 14px/1.25 Nunito,system-ui,sans-serif;color:#24301f}'+
+  '.rtt-aan-fx__g{padding:7px 13px;font-size:12.5px!important}'+
+  '.rtt-aan-fx__x{flex:0 0 26px;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:transparent;color:#6f675e;font:700 18px/1 Nunito,system-ui,sans-serif;cursor:pointer}'+
+  '.rtt-aan-fx__x:hover{background:#f1e8d8}'+
+  '.rtt-aan-fx--rail{flex-direction:column;gap:6px;padding:14px 10px 10px;border-radius:16px;text-align:center;white-space:normal}'+
+  '.rtt-aan-fx--rail .rtt-aan__i{flex-basis:44px;width:44px!important;height:44px!important}'+
+  '.rtt-aan-fx--rail>span{font-size:12.5px;color:#5f574e}'+
+  '.rtt-aan-fx--rail .rtt-aan-fx__g{width:100%;margin-top:2px;padding:8px 6px;font-size:12px!important;white-space:normal;text-align:center}'+
+  '.rtt-aan-fx--rail .rtt-aan-fx__x{position:absolute;top:3px;right:3px;width:24px;height:24px;font-size:16px}'+
+  '@media(max-width:520px){.rtt-aan-fx--anch>span{display:none}}'+
+  '@media(prefers-reduced-motion:reduce){.rtt-aan-fx,.rtt-aan-fx.on,.rtt-aan__g,.rtt-aan-fx__g{transition:none;transform:none}}'+
+  '@media print{.rtt-aan,.rtt-aan-fx{display:none!important}}';
+  var L=(d.documentElement.lang||'en').slice(0,2).toLowerCase();
+  var AV='https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_120,h_120/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png';
+  var AV2='https://res.cloudinary.com/hxoymedx/image/upload/c_fill,g_auto,w_160,h_160/f_auto,q_auto/v1791347217/Rally_The_Real_Corgi.jpg'; /* Kelsey and Rally, for the story card */
+  /* Story copy, in Kelsey's voice. h = headline (first in-page card), l = story, g = signature, b = main button, t1/t2 = pass name and price under the button, s = short line (slim pill + bottom bar), rh/k = side card headline and line, r = short button, ad = ad label, x = hide button label. Next to ads we never ask for "support" (AdSense rule): the line is "Ads keep it free". */
+  var T={
+    en:{h:'Dedicated to my late mom and dad, and our corgi Rally.',l:'On Christmas Day 2020, my mom went into a coma and never woke up. Instead of making Christmas the worst day of the year, my husband Matt and I built this Christmas event guide. Ads keep it free.',g:'Kelsey, author of Rally Takes the Train',b:'Read our story \u2192',t1:'Lifetime Christmas Event Pass',t2:'Ad-free for life \u00b7 $1',s:'In memory of my mom, my dad and our corgi Rally.',rh:'In memory of my mom, my dad and our corgi Rally',k:'It is why we built this guide. Ads keep it free.',r:'Our story \u00b7 ad-free for $1 \u2192',ad:'Advertisement',x:'Hide this'},
+    es:{h:'Dedicado a mis difuntos padres y a nuestro corgi Rally.',l:'El d\u00eda de Navidad de 2020, mi mam\u00e1 entr\u00f3 en coma y nunca despert\u00f3. En lugar de dejar que la Navidad fuera el peor d\u00eda del a\u00f1o, mi esposo Matt y yo creamos esta gu\u00eda de eventos navide\u00f1os. Los anuncios la mantienen gratis.',g:'Kelsey, autora de Rally Takes the Train',b:'Lee nuestra historia \u2192',t1:'Pase de Eventos Navide\u00f1os de por Vida',t2:'Sin anuncios \u00b7 $1',s:'En memoria de mi mam\u00e1, mi pap\u00e1 y nuestro corgi Rally.',rh:'En memoria de mi mam\u00e1, mi pap\u00e1 y nuestro corgi Rally',k:'Por eso creamos esta gu\u00eda. Los anuncios la mantienen gratis.',r:'Nuestra historia \u00b7 sin anuncios por $1 \u2192',ad:'Publicidad',x:'Ocultar'},
+    fr:{h:'D\u00e9di\u00e9 \u00e0 ma maman et \u00e0 mon papa disparus, et \u00e0 notre corgi Rally.',l:'Le jour de No\u00ebl 2020, ma maman est tomb\u00e9e dans le coma et ne s\u2019est jamais r\u00e9veill\u00e9e. Plut\u00f4t que de laisser No\u00ebl devenir le pire jour de l\u2019ann\u00e9e, mon mari Matt et moi avons cr\u00e9\u00e9 ce guide des \u00e9v\u00e9nements de No\u00ebl. La pub le garde gratuit.',g:'Kelsey, autrice de Rally Takes the Train',b:'Lire notre histoire \u2192',t1:'Pass \u00c9v\u00e9nements de No\u00ebl \u00e0 vie',t2:'Sans pub \u00b7 1 $',s:'\u00c0 la m\u00e9moire de ma maman, de mon papa et de notre corgi Rally.',rh:'\u00c0 la m\u00e9moire de ma maman, de mon papa et de notre corgi Rally',k:'C\u2019est pour eux que nous avons cr\u00e9\u00e9 ce guide. La pub le garde gratuit.',r:'Notre histoire \u00b7 sans pub pour 1 $ \u2192',ad:'Publicit\u00e9',x:'Masquer'},
+    de:{h:'Gewidmet meinen verstorbenen Eltern und unserem Corgi Rally.',l:'Am ersten Weihnachtstag 2020 fiel meine Mama ins Koma und wachte nie wieder auf. Statt Weihnachten zum schlimmsten Tag des Jahres werden zu lassen, haben mein Mann Matt und ich diesen Guide f\u00fcr Weihnachtsveranstaltungen aufgebaut. Anzeigen halten ihn kostenlos.',g:'Kelsey, Autorin von Rally Takes the Train',b:'Unsere Geschichte lesen \u2192',t1:'Weihnachtsevent-Pass auf Lebenszeit',t2:'Werbefrei \u00b7 1 $',s:'In Erinnerung an meine Mama, meinen Papa und unseren Corgi Rally.',rh:'In Erinnerung an meine Mama, meinen Papa und unseren Corgi Rally',k:'Deshalb gibt es diesen Guide. Anzeigen halten ihn kostenlos.',r:'Unsere Geschichte \u00b7 werbefrei f\u00fcr 1 $ \u2192',ad:'Anzeige',x:'Ausblenden'},
+    it:{h:'Dedicato ai miei genitori scomparsi e al nostro corgi Rally.',l:'Il giorno di Natale del 2020 mia mamma \u00e8 entrata in coma e non si \u00e8 pi\u00f9 svegliata. Invece di lasciare che il Natale diventasse il giorno peggiore dell\u2019anno, mio marito Matt e io abbiamo creato questa guida agli eventi di Natale. Gli annunci la mantengono gratuita.',g:'Kelsey, autrice di Rally Takes the Train',b:'Leggi la nostra storia \u2192',t1:'Pass Eventi di Natale a vita',t2:'Senza pubblicit\u00e0 \u00b7 1 $',s:'In ricordo di mia mamma, di mio pap\u00e0 e del nostro corgi Rally.',rh:'In ricordo di mia mamma, di mio pap\u00e0 e del nostro corgi Rally',k:'\u00c8 per loro che abbiamo creato questa guida. Gli annunci la mantengono gratuita.',r:'La nostra storia \u00b7 senza pubblicit\u00e0 per 1 $ \u2192',ad:'Pubblicit\u00e0',x:'Nascondi'},
+    pt:{h:'Dedicado aos meus pais, que j\u00e1 partiram, e ao nosso corgi Rally.',l:'No dia de Natal de 2020, minha m\u00e3e entrou em coma e nunca mais acordou. Em vez de deixar o Natal virar o pior dia do ano, meu marido Matt e eu criamos este guia de eventos de Natal. Os an\u00fancios o mant\u00eam gratuito.',g:'Kelsey, autora de Rally Takes the Train',b:'Leia a nossa hist\u00f3ria \u2192',t1:'Passe Vital\u00edcio de Eventos de Natal',t2:'Sem an\u00fancios \u00b7 US$ 1',s:'Em mem\u00f3ria da minha m\u00e3e, do meu pai e do nosso corgi Rally.',rh:'Em mem\u00f3ria da minha m\u00e3e, do meu pai e do nosso corgi Rally',k:'\u00c9 por eles que criamos este guia. Os an\u00fancios o mant\u00eam gratuito.',r:'Nossa hist\u00f3ria \u00b7 sem an\u00fancios por US$ 1 \u2192',ad:'Publicidade',x:'Ocultar'},
+    nl:{h:'Opgedragen aan mijn overleden mama en papa en aan onze corgi Rally.',l:'Op eerste kerstdag 2020 raakte mijn mama in coma en ze werd nooit meer wakker. In plaats van Kerstmis de ergste dag van het jaar te laten worden, bouwden mijn man Matt en ik deze gids met kerstevenementen. Advertenties houden hem gratis.',g:'Kelsey, auteur van Rally Takes the Train',b:'Lees ons verhaal \u2192',t1:'Levenslange Kerstevenementenpas',t2:'Advertentievrij \u00b7 $1',s:'Ter nagedachtenis aan mijn mama, mijn papa en onze corgi Rally.',rh:'Ter nagedachtenis aan mijn mama, mijn papa en onze corgi Rally',k:'Daarom bouwden we deze gids. Advertenties houden hem gratis.',r:'Ons verhaal \u00b7 advertentievrij voor $1 \u2192',ad:'Advertentie',x:'Verbergen'}
+  };
+  var C=T[L]||T.en, tag=(T[L]?L:'en')+'_story_v5', seen=false, XK='rtt-aan-x', shut=false;
+  try{shut=sessionStorage.getItem(XK)==='1'}catch(e){}
+  function ev(n,p){try{if(typeof w.gtag==='function')w.gtag('event',n,p);else{w.dataLayer=w.dataLayer||[];(function(){w.dataLayer.push(arguments)})('event',n,p)}}catch(e){}}
+  function view(pl){if(seen)return;seen=true;ev('adfree_offer_view',{cta:'auto_ad_note',variant:tag,placement:pl})}
+  function off(){var h=d.documentElement.classList;return h.contains('rtt-adfree')||h.contains('rtt-kids-mode')||(w.rttAdFree&&w.rttAdFree.isMember&&w.rttAdFree.isMember())}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  function pic(px,src){return '<img class="rtt-aan__i" src="'+(src||AV)+'" alt="" width="'+px+'" height="'+px+'" loading="lazy" decoding="async">'}
+  function link(cls,pl,txt){return '<a class="'+cls+'" href="/ad-free" rel="nofollow" data-rxp-af="auto_ad_note" data-pl="'+pl+'">'+esc(txt)+'</a>'}
+  function auto(ins){
+    if(ins.hasAttribute('data-anchor-status')||/^(HTML|BODY)$/.test(ins.parentElement&&ins.parentElement.tagName))return false; /* anchor, rail, vignette and overlay ads hang off html/body */
+    if(ins.closest('.rtt-ad,aside.c2q-ad,#google_vignette,#rxp,#rtt-af-ask,#rtt-sell,[data-vignette-loaded]'))return false;
+    var c=ins;while(c&&c!==d.body){var p=getComputedStyle(c).position;if(p==='fixed'||p==='sticky')return false;c=c.parentElement}
+    return true;
+  }
+  function host(ins){return ins.closest('.google-auto-placed')||ins}
+  var ANCH=!!(w.CSS&&CSS.supports&&CSS.supports('overflow-anchor','auto')); /* browser holds the scroll position itself when something is added above the screen */
+  function where(h){var r=h.getBoundingClientRect();return r.top>=w.innerHeight?1:(r.bottom<=0?-1:0)} /* 1 = below the screen, -1 = above it, 0 = on screen */
+  function hold(h,y0,pos){if(pos>=0||ANCH)return;var dy=h.getBoundingClientRect().top-y0;if(!dy)return;try{w.scrollBy({top:dy,left:0,behavior:'instant'})}catch(e){w.scrollBy(0,dy)}} /* Safari: keep the reader's place by hand */
+  function fit(n){var wd=n.offsetWidth;if(wd)n.classList.toggle('rtt-aan--narrow',wd<(n.classList.contains('rtt-aan--hero')?560:430))}
+  function note(ins,pos){
+    var h=host(ins),par=h.parentNode;
+    if(!par||/^(UL|OL|TABLE|TBODY|TR)$/.test(par.tagName))return null;
+    var n=h.previousElementSibling;
+    if(n&&n.classList.contains('rtt-aan'))return n;
+    var hero=!d.querySelector('.rtt-aan--hero'),y0=h.getBoundingClientRect().top;
+    n=d.createElement('div');n.className='rtt-aan rtt-aan--'+(hero?'hero':'slim');n.setAttribute('data-nosnippet','');
+    n.innerHTML='<div class="rtt-aan__c">'+(hero?pic(68,AV2):pic(30))+'<div class="rtt-aan__t">'+(hero?'<b>'+esc(C.h)+'</b>':'')+'<span>'+esc(hero?C.l:C.s)+'</span>'+(hero?'<i>'+esc(C.g)+'</i>':'')+'</div>'+(hero?'<div class="rtt-aan__a">'+link('rtt-aan__g','inpage_hero',C.b)+'<small><strong>'+esc(C.t1)+'</strong>'+esc(C.t2)+'</small></div>':link('rtt-aan__g','inpage_slim',C.r))+'</div><p class="rtt-aan__l">'+esc(C.ad)+'</p>';
+    par.insertBefore(n,h);fit(n);hold(h,y0,pos);
+    view(hero?'inpage_hero':'inpage_slim');
+    return n;
+  }
+  function check(ins){
+    var h=host(ins),n=h.previousElementSibling,has=n&&n.classList.contains('rtt-aan');
+    var ok=!off()&&ins.getAttribute('data-ad-status')==='filled'&&auto(ins)&&ins.offsetHeight>20;
+    if(ok===!!has)return;
+    var pos=where(ok?h:n);if(!pos)return; /* on screen right now: wait until it is not, so nothing the reader is looking at moves */
+    if(ok)note(ins,pos);
+    else{var y0=h.getBoundingClientRect().top;n.parentNode.removeChild(n);hold(h,y0,pos)}
+  }
+  function scan(){if(!d.body)return;[].forEach.call(d.querySelectorAll('ins.adsbygoogle[data-ad-status]'),check)}
+  d.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+    if(t.closest('.rtt-aan-fx__x')){shut=true;try{sessionStorage.setItem(XK,'1')}catch(x){}place();ev('adfree_offer_dismiss',{cta:'auto_ad_note',variant:tag});return}
+    var a=t.closest('.rtt-aan a,.rtt-aan-fx a');if(!a)return;
+    try{sessionStorage.setItem('rtt-af-back',location.pathname)}catch(x){}
+    ev('adfree_cta_click',{cta:'auto_ad_note',variant:tag,placement:a.getAttribute('data-pl')||'',page_path:location.pathname,transport_type:'beacon'});
+  },true);
+  /* Sticky ads. Bottom bar: a pill just ABOVE the bar at its left end (Google's collapse tab is top-center, so it stays clear), lifted above our plan bar (.rpl-bar) if that is in the way. Side rails: a card just BELOW each rail, or above it when there is no room below. Nothing overlaps the ad or its controls. */
+  var fx={};
+  function fxNote(key,kind){
+    var n=fx[key];if(n)return n;
+    var rail=kind==='rail';
+    n=d.createElement('div');n.className='rtt-aan-fx rtt-aan-fx--'+kind;n.setAttribute('data-nosnippet','');
+    n.innerHTML=pic(rail?44:30)+(rail?'<b>'+esc(C.rh)+'</b>':'')+'<span>'+esc(rail?C.k:C.s)+'</span>'+link('rtt-aan-fx__g',rail?'side_rail':'bottom_bar',C.r)+'<button type="button" class="rtt-aan-fx__x" aria-label="'+esc(C.x)+'">\u00d7</button>';
+    d.body.appendChild(n);fx[key]=n;return n;
+  }
+  function vis(el){if(!el)return null;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return null;var r=el.getBoundingClientRect();return r.width>0&&r.height>0?r:null}
+  function box(ins){ /* the ad plus Google's own controls */
+    var r=vis(ins);if(!r)return null;var b={top:r.top,bottom:r.bottom};
+    [].forEach.call(ins.children,function(c){var cr=vis(c);if(cr&&cr.height<200){b.top=Math.min(b.top,cr.top);b.bottom=Math.max(b.bottom,cr.bottom)}});
+    return b;
+  }
+  function vig(){if(/google_vignette/.test(location.hash))return true;var v=d.querySelector('ins.adsbygoogle[data-vignette-loaded]');var r=v&&vis(v);return !!(r&&r.height>100)}
+  function place(){
+    var vh=w.innerHeight,vw=w.innerWidth,live={},first='',blocked=shut||off()||vig()||!!d.querySelector('#rxp.on,#rtt-af-ask');
+    if(!blocked)[].forEach.call(d.querySelectorAll('ins.adsbygoogle[data-anchor-status],ins.adsbygoogle[data-side-rail-status]'),function(ins){
+      var rail=ins.hasAttribute('data-side-rail-status'),st=ins.getAttribute(rail?'data-side-rail-status':'data-anchor-status');
+      var r=vis(ins),bx=r&&box(ins);if(st!=='displayed'||ins.getAttribute('data-ad-status')!=='filled'||!r||r.height<40)return;
+      var key=(rail?'r':'a')+(rail?(r.left<vw/2?'L':'R'):(r.top>vh/2?'B':'T')),n=fxNote(key,rail?'rail':'anch'),s=n.style,lf,tp,bt;
+      if(rail){
+        var wd=Math.round(Math.max(r.width,132))+'px';if(s.width!==wd)s.width=wd;
+        lf=Math.round(r.left);bt='auto';
+        var h=n.offsetHeight,below=Math.max(bx.bottom,r.bottom+28)+8,hd=vis(d.querySelector('header#header')),above=r.top-h-8; /* 28px clears Google's collapse arrow under the rail */
+        var top=below+h<=vh-8?below:(above>=(hd?Math.max(0,hd.bottom):0)+8?above:null);
+        if(top===null)return;
+        tp=Math.round(top)+'px';
+      }else if(r.top>vh/2){ /* bottom bar */
+        var b=vh-Math.min(bx.top,r.top-28)+8,p=vis(d.querySelector('.rpl-bar')); /* 28px clears Google's collapse tab above the bar */
+        lf=Math.round(Math.max(8,r.left+8));tp='auto';
+        if(p&&lf+n.offsetWidth>p.left&&lf<p.right&&p.top<r.top)b=vh-p.top+8;
+        bt=Math.round(b)+'px';
+      }else{ /* top bar: under the ad, and under the site header when the header sits right below the ad, so the menu and Google's collapse tab stay clear */
+        var t2=r.bottom+36,h2=vis(d.querySelector('header#header'));
+        if(h2&&h2.bottom>r.bottom&&h2.top<t2+n.offsetHeight)t2=h2.bottom+8;
+        lf=Math.round(Math.max(8,r.left+8));bt='auto';tp=Math.round(t2)+'px';
+      }
+      var P=lf+'|'+tp+'|'+bt;
+      if(n.__p!==P){ /* new spot: hide first, move while hidden, show again on a later pass, so a visible note never jumps */
+        var was=n.classList.contains('on');n.__p=P;n.__t=Date.now();
+        if(was){n.classList.add('rtt-aan-fx--mv');n.classList.remove('on')}
+        s.left=lf+'px';s.top=tp;s.bottom=bt;
+        if(was)return;
+      }
+      if(Date.now()-(n.__t||0)<150)return;
+      live[key]=1;if(!first)first=rail?'side_rail':'bottom_bar';
+    });
+    for(var k in fx){if(live[k])fx[k].classList.remove('rtt-aan-fx--mv');fx[k].classList.toggle('on',!!live[k])}
+    if(first)view(first);
+  }
+  var booted=false;
+  function boot(){
+    if(booted)return;booted=true;
+    var st=d.createElement('style');st.id='rtt-aan-css';st.textContent=CSS;d.head.appendChild(st);
+    scan();place();
+    setInterval(place,400);w.addEventListener('resize',function(){place();[].forEach.call(d.querySelectorAll('.rtt-aan'),fit)});
+    var sq=0;w.addEventListener('scroll',function(){place();if(!sq)sq=setTimeout(function(){sq=0;scan()},250)},{passive:true});
+    if(w.MutationObserver){var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;scan()},300)}).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-ad-status']})}
+    setInterval(scan,4000);
+  }
+  /* Start only after the page has fully loaded and the browser is idle (8s safety net if "load" is held up by a slow third party). */
+  function idle(){if(w.requestIdleCallback)w.requestIdleCallback(boot,{timeout:3000});else setTimeout(boot,1200)}
+  var go=function(){if(d.readyState==='complete')idle();else{w.addEventListener('load',idle,{once:true});setTimeout(idle,8000)}};
+  if(w.rttAdFree&&w.rttAdFree.whenAds)w.rttAdFree.whenAds(go);else go();
+})(window,document);
+</script>
+<!-- /RTT auto ad note v6 -->
