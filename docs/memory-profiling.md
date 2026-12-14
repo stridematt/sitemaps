@@ -37,6 +37,28 @@ Node needs about 25 MB for the Worker's own code. A guide that needs more than a
 
 The output is byte for byte the same before and after on all four.
 
+## Measure the whole request, not only the heal (Dec 14 2026)
+
+`runHealer` alone misses what a state guide does around the heal: the whole-state count heals every pool guide. To see
+it, run the Worker's own `fetch()` in Node with stubbed `caches`, KV and D1 (the D1 stub answers the page moves query
+from `WK_CITIES`, so `MOVES.from` knows the guides), and every outside request saved to disk so old and new code read
+the same bytes. Freeze `Date` so both builds see the same minute, then `cmp` the two pages. Keep large KV values off the
+JavaScript heap (as Buffers) or the harness, not the Worker, sets the heap you need.
+
+Measured that way on Dec 14 2026 (California state guide, a 30 minute old shared count, the normal case in production):
+
+| | Before | After |
+|---|---|---|
+| Reader of the California guide waits | 10.8 s (19.7 s in a new copy of the Worker) | 1.3 s (1.65 s) |
+| Texas, Illinois, Florida, New York readers | 4.0, 3.1, 1.8, 2.5 s | 2.0, 1.5, 1.0, 1.4 s |
+| Total CPU (the same recount, run later) | 11.3 s | 11.3 s |
+| Rerun on main at 07142fb (after #1243, #1245, #1246; a fresh build): California, Texas, Florida, Hawaii | 10.8, 8.0, 12.7, 1.2 s | 1.2, 1.4, 0.9, 1.1 s |
+| Smallest heap for a California visit and its recount (Node, on 07142fb) | 112 MB | 112 MB (memory is not what this changes) |
+
+Same bytes before and after on the California, Texas, Florida, Illinois, New York, Hawaii and Alaska guides and the
+California and Texas weekend pages. (A first page in a brand new copy of the Worker can differ in one guarded link,
+the guard sweep racing the build, as before; the second build is identical.)
+
 ## What is left
 
 The pages themselves are big: Squarespace sends 2.3 to 3.3 MB per guide (about 1 MB of inline scripts, 350 KB of

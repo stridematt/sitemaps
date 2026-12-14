@@ -205,6 +205,13 @@ The repo is laid out so agents on different cities or features touch different l
   someone waits for now go first (`HEAL_BG`, `healFg`, at most 4 s of waiting). And a regular expression that starts with
   an optional part and runs over a whole 2 MB page is tried at every position: `mdFrStale` was 60% of a French city
   page's build. Run such rules only where they can match (`segReplace`). [city-pages.md](city-pages.md), "Build speed".
+- **"In the background" is not free in a Worker.** One copy of the Worker runs one thing at a time, so `ctx.waitUntil`
+  work started in the middle of a build still holds that build. The state guides' recount (19 heals on California) was
+  started before the page was finished: its reader waited 10.8 s for a page with a perfectly good stale count. Work
+  nobody waits for goes on `afterPage(ctx, job)` (starts once the response is out), and its builds are marked background
+  (`HEAL_BG`, through `mdCityHtml(..., { bg: true })`). In Workers Logs, wall time includes this after-the-page work: a
+  20 s wall time with 1 s of CPU on a page view is not a slow page. The request Matt reported (Hawaii state guide, Dec 14
+  2026) had no error at all; the memory errors had stopped at 00:18 PST, before #1228 deployed.
 - A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,
