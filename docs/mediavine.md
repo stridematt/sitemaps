@@ -1,0 +1,78 @@
+# Mediavine targeting (Dec 13 2026)
+
+Code: `worker/src/mediavine.js` (run from `siteDietOnly` in `worker/src/index.js`), the banner position in
+`worker/src/cookiebar.js`. Tests: `worker/test/mediavine.test.mjs`, `worker/test/cookiebar.test.mjs`.
+
+## What Mediavine asked for
+
+Jacob DiBiase (Mediavine launch team) emailed on Dec 11 2026, before launch:
+
+1. Their script wrapper is missing from the homepage.
+2. Add an `mv-ad-slot` class to the in-content ad containers (`aside.rtt-ad`), and add containers to the top pages at
+   about the density of /christmas-train-rides.
+3. One wrapper with the class `mv-dual-edge` around each page's content sections, for Dual Edge ads: at least 728px
+   wide on a computer, at least 180px clear on each side, never the full width of the page.
+4. Move the cookie banner to the top of the screen on phones and computers, so it does not cover their adhesion bar
+   and video player at the bottom.
+
+Their script serves nothing until launch day. Do not remove the AdSense ads until Mediavine says to.
+
+## What Matt chose (Dec 13 2026)
+
+- **Homepage:** sticky units only (the adhesion bar and the Universal Video Player), no in-content ads.
+- **City Christmas events pages:** keep every book, Prime and gift guide card and add Mediavine slots between the
+  event cards.
+- **New in-content slots** on the train hubs (Amtrak with kids, Dogs on Trains, Halloween and Thanksgiving train
+  rides), the Merry Christmas pages, Whistle Stop, and the grief library ("also grief gets ads").
+- **No ads** on Our Story (the book's sales page), kids-facing pages or the kids view of museum pages.
+
+## How it works
+
+**The homepage.** The script wrapper lives in Squarespace's site-wide header code injection ("Mediavine script
+wrapper (Nov 22, 2026)", docs/squarespace-code-injection.md). Since Nov 24 it began with a check that returned on the
+homepage. The Worker removes that one check from the served homepage (`MV_HOME_SKIP` to `MV_HOME_ON`), so the script
+loads there too, still through the site's ad gate (`rttAdGate`). The homepage gets no `mv-ad-slot` and no
+`mv-dual-edge`. If the block is edited in Squarespace the text stops matching and the homepage goes back to no
+Mediavine; update `MV_HOME_SKIP` then.
+
+**mv-ad-slot.** A script at the end of every other page tags each display ad container: an `aside.rtt-ad` with the
+"Advertisement" label, an AdSense `<ins>`, or an `aria-label` starting "Advertisement". It tags the ones in the HTML
+when the page is parsed and the ones the site's ad code adds later (watched for 45 seconds). Never tagged: the site's
+own cards that share the `rtt-ad` class (`rtt-ad--book`, `rtt-ad--gg`, `rtt-ad--lf`, anything with a `data-book-ad`
+link).
+
+**New slots** (`aside.rtt-ad.rtt-ad--mv.mv-ad-slot`) are empty and take no room until Mediavine fills them. They are
+placed 1.2 seconds after the page loads, after the site's own ads are in:
+- Event cards (`section.rtt-pe-ride`): in any list of 6 or more cards with fewer than one display ad per 8 cards, one
+  slot 3 cards after each house card (so book card, 3 events, Mediavine, 3 events, book card), at most 12 a page.
+- Headings: on the pages Matt chose (the `LIST` pattern) and on blog posts with no display ad, a slot before a heading
+  (or the section it opens) at least about a screen and a bit apart (900px or 1.1 screens) and half that from any
+  other ad, never in the first 500px, at most 10 a page.
+
+**mv-dual-edge** goes on one element: the landing page `<article class="rtt-lp">` if there is one, else the element
+that holds all of the post's top-level `.rtt-post` sections (on blog posts, the Squarespace code block, 948px), else
+the element that holds the page's headings. On a computer it is checked to be 728px or wider and narrower than the
+window; if it is too narrow the script goes up to 4 parents to find one that fits, and if none fits it adds nothing.
+Pages were not rewrapped in a new element: moving the sections would reload their ads and embeds, and the existing
+container holds exactly the content sections Jacob described.
+
+**Cookie banner.** The site's own consent banner (`#rtt-cc`, Europe only) is now a pill at the top of the screen:
+8px from the top on phones (below the notch), 16px on computers.
+
+## Checked on the live pages (Dec 13 2026, a 1440px window)
+
+| Page | Mediavine slots added | Dual edge wrapper |
+|---|---|---|
+| /california-events/los-angeles/best-christmas-activities | 12 between event cards, plus the 1 display ad tagged | code block, 948px |
+| /christmas-train-rides | none added, its 4 display ads tagged | the article, 1080px |
+| /amtrak-routes-with-kids | 3 | the article, 1080px |
+| /dogs-on-trains | 6 | the article, 1080px |
+| /halloween-train-rides | 10 | the article, 1080px |
+| /losing-a-parent | 4 | the hub, 1080px |
+| /merry-christmas-in-different-languages | 2 | the page block, 1200px |
+
+## After launch
+
+Ask Mediavine to confirm in their preview that they see the slots the page adds after it loads (the new
+`rtt-ad--mv` slots and the ads the site's code adds as it scrolls). Once they say the AdSense units can come out, the
+`rtt-ad` containers stay: only the AdSense `<ins>` and its code go.
