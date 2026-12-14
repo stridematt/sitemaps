@@ -341,7 +341,42 @@
    "https://ymsprr.com/about/"
   ],
   "checked": "2026-12-02",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Yosemite Mountain Sugar Pine Railroad",
+   "credit_url": "https://ymsprr.com/",
+   "social": "ca-fishcamp-v2-social",
+   "photos": [
+    {
+     "file": "ca-fishcamp-v2-1",
+     "w": 2560,
+     "h": 1707,
+     "alt": "A small steam locomotive and green cars wrapped in colored lights, puffing steam among tall pines at night",
+     "cap": "The steam train in the pines after dark."
+    },
+    {
+     "file": "ca-fishcamp-v2-2",
+     "w": 2234,
+     "h": 1175,
+     "alt": "A string of green open cars outlined in colored lights at the station at night",
+     "cap": "The train wrapped in lights at the station."
+    },
+    {
+     "file": "ca-fishcamp-v2-3",
+     "w": 2560,
+     "h": 1707,
+     "alt": "Inside an open sided car with wooden benches and posts wrapped in colored lights",
+     "cap": "Open air seating under the lights."
+    },
+    {
+     "file": "ca-fishcamp-v2-4",
+     "w": 2560,
+     "h": 1707,
+     "alt": "The Yosemite Mountain Sugar Pine Railroad station building trimmed in colored lights at dusk",
+     "cap": "The station at dusk."
+    }
+   ]
+  }
  },
  "ca-griffith-park-holiday-lights": {
   "lede": "The Griffith Park and Southern Railroad's Holiday Lights Train Ride is a short evening loop, about 10 minutes, around the railroad's one-mile track in Griffith Park, past festive scenes made of thousands of lights. It runs nightly from November 21, 2026 to January 3, 2027 at 4400 Crystal Springs Drive, and the railroad says general entry starts at $10 before online fees; on the booking page, Monday, December 7 was $17.17 a person with fees. Santa is not part of it.",

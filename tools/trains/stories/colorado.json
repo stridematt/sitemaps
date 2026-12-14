@@ -564,7 +564,35 @@
    "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/?full-items=yes&flow=1481525"
   ],
   "checked": "2026-12-03",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Georgetown Loop Railroad",
+   "credit_url": "https://www.georgetownlooprr.com/",
+   "social": "co-georgetown-day-v2-social",
+   "photos": [
+    {
+     "file": "co-georgetown-day-v2-1",
+     "w": 1024,
+     "h": 538,
+     "alt": "Santa in a red suit walking down the aisle of a decorated coach as passengers take photos",
+     "cap": "Santa visits each car."
+    },
+    {
+     "file": "co-georgetown-day-v2-2",
+     "w": 650,
+     "h": 433,
+     "alt": "A parlor car with red chairs, small tables and green garland along the windows",
+     "cap": "The parlor car trimmed with garland."
+    },
+    {
+     "file": "co-georgetown-day-v2-3",
+     "w": 650,
+     "h": 488,
+     "alt": "A historic car with carved wooden arches, red seats and garland, with the name Waldorf above the door",
+     "cap": "The Waldorf car."
+    }
+   ]
+  }
  },
  "co-georgetown-night": {
   "lede": "Santa's Lighted Forest is the Georgetown Loop Railroad's after-dark Christmas train: a round trip of just under an hour from the Devil's Gate depot through more than 300,000 lights strung over the station, the mountainside and the forest along the track, with Santa on every departure before Christmas. Trains leave at 5:00 and 6:30 pm, and most nights at 8:00 pm.",
