@@ -111,4 +111,33 @@ const names = (evs) => evs.map((e) => e[0]);
   const nm = evs.map((e) => e[0]); assert.ok(nm.includes("ride_email_submit") && nm.includes("ride_email_error")); assert.ok(!nm.includes("generate_lead"));
   ok("ride page box: shows only while the referral link has open days, posts the booking link to the zap, no generate_lead"); }
 
+{ const box = TR.trShareBox(ride, day);
+  assert.ok(box.includes('id="tr-share"') && box.includes("Booking with someone else?") && box.includes("Send it to them"));
+  for (const k of ["sms", "email", "whatsapp", "facebook", "x", "threads", "pinterest", "reddit", "linkedin", "telegram", "copy"]) assert.ok(box.includes(`data-sh="${k}"`), k);
+  assert.ok(box.includes("https://hooks.zapier.com/hooks/catch/29219243/4rxgqhk/"), "posts to the share zap");
+  assert.ok(!box.includes("__SHARE_HOOK__"));
+  assert.equal(TR.trShareBox({ ...ride, fh_open: 0 }, day), "", "no open days: no share box");
+  assert.equal(TR.trShareBox({ ...ride, fhdn: false }, day), "", "no referral link: no share box");
+  const posts = [], evs = [], opened = [];
+  const dom = new JSDOM(`<!doctype html><html><body>${box}</body></html>`, { url: "https://www.rallytakesthetrain.com" + ride.page, runScripts: "dangerously",
+    beforeParse(w) { w.fetch = (u, o) => { posts.push({ u, b: new w.URLSearchParams(o.body) }); return Promise.resolve({}); }; w.__rttEv = (nm, x) => evs.push([nm, { ...x }]); w.open = (h) => { opened.push(h); return {}; }; } });
+  const w = dom.window, B = w.document.getElementById("tr-share"), F = B.querySelector("form");
+  B.querySelector('[data-sh="facebook"]').click();
+  assert.ok(opened[0].startsWith("https://www.facebook.com/sharer/sharer.php?u=") && decodeURIComponent(opened[0]).includes("utm_source=share&utm_medium=facebook"));
+  F.querySelector("#rtt-sh-to").value = "nope"; F.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  assert.equal(posts.length, 0);
+  F.querySelector("#rtt-sh-to").value = "friend@example.com"; F.querySelector("#rtt-sh-nm").value = "Matt<b>";
+  F.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  assert.equal(posts.length, 1); const b = posts[0].b;
+  assert.equal(posts[0].u, "https://hooks.zapier.com/hooks/catch/29219243/4rxgqhk/");
+  assert.equal(b.get("gate_version"), "cp-share-1", "the share zap's filter lets it through");
+  assert.equal(b.get("from_name"), "Mattb", "name is cleaned");
+  assert.equal(b.get("book_link"), "https://www.rallytakesthetrain.com/christmas-train-rides/go/ga-blueridge?src=share_email");
+  assert.equal(B.querySelector(".rtt-sh__ok").hidden, false);
+  F.querySelector("#rtt-sh-to").value = "x@example.com"; F.querySelector("input[name=website]").value = "bot";
+  F.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  assert.equal(posts.length, 1, "bot trap: no post");
+  const nm = evs.map((e) => e[0]); assert.ok(nm.includes("ride_share") && nm.includes("ride_share_email_error")); assert.ok(!nm.includes("generate_lead"));
+  ok("share box: shows only while seats are open, share links carry utm, friend email posts to the share zap, no generate_lead"); }
+
 console.log(`popemail: ${n} checks passed`);

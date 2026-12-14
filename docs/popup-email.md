@@ -91,3 +91,21 @@ ride that books through Rally's FareHarbor link while seats are open (the rides 
 hook, `gate_version` cp-email-1 (so the zap's Gmail step sends the booking link), `source` "ride page email box",
 `trigger` page_box. GA4: `ride_email_box_view`, `ride_email_box_start`, `ride_email_error`, `ride_email_submit`
 (`optin_next_season`), all with `from` page_box. No `generate_lead`.
+
+## Share this train (Dec 13 2026)
+
+`trShareBox` puts "Booking with someone else?" under the railroad history card (`trHistGo`) on the same rides as the
+box above (Rally's FareHarbor link, seats open, not sold or ended). Buttons: Text, Email, WhatsApp, Facebook, Messenger
+(phones only), X, Threads, Pinterest, Reddit, LinkedIn, Telegram, Copy link, and More (the phone share sheet, where the
+browser has one). Shared links are the ride page with `utm_source=share&utm_medium=<network>&utm_campaign=ride_share`.
+
+The friend email form posts their email and the sharer's first name (cleaned, 30 letters, "A friend" if empty) from
+the page straight to its own Zapier hook (`TR_SHARE_HOOK`, catch 4rxgqhk), `gate_version` cp-share-1, `source` "ride page
+share email", `book_link` `/christmas-train-rides/go/<ride>?src=share_email`. The zap is **"Train share email"**
+(id 389376333, live v1, a copy of Global Email Sales): Catch Hook, Google Sheets, Filter (cp-share-1), Gmail from
+hello@ with subject "{From Name} sent you a Christmas train: {Ride}" and the same card design and book section as v22.
+Limits: 5 sends per page load and a bot trap field. The hook is public like the popup hook, so someone could post to it
+directly; each email is one Zapier task. GA4: `ride_share_view`, `ride_share` (`method`: the network or
+friend_email), `ride_share_email_error`. No `generate_lead`.
+
+Around Dec 20 to 22, change "Order today, get it before Christmas" in both zaps (Amazon can no longer deliver in time).
