@@ -5140,6 +5140,68 @@ function trSeatsHtml(t, sc, st) {
 // referral channel check (trFhTick, at most TR_FH_MAX old). The numbers it shows are that check's: open days, next
 // open day, the lowest ticket price, and how long ago the check ran. Once per ride per session, closes with the X, Esc
 // or a tap outside. ?rtt_check=1 shows it for testing.
+// Dec 13 2026 (Matt: "add a section / button below the museum feature on these pages that says, booking with someone
+// else? send them this link and make it shareable via email, and all social networks. also, let them input their
+// friends email and we will auto email them the link"). Under the railroad history card on rides that book through
+// Rally's FareHarbor link. Shared links carry utm_source=share and the network; the friend email posts to its own
+// Zapier hook (zap "Train share email", gate_version cp-share-1), which sends the booking link from hello@.
+var TR_SHARE_HOOK = "https://hooks.zapier.com/hooks/catch/29219243/4rxgqhk/";
+function trShareBox(t, day) {
+  if (!t.fhdn || !t.book || !(t.fh_open > 0) || t.status === "postponed" || t.status === "cancelled") return "";
+  const cs = trCmpState(t, day)[2]; if (cs === "sold" || cs === "ended") return "";
+  const nm = trShortName(t).replace(/\bMagical\s+/g, ""), town = t.town ? String(t.town).split(" to ")[0] : "";
+  const N = [["sms", "Text"], ["email", "Email"], ["whatsapp", "WhatsApp"], ["facebook", "Facebook"], ["messenger", "Messenger"], ["x", "X"], ["threads", "Threads"], ["pinterest", "Pinterest"], ["reddit", "Reddit"], ["linkedin", "LinkedIn"], ["telegram", "Telegram"], ["copy", "Copy link"]];
+  return `<section class="rtt-sh" id="tr-share" aria-labelledby="rtt-sh-h" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}" data-town="${trEsc(town)}" data-rr="${trEsc(trClip(String(t.railroad || "").replace(/\s*\(.*?\)/g, ""), 90))}" data-state="${trEsc(trStateName(t))}" data-url="${trEsc(TR_SITE + t.page)}">
+<h2 class="rtt-sh__h" id="rtt-sh-h">Booking with someone else?</h2><p class="rtt-sh__p">Send them this train so you can plan it together.</p>
+<div class="rtt-sh__nets">${N.map(([k, l]) => `<button type="button" class="rtt-sh__b rtt-sh__b--${k}" data-sh="${k}"${k === "messenger" ? " hidden" : ""}><i aria-hidden="true"></i>${l}</button>`).join("")}<button type="button" class="rtt-sh__b rtt-sh__b--more" data-sh="more" hidden><i aria-hidden="true"></i>More</button></div>
+<form class="rtt-sh__f" novalidate><p class="rtt-sh__fh">Or we’ll email them the link for you</p><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="rtt-sh__row"><label class="rtt-tr-sr" for="rtt-sh-to">Their email</label><input id="rtt-sh-to" type="email" inputmode="email" autocomplete="off" placeholder="Their email" required><label class="rtt-tr-sr" for="rtt-sh-nm">Your first name</label><input id="rtt-sh-nm" type="text" autocomplete="given-name" maxlength="30" placeholder="Your first name"><button type="submit" class="rtt-sh__go">Send it to them</button></div>
+<p class="rtt-sh__err" role="alert"></p><p class="rtt-sh__fine">We only use their email to send this one message.</p></form><p class="rtt-sh__ok" role="status" hidden></p><div class="rtt-sh__toast" role="status" aria-live="polite"></div></section>${TR_SHB}`;
+}
+var TR_SHB = `<style id="rtt-shb-css">.rtt-sh{margin:18px 0 22px;padding:20px 18px;border-radius:20px;background:#fffdf8;border:1.5px solid #eadfcd;font-family:"Nunito",sans-serif;color:#2b2622}
+.rtt-sh .rtt-sh__h{margin:0 0 4px!important;font:800 20px/1.25 "Nunito",sans-serif!important;color:#172235!important}.rtt-sh__p{margin:0 0 14px!important;font:600 15px/1.5 "Nunito",sans-serif;color:#4e4a44}
+.rtt-sh__nets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.rtt-sh__b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #e6dccd;border-radius:999px;background:#fff;color:#2b2622;font:800 14px/1 "Nunito",sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rtt-sh__b:hover{border-color:#c9b99f}.rtt-sh__b:focus-visible,.rtt-sh__go:focus-visible,.rtt-sh input:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.rtt-sh__b i{width:12px;height:12px;border-radius:50%;background:#8a8178}.rtt-sh__b--sms i{background:#34c759}.rtt-sh__b--email i{background:#c8102e}.rtt-sh__b--whatsapp i{background:#25d366}.rtt-sh__b--facebook i{background:#1877f2}.rtt-sh__b--messenger i{background:#0084ff}.rtt-sh__b--x i{background:#111}.rtt-sh__b--threads i{background:#000}.rtt-sh__b--pinterest i{background:#e60023}.rtt-sh__b--reddit i{background:#ff4500}.rtt-sh__b--linkedin i{background:#0a66c2}.rtt-sh__b--telegram i{background:#229ed9}.rtt-sh__b--copy i{background:#f2c14e}.rtt-sh__b--more i{background:#1f6b4f}
+.rtt-sh__f{position:relative;padding:14px;border-radius:16px;background:#f6efe4}.rtt-sh__fh{margin:0 0 10px!important;font:800 15px/1.3 "Nunito",sans-serif;color:#172235}
+.rtt-sh__row{display:flex;gap:8px;flex-wrap:wrap}.rtt-sh input[type=email],.rtt-sh input#rtt-sh-nm{flex:1 1 180px;min-width:0;height:48px;margin:0;padding:0 14px;border:2px solid #e6dccd;border-radius:12px;background:#fff;color:#2b2622;font:600 16px/1.2 "Nunito",sans-serif;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.rtt-sh input[aria-invalid=true]{border-color:#c8102e}.rtt-sh__go{flex:none;height:48px;padding:0 18px;border:0;border-radius:12px;background:#1f3b2d;color:#fff;font:900 15px/1.1 "Nunito",sans-serif;cursor:pointer;touch-action:manipulation}.rtt-sh__go[disabled]{opacity:.7}
+.rtt-sh__err{margin:6px 0 0!important;font:700 13.5px/1.35 "Nunito",sans-serif;color:#c8102e}.rtt-sh__err:empty{display:none}.rtt-sh__fine{margin:6px 0 0!important;font:500 12px/1.4 "Nunito",sans-serif;color:#6b625b}
+.rtt-sh__ok{margin:12px 0 0!important;padding:12px;border-radius:14px;background:#e3f3ea;color:#1f3b2d;font:700 15px/1.45 "Nunito",sans-serif}.rtt-sh [hidden]{display:none!important}
+.rtt-sh__toast{position:fixed;left:50%;bottom:24px;z-index:2147483000;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:#172235;color:#fff;font:800 14px/1.2 "Nunito",sans-serif;opacity:0;pointer-events:none;transition:opacity .2s}.rtt-sh__toast.on{opacity:1}
+.rtt-sh .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+@media (max-width:480px){.rtt-sh{padding:18px 14px}.rtt-sh__b{padding:0 12px;font-size:13.5px}.rtt-sh__go{width:100%}}</style><script id="rtt-shb-js">(function(){var B=document.getElementById("tr-share");if(!B||B.__on)return;B.__on=1;var HOOK=${JSON.stringify(TR_SHARE_HOOK)},sent=0,T0=Date.now();
+var A=function(k){return B.getAttribute("data-"+k)||""},NM=A("name"),TW=A("town"),mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function u(n){return A("url")+"?utm_source=share&utm_medium="+n+"&utm_campaign=ride_share"}
+function txt(){return "Want to ride "+NM+(TW?" in "+TW:"")+" with us this Christmas? Seats sell in real time, here are the dates and tickets:"}
+function ev(n,x){x=x||{};x.ride=A("ride");try{if(window.__rttEv)window.__rttEv(n,x);else window.gtag&&gtag("event",n,x)}catch(e){}}
+function toast(m){var t=B.querySelector(".rtt-sh__toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2200)}
+function open(h){var w=null;try{w=window.open(h,"_blank","noopener,noreferrer,width=640,height=640")}catch(e){}if(!w)location.href=h}
+var E=encodeURIComponent;if(mob)B.querySelector('[data-sh="messenger"]').hidden=false;if(navigator.share)B.querySelector('[data-sh="more"]').hidden=false;
+if(window.IntersectionObserver)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){ev("ride_share_view");o.disconnect()}},{threshold:.5}).observe(B);
+B.querySelector(".rtt-sh__nets").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sh]");if(!b)return;var n=b.getAttribute("data-sh"),l=u(n),t=txt();ev("ride_share",{method:n});
+if(n==="sms")location.href="sms:?&body="+E(t+" "+l);
+else if(n==="email")location.href="mailto:?subject="+E("Christmas train: "+NM+(TW?" in "+TW:""))+"&body="+E(t+"\\n\\n"+l);
+else if(n==="whatsapp")open("https://wa.me/?text="+E(t+" "+l));
+else if(n==="facebook")open("https://www.facebook.com/sharer/sharer.php?u="+E(l));
+else if(n==="messenger")location.href="fb-messenger://share?link="+E(l);
+else if(n==="x")open("https://twitter.com/intent/tweet?text="+E(t)+"&url="+E(l));
+else if(n==="threads")open("https://www.threads.net/intent/post?text="+E(t+" "+l));
+else if(n==="pinterest")open("https://www.pinterest.com/pin/create/button/?url="+E(l)+"&description="+E(t));
+else if(n==="reddit")open("https://www.reddit.com/submit?url="+E(l)+"&title="+E(NM+(TW?" in "+TW:"")+" Christmas train"));
+else if(n==="linkedin")open("https://www.linkedin.com/sharing/share-offsite/?url="+E(l));
+else if(n==="telegram")open("https://t.me/share/url?url="+E(l)+"&text="+E(t));
+else if(n==="copy"){var done=function(){toast("Link copied")};try{navigator.clipboard.writeText(l).then(done,function(){prompt("Copy this link",l)})}catch(x){prompt("Copy this link",l)}}
+else if(n==="more"){try{navigator.share({title:NM,text:t,url:l}).catch(function(){})}catch(x){}}});
+var F=B.querySelector("form");F.addEventListener("submit",function(e){e.preventDefault();var i=F.querySelector("#rtt-sh-to"),nmI=F.querySelector("#rtt-sh-nm"),er=F.querySelector(".rtt-sh__err"),bt=F.querySelector(".rtt-sh__go"),v=(i.value||"").trim(),me=(nmI.value||"").replace(/[^A-Za-z\\u00C0-\\u024F' .]/g,"").trim().slice(0,30),hp=F.querySelector("input[name=website]");
+if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v)){er.textContent="Please check their email address.";i.setAttribute("aria-invalid","true");try{i.focus()}catch(x){}ev("ride_share_email_error");return}
+if(sent>=5){er.textContent="That is the most we can send from this page. Try the share buttons above.";return}
+i.removeAttribute("aria-invalid");er.textContent="";bt.disabled=true;bt.textContent="Sending…";var id=A("ride");
+var b=new URLSearchParams();var R={email:v,from_name:me||"A friend",gate_version:"cp-share-1",source:"ride page share email",ride_id:id,ride:NM,town:TW,railroad:A("rr"),state:A("state"),book_link:"https://www.rallytakesthetrain.com/christmas-train-rides/go/"+id+"?src=share_email",ride_page:u("friend_email"),page:location.pathname,submitted_at:new Date().toISOString(),ms:String(Date.now()-T0)};for(var k in R)b.set(k,R[k]);
+if(!(hp&&hp.value))try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(x){}
+sent++;ev("ride_share",{method:"friend_email"});var ok=B.querySelector(".rtt-sh__ok");ok.textContent="Sent. We emailed the link to "+v+".";ok.hidden=false;i.value="";bt.disabled=false;bt.textContent="Send it to someone else";});
+})();</script>`;
 // Dec 13 2026 (Matt: "add this feature to the pages we are running ads on so that they can enter their email to get
 // 2027 train alerts and be sent the link if they are not ready to book now"). The same offer as the checking popup's
 // email path, as a box on every ride page that books through Rally's FareHarbor link while seats are open (the rides
@@ -5676,7 +5738,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const body = `${trPageCss(deps)}${TR_CSS}${TR_RTAP_CSS}${TR_GL_CSS}${TR_RP_CSS}${TR_SIS_CSS}${TR_SB_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk" data-tr-ride="${trEsc(t.id)}">
 <nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span>${bcM ? `<a href="${trMetroUrl(bcM)}">Near ${trEsc(trMetroTitleName(bcM))}</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${trEsc(nm)}</span>${wkN ? `<a class="rtt-wk__wk" href="${trWkUrl(t.state)}">${trPlural(wkN, "train")} this weekend in ${trEsc(sn)}</a>` : ""}</nav>
 ${trRideHero(t, own && own.media)}<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? ` in ${trEsc(t.town)}, ${t.st}` : ""} (${TR_YEAR})</h1>${off ? `<p class="rtt-tr__off" role="note" style="margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#f1e4e2;color:#6e241d;font:600 16px/1.5 'Nunito',sans-serif"><b>${t.status === "postponed" ? "Postponed" : "Cancelled"} for ${TR_YEAR}.</b> ${trEsc(t.status_note || "")}${t.status_source ? ` <a href="${trEsc(t.status_source)}" target="_blank" rel="noopener" style="color:#6e241d">See the operator's notice<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}</p>` : ""}
-<div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}${trHistGo(t)}
+<div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}${trHistGo(t)}${off ? "" : trShareBox(t, day)}
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
 <p class="rtt-rp__by"><img src="${TR_GATE_SEAL}" alt="" width="40" height="40" loading="lazy"><span>${trByline(t, nmB)}</span></p>
 ${off ? "" : trJumpNav(t, own, { tix: !!tix, pick: !!pick, faq: faq.length })}${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${pick}${off ? "" : trEmailBox(t, day)}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${trExpectHtml(own && own.expect, t)}${trMediaHtml(t, own && own.media, st)}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
@@ -7976,7 +8038,7 @@ async function trEventLinks(html, ctx, env) {
 
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
 export { trHubSearchData as trHubSearchDataX, trHubFinderBk, trFh, trFhTick, trFhCheck, trSoldBtn, trAlertJs, trNoOutbound as trNoOutboundX, trCmpState as trCmpStateX, trRow as trRowX, trHubBookNow, trBookBtn, trBuyAssets as trBuyAssetsX, trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
-export { trPexAdJs, TR_PEX_SLIDE, trCheckPop, trGoPage, trEmailBox };
+export { trPexAdJs, TR_PEX_SLIDE, trCheckPop, trGoPage, trEmailBox, trShareBox };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
 export { trGoodFallback };
