@@ -79,7 +79,7 @@ await t("the background mark is passed down: counts, pool reads, weekend rebuild
   assert.match(src, /wkPoolOne\(b, request, ctx, env, day, gen, stale, bg\)/);
   assert.match(src, /mdCityHtml\(b, request, ctx, env, undefined, bg\), cards = wkPoolCards/);
   assert.match(src, /if \(bg \|\| healBg\(request\)\) \{ try \{ HEAL_BG\.add\(rq\); \} catch \(e\) \{ \} \}/);
-  assert.match(src, /ctx\.waitUntil\(build\(true\)\.catch\(\(e\) => console\.log\("weekend rebuild"/);
+  assert.match(src, /const b = build\(true\); if \(b\.mine === request\) ctx\.waitUntil\(b\.catch\(\(e\) => console\.log\("weekend rebuild"/);
   assert.match(src, /await wkPoolOthers\(PC\.pool, request, ctx, env, \{ stale: true, bg \}\);/);
   assert.match(src, /let h = await mdCityHtml\(base, request, ctx, env, undefined, bg\);/);
 });
