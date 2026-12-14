@@ -3712,7 +3712,7 @@ function from(a){return a.getAttribute("data-buy-go")||a.getAttribute("data-mx-g
 var last=0;function hit(e){var a=e.target.closest&&e.target.closest(SEL);if(!a)return;if(e.type==="auxclick"&&e.button!==1)return;tab(a);var n=Date.now();if(n-last<800)return;last=n;
 var pg=document.querySelector("[data-tr-ride]"),R=document.querySelector("[data-pk]"),o={ride:a.getAttribute("data-ride")||(pg?pg.getAttribute("data-tr-ride"):""),item_name:(a.getAttribute("data-name")||(document.querySelector("h1")||{}).textContent||"").trim().slice(0,100),from:from(a),partner:((a.href.match(/fareharbor\\.com\\/embeds\\/book\\/([^/?#]+)/)||[])[1])||"",link_url:a.href.split("?")[0],page_path:location.pathname,transport_type:"beacon"};
 if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAttribute("data-sel-d")){o.day=R.getAttribute("data-sel-d");o.time=R.getAttribute("data-sel-t")||""}
-try{window.gtag&&gtag("event","fareharbor_paid_click",o)}catch(x){}}
+if(window.__rttCtx){var c=window.__rttCtx();for(var k in c)if(!(k in o))o[k]=c[k]}window.__rttFhClicked=1;try{window.gtag&&gtag("event","fareharbor_paid_click",o)}catch(x){}}
 document.addEventListener("click",hit,true);document.addEventListener("auxclick",hit,true);
 all();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",all);
 var q=0;try{new MutationObserver(function(ms){if(q)return;for(var i=0;i<ms.length;i++){var ad=ms[i].addedNodes;for(var j=0;j<ad.length;j++)if(ad[j].nodeType===1){q=(window.requestAnimationFrame||setTimeout)(function(){q=0;all()});return}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}})();</script>`;
@@ -5144,7 +5144,7 @@ function trCheckPop(t, day) {
   const xd = Math.round((Date.parse(`${day.slice(0, 4)}-12-25T12:00:00Z`) - Date.parse(`${day}T12:00:00Z`)) / 864e5);
   const tiles = [[String(t.fh_open), t.fh_open === 1 ? "Day with open seats" : "Days with open seats"], nx ? [`${WD[trWd(nx)].slice(0, 3)}, ${trDateShort(nx)}`, "Next open day"] : null, xd > 0 && xd < 40 ? [String(xd), xd === 1 ? "Day until Christmas" : "Days until Christmas"] : null].filter(Boolean);
   const train = `<svg class="rtt-cp__tr" viewBox="0 0 64 32" aria-hidden="true"><rect x="2" y="8" width="26" height="16" rx="3" fill="#c8102e"/><rect x="6" y="11" width="7" height="6" rx="1" fill="#fbf5ea"/><rect x="16" y="11" width="7" height="6" rx="1" fill="#fbf5ea"/><rect x="31" y="4" width="24" height="20" rx="3" fill="#1f6b4f"/><rect x="35" y="8" width="8" height="7" rx="1" fill="#f2c14e"/><rect x="51" y="0" width="5" height="8" rx="1" fill="#2b2622"/><path d="M55 14h6l2 10h-8z" fill="#2b2622"/><circle cx="9" cy="26" r="3.5" fill="#2b2622"/><circle cx="21" cy="26" r="3.5" fill="#2b2622"/><circle cx="38" cy="26" r="4" fill="#2b2622"/><circle cx="50" cy="26" r="4" fill="#2b2622"/><rect x="27" y="19" width="5" height="3" fill="#2b2622"/></svg>`;
-  return `<div class="rtt-cp" id="rtt-cp" hidden data-ride="${trEsc(t.id)}" data-at="${+t.fh_at}"><div class="rtt-cp__bg" data-cp-x></div><div class="rtt-cp__box" role="dialog" aria-modal="true" aria-labelledby="rtt-cp-h" tabindex="-1"><i class="rtt-cp__snow" aria-hidden="true"></i><button type="button" class="rtt-cp__x" data-cp-x aria-label="Close">&times;</button>
+  return `<div class="rtt-cp" id="rtt-cp" hidden data-variant="${few ? "limited_spots" : "seats_open"}" data-ride="${trEsc(t.id)}" data-at="${+t.fh_at}"><div class="rtt-cp__bg" data-cp-x></div><div class="rtt-cp__box" role="dialog" aria-modal="true" aria-labelledby="rtt-cp-h" tabindex="-1"><i class="rtt-cp__snow" aria-hidden="true"></i><button type="button" class="rtt-cp__x" data-cp-x aria-label="Close">&times;</button>
 <p class="rtt-cp__eb">${trEsc(nm)}${town ? ` · ${trEsc(town)}` : ""}</p>
 <div class="rtt-cp__wait" data-cp-wait><h2 class="rtt-cp__h" id="rtt-cp-h">Checking prices and availability</h2>
 <div class="rtt-cp__track" aria-hidden="true"><span class="rtt-cp__fill" data-cp-fill></span>${train}</div>
@@ -5220,17 +5220,46 @@ function g(k){try{return ss&&ss.getItem(k)}catch(e){return null}}function s(k,v)
 var paid=/[?&](gclid|gbraid|wbraid)=/.test(q)||/[?&]utm_medium=(cpc|ppc|paid[^&]*)(&|$)/i.test(q),test=/[?&]rtt_check=1/.test(q);
 if(paid)s("rtt-paid","1");if(!test&&(g("rtt-paid")!=="1"||g("rtt-cp-"+P.getAttribute("data-ride"))))return;
 var box=P.querySelector(".rtt-cp__box"),last=null,T=[];
-function close(){T.forEach(clearTimeout);P.hidden=true;document.documentElement.classList.remove("rtt-cp-on");document.removeEventListener("keydown",key);if(last&&last.focus)try{last.focus()}catch(e){}}
-function key(e){if(e.key==="Escape")close();else if(e.key==="Tab"){var f=[].filter.call(box.querySelectorAll("a[href],button"),function(x){return x.offsetParent});if(!f.length)return;var a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}}
-[].forEach.call(P.querySelectorAll("[data-cp-x]"),function(x){x.addEventListener("click",close)});
-P.querySelector(".rtt-cp__go").addEventListener("click",function(){try{window.gtag&&gtag("event","check_pop_click",{ride:P.getAttribute("data-ride")})}catch(e){}setTimeout(close,300)});
+function close(m){if(!P.hidden&&m!=="cta")pe("check_pop_close",{close_method:m||"other"});T.forEach(clearTimeout);P.hidden=true;document.documentElement.classList.remove("rtt-cp-on");document.removeEventListener("keydown",key);if(last&&last.focus)try{last.focus()}catch(e){}}
+function key(e){if(e.key==="Escape")close("escape");else if(e.key==="Tab"){var f=[].filter.call(box.querySelectorAll("a[href],button"),function(x){return x.offsetParent});if(!f.length)return;var a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}}
+[].forEach.call(P.querySelectorAll("[data-cp-x]"),function(x){x.addEventListener("click",function(){close(x.classList.contains("rtt-cp__x")?"close_button":"outside")})});
+var t0=0,stage="checking",V=P.getAttribute("data-variant")||"";function pe(n,x){x=x||{};x.ride=P.getAttribute("data-ride");x.popup_variant=V;x.popup_stage=stage;if(t0)x.seconds_open=Math.round((Date.now()-t0)/1e3);if(window.__rttEv)window.__rttEv(n,x);else try{window.gtag&&gtag("event",n,x)}catch(e){}}
+P.querySelector(".rtt-cp__go").addEventListener("click",function(){pe("check_pop_click");setTimeout(function(){close("cta")},300)});
 T.push(setTimeout(function(){if(document.querySelector("#fareharbor-lightframe.fareharbor-is-showing"))return;s("rtt-cp-"+P.getAttribute("data-ride"),"1");last=document.activeElement;P.hidden=false;document.documentElement.classList.add("rtt-cp-on");box.focus();document.addEventListener("keydown",key);
-try{window.gtag&&gtag("event","check_pop_view",{ride:P.getAttribute("data-ride")})}catch(e){}
+t0=Date.now();window.__rttCpSeen=1;pe("check_pop_view");
 var m=Math.max(1,Math.round((Date.now()-(+P.getAttribute("data-at")))/6e4)),ag=P.querySelector("[data-cp-age]");if(ag&&m<360)ag.textContent="Seats checked with the railroad "+(m<60?m+(m===1?" minute":" minutes"):Math.round(m/60)+(Math.round(m/60)===1?" hour":" hours"))+" ago. They sell in real time.";
 var L=P.querySelectorAll(".rtt-cp__steps li"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,d=rm?250:650;
 requestAnimationFrame(function(){requestAnimationFrame(function(){P.classList.add("is-run")})});
 [].forEach.call(L,function(li,i){T.push(setTimeout(function(){li.className="is-on"},i*d));T.push(setTimeout(function(){li.className="is-ok"},i*d+d-80))});
-T.push(setTimeout(function(){P.querySelector("[data-cp-wait]").hidden=true;var dn=P.querySelector("[data-cp-done]");dn.hidden=false;var go=P.querySelector(".rtt-cp__go");go&&go.focus({preventScroll:true})},L.length*d+(rm?100:350)))},1000))})();</script>`;
+T.push(setTimeout(function(){stage="result";pe("check_pop_result");P.querySelector("[data-cp-wait]").hidden=true;var dn=P.querySelector("[data-cp-done]");dn.hidden=false;var go=P.querySelector(".rtt-cp__go");go&&go.focus({preventScroll:true})},L.length*d+(rm?100:350)))},1000))})();</script>`;
+// Dec 13 2026 (Matt: "enhance the google analytics dimensions so we can see everything happening on these pages so
+// that we can optimise"). Every ride page sends one context event and then what the visitor does, each event carrying
+// the same context: which ride, state, railroad, FareHarbor company, whether it earns commission, seat status, days
+// open, days to Christmas, traffic type (paid when an ad click started the session), the utm campaign, seconds on the
+// page, deepest scroll and whether the checking popup was seen. window.__rttCtx() hands the same context to the
+// FareHarbor click (fareharbor_paid_click) and the popup events. Register the parameters in GA4 (docs/ride-analytics.md).
+function trRideAnalytics(t, day) {
+  const cs = trCmpState(t, day)[2], fh = FHDN_RIDES[t.dup_of || t.id];
+  const xd = Math.round((Date.parse(`${day.slice(0, 4)}-12-25T12:00:00Z`) - Date.parse(`${day}T12:00:00Z`)) / 864e5);
+  const C = { ride: t.id, ride_state: t.st || "", railroad: trClip(String(t.railroad || "").replace(/\s*\(.*?\)/g, ""), 90), partner: fh ? fh[0] : "", commission: t.fhdn ? "yes" : "no", seat_status: cs || "open", days_open: t.fhdn ? (t.fh_open || 0) : -1, days_to_christmas: xd, page_type: "train_ride" };
+  return `<script id="rtt-ra-js">(function(){if(window.__rttRA)return;window.__rttRA=1;var C=${JSON.stringify(C).replace(/</g, "\\u003c")};
+var q=location.search,ss=null;try{ss=window.sessionStorage}catch(e){}function gs(k){try{return ss&&ss.getItem(k)}catch(e){return null}}function ps(k,v){try{ss&&ss.setItem(k,v)}catch(e){}}
+var ad=/[?&](gclid|gbraid|wbraid)=/.test(q)||/[?&]utm_medium=(cpc|ppc|paid[^&]*)(&|$)/i.test(q);if(ad)ps("rtt-paid","1");
+var r=document.referrer||"",h=location.hostname.replace(/^www\\./,""),ext=r&&r.indexOf(h)<0;
+var tt=ad||gs("rtt-paid")==="1"?"paid":ext&&/(^|\\.)(google|bing|duckduckgo|yahoo|ecosia|baidu)\\./.test((r.match(/^https?:\\/\\/([^/]+)/)||[])[1]||"")?"organic":ext?"referral":r?"internal":"direct";
+if(!gs("rtt-tt"))ps("rtt-tt",tt);C.traffic_type=gs("rtt-tt")||tt;
+var um=q.match(/[?&]utm_campaign=([^&]+)/);if(um)ps("rtt-utmc",decodeURIComponent(um[1].replace(/\\+/g," ")).slice(0,100));if(gs("rtt-utmc"))C.ad_campaign=gs("rtt-utmc");
+C.device=matchMedia("(max-width:760px)").matches?"phone":"desktop";
+var T0=Date.now(),mx=0,once={};
+window.__rttCtx=function(){var o={};for(var k in C)o[k]=C[k];o.seconds_on_page=Math.round((Date.now()-T0)/1e3);o.scroll_pct=mx;o.popup_seen=window.__rttCpSeen?"yes":"no";return o};
+function ev(n,x){var o=window.__rttCtx();if(x)for(var k in x)o[k]=x[k];try{window.gtag&&gtag("event",n,o)}catch(e){}}window.__rttEv=ev;
+ev("ride_page_context");
+var mk=[25,50,75,100];function sc(){var d=document.documentElement,p=Math.min(100,Math.round((window.scrollY+innerHeight)/Math.max(1,d.scrollHeight)*100));if(p>mx)mx=p;while(mk.length&&mx>=mk[0])ev("ride_scroll",{depth_pct:mk.shift()})}addEventListener("scroll",sc,{passive:true});
+var S={"tr-tix":"tickets","tr-pick":"date_picker","tr-seats":"seats","tr-dates":"dates","tr-prices":"prices","tr-expect":"what_to_expect","tr-md":"photos","tr-facts":"facts","tr-near":"nearby_trains","tr-live":"live_globe","tr-qa":"faq"};
+try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!once[e.target.id]){once[e.target.id]=1;ev("ride_section_view",{section:S[e.target.id]});io.unobserve(e.target)}})},{threshold:.35});setTimeout(function(){for(var id in S){var el=document.getElementById(id);if(el)io.observe(el)}},400)}catch(e){}
+var vis=0,last=Date.now(),tm=[15,30,60,120,300];setInterval(function(){var n=Date.now();if(!document.hidden)vis+=n-last;last=n;while(tm.length&&vis>=tm[0]*1e3)ev("ride_time",{seconds_visible:tm.shift()})},1e3);
+var left=0;function bye(){if(left)return;left=1;ev("ride_leave",{seconds_visible:Math.round(vis/1e3),booked_click:window.__rttFhClicked?"yes":"no",transport_type:"beacon"})}addEventListener("pagehide",bye)})();</script>`;
+}
 function trStickyBar(t, day, st) {
   if (!t.book) return "";
   const fp = trFromPrice(t), next = trDeps(t).map(([d]) => d).find((d) => d >= day);
@@ -5530,7 +5559,7 @@ ${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Ch
 ${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", trEsc(trLivePeek(t, sn)), `<div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
 ${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", `${trPlural(faq.length, "question")} families ask about ${trEsc(nmB)}`, `<div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div>`)}${trAccJs()}${TR_INFEED_CSS}${TR_INFEED_JS}
 ${order.length > 2 && prev && next && prev !== t ? `<nav class="rtt-wk__nx" aria-label="More ${trEsc(sn)} Christmas trains"><a href="${trEsc(prev.page)}" rel="prev"><small>← ${trEsc(prev.town || sn)}</small><b>${trEsc(trShortName(prev))}</b></a><a href="${trEsc(next.page)}" rel="next"><small>${trEsc(next.town || sn)} →</small><b>${trEsc(trShortName(next))}</b></a></nav>` : ""}<nav class="rtt-rp__more" aria-label="Keep exploring"><p class="rtt-rp__eb">Keep exploring</p><div class="rtt-rp__mgrid"><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trGuideUrl(t.state)}"><small>${trEsc(sn)} guide</small><span>${trEsc(trV(t, "ke1", [`See all ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${sn}`, `Compare ${trShortName(t)} with every ${sn} Christmas train`, `${sn}: ${trPlural((T.byState.get(t.state) || []).length, "holiday train")} side by side`]))}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trWkUrl(t.state)}"><small>Plan the weekend</small><span>${trEsc(trV(t, "ke2", [`${sn} Christmas trains running today and this weekend`, `What runs near ${t.town || sn} this Saturday and Sunday`, `This weekend's ${sn} train times, sold-out days included`]))}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a></div>
-${trNextUp()}</nav></div></div>${off ? "" : trGate(t)}${off ? "" : trStickyBar(t, day, st)}${off ? "" : trCheckPop(t, day)}${off ? "" : trShareMeta(t, own)}${!off && t.fhdn && own && own.lightframe ? TR_LF : ""}`;
+${trNextUp()}</nav></div></div>${off ? "" : trGate(t)}${off ? "" : trStickyBar(t, day, st)}${off ? "" : trCheckPop(t, day)}${off ? "" : trRideAnalytics(t, day)}${off ? "" : trShareMeta(t, own)}${!off && t.fhdn && own && own.lightframe ? TR_LF : ""}`;
   const ev = trEvent(t, day, url);
   if (img) ev.image = img.objs;
   // each departure shows the ride's card images too (Google lists image for every Event)
