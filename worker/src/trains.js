@@ -5220,10 +5220,10 @@ function g(k){try{return ss&&ss.getItem(k)}catch(e){return null}}function s(k,v)
 var paid=/[?&](gclid|gbraid|wbraid)=/.test(q)||/[?&]utm_medium=(cpc|ppc|paid[^&]*)(&|$)/i.test(q),test=/[?&]rtt_check=1/.test(q);
 if(paid)s("rtt-paid","1");if(!test&&(g("rtt-paid")!=="1"||g("rtt-cp-"+P.getAttribute("data-ride"))))return;
 var box=P.querySelector(".rtt-cp__box"),last=null,T=[];
-function close(m){if(!P.hidden&&m!=="cta")pe("check_pop_close",{close_method:m||"other"});T.forEach(clearTimeout);P.hidden=true;document.documentElement.classList.remove("rtt-cp-on");document.removeEventListener("keydown",key);if(last&&last.focus)try{last.focus()}catch(e){}}
+function close(m){if(!P.hidden&&m!=="cta")pe("check_pop_close",{method:m||"other"});T.forEach(clearTimeout);P.hidden=true;document.documentElement.classList.remove("rtt-cp-on");document.removeEventListener("keydown",key);if(last&&last.focus)try{last.focus()}catch(e){}}
 function key(e){if(e.key==="Escape")close("escape");else if(e.key==="Tab"){var f=[].filter.call(box.querySelectorAll("a[href],button"),function(x){return x.offsetParent});if(!f.length)return;var a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}}
 [].forEach.call(P.querySelectorAll("[data-cp-x]"),function(x){x.addEventListener("click",function(){close(x.classList.contains("rtt-cp__x")?"close_button":"outside")})});
-var t0=0,stage="checking",V=P.getAttribute("data-variant")||"";function pe(n,x){x=x||{};x.ride=P.getAttribute("data-ride");x.popup_variant=V;x.popup_stage=stage;if(t0)x.seconds_open=Math.round((Date.now()-t0)/1e3);if(window.__rttEv)window.__rttEv(n,x);else try{window.gtag&&gtag("event",n,x)}catch(e){}}
+var t0=0,stage="checking",V=P.getAttribute("data-variant")||"";function pe(n,x){x=x||{};x.ride=P.getAttribute("data-ride");x.popup_variant=V;x.phase=stage;if(t0)x.seconds_open=Math.round((Date.now()-t0)/1e3);if(window.__rttEv)window.__rttEv(n,x);else try{window.gtag&&gtag("event",n,x)}catch(e){}}
 P.querySelector(".rtt-cp__go").addEventListener("click",function(){pe("check_pop_click");setTimeout(function(){close("cta")},300)});
 T.push(setTimeout(function(){if(document.querySelector("#fareharbor-lightframe.fareharbor-is-showing"))return;s("rtt-cp-"+P.getAttribute("data-ride"),"1");last=document.activeElement;P.hidden=false;document.documentElement.classList.add("rtt-cp-on");box.focus();document.addEventListener("keydown",key);
 t0=Date.now();window.__rttCpSeen=1;pe("check_pop_view");
@@ -5258,7 +5258,7 @@ var mk=[25,50,75,100];function sc(){var d=document.documentElement,p=Math.min(10
 var S={"tr-tix":"tickets","tr-pick":"date_picker","tr-seats":"seats","tr-dates":"dates","tr-prices":"prices","tr-expect":"what_to_expect","tr-md":"photos","tr-facts":"facts","tr-near":"nearby_trains","tr-live":"live_globe","tr-qa":"faq"};
 try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!once[e.target.id]){once[e.target.id]=1;ev("ride_section_view",{section:S[e.target.id]});io.unobserve(e.target)}})},{threshold:.35});setTimeout(function(){for(var id in S){var el=document.getElementById(id);if(el)io.observe(el)}},400)}catch(e){}
 var vis=0,last=Date.now(),tm=[15,30,60,120,300];setInterval(function(){var n=Date.now();if(!document.hidden)vis+=n-last;last=n;while(tm.length&&vis>=tm[0]*1e3)ev("ride_time",{seconds_visible:tm.shift()})},1e3);
-var left=0;function bye(){if(left)return;left=1;ev("ride_leave",{seconds_visible:Math.round(vis/1e3),booked_click:window.__rttFhClicked?"yes":"no",transport_type:"beacon"})}addEventListener("pagehide",bye)})();</script>`;
+var left=0;function bye(){if(left)return;left=1;ev("ride_leave",{seconds_visible:Math.round(vis/1e3),outcome:window.__rttFhClicked?"clicked_through":"no_click",transport_type:"beacon"})}addEventListener("pagehide",bye)})();</script>`;
 }
 function trStickyBar(t, day, st) {
   if (!t.book) return "";
