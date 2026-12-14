@@ -163,6 +163,12 @@
     + ".rtn-v a:after{content:'';position:absolute;top:42%;left:50%;margin:-9px 0 0 -6px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent rgba(255,255,255,.94);filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}"
     + ".rtn-v a:first-child:before{content:'NEW';position:absolute;top:6px;left:6px;z-index:1;padding:3px 6px;border-radius:6px;background:#e0241b;font-weight:900;font-size:10px;line-height:1;letter-spacing:.08em}"
     + ".rtn-d{display:block;margin:10px 0 0;font-size:13.5px;line-height:1.4;color:#fff}"
+    + ".rtn a.rtn-bk{display:flex;align-items:center;gap:11px;margin:12px 0 2px;padding:9px 10px;border-radius:14px;background:#fffaf1;border:1px solid " + GOLD + ";color:#24301f!important;text-decoration:none!important;box-shadow:0 6px 16px rgba(0,0,0,.25)}"
+    + ".rtn-bk img{flex:none;display:block;width:52px!important;height:52px!important;border-radius:7px;object-fit:cover;background:#e9e2d6;box-shadow:0 0 0 2px #fff,0 0 0 3px #c9a35a}"
+    + ".rtn-bk>span{flex:1 1 auto;min-width:0;display:block}.rtn-bk i{display:block;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c8102e}"
+    + ".rtn-bk strong{display:block;margin-top:1px;font-size:15px;line-height:1.2;font-weight:800;color:#1f3b2d}.rtn-bk small{display:block;margin-top:1px;font-size:12.5px;line-height:1.3;color:#5f574e}"
+    + ".rtn-bk em{flex:none;font-style:normal;padding:9px 14px;border-radius:999px;background:#c8102e;color:#fff;font-size:14px;font-weight:800}.rtn a.rtn-bk:hover em{background:#a50d26}.rtn a.rtn-bk:focus-visible{outline:3px solid " + GOLD + ";outline-offset:2px}"
+    + ".rtn-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.rtn.mini .rtn-bk{display:none!important}"
     + ".rtn-d strong{font-weight:800;color:" + GOLD + "}"
     + ".rtn-t{display:block;margin:6px 0 12px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.84)}"
     + ".rtn-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rtn-d+.rtn-b{margin-top:12px}"
@@ -410,6 +416,19 @@
   // main one on the first ring"): the gold button, the full width of the card, is Watch Christmas Live. Turning
   // notifications on is the second button, in outline, under it. On the Christmas Live page itself there is nowhere to
   // send them, so notifications are the gold button there. The calendar reminder is one press away, never the first thing.
+  // Dec 14 2026 (Matt: "can we add an ad for it as a notification permanently in the bell?"): the book, as a standing
+  // row under the heading of every card the bell opens (under the heading, not at the foot: the card's own code and
+  // tests count on the buttons being its last child) (not the short phone card that opens by itself). It goes to Amazon
+  // with the Associates tag, like the gift pop-up's own button (src/giftpop/), and is counted with it in Google
+  // Analytics: giftpop_click, placement bell_book. Until Dec 22 it is the paperback and says it will arrive in time;
+  // after that the Kindle edition.
+  function bookAd() {
+    var d = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5), early = Date.now() < +new Date(2026, 11, 22), kind = early ? "paperback" : "kindle";
+    return '<a class="rtn-bk" data-book="' + kind + '" target="_blank" rel="sponsored noopener" href="https://www.amazon.com/dp/' + (early ? "B0BLJG8VKL" : "B0HN8Z34LP") + '?tag=rallytakesthe-20&amp;utm_source=rallytakesthetrain&amp;utm_medium=bell&amp;utm_campaign=christmas_gift_bell">'
+      + '<img src="https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_360/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png" width="52" height="52" alt="" loading="lazy" decoding="async">'
+      + '<span><i>' + (d > 1 ? d + " days until Christmas" : d === 1 ? "Christmas is tomorrow" : "Merry Christmas") + '</i><strong>Gift Rally Takes the Train</strong><small>'
+      + (early ? "Order now so it arrives before Christmas" : "Read it today on Kindle") + '</small></span><em>' + (early ? "Order" : "Read") + '<span class="rtn-sr"> on Amazon (opens in a new tab)</span></em></a>';
+  }
   function fill(calendar) {
     if (isNext()) return fillNext();
     var s = state(), onLive = !location.pathname.indexOf(LIVE), text = "", steps = "", btns = "",
@@ -434,7 +453,7 @@
       btns = '<button type="button" class="rtn-y' + (onLive ? "" : " rtn-o") + '">Turn on notifications</button>';
     }
     card.setAttribute("data-state", calendar ? "calendar" : s);
-    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>' + eyebrow() + '</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>'
+    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>' + eyebrow() + '</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>' + bookAd()
       + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>" + (onLive ? "" : '<div class="rtn-b rtn-b1"><a class="rtn-w rtn-g" data-s="Watch" aria-label="Watch Christmas Live" href="' + GO + '">Watch Christmas Live</a></div>'))
       + (nav ? "" : '<span class="rtn-t" aria-live="polite">' + text + "</span>" + steps + '<div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div>');
     point(s === "blocked" && ub && !calendar);
@@ -453,7 +472,7 @@
       bl = tr ? "Find a train near you" : evs ? "Find Christmas events near you" : gf ? "Find Christmas gifts for kids" : "Join the countdown";
     point(); card.setAttribute("data-state", how);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>'
-      + (tr || evs ? "This weekend" : days > 1 ? days + " days to Christmas" : "Christmas is almost here") + "</span><b>" + STEPS[how][2] + '</b></div></div><span class="rtn-d">'
+      + (tr || evs ? "This weekend" : days > 1 ? days + " days to Christmas" : "Christmas is almost here") + "</span><b>" + STEPS[how][2] + '</b></div></div>' + bookAd() + '<span class="rtn-d">'
       + (tr ? (tn ? (tn === 1 ? "<strong>1</strong> Christmas train runs " : "<strong>" + fmt(tn) + "</strong> Christmas trains run ") + nearTxt(100) + " this weekend. See the times and tickets."
           : (n === 1 ? "There is <strong>1</strong> Christmas train" : n ? "There are <strong>" + fmt(n) + "</strong> Christmas trains" : "Christmas trains are") + " running this weekend. See if there is a Christmas train available near you.")
         : evs ? (ew >= 3 ? "There are <strong>" + fmt(ew) + "</strong> Christmas events " + nearTxt(+live.er || 25) + " this weekend."
@@ -626,6 +645,7 @@
     var t = e.target, c;
     if (t.closest(".rtn-x")) { close("x"); bell.focus(); return; }
     card.classList.remove("mini");
+    if ((c = t.closest("a.rtn-bk"))) return ev("giftpop_click", { placement: "bell_book", destination: c.getAttribute("data-book"), store: "amazon", link_url: c.href, popup_name: "christmas_book_gift" });
     if (t.closest(".rtn-l")) return close("not_now");
     if (t.closest("a.rtn-tr")) {
       // on to the next page of the chain: the trains card leaves the events card's mark, the events card the gifts
