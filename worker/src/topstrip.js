@@ -1,3 +1,4 @@
+import { swapEach } from "./onepass.js";
 /* The phone strip at the top of every page says "Remove Ads" and opens the ad-free pass page (Dec 9 2026).
 
    Matt, Dec 9: "change the free christmas live app on mobile to a banner that say remove ads and links to
@@ -42,8 +43,5 @@ export var STRIP_ADS = [
 ];
 export function stripAds(html) {
   if (!html || !html.includes("ms.className='rtl-ms'")) return html;
-  for (const [a] of STRIP_ADS) if (html.split(a).length !== 2) return html;
-  let out = html;
-  for (const [a, b] of STRIP_ADS) out = out.replace(a, () => b);
-  return out;
+  return swapEach(html, STRIP_ADS);   // Dec 14 2026 (build CPU): one pass (src/onepass.js), same result
 }

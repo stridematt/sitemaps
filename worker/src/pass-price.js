@@ -14,7 +14,6 @@
 
    Not here, change it in its own tool: the AdSense ad-blocking recovery message ("Make it magical for $1", AdSense,
    Privacy & messaging). */
-const D = "(?![0-9]|[.,][0-9])";
 export const PASS_PRICE = [
   ["Next is one secure $1 payment", "Next is one secure $4.99 payment"],
   ["Pay $1, one time", "Pay $4.99, one time"],
@@ -34,12 +33,29 @@ export const PASS_PRICE = [
   ["One dollar. <em>Five good things.</em>", "One pass. <em>Five good things.</em>"],
   ["Where does my dollar go?", "Where does my $4.99 go?"],
 ];
-const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const RES = PASS_PRICE.map(([a, b]) => [new RegExp(esc(a) + (a.endsWith("$1") ? D : ""), "g"), b]);
+/* Dec 14 2026 (build CPU): the phrases are found in one pass. A guide still holds nearly all of them before its scripts
+   move to files, and one replace per phrase copied the whole 3 MB page 15 times (about 80 ms a build). Each phrase
+   holds "$1" or "dollar" once: every place the page has one of those two is checked against the phrases that hold
+   it, and the page is rebuilt once, left to right. No phrase overlaps another or holds another, and no new wording
+   makes a phrase, so this is the same as replacing them one after the other. */
+const KEYS = ["$1", "dollar"];
+const PH = PASS_PRICE.map(([a, b]) => { const key = KEYS.find((k) => a.includes(k)); return { a, b, key, off: a.indexOf(key), d: a.endsWith("$1") }; });
+const digit = (c) => c >= 48 && c <= 57;
+// the old pattern's (?![0-9]|[.,][0-9]) after a phrase that ends in "$1"
+const okEnd = (s, e) => { const c = s.charCodeAt(e); if (digit(c)) return false; return !((c === 46 || c === 44) && digit(s.charCodeAt(e + 1))); };
 export function passPrice(html) {
   if (!html || !(html.includes("$1") || html.includes("dollar"))) return html;
   let out = String(html);
-  for (const [re, b] of RES) out = out.replace(re, () => b);
+  const hits = [];
+  for (const k of KEYS) for (let p = out.indexOf(k); p >= 0; p = out.indexOf(k, p + 1)) {
+    for (let i = 0; i < PH.length; i++) { const x = PH[i]; if (x.key !== k) continue; const st = p - x.off; if (st >= 0 && out.startsWith(x.a, st) && (!x.d || okEnd(out, st + x.a.length))) hits.push([st, i]); }
+  }
+  if (hits.length) {
+    hits.sort((u, v) => u[0] - v[0] || u[1] - v[1]);
+    let r = "", last = 0;
+    for (const [st, i] of hits) { if (st < last) continue; r += out.slice(last, st) + PH[i].b; last = st + PH[i].a.length; }
+    out = r + out.slice(last);
+  }
   if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$4.99</b>");
   return out;
 }

@@ -1,3 +1,4 @@
+import { swapEach } from "./onepass.js";
 /* The Audible card's offer, everywhere it shows (Dec 11 2026).
 
    Matt, Dec 11: "updated offer is Get 4 months of Audible Standard for $0.99 a month + $20 Audible bonus. Biggest deal of
@@ -25,8 +26,5 @@ export const AUDIBLE_OFFER = [
 
 export function audibleOffer(html) {
   if (!html || !html.includes("rtt-au__deal")) return html;
-  for (const [a] of AUDIBLE_OFFER) if (html.split(a).length !== 2) return html;
-  let out = html;
-  for (const [a, b] of AUDIBLE_OFFER) out = out.replace(a, () => b);
-  return out;
+  return swapEach(html, AUDIBLE_OFFER);   // Dec 14 2026 (build CPU): one pass (src/onepass.js), same result
 }

@@ -54,6 +54,7 @@ import { stripAds } from "./topstrip.js";
 import { audibleOffer } from "./audibleoffer.js";   // Dec 11 2026: the Audible card says 4 months for $0.99 a month   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { afStatus } from "./adfree-gate.js";   // Dec 12 2026: the pass page's paywall is never a 200
 import { passPrice } from "./pass-price.js";   // Dec 11 2026: the ad-free pass is $4.99 again
+import { anyOf } from "./onepass.js";   // Dec 14 2026: build CPU (one pass checks before many)
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
@@ -779,9 +780,45 @@ var FAQ_TOTAL_RE = /(has confirmed )(\d[\d,]*)( Christmas events? for kids in [^
   return t === text ? t : englishGrammar(t);
 }
 __name(rewriteCounts, "rewriteCounts");
+var EG_RULES = [
+  [/\b1 ((?:(?:confirmed|verified|family|Christmas|holiday|kids|free) )*)events\b/g, "1 $1event"],
+  [/\b1 ((?:(?:Christmas|Holiday) )*)Events\b/g, "1 $1Event"],
+  [/\b1 of them are free\b/g, "1 of them is free"],
+  [/\b([2-9]|\d{2,}) of them is free\b/g, "$1 of them are free"],
+  [/, 0 of them free\b/g, ", none of them free"],
+  [/\band 0 of them (?:are|is) free\b/g, "and none of them are free"],
+  [/\b0 free events?\b/g, "no free events"],
+  [/\bAll 1 events\b/g, "1 event"],
+  [/(^|[.!?] )0 of the (\d+)/g, "$1None of the $2"],
+  [/\b1 planes\b/g, "1 plan"],
+  [/\b1 activités\b/g, "1 activit\xE9"],
+  [/\b1 sorties\b/g, "1 sortie"],
+  [/\b1 Ausflugstipps\b/g, "1 Ausflugstipp"],
+  [/\b1 Tipps\b/g, "1 Tipp"],
+  [/\b1 Veranstaltungen\b/g, "1 Veranstaltung"],
+  [/\b1 geprüfte Tipps\b/g, "1 gepr\xFCfter Tipp"],
+  [/\b1 uitjes\b/g, "1 uitje"],
+  [/\b1 uitstappen\b/g, "1 uitstap"],
+  [/\b1 eventi\b/g, "1 evento"],
+  [/\b1 programas\b/g, "1 programa"],
+  [/\b1 atividades\b/g, "1 atividade"],
+  [/\b1 eventos\b/g, "1 evento"],
+  [/\b1 gratuitos\b/g, "1 gratuito"],
+  [/\b1 gratuitas\b/g, "1 gratuita"],
+  [/\b1 gratuites\b/g, "1 gratuite"],
+  [/\b1 gratuiti\b/g, "1 gratuito"],
+  [/\b1 actividades\b/g, "1 actividad"]
+];
+/* Dec 14 2026 (build CPU): englishGrammar runs on whole pages (healFaqTotals), and its 27 rules were 27 passes over
+   2 MB, about 35 ms a guide. One pass over the page first asks whether any rule can match at all (anyOf, src/onepass.js);
+   a page where none can is returned as it is, which is what the 27 replaces gave. Otherwise the rules run in order, as
+   before. */
 function englishGrammar(t) {
-  return t.replace(/\b1 ((?:(?:confirmed|verified|family|Christmas|holiday|kids|free) )*)events\b/g, "1 $1event").replace(/\b1 ((?:(?:Christmas|Holiday) )*)Events\b/g, "1 $1Event").replace(/\b1 of them are free\b/g, "1 of them is free").replace(/\b([2-9]|\d{2,}) of them is free\b/g, "$1 of them are free").replace(/, 0 of them free\b/g, ", none of them free").replace(/\band 0 of them (?:are|is) free\b/g, "and none of them are free").replace(/\b0 free events?\b/g, "no free events").replace(/\bAll 1 events\b/g, "1 event").replace(/(^|[.!?] )0 of the (\d+)/g, "$1None of the $2").replace(/\b1 planes\b/g, "1 plan").replace(/\b1 activités\b/g, "1 activit\xE9").replace(/\b1 sorties\b/g, "1 sortie").replace(/\b1 Ausflugstipps\b/g, "1 Ausflugstipp").replace(/\b1 Tipps\b/g, "1 Tipp").replace(/\b1 Veranstaltungen\b/g, "1 Veranstaltung").replace(/\b1 geprüfte Tipps\b/g, "1 gepr\xFCfter Tipp").replace(/\b1 uitjes\b/g, "1 uitje").replace(/\b1 uitstappen\b/g, "1 uitstap").replace(/\b1 eventi\b/g, "1 evento").replace(/\b1 programas\b/g, "1 programa").replace(/\b1 atividades\b/g, "1 atividade").replace(/\b1 eventos\b/g, "1 evento").replace(/\b1 gratuitos\b/g, "1 gratuito").replace(/\b1 gratuitas\b/g, "1 gratuita").replace(/\b1 gratuites\b/g, "1 gratuite").replace(/\b1 gratuiti\b/g, "1 gratuito").replace(/\b1 actividades\b/g, "1 actividad");
+  if (!anyOf(EG_LIST).test(t)) return t;
+  for (const [re, to] of EG_RULES) t = t.replace(re, to);
+  return t;
 }
+var EG_LIST = EG_RULES.map(([re]) => re);
 __name(englishGrammar, "englishGrammar");
 function claimedCounts(text) {
   const e = /* @__PURE__ */ new Set(), f = /* @__PURE__ */ new Set();
@@ -1100,6 +1137,19 @@ function attrOf(tag2, name) {
   return m ? m[1] : "";
 }
 __name(attrOf, "attrOf");
+/* Dec 14 2026 (build CPU): a page passed from one layer to the next as a Response used to be encoded to UTF-8 by
+   new Response(page) and decoded again by the next layer's await res.text(): about 10 times per guide build, 2 to 3 MB
+   each way. textRes remembers the string it was made from, and resText hands that string to the next layer when the
+   body was never read. It is the string text() would give: lone surrogates become U+FFFD (toWellFormed, as the UTF-8
+   encoding does) and one leading byte order mark is dropped (as UTF-8 decoding does). Any other Response reads its
+   body as before. */
+var RES_TEXT = new WeakMap();
+function textRes(body, init) { const r = new Response(body, init); if (typeof body === "string") RES_TEXT.set(r, body); return r; }
+async function resText(r) {
+  const s = RES_TEXT.get(r);
+  if (s !== undefined && !r.bodyUsed && typeof s.toWellFormed === "function") { RES_TEXT.delete(r); const w = s.toWellFormed(); return w.charCodeAt(0) === 0xfeff ? w.slice(1) : w; }
+  return r.text();
+}
 function sectionEnd(html, i) {
   const re = /<section\b|<\/section>/g;
   re.lastIndex = i + 1;
@@ -1827,13 +1877,13 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
   const K = pageKeys(fr.path, opt.day || refToday(now), opt.build || BUILD);
   const builtOf = (r) => +(r && r.headers.get("x-rtt-built")) || 0;
   const serve = (body, headers, state, built) => {
-    const r = new Response(body, { status: 200, headers });
+    const r = textRes(body, { status: 200, headers });
     r.headers.set("cache-control", "no-cache"); r.headers.set("x-rtt-page", state); r.headers.delete("set-cookie");
     r.headers.set("x-rtt-page-age", String(Math.max(0, Math.round((now - built) / 1e3))));
     return r;
   };
   const toEdge = (body, headers, built) => {
-    const s = new Response(body, { status: 200, headers });
+    const s = textRes(body, { status: 200, headers });
     s.headers.set("cache-control", "public, max-age=86400"); s.headers.set("x-rtt-built", String(built));
     const l = s.clone();
     return Promise.all([cache.put(K.edge, s).catch(() => { }), cache.put(K.last, l).catch(() => { })]);
@@ -1844,7 +1894,7 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
   const make = async (cold) => {
     const t0 = Date.now(), res = await build();
     if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return { res };
-    const body = await res.text(), headers = pageHeaders(res.headers), built = Date.now();
+    const body = await resText(res), headers = pageHeaders(res.headers), built = Date.now();
     headers["x-rtt-build-ms"] = String(built - t0);   // Dec 13 2026: how long the build took, to find slow pages in the logs
     return { body, headers, built, save: Promise.all([toEdge(body, headers, built), fr.kvCold && !cold ? Promise.resolve() : toKv(body, headers, built)]) };
   };
@@ -1974,10 +2024,10 @@ function slimStyles(html) {
 __name(slimStyles, "slimStyles");
 async function slimOrigin(resp) {
   if (!resp || resp.status !== 200 || !(resp.headers.get("content-type") || "").includes("text/html")) return resp;
-  const t = await resp.text(), out = slimStyles(t);
+  const t = await resText(resp), out = slimStyles(t);
   const h = new Headers(resp.headers); h.delete("content-length"); h.delete("content-encoding");
   if (out.length !== t.length) h.set("x-rtt-slim", String(t.length - out.length));
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers: h });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers: h });
 }
 __name(slimOrigin, "slimOrigin");
 function originFetch(request) {
@@ -2262,10 +2312,17 @@ async function externalize(html, kv, opt = {}) {
   const failed = new Set();
   await Promise.all(jobs.map(async (j, i) => { const k = hashes[i] + "." + j.ext; if (!(await extStore(kv, k, j.body))) failed.add(k); }));
   let moved = 0;
-  jobs.forEach((j, i) => {
+  // Dec 14 2026 (build CPU): every placeholder is filled in one pass over the page (one replace per file copied the
+  // whole 2 MB page each time, 80 to 130 ms a guide). Each placeholder is taken once, the first one, as before.
+  const done = new Set();
+  out = out.replace(/\u0000EXT(\d+)\u0000/g, (ph, d) => {
+    const i = +d, j = jobs[i];
+    if (!j || done.has(i) || ph !== j.ph) return ph;
+    done.add(i);
     const k = hashes[i] + "." + j.ext;
     // a file that could not be stored stays inline, exactly as it was
-    out = out.replace(j.ph, () => { if (failed.has(k)) return j.orig; moved++; return j.tag(hashes[i]); });
+    if (failed.has(k)) return j.orig;
+    moved++; return j.tag(hashes[i]);
   });
   return { html: out, moved, images: im.images };
 }
@@ -9270,7 +9327,7 @@ async function serveAdFree(request) {
   const h = new Headers(r.headers); h.delete("content-length"); h.set("cache-control", "private, no-store");
   // Dec 12 2026: the paywall is never a 200 (src/adfree-gate.js), so a free account can never read as a pass holder
   const status = afStatus(r.status, raw);
-  return new Response(out, { status, statusText: status === r.status ? r.statusText : "Unauthorized", headers: h });
+  return textRes(out, { status, statusText: status === r.status ? r.statusText : "Unauthorized", headers: h });
 }
 /* owner request (Nov 30 2026): an event page opened from a city page or its today page gets a "Back to <city>" /
    "Back to what's on in <city>" button. The city and today pages note where the reader was when they tap an event
@@ -10437,7 +10494,15 @@ function mdFaqLocal(html, today) {
   const tl = Object.entries(towns).sort((x, y) => y[1] - x[1]), home = mdText(city).split(",")[0].toLowerCase();
   const others = tl.filter(([t]) => t.toLowerCase() !== home);
   A.what = () => { const Lc = up.filter((c) => has(c, "lights", "tree", "lighting")).length; return `${C} has ${n(N, "Christmas event", "Christmas events")} on this page this season. ${two(best(up))} lead the list${S.length ? `; ${S.length} include${S.length === 1 ? "s" : ""} a visit with Santa` : ""}${Lc ? `${S.length ? " and" : ";"} ${Lc} ${Lc === 1 ? "is a light display or tree lighting" : "are light displays or tree lightings"}` : ""}.`; };
-  const venue = (c) => { let l = ""; for (const m of html.matchAll(CARD_RE)) if ((m[1].match(/\bid="([^"]*)"/) || [])[1] === c.id) { try { l = (mdCal((m[1].match(/data-cal="([^"]*)"/) || [])[1] || "") || {}).l || ""; } catch (e) {} break; } return l.split(",")[0].trim(); };
+  // Dec 14 2026 (build CPU): the cards' opening tags are read into an index once (the first card with an id wins, as the
+  // scan per card did), not one scan of the whole page per card
+  let cardAttrs = null;
+  const venue = (c) => {
+    if (!cardAttrs) { cardAttrs = new Map(); for (const m of html.matchAll(CARD_RE)) { const id = (m[1].match(/\bid="([^"]*)"/) || [])[1]; if (id !== undefined && !cardAttrs.has(id)) cardAttrs.set(id, m[1]); } }
+    let l = ""; const a = cardAttrs.get(c.id);
+    if (a !== undefined) { try { l = (mdCal((a.match(/data-cal="([^"]*)"/) || [])[1] || "") || {}).l || ""; } catch (e) {} }
+    return l.split(",")[0].trim();
+  };
   const venues = [...new Set(up.map(venue).filter((x) => x && x.length < 60 && !/^\d/.test(x)))].slice(0, 3);
   A.where = () => tl.length === 1 && venues.length >= 2 ? `All ${n(N, "event", "events")} on this page are in ${mdEsc(tl[0][0])}, at places like ${mdAnd(venues.map(mdEsc))}. Each card has the address and a map link.` : `They are spread across ${mdAnd(tl.slice(0, 4).map(([t, k]) => `${mdEsc(t)} (${k})`))}${tl.length > 4 ? ` and ${tl.length - 4} more ${tl.length - 4 === 1 ? "town" : "towns"}` : ""}. Each card has the address and a map link.`;
   A.towns = () => (others.length ? `Besides ${C}, this page has events in ${mdAnd(others.slice(0, 6).map(([t, k]) => `${mdEsc(t)} (${k})`))}${others.length > 6 ? ` and ${others.length - 6} more` : ""}, each a short drive for a family outing.` : null);
@@ -10449,10 +10514,9 @@ function mdFaqLocal(html, today) {
   let out = html;
   const ldQ = [];
   const ldSet = (q, txt) => ldQ.push([q, txt]);
-  const ldApply = (q, txt) => {
+  const ldOne = (j, q, txt) => {
     const nameJ = JSON.stringify(mdText(q)).slice(1, -1);
-    out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => {
-      if (!j.includes('"FAQPage"')) return m;
+    {
       let jj = j;
       for (const nm2 of new Set([nameJ, JSON.stringify(q).slice(1, -1)])) {
         const at = jj.indexOf(`"name":"${nm2}"`); if (at < 0) continue;
@@ -10464,8 +10528,8 @@ function mdFaqLocal(html, today) {
         else jj = jj.slice(0, te + 8) + JSON.stringify(txt).slice(1, -1) + jj.slice(i);
         break;
       }
-      return a + jj + b;
-    });
+      return jj;
+    }
   };
   const seen = {}; let q0 = "";
   out = out.replace(/<details><summary>([^<]{5,200})<\/summary>\s*<p>([\s\S]{0,3000}?)<\/p>\s*<\/details>/g, (m, q, old) => {
@@ -10510,7 +10574,13 @@ function mdFaqLocal(html, today) {
     ldSet(q, mdText(a.replace(/<[^>]+>/g, "")));
     return `<details><summary>${q}</summary><p>${a}</p></details>`;
   });
-  for (const [q, t] of ldQ) ldApply(q, t);
+  // Dec 14 2026 (build CPU): every answer goes into the FAQ data in one pass over the page's data blocks, in the same
+  // order as before (it was one whole-page pass per question)
+  if (ldQ.length) out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => {
+    let jj = j, hit = false;
+    for (const [q, t] of ldQ) { if (!jj.includes('"FAQPage"')) continue; hit = true; jj = ldOne(jj, q, t); }
+    return hit ? a + jj + b : m;
+  });
   out = out.replace(/(All )\d+( events on this page list dates)/g, (m, x, y) => x + N + y);
   return out === html ? null : out;
 }
@@ -10719,6 +10789,7 @@ var MD_CTA_JS = `<script id="rtt-cta-js">(function(){try{var cs=document.querySe
 function mdCardCta(html, today) {
   if (!html || html.includes('id="rtt-cta-css"')) return html;
   let out = "", last = 0, n = 0;
+  const pastAt = html.indexOf('id="town-past-events"');   // Dec 14 2026 (build CPU): once, not once per card
   for (const m of html.matchAll(CARD_RE)) {
     if (m.index < last) continue;
     const end = sectionEnd(html, m.index); if (end < 0) continue;
@@ -10727,7 +10798,7 @@ function mdCardCta(html, today) {
     const name = mdText(((card.match(/<a class="rtt-evp-h"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || (cal && cal.n) || "").replace(/<[^>]+>/g, "")).trim();
     const tag = mdText((card.match(/<p class="rtt-pe-ride__op"><span class="rtt-pe-tag[^"]*">([^<]+)<\/span>/) || [])[1] || "").trim();
     const free = /\bfree\b/.test((m[1].match(/data-xf-fl="([^"]*)"/) || [])[1] || "");
-    const pastAt = html.indexOf('id="town-past-events"'), isPast = pastAt > 0 && m.index > pastAt;
+    const isPast = pastAt > 0 && m.index > pastAt;
     const hit = (MD_FR ? MD_CTA_HEAD_FR : MD_DE ? MD_CTA_HEAD_DE : MD_NL ? MD_CTA_HEAD_NL : MD_IT ? MD_CTA_HEAD_IT : MD_ES ? MD_CTA_HEAD_ES : MD_PT ? MD_CTA_HEAD_PT : MD_CTA_HEAD).find((x) => x[0].test(name));
     const head = isPast ? F("See the photos and details", "Voir les photos et les détails", "Fotos und Details ansehen", "Foto’s en details bekijken", "Foto e dettagli", "Ver fotos y detalles", "Ver fotos e detalhes") : hit ? hit[1] : (MD_FR ? MD_CTA_TAG_FR : MD_DE ? MD_CTA_TAG_DE : MD_NL ? MD_CTA_TAG_NL : MD_IT ? MD_CTA_TAG_IT : MD_ES ? MD_CTA_TAG_ES : MD_PT ? MD_CTA_TAG_PT : MD_CTA_TAG)[tag] || F("See photos, times and directions", "Photos, horaires et accès", "Fotos, Zeiten und Anfahrt", "Foto’s, tijden en route", "Foto, orari e come arrivare", "Fotos, horarios y cómo llegar", "Fotos, horários e como chegar");
     const w = isPast ? null : mdCtaWhen(cal, today), sh = mdCtaShort(name);
@@ -10853,6 +10924,7 @@ function addMultiDates(html, today) {
   if (MD_DE) html = mdDeTypes(html);
   if (MD_NL) html = mdNlTypes(html);
   let out = "", last = 0, n = 0;
+  const pastAt = html.indexOf('id="town-past-events"');   // Dec 14 2026 (build CPU): once, not once per card
   for (const m of html.matchAll(CARD_RE)) {
     if (m.index < last) continue;
     const end = sectionEnd(html, m.index);
@@ -10862,7 +10934,7 @@ function addMultiDates(html, today) {
     if (attr && !card.includes("data-rtt-md")) {
       const sec = mdSection(mdCal(attr));
       const ul = card.indexOf('<ul class="rtt-xc"'), ue = ul < 0 ? -1 : card.indexOf("</ul>", ul);
-      const pastAt = html.indexOf('id="town-past-events"'), isPast = pastAt > 0 && m.index > pastAt;
+      const isPast = pastAt > 0 && m.index > pastAt;
       if (ue > 0) { card = card.slice(0, ue + 5) + "\n  " + (sec || "") + mdLive(isPast) + card.slice(ue + 5); if (sec) n++; }
       /* a long run whose When line only lists a few of its dates ("Wed October 28, Sat November 28 (10 am) and Tue December 1") says the whole run instead */
       const cal = mdCal(attr), rr = cal && (cal.d || []).filter((r) => r[3] && r[3] > r[0]).sort((a, b) => (b[3] > a[3] ? 1 : -1))[0];
@@ -11251,7 +11323,7 @@ async function healed0(request, path, kind, live, ctx, env, inSlot, tk) {
   // isolate, two weeks), and a refused request is healed from that copy instead of answering 404.
   const kv = kind === "city" && env && env.RTT_ASSETS, kvKey = `heal-src${path}`;
   if (origin.status === 200 && (origin.headers.get("content-type") || "").includes("text/html")) {
-    html = await origin.text();
+    html = await resText(origin);
     if (kv && html.includes('<main id="page"') && Date.now() - (HEAL_SRC_PUT.get(path) || 0) > 36e5) { HEAL_SRC_PUT.set(path, Date.now()); ctx.waitUntil(kv.put(kvKey, html, { expirationTtl: 1209600 }).catch(() => {})); }
   } else {
     let saved = null;
@@ -11581,9 +11653,9 @@ function dropHistoryLinks(html) {
 __name(dropHistoryLinks, "dropHistoryLinks");
 async function historyLinksOff(resp) {
   if (!resp || resp.status !== 200 || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
-  const t = await resp.text(), out = dropHistoryLinks(t), headers = new Headers(resp.headers);
+  const t = await resText(resp), out = dropHistoryLinks(t), headers = new Headers(resp.headers);
   if (out !== t) headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(historyLinksOff, "historyLinksOff");
 /* Dec 11 2026 (Matt, with a screenshot of "More family train guides from Rally" on /christmas-train-rides): the last card,
@@ -11596,9 +11668,9 @@ function trainHubCardHtml(html) {
 __name(trainHubCardHtml, "trainHubCardHtml");
 async function trainHubCard(resp, path) {
   if (!resp || resp.status !== 200 || String(path || "").replace(/\/$/, "") !== "/christmas-train-rides" || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
-  const t = await resp.text(), out = trainHubCardHtml(t), headers = new Headers(resp.headers);
+  const t = await resText(resp), out = trainHubCardHtml(t), headers = new Headers(resp.headers);
   if (out !== t) headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(trainHubCard, "trainHubCard");
 export { trainHubCardHtml, trainHubCard };
@@ -11611,9 +11683,9 @@ async function eveNoGoogle(resp, path) {
   if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
   headers.set("x-rtt-google", thin ? "held:thin" : "held:eve");   // the same header the event pages carry, so a curl shows why
   if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
-  const t = await resp.text(), out = googleNoindex(t);
+  const t = await resText(resp), out = googleNoindex(t);
   headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
@@ -11824,9 +11896,9 @@ function siteDiet(html, path) {
 async function trainDiet(request, res) {
   try {
     if (!res || !/text\/html/.test(res.headers.get("content-type") || "")) return res;
-    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = giftpopInject(popupInject(hnInject(ssInject(siteDietOnly(h, p), p), p), p), p);
+    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await resText(res), out = giftpopInject(popupInject(hnInject(ssInject(siteDietOnly(h, p), p), p), p), p);
     const hd = new Headers(res.headers); hd.delete("content-length");
-    return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
+    return textRes(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { console.log("train diet", e && e.message); return res; }
 }
 function minText(html) {
@@ -13011,7 +13083,7 @@ async function serveSitemap(path, request, ctx, env) {
     if (hit) return new Response(head ? null : hit.body, { headers: { ...headers, "x-rtt-sitemap": hit.headers.get("x-rtt-sitemap") || "fixed" } });
   } catch (e) {
   }
-  const text = await origin.text();
+  const text = await resText(origin);
   let xml = text, note = "as is";
   const idx = fixSitemapIndex(text, fix);
   if (idx) {
@@ -13121,7 +13193,7 @@ async function handle(request, ctx, env) {
     if (kind) {
       const h = await healed(request, hp, kind, live, ctx, env);
       if (h.resp) return forBrowser(h.resp);
-      const resp = new Response(h.html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-counts": h.status } });
+      const resp = textRes(h.html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-counts": h.status } });
       if (kind === "hub" && live.countSource) resp.headers.set("x-rtt-count-source", live.countSource);
       return entry ? tag(resp, entry) : resp;
     }
@@ -13134,7 +13206,7 @@ async function handle(request, ctx, env) {
     if (kind) {
       const origin = await fetch(request);
       if (origin.status === 200 && (origin.headers.get("content-type") || "").includes("text/html")) {
-        let html = await origin.text();
+        let html = await resText(origin);
         let out = null;
         let cardDb = null;
         if (kind === "city") { try { cardDb = await lookupCards(env, html); } catch (e) { cardDb = null; } }
@@ -13146,7 +13218,7 @@ async function handle(request, ctx, env) {
         headers.set("cache-control", "private, no-store");
         headers.set("x-rtt-counts", out ? "healed-private" : "clean-private");
         if (kind === "hub" && live.countSource) headers.set("x-rtt-count-source", live.countSource);
-        const resp = new Response(kind === "city" ? thinNoindex(out || html, live, hp) : (out || html), { status: 200, headers });
+        const resp = textRes(kind === "city" ? thinNoindex(out || html, live, hp) : (out || html), { status: 200, headers });
         const r = entry ? tag(resp, entry) : forBrowser(resp);
         r.headers.set("cache-control", "private, no-store");
         return r;
@@ -13166,13 +13238,13 @@ __name(handle, "handle");
 // sitemaps: a moved city page is listed at its new address only
 async function moveXml(resp) {
   if ((!MOVES.to.size && !EV_TO.size) || !resp || resp.status !== 200 || !/xml/.test(resp.headers.get("content-type") || "")) return resp;
-  let x = await resp.text();
+  let x = await resText(resp);
   x = evMoveLinks(rewriteMoves(x));
   // Dec 8 2026: an event page the Worker builds (extra-events.js) is listed right after its city guide
   for (const E of EXTRA_EVENTS.filter((x) => x.index)) { const g = SITE_ORIGIN + E.guide, u = SITE_ORIGIN + extraUrl(E); if (x.includes(`<loc>${g}</loc>`) && !x.includes(`<loc>${u}</loc>`)) x = x.replace(new RegExp(`(<url>\\s*<loc>${g.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}</loc>[\\s\\S]*?</url>)`), `$1\n<url><loc>${u}</loc><changefreq>weekly</changefreq><lastmod>${E.checked}</lastmod></url>`); }
   const seen = new Set();
   x = x.replace(/\s*<url>\s*<loc>([^<]*)<\/loc>[\s\S]*?<\/url>/g, (b, loc) => seen.has(loc) ? "" : (seen.add(loc), b));
-  const r = new Response(x, resp);
+  const r = textRes(x, resp);
   r.headers.delete("content-length");
   return r;
 }
@@ -13202,9 +13274,9 @@ async function keepFlagshipIndexable(resp, path) {
   const headers = new Headers(resp.headers);
   if (/noindex|none/i.test(xr)) headers.delete("x-robots-tag");
   if (!html) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
-  const t = await resp.text(), out = flagshipIndexable(t);
+  const t = await resText(resp), out = flagshipIndexable(t);
   if (out !== t) headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(keepFlagshipIndexable, "keepFlagshipIndexable");
 /* Dec 3 2026 (Matt): the December 1 verification deadline is gone. Organizers were told unverified listings would
@@ -13216,7 +13288,11 @@ var DEADLINE_FIX = [["'December 1 deadline.',' Any event that has not verified b
    names that contain the word (Magic of Lights, Six Flags Magic Mountain) are left alone. */
 var VOICE_PHRASE_FIX = [[/Clara(['\u2019])s magical journey/g, "Clara$1s journey"], [/festive surprises and a magical snowfall/g, "festive surprises and a snowfall"],
   [/a magical Nutcracker doll/g, "a Nutcracker doll that comes to life"], [/photos with Snowflakes and Mice and pop-up magic/g, "photos with Snowflakes and Mice and pop-up surprises"]];
+var NO_DEADLINE_LIST = null;
 function noDeadline(html) {
+  // Dec 14 2026 (build CPU): one pass over the page asks whether any of the 46 phrases is there (anyOf, src/onepass.js);
+  // a finished guide holds none of them, and 46 searches of the page were about 16 ms
+  if (!anyOf(NO_DEADLINE_LIST || (NO_DEADLINE_LIST = [...DEADLINE_FIX.map(([a]) => a), ...VOICE_PHRASE_FIX.map(([re]) => re)])).test(html)) return html;
   let o = html;
   for (const [a, b] of DEADLINE_FIX) if (o.includes(a)) o = o.split(a).join(b);
   for (const [re, to] of VOICE_PHRASE_FIX) o = o.replace(re, to);
@@ -13228,12 +13304,12 @@ __name(noDeadline, "noDeadline");
 var SOON_PATH = /^\/christmas-events\/[a-z0-9-]+\/?$/;
 async function deadlineFix(resp, path) {
   if (!resp || resp.status !== 200 || !resp.body || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
-  const t = await resp.text();
+  const t = await resText(resp);
   let out = noDeadline(t);
   if (path && SOON_PATH.test(path) && soonPage(out)) out = googleNoindex(out);
   const headers = new Headers(resp.headers);
   if (out !== t) headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(deadlineFix, "deadlineFix");
 /* Dec 10 2026 (Matt: "https://www.rallytakesthetrain.com/alabama-events should be no index but .../alabama-events/
@@ -13258,8 +13334,8 @@ async function hubNoindex(resp, path) {
   const headers = new Headers(resp.headers);
   headers.set("x-robots-tag", "noindex, follow"); headers.set("x-rtt-index", "hub");
   if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
-  const t = await resp.text(); headers.delete("content-length");
-  return new Response(hubNoindexHtml(t), { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resText(resp); headers.delete("content-length");
+  return textRes(hubNoindexHtml(t), { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(hubNoindex, "hubNoindex");
 function dropHubsFromSitemap(xml) {
@@ -13291,9 +13367,9 @@ function voicePage(path) { const p = normPath(path); return VOICE_PAGES.has(p) |
 __name(voicePage, "voicePage");
 async function voiceFix(resp, path) {
   if (!resp || resp.status !== 200 || !voicePage(path) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
-  const t = await resp.text(), out = voiceText(t), headers = new Headers(resp.headers);
+  const t = await resText(resp), out = voiceText(t), headers = new Headers(resp.headers);
   if (out !== t) headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(voiceFix, "voiceFix");
 export { voiceText, VOICE_PAGES, voicePage };
@@ -13314,9 +13390,9 @@ async function weekendNoGoogle(resp, path) {
   const xr = headers.get("x-robots-tag") || "";
   if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
   if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
-  const t = await resp.text(), out = googleNoindex(t);
+  const t = await resText(resp), out = googleNoindex(t);
   headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(weekendNoGoogle, "weekendNoGoogle");
 export { weekendNoGoogle as weekendNoGoogleForTest };
@@ -13337,9 +13413,9 @@ async function sectionNoGoogle(resp, path) {
   headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
   if (!headers.get("x-rtt-google") || /^index/.test(headers.get("x-rtt-google"))) headers.set("x-rtt-google", "held:section");
   if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
-  const t = await resp.text(), out = googleNoindex(t);
+  const t = await resText(resp), out = googleNoindex(t);
   headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(sectionNoGoogle, "sectionNoGoogle");
 export { sectionHeld, sectionNoGoogle };
@@ -13507,23 +13583,23 @@ async function eventNoGoogle(resp, path, env, ctx) {
      section is held out of Google until its city is rebuilt as a flagship guide (those live under /<state>-events/).
      Bing and every visitor keep the page as it is. */
   if (live && live.pages && live.pages[path.replace(/\/$/, "")]) {
-    const t0 = await resp.text(), h0 = new Headers(resp.headers), xr0 = h0.get("x-robots-tag") || "";
+    const t0 = await resText(resp), h0 = new Headers(resp.headers), xr0 = h0.get("x-robots-tag") || "";
     if (!/noindex|none/i.test(xr0)) h0.set("x-robots-tag", xr0 ? xr0 + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
     h0.set("x-rtt-google", "held:city"); h0.delete("content-length");
-    return new Response(googleNoindex(t0), { status: resp.status, statusText: resp.statusText, headers: h0 });
+    return textRes(googleNoindex(t0), { status: resp.status, statusText: resp.statusText, headers: h0 });
   }
-  const t = await resp.text();
+  const t = await resText(resp);
   /* Dec 9 2026 (Matt: "individual events are no index"): every event page is held out of Google, whatever links to it;
      the guides and weekend pages carry the events in search. (Was: Dec 3, event pages a flagship guide links to stayed.) */
   const why = evgIsEventPage(t) ? ((((t.match(/"endDate":\s*"(\d{4}-\d\d-\d\d)/) || [])[1] || "9999") < today) ? "ended" : "event") : (evg.flag ? evgReason(t, m[1], evg, today) : "");
   const headers = new Headers(resp.headers);
-  if (!why) { headers.set("x-rtt-google", "index"); return new Response(t, { status: resp.status, statusText: resp.statusText, headers }); }
+  if (!why) { headers.set("x-rtt-google", "index"); return textRes(t, { status: resp.status, statusText: resp.statusText, headers }); }
   const out = googleNoindex(t);
   const xr = headers.get("x-robots-tag") || "";
   if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
   headers.set("x-rtt-google", "held:" + why);
   headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(eventNoGoogle, "eventNoGoogle");
 /* Dec 3 2026 (Matt: "make sure past events are moving to past system wide automatically"): the cards already move to
@@ -13568,10 +13644,10 @@ function planPast(html, today) {
 __name(planPast, "planPast");
 async function flagshipPlanPast(resp, path) {
   if (!resp || resp.status !== 200 || !EXT_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
-  const t = await resp.text(), out = planPast(t, refToday());
+  const t = await resText(resp), out = planPast(t, refToday());
   const headers = new Headers(resp.headers);
   if (out !== t) headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(flagshipPlanPast, "flagshipPlanPast");
 // "Book ahead" FareHarbor picks on the flagship guides (src/bookahead.js)
@@ -13579,11 +13655,11 @@ async function flagshipBookAhead(resp, path, env) {
   if (!resp || resp.status !== 200 || !EXT_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
   let src = null;
   try { src = await baGuideCached(env, normPath(path)); } catch (e) { src = null; }
-  const t = await resp.text(); let out = bookAhead(t, normPath(path), refToday(), src);
+  const t = await resText(resp); let out = bookAhead(t, normPath(path), refToday(), src);
   if (out === t) { try { out = guideViatorFallback(t, normPath(path)); } catch (e) { console.log("viator fallback", e && e.message); } }
   const headers = new Headers(resp.headers);
   if (out !== t) { headers.delete("content-length"); headers.set("x-rtt-book", "1"); }
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(flagshipBookAhead, "flagshipBookAhead");
 // Dec 9 2026 (Matt): a region guide (wk-cities footer setting) ends with hotels, things to book and the state's links,
@@ -13604,9 +13680,9 @@ async function regionFooter(resp, path, ctx) {
   const p = normPath(path);
   if (!resp || resp.status !== 200 || !rfCity(p) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
   let G = null; try { G = await getGlobe(ctx); } catch (e) { G = null; }
-  const t = await resp.text(), out = regionFooterHtml(t, p, G);
+  const t = await resText(resp), out = regionFooterHtml(t, p, G);
   const headers = new Headers(resp.headers); if (out !== t) headers.delete("content-length");
-  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+  return textRes(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(regionFooter, "regionFooter");
 // Dec 9 2026 (Matt): a US guide with no "Book ahead" picks gets Viator's search widget for its city in the same slot
@@ -13765,7 +13841,7 @@ var index_default = {
     try { out = await trainHubCard(out, new URL(request.url).pathname); } catch (e) { }   // Dec 11 2026: Europe card on the train rides hub
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
     // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
-    try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = new Response(t2, { status: out.status, headers: h }); } } catch (e) { }
+    try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = textRes(t2, { status: out.status, headers: h }); } } catch (e) { }
     try { const np = new URL(request.url).pathname; if (request.method !== "GET" || MD_BYPASS.test(np) || /\.[a-z0-9]{1,5}$/i.test(np)) return out; return noBotAnalytics(out); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
@@ -13902,18 +13978,18 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // error pages (404 and the like): the same top bar, and no Cyber Week script, as every other page
           if (res.status !== 200) {
             if (res.status < 400) return res;
-            const eh = await res.text();
+            const eh = await resText(res);
             let eo = eh;
             try { eo = mdCyberOff(mdTopBar(eh)); } catch (e) { eo = eh; }
             // Dec 9 2026: no $1 ad-free tip beside Google ads on error pages either (noAdTips)
             try { eo = noAdTips(eo); } catch (e) { }
             // Dec 7 2026: dead ends lead to search: the broken address as a search, the header search and layout (src/notfound.js)
             if (res.status === 404) { try { const np = new URL(req.url).pathname; eo = bellInject(hnInject(ssInject(nfInject(eo, np), np), np), np); } catch (e) { console.log("404 search", e && e.message); } }
-            const er = new Response(eo, res);
+            const er = textRes(eo, res);
             er.headers.delete("content-length");
             return er;
           }
-          const html = await res.text();
+          const html = await resText(res);
           // Dec 13 2026: the header's padded layout data, for pages that reached here without originFetch (slimStyles)
           let out = mdRobots(slimStyles(html));
           // Dec 4 2026: church pages built from the database (src/church-edge.js), only for churches flagged design='edge1' (or ?rtt-edge=1 to preview)
@@ -14026,7 +14102,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             try { const ml = await hubMapLand(out, env.RTT_ASSETS, extStore, extHash); out = ml.html; } catch (e) { console.log("map land", e && e.message); }
             try { const x = await externalize(out, env.RTT_ASSETS, { css: false }); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/0"; } catch (e) { console.log("hub externalize", e && e.message); }
           }
-          const r = new Response(out, res);
+          const r = textRes(out, res);
           r.headers.delete("content-length");
           if (typeof hubData === "number") r.headers.set("x-rtt-hub-data", String(hubData));
           if (typeof extMoved === "string") r.headers.set("x-rtt-ext", extMoved);
@@ -14048,10 +14124,10 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
           const p = normPath(new URL(req.url).pathname);
           if (!p.startsWith("/christmas-events/")) return res;
-          const html = await res.text();
+          const html = await resText(res);
           let out = null;
           try { const ix = await getIndex(c); const en = ix && ix.byPath.get(p); out = goLayer(html, en ? en.lang : ""); } catch (e) { out = null; }
-          const r = new Response(out || html, res);
+          const r = textRes(out || html, res);
           r.headers.delete("content-length");
           r.headers.set("x-rtt-go", out ? "on" : "off");
           return r;
@@ -14063,9 +14139,9 @@ return await discover(request, await goLive(request, await slimLive(request, awa
         try {
           if (new URL(req.url).pathname.replace(/\/+$/, "") !== "/christmas-live-around-the-world") return res;
           if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
-          const html = await res.text();
+          const html = await resText(res);
           const out = html.replace(/(data-current-styles=")([^"]*)"/g, (m, a, v) => a + v.replace(/\n[ \t]*/g, "") + '"');
-          const r = new Response(out, res);
+          const r = textRes(out, res);
           r.headers.delete("content-length");
           r.headers.set("x-rtt-slim", String(html.length - out.length));
           return r;
