@@ -69,6 +69,11 @@ Every link carries `tag=rallytakesthe-20`, opens in a new tab, and is `rel="spon
   while the visitor is typing in a field, and while the browser tab is in the background.
 - Never a third time by itself; the corner tab is there instead. A click through to Amazon ends it for that browser.
 - Never on cart, checkout, account, shop or ad-free pages, in kids mode, or on pages in other languages.
+- Never on the Christmas train pages (Matt, Dec 13: "dont show pop up on christmas trains pages"): `/christmas-train-rides`
+  and everything under it (rides, states, metros, weekend pages), `/blog/christmas-train-ride-*`,
+  `/christmas-trains-europe` and `/santa-trains-uk` and their pages. No card and no corner tab there; the tab returns on
+  the next page that is not a train page. `GIFTPOP_TRAINS` in `worker/src/giftpop/index.js` (the same test is in
+  `giftpop.js`). Train museum guides keep it.
 - It retires itself on Dec 26 2026 (`showEnds`).
 
 ## Where things are

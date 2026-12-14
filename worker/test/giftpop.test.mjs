@@ -28,6 +28,12 @@ const TAG = "tag=rallytakesthe-20";
   assert.equal(giftpopInject(a, "/our-story"), a, "once");
   for (const p of ["/cart", "/checkout", "/account/login", "/shop/p/x", "/ad-free", "/config/pages"]) assert.equal(giftpopInject(page, p), page, "not on " + p);
   assert.ok(siteDiet(page, "/christmas-events/denver-co").includes('id="rtt-giftpop0"'), "every page gets it through siteDiet");
+  // not on the Christmas train pages
+  for (const p of ["/christmas-train-rides", "/christmas-train-rides/", "/christmas-train-rides/california", "/christmas-train-rides/california/napa-valley-wine-train-santa-train", "/blog/christmas-train-ride-ohio", "/christmas-trains-europe", "/christmas-trains-europe/germany", "/santa-trains-uk", "/santa-trains-uk/england"]) {
+    assert.equal(giftpopInject(page, p), page, "no loader on " + p);
+    assert.ok(!siteDiet(page, p).includes('id="rtt-giftpop0"'), "nor through siteDiet: " + p);
+  }
+  for (const p of ["/train-museums", "/christmas-events/trainsville-tx", "/dogs-on-trains", "/blog/christmas-lights-ohio"]) assert.ok(giftpopInject(page, p).includes(GIFTPOP_LOADER), "still on " + p);
   const r = giftpopAsset(GIFTPOP_JS_PATH, "GET");
   assert.equal(await r.text(), GIFTPOP_JS);
   assert.match(r.headers.get("cache-control"), /immutable/);
@@ -160,6 +166,9 @@ function browser(path, opt = {}) {
   await quiet("/", { ls: { "rgp-closes": "3" } }, "closed three times");
   await quiet("/", { ls: { "rgp-clicked": "1" } }, "already clicked through");
   await quiet("/cart", {}, "cart");
+  await quiet("/christmas-train-rides", {}, "train finder");
+  await quiet("/christmas-train-rides/colorado/georgetown-loop-santa", { ss: { "rgp-tab": "1", "rgp-shows": "1" } }, "a ride page, even with the tab tucked away earlier");
+  await quiet("/blog/christmas-train-ride-texas", {}, "old state post");
   await quiet("/ad-free", {}, "ad-free");
   await quiet("/weihnachtszuege", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }, "other languages");
   await quiet("/x?lang=fr", {}, "?lang=fr");

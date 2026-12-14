@@ -40,6 +40,8 @@
   };
   var now = Date.now(), path = location.pathname.replace(/\/+$/, '') || '/';
   if (/^\/(cart|checkout|commerce|account|config|s|shop|ad-free)(\/|$)/.test(path) || now > Date.parse(CFG.showEnds)) return;
+  // not on the Christmas train pages (Matt, Dec 13 2026): the same test as GIFTPOP_TRAINS in index.js
+  if (/^\/(christmas-train-rides|christmas-trains-europe|santa-trains[a-z-]*)(\/|$)|^\/blog\/christmas-train-ride/.test(path)) return;
   function lang() {
     var q = (location.search.match(/[?&]lang=([a-z-]+)/i) || [])[1]; if (q) return q;
     var t = D.querySelector('#page div[lang], main div[lang], article div[lang], section[lang], [data-ke-lang]');
