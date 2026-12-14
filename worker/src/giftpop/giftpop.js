@@ -27,10 +27,13 @@
     // seconds after this script starts, so it does not open the instant a slow page finishes.
     // (Dec 13, Matt: "it didn't show for me": it was 15 seconds after the script arrived and 15% of the page, and on
     // the long guides that is thousands of pixels, so it came 16 to 19 seconds in.)
-    firstSeconds: 7, firstScrollPx: 300, firstScroll: 0.15, firstMax: 10, firstMin: 3,
+    // Dec 14 2026 (Matt: "the pop up is happening too fast. i just closed it myself. make it a little softer"): it was 7
+    // seconds if scrolled and 10 regardless. Now 20 seconds if they have read a way down (600px, or 30% of a short page)
+    // and 30 seconds regardless, and never in the first 5 seconds after this script starts.
+    firstSeconds: 20, firstScrollPx: 600, firstScroll: 0.3, firstMax: 30, firstMin: 5,
     // second time, once they are engaged: on a later page of the visit (after 10 seconds there), or on the same page
     // 45 seconds after tucking it away and half way down, or (computers) when the mouse leaves for the tabs
-    againPageSeconds: 10, againSeconds: 45, againScroll: 0.5,
+    againPageSeconds: 20, againSeconds: 90, againScroll: 0.5, exitSeconds: 20,
     afterOtherSeconds: 8,                          // something else was just open (the bell's card, an email gate): give them this long before ours
     tabSeconds: 3,                                 // the corner tab ("Get the book") comes up this long after the page is ready
     titleSeconds: 2.2,                             // how long the book rests on its title page before turning it by itself
@@ -83,9 +86,9 @@
 
   var CSS = '#rgp,#rgp-m{--paper:#fffaf1;--ink:#24301f;--soft:#5f574e;--line:#e6dccd;--red:#c8102e;--red2:#a50d26;--green:#1f3b2d;--gold:#c9a35a;--sand:#f5ecdc;font-family:inherit;-webkit-font-smoothing:antialiased}'
     + '#rgp *,#rgp-m,#rgp-m *{box-sizing:border-box}'
-    + '#rgp{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-end;justify-content:center;background:rgba(18,26,20,0);transition:background .35s}'
-    + '#rgp.on{display:flex}#rgp.in{background:rgba(18,26,20,.55)}'
-    + '#rgp .rgp-c{position:relative;width:100%;max-height:calc(100% - 20px);max-height:calc(100dvh - 20px - var(--sit,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:96px;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 44px -10px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}'
+    + '#rgp{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-end;justify-content:center;background:rgba(18,26,20,0);transition:background .6s ease}'
+    + '#rgp.on{display:flex}#rgp.in{background:rgba(18,26,20,.42)}'
+    + '#rgp .rgp-c{position:relative;width:100%;max-height:calc(100% - 20px);max-height:calc(100dvh - 20px - var(--sit,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:96px;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 44px -10px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .7s cubic-bezier(.22,.8,.26,1);padding-bottom:env(safe-area-inset-bottom,0px)}'
     + '#rgp.in .rgp-c{transform:none}#rgp .rgp-c:focus{outline:none}'
     // the urgency bar
     + '#rgp .rgp-u{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 9px;margin:0;padding:9px 52px 9px 52px;background:var(--red);color:#fff;font-size:13.5px;line-height:1.3;text-align:center}'
@@ -172,7 +175,7 @@
     + '#rgp .rgp-mini .rgp-st{margin:4px 0 0;color:var(--soft);font-size:12px}#rgp .rgp-mini .rgp-st svg{fill:var(--gold)}'
     + '#rgp .rgp-mb{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:8px}#rgp .rgp-mb .rgp-go{min-height:48px;padding:6px 10px}#rgp .rgp-mb .rgp-go b{font-size:16px}'
     + '#rgp .rgp-ex{min-height:48px;margin:0;padding:6px 10px;border:1.5px solid var(--green);border-radius:14px;background:#fff;color:var(--green);font:inherit;font-size:15px;font-weight:800;cursor:pointer}#rgp .rgp-ex:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
-    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp .rgp-rvw{margin-left:-26px;margin-right:-26px}#rgp .rgp-rvs{padding-left:26px;padding-right:26px;scroll-padding:0 26px}#rgp-m{right:20px;bottom:20px;max-width:calc(100% - 40px);min-height:0}#rgp .rgp-lk{padding:16px 26px 0}}'
+    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(14px) scale(.98);opacity:0;transition:transform .6s cubic-bezier(.22,.8,.26,1),opacity .5s ease}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp .rgp-rvw{margin-left:-26px;margin-right:-26px}#rgp .rgp-rvs{padding-left:26px;padding-right:26px;scroll-padding:0 26px}#rgp-m{right:20px;bottom:20px;max-width:calc(100% - 40px);min-height:0}#rgp .rgp-lk{padding:16px 26px 0}}'
     + '@media (min-width:720px) and (max-width:919px){#rgp .rgp-c{width:600px}#rgp .rgp-book{max-width:400px}#rgp.sm .rgp-c{width:440px}}'
     + '@media (min-width:920px) and (min-height:521px){#rgp .rgp-c{width:min(960px,calc(100vw - 48px));height:min(600px,calc(100vh - 48px));max-height:none;overflow:hidden;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);grid-template-rows:auto auto minmax(0,1fr)}#rgp .rgp-u{grid-column:1/-1;grid-row:1}#rgp .rgp-lk{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;justify-content:center;padding:18px 26px;background:var(--sand);border-right:1px solid var(--line);min-height:0}#rgp .rgp-book{max-width:min(360px,calc(100vh - 290px))}#rgp .rgp-bc{margin-top:10px}#rgp .rgp-hd{grid-column:2;grid-row:2;padding:16px 56px 16px 24px}#rgp .rgp-hd .rgp-cv{display:none}#rgp .rgp-h{font-size:27px}#rgp .rgp-b{grid-column:2;grid-row:3;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:96px;padding:14px 24px 12px}#rgp .rgp-cta{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}#rgp .rgp-rvw{margin-left:-24px;margin-right:-24px}#rgp .rgp-rvs{padding-left:24px;padding-right:24px;scroll-padding:0 24px}#rgp .rgp-who li{padding:5px 10px;font-size:12.5px}#rgp .rgp-p{font-size:14px}}'
     + '@media (max-width:919px),(max-height:520px){#rgp .rgp-c{text-align:center;--gx:18px}#rgp .rgp-b{display:contents}#rgp .rgp-sy{margin:14px var(--gx) 0}#rgp .rgp-who{margin:12px var(--gx) 0}#rgp .rgp-rvw{margin:12px 0 0}#rgp .rgp-rvs{padding:2px var(--gx) 8px;scroll-padding:0 var(--gx)}#rgp .rgp-cta{margin:10px 0 0;padding-left:var(--gx);padding-right:var(--gx)}#rgp .rgp-two{margin:0 var(--gx)}#rgp .rgp-f{margin:0 var(--gx) 12px}}'
@@ -640,7 +643,7 @@
     if (force) setTimeout(function () { show('forced'); }, 800);
     // computers: the mouse heads for the tabs after they have seen it once
     if (!phone()) D.addEventListener('mouseout', function (e) {
-      if (e.relatedTarget || e.clientY > 4 || done || open || shows !== 1 || !tabAt || Date.now() - tabAt < 5000 || busy() || (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000)) return;
+      if (e.relatedTarget || e.clientY > 4 || done || open || shows !== 1 || !tabAt || Date.now() - tabAt < CFG.exitSeconds * 1000 || busy() || (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000)) return;
       show('exit_intent');
     });
   }
