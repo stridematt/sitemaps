@@ -1315,19 +1315,19 @@
   "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor calendar.",
   "tickets": "On sale: every remaining day, December 18 to December 23, had seats on the booking calendar (checked December 14, 2026)",
-  "price": "Coach $38.95 adults (13 and up) and $34.95 children 2 to 12 through December 13, $40.95 and $36.95 from December 18; under 2 free",
-  "price_low": 34.95,
+  "price": "Coach $40.95 adults (13 and up) and $36.95 children 2 to 12 from December 18 (it was $38.95 and $34.95 through December 13); under 2 free",
+  "price_low": 36.95,
   "price_high": 40.95,
   "tiers": [
    [
     "Coach, child (2-12)",
-    34.95,
-    "$36.95 from December 18"
+    36.95,
+    "$34.95 through December 13"
    ],
    [
     "Coach, adult (13+)",
-    38.95,
-    "$40.95 from December 18"
+    40.95,
+    "$38.95 through December 13"
    ]
   ],
   "sold_dates": [],
