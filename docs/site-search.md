@@ -99,6 +99,19 @@ Matt's brief (Dec 3): "improve the user experience of search". `hubsearch.js` pa
 Featured partner row (rally-offers) when a family searches a town, ZIP or "near me". The hub lists every flagship guide
 at its moved address (`hubFlagshipData`).
 
+**Speed: the finder's address never waits for a build (Dec 14 2026).** Workers Logs showed
+`GET /christmas-events-for-kids?q=Spring` with 1.56 s of CPU and 24.8 s of wall time (the visitor gave up; it came from
+the site search on an event page). Every hub address with a query skipped the shared finished page (`sharedPage`), so
+every "See all results", experience link (`?q=`) and number link (`?f=1`, `?w=wk`) paid for a full hub build: 2.2 to
+6.4 s measured live from the workspace, far longer while the same copy of the Worker built other pages. The HTML is the
+same with or without them (checked live, byte for byte apart from Cloudflare's own font and beacon lines); only the
+page's script reads them. `HUB_CLIENT_PARAMS` (`index.js`, beside `SHARED_MORE`) lists them (`q`, `k`, `w`, `f`) and
+`sharedPageRequest` drops them for the hub like tracking tags, so those visits get the shared copy (0.4 to 0.7 s, like a
+plain visit). Any other query (`?x=123`) still builds fresh, which is how to force a build when testing. Also in
+`sharedPage`: visitors who arrive while a page with no copy anywhere is being built wait for that one build
+(`PAGE_MISS_RUN`, header `x-rtt-page: miss-shared`) instead of each starting their own. A new finder parameter goes in
+`HUB_CLIENT_PARAMS` only if the server never reads it. Test: `worker/test/hubwait.test.mjs`.
+
 ## 3. Train finder (Christmas train pages)
 
 **The hub's search sheet (Dec 9 2026, `worker/src/trainsheet.js`).** Matt: "optimize the search on

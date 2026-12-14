@@ -97,6 +97,7 @@ jobs:
           node test/hubnet.test.mjs || rc=1
           node test/hubads.test.mjs || rc=1
           node test/hubperf.test.mjs || rc=1
+          node test/hubwait.test.mjs || rc=1   # Dec 14 2026: the hub's ?q= visits use the shared page; concurrent misses share one build
           node test/viatorbanner.test.mjs || rc=1
           node test/livelink.test.mjs || rc=1
           node test/giftperf.test.mjs || rc=1
