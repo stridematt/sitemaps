@@ -26,10 +26,14 @@ export const GIFTPOP_JS_PATH = GIFTPOP_JS_PREFIX + fnv(GIFTPOP_JS) + ".js";
 // data-rtt-inline: the Worker's externalize step leaves it alone. defer: it never holds up the page.
 export const GIFTPOP_LOADER = `<script id="rtt-giftpop0" src="${GIFTPOP_JS_PATH}" defer data-rtt-inline></script>`;
 const SKIP = /^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt|shop|ad-free)(\/|$)/;
+// Dec 13 2026 (Matt: "dont show pop up on christmas trains pages"): the train finder, every ride, state and metro page
+// under it, the old state posts, and the Europe and UK train hubs. Not the card, and not the corner tab. The same test
+// is in giftpop.js for pages cached with the loader. Train museum guides are not train ride pages and keep it.
+export const GIFTPOP_TRAINS = /^\/(christmas-train-rides|christmas-trains-europe|santa-trains[a-z-]*)(\/|$)|^\/blog\/christmas-train-ride/;
 export function giftpopInject(html, path) {
   if (!GIFTPOP_ON || !html || html.includes('id="rtt-giftpop0"')) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
-  if (SKIP.test(p)) return html;
+  if (SKIP.test(p) || GIFTPOP_TRAINS.test(p)) return html;
   const h = html.indexOf("</head>");
   return h < 0 ? html : html.slice(0, h) + GIFTPOP_LOADER + html.slice(h);
 }
