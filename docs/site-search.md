@@ -33,7 +33,9 @@ put a link to /best-christmas-gifts-for-kids". Above the first result of every l
 need a gift? Our picks for kids", "The best Christmas gifts for ages 1 to 10", with a red "11 days left" tag counted
 from the visitor's own date. It shows only before December 25, not on a gift search (those already lead with the
 gifts row) and not on a Christmas Eve service search. Enter still opens the first guide or event. Clicks arrive as
-`site_search_select` with type `gift_promo` and in `search_picks`.
+`site_search_select` with type `gift_promo` and in `search_picks`, and (since Dec 14, Matt: "make the selection of this
+button a key event in GA") as **`search_gift_click`**, a GA4 key event: `placement` `banner` (this card) or
+`gift_search` (the gifts row on a gift search), `search_term`, `days_left`, `link_url`.
 
 **Typing line (Dec 14 2026).** Matt: "animated text auto type words until they click? Ready for some christmas
 magic? one letter at a time so it draws their attention. then when they click in have that disappear and make the
