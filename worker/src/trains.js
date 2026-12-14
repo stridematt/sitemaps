@@ -5196,7 +5196,12 @@ a.rtt-cp__go{overflow:hidden}.rtt-cp__shine{position:absolute;top:0;bottom:0;lef
 .rtt-cp__f{position:relative;margin:12px 0 0!important;font:500 12px/1.45 "Nunito",sans-serif;color:rgba(251,245,234,.65)}
 .rtt-cp .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 html.rtt-cp-on{overflow:hidden}
-@media (max-width:480px){.rtt-cp__box{padding:28px 16px 20px}.rtt-cp__tiles{gap:6px}.rtt-cp__tile{padding:11px 4px}.rtt-cp__tile b{font-size:17px}}@media (max-width:360px){.rtt-cp__tile b{font-size:15px}.rtt-cp__h{font-size:21px!important}}
+.rtt-cp{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.rtt-cp__box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rtt-cp__tile{overflow-wrap:anywhere}.rtt-cp__x,a.rtt-cp__go{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:480px){.rtt-cp__box{padding:26px 14px 18px}.rtt-cp__tiles{gap:6px}.rtt-cp__tile{padding:10px 3px}.rtt-cp__tile b{font-size:17px}.rtt-cp__eb{margin:0 40px 8px!important}a.rtt-cp__go{font-size:16.5px}}
+@media (max-width:360px){.rtt-cp__tile b{font-size:14px;white-space:normal}.rtt-cp__tile small{font-size:11px}.rtt-cp__h{font-size:20px!important}.rtt-cp__tease{font-size:13px}.rtt-cp__urg{font-size:13px;padding:5px 12px}a.rtt-cp__go{font-size:15.5px;padding:0 14px;min-height:54px}}
+@media (max-height:520px){.rtt-cp__box{padding:16px 18px 14px;max-width:560px}.rtt-cp__eb{margin-bottom:4px!important}.rtt-cp__h{font-size:20px!important;margin-bottom:10px!important}.rtt-cp__ok{width:26px;height:26px;font-size:15px}.rtt-cp__tile{padding:8px 4px}.rtt-cp__tiles,.rtt-cp__urg{margin-bottom:8px!important}.rtt-cp__tease{margin-bottom:8px!important}a.rtt-cp__go{min-height:50px}.rtt-cp__f{margin-top:8px!important;font-size:11.5px}.rtt-cp__track{height:36px;margin-bottom:8px}.rtt-cp__steps li{margin-bottom:4px!important}}
 @media (prefers-reduced-motion:no-preference){.rtt-cp:not([hidden]) .rtt-cp__box{animation:rtt-cp-in .35s cubic-bezier(.2,1.2,.4,1)}@keyframes rtt-cp-in{from{transform:translateY(24px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 .rtt-cp__snow{animation:rtt-cp-sn 9s linear infinite}@keyframes rtt-cp-sn{to{transform:translateY(180px)}}
 .rtt-cp__tr{animation:rtt-cp-bob .35s ease-in-out infinite alternate}@keyframes rtt-cp-bob{to{margin-bottom:2px}}
