@@ -33,8 +33,9 @@ then show it a second time once they are engaged on the site."
 - **The Reedsy review** quote (the one the homepage uses), Kathryn Bettendorf, Reedsy Discovery.
 - **Order today on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`), pinned to the bottom of the card on small
   screens so it is always in view.
-- **Get it on Kindle**, "See inside for free" (`amazon.com/dp/B0HN8Z34LP`; Amazon's free sample) and **Gift Kindle
-  Unlimited** (`amazon.com/gp/kindle/ku/gift_landing`).
+- **Read it free on Kindle**, "Included with Kindle Unlimited" (`amazon.com/dp/B0HN8Z34LP`; Matt, Dec 13: the book is
+  in Kindle Unlimited, so members read it free) and **Gift Kindle Unlimited** for people who are not members
+  (`amazon.com/gp/kindle/ku/gift_landing`, the link Matt gave; the affiliate tag is on it).
 - "Not now", "Amazon shows your delivery date at checkout", and Amazon's required Associates line.
 
 **The corner tab.** Closing the card (X, "Not now", Escape, a tap outside, or a pull down on phones) is not a "no": the
@@ -82,9 +83,52 @@ Every link carries `tag=rallytakesthe-20`, opens in a new tab, and is `rel="spon
 - Off: `GIFTPOP_ON = false` in `worker/src/giftpop/index.js`. Pages stop loading the script, and pages cached with it
   get an empty file.
 
-## Open questions for Matt
+## QA, Dec 13 2026 (accessibility and phones)
 
-- "See the book for free on Kindle" is worded as "See inside for free" (the free sample every Kindle page has). If the
-  book is enrolled in Kindle Unlimited, the line can say "Read it free with Kindle Unlimited" instead.
-- Merge the pop-up off PR (#1188) first or together with this one, so the email bar and this card never show on the
-  same page.
+Checked on the build with the page preview, at 390, 320 and 1280 pixels wide and a phone on its side (844 by 390).
+
+| Check | Result |
+|---|---|
+| axe-core, WCAG 2.0, 2.1 and 2.2 A and AA rules plus best practices, card open and tucked into the corner tab | 0 violations at every size |
+| Keyboard | Tab walks close, pages, arrows, the three Amazon links, Not now, and stays inside the card; every stop has a visible focus ring; Escape tucks it away and puts focus on the corner tab; Enter on the tab reopens it |
+| Screen readers | a labelled dialog; the page behind is inert; every book page has alt text with the words on the page; links say they open Amazon in a new tab; stars are "5 out of 5 stars" |
+| Colour contrast | all text passes AA (white on the red and green, red and grey on the cream) |
+| Reflow | nothing runs off the side at 320 pixels |
+| Motion | the nudge and transitions are off for people who ask for reduced motion |
+
+Fixed in this pass:
+- tap targets under 44 pixels ("Not now", the page arrows, the corner tab's X) are now 44;
+- the pulsing dot in the countdown bar pulsed forever; it stops after three pulses (WCAG 2.2.2: nothing moves by
+  itself for more than five seconds);
+- small print and button captions raised from 11 and 11.5 to 12 pixels;
+- the pinned order button clears the iPhone home bar, and the card scrolls so the button never covers the item the
+  keyboard is on (WCAG 2.4.11);
+- card height follows the phone's real visible height (`dvh`), so the browser's address bar never hides the button;
+- buttons give a small press response, and double-tap zoom is off on them.
+
+Not checked: a real phone with VoiceOver or TalkBack, and the pull-down gesture.
+
+Open design question: on phones the first showing covers most of the screen 8 to 15 seconds after landing. Google's
+guidance treats pop-ups that cover the main content on a phone as intrusive for visitors arriving from search. If that
+matters more than the extra sales, show only the corner tab first on phones and keep the full card for a tap and for
+the second showing.
+
+## With the Christmas Live bell on phones (QA, Dec 13 2026)
+
+Tested with the real bell script (`worker/src/bell/`) and this pop-up on one page, at 390 and 320 pixels wide.
+
+What the bell does on a phone: it sits bottom left; on a first visit (once every 12 hours) it opens a slim strip
+across the bottom about 2 seconds in ("Live: new videos every day", Watch), which stays until closed; a press on the
+bell opens its full card.
+
+| Moment | Before | Now |
+|---|---|---|
+| The bell's strip is open when the gift card is due | the gift card waited for it, and the strip never closes by itself, so on most first visits the gift card never showed | the gift card opens over the strip at its usual time (8 to 15 seconds) |
+| The bell's full card is open | the gift card could open on top of it | the gift card waits, then gives the visitor 8 seconds after it is closed (`afterOtherSeconds`; the same pause after an email gate or typing) |
+| The gift card is open, or was just tucked away | the bell could ring and open a follow-up card the moment ours closed | the bell holds its own cards while ours is open and for 30 seconds after (`bellHoldSeconds`, through the bell's own `data-rtl-hold` check) |
+| Corner tab and the bell's strip | the tab sat behind or on the strip | the tab rests just above the strip, and drops back to the corner when the strip is closed |
+| Corner tab and the bell, same row | on a 320 pixel phone the tab touched the bell | the tab always leaves the bell its corner (at least 10 pixels apart), with smaller text on the narrowest phones so nothing is cut off |
+| Corner tab and the bell's full card or label | the tab floated on top of the bell's card | the bell's card and label are on top (the tab's layer is just under the bell's) |
+
+Not checked: the live site on a real phone, where an anchor ad or the plan bar can share the bottom edge too (the tab
+and the bell each move above those by themselves).
