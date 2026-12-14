@@ -147,6 +147,33 @@ rows and the gift list use a short **Get it**. The heart save button is now **+ 
 once saved); the heart stays only on the My gift list button. On phones the two buttons on cards and #1 tiles stack
 full width. GA events are unchanged.
 
+## Google Analytics on the hub and all 80 guides (Dec 14 2026)
+
+**Amazon clicks: one event, `affiliate_click`.** The site's page code sends it for every link straight to amazon.com
+(guide cards, cart buttons, book links). The widget's links go through `/go/` (our redirect), which that code counted
+as a page link (`guide_nav_click`), so finder results, Kelsey's #1 row and the gift list sent no `affiliate_click`.
+The widget now sends it for every `/go/` click, with the page code's parameters (`asin`, `item_name`, `section`,
+`link_text`, `page_age`, `guide_type`) plus `link_kind` (product, pick, search), and today's Amazon price as `price`,
+`value` and `currency` (USD) when known. Guide cards get today's price too: the widget writes it to the card's
+`data-price`, which the page code reads. One Amazon trip, one `affiliate_click`.
+Sections: `finder_results`, `finder_beyond`, `finder`, `hub_starter`, `my_list`, `shared_list` (widget), and the page
+code's own (`top_picks` and others) for guide cards.
+
+**Every gift event** now carries `page_type` (hub, age_guide), `guide_type`, and on guides `page_age` and
+`guide_category`. Events fired before gtag loads wait in `dataLayer` instead of being dropped.
+
+**Wizard funnel:** `gift_finder_view` (half the finder on screen, once) > `gift_wizard_start` (first tap) >
+`gift_wizard_step` > `gift_wizard_done` (`age`, `budget`, `interest`, `surface`) > `gift_search` (`via: wizard`,
+`results`) > `affiliate_click`. Photo clicks on result cards now count (`gift_click` `link: photo`); before, only
+the two buttons did.
+
+**Key events to mark in GA4** (Admin > Events): `affiliate_click` (every trip to Amazon), `gift_cart_click` (the whole
+list to the Amazon cart), `gift_wizard_done`, `gift_list_add`. Custom dimensions (event scope) so reports can split by
+them: `section`, `page_type`, `page_age`, `guide_category`, `asin`, `item_name`, `link_kind`, `surface`.
+
+Check: `python3 -I gifts/test/visual/guide_top.py` runs a whole visit and asserts the events and the
+`affiliate_click` parameters.
+
 ## Guides: centered on the hero, gift finder on top, phones (Dec 14 2026)
 
 Matt: center the guides on the header, optimize them for phones so they convert, and put the main gift shopping tool

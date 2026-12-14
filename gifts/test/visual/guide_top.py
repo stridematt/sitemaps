@@ -31,8 +31,10 @@ async def run(p, name, w, h, mob):
         u = r.request.url
         if r.request.resource_type == 'document': return await r.fulfill(status=200, content_type='text/html', body=html)
         if '/api/gifts/items' in u: return await r.fulfill(status=200, content_type='application/json', body=items(u))
+        if '/api/gifts/search' in u: return await r.fulfill(status=200, content_type='application/json', body=json.dumps({"results": [{"asin": "B0DDDDDDD1", "title": "Dino Dig Kit", "href": "/go/B0DDDDDDD1?src=search", "picked": True, "image": "https://m.media-amazon.com/x.png", "livePrice": "$24.99", "amount": 24.99, "inStock": True, "asOf": "2026-12-14T21:00:00Z"}]}))
         return await r.abort()
     await pg.route('**/*', route)
+    await pg.add_init_script("window.__ga=[];window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==='event')window.__ga.push([a[1],a[2]||{}])};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)e.preventDefault()})")
     await pg.goto('https://www.rallytakesthetrain.com/gift-guides/best-christmas-gifts-for-6-year-olds')
     before = await pg.evaluate("Math.round(document.getElementById('rgs-top').getBoundingClientRect().height)")
     await pg.screenshot(path=os.path.join(OUT, f'top_{name}_before.png'))
@@ -45,6 +47,18 @@ async def run(p, name, w, h, mob):
     # 3 taps: budget then interest, results appear
     await pg.click('#rgs .wb'); await pg.wait_for_timeout(150)
     step3 = await pg.evaluate("(document.querySelector('#rgs .wq')||{}).textContent")
+    # finish the wizard, click the result's Amazon button, add it to the list: the GA events a visit sends
+    await pg.click('#rgs .wb'); await pg.wait_for_timeout(500)
+    await pg.evaluate("var a=document.querySelector('#rgs .res a[href^=\"/go/\"]');if(a)a.click();var s=document.querySelector('#rgs .res [data-heart]');if(s)s.click()")
+    await pg.wait_for_timeout(200)
+    ev = await pg.evaluate("window.__ga.map(function(x){return x[0]})")
+    aff = await pg.evaluate("(window.__ga.filter(function(x){return x[0]==='affiliate_click'})[0]||[0,{}])[1]")
+    need = ['gift_finder_view', 'gift_wizard_start', 'gift_wizard_step', 'gift_wizard_done', 'gift_search', 'affiliate_click', 'gift_click', 'gift_list_add']
+    missing = [n for n in need if n not in ev]
+    assert not missing, ('GA events missing', missing, ev)
+    assert aff.get('asin') == 'B0DDDDDDD1' and aff.get('value') == 24.99 and aff.get('currency') == 'USD' and aff.get('page_type') == 'age_guide' and aff.get('page_age') == '6' and aff.get('section') == 'finder_results', aff
+    assert ev.count('affiliate_click') == 1, 'one affiliate_click per Amazon trip'
+    print(name, 'GA ok:', ' > '.join(n for n in ev if n in need))
     await b.close()
     print(name, 'slot', before, '->', m, '| step after budget:', step3, '| errors', errs[:2])
 async def main():

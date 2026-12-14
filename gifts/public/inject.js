@@ -103,7 +103,13 @@
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
   var FROM='';try{FROM=sessionStorage.getItem('rgs_from')||''}catch(e){}
-  function ga(n,p){try{if(window.gtag){if(FROM){p=p||{};p.entry=FROM}gtag('event',n,p)}}catch(e){}}
+  /* GA4 (Dec 14 2026): every gift event carries the page it came from (page_type, guide_type, page_age,
+     guide_category) so reports can split hub and guides. If gtag has not loaded yet the event waits in dataLayer,
+     which gtag reads when it starts, so early taps are not lost. */
+  function ga(n,p){try{p=p||{};if(FROM)p.entry=FROM;
+    p.page_type=isAge?'age_guide':'hub';p.guide_type=isAge?'gift_guide':'gift_hub';
+    if(isAge){p.page_age=String(AGE);p.guide_category=am[1].replace(/-for$/,'')}
+    if(window.gtag)gtag('event',n,p);else{window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments)})('event',n,p)}}catch(e){}}
   function az(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag='+TAG}
 
   /* ---------- live Amazon details (Creators API, through /api/gifts/items) ----------
@@ -149,6 +155,7 @@
           n.innerHTML='<img loading="lazy" decoding="async" alt="'+esc(n.getAttribute('data-alt')||'')+'" src="'+esc(src)+'">';n.classList.add('on')}
         else if(n.classList.contains('lv-qp')){if(!x.livePrice)return;n.textContent=x.livePrice+(x.savePct?' · Save '+x.savePct+'%':'');n.classList.add('on')}
         else if(n.classList.contains('lv-pr')){var h=priceHtml(x,'');if(!h)return;n.innerHTML=h;n.classList.add('on');
+          var cli=n.closest('li.gg2-item');if(cli&&x.livePrice&&typeof x.amount==='number'){cli.setAttribute('data-price',x.amount.toFixed(2));if(x.savePct)cli.setAttribute('data-discount',String(x.savePct))}
           /* Age guides: today's price replaces Kelsey's "About $90" tier so the card never shows two prices. */
           var f=n.previousElementSibling;if(x.livePrice&&f&&f.classList.contains('gg2-fit')){var fb=f.firstElementChild;
             if(fb&&fb.tagName==='B'&&/^\s*(about|under|around)?\s*\$/i.test(fb.textContent)){var nx=fb.nextSibling;fb.remove();if(nx&&nx.nodeType===3)nx.textContent=nx.textContent.replace(/^\s*·\s*/,'')}}}
@@ -157,6 +164,21 @@
       liveTotals();
     });
   }
+  /* affiliate_click for the widget's own Amazon links (Dec 14 2026). The site's page code already sends
+     affiliate_click for every link that goes straight to amazon.com (guide cards, the cart button), but the widget's
+     links go through /go/ (our redirect, for click counts), which that code takes for a page link. So one GA key event,
+     affiliate_click, counts every trip to Amazon: same parameters as the page code, plus today's price as value. */
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href^="/go/"]');if(!a)return;
+    var path=a.getAttribute('href').split('?')[0],asin=la(path),kind=asin?'':(path.indexOf('/go/pick/')===0?'pick':path.indexOf('/go/find/')===0?'search':'');
+    var box=a.closest('li,article,.stl li,[data-t]'),nm='';
+    var hb=box&&box.querySelector('[data-t]');nm=(hb&&hb.getAttribute('data-t'))||(a.getAttribute('aria-label')||'').replace(/^Buy\s+|\s+on Amazon$/g,'')||((box&&box.querySelector('h3,b,.t'))||{}).textContent||'';
+    var sec=a.closest('#rgs-dr')?(a.closest('.shared')?'shared_list':'my_list'):a.closest('.stl')?'hub_starter':a.closest('.beyond')?'finder_beyond':a.closest('#rgs .res, #rgs .more')?'finder_results':a.closest('#rgs')?'finder':'widget';
+    var d=asin&&LIVE[asin],pr=d&&typeof d.amount==='number'&&d.livePrice?d.amount:null;
+    var p={asin:asin||(kind?kind:''),item_name:String(nm).replace(/\s+/g,' ').trim().slice(0,100),section:sec,link_text:a.textContent.replace(/\s+/g,' ').trim().slice(0,40)||(a.querySelector('img')?'photo':''),link_kind:asin?'product':kind||'other'};
+    if(pr!==null){p.price=pr.toFixed(2);p.value=pr;p.currency='USD';if(d.savePct)p.discount=String(d.savePct)}
+    ga('affiliate_click',p);
+  },true);
   /* Running total of what is left to buy on the list, from today's Amazon prices. */
   function liveTotals(){
     var el=document.querySelector('#rgs-dr .lv-tot');if(!el)return;
@@ -629,6 +651,7 @@
       +'<div class="more" hidden></div>'+(top?stripHTML():compact?'':'<div class="after">'+stripHTML()+howHTML()+'</div>')
       +'<p class="fine">As an Amazon Associate we earn from qualifying purchases. Prices on this page update every hour. Amazon shows the final price and delivery date before you buy.</p></div>';
     var $=function(sel){return box.querySelector(sel)},q=$('input'),sum=$('.sum'),res=$('.res'),more=$('.more'),wizEl=$('.wiz');
+    try{var seen=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){seen.disconnect();ga('gift_finder_view',{surface:top?'age_guide_top':compact?'age_guide':'hub'})}})},{threshold:.5});seen.observe(box)}catch(e){}
 
     /* shipping strip */
     var hw=$('details.hiw');if(hw)hw.addEventListener('toggle',function(){if(hw.open)ga('gift_howto_open',{surface:'hub'})});
@@ -714,11 +737,13 @@
     if(!isAge){setTimeout(function(){paintResume();paintStarter()},0)}
     if(wizEl){
       wiz();
+      var wStarted=false;
       wizEl.addEventListener('click',function(e){
         var b=e.target.closest('[data-w]');if(!b)return;var k=b.getAttribute('data-w'),v=b.getAttribute('data-v');
+        if(!wStarted&&k!=='back'&&k!=='again'){wStarted=true;ga('gift_wizard_start',{first_step:k,surface:top?'age_guide_top':'hub'})}
         if(k==='age'){ageNow=v;step=2;ga('gift_wizard_step',{step:1,value:v});renderChips()}
         else if(k==='bud'){bud=v;step=3;ga('gift_wizard_step',{step:2,value:v||'any'})}
-        else if(k==='int'){interest=v;q.value=v;step=4;ga('gift_wizard_done',{age:ageNow,budget:bud||'any',interest:v||'surprise'});wiz();run({top:true,wizard:true});return}
+        else if(k==='int'){interest=v;q.value=v;step=4;ga('gift_wizard_done',{age:ageNow,budget:bud||'any',interest:v||'surprise',surface:top?'age_guide_top':'hub'});wiz();run({top:true,wizard:true});return}
         else if(k==='back'){step=Math.max(1,step-1)}
         else if(k==='again'){step=1}
         wiz();
@@ -764,6 +789,7 @@
         if(id!==reqId)return;
         if(j.error){sum.innerHTML='<strong>'+esc(j.error)+'</strong>';res.innerHTML='';return}
         var seen=isAge?own():{};var items=(j.results||[]).filter(function(r){return !seen[norm(r.title)]});
+        items.forEach(function(r){if(r&&r.asin&&!LIVE[r.asin]&&(r.livePrice||r.inStock===false))LIVE[r.asin]=r});
         ga('gift_search',{search_term:full,results:items.length,age:ageNow||undefined,surface:isAge?'age_guide':'hub',via:o.wizard?'wizard':'typed'});
         var a=(j.understood&&j.understood.age)||ageNow;
         if(!isAge&&j.understood&&j.understood.age&&String(j.understood.age)!==String(ageNow)){ageNow=String(Math.min(10,j.understood.age));renderChips()}
@@ -806,7 +832,7 @@
       var nx=e.target.closest('[data-nx]');if(nx){ageNow=nx.getAttribute('data-nx');interest='';q.value='';ga('gift_next_child',{age:ageNow});renderChips();run({top:true});return}
       var sm=e.target.closest('.showmore');if(sm){var w=res.querySelector('.restwrap');w.hidden=false;sm.hidden=true;ga('gift_show_more',{surface:isAge?'age_guide':'hub'});return}
       var h=e.target.closest('[data-heart]');if(h){toggle(h.getAttribute('data-t'),h.getAttribute('data-p'));return}
-      var a=e.target.closest('a.buy,a.go2');if(a)ga('gift_click',{asin:a.getAttribute('data-asin')||undefined,href:a.getAttribute('href'),search_term:last,surface:isAge?'age_guide':'hub'})});
+      var a=e.target.closest('a.buy,a.go2,a.ph');if(a)ga('gift_click',{asin:a.getAttribute('data-asin')||undefined,href:a.getAttribute('href'),search_term:last,surface:isAge?'age_guide':'hub',link:a.classList.contains('ph')?'photo':'button'})});
 
     /* more ways to give: Christmas Eve box + Christmas books (hidden until Kelsey's picks are live) */
     var SLOTEMO={pajamas:'shirt',book:'book',treats:'cocoa',activity:'puzzle',movie:'film',magic:'spark',gift:'gift'};
