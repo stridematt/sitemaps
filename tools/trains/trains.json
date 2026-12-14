@@ -39226,7 +39226,7 @@
    "price_low": 34.95,
    "price_high": 40.95,
    "free": false,
-   "tickets": "On sale: seats on every date still to come, December 11 to December 23; the 10:45 am coach train from Tuckahoe on December 12 is sold out (checked December 9, 2026)",
+   "tickets": "On sale: every remaining day, December 18 to December 23, had seats on the booking calendar (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -39298,13 +39298,8 @@
      "18:30"
     ]
    },
-   "sold_times": {
-    "2026-12-12": [
-     "10:45"
-    ]
-   },
    "sched_src": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-   "sched_checked": "2026-12-09",
+   "sched_checked": "2026-12-14",
    "departures": 24,
    "tiers": [
     [
@@ -39320,20 +39315,20 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar.",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. The trains still to come leave Richland on December 13 and 20 and Tuckahoe on December 12, 19 and 23, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18.",
+    "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. Four days are left: a 6:30 pm evening train from Richland on Friday, December 18; Tuckahoe on Saturday, December 19 at 10:45 am, 1:30, 4:10 and 6:30 pm; Richland on Sunday, December 20 at 10:45 am, 1:30 and 4:10 pm; and Tuckahoe on Wednesday, December 23 at 4:00 and 6:30 pm. When we checked the booking calendar on December 14, every one of those departures was still on sale.",
     "sections": [
      {
       "h": "Which station",
       "p": [
-       "Richland is about 15 minutes from Hammonton, Vineland and Mays Landing, and suits Atlantic, Cumberland, Gloucester and Camden County families. Tuckahoe is about 15 minutes from Ocean City, Marmora, Woodbine and Somers Point, and suits Cape May, Ocean and Atlantic County families. Check your station and departure time carefully before you buy. On December 6, Richland coach trains left at 10:45 am, 1:30 and 4:10 pm."
+       "Richland is about 15 minutes from Hammonton, Vineland and Mays Landing, and suits Atlantic, Cumberland, Gloucester and Camden County families. Tuckahoe is about 15 minutes from Ocean City, Marmora, Woodbine and Somers Point, and suits Cape May, Ocean and Atlantic County families. Check your station and departure time carefully before you buy. Each station has its own listing on the booking page: Richland's last daytime trains are on December 20, and Tuckahoe's last trains are on December 23."
       ]
      },
      {
       "h": "Which class",
       "p": [
-       "Coach was $38.95 for ages 13 and up and $34.95 for children 2 to 12; children under 2 ride free on a lap. Coach riders may bring modest snacks and non-alcoholic drinks. First Class, in the Comet Lounge or the Vista Valley observation lounge, is one price for everyone 2 and up and includes cookies and hot chocolate. Private family suites on the Vista Valley seat four, with an option for a fifth."
+       "From December 18, coach is $40.95 for ages 13 and up and $36.95 for children 2 to 12; children under 2 ride free on a lap. Coach riders may bring modest snacks and non-alcoholic drinks. First Class, in the Comet Lounge or the Vista Valley observation lounge, is one price for everyone 2 and up and includes cookies and hot chocolate. Private family suites on the Vista Valley seat four, with an option for a fifth."
       ]
      },
      {
@@ -39352,11 +39347,11 @@
     "qa": [
      [
       "When is the Seashore Lines Santa Express in 2026?",
-      "Still to come: from Richland on December 13 and 20 and from Tuckahoe on December 12, 19 and 23, 2026, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18."
+      "Four days are left in 2026: Friday, December 18 (6:30 pm from Richland), Saturday, December 19 (Tuckahoe, 10:45 am to 6:30 pm), Sunday, December 20 (Richland, 10:45 am, 1:30 and 4:10 pm) and Wednesday, December 23 (Tuckahoe, 4:00 and 6:30 pm)."
      ],
      [
       "How much is the Seashore Lines Santa Express?",
-      "Coach is $38.95 for ages 13 and up and $34.95 for ages 2 to 12 through December 13, and $40.95 and $36.95 from December 18. Under 2 rides free on a lap. First Class is one price for everyone 2 and up."
+      "From December 18, coach is $40.95 for ages 13 and up and $36.95 for ages 2 to 12. Under 2 rides free on a lap. First Class is one price for everyone 2 and up."
      ],
      [
       "How long is the Santa Express?",
@@ -39371,15 +39366,17 @@
       "Yes, on board and at each station."
      ]
     ],
-    "teaser": "An 85-minute Santa train from Richland or Tuckahoe in South Jersey, coach from $34.95 for kids. Several December dates still had seats.",
+    "teaser": "An 85-minute Santa train from Richland or Tuckahoe in South Jersey, coach from $36.95 for kids. Every remaining departure, December 18 to 23, had seats on December 14.",
     "sources": [
      "https://www.seashorelines.org/the-santa-express",
      "https://www.seashorelines.org/faqs-the-santa-express",
      "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
      "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/?full-items=yes&flow=no",
+     "https://fareharbor.com/embeds/book/capemayseashorelines/items/564841/calendar/",
+     "https://fareharbor.com/embeds/book/capemayseashorelines/items/171108/calendar/",
      "https://www.seashorelines.org/"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-14",
     "book": "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
     "media": {
      "credit": "Cape May Seashore Lines",
@@ -39441,7 +39438,7 @@
     },
     "expect": {
      "title": "What to expect",
-     "intro": "A Santa Express trip on the Seashore Lines from Tuckahoe, from the booking page and the railroad's Santa Express FAQ.",
+     "intro": "A Santa Express trip on the Seashore Lines from Richland or Tuckahoe, from the booking page and the railroad's Santa Express FAQ.",
      "source": "https://www.seashorelines.org/faqs-the-santa-express",
      "steps": [
       {
@@ -39465,13 +39462,13 @@
        "p": "The train runs about 35 minutes out, stops for a few minutes and rides about 35 minutes back. Santa and his helpers walk through the cars and spend time with each child, and the cars are heated with restrooms on board."
       },
       {
-       "when": "Back at Tuckahoe",
+       "when": "Back at the station",
        "h": "Return to the station",
-       "p": "The trip ends back at Tuckahoe station where you boarded. Coach riders may bring modest snacks and non-alcoholic drinks for the ride."
+       "p": "The trip ends back at the station where you boarded, Richland or Tuckahoe. Coach riders may bring modest snacks and non-alcoholic drinks for the ride."
       }
      ]
     },
-    "share_pitch": "An 85-minute round trip on the Seashore Lines from Tuckahoe where Santa walks through the decorated coaches to visit each child.",
+    "share_pitch": "An 85-minute round trip on the Seashore Lines from Richland or Tuckahoe where Santa walks through the decorated coaches to visit each child.",
     "lightframe": true,
     "seo": {
      "why": "Search Console, last 90 days to Dec 9 2026: 'tuckahoe christmas train' leads (28 impressions, position 4.0, 7.1% CTR, under the 8% line), then 'seashore lines santa express' (26, 5.2, 19.2%), 'tuckahoe train christmas' (20, 3.9, 5.0%), 'cape may santa train' (19, 6.8, 0%), 'richland christmas train' (18, 5.1, 0%), 'richland santa train' and 'richland santa express' (13 each, about 6, 7.7%). Dec 9 (batch 8): the first title now names Richland too, the station half the trains leave from. Earlier: 'tuckahoe christmas train' (26) led.",
@@ -39503,7 +39500,8 @@
     "Vineland",
     2,
     6
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
