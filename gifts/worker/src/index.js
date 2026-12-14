@@ -312,6 +312,20 @@ async function handleGo(req, env, ctx) {
       headers: { Location: `https://www.amazon.com/s?k=${encodeURIComponent(row.name)}&tag=${env.PARTNER_TAG}`, "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" },
     });
   }
+  // Guide cards that link to an Amazon search (no single listing): /go/find/<words-joined-by-dashes>.
+  // Path only, so the gift list can store it and add ?src=list like any other gift.
+  if (parts[2] === "find") {
+    let q = "";
+    try { q = decodeURIComponent(parts.slice(3).join("/")); } catch { q = ""; }
+    q = q.replace(/[-_+]+/g, " ").replace(/[^\p{L}\p{N} '&.!:,()]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+    if (q.length < 3) return new Response("Not found", { status: 404 });
+    const src = ["search", "guide", "hub", "list"].includes(url.searchParams.get("src")) ? url.searchParams.get("src") : "guide";
+    ctx.waitUntil(env.DB.prepare("INSERT INTO gift_clicks(asin,search_id,position,source) VALUES(?,?,?,?)").bind("FIND", null, null, src).run());
+    return new Response(null, {
+      status: 302,
+      headers: { Location: `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=${env.PARTNER_TAG}`, "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" },
+    });
+  }
   const asin = parts[2]?.toUpperCase();
   if (!asin || !ASIN_RE.test(asin)) return new Response("Not found", { status: 404 });
   const sid = parseInt(url.searchParams.get("sid") || "") || null;

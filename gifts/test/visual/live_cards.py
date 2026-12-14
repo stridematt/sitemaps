@@ -41,7 +41,8 @@ search = json.dumps({"results": items, "understood": {"age": 6, "interests": ["d
 
 # age guide stand-in in the page's own card markup
 cards = ''.join(f'<li class="gg2-item" id="p{i}"><div class="gg2-item__b"><p class="gg2-meta">LEGO · Train toy</p><h3>{t}</h3><p class="gg2-fit"><b>About $90</b> · Best for kids who love trains</p><p class="gg2-desc">A long description of why this is good for a seven year old.</p><div class="gg2-btns"><a href="https://www.amazon.com/dp/B0CCCCCCC{i}?tag=rallytakesthe-20">See it on Amazon</a></div></div></li>' for i, t in enumerate(["LEGO City Vintage Steam Train 60511", "Snap Circuits Jr.", "Kanoodle Extreme", "Crayola Light-Up Tracing Pad"]))
-age = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;margin:0;background:#fbf5ec;padding:16px}</style></head><body><ol class="gg2-list">' + cards + '</ol><div style="height:400px"></div></body></html>'
+cards += '<li class="gg2-item" id="p9"><div class="gg2-item__b"><p class="gg2-meta">MAGNA-TILES</p><h3>MAGNA-TILES Pet Playhouse 50-Piece Set</h3><p class="gg2-fit"><b>About $70</b> · Best for animal lovers</p><div class="gg2-btns"><a href="https://www.amazon.com/s?k=MAGNA-TILES+Pet+Playhouse+50-Piece+Set&amp;tag=rallytakesthe-20">Check price on Amazon</a></div></div></li>'
+age = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;margin:0;background:#fbf5ec;padding:16px}</style></head><body><section class="gg2-quick" id="gg-quick"><ol role="list"><li><a href="#p0"><span class="gg2-q__l">Best overall</span><span class="gg2-q__n">LEGO City Vintage Steam Train</span><span class="gg2-q__p">About $90</span></a></li><li><a href="#p2"><span class="gg2-q__l">Best under $25</span><span class="gg2-q__n">Kanoodle Extreme</span><span class="gg2-q__p">About $20</span></a></li></ol></section><ol class="gg2-list">' + cards + '</ol><div style="height:400px"></div></body></html>'
 
 def items_api(url):
     q = url.split('asins=')[1].split('&')[0].split(',')
@@ -78,7 +79,7 @@ async def run(p, name, w, h, mob):
     await b.close()
     b, pg, errs2, calls2 = await page(p, age, w, h, mob)
     await pg.goto('https://www.rallytakesthetrain.com/gift-guides/best-christmas-gifts-for-7-year-olds'); await pg.add_script_tag(content=src); await pg.wait_for_timeout(700)
-    ag = await pg.evaluate("({img:document.querySelectorAll('.gg2-list .lv-img.on img').length,pr:document.querySelectorAll('.gg2-list .lv-pr.on').length,hscroll:document.documentElement.scrollWidth>innerWidth})")
+    ag = await pg.evaluate("({find:[...document.querySelectorAll('#p9 button')].map(b=>b.textContent+'@'+b.getAttribute('data-p')),findCta:(document.querySelector('#p9 .gg2-btns a')||{}).textContent,quick:[...document.querySelectorAll('.gg2-quick .gg2-q__p')].map(e=>e.textContent),qimg:document.querySelectorAll('.gg2-quick .lv-img.on img').length,img:document.querySelectorAll('.gg2-list .lv-img.on img').length,pr:document.querySelectorAll('.gg2-list .lv-pr.on').length,hscroll:document.documentElement.scrollWidth>innerWidth})")
     await pg.evaluate("document.querySelector('.gg2-list').scrollIntoView({block:'start'})"); await pg.screenshot(path=os.path.join(OUT, f'live_{name}_age.png'))
     await b.close()
     print(name, 'starter', st, '\n  results', rs, '\n  drawer', dr, '\n  age', ag, '\n  api calls', len(calls), len(calls2), 'errors', (errs + errs2)[:3])
