@@ -28,6 +28,13 @@ engage". Every search entry point (header button on desktop and phones, the hub 
 localStorage, class `rtt-ss-seen` on `<html>`) it is one quiet sweep per page, no glow. Off with reduced motion. CSS
 only, in the loader's `rtt-ss-css0` (pseudo-elements, no layout shift); the loader is about 2.5 KB gzipped.
 
+**Gift guide banner (Dec 14 2026).** Matt: "can we integrate gift guides into search. above the first result they get
+put a link to /best-christmas-gifts-for-kids". Above the first result of every list (typed or Near me) sits "Still
+need a gift? Our picks for kids", "The best Christmas gifts for ages 1 to 10", with a red "11 days left" tag counted
+from the visitor's own date. It shows only before December 25, not on a gift search (those already lead with the
+gifts row) and not on a Christmas Eve service search. Enter still opens the first guide or event. Clicks arrive as
+`site_search_select` with type `gift_promo` and in `search_picks`.
+
 **Typing line (Dec 14 2026).** Matt: "animated text auto type words until they click? Ready for some christmas
 magic? one letter at a time so it draws their attention. then when they click in have that disappear and make the
 helper text be more helpful of telling them what to type". The loader (`tyGo`) picks the one search bar a visitor can

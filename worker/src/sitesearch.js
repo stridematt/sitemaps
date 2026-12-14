@@ -453,7 +453,9 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-om{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:var(--ss-sub);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'+
 '.s-on mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:#f0b429;text-decoration-thickness:2px;text-underline-offset:3px}'+
 '.s-tg{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;vertical-align:2px;font-family:inherit}'+
-'.s-tg--free{background:#e6f5ea;color:var(--ss-grn)}.s-tg--ad{background:var(--ss-soft);color:var(--ss-sub)}'+
+'.s-tg--free{background:#e6f5ea;color:var(--ss-grn)}.s-tg--days{background:#fde8e7;color:#b3261e}'+
+'.s-o.s-gpo{margin:8px 12px 4px;border:1px solid #f1d9a8;border-radius:14px;background:linear-gradient(90deg,#fff7e6,#fff 70%)}.s-gpo .s-ib{background:#fde8e7;color:#b3261e}.s-gpo .s-on{font-weight:700}'+
+'.s-tg--ad{background:var(--ss-soft);color:var(--ss-sub)}'+
 '.s-ar{flex:none;width:18px;height:18px;color:#a3abbb}'+
 '.s-top{margin:4px 12px 2px;padding:14px;border:1px solid var(--ss-line);border-radius:16px;background:linear-gradient(180deg,#fff,#f7f9fc)}'+
 '.s-top .s-ib{width:46px;height:46px;background:var(--ss-acc);color:#fff}.s-top .s-on{font-size:17px}.s-top[aria-selected=true]{box-shadow:0 0 0 2px var(--ss-acc)}'+
@@ -505,6 +507,7 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ymd(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
 function today(){return ymd(new Date())}
+function dleft(){var n=new Date(),c=new Date(n.getFullYear(),11,25);return Math.ceil((c-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
 function md(s){var t=new Date(s+'T12:00:00');return MON[t.getMonth()]+' '+t.getDate()}
 function tm(t){var m=/^(\d\d):(\d\d)/.exec(t||'');if(!m)return'';var h=+m[1],ap=h>=12?'pm':'am';h=h%12||12;return h+(m[2]==='00'?'':':'+m[2])+' '+ap}
 function mark(s,q){s=esc(s);var ws=String(q||'').toLowerCase().split(/\s+/).filter(function(x){return x.length>1}).map(function(x){return x.replace(/[.*+?^${'$'}{}()|[\]\\]/g,'\\$&')});if(!ws.length)return s;try{return s.replace(new RegExp('\\b('+ws.join('|')+')','gi'),'<mark>$1</mark>')}catch(e){return s}}
@@ -671,10 +674,11 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
+ var gp='',dl=dleft();if(!gf&&total&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift? Our picks for kids','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
  var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
- if(gf)h+=group('gifts','Gift ideas',gf);
+ if(gf)h+=group('gifts','Gift ideas',gf);else h+=gp;
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt']:['g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
@@ -682,7 +686,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  list.innerHTML=h;index();
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
- if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
+ if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
