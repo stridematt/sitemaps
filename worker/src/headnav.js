@@ -71,6 +71,11 @@
    box gives way (the clamp in the header grid: 640px from about 1,590px of window, 504px at 1,440, 400px at its narrowest)
    and the bell keeps its words from about 1,330px of window up. Narrower than that it is the round bell. */
 
+/* Dec 14 2026 (Matt: "move my christmas plan to the header menu and not load it on the page unless they click on it. Have
+   the text be start my christmas plan"): "Start my Christmas plan" (English pages; "My Christmas plan" once it holds an
+   event). Computer: a red outline pill in row 1 before the bell and Christmas Live. Phone menu: after the main sections,
+   before Remove Ads. A click calls window.RTTPlanStart (src/plan.js), which loads the planner and opens it; on a page
+   without the planner (train pages) the link goes to /christmas-events-for-kids#christmas-plan, which starts it there. */
 // Dec 10 2026 (Matt): "Christmas Experiences" (/experiences, src/experiences.js) next to Christmas Events in the header
 // and below it in the phone menu. It is not in Squarespace's navigation, so the script adds it, copying the Christmas
 // Events item so it looks the same. From 920 to 1199px it reads "Experiences"; from 800 to 919px (where the row is
@@ -206,6 +211,18 @@ html.rtt-sale-last .rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0 En
 html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
 @media (min-width:800px) and (max-width:919px){html.rtt-hn #header .rtt-hn-xp-row{display:none!important}html.rtt-hn #header .rtt-hn-pop .rtt-hn-xp-more{display:block!important}}
 @media (max-width:1199px){html.rtt-hn #header .header-display-desktop .rtt-hn-cx{display:none}}
+/* Start my Christmas plan (Dec 14 2026, plan.js): computer, a red outline pill before Christmas Live. From 1,100px the
+   row's side columns size to their content so the pill never sits on the search box, and the search box (centred, at
+   most 640px) leaves at least 75px on each side so the bell (src/bell/bell.js) still docks between it and the pill */
+html.rtt-hn #header .header-display-desktop .rtt-hn-live{gap:12px}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav{margin:0!important;padding:0!important;display:block!important}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a{display:inline-flex!important;align-items:center;gap:8px;box-sizing:border-box;height:46px;padding:0 18px!important;border:2px solid #b8443a;border-radius:999px;background:#fff;color:#b8443a!important;font:800 16px/1 Nunito,system-ui,-apple-system,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;cursor:pointer}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a svg{flex:none;width:17px;height:17px}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a:hover{background:#b8443a;color:#fff!important}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a:focus-visible{outline:3px solid #172235;outline-offset:2px}
+@media (min-width:1100px){html.rtt-ss-on.rtt-hn #header .header-display-desktop:has(.rtt-plan-nav){grid-template-columns:auto minmax(0,1fr) auto;column-gap:22px}html.rtt-ss-on.rtt-hn #header .header-display-desktop:has(.rtt-plan-nav) .rtt-ss-btn--d{justify-self:center;max-width:min(640px,calc(100% - 150px))}}
+@media (max-width:1439px){html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a{height:42px;padding:0 14px!important;font-size:14.5px!important}html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a svg{display:none}}
+.header-menu .rtt-plan-nav a,.header-menu .rtt-plan-nav a .header-menu-nav-item-content{color:#b8443a!important}
 </style><script data-cfasync="false" id="rtt-hn">(function(w,d){
 if(w.__rttHn)return;w.__rttHn=1;
 var R=d.documentElement,PRIMARY=${JSON.stringify(PRIMARY)};
@@ -221,6 +238,12 @@ if(path(a)===location.pathname.replace(/\\/+$/,"")){it.classList.add(where==="me
 a.addEventListener("click",function(){track("nav_experiences_click",{where:where})});it.setAttribute("data-hn-xp",where);return it}
 function addXp(kids,where){var ev=null,has=false;kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a)return;var p=path(a);if(p==="/christmas-events-for-kids")ev=x;if(p===XP.href)has=true});
 if(!ev||has)return null;var it=xpFrom(ev,where);if(it)ev.parentNode.insertBefore(it,ev.nextSibling);return it}
+var EN=/^en/i.test(R.lang||"en");
+function planTxt(){try{var p=JSON.parse(localStorage.getItem("rtt-plan-v1")||"null");if(p&&p.items)for(var k in p.items)return "My Christmas plan"}catch(e){}return "Start my Christmas plan"}
+var CAL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm12 7H5v10h14zM8 12h3v3H8z"/></svg>';
+function pn(where){var it=d.createElement("div");it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-plan-nav";it.setAttribute("data-plan-nav",where);
+it.innerHTML='<a href="/christmas-events-for-kids#christmas-plan" data-google-vignette="false">'+(where==="menu"?'<div class="header-menu-nav-item-content">'+planTxt()+"</div>":CAL+"<span>"+planTxt()+"</span>")+"</a>";
+it.firstChild.addEventListener("click",function(e){if(w.RTTPlanStart){e.preventDefault();w.RTTPlanStart(where)}else if(d.getElementById("rtt-plan2")){e.preventDefault();w.__rttPlanWant=1;w.__rttPlanWantWhere=where}});return it}
 var popN=0;
 function af(where){var it=d.createElement("div");it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-hn-af";
 it.innerHTML='<a href="/ad-free" data-google-vignette="false"'+(where==="menu"?'><div class="header-menu-nav-item-content">Remove Ads</div>':' data-animation-role="header-element">Remove Ads')+"</a>";
@@ -232,7 +255,7 @@ var xpRow=addXp([].slice.call(list.children),"nav");if(xpRow)xpRow.classList.add
 var items=[].slice.call(list.children).filter(function(x){return x.classList&&x.classList.contains("header-nav-item")}),more=[],live=null;
 items.forEach(function(it){var k=kind(it);if(k==="more")more.push(it);else if(k==="live")live=it});
 items.filter(function(it){return kind(it)==="main"}).sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))}).forEach(function(it){list.appendChild(it)});
-if(live&&R.classList.contains("rtt-ss-on")){var acts=list.closest(".header-display-desktop").querySelector(".header-actions");if(acts){var box=d.createElement("div");box.className="rtt-hn-live";box.appendChild(live);acts.appendChild(box)}}
+if(live&&R.classList.contains("rtt-ss-on")){var acts=list.closest(".header-display-desktop").querySelector(".header-actions");if(acts){var box=d.createElement("div");box.className="rtt-hn-live";if(EN)box.appendChild(pn("row"));box.appendChild(live);acts.appendChild(box)}}
 else if(live)list.insertBefore(live,list.firstChild);
 var afIt=list.querySelector('a[href="/ad-free"]')?null:af("nav");
 if(!more.length){if(afIt)list.appendChild(afIt);return}
@@ -266,6 +289,7 @@ items.forEach(function(it){var k=kind(it);if(k==="main")main.push(it);else if(k=
 main.sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))});
 var anchor=d.createComment("hn");fc.insertBefore(anchor,first);
 main.forEach(function(it){fc.insertBefore(it,anchor)});
+if(EN&&!fc.querySelector("[data-plan-nav]"))fc.insertBefore(pn("menu"),anchor);
 if(!fc.querySelector('a[href="/ad-free"]'))fc.insertBefore(af("menu"),anchor);
 if(more.length){var h=d.createElement("div");h.className="rtt-hn-h";h.setAttribute("role","presentation");h.textContent="More";fc.insertBefore(h,anchor);more.forEach(function(it){fc.insertBefore(it,anchor)})}
 tail.forEach(function(it){fc.appendChild(it)});
