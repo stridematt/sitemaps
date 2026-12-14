@@ -186,6 +186,12 @@ The repo is laid out so agents on different cities or features touch different l
   their cards kept (`wkPoolCards`, `wkPoolOthers`); the count is cached without `BUILD`, with a 12 hour last good copy
   (`wkPoolCountsLoad`). Anything new that reads other pages inside a request: a few at a time, keep only what you need.
   Check Workers Logs (Observability, search "exceeded memory limit") after a big merge.
+- **Memory: never rebuild the whole page inside a loop.** `out = out.slice(0, a) + out.slice(b)` once per card, or a
+  card taken with `out.slice()` from the page as it was after the last cut, keeps every earlier copy alive (a slice holds
+  its parent). `movePast` did it per ended event: 48 copies of a 4.5 MB page on the Los Angeles guide (a guide needed
+  256 MB to build, Dublin 400 MB; now 96 and 128 in Node, which counts more than the Worker). Collect the pieces and
+  `join` once (`cutCards`). Builds also go through `healSlot` (2 at a time per copy of the Worker) and `HEAL_RUN` (the
+  same page asked for twice is built once). To find the next one: `docs/memory-profiling.md`.
 - A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,
