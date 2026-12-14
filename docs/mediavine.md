@@ -130,3 +130,9 @@ mv-dual-edge and the slots added after load. Two items were left:
   three buttons on one row with smaller text (234px tall on a 390px phone before, 164px after).
 
 To check: any page with `?test=placeholders`, in a private window so no cookie choice is saved.
+
+**One line (Dec 14 2026, Matt: "one line, on desktop too").** The Squarespace banner is now one row, 53px tall, at
+every width from 320px: "Cookies for stats and ads?" under 1,100px and "We use cookies for site stats and to measure our
+ads, only if you say yes. Essential cookies are always on." from 1,100px, then Decline and Accept; Manage cookies from
+600px (on phones it is under Cookie preferences in the footer). The words and labels are swapped in the page's
+Squarespace settings (`sqWords` in cookiebar.js); the settings themselves are unchanged.

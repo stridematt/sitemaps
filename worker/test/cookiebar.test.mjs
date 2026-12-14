@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cookieSlim, CC_OLD, CC_NEW, CC_CSS, SQ_CSS } from '../src/cookiebar.js';
+import { cookieSlim, CC_OLD, CC_NEW, CC_CSS, SQ_CSS, SQ_TEXT_OLD, SQ_TEXT_NEW } from '../src/cookiebar.js';
 
 // the banner's script as Squarespace injects it (shortened around the parts the Worker touches)
 const script = "<script type=\"text/javascript\">\n(function(w,d){\nvar CSS='#rtt-cc{position:fixed;left:16px}#rtt-cc p{margin:0 0 12px}';\nfunction show(){var b=d.createElement('div');b.id='rtt-cc';\n  b.innerHTML='" + CC_OLD + "';\n  d.body.appendChild(b)}\nshow();\n})(window,document);</script>";
@@ -55,7 +55,20 @@ test("Squarespace's own banner (on top since Dec 14): its edge styles go in once
   assert.equal(o.split('id="rtt-sq-cc"').length, 2);
   assert.ok(o.indexOf(SQ_CSS) < o.indexOf('</head>'));
   assert.equal(cookieSlim(o), o);
-  assert.match(SQ_CSS, /\.gdpr-cookie-banner\.TOP\{border-top:0!important;border-bottom:3px solid #f2b705/);
+  assert.match(SQ_CSS, /\.gdpr-cookie-banner\.TOP\{flex-direction:row!important;flex-wrap:nowrap!important.*border-bottom:3px solid #f2b705/);
   const off = on.replace('"isCookieBannerEnabled":true', '"isCookieBannerEnabled":false');
   assert.equal(cookieSlim(off), off);
+});
+
+test("Squarespace's banner on one line (Dec 14): short words under 1,100px, the full sentence from 1,100px, shorter buttons", () => {
+  const on = '<html><head><script>var Static={"cookieSettings":{"isCookieBannerEnabled":true,' + SQ_TEXT_OLD + ',"cookieBannerCtaText":"Accept all","cookieBannerOptOutCtaText":"Decline all"}}</script></head><body></body></html>';
+  const o = cookieSlim(on);
+  assert.ok(o.includes(SQ_TEXT_NEW) && !o.includes(SQ_TEXT_OLD));
+  const cfg = JSON.parse(o.match(/var Static=(\{.*?\}\})/)[1]).cookieSettings;
+  assert.match(cfg.cookieBannerText, /<span class="rtt-sq-l">We use cookies for site stats.*<\/span><span class="rtt-sq-s">Cookies for stats and ads\?<\/span>/);
+  assert.equal(cfg.cookieBannerCtaText, "Accept"); assert.equal(cfg.cookieBannerOptOutCtaText, "Decline");
+  assert.equal(cookieSlim(o), o);
+  for (const rule of ["white-space:nowrap", "button.manage{display:none", "@media (min-width:1100px)"]) assert.ok(SQ_CSS.includes(rule), rule);
+  const edited = on.replace("We use essential cookies", "We use cookies");
+  assert.ok(cookieSlim(edited).includes("We use cookies to run"));
 });
