@@ -163,3 +163,15 @@ Matt: "put an ad between book christmas train instantly and the main box". `/chr
 places it with `adSpot()` from `worker/src/adspot.js`, which also explains how the spot behaves: its room (120px) and
 label are in the page, the ad is asked for after the page has loaded and once the spot is within 600px of the screen,
 and pass holders and the kids view never get it. GA4: `trains_top_ad`. Test: `worker/test/adspot.test.mjs`.
+
+## Ride page photo carousel (Dec 14 2026)
+
+`trRideHero` (trains.js). Three or more photos: two at a time (side by side on phones too), moving on one photo every
+4.5 seconds, in a scroll-snap row people can also swipe. It follows the WAI-ARIA carousel pattern for ADA: a visible
+Pause/Play button first in the controls (WCAG 2.2.2), Previous and Next buttons, 44 px targets, `aria-roledescription`
+carousel and slide with "2 of 7" labels, `aria-live` off while moving and polite when paused. It stops on hover, on
+keyboard focus anywhere in it, on a swipe and on any control; it never moves with reduced motion on, off screen or in a
+hidden tab. Arrow keys move it when a photo has focus. A photo opens the viewer at that photo; "See all N photos" opens
+it at the first. One or two photos: no motion and no controls. The first photo is the only high priority image; photos
+3 and on load lazily; phones get the 640 or 960 files (`sizes` 50vw). Its CSS is in `TR_SB_CSS` at the top of the page,
+so it adds no layout shift. GA4: `ride_photo_carousel` {action: pause, play, next, previous, swipe}. Test: `ridehero`.

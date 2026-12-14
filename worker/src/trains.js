@@ -5006,11 +5006,40 @@ function trJumpNav(t, own, o) {
 // viewer (with its Get tickets button); it is the page's largest image, so it loads first
 // a photo the railroad shares with a photographer's mark on it names the photographer too ("by")
 function trPhCredit(x, cr) { return x && x.by ? `${x.by} for ${cr}` : cr; }
+// Dec 14 2026 (Matt: "for the images make 2 show at once and have them auto scroll (make it ada compliant ... so we can
+// sell the experience"). Three or more photos: two at a time, moving on one photo every 4.5 seconds. It follows the
+// WAI-ARIA carousel pattern: a visible Pause button first in the controls (WCAG 2.2.2), Previous and Next buttons,
+// slides labelled "2 of 7", and it stops on hover, keyboard focus, a swipe or a tap on any control. It never moves
+// for people who ask for reduced motion, or while it is off screen or the tab is hidden. Its height is set by CSS before
+// it paints, so it adds no layout shift. A tap on a photo opens the viewer at that photo. One or two photos: no motion.
 function trRideHero(t, m) {
-  const x = m && (m.photos || [])[0]; if (!x) return "";
-  const b = trMediaBig(x), cr = m.credit || t.railroad, n = (m.photos || []).length + (m.video ? 1 : 0);
-  return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} ${m.video ? "photos and video" : "photos"}` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${b === 1280 ? `${trMediaUrl(x.file, 960, "webp")} 960w, ` : ""}${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${b === 1280 ? `${trMediaUrl(x.file, 960, "jpg")} 960w, ` : ""}${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} ${m.video ? "photos and video" : "photos"}</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(trPhCredit(x, cr))}</figcaption><button type="button" class="rtt-rh__share" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></figure>`;
+  const ph = (m && m.photos) || [], x = ph[0]; if (!x) return "";
+  const b = trMediaBig(x), cr = m.credit || t.railroad, n = ph.length + (m.video ? 1 : 0);
+  const pic = (p, k, sizes) => { const bb = trMediaBig(p), mid = bb === 1280 ? 960 : 0, ss = (e) => `${trMediaUrl(p.file, 640, e)} 640w, ${mid ? `${trMediaUrl(p.file, mid, e)} ${mid}w, ` : ""}${trMediaUrl(p.file, bb, e)} ${bb}w`; return `<picture><source type="image/webp" srcset="${ss("webp")}" sizes="${sizes}"><img class="rtt-rh__img" src="${trMediaUrl(p.file, k > 1 ? 640 : bb, "jpg")}" srcset="${ss("jpg")}" sizes="${sizes}" width="${bb}" height="${Math.round(bb * p.h / p.w)}" alt="${trEsc(p.alt)}"${k === 0 ? ' fetchpriority="high"' : k > 1 ? ' loading="lazy"' : ""} decoding="async"></picture>`; };
+  const share = `<button type="button" class="rtt-rh__share" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>`;
+  if (ph.length < 2) return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero="0" aria-label="Open ${n > 1 ? `all ${n} ${m.video ? "photos and video" : "photos"}` : "the photo"}: ${trEsc(x.alt)}">${pic(x, 0, "(max-width:760px) 100vw, 780px")}${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} ${m.video ? "photos and video" : "photos"}</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(trPhCredit(x, cr))}</figcaption>${share}</figure>`;
+  const nm = trShortName(t).replace(/\bMagical\s+/g, ""), N = ph.length, move = N > 2;
+  const slides = ph.map((p, k) => `<li class="rtt-rh__sl" aria-roledescription="slide" aria-label="${k + 1} of ${N}"><button type="button" class="rtt-rh__btn" data-md-hero="${k}" aria-label="Open photo ${k + 1} of ${N}: ${trEsc(p.alt)}">${pic(p, k, "(max-width:760px) 50vw, 390px")}<span class="rtt-rh__cr">Photo: ${trEsc(trPhCredit(p, cr))}</span></button></li>`).join("");
+  const ctl = move ? `<div class="rtt-rh__ctl"><button type="button" class="rtt-rh__cb rtt-rh__play" data-rh-play aria-label="Pause the photo slideshow"><svg class="rtt-rh__ip" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="rtt-rh__iy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Pause</span></button><button type="button" class="rtt-rh__cb" data-rh-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="rtt-rh__cb" data-rh-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="rtt-rh__all" data-md-hero="0">See all ${n} ${m.video ? "photos and video" : "photos"}</button></div>` : "";
+  return `<figure class="rtt-rh rtt-rh--car" id="rtt-rh" aria-roledescription="carousel" aria-label="Photos of ${trEsc(nm)}"><ul class="rtt-rh__tr" aria-live="${move ? "off" : "polite"}">${slides}</ul>${share}${ctl}</figure>${move ? TR_RH_JS : ""}`;
 }
+var TR_RH_JS = `<script id="rtt-rh-js">(function(){var F=document.getElementById("rtt-rh");if(!F||F.__on)return;F.__on=1;
+var T=F.querySelector(".rtt-rh__tr"),P=F.querySelector("[data-rh-play]"),rm=false,on=true,hold=0,vis=true;
+try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function ev(a){try{window.gtag&&gtag("event","ride_photo_carousel",{action:a,ride:(document.querySelector("[data-tr-ride]")||F).getAttribute("data-tr-ride")})}catch(e){}}
+function set(v){on=v;P.setAttribute("aria-label",v?"Pause the photo slideshow":"Play the photo slideshow");P.querySelector("span").textContent=v?"Pause":"Play";P.setAttribute("data-on",v?"1":"0");T.setAttribute("aria-live",v?"off":"polite")}
+function step(d){var s=T.children[0];if(!s)return;var w=s.getBoundingClientRect().width+parseFloat(getComputedStyle(T).columnGap||0),max=T.scrollWidth-T.clientWidth-2,x;
+if(d>0&&T.scrollLeft>=max)x=0;else if(d<0&&T.scrollLeft<=2)x=max;else x=Math.round(T.scrollLeft/w+d)*w;try{T.scrollTo({left:x,behavior:rm?"auto":"smooth"})}catch(e){T.scrollLeft=x}}
+if(rm)set(false);
+setInterval(function(){if(on&&!hold&&vis&&!document.hidden)step(1)},4500);
+P.addEventListener("click",function(){set(!on);ev(on?"play":"pause")});
+F.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rh-step]");if(!b)return;set(false);step(+b.getAttribute("data-rh-step"));ev(+b.getAttribute("data-rh-step")>0?"next":"previous")});
+T.addEventListener("pointerdown",function(){if(on){set(false);ev("swipe")}},{passive:true});
+F.addEventListener("mouseenter",function(){hold=1});F.addEventListener("mouseleave",function(){hold=0});
+F.addEventListener("focusin",function(){hold=1});F.addEventListener("focusout",function(e){if(!F.contains(e.relatedTarget))hold=0});
+F.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest(".rtt-rh__tr")&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();set(false);step(e.key==="ArrowRight"?1:-1)}});
+if(window.IntersectionObserver)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.4}).observe(F);
+})();</script>`;
 // Dec 8 2026 (Matt: "once a page is done we need to add an internal link between its christmas train booking page
 // and the museum page with a strong call to action ... next to booking button at top ... we want strong internal
 // linking between christmas trains and the museum section of the site"): when the railroad's museum guide is finished
@@ -5486,6 +5515,18 @@ var TR_SB_CSS = `<style id="rtt-sb-css">.rtt-sb{position:fixed;left:10px;right:1
 .rtt-rh__n{position:absolute;right:12px;bottom:12px;z-index:1;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.94);color:#2b2622;font:800 13px/1.2 "Nunito",sans-serif}
 .rtt-rh__cr{position:absolute;left:12px;bottom:12px;z-index:1;margin:0!important;color:#fff;font:600 12px/1.3 "Nunito",sans-serif!important;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
 @media (max-width:760px){.rtt-rh{width:100vw;margin:0 0 14px calc(50% - 50vw)!important}.rtt-rh__btn{border-radius:0;aspect-ratio:4/3;box-shadow:none}}
+.rtt-rh--car .rtt-rh__tr{display:flex;gap:10px;margin:0!important;padding:0!important;list-style:none!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rtt-rh--car .rtt-rh__tr::-webkit-scrollbar{display:none}
+.rtt-rh--car .rtt-rh__sl{flex:0 0 calc(50% - 5px);margin:0!important;padding:0!important;list-style:none!important;scroll-snap-align:start}.rtt-rh--car .rtt-rh__sl::before,.rtt-rh--car .rtt-rh__sl::marker{content:none!important;display:none!important}
+.rtt-rh--car .rtt-rh__btn{aspect-ratio:4/3;border-radius:18px;box-shadow:0 10px 26px rgba(43,38,34,.16)}.rtt-rh--car .rtt-rh__btn:focus-visible{outline-offset:-4px}
+.rtt-rh--car .rtt-rh__cr{left:10px;right:10px;bottom:10px;font-size:11.5px!important}
+.rtt-rh__ctl{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+.rtt-rh__cb,.rtt-rh__all{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid #d9cbb8;border-radius:999px;background:#fff;color:#2b2622;font:800 14px/1 "Nunito",sans-serif;cursor:pointer;touch-action:manipulation}
+.rtt-rh__all{margin-left:auto;padding:0 16px}
+.rtt-rh__cb:focus-visible,.rtt-rh__all:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
+.rtt-rh__play .rtt-rh__iy,.rtt-rh__play[data-on="0"] .rtt-rh__ip{display:none}.rtt-rh__play[data-on="0"] .rtt-rh__iy{display:block}
+@media (max-width:760px){.rtt-rh--car .rtt-rh__tr{gap:6px;padding:0 10px!important;scroll-padding:0 10px}.rtt-rh--car .rtt-rh__sl{flex-basis:calc(50% - 13px)}.rtt-rh--car .rtt-rh__btn{aspect-ratio:4/5;border-radius:14px;box-shadow:none}.rtt-rh__ctl{padding:0 10px}.rtt-rh__all{padding:0 12px;font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.rtt-rh--car .rtt-rh__tr{scroll-behavior:auto}}
 .rtt-hgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0 14px;padding:12px 12px 12px 16px;border-radius:18px;background:#fff;border:2px solid #f0dcc2;box-shadow:0 6px 18px rgba(59,36,18,.06)}
 .rtt-hgo__k{flex:1 1 200px;margin:0!important;font:600 15px/1.45 "Nunito",sans-serif!important;color:#2b2622}.rtt-hgo__k b{font-weight:800;font-size:17px}
 .rtt-hgo__few{color:#a3171f;font-weight:800}
@@ -5686,7 +5727,7 @@ html.rtt-md-lock{overflow:hidden}
 var TR_MD_JS = `<script id="rtt-md-js">(function(){if(window.__rttMd)return;window.__rttMd=1;
 function q(r,s){return r.querySelector(s)}
 document.addEventListener("click",function(e){var p=e.target.closest&&e.target.closest("[data-md-video]");if(!p)return;var f=document.createElement("iframe");f.src=p.getAttribute("data-md-video")+"&autoplay=1";f.title=p.getAttribute("aria-label").replace(/^Play the video: /,"");f.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";f.allowFullscreen=true;f.loading="lazy";p.parentNode.replaceChild(f,p);var S=f.closest("[data-tr-md]");try{window.gtag&&gtag("event","train_video_play",{ride:S&&S.getAttribute("data-ride")})}catch(x){}});
-document.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest("[data-md-hero]");if(!h)return;var S=document.querySelector("[data-tr-md]");if(S&&S.__mdOpen){S.__mdOpen(0)}else if(S){S.scrollIntoView({behavior:"smooth"})}});
+document.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest("[data-md-hero]");if(!h)return;var S=document.querySelector("[data-tr-md]");if(S&&S.__mdOpen){S.__mdOpen(+(h.getAttribute("data-md-hero")||0)||0)}else if(S){S.scrollIntoView({behavior:"smooth"})}});
 document.querySelectorAll("[data-tr-md]").forEach(function(S){var D=q(S,"dialog"),J;if(!D)return;try{J=JSON.parse(q(S,"[data-md-data]").textContent)}catch(x){return}
 var i=0,img=q(D,"[data-md-img]"),src=q(D,"[data-md-src]"),cap=q(D,"[data-md-cap]"),n=q(D,".rtt-md__n"),base="/christmas-train-rides/photos/",ride=S.getAttribute("data-ride");
 function show(k){i=(k+J.length)%J.length;var f=J[i][0];src.srcset=base+f+"-"+(J[i][3]||1280)+".webp";img.src=base+f+"-"+(J[i][3]||1280)+".jpg";img.alt=J[i][2];cap.textContent=J[i][1];n.textContent=(i+1)+" of "+J.length;D.querySelectorAll(".rtt-md__nav").forEach(function(b){b.hidden=J.length<2})}
@@ -8061,7 +8102,7 @@ async function trEventLinks(html, ctx, env) {
 
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
 export { trHubSearchData as trHubSearchDataX, trHubFinderBk, trFh, trFhTick, trFhCheck, trSoldBtn, trAlertJs, trNoOutbound as trNoOutboundX, trCmpState as trCmpStateX, trRow as trRowX, trHubBookNow, trBookBtn, trBuyAssets as trBuyAssetsX, trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
-export { trPexAdJs, TR_PEX_SLIDE, trCheckPop, trGoPage, trEmailBox, trShareBox };
+export { trPexAdJs, TR_PEX_SLIDE, trCheckPop, trGoPage, trEmailBox, trShareBox, trRideHero, TR_SB_CSS, TR_MD_JS };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
 export { trGoodFallback };
