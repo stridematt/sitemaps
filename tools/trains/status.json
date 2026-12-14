@@ -390,11 +390,13 @@
   "season": "November 27 to 29; weekends in December plus December 10, 17, 22 and 23, 2026; departures at 9:30 am, 11:30 am and 1:30 pm",
   "note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
   "source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-  "checked": "2026-12-09",
+  "checked": "2026-12-14",
   "price": "Coach $27 adults, $21 ages 4 to 12, 3 and under free; Comfort Class $39, $26 and $16; Observation Dome $53, $45 and $34",
   "price_low": 21,
   "price_high": 53,
-  "tickets": "On sale now; on December 9, 2026 every remaining train (December 10 to 23) still had seats in coach, with Comfort Class and the Observation Dome down to a few seats on some trains"
+  "tickets": "On sale: on December 14 coach had seats on every train from December 17 to 23; Comfort Class was full at 1:30 pm on December 19, and the Observation Dome was full all day December 19 and on the 9:30 and 11:30 trains December 20, with 1 dome seat left at 1:30 pm (checked December 14, 2026)",
+  "sold_dates": [],
+  "few_left": null
  },
  "ct-east-windsor-storytime-trolley": {
   "status": "update",
