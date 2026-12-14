@@ -16,5 +16,5 @@ assert.equal(noSticky(plain), plain, "pages without the bar untouched");
 console.log("ok nosticky");
 import { readFileSync } from "node:fs";
 const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
-assert.match(src, /return cookieSlim\(noSticky\(noAdTips\(html\)\)\)/, "runs on every page via siteDietOnly");
+assert.match(src, /return mvInject\(cookieSlim\(noSticky\(noAdTips\(html\)\)\)/, "runs on every page via siteDietOnly");
 console.log("ok nosticky wired");
