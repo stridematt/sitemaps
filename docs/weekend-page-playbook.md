@@ -600,3 +600,45 @@ built from every guide in the state (Florida 20), its copy lasts 10 minutes, and
 weather) at once (`x-rtt-wk: stale`) and builds the new one in the background (`buildWeekend`, one build per page at a
 time per copy of the Worker, `WK_BUILD`). Only a weekend page not yet built today is built while the visitor waits.
 Test: `test/wkstale.test.mjs`.
+
+## Building faster: overlapped waits, pool cards for the day, a shared last copy (Dec 14 2026)
+
+Matt flagged `GET /alabama-events/mobile-gulf-coast/best-christmas-activities/this-weekend` in Workers Logs (4 to 11 s of
+wall time with 1.7 to 3.7 s of CPU: most of the time was spent waiting, not working). Measured in Node with the real
+guides from Squarespace, the real FareHarbor, MET Norway and Christmas Live answers, and Squarespace slowed to 0.8 s:
+
+| Weekend page | Before | After |
+|---|---|---|
+| Mobile and the Gulf Coast (region), first build of a deploy | 3.2 s | 1.7 s |
+| Mobile and the Gulf Coast, nothing cached at all | 4.4 s | 3.8 s |
+| Chicago (city), nothing cached | 4.1 s | 3.4 s to 4.2 s (the guide's own heal is most of it) |
+| Florida (state, 20 pool guides), first build of a deploy | 31.9 s | 1.5 s |
+| Florida, first build of the day (no cards anywhere) | 26.3 s | 26.7 s (unchanged: every pool guide must be healed once) |
+
+Where the seconds went (Mobile, first build after a deploy, before): the guide 1.4 s (Squarespace 0.8 s, healing 0.3 s),
+then one after another the forecast 0.6 s, the weekend data 1.1 s (D1, Christmas Live, trains, and FareHarbor's times
+then prices, up to 2.5 s plus 2.5 s per experience), the hreflang index and the Christmas Live globe 0.25 s. The page
+itself (`mdWeekendPage`, links, `livePage`, `spriteIcons`, `externalize`) is 0.2 to 0.4 s. Florida: 20 pool guides
+healed again whenever their ten minute card copies had run out, 1 s of Squarespace and 0.6 s of healing each.
+
+What changed (all in `buildWeekend`, `serveWeekend`, `fhSlots`, `wkPoolOthers`):
+- `buildWeekend` starts the services, hreflang index and globe loaders and `wkData` together with the guide, and
+  fetches the forecast while the weekend data is still coming in. `wkData` needs the guide's local day: it is guessed
+  from the page's last build here (`WK_TZ`) or the city's longitude (`wkDayGuess`) and asked for again if the guide says
+  otherwise. Same answers, same page: old and new builds compared byte for byte on Mobile, Chicago and Florida (cold, warm
+  and after a deploy, with every outside answer recorded and replayed and the clock frozen).
+- `fhSlots` asks FareHarbor for the price and the times at once (the price never needed the times).
+- `wkPoolOthers(..., { stale: true })` (weekend builds only; the state guides' counts do not ask for it): a pool guide
+  whose ten minute cards are gone gives today's last cards (`pool-cards-last`, a day, kept across deploys) at once, and
+  is healed again after the page has gone out, one guide at a time so a heal slot stays free (`WK_POOL_BG`, once per
+  guide per copy of the Worker). Only a guide with no cards today is healed while the visitor waits.
+- `serveWeekend`: a data center with no `wk-last` copy of its own takes today's from KV (`wk-last:<day>:<path>`, 6
+  hours, written by `buildWeekend` with the edge copy, at most every ten minutes per page per copy of the Worker), so
+  only a page built nowhere today makes its visitor wait. The sharedPage KV copy carries `BUILD`, so every deploy
+  emptied it; this one does not.
+
+Still open: the first build of a deploy still heals the guide itself (Squarespace about 0.8 to 1.4 s, healing 0.3 to
+2 s in Node, more in the Worker), because `healed()` keys its cache by `BUILD`. A last good healed copy that outlives a
+deploy would take that away too, but `healed()` is shared with every city page, so it is left for its own change.
+Test: `test/wkbuild.test.mjs`. How to measure a build step by step: `docs/memory-profiling.md` and the harness described
+in the PR (instrumented copy of `buildWeekend`, mocked caches, KV and D1, real or replayed outside answers).
