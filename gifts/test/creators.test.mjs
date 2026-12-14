@@ -159,4 +159,15 @@ await t("GET /api/gifts/items returns card fields for valid ASINs only", async (
   assert.equal(res.headers.get("Cache-Control"), "public, max-age=300");
 });
 
+await t("/go/find/<name> sends search-link gifts to an Amazon search with the tag", async () => {
+  const db = fakeDB();
+  const go = (p) => worker.fetch(new Request("https://www.rallytakesthetrain.com" + p), env(db), { waitUntil: () => {} });
+  const r = await go("/go/find/MAGNA-TILES-Pet-Playhouse-50-Piece-Set?src=list");
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("Location"), "https://www.amazon.com/s?k=MAGNA%20TILES%20Pet%20Playhouse%2050%20Piece%20Set&tag=rallytakesthe-20");
+  assert.equal((await go("/go/find/x")).status, 404);
+  const evil = await go("/go/find/%22onload%3Dalert(1)");
+  assert.ok(!/["<>]/.test(decodeURIComponent(evil.headers.get("Location") || "")), "no markup characters reach Amazon");
+});
+
 console.log(`ALL PASS (${n})`);

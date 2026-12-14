@@ -120,16 +120,21 @@
     if(x&&x.inStock===false)return '<span class="lv-p lv-out">Check availability on Amazon</span>'+starsHtml(x);
     return fallback||'';
   }
+  var LIVEW=[];
   function liveGet(asins,cb){
     var need=[];asins.forEach(function(a){if(a&&!(a in LIVE)&&!LIVEQ[a]&&need.indexOf(a)<0)need.push(a)});
-    if(!need.length){cb();return}
+    var wait=asins.filter(function(a){return LIVEQ[a]});
+    if(!need.length&&!wait.length){cb();return}
+    /* Products another part of the page already asked for: run cb once those answers are in. */
+    LIVEW.push({a:asins,cb:cb});
+    function flush(){LIVEW=LIVEW.filter(function(w){if(w.a.some(function(a){return LIVEQ[a]}))return true;w.cb();return false})}
+    if(!need.length)return;
     need.forEach(function(a){LIVEQ[a]=1});
     var parts=[];for(var i=0;i<need.length;i+=40)parts.push(need.slice(i,i+40));
-    var left=parts.length;
     parts.forEach(function(pt){
       fetch('/api/gifts/items?asins='+pt.join(',')).then(function(r){return r.ok?r.json():{items:{}}}).catch(function(){return {items:{}}}).then(function(j){
         pt.forEach(function(a){LIVE[a]=(j&&j.items||{})[a]||null;delete LIVEQ[a]});
-        if(--left===0)cb();
+        flush();
       });
     });
   }
@@ -142,6 +147,7 @@
         var x=LIVE[n.getAttribute('data-la')];if(!x||n.getAttribute('data-lv'))return;
         if(n.classList.contains('lv-img')){var src=n.classList.contains('lv-sm')?(x.thumb||x.image):(x.image||x.thumb);if(!src)return;
           n.innerHTML='<img loading="lazy" decoding="async" alt="'+esc(n.getAttribute('data-alt')||'')+'" src="'+esc(src)+'">';n.classList.add('on')}
+        else if(n.classList.contains('lv-qp')){if(!x.livePrice)return;n.textContent=x.livePrice+(x.savePct?' · Save '+x.savePct+'%':'');n.classList.add('on')}
         else if(n.classList.contains('lv-pr')){var h=priceHtml(x,'');if(!h)return;n.innerHTML=h;n.classList.add('on');
           /* Age guides: today's price replaces Kelsey's "About $90" tier so the card never shows two prices. */
           var f=n.previousElementSibling;if(x.livePrice&&f&&f.classList.contains('gg2-fit')){var fb=f.firstElementChild;
@@ -172,6 +178,7 @@
     +'.gg2-list.rgc .lv-img.rgc-ph.on{order:0;height:200px;margin:0 0 12px;border-radius:14px;border:1px solid var(--line,#ece1cf);overflow:hidden;background:#fff}.gg2-list.rgc .lv-img.rgc-ph img{padding:10px;box-sizing:border-box}.gg2-list.rgc .lv-pr.on{order:3;display:flex;flex-wrap:wrap;align-items:center;margin:-4px 0 12px}'
     +'#rgs .stl .lv-img.on{height:120px;margin:0 0 8px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #f0e6dc}#rgs .stl .lv-img img{padding:6px;box-sizing:border-box}#rgs .stl .lv-pr.on{display:block;margin:0 0 6px}#rgs .stl .lv-pr .lv-p{margin-right:8px}#rgs .stl .lv-pr .lv-st{margin-left:0}'
     +'#rgs-dr .lv-img.lv-sm.on{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;border:1px solid #f0e6dc;background:#fff;margin-right:2px}#rgs-dr .lv-pr.on{display:block;font-size:.85rem;margin-top:2px}#rgs-dr .lv-pr .lv-p b{font-size:.95rem}#rgs-dr .lv-pr .lv-st,#rgs-dr .lv-pr .lv-at,#rgs-dr .lv-pr em{display:none}#rgs-dr .lv-tot{font-size:.9rem;font-weight:700;color:#1d5a34;margin:6px 0 0}'
+    +'.gg2-quick a .lv-img.lv-q.on{float:right;width:44px;height:44px;margin:0 0 4px 8px;border-radius:10px;overflow:hidden;border:1px solid #f0e6dc;background:#fff}.gg2-quick a .lv-img.lv-q img{padding:3px;box-sizing:border-box}.gg2-quick .gg2-q__p.lv-qp.on{color:#1d5a34;font-weight:800}'
     +'@media (max-width:600px){#rgs .acts{flex-direction:column}#rgs .acts>*{flex:none;width:100%;box-sizing:border-box}#rgs-dr .lv-img.lv-sm.on{width:34px;height:34px;border-radius:8px}#rgs .card .ph{height:160px}.gg2-list.rgc .lv-img.rgc-ph.on{height:170px}.lv-st{margin-left:0}}';
     document.head.appendChild(s);
   }
@@ -931,6 +938,12 @@
       var m=ASININ.exec(a.getAttribute('href')||''),title=h.textContent.replace(/\s+/g,' ').trim();
       if(/see it on amazon|check price/i.test(a.textContent)&&!/gg2-item--rally/.test(li.className)){a.textContent=GETIT+' →';a.setAttribute('aria-label','Buy '+title+' on Amazon')}
       h.setAttribute('title',title);
+      /* A card that links to an Amazon search (no single listing) can still go on the list, through /go/find/. */
+      var fp='';if(!m){try{var su=new URL(a.getAttribute('href'),location.href);var kq=/amazon\./.test(su.hostname)&&su.pathname==='/s'?su.searchParams.get('k'):'';if(kq)fp='/go/find/'+encodeURIComponent(kq.trim().replace(/\s+/g,'-'))}catch(e){}}
+      if(!m&&fp&&!/gg2-item--rally/.test(li.className)){
+        var sf=document.createElement('button');sf.type='button';sf.className='rgc-save';sf.setAttribute('data-heart','');sf.setAttribute('data-lbl','1');sf.setAttribute('data-p',fp);sf.setAttribute('data-t',title);sf.setAttribute('aria-pressed','false');
+        sf.innerHTML=ic('plus')+'<span class="lb">Add to list</span>';btns.appendChild(sf);
+      }
       if(m){
         var sv=document.createElement('button');sv.type='button';sv.className='rgc-save';sv.setAttribute('data-heart','');sv.setAttribute('data-lbl','1');sv.setAttribute('data-p','/go/'+m[1]);sv.setAttribute('data-t',title);sv.setAttribute('aria-pressed','false');
         btns.appendChild(sv);
@@ -951,7 +964,15 @@
         btns.parentNode.insertBefore(tg,btns);btns.parentNode.insertBefore(more,btns);
       }
     });
-    paintLive(list);
+    /* Quick picks box: today's price and a small photo for every pick that jumps to a gift card. */
+    [].forEach.call(document.querySelectorAll('.gg2-quick a[href^="#"]'),function(q){
+      if(q.querySelector('[data-la]'))return;
+      var card=document.getElementById(q.getAttribute('href').slice(1));if(!card||/gg2-item--rally/.test(card.className))return;
+      var slot=card.querySelector('.lv-img[data-la]');if(!slot)return;var asin=slot.getAttribute('data-la');
+      var im=document.createElement('span');im.className='lv-img lv-sm lv-q';im.setAttribute('data-la',asin);q.insertBefore(im,q.firstChild);
+      var p=q.querySelector('.gg2-q__p');if(p){p.classList.add('lv-qp');p.setAttribute('data-la',asin)}
+    });
+    paintLive(list);paintLive(document.querySelector('.gg2-quick')||document.createElement('div'));
     var all=cardItems();if(!all.length)return;
     var top=document.createElement('div');top.id='rgc-top';top.className='rgc-top';
     top.innerHTML='<div class="tx"><b>Make a gift list in one tap</b><span>Tap Add to list on the gifts you like. Then add them all to your Amazon cart at once, or text the list to family.</span></div><div class="ac"><button type="button" class="rgc-pri rgc-all" data-rgc="all"></button><button type="button" class="rgc-sec rgc-open" data-rgc="open" hidden></button></div>';

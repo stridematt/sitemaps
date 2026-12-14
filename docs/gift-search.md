@@ -147,6 +147,22 @@ rows and the gift list use a short **Get it**. The heart save button is now **+ 
 once saved); the heart stays only on the My gift list button. On phones the two buttons on cards and #1 tiles stack
 full width. GA events are unchanged.
 
+## All 80 age and category guides (Dec 14 2026 audit)
+
+The widget does the same on every `/gift-guides/best-christmas-{category}-for-{age}-year-olds` page (gifts,
+train-gifts, books, stem-toys, art-gifts, outdoor-toys, games, stocking-stuffers; ages 1 to 10): photo and live price on
+each card, "Get it before Christmas", "+ Add to list", "Add all N picks", the gift list button and drawer. The Dec 14
+audit read all 80 pages: 746 gift cards, 232 products, every card enhanced.
+
+- **Quick picks box** (`.gg2-quick`): each pick that jumps to a gift card gets that card's photo and today's price in
+  place of Kelsey's "About $X" (kept when Amazon has no price).
+- **Cards that link to an Amazon search** (no single listing; 3 on Dec 14) get "+ Add to list" too. The list stores
+  them as `/go/find/<words-with-dashes>`, which the Worker sends to that Amazon search with the tag (logged in
+  `gift_clicks` as `FIND`). No photo or price, since there is no single product.
+- Fixed: two parts of a page asking for the same products at once (age cards and Quick picks; the hub's #1 row and the
+  list) made the second give up before Amazon answered. `liveGet` now waits for answers already on the way.
+- Gifts Amazon shows no price for are listed for Kelsey to swap in the Sheet "Gift guide swaps: no Amazon price (Dec 14)".
+
 ## Creators API: photos, live prices and stars (Dec 14 2026)
 
 Amazon retired the Product Advertising API on May 15 2026. Its replacement, the Creators API, is wired in
