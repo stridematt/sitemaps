@@ -2134,6 +2134,7 @@ export { hubDataOut, hubDataWrap };
    HTML gets smaller (Google reads the first 2 MB of HTML; files it loads separately do not count). Structured data,
    JSON data blocks, and anything inside <svg>, <noscript>, <template> or <textarea> stay inline. ---- */
 var EXT_PAGES = new Set(FLAGSHIP_PAGES);   // worker/src/flagship-pages.js, one path per line
+var EV_PAGE_RE = /^\/christmas-events\/[a-z0-9-]+$/;   // Dec 14 2026: event pages (article#rvx) get the same cached files
 var EXT_MIN = 1500;
 var EXT_MAX_BLOCKS = 200;
 var EXT_TTL = 60 * 60 * 24 * 45;
@@ -13764,6 +13765,17 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             try { const sp = await spriteIcons(out); out = sp.html; extIcons = sp.icons; } catch (e) { console.log("sprite", e && e.message); }
             try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/" + extIcons; } catch (e) { console.log("externalize", e && e.message); }
           }
+          // Dec 14 2026 (Matt: make the event pages fast): an event page (/christmas-events/<event>, article#rvx) was about
+          // 1 MB of HTML, 600 KB of it inline scripts and 360 KB inline styles, the same on every event page and sent again
+          // with each one. The shared blocks go to cached files exactly as on the flagship guides (spriteIcons, then
+          // externalize: same place, same order, a block whose file cannot be stored stays inline), so a reader's second
+          // event page loads them from the browser cache and Google reads a much smaller page.
+          { const evp = normPath(new URL(req.url).pathname);
+            if (!EXT_PAGES.has(evp) && EV_PAGE_RE.test(evp) && out.includes('id="rvx"') && env && env.RTT_ASSETS) {
+              let evIcons = 0;
+              try { const sp = await spriteIcons(out); out = sp.html; evIcons = sp.icons; } catch (e) { console.log("event sprite", e && e.message); }
+              try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/" + evIcons; } catch (e) { console.log("event externalize", e && e.message); }
+            } }
           // the hub: the finder's data in its own file, and the large scripts in cached files (styles stay inline so
           // the first paint never waits on a file)
           if (SHARED_MORE.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
