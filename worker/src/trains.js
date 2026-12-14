@@ -43,6 +43,9 @@ var TR_STATE_NAMES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas
 var trState = { data: null, text: null, at: 0, refreshing: null, ix: null, db: null, dbAt: 0 };
 
 /* ---------- data ---------- */
+// Dec 13 2026 (memory): a signature of the last trains.json (length and a hash), not the 3.4 MB text itself (6.4 MB in
+// memory for the life of the isolate), is all the refresh needs to tell whether a new copy changed
+function trSig(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return t.length + ":" + (h >>> 0).toString(36); }
 function trRefresh(ctx) {
   if (trState.refreshing) return trState.refreshing;
   trState.refreshing = (async () => {
@@ -52,10 +55,10 @@ function trRefresh(ctx) {
         try { const r = await fetch(src, { cf: { cacheTtl: 300, cacheEverything: true } }); if (r.ok) { text = await r.text(); fresh = true; break; } } catch (e) { }
       }
       if (!text) { try { const r = await caches.default.match(TR_SAVED); if (r) text = await r.text(); } catch (e) { } }
-      if (text && text !== trState.text) {
+      if (text && trSig(text) !== trState.text) {
         const d = JSON.parse(text);
         if (d && d.trains && d.trains.length) {
-          trState.data = d; trState.text = text; trState.ix = null;
+          trState.data = d; trState.text = trSig(text); trState.ix = null;
           if (fresh && ctx) ctx.waitUntil(caches.default.put(TR_SAVED, new Response(text, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => { }));
         }
       }
