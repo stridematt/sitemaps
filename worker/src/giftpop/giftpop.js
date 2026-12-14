@@ -174,7 +174,7 @@
     + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp .rgp-rvw{margin-left:-26px;margin-right:-26px}#rgp .rgp-rvs{padding-left:26px;padding-right:26px;scroll-padding:0 26px}#rgp-m{right:20px;bottom:20px;max-width:calc(100% - 40px);min-height:0}#rgp .rgp-lk{padding:16px 26px 0}}'
     + '@media (min-width:720px) and (max-width:919px){#rgp .rgp-c{width:600px}#rgp .rgp-book{max-width:400px}#rgp.sm .rgp-c{width:440px}}'
     + '@media (min-width:920px) and (min-height:521px){#rgp .rgp-c{width:min(960px,calc(100vw - 48px));height:min(600px,calc(100vh - 48px));max-height:none;overflow:hidden;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);grid-template-rows:auto auto minmax(0,1fr)}#rgp .rgp-u{grid-column:1/-1;grid-row:1}#rgp .rgp-lk{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;justify-content:center;padding:18px 26px;background:var(--sand);border-right:1px solid var(--line);min-height:0}#rgp .rgp-book{max-width:min(360px,calc(100vh - 290px))}#rgp .rgp-bc{margin-top:10px}#rgp .rgp-hd{grid-column:2;grid-row:2;padding:16px 56px 16px 24px}#rgp .rgp-hd .rgp-cv{display:none}#rgp .rgp-h{font-size:27px}#rgp .rgp-b{grid-column:2;grid-row:3;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:96px;padding:14px 24px 12px}#rgp .rgp-cta{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}#rgp .rgp-rvw{margin-left:-24px;margin-right:-24px}#rgp .rgp-rvs{padding-left:24px;padding-right:24px;scroll-padding:0 24px}#rgp .rgp-who li{padding:5px 10px;font-size:12.5px}#rgp .rgp-p{font-size:14px}}'
-    + '@media (max-width:359px){#rgp .rgp-hd .rgp-cv{width:72px;height:72px}#rgp .rgp-h{font-size:18.5px}#rgp .rgp-mh{font-size:17px}#rgp-m .rgp-mo{gap:8px;padding-right:0}#rgp-m .rgp-mc{width:40px;height:40px}#rgp-m .rgp-mt b{font-size:13.5px}#rgp-m .rgp-mt span{font-size:11.5px}}'
+    + '@media (max-width:359px){#rgp .rgp-hd .rgp-cv{width:72px;height:72px}#rgp .rgp-h{font-size:18.5px}#rgp .rgp-mh{font-size:17px}#rgp-m .rgp-mo{gap:8px;padding-right:0}#rgp-m .rgp-mc{width:40px;height:40px}#rgp-m .rgp-mt b{font-size:13.5px}#rgp-m .rgp-mt span{font-size:11px;letter-spacing:-.01em}#rgp-m{padding-left:4px}#rgp-m .rgp-mx{width:40px}}'
     + '@media (max-height:620px) and (max-width:719px){#rgp .rgp-rv blockquote{font-size:14px}#rgp .rgp-hd .rgp-cv{width:72px;height:72px}}'
     + '@media (prefers-reduced-motion:reduce){#rgp,#rgp .rgp-c,#rgp-m{transition:none}#rgp .rgp-dot{animation:none}}';
   var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -191,18 +191,18 @@
   function a(cls, href, go, inner) { return '<a class="' + cls + '" href="' + href + '" target="_blank" rel="sponsored noopener" data-rgp-go="' + go + '">' + inner + NEW + '</a>'; }
   function img(px) { return '<img src="' + CFG.cover + '" width="' + px + '" height="' + px + '" alt="' + (px > 60 ? 'The cover of Rally Takes the Train' : '') + '" decoding="async">'; }
   function html(again) {
-    var paper = a(early ? 'rgp-go' : 'rgp-alt', link(CFG.book, 'paperback'), 'paperback', early ? '<b>Order today on Amazon</b><small>The paperback, in time for Christmas</small>' : '<b>Order the paperback</b><small>A gift worth the wait</small>');
+    var paper = a(early ? 'rgp-go' : 'rgp-alt', link(CFG.book, 'paperback'), 'paperback', early ? '<b>Order now on Amazon</b><small>So it arrives before Christmas</small>' : '<b>Order the paperback</b><small>A gift worth the wait</small>');
     var kindle = a(early ? 'rgp-alt' : 'rgp-go', link(CFG.kindle, 'kindle'), 'kindle', early ? '<b>Read it free on Kindle</b><small>Included with Kindle Unlimited</small>' : '<b>Read it today on Kindle</b><small>Free with Kindle Unlimited, ready in a minute</small>');
     var ku = a('rgp-alt', link(CFG.ku, 'kindle_unlimited_gift'), 'kindle_unlimited_gift', '<b>Gift Kindle Unlimited</b><small>Not a member? Give it, Rally included</small>');
     var h = early
-      ? (again ? 'Still thinking of someone? Order <em>Rally Takes the Train</em> today, get it before Christmas' : 'Order <em>Rally Takes the Train</em> today, get it before Christmas')
+      ? (again ? 'Still thinking of someone? Order <em>Rally Takes the Train</em> now so it arrives before Christmas' : 'Order <em>Rally Takes the Train</em> now so it arrives before Christmas')
       : 'Still need a gift? Send <em>Rally Takes the Train</em> today';
     return '<div class="rgp-c" role="dialog" aria-modal="true" aria-labelledby="rgp-h" aria-describedby="rgp-p" tabindex="-1">'
       + '<button type="button" class="rgp-x" aria-label="Close">' + X + '</button>'
-      + '<p class="rgp-u"><span class="rgp-dot" aria-hidden="true"></span><b>' + left + '</b><span>' + (early ? 'Order today, get it before Christmas' : 'The Kindle edition arrives today') + '</span></p>'
+      + '<p class="rgp-u"><span class="rgp-dot" aria-hidden="true"></span><b>' + left + '</b><span>' + (early ? 'Order now so it arrives before Christmas' : 'The Kindle edition arrives today') + '</span></p>'
       + '<div class="rgp-mini"><span class="rgp-cv">' + img(140) + '</span><div class="rgp-mi"><p class="rgp-mh">' + (early ? 'Gift <em>Rally Takes the Train</em> this Christmas' : 'Send <em>Rally Takes the Train</em> today') + '</p>'
       + '<p class="rgp-st"><i role="img" aria-label="5 out of 5 stars">' + STAR + STAR + STAR + STAR + STAR + '</i>Reedsy “Must Read”</p></div>'
-      + '<div class="rgp-mb">' + a('rgp-go', link(early ? CFG.book : CFG.kindle, early ? 'paperback' : 'kindle'), early ? 'paperback' : 'kindle', '<b>' + (early ? 'Order on Amazon' : 'Get it on Kindle') + '</b>')
+      + '<div class="rgp-mb">' + a('rgp-go', link(early ? CFG.book : CFG.kindle, early ? 'paperback' : 'kindle'), early ? 'paperback' : 'kindle', '<b>' + (early ? 'Order now' : 'Get it on Kindle') + '</b>')
       + '<button type="button" class="rgp-ex" aria-expanded="false">Look inside</button></div></div>'
       + '<div class="rgp-hd"><span class="rgp-cv">' + img(140) + '</span><div class="rgp-ht">'
       + '<p class="rgp-st"><i role="img" aria-label="5 out of 5 stars">' + STAR + STAR + STAR + STAR + STAR + '</i>Reedsy Discovery “Must Read”</p>'
@@ -428,7 +428,7 @@
     }, { passive: true });
   }
   function tabHtml() {
-    return '<button type="button" class="rgp-mo" aria-haspopup="dialog"><span class="rgp-mc">' + img(46) + '</span><span class="rgp-mt"><b>Gift the book</b><span>' + (days === 1 ? 'Christmas is tomorrow' : days + ' days to Christmas') + '</span></span><span class="rgp-sr">Open: gift Rally Takes the Train</span></button>'
+    return '<button type="button" class="rgp-mo" aria-haspopup="dialog"><span class="rgp-mc">' + img(46) + '</span><span class="rgp-mt"><b>Gift the book</b><span>' + left + '</span></span><span class="rgp-sr">Open: gift Rally Takes the Train</span></button>'
       + '<button type="button" class="rgp-mx" aria-label="Close">' + X + '</button>';
   }
 
