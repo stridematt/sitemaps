@@ -1,5 +1,5 @@
 {
-"generated":"2026-12-14T00:45Z",
+"generated":"2026-12-14T06:07Z",
 "listed":61148,
 "add":[
 [
@@ -71,6 +71,14 @@
 "2026-12-05"
 ],
 [
+"/christmas-train-rides/connecticut/santa-express-thomaston",
+"2026-12-14"
+],
+[
+"/christmas-train-rides/connecticut/santa-trains-danbury",
+"2026-12-14"
+],
+[
 "/christmas-train-rides/florida/north-pole-express-parrish",
 "2026-12-12"
 ],
@@ -113,6 +121,10 @@
 [
 "/christmas-train-rides/maryland/polar-express-train-ride-cumberland",
 "2026-12-08"
+],
+[
+"/christmas-train-rides/michigan/north-pole-express-owosso",
+"2026-12-14"
 ],
 [
 "/christmas-train-rides/michigan/santa-express-clinton",
@@ -183,6 +195,10 @@
 "2026-12-08"
 ],
 [
+"/christmas-train-rides/north-carolina/tweetsie-christmas-blowing-rock",
+"2026-12-14"
+],
+[
 "/christmas-train-rides/ohio/north-pole-adventure-independence",
 "2026-12-04"
 ],
@@ -251,6 +267,10 @@
 "2026-12-04"
 ],
 [
+"/christmas-train-rides/washington/yuletide-express-snoqualmie",
+"2026-12-14"
+],
+[
 "/christmas-train-rides/wisconsin/christmas-trains-east-troy",
 "2026-12-08"
 ],
@@ -317,6 +337,7 @@
 "/christmas-events/auburn-wa",
 "/christmas-events/auburndale-fl",
 "/christmas-events/aurora-il",
+"/christmas-events/autism-friendly-santa-express-at-the-railroad-museum-of-new-england-thomaston-ct",
 "/christmas-events/aventura-fl",
 "/christmas-events/avon-in",
 "/christmas-events/avon-lake-oh",
@@ -1201,6 +1222,7 @@
 "/christmas-events/north-olmsted-oh",
 "/christmas-events/north-pole-adventure-independence-oh",
 "/christmas-events/north-pole-express-at-essex-steam-train-ct",
+"/christmas-events/north-pole-express-at-the-steam-railroading-institute-owosso-mi",
 "/christmas-events/north-pole-express-boothbay-me",
 "/christmas-events/north-pole-express-parrish-fl",
 "/christmas-events/north-pole-flyer-bertram-tx",
@@ -1437,6 +1459,7 @@
 "/christmas-events/santa-train-on-the-coopersville-and-marne-railway-mi",
 "/christmas-events/santa-train-on-the-truckee-river-railroad-ca",
 "/christmas-events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv",
+"/christmas-events/santa-trains-the-first-gift-express-danbury-ct",
 "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
 "/christmas-events/santas-express-at-west-chester-railroad-pa",
 "/christmas-events/santas-north-pole-express-grapevine-tx",
@@ -1601,6 +1624,7 @@
 "/christmas-events/tukwila-wa",
 "/christmas-events/tulare-ca",
 "/christmas-events/tustin-ca",
+"/christmas-events/tweetsie-christmas-at-tweetsie-railroad-blowing-rock-nc",
 "/christmas-events/tyler-tx",
 "/christmas-events/ukiah-ca",
 "/christmas-events/union-city-ca",
@@ -1719,6 +1743,7 @@
 "/christmas-events/yuba-city-ca",
 "/christmas-events/yucaipa-ca",
 "/christmas-events/yukons-christmas-in-the-park-ok",
+"/christmas-events/yuletide-express-at-northwest-railway-museum-snoqualmie-wa",
 "/christmas-events/zephyrhills-fl",
 "/christmas-events/zet-je-schoentje-in-de-bieb-hoofddorp-2-nl",
 "/christmas-events/zionsville-in",
