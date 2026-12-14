@@ -105,7 +105,7 @@
     + '#rgp .rgp-h em{font-style:italic;color:#fff}'
     + '#rgp .rgp-b{padding:14px 18px 12px;text-align:center}'
     + '#rgp .rgp-p{margin:0 auto;max-width:34em;font-size:14.5px;line-height:1.45;color:var(--soft)}'
-    + '#rgp .rgp-k{margin:0 0 7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
+    + '#rgp .rgp-sy .rgp-p+.rgp-p{margin-top:8px}#rgp .rgp-os{display:inline-block;padding:4px 0;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#rgp .rgp-k{margin:0 0 7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
     + '#rgp .rgp-who{margin:12px 0 0}#rgp .rgp-who ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}'
     + '#rgp .rgp-who li{margin:0;padding:6px 11px;border-radius:99px;background:var(--sand);border:1px solid var(--line);font-size:13px;line-height:1.2;font-weight:700;color:var(--green)}#rgp .rgp-who li::before,#rgp .rgp-who li::marker{content:none}'
     + '#rgp .rgp-rv{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}'
@@ -174,7 +174,9 @@
       + '<h2 class="rgp-h" id="rgp-h">' + h + '</h2></div></div>'
       + '<div class="rgp-b">'
       + look()
-      + '<p class="rgp-p" id="rgp-p">The corgi picture book Kelsey wrote in memory of her mom. A first train trip to see Grandmommy and Papa, hand painted in watercolor. Ages 0 to 5.</p>'
+      + '<div class="rgp-sy"><p class="rgp-k">The book that inspired this site</p>'
+      + '<p class="rgp-p" id="rgp-p">Kelsey’s mom talked about this story for years. She passed away in 2021 before she could write it, so Kelsey wrote it for her, in memory of her parents and of Rally, our real corgi.</p>'
+      + '<p class="rgp-p">Rally rides the train up the coast to his grand-paw-rents and finds his courage in a dark tunnel. A 5-minute rhyming read-aloud, painted in real watercolor. <a class="rgp-os" href="/our-story" data-rgp-in="our_story">Read our story</a></p></div>'
       + '<div class="rgp-who"><p class="rgp-k" id="rgp-w">Who is on your list?</p><ul aria-labelledby="rgp-w">' + WHO.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
       + '<figure class="rgp-rv"><blockquote>“This is one book my daughter requests to reread multiple times in one sitting… the perfect read-aloud for the dog-loving child.”</blockquote>'
       + '<figcaption>Kathryn Bettendorf, Reedsy Discovery</figcaption></figure>'
@@ -330,6 +332,8 @@
   }
   root.addEventListener('click', function (e) {
     var t = e.target, go = t.closest && t.closest('[data-rgp-go]');
+    var into = t.closest && t.closest('[data-rgp-in]');
+    if (into) { track('link', { destination: into.getAttribute('data-rgp-in'), link_url: into.href, time_in_popup_ms: Date.now() - shownAt }); hide('link_' + into.getAttribute('data-rgp-in')); return; }
     if (go) { track('click', { destination: go.getAttribute('data-rgp-go'), link_url: go.href, store: 'amazon', time_in_popup_ms: Date.now() - shownAt }); hide('link', true); return; }
     if (t === root) { hide('backdrop'); return; }
     if (t.closest && t.closest('.rgp-x')) { hide('close'); return; }

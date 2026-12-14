@@ -18,7 +18,13 @@ then show it a second time once they are engaged on the site."
   number counts down by itself. The X is in this bar.
 - **The cover beside the headline** on the green panel: five stars, Reedsy Discovery "Must Read", then **Order Rally
   Takes the Train today, get it before Christmas**.
-- Two lines about the book, then **Who is on your list?** with six chips so the reader thinks of a person: Grandkids,
+- **The book that inspired this site** (Matt, Dec 13: blend the homepage's line about the book with the opening of
+  /our-story): "Kelsey's mom talked about this story for years. She passed away in 2021 before she could write it, so
+  Kelsey wrote it for her, in memory of her parents and of Rally, our real corgi. Rally rides the train up the coast to
+  his grand-paw-rents and finds his courage in a dark tunnel. A 5-minute rhyming read-aloud, painted in real
+  watercolor." Told as "we", not as a quote from Kelsey. **Read our story** opens /our-story in the same tab; the card
+  tucks into the corner tab and comes along (GA4 `giftpop_link`, not a click to Amazon and not a "no").
+- **Who is on your list?** with six chips so the reader thinks of a person: Grandkids,
   Toddlers and preschoolers, Kids who love trains, Dog and corgi lovers, A new baby, Grandparents (`WHO`).
 - **Look inside: read the first 7 pages** (Matt: "add the preview of the book from the home page where they can scroll
   through it in the pop up"). The same seven pages as the homepage's "Turn a few pages with Rally", side by side: swipe

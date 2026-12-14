@@ -10,7 +10,7 @@ const TAG = "tag=rallytakesthe-20";
 {
   assert.equal(GIFTPOP_JS, giftpopMin(), "giftpop-assets.js matches giftpop.js (run node scripts/build_giftpop.mjs after editing it)");
   new Function(GIFTPOP_JS);
-  assert.ok(GIFTPOP_JS.length < 30000, "stays small: " + GIFTPOP_JS.length);
+  assert.ok(GIFTPOP_JS.length < 36000, "stays small: " + GIFTPOP_JS.length);
   assert.ok(!/[–—]|magical|magic|unforgettable/i.test(GIFTPOP_JS), "voice: no dashes, never magical");
   assert.ok(!/\p{Extended_Pictographic}/u.test(GIFTPOP_JS), "no emoji");
   assert.ok(!/fbq|ttq|hooks\.zapier/.test(GIFTPOP_JS), "no ad pixels, no lead hook");
@@ -76,7 +76,13 @@ function browser(path, opt = {}) {
   assert.ok(endLink.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && endLink.href.includes(TAG) && /7 of 25 pages/.test(endLink.textContent), "the last slide sends them to the book");
   assert.equal(root.querySelectorAll(".rgp-ld i").length, 8, "a dot per page and one for the end"); assert.ok(root.querySelector(".rgp-ld i").classList.contains("on"));
   assert.ok(root.querySelector(".rgp-la--p").hidden && !root.querySelector(".rgp-la--n").hidden, "arrows: next only at the start");
-  const links = [...root.querySelectorAll("a[href]")].filter((a) => a !== endLink);
+  // the story, in our words, with the way to the whole of it
+  assert.match(root.querySelector(".rgp-sy").textContent, /^The book that inspired this site/);
+  assert.match(root.querySelector("#rgp-p").textContent, /passed away in 2021 before she could write it, so Kelsey wrote it for her/);
+  assert.match(root.querySelector(".rgp-sy").textContent, /grand-paw-rents and finds his courage in a dark tunnel\. A 5-minute rhyming read-aloud, painted in real watercolor\./);
+  const story = root.querySelector('a[data-rgp-in="our_story"]');
+  assert.ok(story.getAttribute("href") === "/our-story" && !story.target, "our story opens on the site, in the same tab");
+  const links = [...root.querySelectorAll("a[href]")].filter((a) => a !== endLink && a !== story);
   assert.equal(links.length, 3, "three ways to give it");
   for (const a of links) {
     assert.ok(a.href.startsWith("https://www.amazon.com/") && a.href.includes(TAG), "Amazon, with our tag: " + a.href);
@@ -90,6 +96,9 @@ function browser(path, opt = {}) {
   assert.ok(root.querySelector(".rgp-cv img").alt, "the cover has alt text");
   assert.ok(b.d.getElementById("page").inert && b.d.documentElement.style.overflow === "hidden", "the page behind is held");
   assert.equal(b.ev("view")[0].popup_trigger, "first");
+  // "Read our story" is neither a click to Amazon nor a "no": the card tucks away and comes along to that page
+  { const s2 = browser("/", {}); await s2.go(11); const l = s2.card().querySelector('a[data-rgp-in]'); l.addEventListener("click", (e) => e.preventDefault()); l.click(); await wait(110);
+    assert.ok(!s2.w.localStorage.getItem("rgp-clicked") && !s2.w.localStorage.getItem("rgp-snooze") && s2.w.sessionStorage.getItem("rgp-tab") === "1" && s2.ev("link")[0].destination === "our_story"); }
   // closing it tucks it into the corner: not a "no"
   root.querySelector(".rgp-x").click(); await wait(110);
   assert.ok(!b.card() && !b.d.getElementById("page").inert && b.d.documentElement.style.overflow !== "hidden", "the page is theirs again");
