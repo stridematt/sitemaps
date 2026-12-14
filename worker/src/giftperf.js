@@ -92,19 +92,28 @@ export const GUIDE_CSS = `<style id="rtt-guide-layout">`
   + `.gg2{padding-left:24px;padding-right:24px}`
   + `.gg2-wrap{max-width:1080px;gap:56px}`
   + `.gg2>.rtt-s1{max-width:1080px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}`
-  + `#rgs-top{display:block;max-width:1080px;margin:0 auto 34px;min-height:480px;box-sizing:border-box}`
+  + `#rgs-top{display:block;max-width:1080px;margin:0 auto 34px;min-height:520px;box-sizing:border-box}`
   + `.rgs-fb{padding:26px 28px;border-radius:24px;background:#fffaf8;border:1px solid #efd9d2;font-family:Nunito,-apple-system,system-ui,sans-serif}`
   + `.rgs-fb__e{margin:0 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b8443a}`
   + `.rgs-fb__h{margin:0 0 14px;font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.15;color:#2b2622}`
   + `.rgs-fb__r{display:flex;gap:10px;max-width:720px}.rgs-fb__r input{flex:1;min-width:0;min-height:52px;padding:0 16px;font-size:16px;border:2px solid #ecd2cb;border-radius:14px;background:#fff}`
   + `.rgs-fb__r button{min-height:52px;padding:0 22px;border:0;border-radius:14px;background:#b8443a;color:#fff;font-weight:800;font-size:16px}`
   + `@media (max-width:980px){.gg2-wrap{gap:0}}`
-  + `@media (max-width:640px){#rgs-top{min-height:700px;margin:0 0 26px}.rgs-fb{padding:18px 14px;border-radius:20px}.rgs-fb__r{flex-direction:column}`
+  + `@media (max-width:640px){#rgs-top{min-height:750px;margin:0 0 26px}.rgs-fb{padding:18px 14px;border-radius:20px}.rgs-fb__r{flex-direction:column}`
   +   `.gg2-rm-c:not(:checked)+.gg2-intro{max-height:9.6em;overflow:hidden;position:relative}`
   +   `.gg2-rm-c:not(:checked)+.gg2-intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2em;background:linear-gradient(#fffdf800,var(--paper,#fffdf8))}`
   +   `.gg2-rm{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 14px;font-weight:800;color:var(--red,#b8443a);text-decoration:underline;text-underline-offset:3px;cursor:pointer}`
   +   `.gg2-rm-c:checked~.gg2-rm{display:none}}`
   + `@media (min-width:641px){.gg2-rm{display:none}}`
+  // 4. speed: parts below the first screen are not laid out until they come near it (content-visibility, as the hub's
+  //    bands). Heights measured on the live 6 year old guide (Dec 14 2026) at 390px and 1303px; "auto" keeps each part's
+  //    real height once drawn, so nothing jumps while scrolling. Gift cards from the third on.
+  + `.gg2-list>li.gg2-item:nth-child(n+3),#rtt-look-inside,.gg2-narrow,aside#rtt-live-promo,.gg2-shop,.gg2-tblwrap,footer#footer-sections{content-visibility:auto}`
+  + `.gg2-list>li.gg2-item:nth-child(n+3){contain-intrinsic-size:auto 990px}#rtt-look-inside{contain-intrinsic-size:auto 1220px}.gg2-narrow{contain-intrinsic-size:auto 1660px}`
+  + `aside#rtt-live-promo{contain-intrinsic-size:auto 472px}.gg2-shop{contain-intrinsic-size:auto 224px}.gg2-tblwrap{contain-intrinsic-size:auto 378px}footer#footer-sections{contain-intrinsic-size:auto 900px}`
+  + `@media (max-width:640px){.gg2-list>li.gg2-item:nth-child(n+3){contain-intrinsic-size:auto 840px}#rtt-look-inside{contain-intrinsic-size:auto 1072px}.gg2-narrow{contain-intrinsic-size:auto 2208px}`
+  +   `aside#rtt-live-promo{contain-intrinsic-size:auto 485px}.gg2-shop{contain-intrinsic-size:auto 437px}.gg2-tblwrap{contain-intrinsic-size:auto 1029px}footer#footer-sections{contain-intrinsic-size:auto 1950px}}`
+  + `@media print{.gg2-list>li.gg2-item,#rtt-look-inside,.gg2-narrow,aside#rtt-live-promo,.gg2-shop,.gg2-tblwrap,footer#footer-sections{content-visibility:visible}}`
   + `</style>`;
 
 const CAT_WORD = { "train-gifts": "train gift", books: "book", "stem-toys": "STEM toy", "art-gifts": "art gift", "outdoor-toys": "outdoor toy", games: "game", "stocking-stuffers": "stocking stuffer" };
