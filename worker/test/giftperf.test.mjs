@@ -1,7 +1,7 @@
 // Phone speed of the gift hub (src/giftperf.js): hero photo priority, off-screen bands, the cookie language read once.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout } from "../src/giftperf.js";
+import { giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout, guideSeo, guideFacts, guideSeoText, guidePhase } from "../src/giftperf.js";
 
 const IMG = '<img src="https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg" srcset="https://www.rallytakesthetrain.com/img/events/gift-hub-family-560.jpg 560w, https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg 960w" sizes="(max-width:820px) 92vw, 400px" width="960" height="1265" fetchpriority="high" decoding="async" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree">';
 const COOKIE = "<script id=\"rtt-cookie-l10n\">function lang(){ return 'en'; }\nfunction run(){\n  var L=lang(); if(!L) return; var tr=T[L];\n}</script>";
@@ -83,6 +83,38 @@ for (const p of ["/gift-guides/best-christmas-decorations", "/gift-guides/best-c
 }
 assert.ok(!giftPerf("<html><head></head><body><p>x</p></body></html>", "/gift-guides/best-christmas-gifts-for-5-year-olds").includes("rtt-guide-layout"), "no guide body, no change");
 console.log("ok guide layout");
+
+// Search titles and descriptions of the guides: urgency until Dec 21, last minute to Dec 24, the page's own after
+const PT = (m, d, h = 12) => Date.UTC(2026, m - 1, d, h + 8);   // noon Pacific
+assert.equal(guidePhase(PT(11, 20)), "ship"); assert.equal(guidePhase(PT(12, 21, 23)), "ship"); assert.equal(guidePhase(PT(12, 22, 0)), "last");
+assert.equal(guidePhase(PT(12, 24, 23)), "last"); assert.equal(guidePhase(PT(12, 25, 0)), ""); assert.equal(guidePhase(PT(1, 5)), ""); assert.equal(guidePhase(PT(10, 31)), "");
+const SEOP = (n) => `<!doctype html><html><head><title>Old</title><meta name="description" content="Old desc"><meta property="og:title" content="Old"><meta property="og:description" content="Old desc"><meta name="twitter:title" content="Old"><meta itemprop="name" content="Old"></head><body>`
+  + `<section class="gg2-quick"><ol><li><a href="#gg-rally"><span class="gg2-q__l">Our #1 pick</span><span class="gg2-q__n">Rally Takes the Train</span></a></li><li><a href="#p3"><span class="gg2-q__l">Best overall</span><span class="gg2-q__n">Story Time Chess</span></a></li></ol></section>`
+  + `<ol class="gg2-list"><li class="gg2-item gg2-item--rally" id="gg-rally"><p class="gg2-fit"><b>$999</b></p></li>`
+  + Array.from({ length: n }, (_, i) => `<li class="gg2-item" id="p${i}"><p class="gg2-fit"><b>${["About $15", "$25 to $50", "About $140, often less on sale", "Under $25"][i % 4]}</b> · Best for x</p></li>`).join("") + `</ol></body></html>`;
+const f = guideFacts(SEOP(9));
+assert.deepEqual(f, { n: 10, min: 15, max: 140, top: "Story Time Chess", under: false }, "count includes our book, prices skip it, top pick is not our book");
+const cats = ["gifts", "train-gifts", "books", "stem-toys", "art-gifts", "outdoor-toys", "games", "stocking-stuffers"];
+for (const c of cats) for (let a = 1; a <= 10; a++) for (const ph of ["ship", "last"]) {
+  const t = guideSeoText(c, a, { n: 13, min: 5, max: 140, top: "Melissa & Doug Wooden Magnetic Dress-Up Doll" }, ph);
+  assert.ok(t.title.length <= 64, `${c} ${a} ${ph} title ${t.title.length}: ${t.title}`);
+  assert.ok(t.desc.length <= 158, `${c} ${a} ${ph} desc ${t.desc.length}`);
+  assert.ok(t.title.includes(`for ${a} Year Olds`) && t.desc.includes(`for ${a} year olds`), "age in both");
+  assert.ok(ph === "ship" ? /Before Christmas/.test(t.title) && t.desc.startsWith("Get it before Christmas") : /Last-Minute/.test(t.title), "urgency " + t.title);
+  assert.ok(!/[–—]| - |!/.test(t.title + t.desc), "voice: no dashes or exclamation marks");
+}
+const path = "/gift-guides/best-christmas-games-for-7-year-olds";
+const shipped = guideSeo(SEOP(9), path, PT(12, 14));
+assert.ok(shipped.includes("<title>Games for 7 Year Olds 2026: 10 Picks to Get Before Christmas</title>"), shipped.slice(0, 200));
+assert.ok(shipped.includes('<meta name="description" content="Get it before Christmas: 10 games for 7 year olds, $15 to $140, picked by a mom and children&#39;s author.') || shipped.includes('<meta name="description" content="Get it before Christmas: 10 games for 7 year olds, $15 to $140, picked by a mom and children\'s author.'), "description");
+assert.ok(shipped.includes('<meta property="og:title" content="Games for 7 Year Olds 2026') && shipped.includes('<meta itemprop="name" content="Games for 7 Year Olds 2026'), "og and itemprop follow");
+assert.ok(guideSeo(SEOP(9), path, PT(12, 23)).includes("<title>Last-Minute Games for 7 Year Olds: 10 Picks (2026)</title>"), "last minute");
+assert.equal(guideSeo(SEOP(9), path, PT(12, 26)), SEOP(9), "after Christmas the page keeps its own");
+assert.equal(guideSeo(SEOP(9), "/gift-guides/best-christmas-decorations", PT(12, 14)), SEOP(9), "not an age guide");
+assert.equal(guideSeo("<html><head><title>x</title></head><body></body></html>", path, PT(12, 14)), "<html><head><title>x</title></head><body></body></html>", "no gift list, no change");
+const und = SEOP(3).replace(/<b>[^<]*<\/b> · Best/g, "<b>Under $25</b> · Best");
+assert.ok(guideSeo(und, "/gift-guides/best-christmas-stocking-stuffers-for-10-year-olds", PT(12, 14)).includes("stocking stuffers for 10 year olds, all under $25, picked by"), "all under $25");
+console.log("ok guide seo");
 
 // wired into discover() after siteDiet
 const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");

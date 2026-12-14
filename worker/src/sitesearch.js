@@ -22,7 +22,8 @@
 import { viatorRank } from "./viator.js";
 import { liveFor } from "./livelink.js";
 import { nearAllJson, findJson, nfTokens } from "./nearall.js";
-import { XN_Z3 } from "./hubsearch.js";
+import { XN_Z3, geoShard } from "./hubsearch.js";
+import { WK_CITIES } from "./wk-cities/index.js";
 import { BK_TRACK } from "./bktrack.js";
 
 export const SS_PATH = "/rtt/search.json";
@@ -30,7 +31,12 @@ const SS_YEAR = 2026;
 
 const US = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", PR: "Puerto Rico" };
 const CAP = { AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick", NL: "Newfoundland and Labrador", NS: "Nova Scotia", NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec", SK: "Saskatchewan", YT: "Yukon" };
-const CC_WORDS = { uk: "United Kingdom", gb: "United Kingdom", england: "United Kingdom", scotland: "United Kingdom", wales: "United Kingdom", usa: "United States", us: "United States", canada: "Canada" };
+const CC_WORDS = { uk: "United Kingdom", gb: "United Kingdom", england: "United Kingdom", scotland: "United Kingdom", wales: "United Kingdom", usa: "United States", us: "United States", canada: "Canada",
+  // Dec 14 2026: the search log has "poza rica mx", "nuernberg de", "roma it", "uberlandia br"
+  mx: "Mexico", mexico: "Mexico", de: "Germany", germany: "Germany", it: "Italy", italy: "Italy", br: "Brazil", brazil: "Brazil", fr: "France", france: "France", es: "Spain", spain: "Spain",
+  ie: "Ireland", ireland: "Ireland", au: "Australia", australia: "Australia", nz: "New Zealand", jp: "Japan", japan: "Japan", ph: "Philippines", philippines: "Philippines", nl: "Netherlands", netherlands: "Netherlands" };
+// the language of a guide written for local parents, from its address (shown beside its name when no English guide matches)
+const LANG_OF = [[/navidad|actividades/, "Spanish"], [/weihnacht|aktivitaeten/, "German"], [/noel|activites/, "French"], [/natale|attivita/, "Italian"], [/natal/, "Portuguese"], [/kerst/, "Dutch"], [/jul|joulu/, "Nordic"], [/swieta|boze/, "Polish"]];
 // a guide in another language is not offered in the English search
 const NOT_EN = /\/(?:christmas-events\/)?(?:[a-z-]*-)?(navidad|weihnacht|noel|natale|natal|kerst|jul-|julen|joulu|ziemas|kaledu|kaledos|boze|swieta|vanoce|vianoce|karacsony|craciun|bozic|novyy-god|rozhdestvo|kerstmis|activites|actividades|attivita|aktivitaeten|nadal|eguberri|juleaktiviteter)/;
 const KIND_WORDS = {
@@ -46,19 +52,20 @@ const miles = (a, b) => { const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dg 
 
 /* ---- the guides index: every live English city, state and country guide, at its current address ---- */
 let GX = { src: null, list: [] };
-export function buildGuides(live, moves) {
+export function buildGuides(live, moves, other) {
   const out = [], to = (moves && moves.to) || new Map();
   for (const [p, c] of Object.entries((live && live.cities) || {})) {
-    if (!Array.isArray(c) || NOT_EN.test(p)) continue;
+    if (!Array.isArray(c) || NOT_EN.test(p) !== !!other) continue;
     const code = ((p.match(/-([a-z]{2})$/) || [])[1] || "").toUpperCase(), country = c[3] || "";
     const reg = country === "United States" && US[code] ? code : country === "Canada" && CAP[code] ? code : "";
     const regName = reg ? (US[reg] || CAP[reg]) : "";
-    const label = reg ? `${c[2]}, ${reg}` : country && country !== c[2] ? `${c[2]}, ${country === "United Kingdom" ? "UK" : country}` : c[2];
+    let label = reg ? `${c[2]}, ${reg}` : country && country !== c[2] ? `${c[2]}, ${country === "United Kingdom" ? "UK" : country}` : c[2];
+    if (other) { const L = LANG_OF.find(([rx]) => rx.test(p)); label += ` (${L ? L[1] : "local language"})`; }
     const lat = typeof c[7] === "number" ? c[7] : null, lng = typeof c[8] === "number" ? c[8] : null;
-    out.push({ u: to.get(p) || p, op: p, nm: c[2], label, n: c[0] || 0, f: c[1] || 0, lat, lng, k: "city", fl: to.has(p) ? 1 : 0,
+    out.push({ u: to.get(p) || p, op: p, nm: c[2], label, n: c[0] || 0, f: c[1] || 0, lat, lng, k: "city", fl: to.has(p) ? 1 : 0, reg,
       name: norm(c[2]), extra: norm([reg, regName, country, country === "United Kingdom" ? "uk england scotland wales" : ""].join(" ")) });
   }
-  for (const [p, g] of Object.entries((live && live.guides) || {})) {
+  for (const [p, g] of Object.entries((!other && live && live.guides) || {})) {
     if (!g || (g.kind !== "state" && g.kind !== "country") || NOT_EN.test(p)) continue;
     out.push({ u: p, op: p, nm: g.name, label: g.kind === "state" ? `${g.name} guide` : `${g.name} guide`, n: g.e || 0, f: g.f || 0, lat: null, lng: null, k: g.kind, fl: 0, name: norm(g.name), extra: g.kind === "state" ? "state" : "country" });
   }
@@ -66,11 +73,15 @@ export function buildGuides(live, moves) {
 }
 function guides(live, moves) {
   const k = `${live.generated || ""}|${live.today || ""}|${(moves && moves.at) || 0}|${(moves && moves.to && moves.to.size) || 0}`;
-  if (GX.key !== k) GX = { key: k, list: buildGuides(live, moves) };
+  if (GX.key !== k) GX = { key: k, list: buildGuides(live, moves), other: null };
   return GX.list;
 }
+function otherGuides(live, moves) { guides(live, moves); if (!GX.other) GX.other = buildGuides(live, moves, true); return GX.other; }
 /* the guides a query names. Returns [{entry, score, used: Set of token indexes}] best first */
-const ALIAS = { nyc: "new york city", ny: "new york", la: "los angeles", sf: "san francisco", dc: "washington", philly: "philadelphia", vegas: "las vegas", nola: "new orleans", dfw: "dallas", chi: "chicago", atl: "atlanta", saint: "st", ste: "st", mount: "mt", fort: "ft" };
+const ALIAS = { nyc: "new york city", ny: "new york", la: "los angeles", sf: "san francisco", dc: "washington", philly: "philadelphia", vegas: "las vegas", nola: "new orleans", dfw: "dallas", chi: "chicago", atl: "atlanta", saint: "st", ste: "st", mount: "mt", fort: "ft",
+  // Dec 14 2026: local names people type for cities with English guides
+  nurnberg: "nuremberg", nuernberg: "nuremberg", munchen: "munich", muenchen: "munich", koln: "cologne", koeln: "cologne", roma: "rome", wien: "vienna", praha: "prague", firenze: "florence", venezia: "venice", milano: "milan", napoli: "naples", lisboa: "lisbon", kobenhavn: "copenhagen", bruxelles: "brussels" };
+const STATE_OF = {}; for (const [c, n] of Object.entries(US)) { STATE_OF[c.toLowerCase()] = c; STATE_OF[norm(n)] = c; }
 export function matchGuides(list, toks) {
   const kindOnly = toks.length > 0 && toks.every((w) => KIND_OF[norm(w)]);
   const T = [].concat(...toks.map(norm).map((w) => (ALIAS[w] && !(w === "ny" && toks.length > 1) ? ALIAS[w] : w).split(" "))), q = T.join(" "), res = [];
@@ -85,8 +96,16 @@ export function matchGuides(list, toks) {
       if (N.every((w, j) => T[i + j] === w)) { score = 100 + 3 * (N.length - 1); exact = true; for (let j = 0; j < N.length; j++) used.add(i + j); }
     }
     // typeahead: the query is the start of the name ("manch", "new yo"); whole words ("new york" for New York City) rank high
-    if (!score && q.length >= 3 && !kindOnly && nm.startsWith(q)) { score = nm.startsWith(q + " ") ? (T.length > 1 ? 98 : 85) : 70; exact = score === 98; T.forEach((_, i) => used.add(i)); }
+    let pre = 0;
+    if (!score && q.length >= 3 && !kindOnly && nm.startsWith(q)) { score = nm.startsWith(q + " ") ? (T.length > 1 ? 98 : 85) : 70; exact = score === 98; pre = 1; T.forEach((_, i) => used.add(i)); }
     if (!score) continue;
+    // Dec 14 2026 ("salem ma" found Salem, OR): a different U.S. state named right after the name, or anywhere by its
+    // full name, means another town of that name
+    if (e.reg && US[e.reg]) {
+      const last = Math.max(...used), nx = T[last + 1], nx2 = nx && T[last + 2] ? nx + " " + T[last + 2] : "";
+      const named = (nx && nx.length === 2 && STATE_OF[nx]) || (nx2 && STATE_OF[nx2]) || T.map((w, i) => !used.has(i) && w.length > 3 && STATE_OF[w]).find(Boolean);
+      if (named && named !== e.reg) { score -= 60; exact = false; }
+    }
     // the other words name its state, province or country ("london ontario", "portland or", "austin texas")
     const ex = " " + e.extra + " ";
     T.forEach((w, i) => { if (!used.has(i) && w.length >= 2 && ex.includes(" " + w + " ")) { score += 30; used.add(i); } });
@@ -94,13 +113,14 @@ export function matchGuides(list, toks) {
     if (e.k !== "city") score -= 12;
     // words left over that are not a kind of event ("new" in "new york" when matching York) count against the match
     T.forEach((w, i) => { if (!used.has(i) && !KIND_OF[w]) score -= 15; });
-    res.push({ e, score: score + Math.min(9, Math.log10(1 + e.n) * 3) + e.fl * 2, used, exact });
+    res.push({ e, score: score + Math.min(9, Math.log10(1 + e.n) * 3) + e.fl * 2, used, exact, pre });
   }
   if (!res.length && !kindOnly && q.length >= 4) {
     // Dec 6 2026: typos ("glasow", "manchster", "edinburg"): the closest names one or two letters away, same first letter
     const max = q.length >= 8 ? 2 : 1;
     for (const e of list) {
-      if (!e.name || e.name[0] !== q[0] || Math.abs(e.name.length - q.length) > max) continue;
+      // Dec 14 2026: a wrong first letter too, for longer names ("oasadena")
+      if (!e.name || (e.name[0] !== q[0] && q.length < 6) || Math.abs(e.name.length - q.length) > max) continue;
       const dd = lev(e.name, q, max);
       if (dd <= max) res.push({ e, score: 90 - dd * 6 + Math.min(9, Math.log10(1 + e.n) * 3) - (e.k !== "city" ? 12 : 0), used: new Set(T.map((_, i) => i)), exact: true, fuzzy: 1 });
     }
@@ -162,7 +182,7 @@ export async function offersFor(env, toks, place, kind, day, opt) {
     // Dec 7 2026: FareHarbor experiences first, Viator tours after. Since Dec 9 both open their booking page in a new tab.
     rows.sort((a, b) => (/^viator:/.test(a.id) - /^viator:/.test(b.id)));
     // one per seller: several listings from one company are usually the same outing by age group or seat class
-    const cos = new Set(opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
+    const cos = new Set(opt.skipP ? await opt.skipP : opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
     // three cards: FareHarbor first, and the third goes to the best Viator tour when there is one (Viator fills any
     // place FareHarbor leaves empty)
     { const fh = rows.filter((o) => !/^viator:/.test(o.id)), vi = rows.filter((o) => /^viator:/.test(o.id)).sort((a, b) => viatorRank(a.nm, a.lo, a.cur) - viatorRank(b.nm, b.lo, b.cur)), nf = Math.min(fh.length, vi.length ? 2 : 3);
@@ -211,10 +231,77 @@ export async function addLive(out, ctx, deps) {
   return out;
 }
 
+/* Dec 14 2026 (Matt: "improve search speed and accuracy"), from two weeks of the search log:
+   - kind words typed wrong ("nurcracker") are read as the kind;
+   - a U.S. town without a guide ("winnemucca", "salem ma", "elkin", "seneca sc") is found in the U.S. place list
+     (/rtt/geo/us, the hub finder's) and answered with the guides and events around it;
+   - Rally's own pages ("contact", "about", "wholesale", "register my event") come back as pages;
+   - "this weekend" / "today" set the sheet's filter, and a city with a weekend page offers it. */
+const KIND_FIX = Object.keys(KIND_OF).filter((w) => w.length >= 6);
+function fixKind(w) {
+  if (KIND_OF[w] || w.length < 6 || /^\d/.test(w)) return w;
+  const max = w.length >= 9 ? 2 : 1;
+  for (const k of KIND_FIX) if (Math.abs(k.length - w.length) <= max && k[0] === w[0] && lev(k, w, max) <= max) return k;
+  return w;
+}
+const PAGES = [
+  ["/our-story", "Our story, and how to reach us", "Rally Takes the Train, written by Kelsey in memory of her mom", "contact about email reach story author kelsey who us team"],
+  ["/", "Rally Takes the Train, the book", "The corgi train picture book behind this site", "book rally rtt corgi buy picture amazon kindle"],
+  ["/verified-event-badge", "For event organizers: get Verified", "List your event and unlock your Verified badge", "organizer organizers register registration verified verify badge host list add submit management manage claim"],
+  ["/press", "Press kit", "Media, reviews and images", "press media kit journalist reviews"],
+  ["/wholesale", "Wholesale", "Order the book for your store", "wholesale bookstore retailer retail stockist bulk"],
+  ["/for-educators", "For teachers", "Classroom ideas and a free book for teachers", "teacher teachers educator educators classroom school library librarian"],
+  ["/coloring-pages", "Free coloring pages", "Train coloring pages to print", "coloring colouring printable printables activity sheets"],
+  ["/ad-free", "Remove ads", "Browse Rally ad free", "ads ad free adfree advert"],
+  ["/returns", "Returns", "Returns and refunds", "return returns refund refunds"],
+  ["/privacy", "Privacy", "How Rally handles your data", "privacy cookies data"],
+  ["/blog", "Blog", "Stories and guides from Rally", "blog articles"],
+  ["/museums", "Train museums", "Train museums to visit with kids", "museum museums"],
+  ["/dogs-on-trains", "Dogs on trains", "Taking your dog on the train", "dog dogs pet pets"]
+];
+const PG_OF = {}; PAGES.forEach((p, i) => p[3].split(" ").forEach((w) => { (PG_OF[w] = PG_OF[w] || []).push(i); }));
+export function pagesFor(toks) {
+  const T = toks.map(norm).filter(Boolean); if (!T.length || T.length > 4) return [];
+  const hit = new Map(); T.forEach((w) => { let L = PG_OF[w]; if (!L && w.length >= 6) { const k = Object.keys(PG_OF).find((k) => k.length >= 6 && k[0] === w[0] && Math.abs(k.length - w.length) <= 1 && lev(k, w, 1) <= 1); L = k ? PG_OF[k] : null; } (L || []).forEach((i) => hit.set(i, (hit.get(i) || 0) + 1)); });
+  return [...hit.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 2).map(([i]) => ({ u: PAGES[i][0], nm: PAGES[i][1], m: PAGES[i][2] }));
+}
+const GEO = new Map();
+async function geoRows(name, ctx, deps) {
+  const sh = name.slice(0, 2); if (!/^[a-z0-9_]{2}$/.test(sh)) return null;
+  if (!GEO.has(sh)) {
+    let S = null;
+    try { S = deps && deps.geo ? await deps.geo(sh) : await (await geoShard("/rtt/geo/us/" + sh + ".json", "GET", ctx || { waitUntil() { } })).json(); } catch (e) { S = null; }
+    if (GEO.size > 120) GEO.delete(GEO.keys().next().value);
+    GEO.set(sh, S || {});
+  }
+  return (GEO.get(sh) || {})[name] || null;
+}
+/* a U.S. town the words name: the longest run of words that is a town, with a state if one is named; most ZIP codes first */
+export async function geoTown(toks, ctx, deps) {
+  let W = toks.map(norm).filter((w) => w && !KIND_OF[w]); if (!W.length) return null;
+  let st = "";
+  const last = W[W.length - 1], last2 = W.length > 2 ? W[W.length - 2] + " " + last : "";
+  if (last2 && STATE_OF[last2] && W.length > 2) { st = STATE_OF[last2]; W = W.slice(0, -2); }
+  else if (STATE_OF[last] && W.length > 1) { st = STATE_OF[last]; W = W.slice(0, -1); }
+  W = W.map((w) => (w === "saint" || w === "ste" ? "st" : w === "mount" ? "mt" : w === "fort" ? "ft" : w));
+  let tries = 0;
+  for (let n = Math.min(4, W.length); n >= 1; n--) for (let i = 0; i + n <= W.length; i++) {
+    const name = W.slice(i, i + n).join(" "); if (name.length < 4 || STATE_OF[name]) continue;
+    if (++tries > 6) return null;
+    let rows = await geoRows(name, ctx, deps); if (!rows || !rows.length) continue;
+    if (st) rows = rows.filter((r) => r[1] === st); if (!rows.length) continue;
+    const r = rows.slice().sort((a, b) => (b[4] || 0) - (a[4] || 0))[0];
+    return { nm: `${r[0]}, ${r[1]}`, lat: r[2], lng: r[3], used: new Set(W.slice(i, i + n)), st: st ? 1 : 0 };
+  }
+  return null;
+}
+const WK_BASE = new Set(WK_CITIES.map((c) => c.base));
+
 export async function siteSearchJson(request, env, ctx, deps) {
   const u = new URL(request.url), cf = request.cf || {};
-  const raw = (u.searchParams.get("q") || "").slice(0, 80);
-  const toks = nfTokens(raw).filter((w) => !/^(nearby|around|closest|close|today|tonight|weekend|this|free|whats|things|do|fun|best|top|ideas)$/.test(w));
+  const raw = (u.searchParams.get("q") || "").slice(0, 80).replace(/([a-z]{3,})[\s,]+me\s*$/i, (m, w) => (/^(near|around|to|for|with|by|help|tell|show)$/i.test(w) ? m : w + " maine"));
+  const toks = nfTokens(raw).filter((w) => !/^(nearby|around|closest|close|today|tonight|weekend|this|free|whats|things|do|fun|best|top|ideas)$/.test(w)).map(fixKind);
+  const when = /\bweekend\b/i.test(raw) ? "wk" : /\b(today|tonight)\b/i.test(raw) ? "today" : "";
   // "near me" typed, or only a kind of event ("santa", "christmas lights", "polar express"): around the reader
   const near = u.searchParams.get("near") === "1" || /\b(near me|nearby|around me|close to me|closest)\b/i.test(raw) || (toks.length > 0 && toks.every((w) => KIND_OF[norm(w)]));
   let lat = parseFloat(u.searchParams.get("lat")), lng = parseFloat(u.searchParams.get("lng"));
@@ -225,28 +312,47 @@ export async function siteSearchJson(request, env, ctx, deps) {
   const key = `https://rtt-ss.internal/v1/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
+  const T0 = Date.now(), tm = {};
+  // the Christmas Live globe is read while everything else runs, not after (it can take up to 900 ms)
+  const globeP = deps && deps.getGlobe ? Promise.resolve().then(() => deps.getGlobe(ctx)).catch(() => null) : null;
   let live = null, moves = null;
   try { [live, moves] = await Promise.all([deps.getLive(ctx, env), deps.loadMoves(env)]); } catch (e) { }
   const G = live ? guides(live, moves) : [];
-  const M = toks.length ? matchGuides(G, toks) : [];
+  let M = toks.length ? matchGuides(G, toks) : [];
+  // typeahead: one city clearly ahead ("san die", "corpus chr") is the place
+  if (M.length && !M[0].exact && M[0].pre && M[0].e.k === "city" && toks.join(" ").length >= 4 && (M.length === 1 || M[0].score >= M[1].score + 8)) M[0].exact = true;
+  // no English guide by that name: a guide written in the city's own language ("poza rica mx", "regensburg")
+  if (live && toks.length && !(M.length && M[0].exact && !M[0].fuzzy)) { const O = matchGuides(otherGuides(live, moves), toks).filter((m) => m.exact && !m.fuzzy); if (O.length) M = O.concat(M.filter((m) => !m.exact)).slice(0, 8); }
   let top = M.length && M[0].exact ? M[0] : null, topPt = null;
+  // a U.S. town the guides don't name ("winnemucca", "salem ma", "elkin"): before guessing a near spelling
+  let town = null;
+  if (toks.length && (!top || top.fuzzy) && !/^\d{5}$/.test(toks[0] || "") && !toks.every((w) => KIND_OF[norm(w)])) {
+    try { town = await within(geoTown(toks, ctx, deps), 1500, null); } catch (e) { town = null; }
+    if (town) { top = null; M = M.filter((m) => !m.fuzzy); }
+  }
+  tm.place = Date.now() - T0;
   if (top) { topPt = await coordsFor(env, top.e); if (!topPt) top = null; }
   // a U.S. ZIP code: the middle of its area (the hub finder's ZIP3 table)
   const zip = /^\d{5}$/.test(toks[0] || "") && toks.length <= 2 ? toks[0] : "", zpt = zip && XN_Z3[zip.slice(0, 3)];
-  const rest = top ? toks.filter((_, i) => !top.used.has(i)) : zpt ? toks.slice(1) : toks;
+  const rest = top ? toks.filter((_, i) => !top.used.has(i)) : zpt ? toks.slice(1) : town ? toks.filter((w) => !town.used.has(norm(w)) && !STATE_OF[norm(w)]) : toks;
   const kind = rest.map((w) => KIND_OF[norm(w)]).find(Boolean) || "";
   const words = rest.filter((w) => !KIND_OF[norm(w)]).map(norm).filter(Boolean);
 
   // where to look around: the named place, else the reader (near me), else nowhere
   let pt = null, placeOut = null;
   let where = "";
-  if (top) { pt = topPt; placeOut = { nm: top.e.label, u: top.e.u, n: top.e.n, f: top.e.f }; }
+  if (top) { pt = topPt; placeOut = { nm: top.e.label, u: top.e.u, n: top.e.n, f: top.e.f }; if (WK_BASE.has(top.e.op) && top.e.u !== top.e.op) placeOut.wk = top.e.u.replace(/\/$/, "") + "/this-weekend"; }
+  else if (town) { pt = { lat: town.lat, lng: town.lng }; placeOut = { nm: town.nm, u: "", town: 1 }; }
   else if (zpt && zpt[0]) { pt = { lat: zpt[0], lng: zpt[1] }; placeOut = { nm: "ZIP " + zip, u: "", zip }; }
   else if (near) {
     if (hasLoc) { pt = { lat, lng }; where = "you"; }
     else if (cf.latitude != null) { pt = { lat: +cf.latitude, lng: +cf.longitude }; where = cf.city || ""; }
   }
 
+  const offerToks = words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w)));
+  const T1 = Date.now();
+  const ex0P = offersFor(env, kind === "train" && pt ? [] : offerToks, pt, kind === "train" ? "" : kind, day, { keep: 1 });
+  const xtP = offersFor(env, pt ? [] : (kind === "train" ? ["train"] : offerToks), pt, "", day, { trains: 1, skipP: ex0P.then((r) => (r || []).map((o) => o.co).filter(Boolean)) });
   let ev = [], tr = [], ch = [];
   if (pt) {
     const nu = new URL(request.url); nu.pathname = "/christmas-events-for-kids/near.json"; nu.search = "";
@@ -275,22 +381,24 @@ export async function siteSearchJson(request, env, ctx, deps) {
       ch = (F.ch || []).slice(0, 3).map((c) => ({ u: c.u, nm: c.nm, town: c.town, mi: c.mi, t: (c.t || []).slice(0, 4) }));
     } catch (e) { console.log("ss find", e && e.message); }
   }
+  tm.events = Date.now() - T1;
   if (kind === "train") ev = ev.filter((x) => /train|express|railway|railroad/i.test(x.nm)).concat(ev.filter((x) => !/train|express|railway|railroad/i.test(x.nm))).slice(0, 12);
-  const offerToks = words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w)));
-  const ex0 = await offersFor(env, kind === "train" && pt ? [] : offerToks, pt, kind === "train" ? "" : kind, day, { keep: 1 });
   // more train experiences to book (Dec 6 2026, Matt: every train on FareHarbor, Christmas or not, in its own section):
-  // near the place, or by name for a train search, never a seller already shown above
-  const xt = (await offersFor(env, pt ? [] : (kind === "train" ? ["train"] : offerToks), pt, "", day, { trains: 1, skip: ex0.map((o) => o.co).filter(Boolean) })) || [];
-  const ex = ex0.map(({ co, ...o }) => o);
+  // near the place, or by name for a train search, never a seller already shown above (read at the same time, Dec 14)
+  const [ex0, xt0] = await Promise.all([ex0P, xtP]); const xt = xt0 || [];
+  tm.offers = Date.now() - T1;
+  const ex = (ex0 || []).map(({ co, ...o }) => o);
 
   // guides: the named place first, then other matches; with only a kind or "near me", the closest guides
-  let g = M.filter((m) => m.e.k === "city" || m.exact).slice(0, 4).map((m) => ({ u: m.e.u, nm: m.e.label, n: m.e.n, f: m.e.f, k: m.e.k }));
+  let g = town ? [] : M.filter((m) => m.e.k === "city" || m.exact).slice(0, 4).map((m) => ({ u: m.e.u, nm: m.e.label, n: m.e.n, f: m.e.f, k: m.e.k }));
   if (!g.length && pt) {
-    g = G.filter((e) => e.k === "city" && e.lat != null && e.n > 0).map((e) => ({ e, d: miles(pt, e) })).filter((x) => x.d < 120)
-      .sort((a, b) => a.d - b.d).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
+    g = G.filter((e) => e.k === "city" && e.lat != null && e.n > 0).map((e) => ({ e, d: miles(pt, e) })).filter((x) => x.d < 300)
+      .sort((a, b) => a.d - b.d).filter((x, i) => x.d < 120 || i < 2).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
   }
-  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt };
-  try { await addLive(out, ctx, deps); } catch (e) { console.log("ss live", e && e.message); }
+  const pg = pagesFor(toks);
+  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg };
+  try { await addLive(out, ctx, globeP ? Object.assign({}, deps, { getGlobe: () => globeP }) : deps); } catch (e) { console.log("ss live", e && e.message); }
+  tm.all = Date.now() - T0; out.t = tm;   // where the time went, for checking speed live
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": `public, max-age=${near ? 600 : 1800}` } })).catch(() => { }));
   return out;
 }
@@ -617,7 +725,7 @@ function onInput(){var q=input.value.trim();if(q)qlabel='';if(nmb){nmb.setAttrib
  if(q.length<2){if(ctl)try{ctl.abort()}catch(e){};idle();return}
  var k=key(q);if(cache[k]){render(q,cache[k]);return}
  busy(1);if(!list.querySelector('[data-t=guide],[data-t=event],[data-t=train],[data-t=service],[data-t=book]'))skel();
- tmr=setTimeout(function(){run(q)},180)}
+ tmr=setTimeout(function(){run(q)},130)}
 function run(q,near){var my=++seq;if(ctl)try{ctl.abort()}catch(e){}ctl=w.AbortController?new AbortController():null;busy(1);if(near)skel();
  var u=API+'?q='+encodeURIComponent(q)+(near?'&near=1'+(GEO?'&lat='+GEO.lat.toFixed(2)+'&lng='+GEO.lng.toFixed(2):''):'');
  fetch(u,{credentials:'omit',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){if(my!==seq)return;if(!near)cache[key(q)]=j;render(near?'':q,j,near)}).catch(function(e){if(my!==seq||(e&&e.name==='AbortError'))return;fail(q)})}
@@ -656,11 +764,11 @@ function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)ret
   track('site_search_request',{search_term:String(body.q).slice(0,80),newsletter:body.nl});track('generate_lead',{lead_source:'search_request',value:1,currency:'USD'})
  }).catch(function(){bt.disabled=false;bt.textContent='Send request';er.textContent='That didn\u2019t send. Please check your connection and try again.';er.hidden=false})}
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
-function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
+function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;if(!refilter&&j.when&&F==='all')setF(j.when);if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
  var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl?' near '+esc(pl):'';
  var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&x.u===j.place.u;var row=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+'\u00a0mi':''),'','',top?'s-top':'');
  if(x.lv){var cn=String(x.nm).split(',')[0];if(top)row+=lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<b><span class="s-lvd"></span>LIVE</b><span class="s-lvt">Watch live in '+esc(cn)+'</span>'+(x.lvn?'<span class="s-lvn">'+plural(x.lvn,'video','videos')+'</span>':''),' s-lvrow');else row='<div class="s-lw" role="presentation">'+row+lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<span class="s-lvd"></span>LIVE')+'</div>'}
- g+=row});
+ g+=row;if(top&&j.place.wk&&j.when)g+=opt('weekend',i++,j.place.wk,box('cal'),'This weekend in '+esc(String(j.place.nm).split(',')[0]),'Events, trains and things to book, Saturday and Sunday')});
  var EV=j.ev||[],td=today();fbar.hidden=EV.length<4;
  var EVf=EV.filter(function(x){return F==='all'||(F==='free'&&x.free)||(F==='today'&&x.d<=td&&(x.e||x.d)>=td)||(F==='wk'&&isWk(x))});
  var ev='';EVf.slice(0,5).forEach(function(x){var row=opt('event',i++,x.u,dtile(x.d,x.e,x.one),mark(x.nm,q),[emeta(x),x.city+(x.st&&x.st.length===2?', '+x.st:''),mi(x.mi)].filter(Boolean).join(' \u00b7 '),x.free?'<span class="s-tg s-tg--free">Free</span>':'');
@@ -672,14 +780,16 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">'+(/^viator:/.test(x.id||'')?'Viator':'Partner')+'</span><span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo'+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
  var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});if(ex&&j.kind!=='train'&&j.kind!=='eve')ex+=opt('hub',i++,'/experiences'+(j.kind&&/^(santa|lights|show|market|crafts)$/.test(j.kind)?'#'+({santa:'santa',lights:'lights',show:'show',market:'types',crafts:'workshop'})[j.kind]:''),box('star'),'See every Christmas experience to book','Lights tours, Santa, sleigh rides, cruises and workshops','','','s-hub');
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
+ var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box('star'),mark(x.nm,q),x.m||'')});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
- var gp='',dl=dleft();if(!gf&&total&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift? Our picks for kids','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
- var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
+ var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift? Our picks for kids','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
+ var G={g:group('g',j.place&&!near?(j.place.u?'':'City guides near '+esc(j.place.nm)):near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
+ G.pg=group('pg','On Rally',pg);
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
  if(gf)h+=group('gifts','Gift ideas',gf);else h+=gp;
- (j.kind==='eve'?['ch','g','ev','ex','tr','xt']:['g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
+ (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';

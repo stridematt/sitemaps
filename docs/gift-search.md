@@ -147,6 +147,21 @@ rows and the gift list use a short **Get it**. The heart save button is now **+ 
 once saved); the heart stays only on the My gift list button. On phones the two buttons on cards and #1 tiles stack
 full width. GA events are unchanged.
 
+## Search titles and descriptions of the 80 guides (Dec 14 2026)
+
+Matt: urgency of getting it before Christmas, tied to the age and the kind of gift. The Worker sets them as it serves
+each guide (`worker/src/giftperf.js` `guideSeo`, test `worker/test/giftperf.test.mjs`), in the title, og/twitter
+title and description, and the head itemprops. Built from the page itself: the number of picks (our book counted, as
+the page counts it), the price range on the cards (or "all under $25"), and the first quick pick that is not our book.
+
+| Dates (Pacific) | Title | Description starts |
+|---|---|---|
+| Nov 1 to Dec 21 | `Train Gifts for 5 Year Olds: 11 Picks to Get Before Christmas` (64 characters at most; falls back to `... 2026: Get Them Before Christmas`) | `Get it before Christmas: 11 train gifts for 5 year olds, $15 to $140, picked by a mom and children's author. Top pick: ...` |
+| Dec 22 to 24 | `Last-Minute Train Gifts for 5 Year Olds: 11 Picks (2026)` | `Last-minute train gifts for 5 year olds: ... Order today and check the arrive-by date on Amazon.` |
+| Dec 25 to Oct 31 | the page's own (hand-written in Squarespace) | the page's own |
+
+Checked against all 80 live pages on Dec 14: every page has a top pick and a price range.
+
 ## Google Analytics on the hub and all 80 guides (Dec 14 2026)
 
 **Amazon clicks: one event, `affiliate_click`.** The site's page code sends it for every link straight to amazon.com
