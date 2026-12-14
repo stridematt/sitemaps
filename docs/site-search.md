@@ -123,6 +123,33 @@ carry `data-ke-skip` and `data-no-rbo` so the email gate and the Boarding pass p
 FareHarbor link on the site sends. `site_search_book_sheet` and `site_search_book_new_tab` stopped on Dec 9. `search` is sent **once per query** when the results have settled (1.4 s,
 the same moment `search_log` counts a view) and on a pick or Enter if it wasn't sent yet (`sentQ`).
 
+**Speed and accuracy pass (Dec 14 2026).** Matt: "improve search speed and accuracy". From two weeks of `search_log`
+(1,434 result lists, 199 with nothing, 107 left without opening anything) and live timings (300 to 900 ms for a new
+search, about 3 ms repeated):
+- **Speed:** the things to book (`ex`, `xt`) are read at the same time as the events, not after them (`xt` waits only
+  for the sellers to leave out, `opt.skipP`); the Christmas Live globe is read from the start (it could add up to
+  900 ms at the end); the sheet waits 130 ms after a keystroke instead of 180. Each answer carries `t` (ms for place,
+  events, offers, all) to check speed live.
+- **A U.S. town without a guide** ("winnemucca", "elkin", "seneca sc", "mullica hill") is found in the U.S. place
+  list (`geoTown`, the same `/rtt/geo/us` files as the hub finder) before any near spelling, and answered with the
+  guides and events around it ("City guides near Elkin, NC"); guides up to 300 miles when none are within 120.
+- **A different state named after a town** is that town: "salem ma" was Salem, OR. "portland me" is Maine.
+- **Typing:** one city clearly ahead is the place ("san die", "corpus chr").
+- **Abroad:** a guide in the city's own language when there is no English one ("poza rica mx" finds the Spanish
+  guide, labelled "(Spanish)"); country words mx, de, it, br, fr, es and more; local names (nurnberg, munchen, roma,
+  wien, praha and others) find the English guide.
+- **Typos:** a wrong first letter in longer names ("oasadena"), kind words ("nurcracker"), page words ("museam").
+- **Rally's own pages** ("contact", "about", "registration", "wholesale", "teachers", "coloring") in an "On Rally"
+  group (`PAGES`, `pagesFor`); first when no place is named. "contact" and "about" go to Our Story (it has the email).
+- **"this weekend" / "today"** turn on the sheet's matching filter, and a city with a weekend page gets a "This
+  weekend in <City>" row under its guide.
+- **Trains and events by name** (`findJson`, shared with the hub finder): trains matching most of the words win
+  ("museums coopersville marne railway michigan", an old address read as words, finds the railway); an event search
+  that finds nothing tries again without its first word.
+- The gift banner shows only above guides, events, trains or things to book (not above a page alone).
+Tests: the end of `worker/test/sitesearch.test.mjs` runs these searches against the real `tools/truth/live.json` and
+`tools/geo/us`.
+
 ## 2. The hub finder (`/christmas-events-for-kids`)
 
 **Since Dec 9 2026 the main search box opens the header search** (`worker/src/hubpill.js`, applied after `healHub`).
