@@ -57,6 +57,7 @@ import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
 import { EXP_PATHS, EXP_PATH, EXP_INDEXABLE, expServe } from "./experiences.js";   // Dec 10 2026: /experiences hub (indexable since Matt asked for SEO; listed in the new-pages sitemap)
+import { heroLean, cardsLean } from "./heroperf.js";   // Dec 13 2026: the events header animation without a layout per frame, cards laid out near the screen only (flagship guides)
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -1709,16 +1710,36 @@ function wkSharedPath(path) {
   if (!path || !path.endsWith(MD_WK)) return false;
   const ob = MOVES.from.get(path.slice(0, -MD_WK.length)); return !!(ob && WK_MOVED.has(ob));
 }
-async function warmWeekend(env, ctx) {
+/* Dec 13 2026 (cron: "exceeded memory limit" and "exceeded CPU time limit" every 10 minutes): each page was served from
+   its shared copy at once and its rebuild left running in the background (sharedPage's refresh), so the loop was over in
+   a second while all 248 rebuilds ran at the same time in one isolate, the state ones healing their 16 to 20 pool guides
+   each. Now the cron waits for each rebuild, builds one page at a time, and stops at WARM_MAX pages or WARM_BUDGET_MS:
+   the pages whose shared copy (KV, every data center) is oldest or missing go first, so every page is still rebuilt well
+   inside the 2 hours a copy may be served (PAGE_MAX_STALE_MS), and a visitor who comes first gets the stale copy and
+   its rebuild as before. */
+var WARM_MAX = 20, WARM_BUDGET_MS = 25 * 1e3;
+async function warmOrder(paths, env, now) {
+  const built = new Map(); const kv = env && env.RTT_ASSETS;
+  try { if (kv && kv.list) { const pre = `page:${BUILD}:${refToday(now)}:`; let cursor;
+    for (let i = 0; i < 10; i++) { const l = await kv.list({ prefix: pre, cursor }); for (const k of l.keys || []) built.set(k.name.slice(pre.length), +(k.metadata && k.metadata.built) || 0); if (l.list_complete || !l.cursor) break; cursor = l.cursor; } } } catch (e) { console.log("warm order", e && e.message); }
+  return paths.map((p, i) => [p, built.get(p) || 0, i]).filter(([, b]) => now - b > PAGE_FRESH_MS).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([p]) => p);
+}
+__name(warmOrder, "warmOrder");
+async function warmWeekend(env, ctx, now = Date.now()) {
   try { await loadMoves(env); } catch (e) { return; }
-  const paths = [...WK_MOVED].map((ob) => wkNewBase(ob)).filter(Boolean).map((b) => b + MD_WK);
-  const one = async (p) => { try { const r = await index_default.serve(new Request(SITE_ORIGIN + p, { headers: { "user-agent": "rtt-warm/1 (+https://www.rallytakesthetrain.com)", accept: "text/html" } }), env, ctx); await r.arrayBuffer(); console.log("warm", p, r.status, r.headers.get("x-rtt-page") || ""); } catch (e) { console.log("warm", p, e && e.message); } };
+  { const vm = env && env.CF_VERSION_METADATA; if (vm && vm.id && BUILD === "dev") BUILD = String(vm.id).slice(0, 10); }   // the same page keys serve() uses
+  const paths = await warmOrder([...WK_MOVED].map((ob) => wkNewBase(ob)).filter(Boolean).map((b) => b + MD_WK), env, now);
+  // the page's own background work (its rebuild, the saved copies) is waited for here, one page at a time
+  const one = async (p) => { const jobs = [], c = { waitUntil: (x) => { jobs.push(Promise.resolve(x).catch(() => { })); }, passThroughOnException() { } };
+    try { const r = await index_default.serve(new Request(SITE_ORIGIN + p, { headers: { "user-agent": "rtt-warm/1 (+https://www.rallytakesthetrain.com)", accept: "text/html" } }), env, c); await r.arrayBuffer(); for (let i = 0; i < jobs.length; i++) await jobs[i]; console.log("warm", p, r.status, r.headers.get("x-rtt-page") || ""); } catch (e) { console.log("warm", p, e && e.message); } };
   // Dec 8 2026: no visitor waits on the cron build, so its data sources get longer before a section is dropped (wkData)
-  WK_WARMING = true;
-  try { for (let i = 0; i < paths.length; i += 3) await Promise.all(paths.slice(i, i + 3).map(one)); } finally { WK_WARMING = false; }
+  WK_WARMING = true; const t0 = Date.now(); let n = 0;
+  try { for (const p of paths) { if (n >= WARM_MAX || Date.now() - t0 > WARM_BUDGET_MS) break; await one(p); n++; } } finally { WK_WARMING = false; }
+  if (paths.length) console.log("warm", n, "of", paths.length, "due");
 }
 __name(wkSharedPath, "wkSharedPath"); __name(warmWeekend, "warmWeekend");
 export { wkSharedPath };
+export { textSig, warmWeekend, warmOrder };   // Dec 13 2026: flagship guide memory (test/flagshipmem.test.mjs)
 /* Dec 13 2026 (Matt: "the page is slow to load when you go to it, also slow to load when clicking between pages").
    Measured from Los Angeles: Squarespace answered in 0.3 to 0.9 s, the Worker's finished page in 1.2 to 3.5 s
    (/ 2.4 s, /our-story 1.2 s, /christmas-train-rides 2.4 s, /whistle-stop 3.5 s), while the hub, already shared,
@@ -2557,16 +2578,26 @@ async function loadText() {
   return null;
 }
 __name(loadText, "loadText");
+/* Dec 13 2026 (memory): the index, live counts and services files were each kept twice for the life of the isolate,
+   parsed and as their raw text (about 4 MB of text, 8 MB in memory, with trains.js's copy 15 MB), only to tell whether a
+   newly fetched copy had changed. A short signature (length and a hash) tells the same thing. */
+function textSig(t) {
+  if (typeof t !== "string") return null;
+  let h = 2166136261;
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return t.length + ":" + (h >>> 0).toString(36);
+}
+__name(textSig, "textSig");
 function refresh(ctx) {
   if (state.refreshing) return state.refreshing;
   state.refreshing = (async () => {
     try {
       const got = await loadText();
-      if (got && got.text !== state.text) {
+      if (got && textSig(got.text) !== state.text) {
         const data = JSON.parse(got.text);
         if (valid(data)) {
           state.index = buildIndex(data);
-          state.text = got.text;
+          state.text = textSig(got.text);
           if (got.fresh) {
             const saved = new Response(got.text, { headers: { "cache-control": "public, max-age=2592000", "content-type": "application/json" } });
             ctx.waitUntil(caches.default.put(SAVED_KEY, saved).catch(() => {
@@ -2621,11 +2652,11 @@ function refreshLive(ctx) {
         } catch (e) {
         }
       }
-      if (text && text !== lstate.text) {
+      if (text && textSig(text) !== lstate.text) {
         const d = JSON.parse(text);
         if (d && d.total && d.cities) {
           lstate.data = d;
-          lstate.text = text;
+          lstate.text = textSig(text);
           if (fresh) ctx.waitUntil(caches.default.put(LIVE_SAVED, new Response(text, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => {
           }));
         }
@@ -2798,11 +2829,11 @@ function refreshServices(ctx) {
         } catch (e) {
         }
       }
-      if (text && text !== sstate.text) {
+      if (text && textSig(text) !== sstate.text) {
         const d = JSON.parse(text);
         if (d && d.total && d.guides) {
           sstate.data = d;
-          sstate.text = text;
+          sstate.text = textSig(text);
           if (fresh) ctx.waitUntil(caches.default.put(SV_SAVED, new Response(text, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => {
           }));
         }
@@ -10664,6 +10695,7 @@ function addMultiDates(html, today) {
     last = end;
   }
   out += html.slice(last);
+  html = null;   // Dec 13 2026 (memory): the page before its cards were dated is not needed past this point
   const L = mdLocalNow(out), ids = new Map(), nmL = L ? L.mins : 12 * 60, dayL = L ? L.day : today;
   const stamp = `${dayL}T${String(Math.floor(nmL / 60)).padStart(2, "0")}:${String(nmL % 60).padStart(2, "0")}${L ? L.off : ""}`;
   try { out = mdLd(out, ids, L ? stamp : null); } catch (e) { console.log("md ld", e && e.message); }
@@ -10904,7 +10936,19 @@ function runHealer0(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") { out = healHub(html, live, { day: today, mod }); const hp = hubPill(out || html); if (hp !== (out || html)) out = hp; }   // Dec 9 2026: the main search opens the header search (hubpill.js)
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") { out = healHome(html, live); if (isKirkusPath(path)) { try { const k = addKirkus(out || html); if (k) out = k; } catch (e) { console.log("kirkus", e && e.message); } } }   // Dec 9 2026: Kirkus quote, home page only (kirkus.js)
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } try { const t12 = mdFaqLocal(out || html, today); if (t12) out = t12; } catch (e) { console.log("faq local", e && e.message); } try { const t10 = mdShareCounts(out || html); if (t10) out = t10; } catch (e) { console.log("share counts", e && e.message); } try { const t11 = mdDropSoonHead(out || html); if (t11 !== (out || html)) out = t11; } catch (e) { console.log("soon head", e && e.message); } }
+  else if (kind === "city") {
+    /* Dec 13 2026 (Worker exceeded memory limit): each step's result used to stay in its own variable (t0 to t12) until
+       the whole heal returned, so a flagship guide held a dozen copies of its 2 MB page (4 MB each in memory) at once,
+       about 50 MB. Now each step hands its page to the next and only the newest copy is kept. Same steps, same order,
+       same rule for each (a step that returns its input or nothing leaves the page as it was). */
+    out = healCity(html, today, live.pages, path, cardDb);
+    const step = (label, f, keepAny) => { const cur = out || html; let r; try { r = f(cur); } catch (e) { console.log(label, e && e.message); return; } if (keepAny ? r : r !== cur) out = r; };
+    step("templates", healTemplates);
+    if (MD_PAGES.has(path)) step("multi dates", (x) => addMultiDates(x, today), true);
+    step("card links", mdCardLinks); step("confirmed marks", mdConfirmedMarks); step("rail", mdAddRail); step("signup copy", mdSignupCopy);
+    step("geo head", (x) => mdGeoHead(x, path)); step("dead links", (x) => mdStateLinks(x, live)); step("share data", mdShareData, true);
+    step("faq local", (x) => mdFaqLocal(x, today), true); step("share counts", mdShareCounts, true); step("soon head", mdDropSoonHead);
+  }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -13687,6 +13731,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             // Dec 4 2026: the search result names this weekend (or today) with its dates and the guide's own counts
             { const gp = normPath(new URL(req.url).pathname), gb = MOVES.from.get(gp), PC = gb && WK_CITY[gb];
               if (PC && PC.pool) { try { await wkPoolCountsLoad(gp, out, PC.pool, req, ctx, env); } catch (e) { console.log("pool counts", e && e.message); } } }
+            try { out = heroLean(out); } catch (e) { console.log("hero lean", e && e.message); }   // Dec 13 2026 (src/heroperf.js)
+            try { out = cardsLean(out); } catch (e) { console.log("cards lean", e && e.message); }   // Dec 13 2026 (src/heroperf.js)
             try { out = guideSeo(out); } catch (e) { console.log("guide seo", e && e.message); }
             try { out = explorerPage(out); } catch (e) { console.log("explorer", e && e.message); }
             try { out = await kidsWeather(out, MOVES.from.get(normPath(new URL(req.url).pathname)) || normPath(new URL(req.url).pathname), ctx, env); } catch (e) { console.log("kids weather", e && e.message); }
