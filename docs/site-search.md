@@ -28,6 +28,21 @@ engage". Every search entry point (header button on desktop and phones, the hub 
 localStorage, class `rtt-ss-seen` on `<html>`) it is one quiet sweep per page, no glow. Off with reduced motion. CSS
 only, in the loader's `rtt-ss-css0` (pseudo-elements, no layout shift); the loader is about 2.5 KB gzipped.
 
+**Typing line (Dec 14 2026).** Matt: "animated text auto type words until they click? Ready for some christmas
+magic? one letter at a time so it draws their attention. then when they click in have that disappear and make the
+helper text be more helpful of telling them what to type". The loader (`tyGo`) picks the one search bar a visitor can
+see (hub pill, train pill, an empty in-page find row, else the desktop header pill; never more than one) 0.9 s after
+load and types, one letter at a time with a gold caret: "Ready for some Christmas magic?", then Try "Santa near me",
+Try your city or ZIP code, the line again, Try "Santa train", Try "Christmas lights", and around again until a click.
+Long lines scroll with the caret like a text box. A click anywhere on the bar (`tyStop`, deferred one tick so a tap
+on the typed words still opens search) puts the bar's own words back. After a first search it types the line once per
+page; none of it with reduced motion; it waits while the tab is hidden. Phones' header is an icon, so phones see the
+typing on pages with a search pill (hub, train pages, home and 404 find rows). "Polar Express" stays out of all of
+it (the suggestions rule).
+In the sheet the box says "Try a city, ZIP code, Santa or trains" (phones: "City, ZIP, Santa or trains"), and before
+typing a line above the suggestions says: type your city or ZIP code to see everything near you, or what you want,
+like Santa, train rides or Christmas lights (`.s-tip`).
+
 **What a parent sees.** A search button in the header (desktop next to Login, phone beside the menu button). It opens
 a sheet: type a city, ZIP, event or kind ("santa austin", "polar express", "nutcracker near me"). Results come back
 grouped, city guides and their events first (since Dec 14 2026; Matt: "update search on the site so that city guides
