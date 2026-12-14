@@ -54,7 +54,7 @@ Every link carries `tag=rallytakesthe-20`, opens in a new tab, and is `rel="spon
 
 | | When | Why |
 |---|---|---|
-| First | 8 seconds on the page and scrolled 15% of it, or 15 seconds whatever happens (`firstSeconds`, `firstScroll`, `firstMax`) | Early enough to reach most visitors, late enough that they have started reading; the scroll shows they are staying |
+| First | counted from when the page started loading: 7 seconds if they have scrolled a little (300 pixels, or 15% of a short page), or 10 seconds whatever happens; never in the first 3 seconds after the script arrives (`firstSeconds`, `firstScrollPx`, `firstScroll`, `firstMax`, `firstMin`) | Early enough to reach most visitors, late enough that they have started reading; the scroll shows they are staying |
 | Second | on a later page of the visit, after 10 seconds there; or on the same page 45 seconds after tucking it away and half way down it; or, on computers, when the mouse heads for the browser tabs (`againPageSeconds`, `againSeconds`, `againScroll`) | These are the moments a visitor has shown they like the site. The headline changes to "Still thinking of someone?" |
 
 - These are starting values, not measured ones. `giftpop_view` carries `popup_trigger` (first, again, exit_intent,
@@ -132,3 +132,20 @@ bell opens its full card.
 
 Not checked: the live site on a real phone, where an anchor ad or the plan bar can share the bottom edge too (the tab
 and the bell each move above those by themselves).
+
+## "It didn't show for me" (Dec 13 2026)
+
+Checked live: the loader is on every page tried (home, our story, events hub, trains, gifts, coloring pages, blog and
+more) and the card opened in a fresh visit, but 16 to 19 seconds after the page started loading. Two reasons: the clock
+started when the script arrived (a few seconds in), and "scrolled 15%" is thousands of pixels on the long guides, so it
+always fell through to the 15 second limit. Now the clock starts with the page, 300 pixels counts as scrolled, and the
+limit is 10 seconds.
+
+To check it yourself at any time, add `?rgp=show` to any English page address: it clears what this browser has stored
+for the pop-up and opens the card at once.
+
+Why it can still stay away for one person:
+- they pressed the X on the corner tab (3 days, then 10, then for good) or clicked through to Amazon (for good);
+- it already opened twice in this visit (then only the corner tab shows);
+- the page is inside another page (the Squarespace editor's preview), not English, or one of the skipped pages;
+- something else is open: an email gate, the ad-free offer, the bell's full card, or they are typing.

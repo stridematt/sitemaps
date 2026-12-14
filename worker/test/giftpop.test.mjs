@@ -57,9 +57,9 @@ function browser(path, opt = {}) {
 }
 {
   const b = browser("/christmas-events/san-diego-ca", { mobile: true });
-  await b.go(7); assert.ok(!b.d.getElementById("rgp"), "nothing in the first 7 seconds");
+  await b.go(6); assert.ok(!b.d.getElementById("rgp"), "nothing in the first 6 seconds");
   await b.go(1.5);
-  const root = b.card(); assert.ok(root, "it opens once they have settled in (8 seconds)");
+  const root = b.card(); assert.ok(root, "it opens once they have settled in (7 seconds, scrolled)");
   const card = root.querySelector('[role="dialog"]'); assert.equal(card.getAttribute("aria-modal"), "true");
   assert.match(root.querySelector(".rgp-h").textContent, /^Order Rally Takes the Train today, get it before Christmas$/);
   assert.match(root.querySelector(".rgp-u").textContent, /^12 days until Christmas\s*Order today, get it before Christmas$/, "the urgency bar");
@@ -173,6 +173,22 @@ function browser(path, opt = {}) {
   const st = browser("/", { html: '<html lang="en-US"><head></head><body><div class="rtb open">bell<div class="rtn">strip</div></div></body></html>', before: (w) => { w.Element.prototype.getBoundingClientRect = function () { return { width: 58, height: this.className === "rtn" ? 62 : 58, top: 0, left: 0 }; }; } });
   await st.go(9); assert.ok(st.card(), "opens over the bell's slim strip");
   console.log("ok giftpop quiet");
+}
+{
+  // a long guide, not scrolled at all: still by 10 seconds. And the time the page took to load counts.
+  const tall = (w) => { Object.defineProperty(w.Element.prototype, "scrollHeight", { get: () => 20000 }); };
+  const a = browser("/christmas-events-for-kids", { before: tall });
+  await a.go(9); assert.ok(!a.card(), "long page, no scrolling: not at 9 seconds");
+  await a.go(1.2); assert.ok(a.card(), "but by 10");
+  const s = browser("/christmas-events-for-kids", { before: (w) => { tall(w); w.performance.now = () => 5000; } });
+  await s.go(2.5); assert.ok(!s.card(), "a slow page: never in the script's first 3 seconds");
+  await s.go(3); assert.ok(s.card(), "10 seconds after the page started, not after the script did");
+  const px = browser("/christmas-events-for-kids", { before: (w) => { tall(w); Object.defineProperty(w, "scrollY", { get: () => 400 }); } });
+  await px.go(7.5); assert.ok(px.card(), "400px down a long page counts as scrolled");
+  // ?rgp=show opens it at once, whatever is stored
+  const f = browser("/?rgp=show", { ls: { "rgp-clicked": "1", "rgp-closes": "3" }, ss: { "rgp-tab": "x" } }); await wait(1100);
+  assert.ok(f.card() && !f.w.localStorage.getItem("rgp-clicked"), "?rgp=show");
+  console.log("ok giftpop first showing by 10 seconds");
 }
 console.log("giftpop tests passed");
 process.exit(0);
