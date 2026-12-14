@@ -200,6 +200,11 @@ The repo is laid out so agents on different cities or features touch different l
   check, no new check after 20 s, a live guide believed for an hour, and the answers kept in the data center's cache
   (`test/guardsweep.test.mjs`). In Workers Logs, wall time far above CPU time with that message means background work,
   not the visitor's wait. Anything new in `ctx.waitUntil`: bounded, parallel where it can be, and with a deadline.
+- **Time: a page that is slow to arrive is usually waiting, not working.** Workers Logs show CPU and wall time per
+  request: Kaunas used 765 ms of CPU in 18 s (Dec 14 2026), queued in `healSlot` behind background rebuilds. Builds
+  someone waits for now go first (`HEAL_BG`, `healFg`, at most 4 s of waiting). And a regular expression that starts with
+  an optional part and runs over a whole 2 MB page is tried at every position: `mdFrStale` was 60% of a French city
+  page's build. Run such rules only where they can match (`segReplace`). [city-pages.md](city-pages.md), "Build speed".
 - A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,

@@ -43,3 +43,12 @@ The pages themselves are big: Squarespace sends 2.3 to 3.3 MB per guide (about 1
 styles, 250 to 400 KB of inline SVG), and about 18,000 characters outside Latin-1 (curly quotes, emoji) make V8 store
 the whole page as two bytes a character, so each copy is 4.5 to 6.8 MB. Fewer, smaller copies (moving inline scripts
 and styles out of the Squarespace post into files) is the next step if the errors come back.
+
+## Build time, not only memory (Dec 14 2026)
+
+Profile a build's time with `node --cpu-prof` on the same `run.mjs` and sort the profile by self time. On French city
+pages a single regular expression (`mdFrStale`'s sentence rule) was 60% of the heal. Patterns to look for: a rule that
+starts with an optional or repeated part (`\s*`, `[^x]{0,400}?`) and runs over the whole page, inline scripts and
+styles included. If no match can hold a `<` or `>`, run it only on the stretches that hold a word it needs
+(`segReplace`), and prove the output is the same with old and new code on real pages. Details: city-pages.md,
+"Build speed".
