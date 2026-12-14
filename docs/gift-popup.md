@@ -45,7 +45,11 @@ then show it a second time once they are engaged on the site."
     `destination` `preview_end`.
   - Not carried over from the homepage: the two-page spread and the closed cover that slides open (they need a wide
     screen), and the row of thumbnails. If the homepage pages change, update `CFG.pages` here.
-- **The Reedsy review** quote (the one the homepage uses), Kathryn Bettendorf, Reedsy Discovery.
+- **Two reviews, side by side to swipe through** (Matt, Dec 13: "instead of stacking let them scroll reviews"; the
+  next one peeks in from the right, dots under them, arrow keys work; add more in `REVIEWS` in `giftpop.js`; GA4
+  `giftpop_reviews` on the first swipe): Kirkus Reviews, "The view from the train as it approaches the tunnel's end, emerging from darkness, is
+  an artistic triumph." (Matt, Dec 13; credited by name, with no link, at his request), then the Reedsy quote the
+  homepage uses, Kathryn Bettendorf, Reedsy Discovery. The header keeps Reedsy's five stars and "Must Read".
 - **Order today on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`), pinned to the bottom of the card on small
   screens so it is always in view.
 - **Read it free on Kindle**, "Included with Kindle Unlimited" (`amazon.com/dp/B0HN8Z34LP`; Matt, Dec 13: the book is
@@ -77,10 +81,16 @@ Every link carries `tag=rallytakesthe-20`, opens in a new tab, and is `rel="spon
 - It waits while something else is open (an email gate, the ad-free offer, a Squarespace pop-up or cart, any dialog),
   while the visitor is typing in a field, and while the browser tab is in the background.
 - Never a third time by itself; the corner tab is there instead. A click through to Amazon ends it for that browser.
-- Never on cart, checkout, account, shop or ad-free pages, in kids mode, or on pages in other languages.
+- **Every language** (Matt, Dec 13: "i also want it shown on all pages and all languages (you dont need to translate it)
+  outside of christmas trains"). The card is in English everywhere and marked `lang="en"`. Pages in other languages
+  still have the older email pop-up (v8, Squarespace footer): the gift card waits while that is open, and if it opens
+  while the gift card is up, the gift card steps aside into the corner tab.
+- Never on cart, checkout, account, shop or ad-free pages (buying and account pages), or in kids mode. Pages
+  Squarespace serves without the Worker (its own 404 page) do not get it either.
 - Never on the Christmas train pages (Matt, Dec 13: "dont show pop up on christmas trains pages"): `/christmas-train-rides`
   and everything under it (rides, states, metros, weekend pages), `/blog/christmas-train-ride-*`,
-  `/christmas-trains-europe` and `/santa-trains-uk` and their pages. No card and no corner tab there; the tab returns on
+  `/christmas-trains-europe` and `/santa-trains-uk` and their pages, and the train pages in other languages
+  (`/weihnachtszuege`, `/adventzuege`, `/trains-de-noel`, `/treni-di-natale`). No card and no corner tab there; the tab returns on
   the next page that is not a train page. `GIFTPOP_TRAINS` in `worker/src/giftpop/index.js` (the same test is in
   `giftpop.js`). Train museum guides keep it.
 - It retires itself on Dec 26 2026 (`showEnds`).
@@ -184,3 +194,20 @@ Why it can still stay away for one person:
 - Not key events, by design: `giftpop_view`, `giftpop_minimize`, `giftpop_tab_open`, `giftpop_dismiss`,
   `giftpop_preview`, `giftpop_preview_end`, `giftpop_link` (Read our story).
 - Sales themselves are in Amazon Associates (tag `rallytakesthe-20`), not GA4.
+
+## How many pages they flip through (GA4, Dec 13 2026)
+
+Matt: "i want to see how many pages they flip through in google analytics."
+
+| Event | When | Parameters |
+|---|---|---|
+| `giftpop_page_turn` | each page of the preview the first time it comes up in that page view (going back and forward again does not count twice) | `method`: `page_2` ... `page_7`, then `last_page`; `page_number` and `value`: 2 to 8 |
+| `giftpop_preview_done` | once when the card closes (or they leave, or click to Amazon) if they turned at least one page | `method`: `read_2_pages` ... `read_7_pages`, `read_all_7` (reached the last page); `pages_read` and `value`: 2 to 7 |
+
+`method` is a custom dimension the property already has, so no GA4 setup is needed.
+
+Reading it in GA4 (Explore, free form; rows: the `method` dimension; values: Event count):
+- filter Event name = `giftpop_page_turn`: how many people reached page 2, page 3 ... the last page (the drop-off page by page);
+- filter Event name = `giftpop_preview_done`: how far each reader got (how many stopped at 2 pages, 3 pages ... read all 7);
+- compare with `giftpop_view` for how many saw the card and never turned a page. Page 1 is showing when the card
+  opens, so it has no event of its own.

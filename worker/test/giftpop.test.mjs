@@ -33,7 +33,8 @@ const TAG = "tag=rallytakesthe-20";
     assert.equal(giftpopInject(page, p), page, "no loader on " + p);
     assert.ok(!siteDiet(page, p).includes('id="rtt-giftpop0"'), "nor through siteDiet: " + p);
   }
-  for (const p of ["/train-museums", "/christmas-events/trainsville-tx", "/dogs-on-trains", "/blog/christmas-lights-ohio"]) assert.ok(giftpopInject(page, p).includes(GIFTPOP_LOADER), "still on " + p);
+  for (const p of ["/weihnachtszuege", "/weihnachtszuege/bayern", "/trains-de-noel", "/treni-di-natale/lombardia", "/adventzuege"]) assert.equal(giftpopInject(page, p), page, "no loader on " + p);
+  for (const p of ["/weihnachtsmaerkte", "/messes-de-noel", "/merry-christmas-in-different-languages/japanese", "/christmas-events/trainsville-tx", "/dogs-on-trains", "/blog/christmas-lights-ohio"]) assert.ok(giftpopInject(page, p).includes(GIFTPOP_LOADER), "still on " + p);
   const r = giftpopAsset(GIFTPOP_JS_PATH, "GET");
   assert.equal(await r.text(), GIFTPOP_JS);
   assert.match(r.headers.get("cache-control"), /immutable/);
@@ -70,7 +71,13 @@ function browser(path, opt = {}) {
   assert.match(root.querySelector(".rgp-h").textContent, /^Order Rally Takes the Train today, get it before Christmas$/);
   assert.match(root.querySelector(".rgp-u").textContent, /^12 days until Christmas\s*Order today, get it before Christmas$/, "the urgency bar");
   assert.equal(root.querySelectorAll(".rgp-who li").length, 6, "who it is for");
-  assert.match(root.querySelector(".rgp-rv").textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
+  const rv = [...root.querySelectorAll(".rgp-rv")];
+  assert.equal(rv.length, 2, "two reviews");
+  assert.ok(rv.every((r) => r.parentElement.classList.contains("rgp-rvs")) && root.querySelector(".rgp-rvs").getAttribute("tabindex") === "0" && root.querySelectorAll(".rgp-rd i").length === 2, "side by side in one row to swipe, with dots; the keyboard can reach it");
+  assert.ok(root.querySelector(".rgp-book") && root.querySelectorAll(".rgp-book .rgp-leaf").length === 9, "and the book preview is still there");
+  assert.match(rv[0].textContent, /^“The view from the train as it approaches the tunnel’s end, emerging from darkness, is an artistic triumph\.”Kirkus Reviews$/, "the Kirkus line, word for word");
+  assert.ok(!rv[0].querySelector("a") && !/kirkusreviews\.com/.test(GIFTPOP_JS), "no link to Kirkus");
+  assert.match(rv[1].textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
   assert.equal(root.querySelector(".rgp-st i").getAttribute("aria-label"), "5 out of 5 stars");
   assert.ok(root.querySelector('.rgp-cta .rgp-go[data-rgp-go="paperback"]'), "the paperback is the red button, pinned");
   // look inside: the homepage's book, a page at a time; the cover, seven pages, then a way to the book
@@ -114,6 +121,7 @@ function browser(path, opt = {}) {
   assert.match(tab.textContent, /Gift the book\s*12 days to Christmas/);
   assert.ok(!b.w.localStorage.getItem("rgp-snooze") && b.w.sessionStorage.getItem("rgp-tab") === "1", "no snooze for closing the card");
   assert.equal(b.ev("minimize")[0].method, "close");
+  assert.equal(b.ev("preview_done").length, 0, "never turned a page: no reading summary");
   // the tab opens it again, as often as they like
   tab.querySelector(".rgp-mo").click(); await wait(110);
   assert.ok(b.card() && !b.tab(), "tap the tab: the card is back");
@@ -172,8 +180,13 @@ function browser(path, opt = {}) {
   await quiet("/christmas-train-rides/colorado/georgetown-loop-santa", { ss: { "rgp-tab": "1", "rgp-shows": "1" } }, "a ride page, even with the tab tucked away earlier");
   await quiet("/blog/christmas-train-ride-texas", {}, "old state post");
   await quiet("/ad-free", {}, "ad-free");
-  await quiet("/weihnachtszuege", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }, "other languages");
-  await quiet("/x?lang=fr", {}, "?lang=fr");
+  await quiet("/weihnachtszuege", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }, "German train pages");
+  await quiet("/trains-de-noel/alsace", {}, "French train pages");
+  await quiet("/treni-di-natale", {}, "Italian train pages");
+  // every other language gets it, in English
+  { const de = browser("/weihnachtsmaerkte-deutschland", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }); await de.go(11);
+    assert.ok(de.card() && de.d.getElementById("rgp").getAttribute("lang") === "en" && /Order Rally Takes the Train today/.test(de.card().textContent), "German page: the card, in English, marked lang=en");
+    const fr = browser("/x?lang=fr", {}); await fr.go(11); assert.ok(fr.card(), "?lang=fr too"); }
   await quiet("/", { html: '<html lang="en-US" class="rtt-kids-mode"><head></head><body></body></html>' }, "kids mode");
   await quiet("/", { at: Date.parse("2026-12-26T12:00:00") }, "after Christmas");
   // something else open, or they are typing: it waits
@@ -188,6 +201,10 @@ function browser(path, opt = {}) {
   await bl.go(20); assert.ok(!bl.card(), "waits while the bell's card is open");
   bl.d.querySelector(".rtb").classList.remove("open"); await bl.go(9); assert.ok(bl.card(), "opens once the bell's card has been closed a while");
   assert.ok(bl.d.getElementById("rgp").hasAttribute("data-rtl-hold"), "and tells the bell to hold its card");
+  // the older email pop-up (other languages) opens while ours is up: ours steps aside into the corner
+  { const v8 = bl.d.createElement("div"); v8.id = "rxp"; v8.className = "on"; v8.setAttribute("aria-modal", "true"); bl.d.body.appendChild(v8); await bl.go(3);
+    assert.ok(!bl.card() && bl.tab() && bl.ev("minimize").pop().method === "yield", "yields to another pop-up"); v8.remove();
+    bl.tab().querySelector(".rgp-mo").click(); await wait(200); assert.ok(bl.card()); }
   bl.card().querySelector(".rgp-x").click(); await wait(110);
   assert.ok(bl.d.getElementById("rgp").hasAttribute("data-rtl-hold"), "still holding just after it is tucked away");
   // the slim strip the bell opens by itself on a first visit stays until closed: ours does not wait for that
@@ -224,6 +241,16 @@ function browser(path, opt = {}) {
       for (let i = 0; i < 8; i++) { nx.click(); await wait(20); }
       assert.equal(lab(), "The rest of the ride"); assert.ok(nx.disabled && k.ev("preview_end").length === 1);
       assert.ok(!r.querySelector('.rgp-pg--cta a').hasAttribute("tabindex"), "the last page's button can be reached now");
+      // Google Analytics: one event per page the first time it comes up, and how far they got when the card closes
+      assert.deepEqual(k.ev("page_turn").map((e) => e.method), ["page_2", "page_3", "page_4", "page_5", "page_6", "page_7", "last_page"], "each page once, going back does not count again");
+      assert.deepEqual(k.ev("page_turn").map((e) => e.value), [2, 3, 4, 5, 6, 7, 8]);
+      r.querySelector(".rgp-x").click(); await wait(60);
+      const dn = k.ev("preview_done"); assert.ok(dn.length === 1 && dn[0].method === "read_all_7" && dn[0].pages_read === 7 && dn[0].value === 7, "the summary on closing");
+    } else {
+      r.querySelector(".rgp-x").click(); await wait(60);
+      assert.equal(k.ev("preview_done")[0].method, "read_2_pages", "stopped at page 2");
+      k.tab().querySelector(".rgp-mo").click(); await wait(200); k.card().querySelector(".rgp-x").click(); await wait(60);
+      assert.equal(k.ev("preview_done").length, 1, "reopened and closed without reading further: not counted twice");
     }
   }
   console.log("ok giftpop page turning");
