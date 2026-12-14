@@ -53,6 +53,7 @@ Measured that way on Dec 14 2026 (California state guide, a 30 minute old shared
 | Smallest heap for that visit and its recount (Node) | 128 MB | 112 MB |
 | Texas, Illinois, Florida, New York readers | 4.0, 3.1, 1.8, 2.5 s | 2.0, 1.5, 1.0, 1.4 s |
 | Total CPU (the same recount, run later) | 11.3 s | 11.3 s |
+| Rerun on main after #1243 (unknown query, so a fresh build): California, Texas, Hawaii | 14.5, 9.8, 1.2 s | 1.6, 1.7, 1.3 s |
 
 Same bytes before and after on the California, Texas, Florida, Illinois, New York, Hawaii and Alaska guides and the
 California and Texas weekend pages. (A first page in a brand new copy of the Worker can differ in one guarded link,
