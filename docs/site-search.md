@@ -46,6 +46,13 @@ Santa near me). The pill shows pressed while the list is near the visitor (`aria
 is being asked for (`aria-busy`), and typing turns it off. GA4: `site_search_near_me` (`search_term`, `precise`), then
 `site_search_locate` with `from: near_me`.
 
+**Phones (Dec 14 2026, Matt: "also improve the mobile experience").** Under 640 px the Near me button is a full-width
+row under the search box ("Show Christmas events near me"), so the box keeps its whole width and placeholder; pressed,
+it turns navy and names the place ("Near San Diego"). Tapping it, or touching the results list, closes the phone
+keyboard so the results can be seen. The "Events near me" popular shortcut is gone (the button does it). Distances
+keep their unit on the same line ("3 mi" with a non-breaking space), and the Today / This weekend / Free chips are smaller on phones so
+they fit.
+
 Partner rows are marked "Partner" and `rel="sponsored nofollow noopener"`. Since Dec 9 2026 (Matt: "for all
 fareharbor links in search change to open in new tab v.s. use lightframe", "track and search fareharbor paid") a partner
 row opens FareHarbor **in a new tab** through the counted link `/__rtt/book/<offer>?from=site_search` (with FareHarbor's

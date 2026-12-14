@@ -422,7 +422,11 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-bar,.s-prog,.s-fl,.s-ft{flex:none}'+
 '.s-nm{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:44px;margin:0 4px;padding:0 12px;border:1px solid var(--ss-line);border-radius:999px;background:#fff;color:var(--ss-acc);font:inherit;font-size:14px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background .12s,border-color .12s}'+
 '.s-nm:hover{border-color:#c9cfdb;background:var(--ss-soft)}.s-bar .s-nm .s-i{width:18px;height:18px;color:inherit}.s-nm[aria-pressed=true]:hover{background:var(--ss-acc)}.s-nm[aria-pressed=true]{background:var(--ss-acc);border-color:var(--ss-acc);color:#fff}.s-nm[aria-busy=true] .s-i{animation:s-nmp 1s ease-in-out infinite}@keyframes s-nmp{50%{opacity:.35}}'+
-'@media (max-width:380px){.s-nml{display:none}.s-nm{padding:0;width:44px;justify-content:center}}'+
+'.s-nmm{display:none}.s-nmw{max-width:190px;overflow:hidden;text-overflow:ellipsis}.s-nm .s-nmw:not([hidden])~.s-nmm{display:none}'+
+'@media (max-width:640px){.s-bar{flex-wrap:wrap;row-gap:8px}.s-nm{order:9;flex:1 0 100%;justify-content:flex-start;gap:10px;min-height:46px;margin:0 8px 0 0;padding:0 14px;border-radius:14px;border-color:transparent;background:var(--ss-soft);font-size:15px}'+
+'.s-nm .s-nml{display:none}.s-nm .s-nmm{display:inline}.s-nm .s-nmw:not([hidden]){display:inline;max-width:none}.s-nm .s-nmw:not([hidden])~.s-nmm{display:none}.s-nm[aria-pressed=true]{background:var(--ss-acc)}'+
+'.s-ch{min-height:36px;padding:0 13px;font-size:14px}.s-fl{gap:6px;padding:10px 14px 2px}}'+
+'@media (max-width:380px){.s-ch{padding:0 11px;font-size:13.5px}.s-fl .s-ch{gap:5px}}'+
 '.s-k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ss-sub);border:1px solid var(--ss-line);border-bottom-width:2px;border-radius:6px;padding:4px 7px;background:#fff}'+
 '.s-prog{height:2px;background:var(--ss-line);overflow:hidden}.s-prog i{display:block;height:100%;width:30%;background:var(--ss-acc);transform:translateX(-100%);opacity:0}'+
 '.s-busy .s-prog i{opacity:1;animation:s-pg 1s ease-in-out infinite}@keyframes s-pg{to{transform:translateX(340%)}}'+
@@ -506,7 +510,7 @@ function mark(s,q){s=esc(s);var ws=String(q||'').toLowerCase().split(/\s+/).filt
 function track(n,p){try{p=p||{};p.page_path=location.pathname;if(w.gtag)w.gtag('event',n,p);else if(w.dataLayer)w.dataLayer.push(Object.assign({event:n},p))}catch(e){}}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function plural(n,a,b){return n+' '+(n===1?a:b)}
-function mi(x){return x!=null&&x>=2&&x<150?x+' mi':''}
+function mi(x){return x!=null&&x>=2&&x<150?x+'\u00a0mi':''}
 var ask,logged={},picked=false,shown=0,lastView='',vt=0,qlabel='',root,panel,input,list,live,clr,fbar,opener,seq=0,ctl=null,cache={},act=-1,opts=[],tmr=0,sentQ='',inerted=[],how='',F='all',LJ=null,LQ='',LN=false,GEO=null,comp=false,nmb=null,
 FINE=!!(w.matchMedia&&w.matchMedia('(pointer:fine)').matches);
 function build(){
@@ -517,7 +521,7 @@ function build(){
  '<label for="rtt-ss-q" class="s-vh">Search by city, ZIP code, or what you are looking for</label>'+
  '<input id="rtt-ss-q" class="s-in" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="rtt-ss-l" aria-describedby="rtt-ss-hint" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="City, ZIP, Santa, lights">'+
  '<button type="button" class="s-b" data-ss-clr hidden aria-label="Clear search">'+ic('x')+'</button>'+
- '<button type="button" class="s-nm" data-ss-nm aria-pressed="false" aria-label="Show results near me">'+ic('locate')+'<span class="s-nml">Near me</span></button>'+
+ '<button type="button" class="s-nm" data-ss-nm aria-pressed="false" aria-label="Show results near me">'+ic('locate')+'<span class="s-nml">Near me</span><span class="s-nmw" hidden></span><span class="s-nmm">Show Christmas events near me</span></button>'+
  '<button type="button" class="s-b" data-ss-x aria-label="Close search"><span class="s-k" aria-hidden="true">Esc</span><span class="s-cx">Cancel</span></button></form>'+
  '<div class="s-prog" aria-hidden="true"><i></i></div>'+
  '<p id="rtt-ss-hint" class="s-vh">Results appear as you type. Use the up and down arrow keys to move through them and Enter to open one.</p>'+
@@ -541,6 +545,7 @@ function build(){
  input.addEventListener('input',onInput);
  input.addEventListener('compositionstart',function(){comp=true});input.addEventListener('compositionend',function(){comp=false;onInput()});
  input.addEventListener('keydown',onKey);
+ list.addEventListener('touchstart',function(){if(!FINE&&d.activeElement===input)try{input.blur()}catch(e){}},{passive:true});
  root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
  ask.addEventListener('submit',sendAsk);
 }
@@ -588,7 +593,7 @@ function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
 var LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
-var QUICK=[['','all','Events near me','pin'],['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
+var QUICK=[['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
 var HERO='Christmas trains and experiences';
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
  h+='<div class="s-g s-hg" role="group" aria-label="Featured"><a class="s-o s-hero" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="quick" data-i="'+(i++)+'" href="'+esc(HUB+'?q=train near me')+'" data-ss-q="train" data-ss-near data-ss-fl="all" data-ss-lbl="'+HERO+'" tabindex="-1"><span class="s-hx" aria-hidden="true">'+ic('train')+'</span><span class="s-t"><span class="s-hk">Book near you</span><span class="s-on">'+HERO+'</span><span class="s-om">Santa trains, lights cruises, sleigh rides and more</span></span><span class="s-hgo" aria-hidden="true">'+ic('arrow')+'</span></a></div>';
@@ -602,7 +607,7 @@ function say(t){live.textContent='';if(t)setTimeout(function(){live.textContent=
 function busy(on){if(!root)return;root.classList.toggle('s-busy',!!on);if(on)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy')}
 function skel(){list.innerHTML='<div aria-hidden="true"><div class="s-sk"></div><div class="s-sk"></div><div class="s-sk"></div></div>';opts=[];act=-1}
 function key(q){return q.toLowerCase().replace(/\s+/g,' ').trim()}
-function onInput(){var q=input.value.trim();if(q)qlabel='';if(nmb)nmb.setAttribute('aria-pressed','false');clr.hidden=!input.value;if(key(q)!==key(LQ))setF('all');clearTimeout(tmr);
+function onInput(){var q=input.value.trim();if(q)qlabel='';if(nmb){nmb.setAttribute('aria-pressed','false');nmb.querySelector('.s-nmw').hidden=true;nmb.querySelector('.s-nml').hidden=false}clr.hidden=!input.value;if(key(q)!==key(LQ))setF('all');clearTimeout(tmr);
  if(comp)return;
  if(q.length<2){if(ctl)try{ctl.abort()}catch(e){};idle();return}
  var k=key(q);if(cache[k]){render(q,cache[k]);return}
@@ -611,7 +616,7 @@ function onInput(){var q=input.value.trim();if(q)qlabel='';if(nmb)nmb.setAttribu
 function run(q,near){var my=++seq;if(ctl)try{ctl.abort()}catch(e){}ctl=w.AbortController?new AbortController():null;busy(1);if(near)skel();
  var u=API+'?q='+encodeURIComponent(q)+(near?'&near=1'+(GEO?'&lat='+GEO.lat.toFixed(2)+'&lng='+GEO.lng.toFixed(2):''):'');
  fetch(u,{credentials:'omit',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){if(my!==seq)return;if(!near)cache[key(q)]=j;render(near?'':q,j,near)}).catch(function(e){if(my!==seq||(e&&e.name==='AbortError'))return;fail(q)})}
-function nearMe(){var q=input.value.trim();qlabel=(q?q+' ':'')+'near me';clr.hidden=!input.value;setF('all');nmb.setAttribute('aria-pressed','true');
+function nearMe(){var q=input.value.trim();if(!FINE)try{input.blur()}catch(e){}qlabel=(q?q+' ':'')+'near me';clr.hidden=!input.value;setF('all');nmb.setAttribute('aria-pressed','true');
  track('site_search_near_me',{search_term:q.slice(0,80),precise:GEO?1:0});run(q,true);
  if(GEO||!navigator.geolocation)return;nmb.setAttribute('aria-busy','true');
  navigator.geolocation.getCurrentPosition(function(p){nmb.removeAttribute('aria-busy');GEO={lat:p.coords.latitude,lng:p.coords.longitude};track('site_search_locate',{ok:1,from:'near_me'});if(nmb.getAttribute('aria-pressed')==='true')run(q,true)},function(){nmb.removeAttribute('aria-busy');track('site_search_locate',{ok:0,from:'near_me'})},{maximumAge:6e5,timeout:8000})}
@@ -646,9 +651,9 @@ function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)ret
   track('site_search_request',{search_term:String(body.q).slice(0,80),newsletter:body.nl});track('generate_lead',{lead_source:'search_request',value:1,currency:'USD'})
  }).catch(function(){bt.disabled=false;bt.textContent='Send request';er.textContent='That didn\u2019t send. Please check your connection and try again.';er.hidden=false})}
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
-function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;if(nmb)nmb.setAttribute('aria-pressed',String(!!near));
+function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
  var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl?' near '+esc(pl):'';
- var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&x.u===j.place.u;var row=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+' mi':''),'','',top?'s-top':'');
+ var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&x.u===j.place.u;var row=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+'\u00a0mi':''),'','',top?'s-top':'');
  if(x.lv){var cn=String(x.nm).split(',')[0];if(top)row+=lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<b><span class="s-lvd"></span>LIVE</b><span class="s-lvt">Watch live in '+esc(cn)+'</span>'+(x.lvn?'<span class="s-lvn">'+plural(x.lvn,'video','videos')+'</span>':''),' s-lvrow');else row='<div class="s-lw" role="presentation">'+row+lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<span class="s-lvd"></span>LIVE')+'</div>'}
  g+=row});
  var EV=j.ev||[],td=today();fbar.hidden=EV.length<4;
