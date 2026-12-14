@@ -491,9 +491,9 @@
  "ca-ranchocordova": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/calendar/",
-  "checked": "2026-12-08",
+  "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out online: no seats were bookable for the last two days, December 12 and 13 (checked December 8, 2026)",
+  "tickets": "Over for 2026: the last Santa Train ran December 13, and the FareHarbor calendar showed no more dates (checked December 14, 2026). The last two days, December 12 and 13, had no seats left online on December 8",
   "price": "Adults 11 and up $12.72; children 3 to 10 $12.72; children 2 and under free",
   "price_low": 12.72,
   "price_high": 12.72,
