@@ -192,6 +192,14 @@ The repo is laid out so agents on different cities or features touch different l
   256 MB to build, Dublin 400 MB; now 96 and 128 in Node, which counts more than the Worker). Collect the pieces and
   `join` once (`cutCards`). Builds also go through `healSlot` (2 at a time per copy of the Worker) and `HEAL_RUN` (the
   same page asked for twice is built once). To find the next one: `docs/memory-profiling.md`.
+- **"In the background" is not free in a Worker.** One copy of the Worker runs one thing at a time, so `ctx.waitUntil`
+  work started in the middle of a build still holds that build. The state guides' recount (19 heals on California) was
+  started before the page was finished: its reader waited 10.8 s for a page with a perfectly good stale count, and it
+  took both heal slots, so the Hawaii guide or any other page built in that copy waited behind it. Work nobody waits
+  for goes on `afterPage(ctx, job)` (starts once the response is out) and builds through `healSlot(fn, true)` (one
+  slot, behind visitors). In Workers Logs, wall time includes this after-the-page work: a 20 s wall time with 1 s of
+  CPU on a page view is not a slow page. The request Matt reported (Hawaii state guide, Dec 14 2026) had no error at
+  all; the memory errors had stopped at 00:18 PST, before #1228 deployed.
 - A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,

@@ -588,6 +588,11 @@ pool: ["/christmas-events/richmond-va", "/christmas-events/northern-virginia-va"
 - **Guide title, description and h1 count the whole state**: `wkPoolCountsLoad` runs before `guideSeo` for a guide
   with `pool`, counts the pooled cards (upcoming, free), and keeps the numbers 10 minutes (memory + edge cache);
   `guideSeo` uses them when they are today's and larger than the guide's own. The page body keeps its own cards.
+  The count is shared in KV for every data center. A stale one is used at once and recounted **after the page has gone
+  out** (`afterPage`), with the pool guides healed as background builds (`healSlot(fn, bg)`: one slot at most, behind
+  every visitor's build). A recount heals every pool guide (California 19, about 11 s of CPU in Node), so never start
+  one inside a visitor's build or at visitor priority. Only a guide with no count anywhere makes its reader wait.
+  Test: `staterecount`.
 - **SEO**: statewide queries were mostly Christmas trains (the train guide's) and the famous events already rank on
   their own pages, so: no `guideWord`, `guideSkip` for those names, `landmark` Monticello Family Holiday Tour (only on
   this page), `wkLandmark` Fredericksburg Candlelight Tour. Live: "Virginia Christmas Events 2026: 225 Activities, 104 Free".
