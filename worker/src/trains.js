@@ -5131,25 +5131,30 @@ function trSeatsHtml(t, sc, st) {
 function trCheckPop(t, day) {
   if (!t.fhdn || !t.book || !(t.fh_open > 0) || !t.fh_at || t.status === "postponed" || t.status === "cancelled") return "";
   const cs = trCmpState(t, day)[2]; if (cs === "sold" || cs === "ended") return "";
-  const fp = trFromPrice(t), nx = t.fh_next && t.fh_next >= day ? t.fh_next : null, nm = trShortName(t).replace(/\bMagical\s+/g, "");
+  const nx = t.fh_next && t.fh_next >= day ? t.fh_next : null, nm = trShortName(t).replace(/\bMagical\s+/g, "");
   const town = t.town ? String(t.town).split(" to ")[0] : "", rr = trClip(String(t.railroad || "the railroad").replace(/\s*\(.*?\)/g, ""), 44);
   // Dec 13 2026 (Matt: "book now. limited spots left"): said only when the ride data backs it, a ride marked few
   // seats left or four or fewer days still open through Rally's link; otherwise a plain book now line
   const few = cs === "few" || t.fh_open <= 4;
   const WD = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const steps = [`Connecting to ${rr}`, "Checking open dates", "Checking ticket prices", "Counting seats left"];
-  const tiles = [fp ? [trMoney(fp), "Tickets from"] : null, [String(t.fh_open), t.fh_open === 1 ? "Day with open seats" : "Days with open seats"], nx ? [`${WD[trWd(nx)].slice(0, 3)}, ${trDateShort(nx)}`, "Next open day"] : null].filter(Boolean);
+  // Dec 13 2026 (Matt: "dont show the prices, i want them to click the link to fareharbor"): no price in the popup;
+  // the third tile counts down to Christmas instead, and the line above the button says the live prices are on the
+  // booking page
+  const xd = Math.round((Date.parse(`${day.slice(0, 4)}-12-25T12:00:00Z`) - Date.parse(`${day}T12:00:00Z`)) / 864e5);
+  const tiles = [[String(t.fh_open), t.fh_open === 1 ? "Day with open seats" : "Days with open seats"], nx ? [`${WD[trWd(nx)].slice(0, 3)}, ${trDateShort(nx)}`, "Next open day"] : null, xd > 0 && xd < 40 ? [String(xd), xd === 1 ? "Day until Christmas" : "Days until Christmas"] : null].filter(Boolean);
   const train = `<svg class="rtt-cp__tr" viewBox="0 0 64 32" aria-hidden="true"><rect x="2" y="8" width="26" height="16" rx="3" fill="#c8102e"/><rect x="6" y="11" width="7" height="6" rx="1" fill="#fbf5ea"/><rect x="16" y="11" width="7" height="6" rx="1" fill="#fbf5ea"/><rect x="31" y="4" width="24" height="20" rx="3" fill="#1f6b4f"/><rect x="35" y="8" width="8" height="7" rx="1" fill="#f2c14e"/><rect x="51" y="0" width="5" height="8" rx="1" fill="#2b2622"/><path d="M55 14h6l2 10h-8z" fill="#2b2622"/><circle cx="9" cy="26" r="3.5" fill="#2b2622"/><circle cx="21" cy="26" r="3.5" fill="#2b2622"/><circle cx="38" cy="26" r="4" fill="#2b2622"/><circle cx="50" cy="26" r="4" fill="#2b2622"/><rect x="27" y="19" width="5" height="3" fill="#2b2622"/></svg>`;
   return `<div class="rtt-cp" id="rtt-cp" hidden data-ride="${trEsc(t.id)}" data-at="${+t.fh_at}"><div class="rtt-cp__bg" data-cp-x></div><div class="rtt-cp__box" role="dialog" aria-modal="true" aria-labelledby="rtt-cp-h" tabindex="-1"><i class="rtt-cp__snow" aria-hidden="true"></i><button type="button" class="rtt-cp__x" data-cp-x aria-label="Close">&times;</button>
 <p class="rtt-cp__eb">${trEsc(nm)}${town ? ` · ${trEsc(town)}` : ""}</p>
 <div class="rtt-cp__wait" data-cp-wait><h2 class="rtt-cp__h" id="rtt-cp-h">Checking prices and availability</h2>
 <div class="rtt-cp__track" aria-hidden="true"><span class="rtt-cp__fill" data-cp-fill></span>${train}</div>
 <ol class="rtt-cp__steps" role="status">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
-<div class="rtt-cp__done" data-cp-done hidden><h2 class="rtt-cp__h rtt-cp__h--ok"><span class="rtt-cp__ok" aria-hidden="true">✓</span>Seats are open</h2>
+<div class="rtt-cp__done" data-cp-done hidden><i class="rtt-cp__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><h2 class="rtt-cp__h rtt-cp__h--ok"><span class="rtt-cp__ok" aria-hidden="true">✓</span>Seats are open</h2>
 <div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>
 <p class="rtt-cp__urg${few ? " is-few" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
-<a class="rtt-cp__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}${town ? ` (${trEsc(town)})` : ""}">See current price and availability<span class="rtt-tr-sr"> for ${trEsc(nm)} (opens FareHarbor in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<p class="rtt-cp__f" data-cp-age>Checked with the railroad's booking system today. Seats sell in real time, so the booking page has the final word.</p></div></div></div>${TR_CP}`;
+<p class="rtt-cp__tease">Live prices and seat-by-seat availability are on the booking page.</p>
+<a class="rtt-cp__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}${town ? ` (${trEsc(town)})` : ""}"><span class="rtt-cp__shine" aria-hidden="true"></span>See current price and availability<span class="rtt-tr-sr"> for ${trEsc(nm)} (opens FareHarbor in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<p class="rtt-cp__f" data-cp-age>Seats checked with the railroad today. They sell in real time.</p></div></div></div>${TR_CP}`;
 }
 var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:none!important}.rtt-cp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px}
 .rtt-cp__bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(23,34,53,.55),rgba(11,18,32,.82))}
@@ -5182,6 +5187,12 @@ var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:non
 a.rtt-cp__go{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,#e0193b,#b50d29);color:#fff!important;text-decoration:none!important;font:900 17.5px/1.2 "Nunito",sans-serif;box-shadow:0 10px 26px rgba(200,16,46,.45),inset 0 1px 0 rgba(255,255,255,.25)}
 a.rtt-cp__go svg{flex:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 a.rtt-cp__go:hover{background:linear-gradient(180deg,#f02446,#c8102e)}
+.rtt-cp__tease{position:relative;margin:0 0 10px!important;font:700 14px/1.4 "Nunito",sans-serif;color:#fff}
+a.rtt-cp__go{overflow:hidden}.rtt-cp__shine{position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none}
+.rtt-cp__burst{position:absolute;left:50%;top:70px;width:0;height:0;pointer-events:none}
+.rtt-cp__burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:2px;opacity:0;background:#f2c14e}
+.rtt-cp__burst i:nth-child(3n){background:#c8102e}.rtt-cp__burst i:nth-child(3n+1){background:#2f9e6b;border-radius:50%}
+.rtt-cp__tile:first-child b{color:#f2c14e}
 .rtt-cp__f{position:relative;margin:12px 0 0!important;font:500 12px/1.45 "Nunito",sans-serif;color:rgba(251,245,234,.65)}
 .rtt-cp .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 html.rtt-cp-on{overflow:hidden}
@@ -5193,6 +5204,11 @@ html.rtt-cp-on{overflow:hidden}
 .rtt-cp__done:not([hidden]) .rtt-cp__tile{animation:rtt-cp-up .45s cubic-bezier(.2,1.3,.4,1) both}.rtt-cp__done .rtt-cp__tile:nth-child(2){animation-delay:.08s}.rtt-cp__done .rtt-cp__tile:nth-child(3){animation-delay:.16s}@keyframes rtt-cp-up{from{transform:translateY(14px) scale(.9);opacity:0}to{transform:none;opacity:1}}
 .rtt-cp__dot{animation:rtt-cp-ping 1.3s ease-out infinite}@keyframes rtt-cp-ping{to{box-shadow:0 0 0 8px transparent}}
 a.rtt-cp__go{animation:rtt-cp-glow 1.8s ease-in-out .6s infinite}@keyframes rtt-cp-glow{50%{box-shadow:0 10px 34px rgba(200,16,46,.75),0 0 0 6px rgba(200,16,46,.18),inset 0 1px 0 rgba(255,255,255,.25)}}
+.rtt-cp__shine{animation:rtt-cp-sh 2.4s ease-in-out .9s infinite}@keyframes rtt-cp-sh{0%{left:-60%}45%,100%{left:130%}}
+.rtt-cp__done:not([hidden]) .rtt-cp__burst i{animation:rtt-cp-b .9s cubic-bezier(.1,.8,.3,1) forwards}
+.rtt-cp__burst i:nth-child(1){--x:150px;--y:-20px;animation-delay:0ms!important}.rtt-cp__burst i:nth-child(2){--x:130px;--y:25px;animation-delay:40ms!important}.rtt-cp__burst i:nth-child(3){--x:75px;--y:58px;animation-delay:80ms!important}.rtt-cp__burst i:nth-child(4){--x:0px;--y:70px;animation-delay:0ms!important}.rtt-cp__burst i:nth-child(5){--x:-75px;--y:58px;animation-delay:40ms!important}.rtt-cp__burst i:nth-child(6){--x:-130px;--y:25px;animation-delay:80ms!important}.rtt-cp__burst i:nth-child(7){--x:-150px;--y:-20px;animation-delay:0ms!important}.rtt-cp__burst i:nth-child(8){--x:-130px;--y:-65px;animation-delay:40ms!important}.rtt-cp__burst i:nth-child(9){--x:-75px;--y:-98px;animation-delay:80ms!important}.rtt-cp__burst i:nth-child(10){--x:0px;--y:-110px;animation-delay:0ms!important}.rtt-cp__burst i:nth-child(11){--x:75px;--y:-98px;animation-delay:40ms!important}.rtt-cp__burst i:nth-child(12){--x:130px;--y:-65px;animation-delay:80ms!important}
+@keyframes rtt-cp-b{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1.2)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg) scale(.6)}}
+.rtt-cp__ok{animation:rtt-cp-pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes rtt-cp-pop{from{transform:scale(0)}to{transform:scale(1)}}
 a.rtt-cp__go svg{animation:rtt-cp-nud 1.8s ease-in-out .6s infinite}@keyframes rtt-cp-nud{50%{transform:translateX(4px)}}}</style><script id="rtt-cp-js">(function(){var P=document.getElementById("rtt-cp");if(!P)return;
 var q=location.search,ss=null;try{ss=window.sessionStorage}catch(e){}
 function g(k){try{return ss&&ss.getItem(k)}catch(e){return null}}function s(k,v){try{ss&&ss.setItem(k,v)}catch(e){}}
@@ -5205,7 +5221,7 @@ function key(e){if(e.key==="Escape")close();else if(e.key==="Tab"){var f=[].filt
 P.querySelector(".rtt-cp__go").addEventListener("click",function(){try{window.gtag&&gtag("event","check_pop_click",{ride:P.getAttribute("data-ride")})}catch(e){}setTimeout(close,300)});
 T.push(setTimeout(function(){if(document.querySelector("#fareharbor-lightframe.fareharbor-is-showing"))return;s("rtt-cp-"+P.getAttribute("data-ride"),"1");last=document.activeElement;P.hidden=false;document.documentElement.classList.add("rtt-cp-on");box.focus();document.addEventListener("keydown",key);
 try{window.gtag&&gtag("event","check_pop_view",{ride:P.getAttribute("data-ride")})}catch(e){}
-var m=Math.max(1,Math.round((Date.now()-(+P.getAttribute("data-at")))/6e4)),ag=P.querySelector("[data-cp-age]");if(ag&&m<360)ag.textContent="Checked with the railroad's booking system "+(m<60?m+(m===1?" minute":" minutes"):Math.round(m/60)+(Math.round(m/60)===1?" hour":" hours"))+" ago. Seats sell in real time, so the booking page has the final word.";
+var m=Math.max(1,Math.round((Date.now()-(+P.getAttribute("data-at")))/6e4)),ag=P.querySelector("[data-cp-age]");if(ag&&m<360)ag.textContent="Seats checked with the railroad "+(m<60?m+(m===1?" minute":" minutes"):Math.round(m/60)+(Math.round(m/60)===1?" hour":" hours"))+" ago. They sell in real time.";
 var L=P.querySelectorAll(".rtt-cp__steps li"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,d=rm?250:650;
 requestAnimationFrame(function(){requestAnimationFrame(function(){P.classList.add("is-run")})});
 [].forEach.call(L,function(li,i){T.push(setTimeout(function(){li.className="is-on"},i*d));T.push(setTimeout(function(){li.className="is-ok"},i*d+d-80))});
