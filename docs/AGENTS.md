@@ -186,6 +186,10 @@ The repo is laid out so agents on different cities or features touch different l
   their cards kept (`wkPoolCards`, `wkPoolOthers`); the count is cached without `BUILD`, with a 12 hour last good copy
   (`wkPoolCountsLoad`). Anything new that reads other pages inside a request: a few at a time, keep only what you need.
   Check Workers Logs (Observability, search "exceeded memory limit") after a big merge.
+- A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
+  styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
+  everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,
+  and don't show or hide buttons from script after load (use CSS media queries).
 
 ## 9. Keep this current
 

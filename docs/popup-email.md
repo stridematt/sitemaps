@@ -108,4 +108,7 @@ Limits: 5 sends per page load and a bot trap field. The hook is public like the 
 directly; each email is one Zapier task. GA4: `ride_share_view`, `ride_share` (`method`: the network or
 friend_email), `ride_share_email_error`. No `generate_lead`.
 
+On phones the network buttons sit in one row that scrolls sideways, and Messenger shows by CSS (touch screens), so the
+box keeps one height while the page loads. Its CSS comes before its markup (`TR_SHB_CSS`), its script after (`TR_SHB_JS`).
+
 Around Dec 20 to 22, change "Order today, get it before Christmas" in both zaps (Amazon can no longer deliver in time).
