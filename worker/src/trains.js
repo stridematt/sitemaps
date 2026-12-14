@@ -5173,7 +5173,7 @@ function trCheckPop(t, day) {
   return `<div class="rtt-cp" id="rtt-cp" hidden data-variant="${few ? "limited_spots" : "seats_open"}" data-ride="${trEsc(t.id)}" data-at="${+t.fh_at}" data-name="${nmh}" data-rr="${trEsc(rr)}" data-town="${trEsc(town)}" data-state="${trEsc(trStateName(t))}" data-page="${trEsc(t.page || "")}" data-y="${ny}"><div class="rtt-cp__bg" data-cp-x></div><div class="rtt-cp__box" role="dialog" aria-modal="true" aria-labelledby="rtt-cp-h" tabindex="-1"><i class="rtt-cp__snow" aria-hidden="true"></i><button type="button" class="rtt-cp__x" data-cp-x aria-label="Close">&times;</button>
 <p class="rtt-cp__eb">${trEsc(nm)}${town ? ` · ${trEsc(town)}` : ""}</p>
 <div class="rtt-cp__wait" data-cp-wait><h2 class="rtt-cp__h" id="rtt-cp-h">Checking prices and availability</h2>
-<div class="rtt-cp__track" aria-hidden="true"><span class="rtt-cp__fill" data-cp-fill></span>${train}</div>
+<div class="rtt-cp__track" aria-hidden="true"><span class="rtt-cp__fill" data-cp-fill></span>${train}<canvas class="rtt-cp__rt"></canvas></div>
 <ol class="rtt-cp__steps" role="status">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
 <div class="rtt-cp__done" data-cp-done hidden><i class="rtt-cp__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><h2 class="rtt-cp__h rtt-cp__h--ok"><span class="rtt-cp__ok" aria-hidden="true">✓</span>Seats are open</h2>
 <div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>
@@ -5195,6 +5195,7 @@ var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:non
 .rtt-cp__h--ok{display:flex;align-items:center;justify-content:center;gap:10px}
 .rtt-cp__ok{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2f9e6b;color:#fff;font:900 18px/1 system-ui,sans-serif}
 .rtt-cp__track{position:relative;height:44px;margin:0 4px 14px;border-bottom:3px solid rgba(251,245,234,.25)}
+.rtt-cp__track{height:58px}.rtt-cp__rt{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}.rtt-cp.has-rally .rtt-cp__tr{visibility:hidden}
 .rtt-cp__track::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:5px;background:repeating-linear-gradient(90deg,rgba(251,245,234,.3) 0 4px,transparent 4px 14px)}
 .rtt-cp__fill{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:linear-gradient(90deg,#f2c14e,#c8102e);box-shadow:0 0 12px #f2c14e}
 .rtt-cp__tr{position:absolute;bottom:2px;left:0;width:64px;height:32px;transform:translateX(-10%)}
@@ -5246,7 +5247,7 @@ html.rtt-cp-on,html.rtt-cp-on body{overflow:hidden!important;overscroll-behavior
 .rtt-cp__tile{overflow-wrap:anywhere}.rtt-cp__x,a.rtt-cp__go{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (max-width:480px){.rtt-cp__box{padding:26px 14px 18px}.rtt-cp__tiles{gap:6px}.rtt-cp__tile{padding:10px 3px}.rtt-cp__tile b{font-size:17px}.rtt-cp__eb{margin:0 40px 8px!important}a.rtt-cp__go{font-size:16.5px}}
 @media (max-width:360px){.rtt-cp__tile b{font-size:14px;white-space:normal}.rtt-cp__tile small{font-size:11px}.rtt-cp__h{font-size:20px!important}.rtt-cp__tease{font-size:13px}.rtt-cp__urg{font-size:13px;padding:5px 12px}a.rtt-cp__go{font-size:15.5px;padding:0 14px;min-height:54px}}
-@media (max-height:520px){.rtt-cp__box{padding:16px 18px 14px;max-width:560px}.rtt-cp__eb{margin-bottom:4px!important}.rtt-cp__h{font-size:20px!important;margin-bottom:10px!important}.rtt-cp__ok{width:26px;height:26px;font-size:15px}.rtt-cp__tile{padding:8px 4px}.rtt-cp__tiles,.rtt-cp__urg{margin-bottom:8px!important}.rtt-cp__tease{margin-bottom:8px!important}a.rtt-cp__go{min-height:50px}.rtt-cp__f{margin-top:8px!important;font-size:11.5px}.rtt-cp__track{height:36px;margin-bottom:8px}.rtt-cp__steps li{margin-bottom:4px!important}}
+@media (max-height:520px){.rtt-cp__box{padding:16px 18px 14px;max-width:560px}.rtt-cp__eb{margin-bottom:4px!important}.rtt-cp__h{font-size:20px!important;margin-bottom:10px!important}.rtt-cp__ok{width:26px;height:26px;font-size:15px}.rtt-cp__tile{padding:8px 4px}.rtt-cp__tiles,.rtt-cp__urg{margin-bottom:8px!important}.rtt-cp__tease{margin-bottom:8px!important}a.rtt-cp__go{min-height:50px}.rtt-cp__f{margin-top:8px!important;font-size:11.5px}.rtt-cp__track{height:46px;margin-bottom:8px}.rtt-cp__steps li{margin-bottom:4px!important}}
 @media (prefers-reduced-motion:no-preference){.rtt-cp:not([hidden]) .rtt-cp__box{animation:rtt-cp-in .35s cubic-bezier(.2,1.2,.4,1)}@keyframes rtt-cp-in{from{transform:translateY(24px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 .rtt-cp__snow{animation:rtt-cp-sn 9s linear infinite}@keyframes rtt-cp-sn{to{transform:translateY(180px)}}
 .rtt-cp__tr{animation:rtt-cp-bob .35s ease-in-out infinite alternate}@keyframes rtt-cp-bob{to{margin-bottom:2px}}
@@ -5265,6 +5266,15 @@ function g(k){try{return ss&&ss.getItem(k)}catch(e){return null}}function s(k,v)
 var paid=/[?&](gclid|gbraid|wbraid)=/.test(q)||/[?&]utm_medium=(cpc|ppc|paid[^&]*)(&|$)/i.test(q),test=/[?&]rtt_check=1/.test(q);
 if(paid)s("rtt-paid","1");if(!test&&(g("rtt-paid")!=="1"||g("rtt-cp-"+P.getAttribute("data-ride"))))return;
 var ab=(q.match(/[?&]rtt_ab=(email|control)(&|$)/)||[])[1]||g("rtt-cp-ab");if(ab!=="email"&&ab!=="control")ab=Math.random()<.5?"email":"control";s("rtt-cp-ab",ab);
+// Dec 13 2026 (Matt: "make it rally on the train like the rest of the site"): Rally's own Christmas train from the
+// Christmas Live globe (RallyTrain.draw, the same one as the boarding pass, TR_GL_JS) drives across the track while
+// the seats are checked; the small SVG train stands in until it has loaded.
+var RT="https://rally-social.billowing-wave-c5de.workers.dev/rally-train.js?v=2",CV=P.querySelector(".rtt-cp__rt"),rt0=0,rtOn=false,rtRM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(CV&&!window.RallyTrain&&!document.querySelector("script[data-rtt-rt]")){var rs=document.createElement("script");rs.src=RT;rs.async=true;rs.setAttribute("data-rtt-rt","");document.head.appendChild(rs)}
+function rtTry(n){if(!CV||rtOn)return;if(window.RallyTrain&&RallyTrain.ready&&RallyTrain.ready()){rtOn=true;P.classList.add("has-rally");requestAnimationFrame(rtFrame);return}if(n<80)setTimeout(function(){rtTry(n+1)},100)}
+function rtFrame(){if(P.hidden){rtOn=false;return}var r=CV.getBoundingClientRect();if(!r.width){requestAnimationFrame(rtFrame);return}var d=Math.min(2,window.devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);if(CV.width!==W||CV.height!==H){CV.width=W;CV.height=H}
+var c=CV.getContext("2d"),h=r.height,w=r.width,k=Math.max(.5,Math.min(1.25,(h-4)/44)),lo=24*k+2,hi=w-28*k-2,p=rtRM?1:Math.min(1,(Date.now()-rt0)/2600),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);try{RallyTrain.draw(lo+(hi-lo)*e,h-2-11*k,0,k,0,c)}catch(x){P.classList.remove("has-rally");rtOn=false;return}requestAnimationFrame(rtFrame)}
 var box=P.querySelector(".rtt-cp__box"),last=null,T=[],asked=0,sent=0,trg="link",HOOK="https://hooks.zapier.com/hooks/catch/29219243/49kh13v/";
 var EM=P.querySelector("[data-cp-em]"),F=P.querySelector("[data-cp-form]"),LB=P.querySelector("[data-cp-later]");if(EM&&F&&ab==="email")EM.hidden=false;else F=null;
 function openF(tr){if(!F||sent)return;trg=tr;F.hidden=false;if(LB){LB.setAttribute("aria-expanded","true");LB.hidden=true}pe("check_pop_email_open",{trigger:tr});setTimeout(function(){var i=F.querySelector("input[type=email]");if(i)try{i.focus()}catch(e){}},60)}
@@ -5292,7 +5302,7 @@ T.push(setTimeout(function(){if(document.querySelector("#fareharbor-lightframe.f
 t0=Date.now();window.__rttCpSeen=1;pe("check_pop_view");
 var m=Math.max(1,Math.round((Date.now()-(+P.getAttribute("data-at")))/6e4)),ag=P.querySelector("[data-cp-age]");if(ag&&m<360)ag.textContent="Seats checked with the railroad "+(m<60?m+(m===1?" minute":" minutes"):Math.round(m/60)+(Math.round(m/60)===1?" hour":" hours"))+" ago. They sell in real time.";
 var L=P.querySelectorAll(".rtt-cp__steps li"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,d=rm?250:650;
-requestAnimationFrame(function(){requestAnimationFrame(function(){P.classList.add("is-run")})});
+requestAnimationFrame(function(){requestAnimationFrame(function(){P.classList.add("is-run")})});rt0=Date.now();rtTry(0);
 [].forEach.call(L,function(li,i){T.push(setTimeout(function(){li.className="is-on"},i*d));T.push(setTimeout(function(){li.className="is-ok"},i*d+d-80))});
 T.push(setTimeout(function(){stage="result";pe("check_pop_result");P.querySelector("[data-cp-wait]").hidden=true;var dn=P.querySelector("[data-cp-done]");dn.hidden=false;var go=P.querySelector(".rtt-cp__go");go&&go.focus({preventScroll:true})},L.length*d+(rm?100:350)))},1000))})();</script>`;
 // Dec 13 2026 (Matt: "enhance the google analytics dimensions so we can see everything happening on these pages so
