@@ -128,7 +128,7 @@ export function finderSlot(age, cat) {
     + '<button type="submit">Find gifts</button></div></form></div>';
 }
 
-export function guideLayout(html, path) {
+export function guideLayout(html, path, opts = {}) {
   const pm = GUIDE_RE.exec(path || "") ? /best-christmas-([a-z-]+)-for-(\d+)-year-olds$/.exec(path) : null;
   const cat = pm ? pm[1] : "gifts", age = pm ? pm[2] : "";
   let out = String(html);
@@ -138,7 +138,7 @@ export function guideLayout(html, path) {
   out = out.slice(0, h) + GUIDE_CSS + out.slice(h);
   // the finder slot: first thing inside the guide body, right under the hero
   const g = /<div\b[^>]*\bclass="gg2 rtt-gg"[^>]*>/.exec(out);
-  if (g && !out.includes('id="rgs-top"')) {
+  if (g && !opts.noSlot && !out.includes('id="rgs-top"')) {
     const k = g.index + g[0].length;
     out = out.slice(0, k) + finderSlot(age, cat) + out.slice(k);
   }
@@ -219,13 +219,103 @@ export function guideSeo(html, path, now = Date.now()) {
   return seo ? seoSwap(html, seo) : html;
 }
 
+/* Decoration guides (Dec 14 2026, Matt: "update the decoration guides"). Every other /gift-guides/ page built on the
+   guide cards (not the kids' age guides, not the Black Friday and Cyber pages): the same layout, phone and speed work
+   as the age guides (no finder slot: the Gift Matcher is for kids' ages), and the Black Friday and Cyber Monday copy
+   from Nov 28 taken out now that it is past, in the page and in its FAQ schema alike (visible FAQ = schema, word for
+   word). The typed prices in the quick answer go too: the cards and shop rows show Amazon's own, updated hourly. */
+export const DECOR_RE = /^\/gift-guides\/(?!best-black-friday|best-cyber)(?![a-z0-9-]*-year-olds$)[a-z0-9-]+$/;
+const BF = /Black Friday|Cyber Monday|Cyber Week/i;
+const DEAD_LINK = /\/gift-guides\/best-(?:black-friday|cyber)[a-z0-9-]*/;
+
+export function decorClean(html) {
+  let out = String(html);
+  // quick answer: drop the sale and "prices checked" sentences and the typed prices
+  out = out.replace(/(<p class="gg2-note dx-qa">)([\s\S]*?)(<\/p>)/, (m, a, body, z) => {
+    const lead = (/^<b>[^<]*<\/b>\s*/.exec(body) || [""])[0];
+    const sent = body.slice(lead.length).split(/(?<=\.)\s+(?=[A-Z0-9])/)
+      .filter((t) => !BF.test(t) && !/^Prices checked/i.test(t))
+      .map((t) => t.replace(/\s+at \$[\d,]+(?:\.\d\d)?(?=[\s.,;])/g, "").replace(/\s+at \d+% off(?=[\s.,;])/g, ""));
+    return a + lead + sent.join(" ") + z;
+  });
+  // the "prices last checked" note: prices are live now
+  out = out.replace(/<p class="dx-chk">[\s\S]*?<\/p>/, '<p class="dx-chk">Prices on this page are Amazon&rsquo;s, updated every hour, each with the time it was checked. They can change, and the price on Amazon when you buy is the one that applies. As an Amazon Associate we earn from qualifying purchases.</p>');
+  // the deals section: today's deals, no Black Friday dates, no link to the Cyber page
+  const c = out.indexOf('id="gg-cyber"');
+  if (c > 0) {
+    const hs = out.lastIndexOf("<h2", c), he = out.indexOf("</h2>", c) + 5;
+    const next = out.indexOf("<h2", he), end = next > 0 ? next : out.length;
+    let sec = out.slice(hs, end);
+    const topic = (/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(sec) || [, ""])[1].replace(/^\s*Black Friday and Cyber Monday\s*/i, "").replace(/\s*deals\s*$/i, "").trim();
+    sec = sec.replace(/(<h2[^>]*>)[\s\S]*?(<\/h2>)/, `$1On sale on Amazon today${topic ? ": " + topic : ""}$2`);
+    sec = sec.replace(/(<\/h2>)\s*<p>[\s\S]*?<\/p>/, "$1<p>These are marked down on Amazon as we write, with today&rsquo;s price and saving on each. Sales change daily, so check the price before you buy.</p>");
+    sec = sec.replace(/<p>(?:(?!<\/p>)[\s\S])*?<\/p>(?=\s*$)/, (p) => (BF.test(p) || DEAD_LINK.test(p) ? "" : p));
+    out = out.slice(0, hs) + sec + out.slice(end);
+    out = out.replace(/(<a href="#gg-cyber">)[^<]*(<\/a>)/g, "$1On sale today$2");
+  }
+  // FAQ: the Black Friday question, from the page and from FAQPage alike
+  out = out.replace(/<details>\s*<summary>(?:(?!<\/summary>)[\s\S])*?(?:Black Friday|Cyber Monday)(?:(?!<\/summary>)[\s\S])*?<\/summary>[\s\S]*?<\/details>/gi, "");
+  out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, json, z) => {
+    if (!BF.test(json)) return m;
+    let j; try { j = JSON.parse(json); } catch { return m; }
+    const walk = (o) => {
+      if (Array.isArray(o)) return o.map(walk);
+      if (o && typeof o === "object") {
+        if (o["@type"] === "FAQPage" && Array.isArray(o.mainEntity)) o.mainEntity = o.mainEntity.filter((q) => !BF.test(q.name || ""));
+        for (const k of Object.keys(o)) o[k] = walk(o[k]);
+      }
+      return o;
+    };
+    return a + JSON.stringify(walk(j)) + z;
+  });
+  // links to the Black Friday and Cyber pages: the list item, or the link and its separator
+  out = out.replace(/<li[^>]*>\s*<a[^>]*href="(?:https?:\/\/www\.rallytakesthetrain\.com)?\/gift-guides\/best-(?:black-friday|cyber)[^"]*"[^>]*>(?:(?!<\/li>)[\s\S])*?<\/a>\s*<\/li>/g, "");
+  out = out.replace(/(?:\s*(?:&middot;|·)\s*)?<a[^>]*href="(?:https?:\/\/www\.rallytakesthetrain\.com)?\/gift-guides\/best-(?:black-friday|cyber)[^"]*"[^>]*>[\s\S]*?<\/a>/g, "");
+  return out;
+}
+
+const decorKw = (h1) => plain(h1).replace(/^The Best\s+/i, "").replace(/\s*(?:for\s+2026|\(2026\))\s*$/i, "").trim();
+export function decorSeo(html, now = Date.now()) {
+  const s = String(html);
+  const h1 = (/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(s) || [, ""])[1];
+  const kw = decorKw(h1);
+  if (!kw || kw.length > 44) return s;
+  const own = plain((/<title>([^<]*)<\/title>/.exec(s) || [, ""])[1]);
+  const cm = /(\d+\+?)\s+(?:Top-Rated\s+)?Picks/i.exec(own);
+  const n = cm ? cm[1] : String((s.match(/<li class="gg2-item/g) || []).length || "");
+  let top = "";
+  for (const m of s.matchAll(/<span class="gg2-q__l">([^<]*)<\/span><span class="gg2-q__n">([^<]*)<\/span>/g)) { top = plain(m[2]); break; }
+  if (top.length > 48) top = "";
+  const kwl = kw.split(" ").map((w, i) => (/^(Christmas|Advent|Nativity)$/.test(w) ? w : w.toLowerCase())).join(" ");
+  const phase = guidePhase(now), best = /^Best\b/i.test(own) ? "Best " : "";
+  let title = own, desc;
+  if (phase === "ship") {
+    title = fit([`${best}${kw} 2026: ${n} Picks to Get Before Christmas`, `${kw} 2026: ${n} Picks to Get Before Christmas`, `${best}${kw}: Get Them Before Christmas`, `${kw}: Get Them Before Christmas`, `${kw} Before Christmas`], 64);
+    const lead = `Get it before Christmas: ${n} ${kwl}, picked by a mom and children's author.`;
+    desc = fit([`${lead} ${top ? `Top pick: ${top}. ` : ""}Today's Amazon prices on every pick.`, `${lead} ${top ? `Top pick: ${top}.` : "Today's Amazon prices on every pick."}`, lead], 158);
+  } else if (phase === "last") {
+    title = fit([`Last-Minute ${kw}: ${n} Picks (2026)`, `Last-Minute ${kw}`, `${kw}: Last-Minute Picks`], 64);
+    const lead = `Last-minute ${kwl}: ${n} picks, chosen by a mom and children's author.`;
+    desc = fit([`${lead} ${top ? `Top pick: ${top}. ` : ""}Order today and check the arrive-by date on Amazon.`, `${lead} Check the arrive-by date on Amazon.`, lead], 158);
+  } else {
+    const lead = `${n} ${kwl}, picked by a mom and children's author.`;
+    desc = fit([`${lead} ${top ? `Top pick: ${top}. ` : ""}Today's Amazon prices on every pick.`, `${lead} Today's Amazon prices on every pick.`, lead], 158);
+  }
+  return seoSwap(s, { title, desc });
+}
+
+export function decorPage(html, path, now = Date.now()) {
+  if (!DECOR_RE.test(path || "") || !/<div\b[^>]*\bclass="gg2 rtt-gg"/.test(String(html)) || !String(html).includes('<ol class="gg2-list"')) return html;
+  return decorSeo(decorClean(guideLayout(html, path, { noSlot: true })), now);
+}
+
 export function giftPerf(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   const hub = p === GIFT_HUB_PATH;
   if (!hub && !GIFT_GUIDE_RE.test(p)) return html;
   let out = cookieLangOnce(String(html));
-  if (!hub) return GUIDE_RE.test(p) ? guideSeo(guideLayout(out, p), p) : out;
+  if (!hub) return GUIDE_RE.test(p) ? guideSeo(guideLayout(out, p), p) : DECOR_RE.test(p) ? decorPage(out, p) : out;
   out = heroPriority(out);
   if (!out.includes('id="rtt-gift-perf"') && out.includes('class="rhub"')) {
     const h = out.indexOf("</head>");
