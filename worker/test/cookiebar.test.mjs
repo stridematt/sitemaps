@@ -27,11 +27,11 @@ test('the rewritten script still runs, and the banner keeps both choices and the
   assert.doesNotMatch(CC_NEW.replace(/<[^>]+>/g, ''), /[–—!]| - /, 'house voice: no dashes or exclamation marks');
 });
 
-test('one line: pill at the bottom, equal buttons 40px tall, short words below 1,100px, centred from 600px', () => {
-  assert.match(CC_CSS, /html body #rtt-cc\{left:8px;right:8px;bottom:8px;max-width:none;display:flex;align-items:center/);
+test('one line: pill at the top (Mediavine sticky ads are at the bottom), equal buttons 40px tall, short words below 1,100px, centred from 600px', () => {
+  assert.match(CC_CSS, /html body #rtt-cc\{left:8px;right:8px;top:max\(8px,env\(safe-area-inset-top\)\);bottom:auto;max-width:none;display:flex;align-items:center/);
   assert.match(CC_CSS, /html body #rtt-cc button\{flex:none;min-height:40px/);
   assert.match(CC_CSS, /html body #rtt-cc \.rtt-cc-b\{flex:none;flex-wrap:nowrap/);
-  assert.match(CC_CSS, /@media \(min-width:600px\)\{html body #rtt-cc\{left:50%;right:auto;bottom:16px;transform:translateX\(-50%\);width:max-content/);
+  assert.match(CC_CSS, /@media \(min-width:600px\)\{html body #rtt-cc\{left:50%;right:auto;top:16px;bottom:auto;transform:translateX\(-50%\);width:max-content/);
   assert.match(CC_CSS, /@media \(min-width:1100px\)\{html body #rtt-cc \.rtt-cc-l\{display:inline\}html body #rtt-cc \.rtt-cc-s\{display:none\}\}/);
 });
 
@@ -46,5 +46,5 @@ test('pages without the banner are left alone; a changed banner keeps its words 
 test('the Worker runs it on every page it serves (siteDietOnly)', () => {
   const src = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
   assert.match(src, /import \{ cookieSlim \} from "\.\/cookiebar\.js";/);
-  assert.match(src, /function siteDietOnly\(html, p\) \{\n  const mu = MUSEUM_PATH_RE\.test\(p\);\n  return cookieSlim\(noSticky\(noAdTips\(html\)\)\)/);
+  assert.match(src, /function siteDietOnly\(html, p\) \{\n  const mu = MUSEUM_PATH_RE\.test\(p\);\n  return mvInject\(cookieSlim\(noSticky\(noAdTips\(html\)\)\)/);
 });

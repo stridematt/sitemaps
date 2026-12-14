@@ -114,6 +114,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Speed (externalized files, thumbnails, images) | `index.js` (`externalize`, `spriteIcons`, `serveLiveThumb`), `images-worker/` | weekend playbook 8b | `assets`, `sprite`, `pagecache` |
 | Ads, analytics, pop-ups, ad-free pass | Squarespace code injection | [squarespace-code-injection.md](squarespace-code-injection.md) | none (not in repo) |
 | Christmas gift pop-up (the book on Amazon, Kindle, Kindle Unlimited gift; sitewide, after 10 seconds; Dec 13 2026) | `worker/src/giftpop/` | [gift-popup.md](gift-popup.md) | `giftpop` |
+| Mediavine targeting (homepage script, mv-ad-slot on display ads, Mediavine-only slots, mv-dual-edge; cookie banner at the top; Dec 13 2026) | `worker/src/mediavine.js`, `cookiebar.js` | [mediavine.md](mediavine.md) | `mediavine`, `cookiebar` |
 | Ride checking popup email path (email me this link, 2027 alerts, ask on close, A/B test, `/christmas-train-rides/go/<ride>` tracked link; Dec 13 2026) | `trains.js` (`trCheckPop`, `TR_CP`, `trGoPage`) | [popup-email.md](popup-email.md) | `popemail` |
 
 Run every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
