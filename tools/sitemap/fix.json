@@ -1,5 +1,5 @@
 {
-"generated":"2026-12-14T09:43Z",
+"generated":"2026-12-14T12:44Z",
 "listed":61148,
 "add":[
 [
@@ -67,6 +67,14 @@
 "2026-12-03"
 ],
 [
+"/christmas-train-rides/colorado/santa-express-train-ca-on-city",
+"2026-12-14"
+],
+[
+"/christmas-train-rides/colorado/santas-lighted-forest-georgetown",
+"2026-12-14"
+],
+[
 "/christmas-train-rides/connecticut/next-stop-santa-east-haven",
 "2026-12-08"
 ],
@@ -113,6 +121,10 @@
 [
 "/christmas-train-rides/kansas/watsons-christmas-express-wichita",
 "2026-12-10"
+],
+[
+"/christmas-train-rides/louisiana/polar-express-train-ride-new-orleans",
+"2026-12-14"
 ],
 [
 "/christmas-train-rides/maine/north-pole-express-boothbay",
@@ -173,6 +185,10 @@
 [
 "/christmas-train-rides/new-jersey/pine-creek-railroad-santa-trains-wall-township",
 "2026-12-08"
+],
+[
+"/christmas-train-rides/new-jersey/polar-express-train-ride-phillipsburg",
+"2026-12-14"
 ],
 [
 "/christmas-train-rides/new-jersey/polar-express-train-ride-whippany",
@@ -501,6 +517,7 @@
 "/christmas-events/castle-rock-co",
 "/christmas-events/castro-valley-ca",
 "/christmas-events/catonsville-md",
+"/christmas-events/cave-creek-az",
 "/christmas-events/cedar-hill-tx",
 "/christmas-events/cedar-park-tx",
 "/christmas-events/cedar-rapids-ia",
@@ -1131,6 +1148,7 @@
 "/christmas-events/miami-lakes-fl",
 "/christmas-events/miami-springs-fl",
 "/christmas-events/middle-river-md",
+"/christmas-events/middleburg-fl",
 "/christmas-events/middleburg-heights-oh",
 "/christmas-events/middleburg-va",
 "/christmas-events/middleton-wi",
@@ -1233,6 +1251,7 @@
 "/christmas-events/next-stop-santa-trolley-rides-east-haven-ct",
 "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
 "/christmas-events/niles-il",
+"/christmas-events/niwot-co",
 "/christmas-events/nixa-mo",
 "/christmas-events/noblesville-in",
 "/christmas-events/nogales-az",
@@ -1481,6 +1500,7 @@
 "/christmas-events/santa-express-at-black-river-and-western-railroad-flemington-nj",
 "/christmas-events/santa-express-at-the-southern-michigan-railroad-clinton-mi",
 "/christmas-events/santa-express-new-hope-valley-railway-new-hill-nc",
+"/christmas-events/santa-express-train-at-royal-gorge-route-railroad-canon-city-co",
 "/christmas-events/santa-express-train-nashville-tn",
 "/christmas-events/santa-fe-nm",
 "/christmas-events/santa-train-at-sacramento-valley-live-steamers-railroad-museum-rancho-cordova-ca",
@@ -1494,6 +1514,7 @@
 "/christmas-events/santa-trains-the-first-gift-express-danbury-ct",
 "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
 "/christmas-events/santas-express-at-west-chester-railroad-pa",
+"/christmas-events/santas-lighted-forest-at-georgetown-loop-railroad-co",
 "/christmas-events/santas-north-pole-express-grapevine-tx",
 "/christmas-events/santas-north-pole-express-train-at-new-hope-railroad-pa",
 "/christmas-events/santas-railroad-wonderland-at-the-texas-transportation-museum-san-antonio-tx",
@@ -1623,6 +1644,7 @@
 "/christmas-events/the-colony-tx",
 "/christmas-events/the-polar-express-train-ride-at-branson-scenic-railway-mo",
 "/christmas-events/the-polar-express-train-ride-at-monticello-railway-museum-il",
+"/christmas-events/the-polar-express-train-ride-at-new-orleans-union-passenger-terminal-la",
 "/christmas-events/the-polar-express-train-ride-at-southern-california-railway-museum-perris-ca",
 "/christmas-events/the-polar-express-train-ride-at-the-national-railroad-museum-green-bay-wi",
 "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
@@ -1630,6 +1652,7 @@
 "/christmas-events/the-polar-express-train-ride-baltimore-md",
 "/christmas-events/the-polar-express-train-ride-galveston-tx",
 "/christmas-events/the-polar-express-train-ride-golden-co",
+"/christmas-events/the-polar-express-train-ride-in-phillipsburg-nj",
 "/christmas-events/the-polar-express-train-ride-oklahoma-city-ok",
 "/christmas-events/the-polar-express-train-ride-perris-ca",
 "/christmas-events/the-polar-express-train-ride-portland-me",
