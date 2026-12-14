@@ -60,7 +60,7 @@ assert.ok(ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="rt
 assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
 const once = ssInject(ssInject(page("en-US"), "/x"), "/x");
 assert.equal((once.match(/id="rtt-ss0"/g) || []).length, 1, "added once");
-assert.ok(SS_LOADER.length < 7000, "loader stays small");   // Dec 14 2026: 7000 with the search shimmer (about 2.5 KB gzipped)
+assert.ok(SS_LOADER.length < 9000, "loader stays small");   // Dec 14 2026: 9000 with the shimmer and the typing line (about 3.3 KB gzipped)
 
 // ---- the server answer with stubbed data ----
 {
@@ -455,4 +455,26 @@ assert.equal(d.activeElement, fq, "focus returns to the field");
   const n2 = calls.length; nm.click(); await wait(80);
   assert.ok(calls.slice(n2).some((c) => /q=santa&near=1&lat=/.test(c)), "Santa near me");
   input.value = ""; input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(30); input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(30); }
+// Dec 14 2026 (Matt): the most visible search bar types "Ready for some Christmas magic?" one letter at a time until it
+// is clicked; then the bar's own words come back and the sheet says what to type
+{ const html2 = `<!doctype html><html lang="en-US"><head></head><body><div id="siteWrapper"><header id="header"><div class="header-display-desktop"><div class="header-actions header-actions--right"><a href="/login">Login</a></div></div></header>
+<main><button type="button" class="hp-pill" data-rtt-ss-open data-rtt-ss-how="hub_hero" data-rtt-ss-q="" aria-label="Search"><span class="hp-pill__t"><span class="hp-l">Search a town</span></span></button></main></div>${SS_LOADER}</body></html>`;
+  const dom2 = new JSDOM(html2, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-events-for-kids", pretendToBeVisual: true,
+    beforeParse(w) { w.Element.prototype.getBoundingClientRect = function () { return { width: 300, height: 40, top: 100, bottom: 140, left: 0, right: 300 }; }; w.matchMedia = (q) => ({ matches: /pointer:\s*fine|min-width/.test(q) }); } });
+  const w2 = dom2.window, d2 = w2.document;
+  await new Promise((r) => setTimeout(r, 1700));
+  const t2 = d2.querySelector(".hp-pill__t");
+  assert.ok(t2.classList.contains("rtt-ty") && d2.querySelector(".rtt-ty__x"), "the hub pill types");
+  assert.ok(/^Re/.test(d2.querySelector(".rtt-ty__x").textContent) && "Ready for some Christmas magic?".startsWith(d2.querySelector(".rtt-ty__x").textContent), "one letter at a time: " + d2.querySelector(".rtt-ty__x").textContent);
+  assert.equal(d2.querySelectorAll(".rtt-ty").length, 1, "only one bar types at a time (the header waits)");
+  w2.fetch = () => new Promise(() => {});
+  const ce = new w2.MouseEvent("click", { bubbles: true, cancelable: true });
+  d2.querySelector(".rtt-ty__x").dispatchEvent(ce);   // a tap right on the typed words still opens search
+  assert.ok(ce.defaultPrevented, "the tap on the typed words opens search");
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(!d2.querySelector(".rtt-ty") && d2.querySelector(".hp-l").textContent === "Search a town", "a click puts the bar's own words back");
+  assert.ok(d2.documentElement.classList.contains("rtt-ss-seen"));
+  w2.close(); }
+assert.ok(/Ready for some Christmas magic\?/.test(SS_LOADER) && /matchMedia\('\(prefers-reduced-motion:reduce\)'\)/.test(SS_LOADER), "the line, and none of it with reduced motion");
+assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/.test(SS_JS), "the sheet says what to type");
 console.log("sitesearch ok");
