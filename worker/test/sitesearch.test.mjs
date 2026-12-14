@@ -485,4 +485,31 @@ assert.equal(d.activeElement, fq, "focus returns to the field");
   w2.close(); }
 assert.ok(/Ready for some Christmas magic\?/.test(SS_LOADER) && /matchMedia\('\(prefers-reduced-motion:reduce\)'\)/.test(SS_LOADER), "the line, and none of it with reduced motion");
 assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/.test(SS_JS), "the sheet says what to type");
+// Dec 14 2026 (Matt: "improve search speed and accuracy"): searches from the search log that failed, answered with the
+// real guide list and the real U.S. place list
+{ const fs = require("fs"); const liveAll = JSON.parse(fs.readFileSync(new URL("../../tools/truth/live.json", import.meta.url), "utf8"));
+  const geo = async (sh) => { try { return JSON.parse(fs.readFileSync(new URL(`../../tools/geo/us/${sh}.json`, import.meta.url), "utf8")); } catch (e) { return {}; } };
+  const db = { prepare: () => ({ bind: () => ({ first: async () => ({ lat: 40, lng: -100 }), all: async () => ({ results: [] }) }) }) };
+  const c0 = globalThis.caches; globalThis.caches = { default: { match: async () => null, put: async () => {} } };
+  const S = async (q) => siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q=" + encodeURIComponent(q)), { EVENTS_DB: db }, { waitUntil() {} }, { getLive: async () => liveAll, loadMoves: async () => ({ at: 1, to: new Map([["/christmas-events/dallas-tx", "/texas-events/dallas/best-christmas-activities"]]) }), getServices: async () => null, geo });
+  const P = async (q) => { const r = await S(q); return r.place ? r.place.nm : ""; };
+  assert.equal(await P("salem ma"), "Salem, MA", "a state named after the town is that town, not Salem, OR");
+  assert.equal(await P("winnemucca"), "Winnemucca, NV", "a town without a guide is found in the U.S. place list");
+  assert.ok((await S("winnemucca")).g.length > 0, "and answered with the closest guides");
+  assert.equal(await P("elkin"), "Elkin, NC", "a real town before a near spelling (it used to answer Elgin, IL)");
+  assert.equal(await P("seneca sc christmas"), "Seneca, SC");
+  assert.equal(await P("san die"), "San Diego, CA", "typing: one city clearly ahead is the place");
+  assert.match(await P("poza rica mx"), /^Poza Rica, Mexico \(Spanish\)$/, "a guide in the city's own language when no English one exists");
+  assert.equal(await P("nuernberg de"), "Nuremberg, Germany", "local names of cities abroad");
+  assert.equal(await P("oasadena"), "Pasadena, CA", "a typo in the first letter");
+  assert.equal(await P("portland me"), "Portland, ME", "me after a place is Maine");
+  assert.equal(await P("santa near me"), "", "near me is still near me");
+  assert.equal(await P("things to do in boston"), "Boston, MA");
+  assert.equal((await S("nurcracker")).kind, "show", "a kind word typed wrong");
+  const dw = await S("texas dallas this weekend"); assert.equal(dw.when, "wk"); assert.match(dw.place.wk || "", /\/this-weekend$/, "the city's weekend page");
+  assert.equal((await S("contact")).pg[0].u, "/our-story", "Rally's own pages");
+  assert.equal((await S("registration")).pg[0].u, "/verified-event-badge");
+  assert.ok((await S("austin")).t && typeof (await S("austin")).t.all === "number", "timings in the answer");
+  globalThis.caches = c0; }
+assert.ok(/G\.pg=group\('pg','On Rally'/.test(SS_JS) && /'This weekend in '/.test(SS_JS) && /if\(!refilter&&j\.when&&F==='all'\)setF\(j\.when\)/.test(SS_JS), "the sheet shows pages, the weekend page and follows this weekend");
 console.log("sitesearch ok");

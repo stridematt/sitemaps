@@ -220,6 +220,16 @@ export async function findJson(request, env, ctx, now) {
     try { const r = await db.prepare(sql).bind(...toks.slice(0, n).map((t) => `%${t}%`), day).all(); ev = r.results || []; } catch (e) { console.log("find ev", e && e.message); break; }
     if (n < toks.length && me) ev = ev.filter((x) => dist(x) != null && dist(x) <= 150);   // a looser match must at least be near
   }
+  if (db && !ev.length && toks.length >= 3) for (let n = toks.length - 1; n >= 2 && !ev.length; n--) {
+    // Dec 14 2026: the same search without the first word (a typo or a section name from an old address)
+    const W = toks.slice(1, 1 + n);
+    const sql = `SELECT pg.slug AS slug, pg.title AS name, p.name AS city, substr(p.subdivision_iso, 4) AS st, p.lat AS lat, p.lng AS lng,
+      ed.start_date AS s, ed.end_date AS e, ed.is_free AS free
+      FROM pages pg JOIN editions ed ON ed.event_id = pg.event_id AND ed.season = ${NA_YEAR} AND ed.end_date >= ?${W.length + 1} AND ed.status != 'cancelled'
+      JOIN events_v3 e ON e.event_id = pg.event_id LEFT JOIN places p ON p.place_id = e.place_id
+      WHERE pg.kind = 'event' AND pg.status = 'live' AND pg.lang LIKE 'en%' AND ${nfLike(W.length, "pg.title")} LIMIT 300`;
+    try { const r = await db.prepare(sql).bind(...W.map((t) => `%${t}%`), day).all(); ev = r.results || []; } catch (e) { break; }
+  }
   const seen = new Set();
   ev = ev.filter((x) => x.slug && !seen.has(x.slug) && seen.add(x.slug)).map((x) => ({ u: "/christmas-events/" + x.slug, nm: x.name || x.slug, city: x.city || "", st: x.st || "", mi: dist(x), s: x.s || "", e: x.e || "", free: x.free ? 1 : 0 })).sort(byDist).slice(0, 8);
   let ch = [];
@@ -236,8 +246,11 @@ export async function findJson(request, env, ctx, now) {
     const T = await getTrains(ctx, env);
     if (T && T.uniq) {
       const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ");
-      tr = T.uniq.filter((t) => { const h = norm([t.name, t.railroad, t.town, t.state, t.tag].join(" ")); return toks.every((w) => h.includes(w)); })
-        .map((t) => ({ u: t.page, nm: naName(t.name), town: t.town || "", st: t.st || "", mi: dist(t) })).sort(byDist).slice(0, 5);
+      // Dec 14 2026: most words matching is enough ("museums coopersville marne railway michigan", an old address read
+      // as words, names Coopersville & Marne Railway); the rides matching the most words win, nearest first
+      const S = T.uniq.map((t) => { const h = norm([t.name, t.railroad, t.town, t.state, t.tag].join(" ")); return { t, k: toks.filter((w) => h.includes(w)).length }; });
+      const best = Math.max(0, ...S.map((x) => x.k)), need = toks.length <= 2 ? toks.length : Math.max(2, toks.length - 2);
+      tr = best >= need ? S.filter((x) => x.k === best).map(({ t }) => ({ u: t.page, nm: naName(t.name), town: t.town || "", st: t.st || "", mi: dist(t) })).sort(byDist).slice(0, 5) : [];
     }
   } catch (e) { }
   const out = { ok: 1, q: toks.join(" "), ev, ch, tr };
