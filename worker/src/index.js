@@ -39,6 +39,7 @@ import { hubFeatured } from "./featured.js";
 import { sharedRows } from "./dbcache.js";
 import { rescue404 } from "./rescue.js";
 import { FLAGSHIP_PAGES } from "./flagship-pages.js";
+import { placeholderRedirect } from "./placeholder.js";
 import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import { GUIDE_VOICE, GUIDE_VOICE_UNTIL } from "./guide-voice.js";
@@ -13650,6 +13651,8 @@ var index_default = {
     ctx.waitUntil(trFhTick(env, controller.scheduledTime || Date.now()).then((r) => r && console.log("fh avail", JSON.stringify(r))).catch((e) => console.log("fh avail", String(e))));
   },
   async fetch(request, env, ctx) {
+    // Dec 14 2026: /$s-events/... (an unfilled shell variable from a PR description) 301s to a real guide (src/placeholder.js)
+    { const ph = placeholderRedirect(request); if (ph) return ph; }
     // Dec 8 2026 (Matt): event pages at their city guide's address (evmove.js). The old address answers 301; the new one
     // is the same page, built from the old address, with every link, tag and structured data saying the new one.
     if (request.method === "GET" || request.method === "HEAD") {
