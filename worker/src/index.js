@@ -5090,18 +5090,59 @@ function wkPoolMerge(html, others, top) {
 __name(wkPoolMerge, "wkPoolMerge");
 /* Dec 9 2026 (Matt): the state guide's title, description and heading count the whole state (guideSeo reads these) */
 var WK_POOL_N = new Map();
+/* Dec 13 2026 (memory): the state guides (California 19 pool guides, Florida 20, Texas 16) went over the Worker's 128 MB
+   memory limit ("Worker exceeded memory limit", about 43,000 errors in a week, the four biggest state guides answering
+   500 every time by the evening). Every pool guide was healed at once (Promise.all) and each whole page (Los Angeles is
+   1.1 MB served, several times that while it is healed) was held until all of them were merged, only to count the
+   state's events. The heal cache key carries BUILD, so each deploy (dozens on Dec 13) started it over.
+   Now: the pool guides are read WK_POOL_PAR at a time and only their event cards are kept (wkPoolCards), so at most a
+   few pages are in memory; one count per state guide runs at a time per isolate (WK_POOL_RUN); and the count's cache key
+   no longer carries BUILD (it is numbers, the same for any build), with the last good count kept 12 hours
+   (pool-counts-last) and used while a new one is worked out, so a deploy never puts a visitor behind 19 heals. */
+var WK_POOL_PAR = 2, WK_POOL_RUN = new Map();
+function wkPoolCards(h) {
+  // the cards wkPoolMerge would take from this page (before the past events, with an id and a calendar), and nothing
+  // else of it: a few hundred KB at most instead of the whole page
+  if (!h) return "";
+  const past = h.indexOf('id="town-past-events"'), out = [];
+  for (const m of h.matchAll(CARD_RE)) { if (past > 0 && m.index > past) break; const end = sectionEnd(h, m.index); if (end < 0) continue;
+    if (/\bid="[^"]+"/.test(m[1]) && /data-cal="/.test(m[1])) out.push(h.slice(m.index, end)); }
+  return out.join("");
+}
+__name(wkPoolCards, "wkPoolCards");
+async function wkPoolOthers(pool, request, ctx, env) {
+  const out = new Array(pool.length).fill("");
+  for (let i = 0; i < pool.length; i += WK_POOL_PAR) {
+    await Promise.all(pool.slice(i, i + WK_POOL_PAR).map((b, j) => mdCityHtml(b, request, ctx, env)
+      .then((x) => { out[i + j] = wkPoolCards((x && x.html) || ""); }).catch(() => { out[i + j] = ""; })));
+  }
+  return out;
+}
+__name(wkPoolOthers, "wkPoolOthers");
 async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), had = WK_POOL_N.get(path);
   if (had && had.day === day && Date.now() - had.at < 6e5) return;
-  const key = `https://rtt-heal.internal/pool-counts${path}?d=${day}&t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`;
+  const key = `https://rtt-heal.internal/pool-counts${path}?d=${day}&t=${Math.floor(Date.now() / 6e5)}`, last = `https://rtt-heal.internal/pool-counts-last${path}?d=${day}`;
   try { const hit = await caches.default.match(key); if (hit) { const j = await hit.json(); if (j && j.n) { WK_POOL_N.set(path, { ...j, at: Date.now() }); return; } } } catch (e) { }
-  const g = wkGuideCounts(await wkPoolHtml(html, pool, request, ctx, env)); if (!g || !g.n) return;
-  const v = { day, n: g.n, fr: g.fr }; WK_POOL_N.set(path, { ...v, at: Date.now() });
-  try { ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(v), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } })).catch(() => { })); } catch (e) { }
+  const run = async () => {
+    const g = wkGuideCounts(await wkPoolHtml(html, pool, request, ctx, env)); if (!g || !g.n) return;
+    const v = { day, n: g.n, fr: g.fr }; WK_POOL_N.set(path, { ...v, at: Date.now() });
+    const put = (k, age) => caches.default.put(k, new Response(JSON.stringify(v), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${age}` } })).catch(() => { });
+    try { ctx.waitUntil(Promise.all([put(key, 600), put(last, 43200)])); } catch (e) { }
+  };
+  // the last good count, while a new one is worked out in the background
+  let stale = null; try { const s = await caches.default.match(last); if (s) { const j = await s.json(); if (j && j.n) stale = j; } } catch (e) { }
+  if (stale) {
+    WK_POOL_N.set(path, { ...stale, at: Date.now() - 3e5 });   // counted fresh for five minutes, then looked up again
+    if (!WK_POOL_RUN.has(path)) { const p = run().catch((e) => console.log("pool counts", e && e.message)).finally(() => WK_POOL_RUN.delete(path)); WK_POOL_RUN.set(path, p); try { ctx.waitUntil(p); } catch (e) { } }
+    return;
+  }
+  if (WK_POOL_RUN.has(path)) { try { await WK_POOL_RUN.get(path); } catch (e) { } return; }
+  const p = run().catch((e) => console.log("pool counts", e && e.message)).finally(() => WK_POOL_RUN.delete(path)); WK_POOL_RUN.set(path, p);
+  await p;
 }
 async function wkPoolHtml(html, pool, request, ctx, env, top) {
-  const others = await Promise.all(pool.map((b) => mdCityHtml(b, request, ctx, env).then((x) => (x && x.html) || "").catch(() => "")));
-  return wkPoolMerge(html, others, top);
+  return wkPoolMerge(html, await wkPoolOthers(pool, request, ctx, env), top);
 }
 // the links under a capped state weekend page: every guide of the state, to its own weekend page
 /* Dec 10 2026 (Matt): the whole state's weekend numbers for a capped state weekend page (mdWeekendPage `pa`): events on
@@ -5127,7 +5168,7 @@ async function serveWeekend(base, path, request, ctx, env) {
   // whole-state counts in its title, heading and description (poolAll; the list itself stays capped)
   let poolAll = null;
   { const PC = WK_CITY[base]; if (h && PC && PC.pool) { try { const lv = (PC.wkLeave && PC.wkLeave.bases) || [];
-    const others = await Promise.all(PC.pool.map((b) => mdCityHtml(b, request, ctx, env).then((x) => (x && x.html) || "").catch(() => "")));
+    const others = await wkPoolOthers(PC.pool, request, ctx, env);   // Dec 13 2026: a few at a time, cards only (memory)
     if (PC.poolTop) poolAll = wkPoolMerge(h.html, others);
     h = { ...h, html: wkPoolMerge(h.html, others.filter((x, i) => !lv.includes(PC.pool[i])), PC.poolTop) }; } catch (e) { console.log("weekend pool", e && e.message); } } }
   let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
@@ -13557,5 +13598,5 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
 export { siteDietOnly };

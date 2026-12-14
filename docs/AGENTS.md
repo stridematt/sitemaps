@@ -178,6 +178,15 @@ The repo is laid out so agents on different cities or features touch different l
   scroll on phones (0.1 is good); it is now open from the start. Test any guide at 390px on three fresh loads with the
   script in [agents/reviews/2026-12-09-alabama-state-guide-mobile.md](agents/reviews/2026-12-09-alabama-state-guide-mobile.md).
 
+- **Memory: never build many guides in one request.** A Worker has 128 MB. The state guides counted the state by healing
+  every pool guide at once (California 19, Florida 20, Texas 16) and holding each whole page; with the heal cache keyed by
+  `BUILD`, every deploy started it over. On Dec 13 2026 that was about 43,000 "Worker exceeded memory limit" errors in a
+  week and the four biggest state guides answering 500 every time (one isolate over the limit also kills the other
+  requests it is serving, so small pages failed with it). Pool guides are now read `WK_POOL_PAR` (2) at a time and only
+  their cards kept (`wkPoolCards`, `wkPoolOthers`); the count is cached without `BUILD`, with a 12 hour last good copy
+  (`wkPoolCountsLoad`). Anything new that reads other pages inside a request: a few at a time, keep only what you need.
+  Check Workers Logs (Observability, search "exceeded memory limit") after a big merge.
+
 ## 9. Keep this current
 
 When you ship something new or change how something works: update the feature's doc, add a row to section 5 if it's a
