@@ -22,6 +22,8 @@
 
    test/giftperf.test.mjs */
 
+import { seoSwap } from "./hubnet.js";
+
 export const GIFT_HUB_PATH = "/best-christmas-gifts-for-kids";
 const GIFT_GUIDE_RE = /^\/gift-guides\/[a-z0-9-]+$/;
 
@@ -141,13 +143,80 @@ export function guideLayout(html, path) {
   return out;
 }
 
+/* Search titles and descriptions of the 80 guides (Dec 14 2026, Matt: urgency of getting it before Christmas, tied to
+   the age and the kind of gift). Built from the page itself as it is served, so they stay true when Kelsey edits it:
+   the number of picks, the price range on the cards and the first quick pick that is not our own book.
+   Titles up to 64 characters (what Google shows on a computer). Until Dec 21 (Pacific): "... Picks to Get Before Christmas". Dec 22 to 24: "Last-Minute ...". From Dec 25 to Oct 31
+   the page keeps its own title and description (each written by hand), so nothing promises Christmas when it is past.
+   Title, og:title, twitter:title, description, og:description, twitter:description and the head itemprops (seoSwap). */
+const KW = { gifts: "Christmas Gifts", "train-gifts": "Train Gifts", books: "Christmas Books", "stem-toys": "STEM Toys", "art-gifts": "Art Gifts", "outdoor-toys": "Outdoor Toys", games: "Games", "stocking-stuffers": "Stocking Stuffers" };
+const KWL = { gifts: "Christmas gifts", "train-gifts": "train gifts", books: "Christmas books", "stem-toys": "STEM toys", "art-gifts": "art gifts", "outdoor-toys": "outdoor toys", games: "games", "stocking-stuffers": "stocking stuffers" };
+const fit = (list, max) => list.find((x) => x.length <= max) || list[list.length - 1];
+const plain = (s) => String(s || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+
+export function guidePhase(now = Date.now()) {
+  const d = new Date(now - 8 * 3600e3);   // Pacific (standard time all of Nov and Dec)
+  const m = d.getUTCMonth(), day = d.getUTCDate();
+  if (m === 10 || (m === 11 && day <= 21)) return "ship";
+  if (m === 11 && day <= 24) return "last";
+  return "";
+}
+
+export function guideFacts(html) {
+  const s = String(html);
+  const list = s.slice(s.indexOf('<ol class="gg2-list"'), s.indexOf("</ol>", s.indexOf('<ol class="gg2-list"')) + 5);
+  const items = list.split(/<li class="gg2-item/).slice(1);
+  const nums = []; let allUnder = true, labels = 0;
+  for (const it of items) {
+    if (/^ gg2-item--rally|^[^"]*gg2-item--rally/.test(it)) continue;
+    const b = /<p class="gg2-fit"><b>([^<]*)<\/b>/.exec(it);
+    if (b) { labels++; if (!/^\s*under\s*\$/i.test(b[1])) allUnder = false; for (const m of b[1].matchAll(/\$(\d[\d,]*)/g)) nums.push(+m[1].replace(/,/g, "")); }
+  }
+  let top = "";
+  for (const m of s.matchAll(/<span class="gg2-q__l">([^<]*)<\/span><span class="gg2-q__n">([^<]*)<\/span>/g)) {
+    if (/#1|our own|our pick/i.test(m[1]) || /rally takes the train/i.test(m[2])) continue;
+    top = plain(m[2]); break;
+  }
+  return { n: items.length, min: nums.length ? Math.min(...nums) : null, max: nums.length ? Math.max(...nums) : null, top, under: labels > 0 && allUnder };
+}
+
+export function guideSeoText(cat, age, f, phase) {
+  const kw = `${KW[cat] || "Christmas Gifts"} for ${age} Year Olds`, kwl = `${KWL[cat] || "Christmas gifts"} for ${age} year olds`;
+  const n = f.n || 0, range = f.under && f.max != null ? `, all under $${f.max}` : f.min != null && f.max != null && f.max > f.min ? `, $${f.min} to $${f.max}` : "";
+  const top = f.top && f.top.length <= 48 ? f.top : "";
+  if (phase === "ship") {
+    const title = fit([`${kw} 2026: ${n} Picks to Get Before Christmas`, `${kw}: ${n} Picks to Get Before Christmas`, `${kw} 2026: Get Them Before Christmas`, `${kw}: Get Them Before Christmas`, `${kw} Before Christmas`].filter((t) => n || !/\b0 Picks/.test(t)), 64);
+    const lead = `Get it before Christmas: ${n} ${kwl}${range}, picked by a mom and children's author.`;
+    const desc = fit([`${lead} ${top ? `Top pick: ${top}. ` : ""}Today's Amazon prices on every gift.`, `${lead} ${top ? `Top pick: ${top}.` : "Today's Amazon prices on every gift."}`, `${lead} Today's Amazon prices.`, lead], 158);
+    return { title, desc };
+  }
+  if (phase === "last") {
+    const title = fit([`Last-Minute ${kw}: ${n} Picks (2026)`, `Last-Minute ${kw}`, `${kw}: Last-Minute Picks`], 64);
+    const lead = `Last-minute ${kwl}: ${n} picks${range}, chosen by a mom and children's author.`;
+    const desc = fit([`${lead} ${top ? `Top pick: ${top}. ` : ""}Order today and check the arrive-by date on Amazon.`, `${lead} Order today and check the arrive-by date on Amazon.`, `${lead} Check the arrive-by date on Amazon.`, lead], 158);
+    return { title, desc };
+  }
+  return null;
+}
+
+export function guideSeo(html, path, now = Date.now()) {
+  const pm = /best-christmas-([a-z-]+)-for-(\d+)-year-olds$/.exec(path || "");
+  if (!pm || !GUIDE_RE.test(path)) return html;
+  const phase = guidePhase(now);
+  if (!phase || !String(html).includes('<ol class="gg2-list"')) return html;
+  const f = guideFacts(html);
+  if (!f.n) return html;
+  const seo = guideSeoText(pm[1], pm[2], f, phase);
+  return seo ? seoSwap(html, seo) : html;
+}
+
 export function giftPerf(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   const hub = p === GIFT_HUB_PATH;
   if (!hub && !GIFT_GUIDE_RE.test(p)) return html;
   let out = cookieLangOnce(String(html));
-  if (!hub) return GUIDE_RE.test(p) ? guideLayout(out, p) : out;
+  if (!hub) return GUIDE_RE.test(p) ? guideSeo(guideLayout(out, p), p) : out;
   out = heroPriority(out);
   if (!out.includes('id="rtt-gift-perf"') && out.includes('class="rhub"')) {
     const h = out.indexOf("</head>");
