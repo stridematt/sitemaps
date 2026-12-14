@@ -147,6 +147,21 @@ rows and the gift list use a short **Get it**. The heart save button is now **+ 
 once saved); the heart stays only on the My gift list button. On phones the two buttons on cards and #1 tiles stack
 full width. GA events are unchanged.
 
+## Guides on phones and speed (Dec 14 2026)
+
+PageSpeed mobile (6 year old guide, Dec 14 3:33 PM): lab 88 (FCP 0.8 s, LCP 1.2 s, TBT 190 ms, CLS 0.039); real users
+over 28 days (origin): LCP 2.5 s, INP 284 ms, CLS 0.17. Style and layout took 1.8 s of the main thread (2,500 elements);
+the largest layout shift was the Gift Matcher (real fonts made it 785px desktop and 750px phone against 480 and 700
+reserved, and the guide's own `.gg2 h2` rule gave its heading a 56px top margin and 42px type).
+- The Matcher keeps its own heading, button and field sizes (`!important` against the guide's rules); "More ways to
+  give" waits for results; on computers the taps column no longer stretches the left column. Reserved 520px / 750px,
+  measured with the real fonts (523 / 749).
+- Phones: the "Find gifts" button stopped taking the whole row (the field was 40px wide).
+- Gift cards: the plain description now comes after the name and today's price (it sat between the photo and the name),
+  4 lines on phones until "Read more". Cards went from 915 to 1003px to 728 to 887px tall.
+- Speed: gift cards from the third on, the "look inside" band, the FAQ, the live promo, the shop row, the price table
+  and the site footer skip layout until they come near the screen (`content-visibility:auto` with measured sizes).
+
 ## Rally's Gift Matcher and its sticky bar on the guides (Dec 14 2026)
 
 The finder under the hero is now called **Rally's Gift Matcher** (widget eyebrow and the edge's no-script form).
