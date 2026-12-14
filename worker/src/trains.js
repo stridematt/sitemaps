@@ -5161,7 +5161,7 @@ var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:non
 .rtt-cp__box{position:relative;overflow:hidden;width:100%;max-width:440px;padding:30px 24px 22px;border-radius:26px;background:linear-gradient(170deg,#1c2a44 0%,#172235 55%,#10192a 100%);color:#fbf5ea;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(242,193,78,.35);font:500 15px/1.5 "Nunito",sans-serif;text-align:center}
 .rtt-cp__box:focus{outline:none}
 .rtt-cp__snow{position:absolute;inset:-40px 0 0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 20px,#fff,transparent),radial-gradient(2px 2px at 240px 110px,#fff,transparent),radial-gradient(1.5px 1.5px at 320px 50px,#fff,transparent),radial-gradient(2px 2px at 400px 140px,#fff,transparent);background-size:440px 180px}
-.rtt-cp__x{position:absolute;z-index:2;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fbf5ea;font:400 28px/1 system-ui,sans-serif;cursor:pointer}
+.rtt-cp__x{position:absolute;z-index:3;top:4px;right:4px;width:48px;height:48px;border:0;border-radius:14px;background:transparent;color:#fbf5ea;font:400 28px/1 system-ui,sans-serif;cursor:pointer}
 .rtt-cp__x:focus-visible,.rtt-cp__go:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
 .rtt-cp__eb{position:relative;margin:0 34px 10px!important;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f2c14e}
 .rtt-cp__h{position:relative;margin:0 0 16px!important;font:800 24px/1.2 "Nunito",sans-serif!important;color:#fff!important}
@@ -5195,7 +5195,7 @@ a.rtt-cp__go{overflow:hidden}.rtt-cp__shine{position:absolute;top:0;bottom:0;lef
 .rtt-cp__tile:first-child b{color:#f2c14e}
 .rtt-cp__f{position:relative;margin:12px 0 0!important;font:500 12px/1.45 "Nunito",sans-serif;color:rgba(251,245,234,.65)}
 .rtt-cp .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
-html.rtt-cp-on{overflow:hidden}
+html.rtt-cp-on,html.rtt-cp-on body{overflow:hidden!important;overscroll-behavior:none}html.rtt-cp-on .rtt-sb,html.rtt-cp-on .rtt-mxs,html.rtt-cp-on .rpl-bar{visibility:hidden}.rtt-cp__bg{touch-action:none}
 .rtt-cp{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 .rtt-cp__box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .rtt-cp__tile{overflow-wrap:anywhere}.rtt-cp__x,a.rtt-cp__go{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -5222,6 +5222,7 @@ if(paid)s("rtt-paid","1");if(!test&&(g("rtt-paid")!=="1"||g("rtt-cp-"+P.getAttri
 var box=P.querySelector(".rtt-cp__box"),last=null,T=[];
 function close(m){if(!P.hidden&&m!=="cta")pe("check_pop_close",{method:m||"other"});T.forEach(clearTimeout);P.hidden=true;document.documentElement.classList.remove("rtt-cp-on");document.removeEventListener("keydown",key);if(last&&last.focus)try{last.focus()}catch(e){}}
 function key(e){if(e.key==="Escape")close("escape");else if(e.key==="Tab"){var f=[].filter.call(box.querySelectorAll("a[href],button"),function(x){return x.offsetParent});if(!f.length)return;var a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}}
+P.querySelector(".rtt-cp__bg").addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});var tsY=0;box.addEventListener("touchstart",function(e){tsY=e.touches[0].clientY},{passive:true});box.addEventListener("touchmove",function(e){var dy=e.touches[0].clientY-tsY;if(box.scrollHeight<=box.clientHeight+1||(box.scrollTop<=0&&dy>0)||(box.scrollTop+box.clientHeight>=box.scrollHeight-1&&dy<0))e.preventDefault()},{passive:false});
 [].forEach.call(P.querySelectorAll("[data-cp-x]"),function(x){x.addEventListener("click",function(){close(x.classList.contains("rtt-cp__x")?"close_button":"outside")})});
 var t0=0,stage="checking",V=P.getAttribute("data-variant")||"";function pe(n,x){x=x||{};x.ride=P.getAttribute("data-ride");x.popup_variant=V;x.phase=stage;if(t0)x.seconds_open=Math.round((Date.now()-t0)/1e3);if(window.__rttEv)window.__rttEv(n,x);else try{window.gtag&&gtag("event",n,x)}catch(e){}}
 P.querySelector(".rtt-cp__go").addEventListener("click",function(){pe("check_pop_click");setTimeout(function(){close("cta")},300)});
@@ -5260,6 +5261,21 @@ try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isI
 var vis=0,last=Date.now(),tm=[15,30,60,120,300];setInterval(function(){var n=Date.now();if(!document.hidden)vis+=n-last;last=n;while(tm.length&&vis>=tm[0]*1e3)ev("ride_time",{seconds_visible:tm.shift()})},1e3);
 var left=0;function bye(){if(left)return;left=1;ev("ride_leave",{seconds_visible:Math.round(vis/1e3),outcome:window.__rttFhClicked?"clicked_through":"no_click",transport_type:"beacon"})}addEventListener("pagehide",bye)})();</script>`;
 }
+// Dec 13 2026 (Matt: "optimize mobile taps so these pages connected to ads work perfectly"). A tap audit at 390px
+// (every link and button: size, and what sits at its center) found breadcrumbs 28px tall, the weekend chip 30px,
+// the jump pills and Share button 40 to 42px, and text links inside paragraphs 32px. On touch screens each gets a
+// tap area of at least 44px through an invisible ::after (or vertical padding for text links), so nothing on the
+// page moves. Buttons answer the press at once (touch-action: manipulation, no grey flash) and dip slightly when
+// pressed, so a tap feels registered before FareHarbor's tab opens.
+var TR_RTAP_CSS = `<style id="rtt-rtap-css">@media (hover:none) and (pointer:coarse),(max-width:760px){
+.rtt-ag a,.rtt-ag button,.rtt-ag summary,.rtt-sb a,.rtt-mxs a,.rtt-mxs button,.rtt-cp a,.rtt-cp button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(200,16,46,.12)}
+.rtt-wk__bc>a,.rtt-wk__wk,.rtt-jn a,.rtt-rh__share,.rtt-ag .rtt-bi,.rtt-ag .rtt-so{position:relative}
+.rtt-wk__bc>a::after,.rtt-wk__wk::after,.rtt-jn a::after,.rtt-rh__share::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:48px;transform:translateY(-50%)}
+.rtt-wk__bc>a::after{left:-2px;right:-2px}
+.rtt-ag p a:not([class]),.rtt-ag li a:not([class]),.rtt-ag td a:not([class]),.rtt-ag .rtt-wk__a a:not([class]){padding:.62em 0;margin:-.62em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rtt-ag .rtt-bi:active,.rtt-ag .rtt-buy__go:active,.rtt-ag .rtt-tr__book:active,.rtt-sb__go:active,a.rtt-cp__go:active,.rtt-mxs__go:active,.rtt-ag .tc__bi:active{transform:scale(.97);filter:brightness(.95)}
+.rtt-ag .rtt-bi,.rtt-ag .rtt-buy__go,.rtt-ag .rtt-tr__book,.rtt-sb__go,a.rtt-cp__go,.rtt-mxs__go{transition:transform .08s ease-out,filter .08s}
+}</style>`;
 function trStickyBar(t, day, st) {
   if (!t.book) return "";
   const fp = trFromPrice(t), next = trDeps(t).map(([d]) => d).find((d) => d >= day);
@@ -5544,7 +5560,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const order = trStateOrder(t, T), oi = order.indexOf(t), prev = oi > 0 ? order[oi - 1] : order[order.length - 1], next = oi >= 0 && oi < order.length - 1 ? order[oi + 1] : order[0];
   const bcM = trRideMetro(t, T);
   const wkN = (T.byState.get(t.state) || []).filter((x) => trRunsOn(x, trWeekend(day)).length).length;
-  const body = `${trPageCss(deps)}${TR_CSS}${TR_GL_CSS}${TR_RP_CSS}${TR_SIS_CSS}${TR_SB_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk" data-tr-ride="${trEsc(t.id)}">
+  const body = `${trPageCss(deps)}${TR_CSS}${TR_RTAP_CSS}${TR_GL_CSS}${TR_RP_CSS}${TR_SIS_CSS}${TR_SB_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk" data-tr-ride="${trEsc(t.id)}">
 <nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span>${bcM ? `<a href="${trMetroUrl(bcM)}">Near ${trEsc(trMetroTitleName(bcM))}</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${trEsc(nm)}</span>${wkN ? `<a class="rtt-wk__wk" href="${trWkUrl(t.state)}">${trPlural(wkN, "train")} this weekend in ${trEsc(sn)}</a>` : ""}</nav>
 ${trRideHero(t, own && own.media)}<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? ` in ${trEsc(t.town)}, ${t.st}` : ""} (${TR_YEAR})</h1>${off ? `<p class="rtt-tr__off" role="note" style="margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#f1e4e2;color:#6e241d;font:600 16px/1.5 'Nunito',sans-serif"><b>${t.status === "postponed" ? "Postponed" : "Cancelled"} for ${TR_YEAR}.</b> ${trEsc(t.status_note || "")}${t.status_source ? ` <a href="${trEsc(t.status_source)}" target="_blank" rel="noopener" style="color:#6e241d">See the operator's notice<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}</p>` : ""}
 <div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}${trHistGo(t)}
