@@ -1719,7 +1719,11 @@ function sharedPageRequest(request, path) {
   for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k)) url.searchParams.delete(k); }
   if (url.search) return null;
   const headers = new Headers(request.headers); headers.delete("cookie");
-  return { path, wide, req: new Request(url.toString(), { method: "GET", headers, redirect: request.redirect }) };
+  // Dec 13 2026: event and city pages get few visits each, so most search visitors were the first in their data center
+  // and waited for a full build (3.7 s for an event page): they also share a KV copy, written only when a page is
+  // built with no copy anywhere (never on the 5-minute refreshes), so every data center can take it
+  const kvCold = wide && /^\/christmas-events\/[a-z0-9-]+$/.test(path);
+  return { path, wide, kvCold, req: new Request(url.toString(), { method: "GET", headers, redirect: request.redirect }) };
 }
 __name(sharedPageRequest, "sharedPageRequest");
 /* Dec 3 2026: the shared finished page, served stale-while-revalidate from two layers.
@@ -1750,7 +1754,7 @@ function pageHeaders(h) {
 }
 __name(pageHeaders, "pageHeaders");
 async function sharedPage(fr, build, ctx, env, opt = {}) {
-  const now = opt.now || Date.now(), cache = opt.cache || caches.default, kv = fr.wide ? null : env && env.RTT_ASSETS;
+  const now = opt.now || Date.now(), cache = opt.cache || caches.default, kv = fr.wide && !fr.kvCold ? null : env && env.RTT_ASSETS;
   const K = pageKeys(fr.path, opt.day || refToday(now), opt.build || BUILD);
   const builtOf = (r) => +(r && r.headers.get("x-rtt-built")) || 0;
   const serve = (body, headers, state, built) => {
@@ -1767,11 +1771,13 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
   };
   const toKv = (body, headers, built) => !kv ? Promise.resolve() : kv.put(K.kv, JSON.stringify(headers) + "\n" + body, { expirationTtl: PAGE_KV_TTL, metadata: { built } }).catch((e) => console.log("page kv", e && e.message));
   // build the page; a 200 HTML page is saved in both layers, anything else goes back as it is and is never saved
-  const make = async () => {
-    const res = await build();
+  // cold: built with no copy anywhere (the only build a kvCold page writes to KV)
+  const make = async (cold) => {
+    const t0 = Date.now(), res = await build();
     if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return { res };
     const body = await res.text(), headers = pageHeaders(res.headers), built = Date.now();
-    return { body, headers, built, save: Promise.all([toEdge(body, headers, built), toKv(body, headers, built)]) };
+    headers["x-rtt-build-ms"] = String(built - t0);   // Dec 13 2026: how long the build took, to find slow pages in the logs
+    return { body, headers, built, save: Promise.all([toEdge(body, headers, built), fr.kvCold && !cold ? Promise.resolve() : toKv(body, headers, built)]) };
   };
   const refresh = () => {
     if (PAGE_REFRESHING.has(K.edge)) return;
@@ -1812,7 +1818,7 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
     if (now - best.built > PAGE_FRESH_MS) refresh();
     return serve(best.body, best.headers, best.state, best.built);
   }
-  const m = await make();
+  const m = await make(true);
   if (m.res) return m.res;
   ctx.waitUntil(m.save);
   return serve(m.body, m.headers, "miss", m.built);
@@ -1877,11 +1883,30 @@ async function originRetry(req, init) {
   catch (e) { clearTimeout(timer); console.log("origin slow, retrying", new URL(req.url).pathname, e && e.name); return fetch(req, init); }
 }
 __name(originRetry, "originRetry");
+/* Dec 13 2026 (Matt: event pages slow, high bounce; the Worker's logs: about 2,000 "exceeded memory limit" kills an hour):
+   Squarespace pads the header's data-current-styles attributes with indentation that grows to about 1,750 spaces a
+   line, so an event page arrived at 1.7 MB instead of 1.1 MB (663 KB of it spaces), the home page with 233 KB, Our
+   Story with 305 KB, the hub with 531 KB. Every step of the build then copied those spaces again. The layout data is
+   JSON, so the indentation means nothing: it goes the moment a page is read from Squarespace (slimLive used to do this
+   for Christmas Live only). */
+function slimStyles(html) {
+  if (!html || html.indexOf("data-current-styles=") < 0) return html;
+  return html.replace(/(data-current-styles=")([^"]*)"/g, (m, a, v) => v.indexOf("\n") < 0 ? m : a + v.replace(/\n[ \t]*/g, "") + '"');
+}
+__name(slimStyles, "slimStyles");
+async function slimOrigin(resp) {
+  if (!resp || resp.status !== 200 || !(resp.headers.get("content-type") || "").includes("text/html")) return resp;
+  const t = await resp.text(), out = slimStyles(t);
+  const h = new Headers(resp.headers); h.delete("content-length"); h.delete("content-encoding");
+  if (out.length !== t.length) h.set("x-rtt-slim", String(t.length - out.length));
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers: h });
+}
+__name(slimOrigin, "slimOrigin");
 function originFetch(request) {
   const plan = cachePlan(request);
-  if (!plan) return originRetry(request);
+  if (!plan) return originRetry(request).then((r) => request.method === "GET" ? slimOrigin(r) : r);
   const req = plan.url === request.url ? request : new Request(plan.url, request);
-  return originRetry(req, { cf: { cacheEverything: true, cacheTtlByStatus: EDGE_TTL } });
+  return originRetry(req, { cf: { cacheEverything: true, cacheTtlByStatus: EDGE_TTL } }).then((r) => request.method === "GET" ? slimOrigin(r) : r);
 }
 __name(originFetch, "originFetch");
 function forBrowser(resp) {
@@ -2435,7 +2460,7 @@ async function edgeAsset(du, method, env, ctx, cache = caches.default) {
   return res;
 }
 __name(edgeAsset, "edgeAsset");
-export { sharedPage, pageKeys, pageHeaders, flagshipPrefetch, sitePrefetch, cookieL10nLean, edgeAsset };
+export { sharedPage, pageKeys, pageHeaders, flagshipPrefetch, sitePrefetch, cookieL10nLean, slimStyles, edgeAsset };
 function normPath(p) {
   return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
 }
@@ -13451,7 +13476,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             return er;
           }
           const html = await res.text();
-          let out = mdRobots(html);
+          // Dec 13 2026: the header's padded layout data, for pages that reached here without originFetch (slimStyles)
+          let out = mdRobots(slimStyles(html));
           // Dec 4 2026: church pages built from the database (src/church-edge.js), only for churches flagged design='edge1' (or ?rtt-edge=1 to preview)
           let churchHow = null, churchPrev = false;
           try { if (/^\/churches\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const cl = await churchLayer(out, new URL(req.url), env, ctx, env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id); out = cl.html; churchHow = cl.how; churchPrev = !!cl.preview; var churchErr = cl.err || null; } } catch (e) { console.log("church layer", e && e.message); }
