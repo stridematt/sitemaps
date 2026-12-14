@@ -34286,7 +34286,7 @@
    "price_low": 19.6,
    "price_high": 45,
    "free": false,
-   "tickets": "On sale now",
+   "tickets": "On sale: every remaining day had seats on the booking calendar (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -34322,7 +34322,7 @@
     ]
    },
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
-   "sched_checked": "2026-12-02",
+   "sched_checked": "2026-12-14",
    "departures": 3,
    "tiers": [
     [
@@ -34371,11 +34371,11 @@
      ""
     ]
    ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Ticket prices read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "For one day only, Sunday, December 20, 2026, the Arkansas and Missouri Railroad brings its Holiday Express north to Monett, Missouri, for one-hour round trips to Exeter with hot cocoa and cookies. Trains leave at noon, 2:00 and 4:00 pm from the Monett Soccer Fields.",
+    "lede": "For one day only, Sunday, December 20, 2026, the Arkansas and Missouri Railroad brings its Holiday Express north to Monett, Missouri, for one-hour round trips to Exeter with hot cocoa and cookies. Trains leave at noon, 2:00 and 4:00 pm from the Monett Soccer Fields. When we checked the booking calendar on December 14, all three trains still had seats, with 79 left on the 2:00 pm and 35 on the 4:00 pm, so we would not wait on the late train.",
     "sections": [
      {
       "h": "A one-day visit from an Arkansas railroad",
@@ -34386,13 +34386,13 @@
      {
       "h": "Which of the three trains",
       "p": [
-       "The noon train fits around church and lunch, and leaves the afternoon free. The 2:00 pm train is the one for children who nap late in the morning. The 4:00 pm train comes back close to sunset on one of the shortest days of the year, the best chance of seeing the lights in the cars against a darkening window. With only three departures, pick your time as soon as you know your plans for the last Sunday before Christmas."
+       "The noon train fits around church and lunch, and leaves the afternoon free. The 2:00 pm train is the one we would pick for children who nap late in the morning. The 4:00 pm train comes back close to sunset on one of the shortest days of the year, the best chance of seeing the lights in the cars against a darkening window, and it had the fewest seats left on December 14. With only three departures, we would pick a time as soon as we knew our plans for the last Sunday before Christmas."
       ]
      },
      {
       "h": "Boarding at the soccer fields",
       "p": [
-       "There is no depot stop here: the train boards at the Monett Soccer Fields, and getting on means climbing stairs into the car. If anyone in your group will need help with the steps, call the railroad's ticket office before the day, using the number on its booking page."
+       "There is no depot stop here: the train boards at the Monett Soccer Fields, and getting on means climbing stairs into the car. If anyone in your group will need help with the steps, call the railroad's ticket office before the day, using the number on its booking page. Online sales for the Premium and Silver Feather cars close 48 hours before departure, so for these trains by Friday, December 18; plan on Coach if you decide later than that."
       ]
      },
      {
@@ -34406,6 +34406,14 @@
      [
       "When is the Monett Holiday Express in 2026?",
       "Sunday, December 20, 2026, at noon, 2:00 and 4:00 pm."
+     ],
+     [
+      "Are there still tickets for the Monett Holiday Express?",
+      "Yes, when we checked on December 14, 2026, all three trains had seats: the noon train, the 2:00 pm with 79 left and the 4:00 pm with 35 left."
+     ],
+     [
+      "How much are Monett Holiday Express tickets?",
+      "Coach is $25 for adults and $19.60 for children 3 to 12. Premium and Silver Feather downstairs are $35 and $24.50, the Silver Feather dome is $45 and $31.50, and toddlers under 3 ride on a lap for $2."
      ],
      [
       "Where does the Monett Holiday Express board?",
@@ -34422,13 +34430,22 @@
      [
       "Does the A&M run other holiday trains?",
       "Yes, from Springdale and Van Buren in Arkansas on other December dates."
+     ],
+     [
+      "Is Santa on the Monett train?",
+      "Yes. The railroad's booking page says Santa comes through the train to greet riders and pose for photos, and riders hear classic Christmas stories on the way."
+     ],
+     [
+      "When do online ticket sales close?",
+      "Premium and Silver Feather tickets stop selling online 48 hours before the train. Coach is not listed with that cutoff."
      ]
     ],
     "teaser": "One Sunday only, December 20: the A&M's Holiday Express runs from Monett to Exeter and back with cocoa and cookies, at noon, 2:00 and 4:00 pm.",
     "sources": [
-     "https://www.amrailroad.com/excursions/holiday-specialty-rides"
+     "https://www.amrailroad.com/excursions/holiday-specialty-rides",
+     "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/"
     ],
-    "checked": "2026-12-03",
+    "checked": "2026-12-14",
     "lightframe": true,
     "seo": {
      "why": "Search Console, 28 days to Dec 7 2026: 113 impressions, 24% CTR at position 6.1. Working well, so the title stays apart from dropping the price.",
@@ -34442,7 +34459,7 @@
     "share_pitch": "An hour from Monett to Exeter and back on a decorated vintage train, with cocoa, cookies, Christmas stories and Santa.",
     "seats": {
      "title": "Which seats to book",
-     "note": "Four kinds of seat, with the prices on the A&M's Monett Holiday Express booking page (checked December 7, 2026). Family of four means two adults and two children 3 to 12.",
+     "note": "Four kinds of seat, with the prices on the A&M's Monett Holiday Express booking page (checked December 14, 2026). Family of four means two adults and two children 3 to 12.",
      "lap": "Toddlers under 3 ride on a lap for $2 in any car.",
      "cards": [
       {
@@ -34530,17 +34547,44 @@
        "h": 1536,
        "alt": "Santa waving in front of a red Frisco caboose with a red carpet and candy cane post",
        "cap": "Santa beside the Frisco caboose."
+      },
+      {
+       "file": "am-railroad-44-coaches",
+       "w": 2000,
+       "h": 1289,
+       "alt": "Arkansas & Missouri Railroad locomotive 44, red with a yellow A&M emblem, leading silver and dark passenger cars through bare winter trees",
+       "cap": "Locomotive 44 leads the A&M's vintage passenger cars on a winter run."
+      },
+      {
+       "file": "am-railroad-68-dome-car-bridge",
+       "w": 1600,
+       "h": 1148,
+       "alt": "A red A&M locomotive pulling a silver dome car and dark green coaches across a stone-pier bridge over a clear river in autumn",
+       "cap": "The Silver Feather dome car and the 1920s coaches on an A&M river bridge."
+      },
+      {
+       "file": "am-railroad-68-river-bridge",
+       "w": 2048,
+       "h": 1363,
+       "alt": "Two red A&M locomotives and green and silver passenger cars crossing a steel bridge over a creek under a grey sky",
+       "cap": "Two red A&M locomotives bring the train over a creek on the old Frisco line."
       }
      ]
     }
    },
-   "notes": [],
+   "notes": [
+    [
+     "santa_seat",
+     "Santa visits each family"
+    ]
+   ],
    "near_city": [
     "/christmas-events/neosho-mo",
     "Neosho",
     1,
     25
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
