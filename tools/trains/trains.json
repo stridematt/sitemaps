@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T18:53Z",
+ "generated": "2026-12-14T21:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -846,6 +846,26 @@
      "20:00"
     ]
    },
+   "sold_dates": [
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
    "tiers": [
     [
      "Coach",
@@ -871,26 +891,6 @@
    "sched_src": "https://www.hodrrm.org/north-pole-express",
    "sched_checked": "2026-12-14",
    "departures": 54,
-   "sold_dates": [
-    "2026-11-13",
-    "2026-11-14",
-    "2026-11-15",
-    "2026-11-20",
-    "2026-11-21",
-    "2026-11-22",
-    "2026-11-27",
-    "2026-11-28",
-    "2026-11-29",
-    "2026-12-04",
-    "2026-12-05",
-    "2026-12-06",
-    "2026-12-11",
-    "2026-12-12",
-    "2026-12-13",
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-20"
-   ],
    "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: December 17, 18, 19 and 20 are full, every departure showing Waitlist. FareHarbor also lists Thursday, December 17, which the schedule data does not have. Fares from hodrrm.org/north-pole-express.",
    "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/332585/calendar/2026/12/",
    "status_checked": "2026-12-14",
@@ -1053,6 +1053,7 @@
      ""
     ]
    ],
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar and book page on December 14, 2026: December 19 at 10:00 am and 1:00 pm on sale, $20 for every age; December 5 and 12 have run. Ticket prices read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/calendar/",
    "status_checked": "2026-12-14",
@@ -1308,8 +1309,7 @@
     "Alabaster",
     1,
     9
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -13882,16 +13882,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -14188,16 +14188,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -18767,16 +18767,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
     "addressRegion": "GA",
-    "postalCode": "31548",
+    "postalCode": "31401",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -34810,18 +34810,10 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+   "museum": null,
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": {
-    "name": "Belton, Grandview & Kansas City Railroad",
-    "streetAddress": "502 E. Walnut Street",
-    "addressLocality": "Belton",
-    "addressRegion": "MO",
-    "postalCode": "64012",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -52010,18 +52002,10 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": "/museums/new-hope-railroad-pennsylvania",
+   "museum": null,
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
-   "museum_address": {
-    "name": "New Hope Railroad",
-    "streetAddress": "32 West Bridge Street",
-    "addressLocality": "New Hope",
-    "addressRegion": "PA",
-    "postalCode": "18938",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -69470,7 +69454,7 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
    "lat": null,
    "lng": null,
    "image": null,
@@ -92276,6 +92260,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -92512,6 +92500,10 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
+    ],
+    [
+     "/museums/georgia-state-railroad-museum-savannah",
+     "Coastal Heritage Society"
     ],
     [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
@@ -93670,10 +93662,6 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
-    ],
-    [
-     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
-     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -94665,10 +94653,6 @@
      "Strasburg Rail Road"
     ],
     [
-     "/museums/new-hope-railroad-pennsylvania",
-     "New Hope Railroad"
-    ],
-    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -94699,6 +94683,10 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
+    ],
+    [
+     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
+     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -95503,7 +95491,7 @@
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
