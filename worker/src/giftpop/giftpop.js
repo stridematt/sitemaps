@@ -22,8 +22,12 @@
       ['c2002757-e8ff-4432-9d69-41387ed7c77f', 'Rally walks down the train aisle, leaving a trail of shed fur. Text: As he walked down the aisle he did not mean to litter, but he left a trail of furry corgi glitter.']
     ],
     ga4: 'G-XZGK9M350Q',
-    // first time: once the visitor has settled in (8 seconds and a little scrolling), or at 15 seconds whatever happens
-    firstSeconds: 8, firstScroll: 0.15, firstMax: 15,
+    // first time, counted from when the page started loading (not from when this script arrived): at 7 seconds if they
+    // have scrolled a little (300px, or 15% of a short page), and at 10 seconds whatever happens. Never sooner than 3
+    // seconds after this script starts, so it does not open the instant a slow page finishes.
+    // (Dec 13, Matt: "it didn't show for me": it was 15 seconds after the script arrived and 15% of the page, and on
+    // the long guides that is thousands of pixels, so it came 16 to 19 seconds in.)
+    firstSeconds: 7, firstScrollPx: 300, firstScroll: 0.15, firstMax: 10, firstMin: 3,
     // second time, once they are engaged: on a later page of the visit (after 10 seconds there), or on the same page
     // 45 seconds after tucking it away and half way down, or (computers) when the mouse leaves for the tabs
     againPageSeconds: 10, againSeconds: 45, againScroll: 0.5,
@@ -51,16 +55,21 @@
   // corner, x closed), tabAt (when it was tucked away), p1 (the page number it first opened on), pages
   var K = { snooze: 'rgp-snooze', closes: 'rgp-closes', clicked: 'rgp-clicked', shows: 'rgp-shows', tab: 'rgp-tab', tabAt: 'rgp-tab-at', p1: 'rgp-p1', pages: 'rgp-pages' };
   var quiet = LS.get('rtt_notrack') === '1';
+  if (/[?&]rgp=show\b/.test(location.search)) { try { [K.snooze, K.closes, K.clicked].forEach(function (k) { localStorage.removeItem(k); }); [K.shows, K.tab, K.tabAt, K.p1, K.pages].forEach(function (k) { sessionStorage.removeItem(k); }); } catch (e) { } }
   if (LS.get(K.clicked) || SS.get(K.tab) === 'x' || now < (+LS.get(K.snooze) || 0) || (+LS.get(K.closes) || 0) >= 3) return;
   var pages = (+SS.get(K.pages) || 0) + 1; SS.set(K.pages, String(pages));
   var shows = +SS.get(K.shows) || 0;
 
   function phone() { return W.matchMedia('(max-width:719px)').matches; }
   function link(u, place) { return u + '?tag=' + CFG.tag + '&utm_source=rallytakesthetrain&utm_medium=popup&utm_campaign=christmas_gift_' + place; }
-  var t0 = now, shownAt = 0, trigger = '', maxScroll = 0;
+  var t0 = now, shownAt = 0, trigger = '', maxScroll = 0, maxPx = 0;
+  // how long the page had been loading when this script started (capped: a tab opened in the background can sit for minutes)
+  var lead = 0; try { lead = Math.max(0, Math.min(8000, W.performance.now())) || 0; } catch (e) { lead = 0; }
+  var force = /[?&]rgp=show\b/.test(location.search);   // ?rgp=show: open it now, whatever this browser has stored (for checking it)
   function scrolled() {
-    var h = E.scrollHeight - W.innerHeight, p = h > 0 ? (W.scrollY || 0) / h : 1;
+    var y = W.scrollY || 0, h = E.scrollHeight - W.innerHeight, p = h > 0 ? y / h : 1;
     if (p > maxScroll) maxScroll = p;
+    if (y > maxPx) maxPx = y;
     return maxScroll;
   }
   function track(name, extra) {
@@ -350,7 +359,8 @@
     if (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000) return;
     var on = (Date.now() - t0) / 1000, sc = scrolled();
     if (shows === 0) {
-      if ((on >= CFG.firstSeconds && sc >= CFG.firstScroll) || on >= CFG.firstMax) show('first');
+      var all = on + lead / 1000;
+      if (on >= CFG.firstMin && ((all >= CFG.firstSeconds && (sc >= CFG.firstScroll || maxPx >= CFG.firstScrollPx)) || all >= CFG.firstMax)) show('first');
       return;
     }
     var p1 = +SS.get(K.p1) || pages;
@@ -360,6 +370,7 @@
     if (SS.get(K.tab) === '1' || shows > 0) setTimeout(function () { if (!open) showTab(false); }, 1200);   // tucked away earlier in the visit: it is still there
     W.addEventListener('scroll', scrolled, { passive: true });
     setInterval(tick, 1000);
+    if (force) setTimeout(function () { show('forced'); }, 800);
     // computers: the mouse heads for the tabs after they have seen it once
     if (!phone()) D.addEventListener('mouseout', function (e) {
       if (e.relatedTarget || e.clientY > 4 || done || open || shows !== 1 || !tabAt || Date.now() - tabAt < 5000 || busy() || (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000)) return;
