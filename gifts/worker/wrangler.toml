@@ -2,6 +2,13 @@ name = "rally-gift-hub"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
+# On the site domain only (listed before any [table], or TOML files them under it).
+workers_dev = false
+routes = [
+  { pattern = "www.rallytakesthetrain.com/api/gifts/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/go/*", zone_name = "rallytakesthetrain.com" },
+]
+
 # The existing rally-events database (ids are not secrets).
 [[d1_databases]]
 binding = "DB"
@@ -25,7 +32,3 @@ CREATORS_DISCOVER = "0"
 crons = ["7 * * * *"]
 
 # Secrets (never in this file):  wrangler secret put CREATORS_CLIENT_ID / CREATORS_CLIENT_SECRET
-routes = [
-  { pattern = "www.rallytakesthetrain.com/api/gifts/*", zone_name = "rallytakesthetrain.com" },
-  { pattern = "www.rallytakesthetrain.com/go/*", zone_name = "rallytakesthetrain.com" },
-]
