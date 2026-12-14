@@ -84,7 +84,7 @@
     + '#rgp *,#rgp-m,#rgp-m *{box-sizing:border-box}'
     + '#rgp{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-end;justify-content:center;background:rgba(18,26,20,0);transition:background .35s}'
     + '#rgp.on{display:flex}#rgp.in{background:rgba(18,26,20,.55)}'
-    + '#rgp .rgp-c{position:relative;width:100%;max-height:calc(100% - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:96px;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 44px -10px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}'
+    + '#rgp .rgp-c{position:relative;width:100%;max-height:calc(100% - 20px);max-height:calc(100dvh - 20px - var(--sit,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:96px;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 44px -10px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}'
     + '#rgp.in .rgp-c{transform:none}#rgp .rgp-c:focus{outline:none}'
     // the urgency bar
     + '#rgp .rgp-u{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 9px;margin:0;padding:9px 52px 9px 52px;background:var(--red);color:#fff;font-size:13.5px;line-height:1.3;text-align:center}'
@@ -105,7 +105,7 @@
     + '#rgp .rgp-h em{font-style:italic;color:#fff}'
     + '#rgp .rgp-b{padding:14px 18px 12px;text-align:center}'
     + '#rgp .rgp-p{margin:0 auto;max-width:34em;font-size:14.5px;line-height:1.45;color:var(--soft)}'
-    + '#rgp .rgp-sy .rgp-p+.rgp-p{margin-top:8px}#rgp .rgp-os{display:inline-block;padding:12px 6px;margin:-8px 0;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#rgp .rgp-k{margin:0 0 7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
+    + '#rgp .rgp-sy .rgp-p+.rgp-p{margin-top:8px}#rgp .rgp-os{display:inline-block;padding:12px 6px;margin:-8px 0;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#rgp .rgp-k{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
     + '#rgp .rgp-who{margin:12px 0 0}#rgp .rgp-who ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}'
     + '#rgp .rgp-who li{margin:0;padding:6px 11px;border-radius:99px;background:var(--sand);border:1px solid var(--line);font-size:13px;line-height:1.2;font-weight:700;color:var(--green)}#rgp .rgp-who li::before,#rgp .rgp-who li::marker{content:none}'
     + '#rgp .rgp-rvw{margin:12px -18px 0}#rgp .rgp-rvs{display:flex;align-items:stretch;gap:10px;padding:2px 18px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}#rgp .rgp-rvs::-webkit-scrollbar{display:none}#rgp .rgp-rvs:focus-visible{outline:3px solid var(--green);outline-offset:-3px;border-radius:14px}#rgp .rgp-rvs .rgp-rv{flex:none;width:86%;max-width:380px;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center}#rgp .rgp-rd{display:flex;justify-content:center;gap:6px;margin:0;padding:0}#rgp .rgp-rd i{width:7px;height:7px;border-radius:50%;background:#d9cdb8;transition:background .2s,width .2s}#rgp .rgp-rd i.on{width:18px;border-radius:99px;background:var(--red)}#rgp .rgp-rv{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}'
@@ -164,7 +164,7 @@
     // phones: the small sheet. The page behind stays usable; nothing is dimmed or locked.
     + '#rgp.sm{background:none!important;pointer-events:none}#rgp.sm .rgp-c{pointer-events:auto;max-height:none;overflow:visible;box-shadow:0 -10px 34px -8px rgba(0,0,0,.45),0 0 0 1px rgba(201,163,90,.45)}'
     + '#rgp.sm .rgp-hd,#rgp.sm .rgp-lk,#rgp.sm .rgp-b{display:none}'
-    + '#rgp.sm .rgp-u{padding-top:7px;padding-bottom:7px;font-size:12.5px;border-radius:22px 22px 0 0}#rgp.sm .rgp-u b{font-size:11.5px}'
+    + '#rgp.sm .rgp-u{padding-top:7px;padding-bottom:7px;font-size:12.5px;border-radius:22px 22px 0 0}#rgp.sm .rgp-u b{font-size:12px}'
     + '#rgp.sm .rgp-mini{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}'
     + '#rgp .rgp-mini .rgp-cv{width:58px;height:58px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.6),0 0 0 2px #fff,0 0 0 3px var(--gold)}'
     + '#rgp .rgp-mi{min-width:0;text-align:left}#rgp .rgp-mh{margin:0;font-family:Fraunces,Georgia,serif;font-size:18.5px;line-height:1.15;font-weight:600;color:var(--green);text-wrap:balance}#rgp .rgp-mh em{font-style:italic}'
@@ -174,7 +174,9 @@
     + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp .rgp-rvw{margin-left:-26px;margin-right:-26px}#rgp .rgp-rvs{padding-left:26px;padding-right:26px;scroll-padding:0 26px}#rgp-m{right:20px;bottom:20px;max-width:calc(100% - 40px);min-height:0}#rgp .rgp-lk{padding:16px 26px 0}}'
     + '@media (min-width:720px) and (max-width:919px){#rgp .rgp-c{width:600px}#rgp .rgp-book{max-width:400px}#rgp.sm .rgp-c{width:440px}}'
     + '@media (min-width:920px) and (min-height:521px){#rgp .rgp-c{width:min(960px,calc(100vw - 48px));height:min(600px,calc(100vh - 48px));max-height:none;overflow:hidden;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);grid-template-rows:auto auto minmax(0,1fr)}#rgp .rgp-u{grid-column:1/-1;grid-row:1}#rgp .rgp-lk{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;justify-content:center;padding:18px 26px;background:var(--sand);border-right:1px solid var(--line);min-height:0}#rgp .rgp-book{max-width:min(360px,calc(100vh - 290px))}#rgp .rgp-bc{margin-top:10px}#rgp .rgp-hd{grid-column:2;grid-row:2;padding:16px 56px 16px 24px}#rgp .rgp-hd .rgp-cv{display:none}#rgp .rgp-h{font-size:27px}#rgp .rgp-b{grid-column:2;grid-row:3;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:96px;padding:14px 24px 12px}#rgp .rgp-cta{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}#rgp .rgp-rvw{margin-left:-24px;margin-right:-24px}#rgp .rgp-rvs{padding-left:24px;padding-right:24px;scroll-padding:0 24px}#rgp .rgp-who li{padding:5px 10px;font-size:12.5px}#rgp .rgp-p{font-size:14px}}'
-    + '@media (max-width:359px){#rgp .rgp-hd .rgp-cv{width:72px;height:72px}#rgp .rgp-h{font-size:18.5px}#rgp .rgp-mh{font-size:17px}#rgp-m .rgp-mo{gap:8px;padding-right:0}#rgp-m .rgp-mc{width:40px;height:40px}#rgp-m .rgp-mt b{font-size:13.5px}#rgp-m .rgp-mt span{font-size:11px;letter-spacing:-.01em}#rgp-m{padding-left:4px}#rgp-m .rgp-mx{width:40px}}'
+    + '@media (max-width:919px),(max-height:520px){#rgp .rgp-c{text-align:center;--gx:18px}#rgp .rgp-b{display:contents}#rgp .rgp-sy{margin:14px var(--gx) 0}#rgp .rgp-who{margin:12px var(--gx) 0}#rgp .rgp-rvw{margin:12px 0 0}#rgp .rgp-rvs{padding:2px var(--gx) 8px;scroll-padding:0 var(--gx)}#rgp .rgp-cta{margin:10px 0 0;padding-left:var(--gx);padding-right:var(--gx)}#rgp .rgp-two{margin:0 var(--gx)}#rgp .rgp-f{margin:0 var(--gx) 12px}}'
+    + '@media (min-width:720px) and (max-width:919px) and (min-height:521px){#rgp .rgp-c{--gx:26px}}'
+    + '@media (max-width:359px){#rgp .rgp-hd .rgp-cv{width:72px;height:72px}#rgp .rgp-h{font-size:18.5px}#rgp .rgp-mh{font-size:17px}#rgp-m .rgp-mo{gap:8px;padding-right:0}#rgp-m .rgp-mc{width:40px;height:40px}#rgp-m .rgp-mt b{font-size:13.5px}#rgp-m .rgp-mt span{font-size:12px;letter-spacing:-.02em}#rgp-m{padding-left:4px}#rgp-m .rgp-mo{min-height:44px}}'
     + '@media (max-height:620px) and (max-width:719px){#rgp .rgp-rv blockquote{font-size:14px}#rgp .rgp-hd .rgp-cv{width:72px;height:72px}}'
     + '@media (prefers-reduced-motion:reduce){#rgp,#rgp .rgp-c,#rgp-m{transition:none}#rgp .rgp-dot{animation:none}}';
   var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -233,7 +235,7 @@
       + '<span class="rgp-bl" data-rgp-label aria-live="polite"></span>'
       + '<button type="button" class="rgp-bb" data-rgp-turn="1" aria-label="Next page">' + ARR + '</button></div></section>';
   }
-  var turned = false, ended = false, invite = null;
+  var turned = false, ended = false, invite = null, wired = false;
   // how far they read (Matt, Dec 13: "i want to see how many pages they flip through in google analytics").
   // giftpop_page_turn: once for each page the first time it comes up (method page_2 ... page_7, then last_page).
   // giftpop_preview_done: once when the card closes, with how far they got (method read_3_pages, read_all_7).
@@ -488,6 +490,30 @@
       tab.style.bottom = top === null ? '' : Math.round(vh - top + 10) + 'px';
     } catch (e) { }
   }
+  function sit() {
+    if (!open) return;
+    try {
+      var vh = W.innerHeight, vw = W.innerWidth, top = null, els = [];
+      if (!phone() || !D.elementsFromPoint) { root.style.paddingBottom = ''; root.style.setProperty('--sit', '0px'); return; }
+      root.style.visibility = 'hidden';
+      [vw * 0.25, vw * 0.5, vw * 0.75].forEach(function (x) { [vh - 6, vh - 30].forEach(function (y) { els = els.concat(D.elementsFromPoint(x, y)); }); });
+      root.style.visibility = '';
+      els.forEach(function (el) {
+        for (var n = el; n && n !== D.body && n !== E; n = n.parentElement) {
+          if (n === tab || n === root) return;
+          var s = getComputedStyle(n);
+          if (+s.opacity < 0.1 || s.visibility === 'hidden') return;
+          if (s.position === 'fixed' || s.position === 'sticky') {
+            var r = el.getBoundingClientRect(), t = r.top, h = vh - t;
+            if (r.width >= vw * 0.6 && h > 0 && h < vh * 0.3 && t > vh * 0.5 && (top === null || t < top)) top = t;   // wide things only: not the bell
+            return;
+          }
+        }
+      });
+      var px = top === null ? '' : Math.round(vh - top) + 'px';
+      root.style.paddingBottom = px; root.style.setProperty('--sit', px || '0px');
+    } catch (e) { root.style.visibility = ''; }
+  }
   function showTab(focus) {
     if (done) return;
     mount(); tab.innerHTML = tabHtml(); tab.hidden = false;
@@ -510,10 +536,11 @@
     root.classList.toggle('sm', small);
     root.classList.add('on');
     var card = root.querySelector('.rgp-c');
+    sit();   // measured now, before the page goes inert
     if (small) { card.setAttribute('role', 'region'); card.removeAttribute('aria-modal'); card.removeAttribute('aria-labelledby'); card.removeAttribute('aria-describedby'); card.setAttribute('aria-label', 'Gift Rally Takes the Train'); }
     else { lock(true); inert(true); setTimeout(function () { try { card.focus({ preventScroll: true }); } catch (e) { } }, 60); }
     W.requestAnimationFrame(function () { W.requestAnimationFrame(function () { root.classList.add('in'); }); });
-    swipe(); wire();
+    swipe(); wired = false; if (!small) { wired = true; wire(); }
     track('view', {});
   }
   function expand() {
@@ -522,13 +549,14 @@
     var card = root.querySelector('.rgp-c');
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.removeAttribute('aria-label'); card.setAttribute('aria-labelledby', 'rgp-h'); card.setAttribute('aria-describedby', 'rgp-p');
     lock(true); inert(true);
+    if (!wired) { wired = true; wire(); }
     setTimeout(function () { try { card.focus({ preventScroll: true }); } catch (e) { } if (invite) invite(); }, 80);
     track('expand', { time_in_popup_ms: Date.now() - shownAt });
   }
   // closing the card tucks it into the corner; only the corner tab's X is a "no"
   function hide(how, clicked) {
     if (!open) return;
-    open = false; root.classList.remove('in'); lock(false); inert(false);
+    open = false; root.classList.remove('in'); lock(false); inert(false); root.style.paddingBottom = ''; root.style.setProperty('--sit', '0px');
     clearTimeout(holdTimer); holdTimer = setTimeout(function () { if (!open) root.removeAttribute('data-rtl-hold'); }, CFG.bellHoldSeconds * 1000);
     setTimeout(function () { if (!open) { root.classList.remove('on'); root.innerHTML = ''; } }, 400);
     readSoFar();
@@ -589,7 +617,7 @@
   // when to open it by itself: once a second, look at how the visit is going
   function tick() {
     // other languages still have the older email pop-up: if it (or anything else) opens while ours is up, ours steps aside
-    if (open) { if (Date.now() - shownAt > 1500 && busy()) hide('yield'); return; }
+    if (open) { if (small) sit(); if (Date.now() - shownAt > 1500 && busy()) hide('yield'); return; }   // sit() only while small: once the page is inert it cannot be measured
     if (done || shows >= 2) return;
     if (D.hidden || busy()) { busyAt = Date.now(); return; }
     if (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000) return;
