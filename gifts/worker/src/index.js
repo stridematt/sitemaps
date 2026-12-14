@@ -115,22 +115,96 @@ async function searchPicks(env, p, need, skip) {
   return out.slice(0, need);
 }
 
-async function enrich(env, ctx, items) {
-  if (!env.CREATORS_CLIENT_ID || !items.length) return new Map();
-  const key = "items:" + items.map((i) => i.asin).sort().join(",");
-  const hit = await env.DB.prepare("SELECT payload FROM gift_api_cache WHERE cache_key=? AND expires_at > datetime('now')").bind(key).first();
-  let data;
-  if (hit) data = JSON.parse(hit.payload);
-  else {
-    try { data = await getItems(env, items.map((i) => i.asin)); } catch { return new Map(); }
-    ctx.waitUntil(env.DB.prepare("INSERT OR REPLACE INTO gift_api_cache(cache_key,payload,expires_at) VALUES(?,?,datetime('now', ?))")
-      .bind(key, JSON.stringify(data), `+${env.API_CACHE_MINUTES} minutes`).run());
+// Live Amazon details, cached per ASIN in gift_api_cache (key "a:<ASIN>"). The hourly cron keeps every active gift
+// warm, so visitors almost never wait on Amazon. A visitor request fetches at most MISS_CAP missing ASINs itself.
+const MISS_CAP = 20;
+const ttl = (env) => `+${parseInt(env.API_CACHE_MINUTES || "75") || 75} minutes`;
+
+export async function readLive(env, asins) {
+  const out = new Map();
+  const list = [...new Set(asins.filter((a) => ASIN_RE.test(a)))];
+  for (let i = 0; i < list.length; i += 90) {
+    const part = list.slice(i, i + 90);
+    const { results } = await env.DB.prepare(`SELECT cache_key, payload FROM gift_api_cache WHERE cache_key IN (${part.map(() => "?").join(",")}) AND expires_at > datetime('now')`)
+      .bind(...part.map((a) => "a:" + a)).all();
+    for (const r of results || []) { try { out.set(r.cache_key.slice(2), JSON.parse(r.payload)); } catch {} }
   }
-  return new Map(data.map((d) => [d.asin, d]));
+  return out;
+}
+
+export async function writeLive(env, items) {
+  if (!items.length) return;
+  const st = env.DB.prepare("INSERT OR REPLACE INTO gift_api_cache(cache_key,payload,expires_at) VALUES(?,?,datetime('now', ?))");
+  await env.DB.batch(items.map((d) => st.bind("a:" + d.asin, JSON.stringify(d), ttl(env))));
+}
+
+export async function liveDetails(env, ctx, asins, fetchImpl) {
+  const list = [...new Set(asins.filter((a) => a && ASIN_RE.test(a)))];
+  if (!list.length) return new Map();
+  let have = new Map();
+  try { have = await readLive(env, list); } catch { have = new Map(); }
+  if (!env.CREATORS_CLIENT_ID) return have;
+  const miss = list.filter((a) => !have.has(a)).slice(0, MISS_CAP);
+  if (!miss.length) return have;
+  try {
+    const got = await getItems(env, miss, fetchImpl);
+    // Remember ASINs Amazon returned nothing for, so a dead listing is not asked for on every page view.
+    const seen = new Set(got.map((g) => g.asin));
+    const blanks = miss.filter((a) => !seen.has(a)).map((asin) => ({ asin, price: null, image: null, inStock: false, asOf: new Date().toISOString() }));
+    for (const g of got) have.set(g.asin, g);
+    const w = writeLive(env, [...got, ...blanks]);
+    if (ctx) ctx.waitUntil(w); else await w;
+  } catch { /* Amazon busy or down: show what is cached and Kelsey's own price text */ }
+  return have;
+}
+
+// Fields a card shows from a live row. Out of stock means no price, so the card falls back to "Check price".
+export function liveFields(d) {
+  if (!d) return {};
+  const ok = d.inStock !== false && d.price;
+  return {
+    image: d.image || null, thumb: d.thumb || d.image || null,
+    livePrice: ok ? d.price : null, amount: ok && typeof d.amount === "number" ? d.amount : null, was: ok ? d.was || null : null, savePct: ok ? d.savePct || null : null,
+    stars: d.stars || null, reviews: d.reviews || null, inStock: d.inStock !== false, asOf: d.asOf || null,
+  };
+}
+
+async function enrich(env, ctx, items) {
+  return liveDetails(env, ctx, items.map((i) => i.asin));
+}
+
+// Hourly: refresh every active gift so pages are served from cache. ~700 gifts = ~70 calls, about 80 seconds.
+export async function refreshAll(env, fetchImpl) {
+  if (!env.CREATORS_CLIENT_ID) return { refreshed: 0, skipped: "no credentials" };
+  const { results } = await env.DB.prepare("SELECT asin FROM gift_items WHERE active = 1 ORDER BY curated DESC, asin").all();
+  const asins = (results || []).map((r) => r.asin).filter((a) => ASIN_RE.test(a));
+  let done = 0, failed = 0;
+  for (let i = 0; i < asins.length; i += 10) {
+    const part = asins.slice(i, i + 10);
+    try {
+      const got = await getItems(env, part, fetchImpl);
+      const seen = new Set(got.map((g) => g.asin));
+      await writeLive(env, [...got, ...part.filter((a) => !seen.has(a)).map((asin) => ({ asin, price: null, image: null, inStock: false, asOf: new Date().toISOString() }))]);
+      done += part.length;
+    } catch { failed += part.length; }
+  }
+  await env.DB.prepare("DELETE FROM gift_api_cache WHERE expires_at < datetime('now', '-1 day')").run();
+  return { refreshed: done, failed };
+}
+
+async function handleItems(req, env, ctx) {
+  const url = new URL(req.url);
+  const asins = (url.searchParams.get("asins") || "").toUpperCase().split(",").map((s) => s.trim()).filter((a) => ASIN_RE.test(a)).slice(0, 40);
+  if (!asins.length) return json({ items: {} }, env, req, 400);
+  const live = await liveDetails(env, ctx, asins);
+  const items = {};
+  for (const a of asins) if (live.has(a)) items[a] = liveFields(live.get(a));
+  return json({ items }, env, req, 200, { "Cache-Control": "public, max-age=300" });
 }
 
 async function discover(env, ctx, p) {
-  if (!env.CREATORS_CLIENT_ID) return [];
+  // Off unless Matt turns it on: Amazon search results as "More ideas" when Kelsey has few matches.
+  if (!env.CREATORS_CLIENT_ID || env.CREATORS_DISCOVER !== "1") return [];
   const kw = [...p.interests, ...p.extra].join(" ") || p.q;
   const phrase = `${kw} gift for ${p.age ? p.age + " year old" : "kids"}`.slice(0, 120);
   const key = "search:" + phrase + ":" + (p.maxTier || 0);
@@ -170,8 +244,8 @@ async function handleSearch(req, env, ctx) {
   const card = (x, i, picked) => ({
     asin: x.asin, title: x.title, brand: x.brand || null, category: x.category || null,
     ages: x.age_min != null ? (x.age_min === x.age_max ? String(x.age_min) : `${x.age_min} to ${x.age_max}`) : null,
-    image: enriched.get(x.asin)?.image || x.image || null,
-    price: enriched.get(x.asin)?.price || x.price || x.price_text || null,
+    ...liveFields(enriched.get(x.asin) || (x.image ? x : null)),
+    price: x.price_text || null,
     bestFor: x.best_for || null, kelsey: x.kelsey_take || null, worthKnowing: x.worth_knowing || null,
     picked, href: `/go/${x.asin}?sid=${sid}&pos=${i + 1}&src=search`,
   });
@@ -258,10 +332,14 @@ export default {
     try {
       if (url.pathname === "/api/gifts/search") return await handleSearch(req, env, ctx);
       if (url.pathname === "/api/gifts/box") return await handleBox(req, env);
+      if (url.pathname === "/api/gifts/items") return await handleItems(req, env, ctx);
       if (url.pathname.startsWith("/go/")) return await handleGo(req, env, ctx);
     } catch (e) {
       return json({ error: "Something went wrong. Please try again." }, env, req, 500);
     }
     return new Response("Not found", { status: 404 });
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(refreshAll(env));
   },
 };
