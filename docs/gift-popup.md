@@ -45,7 +45,9 @@ then show it a second time once they are engaged on the site."
     `destination` `preview_end`.
   - Not carried over from the homepage: the two-page spread and the closed cover that slides open (they need a wide
     screen), and the row of thumbnails. If the homepage pages change, update `CFG.pages` here.
-- **Two reviews**: Kirkus Reviews, "The view from the train as it approaches the tunnel's end, emerging from darkness, is
+- **Two reviews, side by side to swipe through** (Matt, Dec 13: "instead of stacking let them scroll reviews"; the
+  next one peeks in from the right, dots under them, arrow keys work; add more in `REVIEWS` in `giftpop.js`; GA4
+  `giftpop_reviews` on the first swipe): Kirkus Reviews, "The view from the train as it approaches the tunnel's end, emerging from darkness, is
   an artistic triumph." (Matt, Dec 13; credited by name, with no link, at his request), then the Reedsy quote the
   homepage uses, Kathryn Bettendorf, Reedsy Discovery. The header keeps Reedsy's five stars and "Must Read".
 - **Order today on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`), pinned to the bottom of the card on small

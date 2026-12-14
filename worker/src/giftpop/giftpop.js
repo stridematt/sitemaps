@@ -106,7 +106,7 @@
     + '#rgp .rgp-sy .rgp-p+.rgp-p{margin-top:8px}#rgp .rgp-os{display:inline-block;padding:12px 6px;margin:-8px 0;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#rgp .rgp-k{margin:0 0 7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
     + '#rgp .rgp-who{margin:12px 0 0}#rgp .rgp-who ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}'
     + '#rgp .rgp-who li{margin:0;padding:6px 11px;border-radius:99px;background:var(--sand);border:1px solid var(--line);font-size:13px;line-height:1.2;font-weight:700;color:var(--green)}#rgp .rgp-who li::before,#rgp .rgp-who li::marker{content:none}'
-    + '#rgp .rgp-rv+.rgp-rv{margin-top:8px}#rgp .rgp-rv{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}'
+    + '#rgp .rgp-rvw{margin:12px -18px 0}#rgp .rgp-rvs{display:flex;align-items:stretch;gap:10px;padding:2px 18px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}#rgp .rgp-rvs::-webkit-scrollbar{display:none}#rgp .rgp-rvs:focus-visible{outline:3px solid var(--green);outline-offset:-3px;border-radius:14px}#rgp .rgp-rvs .rgp-rv{flex:none;width:86%;max-width:380px;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center}#rgp .rgp-rd{display:flex;justify-content:center;gap:6px;margin:0;padding:0}#rgp .rgp-rd i{width:7px;height:7px;border-radius:50%;background:#d9cdb8;transition:background .2s,width .2s}#rgp .rgp-rd i.on{width:18px;border-radius:99px;background:var(--red)}#rgp .rgp-rv{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}'
     + '#rgp .rgp-rv blockquote{margin:0;padding:0;border:0;background:none;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:15px;line-height:1.38;color:var(--ink)}'
     + '#rgp .rgp-rv figcaption{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--soft)}'
     // look inside: the homepage's book, one page at a time (its phone form), with the homepage's page curl
@@ -159,13 +159,17 @@
     + '#rgp-m .rgp-mt span{display:block;margin-top:2px;font-size:12.5px;line-height:1.2;font-weight:800;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
     + '#rgp-m .rgp-mx{flex:none;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#6b6157;display:flex;align-items:center;justify-content:center;cursor:pointer;min-width:0}'
     + '#rgp-m .rgp-mx svg{width:14px;height:14px}#rgp-m .rgp-mx:hover{color:var(--ink)}#rgp-m button:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
-    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp-m{right:20px;bottom:20px;max-width:calc(100% - 40px);min-height:0}}'
+    + '@media (min-width:720px){#rgp{align-items:center;padding:24px}#rgp .rgp-c{width:480px;max-height:calc(100vh - 48px);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transform:translateY(18px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}#rgp.in .rgp-c{opacity:1}#rgp .rgp-hd{padding:22px 24px 22px 26px;gap:20px}#rgp .rgp-cv{width:140px;height:140px}#rgp .rgp-h{font-size:26px}#rgp .rgp-b{padding:16px 26px 14px}#rgp .rgp-cta{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}#rgp .rgp-rvw{margin-left:-26px;margin-right:-26px}#rgp .rgp-rvs{padding-left:26px;padding-right:26px;scroll-padding:0 26px}#rgp-m{right:20px;bottom:20px;max-width:calc(100% - 40px);min-height:0}}'
     + '@media (max-width:359px){#rgp .rgp-cv{width:72px;height:72px}#rgp .rgp-h{font-size:18.5px}#rgp-m .rgp-mo{gap:8px;padding-right:0}#rgp-m .rgp-mc{width:40px;height:40px}#rgp-m .rgp-mt b{font-size:13.5px}#rgp-m .rgp-mt span{font-size:11.5px}}'
     + '@media (max-height:620px) and (max-width:719px){#rgp .rgp-rv blockquote{font-size:14px}#rgp .rgp-cv{width:72px;height:72px}}'
     + '@media (prefers-reduced-motion:reduce){#rgp,#rgp .rgp-c,#rgp-m{transition:none}#rgp .rgp-dot{animation:none}}';
   var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>';
   var NEW = '<span class="rgp-sr"> (opens Amazon in a new tab)</span>';
+  var REVIEWS = [
+    ['The view from the train as it approaches the tunnel’s end, emerging from darkness, is an artistic triumph.', 'Kirkus Reviews'],
+    ['This is one book my daughter requests to reread multiple times in one sitting… the perfect read-aloud for the dog-loving child.', 'Kathryn Bettendorf, Reedsy Discovery']
+  ];
   var WHO = ['Grandkids', 'Toddlers and preschoolers', 'Kids who love trains', 'Dog and corgi lovers', 'A new baby', 'Grandparents'];
   var early = now < Date.parse(CFG.orderBy);        // the paperback can still arrive in time
   var days = Math.max(1, Math.ceil((Date.parse(CFG.christmas) - now) / 864e5));
@@ -191,11 +195,10 @@
       + '<p class="rgp-p" id="rgp-p">Kelsey’s mom talked about this story for years. She passed away in 2021 before she could write it, so Kelsey wrote it for her, in memory of her parents and of Rally, our real corgi.</p>'
       + '<p class="rgp-p">Rally rides the train up the coast to his grand-paw-rents and finds his courage in a dark tunnel. A 5-minute rhyming read-aloud, painted in real watercolor. <a class="rgp-os" href="/our-story" data-rgp-in="our_story">Read our story</a></p></div>'
       + '<div class="rgp-who"><p class="rgp-k" id="rgp-w">Who is on your list?</p><ul aria-labelledby="rgp-w">' + WHO.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
-      // two reviews (Matt, Dec 13: Reedsy was there twice, so the Kirkus line too; no link to Kirkus)
-      + '<figure class="rgp-rv"><blockquote>“The view from the train as it approaches the tunnel’s end, emerging from darkness, is an artistic triumph.”</blockquote>'
-      + '<figcaption>Kirkus Reviews</figcaption></figure>'
-      + '<figure class="rgp-rv"><blockquote>“This is one book my daughter requests to reread multiple times in one sitting… the perfect read-aloud for the dog-loving child.”</blockquote>'
-      + '<figcaption>Kathryn Bettendorf, Reedsy Discovery</figcaption></figure>'
+      // the reviews, side by side to swipe through (Matt, Dec 13: "instead of stacking let them scroll reviews"); no link to Kirkus
+      + '<section class="rgp-rvw" aria-label="Reviews"><div class="rgp-rvs" tabindex="0" role="group" aria-label="Reviews. Swipe or use the arrow keys to read the next one.">'
+      + REVIEWS.map(function (r) { return '<figure class="rgp-rv"><blockquote>“' + r[0] + '”</blockquote><figcaption>' + r[1] + '</figcaption></figure>'; }).join('')
+      + '</div><p class="rgp-rd" aria-hidden="true">' + REVIEWS.map(function (r, n) { return '<i' + (n ? '' : ' class="on"') + '></i>'; }).join('') + '</p></section>'
       + '<div class="rgp-cta">' + (early ? paper : kindle) + '</div><div class="rgp-two">' + (early ? kindle : paper) + ku + '</div>'
       + '<button type="button" class="rgp-no">Not now</button>'
       + '<p class="rgp-f">' + (early ? 'Amazon shows your delivery date at checkout. ' : '') + 'As an Amazon Associate we earn from qualifying purchases.</p></div></div>';
@@ -386,6 +389,12 @@
     }, { passive: true });
     render();
     setTimeout(peek, 1600);
+    var rvs = root.querySelector('.rgp-rvs'), rd = root.querySelectorAll('.rgp-rd i'), seen = false;
+    if (rvs) rvs.addEventListener('scroll', function () {
+      var f = rvs.querySelector('.rgp-rv'), st = f ? f.getBoundingClientRect().width + 10 : 300, end = rvs.scrollLeft > rvs.scrollWidth - rvs.clientWidth - 8, at = end ? rd.length - 1 : Math.round(rvs.scrollLeft / st);
+      [].forEach.call(rd, function (d, n) { d.classList.toggle('on', n === at); });
+      if (!seen && rvs.scrollLeft > 60) { seen = true; track('reviews', { time_in_popup_ms: Date.now() - shownAt }); }
+    }, { passive: true });
   }
   function tabHtml() {
     return '<button type="button" class="rgp-mo" aria-haspopup="dialog"><span class="rgp-mc">' + img(46) + '</span><span class="rgp-mt"><b>Gift the book</b><span>' + (days === 1 ? 'Christmas is tomorrow' : days + ' days to Christmas') + '</span></span><span class="rgp-sr">Open: gift Rally Takes the Train</span></button>'
@@ -515,7 +524,7 @@
     if (!open) return;
     if (e.key === 'Escape') { hide('escape'); return; }
     if (e.key === 'Tab') {
-      var f = [].slice.call(root.querySelectorAll('button:not([hidden]):not([disabled]),a[href]:not([tabindex="-1"]),.rgp-book')), first = f[0], end = f[f.length - 1];
+      var f = [].slice.call(root.querySelectorAll('button:not([hidden]):not([disabled]),a[href]:not([tabindex="-1"]),.rgp-book,.rgp-rvs')), first = f[0], end = f[f.length - 1];
       if (e.shiftKey && (D.activeElement === first || D.activeElement === root.querySelector('.rgp-c'))) { e.preventDefault(); end.focus(); }
       else if (!e.shiftKey && D.activeElement === end) { e.preventDefault(); first.focus(); }
     }

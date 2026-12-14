@@ -73,6 +73,8 @@ function browser(path, opt = {}) {
   assert.equal(root.querySelectorAll(".rgp-who li").length, 6, "who it is for");
   const rv = [...root.querySelectorAll(".rgp-rv")];
   assert.equal(rv.length, 2, "two reviews");
+  assert.ok(rv.every((r) => r.parentElement.classList.contains("rgp-rvs")) && root.querySelector(".rgp-rvs").getAttribute("tabindex") === "0" && root.querySelectorAll(".rgp-rd i").length === 2, "side by side in one row to swipe, with dots; the keyboard can reach it");
+  assert.ok(root.querySelector(".rgp-book") && root.querySelectorAll(".rgp-book .rgp-leaf").length === 9, "and the book preview is still there");
   assert.match(rv[0].textContent, /^“The view from the train as it approaches the tunnel’s end, emerging from darkness, is an artistic triumph\.”Kirkus Reviews$/, "the Kirkus line, word for word");
   assert.ok(!rv[0].querySelector("a") && !/kirkusreviews\.com/.test(GIFTPOP_JS), "no link to Kirkus");
   assert.match(rv[1].textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
