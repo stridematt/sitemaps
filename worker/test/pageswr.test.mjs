@@ -113,6 +113,20 @@ await t('a new day or a new deploy never serves the old page', async () => {
   assert.notEqual(a.edge, pageKeys(P, '2026-12-03', 'b2').edge); assert.notEqual(a.kv, pageKeys(P, '2026-12-03', 'b2').kv);
 });
 
+await t('after a deploy the last page built today is served once while the new one is built (Dec 13 2026)', async () => {
+  const cache = memCache(), ctx = ctxOf(), b = builder(), now = Date.now();
+  const r1 = await sharedPage(fr, b.f, ctx, {}, { cache, now, day: DAY, build: 'old' }); await r1.text(); await ctx.done();
+  const ctx2 = ctxOf();
+  const r2 = await sharedPage(fr, b.f, ctx2, {}, { cache, now: now + 60e3, day: DAY, build: 'new' });
+  assert.equal(r2.headers.get('x-rtt-page'), 'stale-deploy');
+  assert.ok((await r2.text()).endsWith('page1'), 'no visitor waits for the build');
+  await ctx2.done(); assert.equal(b.calls, 2, 'rebuilt for the new deploy after the response');
+  const r3 = await sharedPage(fr, b.f, ctxOf(), {}, { cache, now: Date.now() + 1e3, day: DAY, build: 'new' });
+  assert.equal(r3.headers.get('x-rtt-page'), 'hit'); assert.ok((await r3.text()).endsWith('page2'));
+  const r4 = await sharedPage(fr, b.f, ctxOf(), {}, { cache, now: now + 60e3, day: '2026-12-04', build: 'new' });
+  assert.equal(r4.headers.get('x-rtt-page'), 'miss', 'a new day still never gets yesterday\'s page'); await r4.text();
+});
+
 await t('errors and non-HTML answers go back unchanged and are never saved', async () => {
   const cache = memCache(), kv = memKv(), ctx = ctxOf();
   const r = await sharedPage(fr, async () => new Response('down', { status: 503, headers: { 'content-type': 'text/html' } }), ctx, { RTT_ASSETS: kv }, opt(cache, Date.now()));

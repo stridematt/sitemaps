@@ -1739,7 +1739,7 @@ var PAGE_REFRESHING = /* @__PURE__ */ new Set();
 // response headers worth keeping with the finished page (the rest are per-response or per-visitor)
 var PAGE_DROP_HEADERS = /^(?:set-cookie|content-length|content-encoding|transfer-encoding|age|date|expires|cf-[a-z-]+|server-timing|report-to|nel|x-rtt-page|x-rtt-built)$/i;
 function pageKeys(path, day, build) {
-  return { edge: `https://rtt-page.internal${path}?b=${build}&d=${day}`, kv: `page:${build}:${day}:${path}` };
+  return { edge: `https://rtt-page.internal${path}?b=${build}&d=${day}`, kv: `page:${build}:${day}:${path}`, last: `https://rtt-page.internal${path}?last=1&d=${day}` };
 }
 __name(pageKeys, "pageKeys");
 function pageHeaders(h) {
@@ -1761,7 +1761,8 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
   const toEdge = (body, headers, built) => {
     const s = new Response(body, { status: 200, headers });
     s.headers.set("cache-control", "public, max-age=86400"); s.headers.set("x-rtt-built", String(built));
-    return cache.put(K.edge, s).catch(() => { });
+    const l = s.clone();
+    return Promise.all([cache.put(K.edge, s).catch(() => { }), cache.put(K.last, l).catch(() => { })]);
   };
   const toKv = (body, headers, built) => !kv ? Promise.resolve() : kv.put(K.kv, JSON.stringify(headers) + "\n" + body, { expirationTtl: PAGE_KV_TTL, metadata: { built } }).catch((e) => console.log("page kv", e && e.message));
   // build the page; a 200 HTML page is saved in both layers, anything else goes back as it is and is never saved
@@ -1795,6 +1796,16 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
         best = { body, headers, built: b, state: now - b <= PAGE_FRESH_MS ? "shared" : "shared-stale" };
       }
     }
+  }
+  /* Dec 13 2026 (Matt: "when i clicked on christmas events it took 10 seconds"): the key holds the deploy, so every
+     deploy left every page with no copy and the next visitor in each data center waited for a full build (the hub
+     takes several seconds). The last page built today, whatever the deploy, is now served once while this deploy's
+     page is rebuilt after the response, so a deploy costs no visitor a wait. */
+  if (!best) {
+    let prev = null; try { prev = await cache.match(K.last); } catch (e) { prev = null; }
+    const b = builtOf(prev);
+    if (prev && now - b <= PAGE_MAX_STALE_MS) { refresh(); return serve(prev.body, prev.headers, "stale-deploy", b); }
+    if (prev && prev.body && prev.body.cancel) prev.body.cancel().catch(() => { });
   }
   if (best) {
     if (now - best.built > PAGE_FRESH_MS) refresh();
