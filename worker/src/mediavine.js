@@ -114,3 +114,43 @@ export function mvInject(html, p) {
   const b = out.lastIndexOf("</body>");
   return out.slice(0, b) + MV_JS + out.slice(b);
 }
+
+/* ads.txt (Dec 13 2026, Matt: "yes" to serving Mediavine's file plus our AdSense line).
+   www.rallytakesthetrain.com/ads.txt was Squarespace's copy: one line (AdSense) and served through a 301 to an http
+   address, which ads.txt checkers count as an error. Mediavine's 154 lines were missing, so their partners could not
+   bid. The Worker now answers /ads.txt itself, with a 200: Mediavine's live file (fetched at most once an hour, so every
+   partner they add can bid from that day), then our own lines (AdSense, while it still runs). Mediavine says a plain
+   redirect to their file would drop any line of our own, so this is the "host it yourself" route, kept current.
+   If Mediavine cannot be reached, the last good copy is served (saved for 30 days); with no copy at all, our own lines.
+   Once AdSense is gone, ADS_OWN can be emptied. test/mediavine.test.mjs */
+export const ADS_MV_URL = "https://adstxt.mediavine.com/sites/4bff0fb2-a698-49a5-80ea-29625fc57ea4/ads.txt";
+export const ADS_OWN = ["google.com, pub-9969492367151468, DIRECT, f08c47fec0942fa0"];
+const ADS_KEY = "https://rtt-hreflang.internal/ads.txt";
+const norm = (l) => l.split("#")[0].replace(/\s+/g, "").toLowerCase();
+export function looksLikeMvAds(t) {
+  return typeof t === "string" && /managerdomain=mediavine\.com/i.test(t) && t.split("\n").filter((l) => /^[a-z0-9.-]+\.[a-z]+\s*,/i.test(l)).length >= 20;
+}
+export function adsTxtMerge(mv, own = ADS_OWN) {
+  const base = String(mv || "").replace(/\r\n?/g, "\n").replace(/\s+$/, "");
+  const have = new Set(base.split("\n").map(norm).filter(Boolean));
+  const add = own.filter((l) => !have.has(norm(l)));
+  if (!add.length) return base + "\n";
+  return (base ? base + "\n\n" : "") + "# Rally Takes the Train: our own lines\n" + add.join("\n") + "\n";
+}
+export async function serveAdsTxt(request, ctx) {
+  const headers = { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" };
+  let mv = null, from = "mediavine";
+  try {
+    const r = await fetch(ADS_MV_URL, { cf: { cacheTtl: 3600, cacheEverything: true } });
+    if (r.ok) { const t = await r.text(); if (looksLikeMvAds(t)) mv = t; }
+  } catch (e) {}
+  if (mv) {
+    try { ctx && ctx.waitUntil && ctx.waitUntil(caches.default.put(ADS_KEY, new Response(mv, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => {})); } catch (e) {}
+  } else {
+    from = "saved";
+    try { const s = await caches.default.match(ADS_KEY); if (s) mv = await s.text(); } catch (e) {}
+    if (!mv) from = "own";
+  }
+  const body = adsTxtMerge(mv || "", ADS_OWN);
+  return new Response(request.method === "HEAD" ? null : body, { headers: { ...headers, "x-rtt-ads": from } });
+}

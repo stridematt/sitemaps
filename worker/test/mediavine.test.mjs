@@ -1,7 +1,7 @@
 // Mediavine targeting (mediavine.js, Dec 13 2026): homepage script, mv-ad-slot, new slots, mv-dual-edge
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { mvInject, MV_HOME_SKIP, MV_HOME_ON, MV_JS } from "../src/mediavine.js";
+import { mvInject, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -76,5 +76,29 @@ await t("nothing on kids-facing pages, the kids view or for Ad-Free pass holders
 await t("the grown-ups view of museum pages is tagged although the museum pages are on the kids list", async () => {
   const w = await open("/museums/steamtown", `<article class="rtt-lp">${AD}</article>`, (x) => { x.rttNoAds = true; });
   assert.equal(w.document.querySelectorAll(".mv-ad-slot").length, 1);
+});
+const MV = "# Mediavine Ads.txt v1\nmanagerdomain=mediavine.com\nownerdomain=rallytakesthetrain.com\n" + Array.from({ length: 30 }, (_, i) => `ssp${i}.com, ${i}, RESELLER`).join("\n") + "\n";
+await t("ads.txt: Mediavine's file, then our AdSense line once", () => {
+  const out = adsTxtMerge(MV);
+  assert.ok(out.startsWith("# Mediavine Ads.txt v1\n")); assert.ok(out.endsWith("# Rally Takes the Train: our own lines\n" + ADS_OWN[0] + "\n"));
+  assert.equal(adsTxtMerge(out), out);
+  assert.equal(adsTxtMerge(MV + "Google.com,  pub-9969492367151468, DIRECT, f08c47fec0942fa0\n").includes("our own lines"), false);
+  assert.equal(adsTxtMerge(""), "# Rally Takes the Train: our own lines\n" + ADS_OWN[0] + "\n");
+  assert.ok(looksLikeMvAds(MV)); assert.ok(!looksLikeMvAds("<html>error</html>")); assert.ok(!looksLikeMvAds("managerdomain=mediavine.com\na.com, 1, DIRECT"));
+});
+await t("ads.txt: served with a 200 as plain text; a broken answer from Mediavine falls back to the saved copy, then to our lines", async () => {
+  const store = new Map(); globalThis.caches = { default: { put: async (k, r) => store.set(k, await r.text()), match: async (k) => store.has(k) ? new Response(store.get(k)) : undefined } };
+  const ctx = { waitUntil: (p) => p };
+  globalThis.fetch = async (u) => { assert.equal(u, ADS_MV_URL); return new Response(MV); };
+  let r = await serveAdsTxt(new Request("https://www.rallytakesthetrain.com/ads.txt"), ctx); await sleep(5);
+  assert.equal(r.status, 200); assert.match(r.headers.get("content-type"), /^text\/plain/); assert.equal(r.headers.get("x-rtt-ads"), "mediavine");
+  assert.ok((await r.text()).includes("ssp29.com"));
+  globalThis.fetch = async () => new Response("<html>oops</html>", { status: 200 });
+  r = await serveAdsTxt(new Request("https://www.rallytakesthetrain.com/ads.txt"), ctx);
+  assert.equal(r.headers.get("x-rtt-ads"), "saved"); const t2 = await r.text(); assert.ok(t2.includes("ssp29.com") && t2.includes(ADS_OWN[0]));
+  store.clear(); globalThis.fetch = async () => { throw new Error("down"); };
+  r = await serveAdsTxt(new Request("https://www.rallytakesthetrain.com/ads.txt"), ctx);
+  assert.equal(r.headers.get("x-rtt-ads"), "own"); assert.equal(await r.text(), "# Rally Takes the Train: our own lines\n" + ADS_OWN[0] + "\n");
+  r = await serveAdsTxt(new Request("https://www.rallytakesthetrain.com/ads.txt", { method: "HEAD" }), ctx); assert.equal(r.status, 200);
 });
 console.log(`${n} passed`);
