@@ -73,3 +73,10 @@ Sent as Matt from hello@rallytakesthetrain.com (that address has to be a verifie
 
 All of them should stop after December 25. Subscribers who ticked the 2027 box stay on the 2027 alerts list after
 Christmas; the others get nothing more.
+
+## Rally on the train (Dec 13 2026)
+
+The checking animation draws Rally's own Christmas train (`RallyTrain.draw` from rally-social's `rally-train.js`,
+the same art as the ride page boarding pass and Christmas Live) on a canvas in the track. The script loads as soon as
+an ad visitor's popup is due; until it is ready the small SVG train runs, and `has-rally` on `#rtt-cp` swaps them.
+Reduced motion: Rally waits at the end of the track.
