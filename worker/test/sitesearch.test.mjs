@@ -336,6 +336,8 @@ const firstOpt = d.querySelector('#rtt-ss-l [role="option"]');
 assert.equal(firstOpt.getAttribute("data-t"), "gifts", "the gifts page leads when someone types gift words");
 assert.equal(firstOpt.getAttribute("href"), "/best-christmas-gifts-for-kids");
 assert.ok(!d.querySelector('#rtt-ss-l [data-t="gift_promo"]'), "no second gift banner on a gift search");
+{ const n0 = calls.length; firstOpt.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true })); await wait(20);
+  assert.ok(calls.slice(n0).includes("gtag:search_gift_click"), "a gift click sends search_gift_click, the GA4 key event (Dec 14 2026)"); }
 input.value = "stocking stuffers"; input.dispatchEvent(new window.Event("input")); await wait(300);
 assert.ok(d.querySelector('#rtt-ss-l [data-t="gifts"]'), "stocking stuffers too");
 input.value = "santa austin tx"; input.dispatchEvent(new window.Event("input")); await wait(300);
