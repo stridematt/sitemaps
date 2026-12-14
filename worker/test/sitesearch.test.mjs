@@ -229,15 +229,20 @@ assert.ok(calls.some((c) => c.startsWith("/rtt/search.json?q=santa%20austin")), 
 assert.ok(opts.length >= 5, "guide, event, train, booking and see-all");
 assert.ok(opts.every((o) => o.id && o.getAttribute("aria-selected")), "options have ids and a selected state");
 // Dec 14 2026 (Matt): city guides, then events in those cities, come first to drive guide page views; experiences follow
-assert.equal(opts[0].getAttribute("data-t"), "guide", "the city guide comes first");
-assert.equal(opts[1].getAttribute("data-t"), "event", "then events in that city");
+// Dec 14 2026 (Matt): until Christmas a gift guide banner sits above the first result, with the days left
+const xmasLeft = (() => { const n = new Date(); return Math.ceil((new Date(n.getFullYear(), 11, 25) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); })();
+const gp0 = opts[0].getAttribute("data-t") === "gift_promo" ? 1 : 0;
+assert.equal(gp0, xmasLeft > 0 ? 1 : 0, "the gift banner leads before Christmas, and only then");
+if (gp0) { assert.equal(opts[0].getAttribute("href"), "/best-christmas-gifts-for-kids"); assert.match(opts[0].textContent, /Still need a gift/); assert.match(opts[0].textContent, new RegExp(xmasLeft + " days? left")); }
+assert.equal(opts[gp0].getAttribute("data-t"), "guide", "the city guide is the first result");
+assert.equal(opts[gp0 + 1].getAttribute("data-t"), "event", "then events in that city");
 const bk = opts.find((o) => o.getAttribute("data-t") === "book");
 assert.ok(opts.indexOf(bk) > opts.findIndex((o) => o.getAttribute("data-t") === "event"), "experiences to book come after the guides and events");
 assert.match(d.querySelector(".s-gx .s-h").textContent, /The Best Christmas Experiences to Book Now/);
 assert.ok(bk.classList.contains("s-xp") && /Book/.test(bk.textContent) && /\$25/.test(bk.textContent), "a card with price and a Book button");
 assert.equal(bk.getAttribute("rel"), "sponsored nofollow noopener"); assert.equal(bk.getAttribute("target"), "_blank", "booking rows open a new tab (Dec 9 2026)");
 assert.ok(bk.querySelector(".s-tg--ad"), "still marked as a partner");
-const firstOther = opts.find((o) => !/^(book|hub)$/.test(o.getAttribute("data-t")));
+const firstOther = opts.find((o) => !/^(book|hub|gift_promo)$/.test(o.getAttribute("data-t")));
 const hubRow = opts.find((o) => o.getAttribute("data-t") === "hub");
 assert.ok(hubRow && /^\/experiences(#santa)?$/.test(hubRow.getAttribute("href")), "the experiences group ends with a link to the /experiences hub, at the Santa section for a Santa search (Dec 10 2026)");
 assert.equal(input.getAttribute("aria-activedescendant"), firstOther.id, "Enter goes to the city guide at the top");
@@ -250,7 +255,7 @@ const k0 = opts.indexOf(firstOther);
 input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
 assert.equal(input.getAttribute("aria-activedescendant"), opts[k0 + 1].id, "arrow down moves");
 for (let k = 0; k < k0 + 1; k++) input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
-assert.equal(input.getAttribute("aria-activedescendant"), opts[0].id, "arrow up reaches the city guide at the top");
+assert.equal(input.getAttribute("aria-activedescendant"), opts[0].id, "arrow up reaches the top row");
 input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
 assert.equal(input.getAttribute("aria-activedescendant"), opts[opts.length - 1].id, "and wraps");
 await wait(120);
@@ -330,6 +335,7 @@ input.value = "gift ideas for toddlers"; input.dispatchEvent(new window.Event("i
 const firstOpt = d.querySelector('#rtt-ss-l [role="option"]');
 assert.equal(firstOpt.getAttribute("data-t"), "gifts", "the gifts page leads when someone types gift words");
 assert.equal(firstOpt.getAttribute("href"), "/best-christmas-gifts-for-kids");
+assert.ok(!d.querySelector('#rtt-ss-l [data-t="gift_promo"]'), "no second gift banner on a gift search");
 input.value = "stocking stuffers"; input.dispatchEvent(new window.Event("input")); await wait(300);
 assert.ok(d.querySelector('#rtt-ss-l [data-t="gifts"]'), "stocking stuffers too");
 input.value = "santa austin tx"; input.dispatchEvent(new window.Event("input")); await wait(300);
