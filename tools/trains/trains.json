@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T21:24Z",
+ "generated": "2026-12-14T00:26Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -8289,6 +8289,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/ymsprr/items/678093/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 49,
+   "sold_dates": [],
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/ymsprr/items/678093/calendar/",
    "status_checked": "2026-12-13",
@@ -8353,8 +8354,7 @@
     "Oakhurst",
     4,
     10
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -9525,9 +9525,38 @@
      "18:30"
     ]
    },
+   "sold_dates": [
+    "2026-12-14",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "sold_times": {
+    "2026-12-15": [
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-16": [
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-17": [
+     "17:00",
+     "20:00"
+    ],
+    "2026-12-24": [
+     "17:00"
+    ]
+   },
    "sched_src": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661461/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 62,
+   "status_note": null,
+   "status_source": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661461/calendar/",
+   "status_checked": "2026-12-13",
    "story": {
     "lede": "Santa's Lighted Forest is the Georgetown Loop Railroad's after-dark Christmas train: a round trip of just under an hour from the Devil's Gate depot through more than 300,000 lights strung over the station, the mountainside and the forest along the track, with Santa on every departure before Christmas. Trains leave at 5:00 and 6:30 pm, and most nights at 8:00 pm.",
     "sections": [
@@ -9678,36 +9707,7 @@
     "Georgetown",
     2,
     0
-   ],
-   "sold_dates": [
-    "2026-12-14",
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-20",
-    "2026-12-21",
-    "2026-12-22",
-    "2026-12-23"
-   ],
-   "sold_times": {
-    "2026-12-15": [
-     "18:30",
-     "20:00"
-    ],
-    "2026-12-16": [
-     "18:30",
-     "20:00"
-    ],
-    "2026-12-17": [
-     "17:00",
-     "20:00"
-    ],
-    "2026-12-24": [
-     "17:00"
-    ]
-   },
-   "status_note": null,
-   "status_source": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661461/calendar/",
-   "status_checked": "2026-12-13"
+   ]
   },
   {
    "about": [
@@ -9905,9 +9905,33 @@
      "15:15"
     ]
    },
+   "sold_dates": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "sold_times": {
+    "2026-12-15": [
+     "15:15"
+    ],
+    "2026-12-17": [
+     "12:15",
+     "13:45"
+    ],
+    "2026-12-18": [
+     "12:15",
+     "13:45"
+    ]
+   },
    "sched_src": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 65,
+   "status_note": null,
+   "status_source": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/calendar/",
+   "status_checked": "2026-12-13",
    "story": {
     "lede": "Santa's Rocky Mountain Adventure is the Georgetown Loop Railroad's daylight Christmas train: about an hour from the Devil's Gate depot in Georgetown up the 1884 Loop toward Silver Plume and back, across the 95-foot High Bridge, with Santa visiting the children on board. It runs daily through Christmas Eve, and it is the holiday train to pick if you want to see the mountains and the engineering, not just the lights.",
     "sections": [
@@ -10042,31 +10066,7 @@
     "Georgetown",
     2,
     0
-   ],
-   "sold_dates": [
-    "2026-12-19",
-    "2026-12-20",
-    "2026-12-21",
-    "2026-12-22",
-    "2026-12-23",
-    "2026-12-24"
-   ],
-   "sold_times": {
-    "2026-12-15": [
-     "15:15"
-    ],
-    "2026-12-17": [
-     "12:15",
-     "13:45"
-    ],
-    "2026-12-18": [
-     "12:15",
-     "13:45"
-    ]
-   },
-   "status_note": null,
-   "status_source": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/calendar/",
-   "status_checked": "2026-12-13"
+   ]
   },
   {
    "about": [
@@ -13638,16 +13638,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13944,16 +13944,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -14652,6 +14652,9 @@
      "20:30"
     ]
    },
+   "sold_dates": [
+    "2026-12-19"
+   ],
    "sold_times": {
     "2026-12-10": [
      "17:30"
@@ -14965,9 +14968,6 @@
     "Wilmington",
     11,
     0
-   ],
-   "sold_dates": [
-    "2026-12-19"
    ]
   },
   {
@@ -16884,6 +16884,7 @@
      "book with an adult"
     ]
    ],
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendars (Closed Coach 668055, Open Air 668058, caboose 776540) on December 9, 2026. Ticket prices read from the Closed Coach and Open Air booking pages on December 9, 2026 (the same fares in both).",
    "status_source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
    "status_checked": "2026-12-13",
@@ -17046,8 +17047,7 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -25349,7 +25349,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-streetcars-louisiana",
+   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -27779,6 +27779,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/wmsr/?full-items=yes&flow=1287279",
    "sched_checked": "2026-12-13",
    "departures": 54,
+   "sold_dates": [],
    "status_note": null,
    "status_source": "https://wmsr.com/the-polar-express-train-ride",
    "status_checked": "2026-12-13",
@@ -27885,8 +27886,7 @@
     "Cumberland",
     3,
     0
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -39553,6 +39553,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 41,
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/calendar/",
    "status_checked": "2026-12-13",
@@ -39713,8 +39714,7 @@
     "Swedesboro",
     0,
     7
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -47226,6 +47226,13 @@
      "19:00"
     ]
    },
+   "sold_dates": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
    "tiers": [
     [
      "Coach Class adult (18 to 61), December 10 to 21",
@@ -47480,13 +47487,6 @@
     "Lebanon",
     1,
     0
-   ],
-   "sold_dates": [
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-20"
    ]
   },
   {
@@ -49303,6 +49303,10 @@
    "sched_src": "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
    "sched_checked": "2026-12-13",
    "departures": 23,
+   "sold_dates": [],
+   "status_note": null,
+   "status_source": "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
+   "status_checked": "2026-12-13",
    "story": {
     "lede": "Mount Hood Railroad runs Oregon's Polar Express from its depot in Hood River, a century-old short line through the Hood River Valley's orchards and forests, on select days from November 20 to January 2. The round trip takes about 90 minutes, with a festive welcome in the depot before boarding and a layover at Pine Grove, and the drive from Portland on I-84 is the part to plan.",
     "sections": [
@@ -49380,11 +49384,7 @@
      "restroom_yes",
      "Restroom on board"
     ]
-   ],
-   "sold_dates": [],
-   "status_note": null,
-   "status_source": "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
-   "status_checked": "2026-12-13"
+   ]
   },
   {
    "about": [
@@ -49652,6 +49652,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 95,
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9.",
    "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
    "status_checked": "2026-12-13",
@@ -49836,8 +49837,7 @@
     "Portland",
     23,
     2
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -50011,6 +50011,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 27,
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
    "status_checked": "2026-12-13",
@@ -50288,8 +50289,7 @@
      "lead": "A one-hour steam Christmas train from Garibaldi to Rockaway Beach and back on the coast."
     }
    },
-   "notes": [],
-   "sold_dates": []
+   "notes": []
   },
   {
    "about": [
@@ -51551,18 +51551,10 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": "/museums/new-hope-railroad-pennsylvania",
+   "museum": null,
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
-   "museum_address": {
-    "name": "New Hope Railroad",
-    "streetAddress": "32 West Bridge Street",
-    "addressLocality": "New Hope",
-    "addressRegion": "PA",
-    "postalCode": "18938",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -59649,7 +59641,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-v2-1-1280.jpg",
@@ -59658,7 +59650,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60193,12 +60185,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-v2-1-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60583,12 +60575,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-2-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60655,6 +60647,14 @@
      "18:30"
     ]
    },
+   "sold_times": {
+    "2026-12-26": [
+     "20:00"
+    ],
+    "2026-12-27": [
+     "17:00"
+    ]
+   },
    "tiers": [
     [
      "Coach Adult (13+)",
@@ -60675,6 +60675,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 32,
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
    "status_checked": "2026-12-13",
@@ -60858,16 +60859,7 @@
     "Chattanooga",
     8,
     0
-   ],
-   "sold_times": {
-    "2026-12-26": [
-     "20:00"
-    ],
-    "2026-12-27": [
-     "17:00"
-    ]
-   },
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -60928,12 +60920,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-v2-1-1093.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -69309,6 +69301,11 @@
      "20:00"
     ]
    },
+   "sold_times": {
+    "2026-12-19": [
+     "17:00"
+    ]
+   },
    "sched_src": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 101,
@@ -69324,6 +69321,7 @@
      "no ticket needed with a paying adult"
     ]
    ],
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
    "status_checked": "2026-12-13",
@@ -69502,13 +69500,7 @@
     "Glendale",
     3,
     4
-   ],
-   "sold_times": {
-    "2026-12-19": [
-     "17:00"
-    ]
-   },
-   "sold_dates": []
+   ]
   },
   {
    "id": "ca-travel-town-north-pole-railway",
@@ -69962,6 +69954,26 @@
     "2026-12-19",
     "2026-12-26"
    ],
+   "sold_times": {
+    "2026-12-15": [
+     "17:00"
+    ],
+    "2026-12-16": [
+     "17:00"
+    ],
+    "2026-12-17": [
+     "17:00"
+    ],
+    "2026-12-21": [
+     "17:00"
+    ],
+    "2026-12-22": [
+     "17:00"
+    ],
+    "2026-12-23": [
+     "17:00"
+    ]
+   },
    "tiers": [
     [
      "Adult (12+)",
@@ -70153,27 +70165,7 @@
     "York",
     3,
     16
-   ],
-   "sold_times": {
-    "2026-12-15": [
-     "17:00"
-    ],
-    "2026-12-16": [
-     "17:00"
-    ],
-    "2026-12-17": [
-     "17:00"
-    ],
-    "2026-12-21": [
-     "17:00"
-    ],
-    "2026-12-22": [
-     "17:00"
-    ],
-    "2026-12-23": [
-     "17:00"
-    ]
-   }
+   ]
   },
   {
    "licensed": false,
@@ -91522,10 +91514,6 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
-    ],
-    [
-     "/museums/connecticut-trolley-museum-east-windsor",
-     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -92347,7 +92335,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/new-orleans-streetcars-louisiana",
+     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
      "New Orleans City Park"
     ]
    ],
@@ -93915,10 +93903,6 @@
      "Strasburg Rail Road"
     ],
     [
-     "/museums/new-hope-railroad-pennsylvania",
-     "New Hope Railroad"
-    ],
-    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -93949,6 +93933,10 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
+    ],
+    [
+     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
+     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -94194,7 +94182,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+     "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ],
     [
