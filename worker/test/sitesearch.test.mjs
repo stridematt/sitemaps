@@ -60,7 +60,7 @@ assert.ok(ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="rt
 assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
 const once = ssInject(ssInject(page("en-US"), "/x"), "/x");
 assert.equal((once.match(/id="rtt-ss0"/g) || []).length, 1, "added once");
-assert.ok(SS_LOADER.length < 5000, "loader stays small");
+assert.ok(SS_LOADER.length < 7000, "loader stays small");   // Dec 14 2026: 7000 with the search shimmer (about 2.5 KB gzipped)
 
 // ---- the server answer with stubbed data ----
 {
