@@ -83,7 +83,7 @@ function browser(path, opt = {}) {
     assert.equal(a.target, "_blank"); assert.match(a.rel, /sponsored/); assert.match(a.rel, /noopener/);
   }
   assert.ok(links[0].href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?"), "the paperback first");
-  assert.ok(links[1].href.startsWith("https://www.amazon.com/dp/B0HN8Z34LP?") && /Kindle/.test(links[1].textContent) && /free/i.test(links[1].textContent), "Kindle, see inside for free");
+  assert.ok(links[1].href.startsWith("https://www.amazon.com/dp/B0HN8Z34LP?") && /Kindle/.test(links[1].textContent) && /free/i.test(links[1].textContent), "Kindle, free with Kindle Unlimited"); assert.match(links[1].textContent, /Included with Kindle Unlimited/);
   assert.ok(links[2].href.startsWith("https://www.amazon.com/gp/kindle/ku/gift_landing?") && /Kindle Unlimited/.test(links[2].textContent), "gift Kindle Unlimited");
   assert.match(root.textContent, /As an Amazon Associate we earn from qualifying purchases\./, "Amazon's line");
   assert.ok(!/!/.test(root.textContent), "voice: no exclamation marks");

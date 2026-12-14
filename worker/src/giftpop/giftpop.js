@@ -150,8 +150,8 @@
   function img(px) { return '<img src="' + CFG.cover + '" width="' + px + '" height="' + px + '" alt="' + (px > 60 ? 'The cover of Rally Takes the Train' : '') + '" decoding="async">'; }
   function html(again) {
     var paper = a(early ? 'rgp-go' : 'rgp-alt', link(CFG.book, 'paperback'), 'paperback', early ? '<b>Order today on Amazon</b><small>The paperback, in time for Christmas</small>' : '<b>Order the paperback</b><small>A gift worth the wait</small>');
-    var kindle = a(early ? 'rgp-alt' : 'rgp-go', link(CFG.kindle, 'kindle'), 'kindle', early ? '<b>Get it on Kindle</b><small>See inside for free</small>' : '<b>Get it on Kindle today</b><small>Ready to read in a minute. See inside for free</small>');
-    var ku = a('rgp-alt', link(CFG.ku, 'kindle_unlimited_gift'), 'kindle_unlimited_gift', '<b>Gift Kindle Unlimited</b><small>Unlimited reading to give</small>');
+    var kindle = a(early ? 'rgp-alt' : 'rgp-go', link(CFG.kindle, 'kindle'), 'kindle', early ? '<b>Read it free on Kindle</b><small>Included with Kindle Unlimited</small>' : '<b>Read it today on Kindle</b><small>Free with Kindle Unlimited, ready in a minute</small>');
+    var ku = a('rgp-alt', link(CFG.ku, 'kindle_unlimited_gift'), 'kindle_unlimited_gift', '<b>Gift Kindle Unlimited</b><small>Not a member? Give it, Rally included</small>');
     var h = early
       ? (again ? 'Still thinking of someone? Order <em>Rally Takes the Train</em> today, get it before Christmas' : 'Order <em>Rally Takes the Train</em> today, get it before Christmas')
       : 'Still need a gift? Send <em>Rally Takes the Train</em> today';

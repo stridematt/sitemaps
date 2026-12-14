@@ -33,8 +33,9 @@ then show it a second time once they are engaged on the site."
 - **The Reedsy review** quote (the one the homepage uses), Kathryn Bettendorf, Reedsy Discovery.
 - **Order today on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`), pinned to the bottom of the card on small
   screens so it is always in view.
-- **Get it on Kindle**, "See inside for free" (`amazon.com/dp/B0HN8Z34LP`; Amazon's free sample) and **Gift Kindle
-  Unlimited** (`amazon.com/gp/kindle/ku/gift_landing`).
+- **Read it free on Kindle**, "Included with Kindle Unlimited" (`amazon.com/dp/B0HN8Z34LP`; Matt, Dec 13: the book is
+  in Kindle Unlimited, so members read it free) and **Gift Kindle Unlimited** for people who are not members
+  (`amazon.com/gp/kindle/ku/gift_landing`, the link Matt gave; the affiliate tag is on it).
 - "Not now", "Amazon shows your delivery date at checkout", and Amazon's required Associates line.
 
 **The corner tab.** Closing the card (X, "Not now", Escape, a tap outside, or a pull down on phones) is not a "no": the
@@ -81,13 +82,6 @@ Every link carries `tag=rallytakesthe-20`, opens in a new tab, and is `rel="spon
   `node worker/test/giftpop.test.mjs`.
 - Off: `GIFTPOP_ON = false` in `worker/src/giftpop/index.js`. Pages stop loading the script, and pages cached with it
   get an empty file.
-
-## Open questions for Matt
-
-- "See the book for free on Kindle" is worded as "See inside for free" (the free sample every Kindle page has). If the
-  book is enrolled in Kindle Unlimited, the line can say "Read it free with Kindle Unlimited" instead.
-- Merge the pop-up off PR (#1188) first or together with this one, so the email bar and this card never show on the
-  same page.
 
 ## QA, Dec 13 2026 (accessibility and phones)
 
