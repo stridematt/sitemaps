@@ -184,3 +184,20 @@ Why it can still stay away for one person:
 - Not key events, by design: `giftpop_view`, `giftpop_minimize`, `giftpop_tab_open`, `giftpop_dismiss`,
   `giftpop_preview`, `giftpop_preview_end`, `giftpop_link` (Read our story).
 - Sales themselves are in Amazon Associates (tag `rallytakesthe-20`), not GA4.
+
+## How many pages they flip through (GA4, Dec 13 2026)
+
+Matt: "i want to see how many pages they flip through in google analytics."
+
+| Event | When | Parameters |
+|---|---|---|
+| `giftpop_page_turn` | each page of the preview the first time it comes up in that page view (going back and forward again does not count twice) | `method`: `page_2` ... `page_7`, then `last_page`; `page_number` and `value`: 2 to 8 |
+| `giftpop_preview_done` | once when the card closes (or they leave, or click to Amazon) if they turned at least one page | `method`: `read_2_pages` ... `read_7_pages`, `read_all_7` (reached the last page); `pages_read` and `value`: 2 to 7 |
+
+`method` is a custom dimension the property already has, so no GA4 setup is needed.
+
+Reading it in GA4 (Explore, free form; rows: the `method` dimension; values: Event count):
+- filter Event name = `giftpop_page_turn`: how many people reached page 2, page 3 ... the last page (the drop-off page by page);
+- filter Event name = `giftpop_preview_done`: how far each reader got (how many stopped at 2 pages, 3 pages ... read all 7);
+- compare with `giftpop_view` for how many saw the card and never turned a page. Page 1 is showing when the card
+  opens, so it has no event of its own.

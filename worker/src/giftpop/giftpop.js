@@ -214,6 +214,17 @@
       + '<button type="button" class="rgp-bb" data-rgp-turn="1" aria-label="Next page">' + ARR + '</button></div></section>';
   }
   var turned = false, ended = false;
+  // how far they read (Matt, Dec 13: "i want to see how many pages they flip through in google analytics").
+  // giftpop_page_turn: once for each page the first time it comes up (method page_2 ... page_7, then last_page).
+  // giftpop_preview_done: once when the card closes, with how far they got (method read_3_pages, read_all_7).
+  // `method` is a custom dimension the property already has; `value` is the page number, for averages.
+  var farthest = 1, told = 1;
+  function readSoFar() {
+    if (farthest <= told) return;
+    told = farthest;
+    var n = Math.min(farthest, 7);
+    track('preview_done', { method: farthest >= 8 ? 'read_all_7' : 'read_' + n + '_pages', pages_read: n, value: n });
+  }
   function wire() {
     var book = root.querySelector('[data-rgp-book]'), label = root.querySelector('[data-rgp-label]'), btns = root.querySelectorAll('[data-rgp-turn]');
     if (!book) return;
@@ -343,6 +354,7 @@
       busy = true;
       cull(Math.min(state, next), Math.max(state, next));
       state = next;
+      if (state > farthest) { farthest = state; track('page_turn', { method: state >= 8 ? 'last_page' : 'page_' + state, page_number: state, value: state, time_in_popup_ms: Date.now() - shownAt }); }
       if (!turned) { turned = true; track('preview', { time_in_popup_ms: Date.now() - shownAt }); }
       if (state === leaves.length - 1 && !ended) { ended = true; track('preview_end', { time_in_popup_ms: Date.now() - shownAt }); }
       if (still) { render(); busy = false; return; }
@@ -465,6 +477,7 @@
     open = false; root.classList.remove('in'); lock(false); inert(false);
     clearTimeout(holdTimer); holdTimer = setTimeout(function () { if (!open) root.removeAttribute('data-rtl-hold'); }, CFG.bellHoldSeconds * 1000);
     setTimeout(function () { if (!open) { root.classList.remove('on'); root.innerHTML = ''; } }, 400);
+    readSoFar();
     if (clicked) { done = true; LS.set(K.clicked, String(Date.now())); hideTab(); return; }
     tabAt = Date.now(); SS.set(K.tab, '1'); SS.set(K.tabAt, String(tabAt));
     track('minimize', { method: how, time_in_popup_ms: Date.now() - shownAt });
@@ -508,6 +521,7 @@
       else if (!e.shiftKey && D.activeElement === end) { e.preventDefault(); first.focus(); }
     }
   });
+  W.addEventListener('pagehide', function () { if (open) readSoFar(); });   // they left with the card open
   W.addEventListener('pageshow', function (e) { if (e.persisted && !open) { lock(false); inert(false); } });
   W.addEventListener('resize', lift);
 

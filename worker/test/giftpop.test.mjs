@@ -114,6 +114,7 @@ function browser(path, opt = {}) {
   assert.match(tab.textContent, /Gift the book\s*12 days to Christmas/);
   assert.ok(!b.w.localStorage.getItem("rgp-snooze") && b.w.sessionStorage.getItem("rgp-tab") === "1", "no snooze for closing the card");
   assert.equal(b.ev("minimize")[0].method, "close");
+  assert.equal(b.ev("preview_done").length, 0, "never turned a page: no reading summary");
   // the tab opens it again, as often as they like
   tab.querySelector(".rgp-mo").click(); await wait(110);
   assert.ok(b.card() && !b.tab(), "tap the tab: the card is back");
@@ -224,6 +225,16 @@ function browser(path, opt = {}) {
       for (let i = 0; i < 8; i++) { nx.click(); await wait(20); }
       assert.equal(lab(), "The rest of the ride"); assert.ok(nx.disabled && k.ev("preview_end").length === 1);
       assert.ok(!r.querySelector('.rgp-pg--cta a').hasAttribute("tabindex"), "the last page's button can be reached now");
+      // Google Analytics: one event per page the first time it comes up, and how far they got when the card closes
+      assert.deepEqual(k.ev("page_turn").map((e) => e.method), ["page_2", "page_3", "page_4", "page_5", "page_6", "page_7", "last_page"], "each page once, going back does not count again");
+      assert.deepEqual(k.ev("page_turn").map((e) => e.value), [2, 3, 4, 5, 6, 7, 8]);
+      r.querySelector(".rgp-x").click(); await wait(60);
+      const dn = k.ev("preview_done"); assert.ok(dn.length === 1 && dn[0].method === "read_all_7" && dn[0].pages_read === 7 && dn[0].value === 7, "the summary on closing");
+    } else {
+      r.querySelector(".rgp-x").click(); await wait(60);
+      assert.equal(k.ev("preview_done")[0].method, "read_2_pages", "stopped at page 2");
+      k.tab().querySelector(".rgp-mo").click(); await wait(200); k.card().querySelector(".rgp-x").click(); await wait(60);
+      assert.equal(k.ev("preview_done").length, 1, "reopened and closed without reading further: not counted twice");
     }
   }
   console.log("ok giftpop page turning");
