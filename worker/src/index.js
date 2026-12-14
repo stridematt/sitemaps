@@ -6,7 +6,7 @@ import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, liveBelow, homeFind } from "./livelink.js";
 import { addKirkus, isKirkusPath } from "./kirkus.js";
 import { cookieSlim } from "./cookiebar.js";
-import { mvInject } from "./mediavine.js";   // Dec 13 2026: Mediavine targeting (docs/mediavine.md)
+import { mvInject, serveAdsTxt } from "./mediavine.js";   // Dec 13 2026: Mediavine targeting (docs/mediavine.md)
 import { noSticky } from "./nosticky.js";
 import { hubPill } from "./hubpill.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
@@ -12518,6 +12518,7 @@ async function handle(request, ctx, env) {
   if (path.startsWith(LIVE_THUMB)) return serveLiveThumb(path, request, ctx, env);
   if (path.startsWith(TR_MPHOTO_PATH)) return trMuseumPhoto(path, request, ctx, env);
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
+  if (path === "/ads.txt") return serveAdsTxt(request, ctx);   // Dec 13 2026: Mediavine's live ads.txt plus our AdSense line (src/mediavine.js)
   if (isSitemapPath(path)) return moveXml(await serveSitemap(path, request, ctx, env));
   // Dec 2 2026: a moved city page (NYC) keeps its plain-text copy for AI readers at the new address; the old .md
   // address serves the same copy, which names the new page as canonical

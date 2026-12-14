@@ -76,3 +76,22 @@ container holds exactly the content sections Jacob described.
 Ask Mediavine to confirm in their preview that they see the slots the page adds after it loads (the new
 `rtt-ad--mv` slots and the ads the site's code adds as it scrolls). Once they say the AdSense units can come out, the
 `rtt-ad` containers stay: only the AdSense `<ins>` and its code go.
+
+## ads.txt (Dec 13 2026)
+
+Mediavine's dashboard (Settings, Ad Setup) flagged that the site hosted its own ads.txt: one AdSense line, served by
+Squarespace through a 301 to an http address (an error for ads.txt checkers), with none of Mediavine's 154 lines, so
+their partners could not bid.
+
+The Worker now answers `www.rallytakesthetrain.com/ads.txt` itself (`serveAdsTxt` in `mediavine.js`, before any other
+route in `handle`): a 200 in plain text with Mediavine's live file (`ADS_MV_URL`, fetched at most once an hour) and then
+our own lines (`ADS_OWN`: the AdSense line, while AdSense runs). Mediavine's recommended 301 to their file would have
+dropped the AdSense line, which is why the file is served rather than redirected. If Mediavine's server fails or sends
+something that is not their file, the last good copy is served (kept 30 days), and with no copy, our own lines. The
+`x-rtt-ads` header says which (`mediavine`, `saved`, `own`).
+
+After launch, when Mediavine says AdSense can come out: empty `ADS_OWN`.
+
+**Not covered by the Worker:** the bare domain (`rallytakesthetrain.com/ads.txt`, no www) answers 200 from something
+else on Cloudflare with two Google lines. The Worker's routes are www only. Mediavine asks for both addresses; the bare
+one should 301 to `https://www.rallytakesthetrain.com/ads.txt`, which is a Cloudflare dashboard change for Matt.
