@@ -112,3 +112,23 @@ Open design question: on phones the first showing covers most of the screen 8 to
 guidance treats pop-ups that cover the main content on a phone as intrusive for visitors arriving from search. If that
 matters more than the extra sales, show only the corner tab first on phones and keep the full card for a tap and for
 the second showing.
+
+## With the Christmas Live bell on phones (QA, Dec 13 2026)
+
+Tested with the real bell script (`worker/src/bell/`) and this pop-up on one page, at 390 and 320 pixels wide.
+
+What the bell does on a phone: it sits bottom left; on a first visit (once every 12 hours) it opens a slim strip
+across the bottom about 2 seconds in ("Live: new videos every day", Watch), which stays until closed; a press on the
+bell opens its full card.
+
+| Moment | Before | Now |
+|---|---|---|
+| The bell's strip is open when the gift card is due | the gift card waited for it, and the strip never closes by itself, so on most first visits the gift card never showed | the gift card opens over the strip at its usual time (8 to 15 seconds) |
+| The bell's full card is open | the gift card could open on top of it | the gift card waits, then gives the visitor 8 seconds after it is closed (`afterOtherSeconds`; the same pause after an email gate or typing) |
+| The gift card is open, or was just tucked away | the bell could ring and open a follow-up card the moment ours closed | the bell holds its own cards while ours is open and for 30 seconds after (`bellHoldSeconds`, through the bell's own `data-rtl-hold` check) |
+| Corner tab and the bell's strip | the tab sat behind or on the strip | the tab rests just above the strip, and drops back to the corner when the strip is closed |
+| Corner tab and the bell, same row | on a 320 pixel phone the tab touched the bell | the tab always leaves the bell its corner (at least 10 pixels apart), with smaller text on the narrowest phones so nothing is cut off |
+| Corner tab and the bell's full card or label | the tab floated on top of the bell's card | the bell's card and label are on top (the tab's layer is just under the bell's) |
+
+Not checked: the live site on a real phone, where an anchor ad or the plan bar can share the bottom edge too (the tab
+and the bell each move above those by themselves).

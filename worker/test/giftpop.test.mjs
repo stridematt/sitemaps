@@ -94,7 +94,7 @@ function browser(path, opt = {}) {
   root.querySelector(".rgp-x").click(); await wait(110);
   assert.ok(!b.card() && !b.d.getElementById("page").inert && b.d.documentElement.style.overflow !== "hidden", "the page is theirs again");
   const tab = b.tab(); assert.ok(tab, "the corner tab is there");
-  assert.match(tab.textContent, /Gift the book\s*12 days until Christmas/);
+  assert.match(tab.textContent, /Gift the book\s*12 days to Christmas/);
   assert.ok(!b.w.localStorage.getItem("rgp-snooze") && b.w.sessionStorage.getItem("rgp-tab") === "1", "no snooze for closing the card");
   assert.equal(b.ev("minimize")[0].method, "close");
   // the tab opens it again, as often as they like
@@ -160,7 +160,18 @@ function browser(path, opt = {}) {
   await b.go(20); assert.ok(!b.card(), "waits behind the email gate");
   const ty = browser("/", { html: '<html lang="en-US"><head></head><body><input id="q"></body></html>' }); ty.d.getElementById("q").focus();
   await ty.go(20); assert.ok(!ty.card(), "waits while they type");
-  ty.d.getElementById("q").blur(); await ty.go(1); assert.ok(ty.card(), "then opens");
+  ty.d.getElementById("q").blur(); await ty.go(3); assert.ok(!ty.card(), "not the moment they stop: a pause first");
+  await ty.go(8); assert.ok(ty.card(), "then opens");
+  // the Christmas Live bell: ours waits while the bell's card is open, and holds the bell's card while ours is
+  const bl = browser("/", { html: '<html lang="en-US"><head></head><body><div class="rtb open">bell<div class="rtn">card</div></div></body></html>', before: (w) => { w.__bellH = 420; w.Element.prototype.getBoundingClientRect = function () { return { width: 58, height: this.className === "rtn" ? w.__bellH : 58, top: 0, left: 0 }; }; } });
+  await bl.go(20); assert.ok(!bl.card(), "waits while the bell's card is open");
+  bl.d.querySelector(".rtb").classList.remove("open"); await bl.go(9); assert.ok(bl.card(), "opens once the bell's card has been closed a while");
+  assert.ok(bl.d.getElementById("rgp").hasAttribute("data-rtl-hold"), "and tells the bell to hold its card");
+  bl.card().querySelector(".rgp-x").click(); await wait(110);
+  assert.ok(bl.d.getElementById("rgp").hasAttribute("data-rtl-hold"), "still holding just after it is tucked away");
+  // the slim strip the bell opens by itself on a first visit stays until closed: ours does not wait for that
+  const st = browser("/", { html: '<html lang="en-US"><head></head><body><div class="rtb open">bell<div class="rtn">strip</div></div></body></html>', before: (w) => { w.Element.prototype.getBoundingClientRect = function () { return { width: 58, height: this.className === "rtn" ? 62 : 58, top: 0, left: 0 }; }; } });
+  await st.go(9); assert.ok(st.card(), "opens over the bell's slim strip");
   console.log("ok giftpop quiet");
 }
 console.log("giftpop tests passed");
