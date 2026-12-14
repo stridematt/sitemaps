@@ -422,4 +422,37 @@ input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles
 assert.ok(d.querySelector(".s-r").hidden, "Escape clears, then closes");
 assert.equal(fq.getAttribute("aria-expanded"), "false");
 assert.equal(d.activeElement, fq, "focus returns to the field");
+// Dec 14 2026 (Matt): a Near me button in the search bar fills the results at once, then sharpens them with the device location
+{ Object.assign(sample, { q: "", where: "Austin", place: null, near: true, kind: "", g: [{ u: "/christmas-events/austin-tx", nm: "Austin, TX", n: 120, f: 40, k: "city", mi: 3 }], ev: [{ u: "/christmas-events/santa-at-zilker", nm: "Santa at Zilker", city: "Austin", st: "TX", mi: 2, d: "2026-12-12", e: "2026-12-12", free: 1, one: 1 }], tr: [], ch: [], ex: [] });
+  let ask = null; window.navigator.geolocation = { getCurrentPosition(ok) { ask = ok; } };
+  btns[0].click(); await wait(50);
+  const nm = d.querySelector(".s-bar [data-ss-nm]");
+  assert.ok(!d.querySelector('#rtt-ss-l [data-ss-lbl="Events near me"]'), "no second Events near me shortcut under the button");
+  assert.ok(/Show Christmas events near me/.test(nm.textContent), "the phone label");
+  assert.ok(nm && nm.getAttribute("type") === "button" && /near me/i.test(nm.getAttribute("aria-label")), "a labelled Near me button in the bar");
+  assert.equal(nm.getAttribute("aria-pressed"), "false");
+  const n0 = calls.length; calls.length = n0;
+  nm.click(); await wait(80);
+  const nc = calls.slice(n0);
+  assert.ok(nc.some((c) => /^\/rtt\/search\.json\?q=&near=1$/.test(c)), "results come at once from the approximate location");
+  assert.ok(nc.includes("gtag:site_search_near_me"), "the tap is tracked");
+  assert.equal(nm.getAttribute("aria-pressed"), "true");
+  assert.equal(nm.getAttribute("aria-busy"), "true", "while the device location is asked for");
+  assert.ok(d.querySelector('#rtt-ss-l [data-t="guide"]') && d.querySelector('#rtt-ss-l [data-t="event"]'), "guides and events near you fill the list");
+  assert.ok(/City guides near you/.test(d.getElementById("rtt-ss-l").textContent));
+  assert.equal(nm.querySelector(".s-nmw").textContent, "Near Austin", "the pressed button names the place");
+  assert.ok(!nm.querySelector(".s-nmw").hidden && nm.querySelector(".s-nml").hidden);
+  assert.ok(/\d\u00a0mi/.test(d.getElementById("rtt-ss-l").textContent) && !/\d mi\b/.test(d.getElementById("rtt-ss-l").textContent), "a distance never breaks from its unit");
+  ask({ coords: { latitude: 30.2672, longitude: -97.7431 } }); await wait(80);
+  assert.ok(calls.slice(n0).some((c) => /near=1&lat=30\.27&lng=-97\.74/.test(c)), "then again with the precise location");
+  assert.ok(!nm.hasAttribute("aria-busy"));
+  assert.ok(!d.querySelector('#rtt-ss-l [data-t="loc"]'), "no precise-location row once it is known");
+  const n1 = calls.length; nm.click(); await wait(80);
+  assert.equal(calls.slice(n1).filter((c) => c.startsWith("/rtt/search.json")).length, 1, "a second tap uses the known location, no second prompt");
+  // words already typed stay: "santa" then Near me is Santa near me
+  input.value = "santa"; input.dispatchEvent(new window.Event("input")); assert.equal(nm.getAttribute("aria-pressed"), "false", "typing turns it off");
+  assert.ok(nm.querySelector(".s-nmw").hidden, "and drops the place name");
+  const n2 = calls.length; nm.click(); await wait(80);
+  assert.ok(calls.slice(n2).some((c) => /q=santa&near=1&lat=/.test(c)), "Santa near me");
+  input.value = ""; input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(30); input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(30); }
 console.log("sitesearch ok");
