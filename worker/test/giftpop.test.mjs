@@ -10,7 +10,7 @@ const TAG = "tag=rallytakesthe-20";
 {
   assert.equal(GIFTPOP_JS, giftpopMin(), "giftpop-assets.js matches giftpop.js (run node scripts/build_giftpop.mjs after editing it)");
   new Function(GIFTPOP_JS);
-  assert.ok(GIFTPOP_JS.length < 36000, "stays small: " + GIFTPOP_JS.length);
+  assert.ok(GIFTPOP_JS.length < 44000, "stays small: " + GIFTPOP_JS.length);
   assert.ok(!/[–—]|magical|magic|unforgettable/i.test(GIFTPOP_JS), "voice: no dashes, never magical");
   assert.ok(!/\p{Extended_Pictographic}/u.test(GIFTPOP_JS), "no emoji");
   assert.ok(!/fbq|ttq|hooks\.zapier/.test(GIFTPOP_JS), "no ad pixels, no lead hook");
@@ -48,7 +48,7 @@ function browser(path, opt = {}) {
   const dom = new JSDOM(opt.html || '<html lang="en-US"><head></head><body><div id="page"><a id="lnk" href="#">x</a></div></body></html>', {
     url: "https://www.rallytakesthetrain.com" + path, runScripts: "outside-only", pretendToBeVisual: true,
     beforeParse(w) {
-      w.matchMedia = (q) => ({ matches: !!opt.mobile && /max-width:719px/.test(q), addListener() {}, removeListener() {} });
+      w.matchMedia = (q) => ({ matches: (!!opt.mobile && /max-width:719px/.test(q)) || (!!opt.calm && /prefers-reduced-motion/.test(q)), addListener() {}, removeListener() {} });
       w.gtag = (...a) => events.push(a);
       w.Date.now = () => clock.at;
       const si = w.setInterval.bind(w); w.setInterval = (fn, ms) => si(fn, ms === 1000 ? 5 : ms);
@@ -73,15 +73,17 @@ function browser(path, opt = {}) {
   assert.match(root.querySelector(".rgp-rv").textContent, /perfect read-aloud for the dog-loving child.*Kathryn Bettendorf, Reedsy Discovery/, "the Reedsy review");
   assert.equal(root.querySelector(".rgp-st i").getAttribute("aria-label"), "5 out of 5 stars");
   assert.ok(root.querySelector('.rgp-cta .rgp-go[data-rgp-go="paperback"]'), "the paperback is the red button, pinned");
-  // look inside: the homepage's seven pages to scroll through, then a way to the book
-  const pg = [...root.querySelectorAll(".rgp-ls li img")];
-  assert.equal(pg.length, 7, "seven pages");
-  pg.forEach((im, i) => { assert.ok(im.src.includes("Page%2B" + (i + 1) + ".png") && im.src.startsWith("https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_1000/"), "page " + (i + 1) + ", the homepage's own file"); assert.match(im.getAttribute("srcset"), /w_640\/.* 640w, .*w_1000\/.* 1000w/); assert.match(im.alt, new RegExp("^Page " + (i + 1) + ": .+ Text: "), "alt says what the page says"); });
-  assert.equal(pg[2].getAttribute("loading"), "lazy", "later pages load when needed");
-  const endLink = root.querySelector('.rgp-le a[data-rgp-go="preview_end"]');
-  assert.ok(endLink.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && endLink.href.includes(TAG) && /7 of 25 pages/.test(endLink.textContent), "the last slide sends them to the book");
-  assert.equal(root.querySelectorAll(".rgp-ld i").length, 8, "a dot per page and one for the end"); assert.ok(root.querySelector(".rgp-ld i").classList.contains("on"));
-  assert.ok(root.querySelector(".rgp-la--p").hidden && !root.querySelector(".rgp-la--n").hidden, "arrows: next only at the start");
+  // look inside: the homepage's book, a page at a time; the cover, seven pages, then a way to the book
+  const leaves = [...root.querySelectorAll(".rgp-book .rgp-leaf")];
+  assert.equal(leaves.length, 9, "cover, seven pages, the last page");
+  const pg = leaves.slice(1, 8).map((l) => l.querySelector(".rgp-front img"));
+  pg.forEach((im, i) => { const u = im.getAttribute("src") || im.getAttribute("data-src"); assert.ok(u.includes("Page%2B" + (i + 1) + ".png") && u.startsWith("https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_1000/"), "page " + (i + 1) + ", the homepage's own file"); assert.match(im.alt, new RegExp("^Page " + (i + 1) + ": .+ Text: "), "alt says what the page says"); });
+  assert.ok(pg[0].getAttribute("src") && pg[1].getAttribute("src") && !pg[4].getAttribute("src") && pg[4].getAttribute("data-src"), "only the pages about to be seen are loaded");
+  assert.equal(root.querySelector("[data-rgp-label]").textContent, "Page 1 of 7", "it opens on page 1");
+  assert.ok(!leaves[1].hasAttribute("aria-hidden") && leaves[2].getAttribute("aria-hidden") === "true" && leaves[0].classList.contains("is-flipped"), "one page showing");
+  const endLink = root.querySelector('.rgp-pg--cta a[data-rgp-go="preview_end"]');
+  assert.ok(endLink.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && endLink.href.includes(TAG) && endLink.getAttribute("tabindex") === "-1", "the last page sends them to the book (out of the tab order until it shows)");
+  assert.match(root.querySelector(".rgp-pg--cta").textContent, /That is 7 of 25 pages/);
   // the story, in our words, with the way to the whole of it
   assert.match(root.querySelector(".rgp-sy").textContent, /^The book that inspired this site/);
   assert.match(root.querySelector("#rgp-p").textContent, /passed away in 2021 before she could write it, so Kelsey wrote it for her/);
@@ -155,7 +157,7 @@ function browser(path, opt = {}) {
   assert.ok(lr.querySelector('.rgp-go[data-rgp-go="kindle"]') && !/before Christmas/.test(lr.textContent), "late: Kindle first, no delivery promise");
   assert.match(lr.querySelector(".rgp-u").textContent, /^2 days until Christmas/);
   assert.equal(lr.querySelectorAll("a[href*='tag=rallytakesthe-20']").length, 4);
-  assert.ok(lr.querySelector('.rgp-le a').href.startsWith("https://www.amazon.com/dp/B0HN8Z34LP?"), "late: the preview ends at Kindle");
+  assert.ok(lr.querySelector('.rgp-pg--cta a').href.startsWith("https://www.amazon.com/dp/B0HN8Z34LP?"), "late: the preview ends at Kindle");
   console.log("ok giftpop next page, click, exit intent, late");
 }
 {
@@ -207,6 +209,24 @@ function browser(path, opt = {}) {
   // ?rgp=show opens it at once, whatever is stored
   const f = browser("/?rgp=show", { ls: { "rgp-clicked": "1", "rgp-closes": "3" }, ss: { "rgp-tab": "x" } }); await wait(1100);
   assert.ok(f.card() && !f.w.localStorage.getItem("rgp-clicked"), "?rgp=show");
+  // turning the pages (reduced motion: they switch at once; with motion the same turn runs under the peel)
+  for (const calm of [true, false]) {
+    const k = browser("/?rgp=show", { calm }); await wait(1100);
+    const r = k.card(), lab = () => r.querySelector("[data-rgp-label]").textContent, nx = r.querySelectorAll("[data-rgp-turn]")[1], pv = r.querySelectorAll("[data-rgp-turn]")[0];
+    nx.click(); await wait(calm ? 30 : 1500);
+    assert.equal(lab(), "Page 2 of 7", "next turns the page (calm " + calm + ")");
+    assert.ok(!r.querySelector(".rgp-curl") && !r.querySelector(".is-peeling"), "the peel cleans up after itself");
+    assert.equal(k.ev("preview").length, 1, "GA4 hears the first turn");
+    r.querySelector(".rgp-book").dispatchEvent(new k.w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })); await wait(calm ? 30 : 1500);
+    assert.equal(lab(), "Page 1 of 7", "the left arrow key turns back");
+    if (calm) {
+      pv.click(); await wait(30); assert.equal(lab(), "Front cover"); assert.ok(pv.disabled, "nothing before the cover");
+      for (let i = 0; i < 8; i++) { nx.click(); await wait(20); }
+      assert.equal(lab(), "The rest of the ride"); assert.ok(nx.disabled && k.ev("preview_end").length === 1);
+      assert.ok(!r.querySelector('.rgp-pg--cta a').hasAttribute("tabindex"), "the last page's button can be reached now");
+    }
+  }
+  console.log("ok giftpop page turning");
   console.log("ok giftpop first showing by 10 seconds");
 }
 console.log("giftpop tests passed");

@@ -26,16 +26,25 @@ then show it a second time once they are engaged on the site."
   tucks into the corner tab and comes along (GA4 `giftpop_link`, not a click to Amazon and not a "no").
 - **Who is on your list?** with six chips so the reader thinks of a person: Grandkids,
   Toddlers and preschoolers, Kids who love trains, Dog and corgi lovers, A new baby, Grandparents (`WHO`).
-- **Look inside: read the first 7 pages** (Matt: "add the preview of the book from the home page where they can scroll
-  through it in the pop up"). The same seven pages as the homepage's "Turn a few pages with Rally", side by side: swipe
-  on a phone, arrows on a computer, each page large enough to read, numbered "1 of 25". The last slide says "That is 7
-  of 25 pages. See who is waiting at the station" with an **Order the book** button (the paperback, or Kindle from Dec
-  22; `utm_campaign=christmas_gift_preview_end`). On phones the pages come first, right under the headline, at
-  84% of the screen; a tap on a page turns it, dots show where they are, and the pages give one small nudge when the
-  card opens so it is plain they turn. The images are the homepage's own files at the homepage's own size (Cloudinary
-  `w_1000`, so already in the browser's cache from there), with a `w_640` copy for small, plain screens. Pages after the second load only when reached. The page list is
-  `CFG.pages` in `giftpop.js`; if the homepage pages change, change them there. GA4: `giftpop_preview` the first time
-  someone turns a page, `giftpop_preview_end` when they reach the last slide, and `giftpop_click` with `destination` `preview_end`.
+- **Look inside**: the homepage's book ("Turn a few pages with Rally"), with its page curl (Matt, Dec 13: "i want the
+  book preview to flip like a book and look exactly like it does on the home page with the pages peeling and
+  everything"). It is the homepage's one-page phone form, because the card is narrow: the cover, pages 1 to 7 and a
+  last page, one at a time. Turning a page peels its corner from the bottom right up and over to the left, with the
+  back of the paper, the light on the curl and the shadow on the page below. The curl code is the homepage's own
+  (same maths, same shading, 1.15 seconds a turn), copied into `wire()` in `giftpop.js`.
+  - It opens on page 1 and lifts the corner once as an invitation, as the homepage does.
+  - Turn by tapping the page (right two thirds forward, left third back), swiping, the round arrow buttons, or the left
+    and right arrow keys. The label under the book reads "Page 2 of 7".
+  - The last page: "That is 7 of 25 pages. See who is waiting at the station" and **Order the book** (the paperback,
+    or Kindle from Dec 22; `utm_campaign=christmas_gift_preview_end`).
+  - Same image files and size as the homepage (Cloudinary `w_1000`, `w_640` for small plain screens). Only the pages
+    about to be seen are loaded.
+  - People who ask for reduced motion get the pages switching with no curl. Pages out of sight are hidden from screen
+    readers and the keyboard.
+  - GA4: `giftpop_preview` on the first turn, `giftpop_preview_end` on reaching the last page, `giftpop_click` with
+    `destination` `preview_end`.
+  - Not carried over from the homepage: the two-page spread and the closed cover that slides open (they need a wide
+    screen), and the row of thumbnails. If the homepage pages change, update `CFG.pages` here.
 - **The Reedsy review** quote (the one the homepage uses), Kathryn Bettendorf, Reedsy Discovery.
 - **Order today on Amazon** (red, the paperback, `amazon.com/dp/B0BLJG8VKL`), pinned to the bottom of the card on small
   screens so it is always in view.
