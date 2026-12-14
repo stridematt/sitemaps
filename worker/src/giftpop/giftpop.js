@@ -32,6 +32,7 @@
     // 45 seconds after tucking it away and half way down, or (computers) when the mouse leaves for the tabs
     againPageSeconds: 10, againSeconds: 45, againScroll: 0.5,
     afterOtherSeconds: 8,                          // something else was just open (the bell's card, an email gate): give them this long before ours
+    titleSeconds: 2.2,                             // how long the book rests on its title page before turning it by itself
     bellHoldSeconds: 30,                           // after the card is tucked away, the Christmas Live bell waits this long before opening its own card
     orderBy: '2026-12-22T00:00:00',                // until then: "order today, get it before Christmas"; after: Kindle first
     christmas: '2026-12-25T00:00:00',
@@ -258,8 +259,11 @@
       f.appendChild(front); bl.setAttribute('aria-hidden', 'true'); b.appendChild(bl);
       return l;
     }
-    var leaves = [], labels = ['Front cover'], state = 1, busy = false, touched = false;
-    leaves.push(leaf(fig(pic('9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png', 'The cover of Rally Takes the Train'))));
+    // the book opens on its title page (Rally's portrait under the hand-lettered title), as the homepage's does, and
+    // turns that first page by itself (Matt, Dec 13: "for the first page have it be like the homepage and make this the
+    // first. also make the first page auto turn")
+    var leaves = [], labels = ['Title page'], state = 0, busy = false, touched = false;
+    leaves.push(leaf(fig(pic('b740cd99-6841-44bd-b93f-b850393c1e6a%2FRally%2BTakes%2Bthe%2BTrain_TitlePage.png', 'Title page of Rally Takes the Train: a watercolor portrait of Rally the corgi under the hand-lettered title. Written by Kelsey Lizee Cecil, illustrated by Leslie Dunn.'))));
     CFG.pages.forEach(function (pg, i) {
       leaves.push(leaf(fig(pic(pg[0] + '%2FRally%2BTakes%2BThe%2BTrain%2BPage%2B' + (i + 1) + '.png', 'Page ' + (i + 1) + ': ' + pg[1]))));
       labels.push('Page ' + (i + 1) + ' of ' + CFG.pages.length);
@@ -365,7 +369,7 @@
       busy = true;
       curl(l, function (p) { return 0.15 * Math.sin(Math.PI * p) * (1 - 0.25 * p); }, 1500, function () { l.style.zIndex = z; busy = false; });
     }
-    function turn(dir) {
+    function turn(dir, auto) {
       if (busy) return;
       var next = state + dir;
       if (next < 0 || next > leaves.length - 1) return;
@@ -374,7 +378,7 @@
       cull(Math.min(state, next), Math.max(state, next));
       state = next;
       if (state > farthest) { farthest = state; track('page_turn', { method: state >= 8 ? 'last_page' : 'page_' + state, page_number: state, value: state, time_in_popup_ms: Date.now() - shownAt }); }
-      if (!turned) { turned = true; track('preview', { time_in_popup_ms: Date.now() - shownAt }); }
+      if (!turned && !auto) { turned = true; track('preview', { time_in_popup_ms: Date.now() - shownAt }); }
       if (state === leaves.length - 1 && !ended) { ended = true; track('preview_end', { time_in_popup_ms: Date.now() - shownAt }); }
       if (still) { render(); busy = false; return; }
       // set the final state underneath at once, then run the peel on top
@@ -394,7 +398,7 @@
       if (e.target.closest && e.target.closest('a')) return;
       var r = book.getBoundingClientRect();
       touched = true;
-      turn(state === 0 || e.clientX - r.left > r.width / 3 ? 1 : -1);
+      turn(state === 0 || e.clientX - r.left > r.width / 3 ? 1 : -1);   // nothing before the title page: a tap there goes forward
     });
     var sx = null, sy = null;
     book.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
@@ -405,7 +409,16 @@
       sx = sy = null;
     }, { passive: true });
     render();
-    invite = function () { setTimeout(peek, 1600); };
+    // once the book can be seen: a moment on the title page, then it turns to page 1 by itself, then lifts the corner
+    // of page 1 as an invitation (the homepage's sequence). Not if they have already touched it, and not without motion.
+    invite = function () {
+      if (still) return;
+      setTimeout(function () {
+        if (!open || touched || state !== 0) return;
+        turn(1, true);
+        setTimeout(function () { if (state === 1) peek(); }, 4200);
+      }, CFG.titleSeconds * 1000);
+    };
     if (!small) invite();
     var rvs = root.querySelector('.rgp-rvs'), rd = root.querySelectorAll('.rgp-rd i'), seen = false;
     if (rvs) rvs.addEventListener('scroll', function () {
