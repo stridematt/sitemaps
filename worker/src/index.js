@@ -11758,14 +11758,31 @@ __name(guardMerge, "guardMerge");
 var guideBase = (to) => to.replace(/\/this-weekend$/, "");
 function guardKnown(to) { const v = GUARD_LIVE.get(guideBase(to)); return !!(v && v.ok); }
 __name(guardKnown, "guardKnown");
+/* Dec 14 2026 (Matt: requests taking 20 to 35 seconds, the home page, the hub, church pages and even 70 ms page files):
+   the sweep below asked Squarespace about all 220 guides one after another, about 0.3 s each, every 5 minutes in every
+   copy of the Worker, inside whichever visitor's request came next. That is about 65 s of waiting, so it ran into the
+   30 s limit for work after the response ("waitUntil() tasks did not complete ... cancelled") every time, took that
+   request's own saves (page refreshes, cache writes) down with it, and started over 5 minutes later. Every one of the
+   220 guides answered 200 that night. Now:
+   - a guide that answered 200 is believed for GUARD_OK_MS (1 hour); one that did not is asked again after GUARD_MS
+     (5 minutes, as before), so a guide that goes live is still picked up within 5 minutes
+   - the sweep asks GUARD_PAR (6) guides at a time, each check gives up after GUARD_FETCH_MS (the last answer stands),
+     and no new check starts after GUARD_SWEEP_MS, so the sweep always ends well inside the 30 s
+   - the answers are kept in this data center's cache (GUARD_SNAP_KEY), so a new copy of the Worker (every deploy) starts
+     from them instead of asking about every guide again */
+var GUARD_OK_MS = 60 * 60 * 1000, GUARD_PAR = 6, GUARD_FETCH_MS = 5000, GUARD_SWEEP_MS = 20000;
+var GUARD_SNAP_KEY = "https://rtt-guard.internal/live?v=1";
+function guardFresh(v, now) { return !!v && now - v.at < (v.ok ? GUARD_OK_MS : GUARD_MS); }
+__name(guardFresh, "guardFresh");
 async function guideLive(to, now = Date.now(), fetcher = fetch) {
   const g = guideBase(to), v = GUARD_LIVE.get(g);
-  if (v && now - v.at < GUARD_MS) return v.ok;
+  if (guardFresh(v, now)) return v.ok;
   // Dec 9 2026: the Massachusetts guides were public but the check kept failing (the Worker's own-zone subrequest, sent
   // with no user-agent, never answered 200), so the town pages answered 410. It now asks the Squarespace site domain
   // first, with our own user-agent, and falls back to the www address.
   let ok = false, err = 0;
   const init = { headers: { "user-agent": GUARD_UA, accept: "application/json" }, cf: { cacheTtl: 60, cacheEverything: true } };
+  if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(GUARD_FETCH_MS);
   // Dec 13 2026: only the status is read; the page itself (about 1 MB of JSON per guide, 220 guides every 5 minutes in
   // every copy of the Worker, 0.6 s of CPU in a cold state guide build) is left unread and dropped
   for (const o of GUARD_ORIGINS) { try { const r = await fetcher(o + g + "?format=json", init); try { if (r.body && r.body.cancel) r.body.cancel().catch(() => { }); } catch (e) { } if (r.status === 200) { ok = true; break; } } catch (e) { err++; } }
@@ -11783,9 +11800,29 @@ async function guardedRedirect(path, now, fetcher) {
 }
 __name(guardedRedirect, "guardedRedirect");
 var guardSweep = 0;
-async function refreshGuards(now = Date.now(), fetcher = fetch) {
+var guardSnapRead = false;
+async function refreshGuards(now = Date.now(), fetcher = fetch, opt = {}) {
   guardSweep = now;
-  for (const g of new Set(Object.values(RTT_GUARDED).map(guideBase))) await guideLive(g, now, fetcher);
+  const cache = opt.cache !== undefined ? opt.cache : (typeof caches !== "undefined" ? caches.default : null);
+  const clock = opt.clock || Date.now, t0 = clock();
+  // a new copy of the Worker: start from this data center's last answers
+  if (cache && (!guardSnapRead || !GUARD_LIVE.size)) {
+    guardSnapRead = true;
+    try { const r = await cache.match(GUARD_SNAP_KEY); const j = r ? await r.json() : null;
+      if (j && typeof j === "object") for (const [g, v] of Object.entries(j)) { const o = GUARD_LIVE.get(g); if (v && typeof v.at === "number" && (!o || v.at > o.at)) GUARD_LIVE.set(g, { ok: !!v.ok, at: v.at }); }
+    } catch (e) { }
+  }
+  const todo = [...new Set(Object.values(RTT_GUARDED).map(guideBase))].filter((g) => !guardFresh(GUARD_LIVE.get(g), now));
+  if (!todo.length) return 0;
+  let i = 0, n = 0;
+  const lane = async () => { while (i < todo.length && clock() - t0 < GUARD_SWEEP_MS) { const g = todo[i++]; n++; try { await guideLive(g, now, fetcher); } catch (e) { } } };
+  await Promise.all(Array.from({ length: Math.min(GUARD_PAR, todo.length) }, lane));
+  if (cache) {
+    const snap = {}; for (const [g, v] of GUARD_LIVE) snap[g] = v;
+    try { await cache.put(GUARD_SNAP_KEY, new Response(JSON.stringify(snap), { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } })); } catch (e) { }
+  }
+  console.log("guard sweep", n, "of", todo.length, "in", clock() - t0, "ms");
+  return n;
 }
 __name(refreshGuards, "refreshGuards");
 /* Dec 13 2026 (state guides took 12 s to build): this looked for each of the 3,718 guarded town paths in the whole page

@@ -192,6 +192,14 @@ The repo is laid out so agents on different cities or features touch different l
   256 MB to build, Dublin 400 MB; now 96 and 128 in Node, which counts more than the Worker). Collect the pieces and
   `join` once (`cutCards`). Builds also go through `healSlot` (2 at a time per copy of the Worker) and `HEAL_RUN` (the
   same page asked for twice is built once). To find the next one: `docs/memory-profiling.md`.
+- **Work after the response has 30 seconds, and it shares that limit with the request's other background work.** The
+  guide liveness sweep (`refreshGuards`) asked Squarespace about all 220 guarded guides one after another (about 0.3 s
+  each) every 5 minutes in every copy of the Worker, inside whichever request came next: the home page, the hub, event
+  and church pages, even 70 ms page files showed 20 to 36 s of wall time and "waitUntil() tasks did not complete"
+  (Dec 14 2026), and the cut also cancelled that request's page refresh and cache saves. Now 6 at a time, 5 s per
+  check, no new check after 20 s, a live guide believed for an hour, and the answers kept in the data center's cache
+  (`test/guardsweep.test.mjs`). In Workers Logs, wall time far above CPU time with that message means background work,
+  not the visitor's wait. Anything new in `ctx.waitUntil`: bounded, parallel where it can be, and with a deadline.
 - A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,
