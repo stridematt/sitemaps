@@ -515,12 +515,17 @@
    {
     "company": "conwayscenic",
     "item": "342350",
-    "title": ""
+    "title": "Santa's Holiday Special - Coach Seating"
    },
    {
-    "company": "gsscenic",
-    "item": "672306",
-    "title": ""
+    "company": "conwayscenic",
+    "item": "342357",
+    "title": "Santa's Holiday Special - Comfort Class"
+   },
+   {
+    "company": "conwayscenic",
+    "item": "342358",
+    "title": "Santa's Holiday Special - Observation Dome"
    }
   ]
  },

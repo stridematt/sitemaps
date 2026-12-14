@@ -36572,9 +36572,9 @@
    "price_low": 21,
    "price_high": 53,
    "free": false,
-   "tickets": "On sale now; on December 9, 2026 every remaining train (December 10 to 23) still had seats in coach, with Comfort Class and the Observation Dome down to a few seats on some trains",
+   "tickets": "On sale: on December 14 coach had seats on every train from December 17 to 23; Comfort Class was full at 1:30 pm on December 19, and the Observation Dome was full all day December 19 and on the 9:30 and 11:30 trains December 20, with 1 dome seat left at 1:30 pm (checked December 14, 2026)",
    "sold_out": false,
-   "few_left": true,
+   "few_left": false,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
@@ -36589,7 +36589,7 @@
    "museum": "/museums/conway-scenic-railroad-north-conway-new-hampshire",
    "lat": 44.03572,
    "lng": -71.11723,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nh-conway-day-v2-1-1280.jpg",
    "museum_address": {
     "name": "Conway Scenic Railroad",
     "streetAddress": "38 Norcross Circle",
@@ -36686,13 +36686,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-   "sched_checked": "2026-12-03",
+   "sched_checked": "2026-12-14",
    "departures": 26,
    "status_note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
    "status_source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "Santa's Holiday Special is the Conway Scenic Railroad's daytime holiday train from North Conway Station, 38 Norcross Circle: 60 to 80 minutes down the Conway Branch in decorated heritage cars, with Santa and his elves making guest appearances on board. Trains leave at 9:30 am, 11:30 am and 1:30 pm. When this page was checked, coach seats were still bookable on December 5, 6, 10, 12, 13, 17, 19, 20, 22 and 23.",
+    "lede": "Santa's Holiday Special is the Conway Scenic Railroad's daytime holiday train from North Conway Station, 38 Norcross Circle: 60 to 80 minutes down the Conway Branch in decorated heritage cars, with Santa and his elves making guest appearances on board. Five days are left: Thursday December 17 (11:30 am and 1:30 pm), Saturday December 19 and Sunday December 20 (9:30 am, 11:30 am and 1:30 pm), and Tuesday December 22 and Wednesday December 23 (11:30 am and 1:30 pm). When we checked the booking calendar on December 14, coach had seats on every one of those trains.",
     "sections": [
      {
       "h": "Prices",
@@ -36710,7 +36710,7 @@
      {
       "h": "Morning, midday or afternoon",
       "p": [
-       "The 9:30 am train is back by about 10:50 at the latest, early enough for a morning outing with a baby. The 11:30 am train runs over lunch, so eat first or plan a late lunch in the village afterward. The 1:30 pm train returns by mid afternoon and is the one to pick if you are driving in from farther away that morning. Since the trip runs 60 to 80 minutes, allow the longer end when you plan what comes next."
+       "The 9:30 am train runs only on the weekend, December 19 and 20, and is back by about 10:50 at the latest, early enough for a morning outing with a baby. On December 17, 22 and 23 the first train is 11:30 am, which runs over lunch, so we would eat first or plan a late lunch in the village afterward. The 1:30 pm train returns by mid afternoon and is the one we would pick if driving in from farther away that morning. Since the trip runs 60 to 80 minutes, allow the longer end when you plan what comes next."
       ]
      },
      {
@@ -36735,7 +36735,8 @@
       "h": "The cars and the classes",
       "p": [
        "Coach seats are in restored early to mid-century cars that are heated and have windows that open, and they are the value choice. Comfort Class gives more room. The Observation Dome puts you upstairs with the widest view of the Conway Branch and the mountains. Toddlers 3 and under ride free only in coach; in Comfort they pay $16 and in the dome $34.",
-       "The historic cars are not fully accessible, but the railroad has a mobile lift to help passengers board, so mention it when you book."
+       "The historic cars are not fully accessible, but the railroad has a mobile lift to help passengers board, so mention it when you book.",
+       "Comfort Class and the dome sell out first. On December 14 the dome was full all day on Saturday December 19 and on the 9:30 and 11:30 am trains on Sunday December 20, with one dome seat left at 1:30 pm, and Comfort Class was full at 1:30 pm on December 19. If the class you want is gone, coach still had seats on every train."
       ]
      },
      {
@@ -36754,7 +36755,7 @@
     "qa": [
      [
       "When does Santa's Holiday Special run in 2026?",
-      "At 9:30 am, 11:30 am and 1:30 pm on its operating days; coach seats were bookable on December 5, 6, 10, 12, 13, 17, 19, 20, 22 and 23 when this page was checked."
+      "The last five days are December 17, 19, 20, 22 and 23. Weekend days have trains at 9:30 am, 11:30 am and 1:30 pm; the weekday dates have 11:30 am and 1:30 pm. Coach had seats on every one of those trains on December 14."
      ],
      [
       "How much is the Conway Scenic Santa train?",
@@ -36791,20 +36792,96 @@
      [
       "Do toddlers pay on Santa's Holiday Special?",
       "Not in coach, where children 3 and under ride free. They pay $16 in Comfort Class and $34 in the Observation Dome."
+     ],
+     [
+      "Is the Observation Dome sold out on Santa's Holiday Special?",
+      "On December 14 the dome was full all day December 19 and on the morning trains December 20, with one seat left at 1:30 pm that day. It still had seats on December 17, 22 and 23."
      ]
     ],
-    "teaser": "A 60 to 80 minute daytime holiday train from North Conway with Santa on board, $21 for kids, free under 4. December dates still open.",
+    "teaser": "A 60 to 80 minute daytime holiday train from North Conway with Santa on board, $21 for kids in coach, free under 4. Coach seats on every train December 17 to 23.",
     "sources": [
      "https://www.conwayscenic.com/excursions/santas-holiday-express/",
      "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
      "https://www.conwayscenic.com/cancellation-policy-notch-train/",
      "https://www.journeytothenorthpole.org/ticketlevels",
      "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/?flow=1489290&full-items=yes",
-     "https://www.conwayscenic.com/"
+     "https://www.conwayscenic.com/",
+     "https://fareharbor.com/embeds/book/conwayscenic/items/342357/calendar/2026/12/?flow=916662&full-items=yes",
+     "https://fareharbor.com/embeds/book/conwayscenic/items/342358/calendar/2026/12/?flow=916662&full-items=yes"
     ],
-    "checked": "2026-12-03",
+    "checked": "2026-12-14",
     "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-    "lightframe": true
+    "lightframe": true,
+    "media": {
+     "credit": "Conway Scenic Railroad",
+     "credit_url": "https://www.conwayscenic.com/",
+     "social": "nh-conway-day-v2-social",
+     "photos": [
+      {
+       "file": "nh-conway-day-v2-1",
+       "w": 1920,
+       "h": 1616,
+       "alt": "Santa in a red suit walking down the aisle of a coach hung with colorful garland",
+       "cap": "Santa makes his way through a decorated car on Santa's Holiday Special."
+      },
+      {
+       "file": "nh-conway-day-v2-2",
+       "w": 1800,
+       "h": 1140,
+       "alt": "Yellow and green Conway Scenic locomotive 252 pulling coaches through snow with a white mountain behind",
+       "cap": "Locomotive 252 and the heritage cars on a snowy day, with the mountains behind."
+      },
+      {
+       "file": "nh-conway-day-v2-3",
+       "w": 2560,
+       "h": 1708,
+       "alt": "Inside a wood paneled vintage coach with rows of teal seats and globe lights along the ceiling",
+       "cap": "One of the restored coaches, the railroad's value class."
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa's Holiday Special trip from North Conway Station, from the railroad's page and booking calendar.",
+     "source": "https://www.conwayscenic.com/excursions/santas-holiday-express/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Book a class and a time",
+       "p": "Pick coach, Comfort Class or the Observation Dome and a 9:30 am, 11:30 am or 1:30 pm train on the booking calendar; weekday dates have only the 11:30 and 1:30 trains. Toddlers 3 and under ride free in coach. You can cancel up to 72 hours ahead for a rebooking credit good for a year."
+      },
+      {
+       "when": "45 minutes before",
+       "h": "Arrive early at North Conway Station",
+       "p": "The railroad asks passengers to arrive at least 45 minutes before departure. Pick up tickets bought online at the station, 38 Norcross Circle, and check the railroad's website the day before for boarding times."
+      },
+      {
+       "when": "Boarding",
+       "h": "Drinks yes, outside food no",
+       "p": "You can bring your own drinks, but outside food is not allowed on board. The historic cars are not fully accessible; a mobile lift helps passengers board, so mention it when you book."
+      },
+      {
+       "when": "60 to 80 minutes on board",
+       "h": "Down the Conway Branch with Santa",
+       "p": "The train runs down the Conway Branch in heritage cars decorated for the holidays, and Santa and his elves make guest appearances on board. Coach cars are heated with windows that open; the dome seats sit upstairs in a 1950s dome car."
+      },
+      {
+       "when": "Back at the station",
+       "h": "You finish where you started",
+       "p": "The train returns to North Conway Station, so there is no transfer and your car is where you left it."
+      }
+     ]
+    },
+    "share_pitch": "A 60 to 80 minute daytime holiday train from North Conway Station down the Conway Branch in decorated heritage cars, with Santa and his elves coming through. Coach is $27 for adults and $21 for children, free for 3 and under.",
+    "seo": {
+     "why": "No Search Console query data checked for this ride (Dec 14 2026). Titles lead with the generic search, North Conway Santa train, then the railroad's own name for the ride and the coach child price.",
+     "titles": [
+      "North Conway Santa Train {year}: Santa's Holiday Special",
+      "Santa's Holiday Special {year}: North Conway NH {from}",
+      "North Conway NH Santa Train {year}: {from}"
+     ],
+     "lead": "A 60 to 80 minute daytime Santa train from North Conway Station down the Conway Branch in New Hampshire."
+    }
    },
    "notes": [],
    "near_city": [
@@ -36812,7 +36889,8 @@
     "Conway",
     0,
     3
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
