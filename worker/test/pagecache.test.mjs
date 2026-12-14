@@ -26,8 +26,18 @@ t('tracking parameters are dropped, so ad and email clicks share the page', () =
   const r = sharedPageRequest(req(U + '?utm_source=x&gclid=y&fbclid=z'), P);
   assert.ok(r && !new URL(r.req.url).search);
 });
-t('other pages and other methods are not shared', () => {
-  assert.equal(sharedPageRequest(req('https://www.rallytakesthetrain.com/christmas-events/brooklyn-ny'), '/christmas-events/brooklyn-ny'), null);
+t('every other page is shared too (Dec 13 2026), marked wide so it keeps no KV copy', () => {
+  const S = 'https://www.rallytakesthetrain.com';
+  for (const p of ['/', '/our-story', '/christmas-events/brooklyn-ny', '/christmas-train-rides', '/christmas-train-rides/california', '/whistle-stop']) {
+    const r = sharedPageRequest(req(S + p, 'crumb=abc'), p); assert.ok(r, p); assert.equal(r.wide, true, p); assert.equal(r.req.headers.get('cookie'), null);
+  }
+  assert.equal(sharedPageRequest(req(U), P).wide, false, 'flagship guides keep the KV copy');
+});
+t('files, Squarespace machinery, the Worker\'s own addresses and other methods are never shared', () => {
+  const S = 'https://www.rallytakesthetrain.com';
+  for (const p of ['/sitemap.xml', '/llms.txt', '/robots.txt', '/favicon.ico', '/cart', '/checkout', '/account/orders', '/api/census', '/s/file.pdf', '/config', '/commerce/x', '/search', '/rtt/s/abc.js', '/__rtt/book/x', '/christmas-events/__rtt-drafts', '/__anything'])
+    assert.equal(sharedPageRequest(req(S + p), p), null, p);
   assert.equal(sharedPageRequest(new Request(U, { method: 'POST', body: 'x' }), P), null);
+  assert.equal(sharedPageRequest(new Request(S + '/', { method: 'HEAD' }), '/'), null);
 });
 console.log(n, 'passed');

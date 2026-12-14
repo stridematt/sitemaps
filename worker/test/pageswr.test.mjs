@@ -1,7 +1,7 @@
 // The shared finished page, served stale-while-revalidate (sharedPage), the flagship prefetch rules and the page-file
 // edge cache. Run: node test/pageswr.test.mjs
 import assert from 'node:assert/strict';
-import { sharedPage, pageKeys, sharedPageRequest, flagshipPrefetch, edgeAsset, EXT_PAGES } from '../src/index.js';
+import { sharedPage, pageKeys, sharedPageRequest, flagshipPrefetch, sitePrefetch, edgeAsset, EXT_PAGES } from '../src/index.js';
 
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
@@ -127,11 +127,38 @@ await t('works without KV (this data center only)', async () => {
   assert.equal(r2.headers.get('x-rtt-page'), 'hit');
 });
 
-await t('the hub is shared like the flagship guides; other pages are not', async () => {
+await t('the hub is shared like the flagship guides; every other page is shared without a KV copy', async () => {
   const U = 'https://www.rallytakesthetrain.com';
   assert.ok(sharedPageRequest(new Request(U + '/christmas-events-for-kids', { headers: { cookie: 'SiteUserInfo=1' } }), '/christmas-events-for-kids'));
-  assert.equal(sharedPageRequest(new Request(U + '/christmas-events/brooklyn-ny'), '/christmas-events/brooklyn-ny'), null);
+  assert.equal(sharedPageRequest(new Request(U + '/christmas-events/brooklyn-ny'), '/christmas-events/brooklyn-ny').wide, true);
   assert.equal(sharedPageRequest(new Request(U + '/christmas-events-for-kids', { headers: { cookie: 'SQ_LANGUAGE_SESSION=fr' } }), '/christmas-events-for-kids'), null);
+});
+
+await t('a wide page (Dec 13 2026) is shared from this data center only: no KV read, no KV write', async () => {
+  const cache = memCache(), ctx = ctxOf(), b = builder(), now = Date.now();
+  let reads = 0, writes = 0; const kv = { getWithMetadata: async () => { reads++; return { value: null, metadata: null }; }, put: async () => { writes++; } };
+  const wfr = { path: '/our-story', wide: true, req: new Request('https://www.rallytakesthetrain.com/our-story') };
+  const r1 = await sharedPage(wfr, b.f, ctx, { RTT_ASSETS: kv }, opt(cache, now)); assert.equal(r1.headers.get('x-rtt-page'), 'miss'); await r1.text(); await ctx.done();
+  const r2 = await sharedPage(wfr, b.f, ctx, { RTT_ASSETS: kv }, opt(cache, now + 60e3)); assert.equal(r2.headers.get('x-rtt-page'), 'hit'); await r2.text();
+  const r3 = await sharedPage(wfr, b.f, ctx, { RTT_ASSETS: kv }, opt(cache, now + FRESH + 60e3)); assert.equal(r3.headers.get('x-rtt-page'), 'stale'); await r3.text(); await ctx.done();
+  assert.equal(reads, 0); assert.equal(writes, 0); assert.equal(b.calls, 2);
+});
+
+await t('site-wide prefetch rules: added once, prefetch only, same-site pages only', async () => {
+  const h = '<html><head><title>x</title></head><body></body></html>';
+  const o = sitePrefetch(h);
+  assert.equal(sitePrefetch(o), o, 'added once');
+  const m = o.match(/<script type="speculationrules" id="rtt-prefetch-all">([\s\S]*?)<\/script>/);
+  assert.ok(m && o.indexOf(m[0]) < o.indexOf('</head>'));
+  const J = JSON.parse(m[1]);
+  assert.deepEqual(Object.keys(J), ['prefetch'], 'no prerender');
+  assert.equal(J.prefetch[0].eagerness, 'moderate');
+  const conds = J.prefetch[0].where.and, pats = conds.filter((c) => c.not && c.not.href_matches).map((c) => c.not.href_matches);
+  const re = (pat) => new RegExp('^' + pat.split('*').map((x) => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
+  const blocked = (p) => pats.some((x) => re(x).test(p));
+  for (const p of ['/', '/our-story', '/christmas-events/denver-co', '/christmas-train-rides/california']) assert.ok(!blocked(p), p);
+  for (const p of ['/cart', '/checkout', '/__rtt/book/amazon', '/rtt/s/a.js', '/s/x.pdf', '/christmas-train-rides/go/x', '/sitemap.xml']) assert.ok(blocked(p), p);
+  assert.match(conds.at(-1).not.selector_matches, /href\*='\?'/);
 });
 
 await t('prefetch rules: added once, prefetch only, and they match every flagship guide', async () => {

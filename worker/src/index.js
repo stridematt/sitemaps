@@ -1695,14 +1695,30 @@ async function warmWeekend(env, ctx) {
 }
 __name(wkSharedPath, "wkSharedPath"); __name(warmWeekend, "warmWeekend");
 export { wkSharedPath };
+/* Dec 13 2026 (Matt: "the page is slow to load when you go to it, also slow to load when clicking between pages").
+   Measured from Los Angeles: Squarespace answered in 0.3 to 0.9 s, the Worker's finished page in 1.2 to 3.5 s
+   (/ 2.4 s, /our-story 1.2 s, /christmas-train-rides 2.4 s, /whistle-stop 3.5 s), while the hub, already shared,
+   answered in 0.08 s. Only the flagship guides, the hub and the this-weekend pages used the shared finished page; every
+   other page paid for a full build on every visit. Now every page is shared the same way (built signed-out, same page
+   for every visitor and for Google, nothing per visitor in the HTML: the near-me answers are separate JSON files).
+   The wider set keeps only this data center's copy (no KV copy: tens of thousands of pages would mean a KV write per
+   page every few minutes). Never shared: files, Squarespace's machinery, the Worker's own /rtt and /__rtt addresses. */
+var SHARE_ALL = true;
+var SHARED_NEVER = /^\/(?:rtt|__rtt|s|api|static|universal|assets|config|commerce|checkout|cart|account|login|logout|search)(?:\/|$)|^\/__|\/__rtt/i;
+function sharedEverywhere(path) {
+  return SHARE_ALL && typeof path === "string" && path.charAt(0) === "/" && !/\.[a-z0-9]{1,5}$/i.test(path) && !SHARED_NEVER.test(path);
+}
+__name(sharedEverywhere, "sharedEverywhere");
 function sharedPageRequest(request, path) {
-  if (request.method !== "GET" || !(EXT_PAGES.has(path) || SHARED_MORE.has(path) || wkSharedPath(path))) return null;
+  if (request.method !== "GET") return null;
+  const wide = !(EXT_PAGES.has(path) || SHARED_MORE.has(path) || wkSharedPath(path));
+  if (wide && !sharedEverywhere(path)) return null;
   if (request.headers.has("authorization") || SHARED_SKIP_COOKIES.test(request.headers.get("cookie") || "")) return null;
   const url = new URL(request.url);
   for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k)) url.searchParams.delete(k); }
   if (url.search) return null;
   const headers = new Headers(request.headers); headers.delete("cookie");
-  return { path, req: new Request(url.toString(), { method: "GET", headers, redirect: request.redirect }) };
+  return { path, wide, req: new Request(url.toString(), { method: "GET", headers, redirect: request.redirect }) };
 }
 __name(sharedPageRequest, "sharedPageRequest");
 /* Dec 3 2026: the shared finished page, served stale-while-revalidate from two layers.
@@ -1733,7 +1749,7 @@ function pageHeaders(h) {
 }
 __name(pageHeaders, "pageHeaders");
 async function sharedPage(fr, build, ctx, env, opt = {}) {
-  const now = opt.now || Date.now(), cache = opt.cache || caches.default, kv = env && env.RTT_ASSETS;
+  const now = opt.now || Date.now(), cache = opt.cache || caches.default, kv = fr.wide ? null : env && env.RTT_ASSETS;
   const K = pageKeys(fr.path, opt.day || refToday(now), opt.build || BUILD);
   const builtOf = (r) => +(r && r.headers.get("x-rtt-built")) || 0;
   const serve = (body, headers, state, built) => {
@@ -1803,6 +1819,24 @@ function flagshipPrefetch(html) {
   return h < 0 ? html : html.slice(0, h) + FLAGSHIP_PREFETCH + html.slice(h);
 }
 __name(flagshipPrefetch, "flagshipPrefetch");
+/* Dec 13 2026 (Matt: slow "when clicking between pages"): every page fetches any page of this site the moment a reader
+   shows they are about to open it (pointer on the link for a moment, or a finger on it), the same as the flagship rule
+   above. Prefetch only, never prerender, so no ads, analytics or click counts run for a page that is never opened.
+   Never: links with a query (they skip the shared page), files, Squarespace's cart, checkout, account and API, the
+   Worker's /rtt and /__rtt addresses (the book click counter lives there), the train booking links, new-tab links and
+   nofollow links. */
+var SITE_PREFETCH = `<script type="speculationrules" id="rtt-prefetch-all">${JSON.stringify({ prefetch: [{ where: { and: [
+  { href_matches: "/*" },
+  { not: { href_matches: "/*.*" } },
+  ...["/rtt/*", "/__*", "/*/__rtt*", "/s/*", "/api/*", "/static/*", "/universal/*", "/config*", "/commerce/*", "/checkout*", "/cart*", "/account*", "/login*", "/logout*", "/search*", "/christmas-train-rides/go/*", "/christmas-train-rides/photos/*"].map((p) => ({ not: { href_matches: p } })),
+  { not: { selector_matches: "a[href*='?'], [rel~=nofollow], [target=_blank], [download]" } }
+] }, eagerness: "moderate" }] })}</script>`;
+function sitePrefetch(html) {
+  if (!html || html.includes('id="rtt-prefetch-all"')) return html;
+  const h = html.search(/<\/head>/i);
+  return h < 0 ? html : html.slice(0, h) + SITE_PREFETCH + html.slice(h);
+}
+__name(sitePrefetch, "sitePrefetch");
 /* Dec 2 2026: from Dec 2 on, Squarespace sometimes holds a request open past Cloudflare's 100-second limit, and the
    visitor (Googlebot included: 106 of its 8,506 requests that day) gets a 524 after waiting 100 s. The hangs are rare
    (about 1 in 3,000 requests, any path, favicon.ico and robots.txt too) and a second request goes through, so a GET or
@@ -2375,7 +2409,7 @@ async function edgeAsset(du, method, env, ctx, cache = caches.default) {
   return res;
 }
 __name(edgeAsset, "edgeAsset");
-export { sharedPage, pageKeys, pageHeaders, flagshipPrefetch, edgeAsset };
+export { sharedPage, pageKeys, pageHeaders, flagshipPrefetch, sitePrefetch, edgeAsset };
 function normPath(p) {
   return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
 }
@@ -13287,6 +13321,15 @@ var index_default = {
         const j = await nearAllJson(request, env, ctx, { getServices });
         return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });
       }
+      // Dec 13 2026: the Christmas train pages are shared finished pages too (sharedPage). A train address trainsRoute
+      // does not build falls back to the ordinary page, built the same way it is below.
+      { const tp = normPath(du.pathname), tfr = /^\/christmas-train-rides\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(tp) && !/^\/christmas-train-rides\/(?:go|adpop|photos)(?:\/|$)/.test(tp) ? sharedPageRequest(request, tp) : null;
+        if (tfr) return await sharedPage(tfr, async () => {
+          const r = await trainsRoute(tfr.req, ctx, env, mdTrainDeps());
+          if (r) return discover(tfr.req, await trainDiet(tfr.req, r));
+          try { await loadWkImgs(env); } catch (e) { }
+          return discover(tfr.req, await goLive(tfr.req, await slimLive(tfr.req, await trainsLayer(tfr.req, await handle(tfr.req, ctx, env), ctx, env)), ctx));
+        }, ctx, env); }
       { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, await trainDiet(request, trR)); }
       // the hub search's U.S. place list (geoShard, src/hubsearch.js)
       if (du.pathname.startsWith("/rtt/geo/") && (request.method === "GET" || request.method === "HEAD")) return await geoShard(du.pathname, request.method, ctx);
@@ -13382,6 +13425,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           try { out = siteDiet(out, new URL(req.url).pathname); } catch (e) {}
           // the hub and the flagship guides: fetch a flagship guide as soon as a reader is about to open it
           { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }
+          // Dec 13 2026: every page: fetch any page of the site as soon as a reader is about to open it (sitePrefetch)
+          try { out = sitePrefetch(out); } catch (e) {}
           if (/^\/christmas-events\//.test(new URL(req.url).pathname) || MOVES.from.has(normPath(new URL(req.url).pathname))) { try { out = mdPerf(out); } catch (e) {} }
           // Dec 4 2026: city and event pages open Christmas Live on their own city ("Watch Christmas happen live in Encinitas")
           let vbPlace = null;   // Dec 8 2026: the event's place, kept for the Viator banner below
