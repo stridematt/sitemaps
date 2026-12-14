@@ -234,3 +234,16 @@ expandable if they are interested so it is less intrusive. optimize for tablet t
 - This also answers the open question in the QA section above: on phones the first showing no longer covers the page.
 - Checked at 1440x900, 1280x720, 1024x768, 768x1024, 390x844, 320x568 and 844x390: the order button is in view on every
   one without scrolling, and axe-core finds no violations in the small sheet, the opened card or the corner tab.
+
+## Wording, Dec 13 2026 late
+
+Matt: "instead of 12 days to christmas. 12 days until christmas. also add more urgency so that it says order now so that
+it arrives before christmas." Where earlier sections of this page quote the older words, these are the current ones:
+- countdown bar: "12 days until Christmas. **Order now so it arrives before Christmas**"
+- headline: "Order Rally Takes the Train **now so it arrives before Christmas**" (second showing: "Still thinking of
+  someone? Order Rally Takes the Train now so it arrives before Christmas")
+- order button: "**Order now on Amazon**. So it arrives before Christmas"; on the phone's small sheet: "**Order now**"
+- corner tab: "Gift the book. **12 days until Christmas**" (was "12 days to Christmas"; the type is a touch smaller on
+  320 pixel phones so it still fits beside the bell)
+- unchanged: from Dec 22 (`orderBy`) none of the delivery wording shows, and "Amazon shows your delivery date at
+  checkout" stays under the buttons.

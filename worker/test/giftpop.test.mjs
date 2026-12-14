@@ -71,13 +71,13 @@ function browser(path, opt = {}) {
   assert.ok(root.classList.contains("sm") && !root.querySelector('[role="dialog"]') && root.querySelector('.rgp-c[role="region"]').getAttribute("aria-label"), "the small sheet is not a dialog");
   assert.ok(!b.d.getElementById("page").inert && b.d.documentElement.style.overflow !== "hidden", "nothing is locked behind the small sheet");
   assert.match(root.querySelector(".rgp-mh").textContent, /^Gift Rally Takes the Train this Christmas$/);
-  const mgo = root.querySelector('.rgp-mini a[data-rgp-go="paperback"]'); assert.ok(mgo.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && mgo.href.includes(TAG) && /Order on Amazon/.test(mgo.textContent), "order straight from the small sheet");
+  const mgo = root.querySelector('.rgp-mini a[data-rgp-go="paperback"]'); assert.ok(mgo.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && mgo.href.includes(TAG) && /Order now/.test(mgo.textContent), "order straight from the small sheet");
   assert.equal(b.ev("view")[0].popup_state, "small");
   root.querySelector(".rgp-ex").click(); await wait(150);
   assert.ok(!root.classList.contains("sm") && b.ev("expand").length === 1, "Look inside opens the whole card");
   const card = root.querySelector('[role="dialog"]'); assert.equal(card.getAttribute("aria-modal"), "true"); assert.equal(card.getAttribute("aria-labelledby"), "rgp-h");
-  assert.match(root.querySelector(".rgp-h").textContent, /^Order Rally Takes the Train today, get it before Christmas$/);
-  assert.match(root.querySelector(".rgp-u").textContent, /^12 days until Christmas\s*Order today, get it before Christmas$/, "the urgency bar");
+  assert.match(root.querySelector(".rgp-h").textContent, /^Order Rally Takes the Train now so it arrives before Christmas$/);
+  assert.match(root.querySelector(".rgp-u").textContent, /^12 days until Christmas\s*Order now so it arrives before Christmas$/, "the urgency bar");
   assert.equal(root.querySelectorAll(".rgp-who li").length, 6, "who it is for");
   const rv = [...root.querySelectorAll(".rgp-rv")];
   assert.equal(rv.length, 2, "two reviews");
@@ -127,7 +127,7 @@ function browser(path, opt = {}) {
   root.querySelector(".rgp-x").click(); await wait(110);
   assert.ok(!b.card() && !b.d.getElementById("page").inert && b.d.documentElement.style.overflow !== "hidden", "the page is theirs again");
   const tab = b.tab(); assert.ok(tab, "the corner tab is there");
-  assert.match(tab.textContent, /Gift the book\s*12 days to Christmas/);
+  assert.match(tab.textContent, /Gift the book\s*12 days until Christmas/);
   assert.ok(!b.w.localStorage.getItem("rgp-snooze") && b.w.sessionStorage.getItem("rgp-tab") === "1", "no snooze for closing the card");
   assert.equal(b.ev("minimize")[0].method, "close");
   assert.equal(b.ev("preview_done").length, 0, "never turned a page: no reading summary");
@@ -140,7 +140,7 @@ function browser(path, opt = {}) {
   await b.go(30); assert.ok(!b.card(), "not yet");
   await b.go(20);
   assert.ok(b.card(), "the second showing");
-  assert.match(b.card().querySelector(".rgp-h").textContent, /^Still thinking of someone\? Order Rally Takes the Train today/);
+  assert.match(b.card().querySelector(".rgp-h").textContent, /^Still thinking of someone\? Order Rally Takes the Train now so it arrives before Christmas/);
   assert.equal(b.ev("view").filter((v) => v.popup_trigger === "again").length, 1);
   b.card().querySelector(".rgp-no").click(); await wait(110);
   await b.go(300); assert.ok(!b.card() && b.tab(), "never a third time by itself; the tab stays");
@@ -194,7 +194,7 @@ function browser(path, opt = {}) {
   await quiet("/treni-di-natale", {}, "Italian train pages");
   // every other language gets it, in English
   { const de = browser("/weihnachtsmaerkte-deutschland", { html: '<html lang="en-US"><head></head><body><div id="page"><div lang="de">x</div></div></body></html>' }); await de.go(11);
-    assert.ok(de.card() && de.d.getElementById("rgp").getAttribute("lang") === "en" && /Order Rally Takes the Train today/.test(de.card().textContent), "German page: the card, in English, marked lang=en");
+    assert.ok(de.card() && de.d.getElementById("rgp").getAttribute("lang") === "en" && /Order Rally Takes the Train now/.test(de.card().textContent), "German page: the card, in English, marked lang=en");
     const fr = browser("/x?lang=fr", {}); await fr.go(11); assert.ok(fr.card(), "?lang=fr too"); }
   await quiet("/", { html: '<html lang="en-US" class="rtt-kids-mode"><head></head><body></body></html>' }, "kids mode");
   await quiet("/", { at: Date.parse("2026-12-26T12:00:00") }, "after Christmas");
