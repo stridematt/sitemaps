@@ -1,0 +1,72 @@
+# Popup email path (Dec 13 2026)
+
+Matt: "there are people just shopping so this could be huge to email them links to buy". The checking popup
+(`trCheckPop` in `worker/src/trains.js`) keeps its booking button exactly as it was and adds a second, quieter path for
+people who are not ready to book.
+
+## What the visitor sees
+
+- Under the booking button: "Not ready yet? Email me this link". Tapping it opens an email field and an unticked box,
+  "Also tell me when 2027 Christmas trains open".
+- The first time someone closes the popup (X, tap outside, Escape) once the seats are showing, it asks instead:
+  "Not ready to book? We'll email you the booking link for <ride>." Closing again closes it.
+- After sending: "Sent. Check your inbox for the booking link to <ride>." The booking button stays.
+- A hidden bot trap field: if it is filled, nothing is sent.
+
+## The test
+
+Each ad session is put in one arm and keeps it for the session (`sessionStorage rtt-cp-ab`):
+`email` (sees the email path) or `control` (the popup as before). Every popup event carries `popup_test`. Compare the
+two arms on `fareharbor_paid_click` per ad session before keeping the email path for everyone. Force an arm for checks
+with `?rtt_check=1&rtt_ab=email` or `rtt_ab=control`.
+
+## GA4 events
+
+| Event | When | Parameters |
+|---|---|---|
+| `check_pop_email_open` | the email field opens | `trigger`: link or close |
+| `check_pop_close_ask` | a close was turned into the email ask | `method` |
+| `check_pop_email_error` | an email that does not look valid | |
+| `check_pop_email_submit` | an email sent | `trigger`, `optin_next_season` yes or no |
+| `generate_lead` | the first signup from this browser | `lead_source` check_pop_email |
+| `email_link_click` | someone opens the booking link from the email | `ride`, `src` |
+
+All popup events also carry `ride`, `popup_variant`, `popup_test`, `phase`, `seconds_open`.
+
+## Where the email goes
+
+The browser posts to the site's Zapier hook (the same one as the ride gates), with:
+
+`email`, `list` (christmas-train-alerts when the 2027 box is ticked, otherwise christmas-train-link), `subscribe`,
+`source` ride popup email link, `gate_version` cp-email-1, `alert` booking_link, `wants_next_season` yes or no,
+`season` 2027, `ride_id`, `ride`, `railroad`, `town`, `state`, `book_link`, `ride_page`, `ad_campaign`,
+`traffic_type`, `trigger`, `page`, `page_url`, `page_type`, plus the location fields from `__keGeo` when present.
+
+**Live setup (Dec 13 2026, Zapier "Global Email Sales" v20):** Catch Hook, Google Sheets log, then a Filter
+(`gate_version` exactly `cp-email-1`) and Gmail Send Email from hello@rallytakesthetrain.com (From Name "Matt at
+Rally Takes the Train", reply to hello@, subject "Your booking link for {ride}", HTML body with the red "See current
+price and availability" button on `book_link`, the ride page link and the coloring pages link). Other signups stop at
+the filter (filters use no tasks). Note: that zap had no Sender step; the full routing version is the paused draft
+"Backup - Global Email Sales". Later, for Sender: route `list = christmas-train-link` to the English Christmas group (it is new), and map
+`book_link`, `ride`, `ride_page` and `wants_next_season` to Sender custom fields so the emails can use them.
+
+## The booking link in the email
+
+`https://www.rallytakesthetrain.com/christmas-train-rides/go/<ride id>?src=email` (`trGoPage`). It sends
+`email_link_click` to GA4 and goes on to the ride's FareHarbor referral link, the same one the popup button uses, so
+the commission tracks. If the ride has sold out, ended or lost its referral link, it goes to the ride's own page
+instead; an unknown ride goes to the hub. Noindex, no cache.
+
+## The emails (Sender)
+
+Sent as Matt from hello@rallytakesthetrain.com (that address has to be a verified sender in Sender). Drafts:
+[popup-email-drafts.md](popup-email-drafts.md).
+
+1. Right away: the booking link for their train (Sender automation on the new subscriber).
+2. About a day later: a reminder with the link. Sender cannot see seats, so it sends to everyone in the flow; the link
+   itself protects them, because `/go/<ride>` sends a sold out or finished ride to its page instead of FareHarbor.
+3. When seats run low: needs the site to tell Sender (a later build: the Worker already knows `fh_open` and seat
+   status, and could post a "low seats" tag for that ride's subscribers through Zapier). Not live yet.
+
+All of them should stop after December 25. Subscribers who ticked the 2027 box stay on the 2027 alerts list after
+Christmas; the others get nothing more.

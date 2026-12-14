@@ -1,0 +1,87 @@
+// The checking popup's email path (trCheckPop, Dec 13 2026) and the email's booking link (trGoPage).
+// Run: node test/popemail.test.mjs
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import * as TR from "../src/trains.js";
+
+const NOW = new Date("2026-12-13T12:00:00-05:00").getTime();
+const RealDate = Date;
+globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return NOW; } };
+let n = 0; const ok = (m) => { n++; console.log("ok", m); };
+
+const BOOK = "https://fareharbor.com/embeds/book/brscenic/items/668055/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd&full-items=yes&flow=no";
+const ride = { id: "ga-blueridge", name: "Holiday Express at Blue Ridge Scenic Railway", town: "Blue Ridge", railroad: "Blue Ridge Scenic Railway", st: "GA", state: "georgia", tz: "-05:00", page: "/christmas-train-rides/georgia/holiday-express-blue-ridge", fhdn: true, book: BOOK, fh_open: 3, fh_next: "2026-12-19", fh_at: NOW - 18 * 6e4, dates: ["2026-12-19", "2026-12-20", "2026-12-21"], exact: true, start: "2026-12-19", end: "2026-12-21", times: ["10:00"], sold_out: false, few_left: false };
+const day = "2026-12-13";
+const html = TR.trCheckPop(ride, day);
+assert.ok(html.includes('data-cp-em hidden'), "email block ships hidden");
+assert.ok(html.includes("Not ready yet? Email me this link"));
+assert.ok(html.includes("Also tell me when 2027 Christmas trains open"));
+assert.ok(!/<input[^>]*data-cp-2027[^>]*checked/.test(html), "2027 box starts unticked");
+assert.ok(html.includes(`href="${BOOK.replace(/&/g, "&amp;")}"`), "booking button keeps the referral link");
+assert.ok(!/[–—!]|\bmagical\b/i.test(html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ")), "page voice: no dashes, no exclamation marks");
+ok("popup html: email path hidden until the test arm opens it, 2027 box unticked, referral link unchanged");
+
+async function run(search, act) {
+  const posts = [], evs = [];
+  const dom = new JSDOM(`<!doctype html><html><body><main>page</main>${html}</body></html>`, { url: "https://www.rallytakesthetrain.com" + ride.page + search, runScripts: "dangerously", pretendToBeVisual: true,
+    beforeParse(w) { w.fetch = (u, o) => { posts.push({ u, b: new w.URLSearchParams(o.body) }); return Promise.resolve({}); }; w.__rttEv = (nm, x) => evs.push([nm, { ...x }]); w.matchMedia = () => ({ matches: true }); w.requestAnimationFrame = (f) => setTimeout(f, 0); } });
+  const w = dom.window; await new Promise((r) => setTimeout(r, 2600));
+  const P = w.document.getElementById("rtt-cp");
+  await act(w, P, posts);
+  await new Promise((r) => setTimeout(r, 120));
+  return { w, P, posts, evs };
+}
+// HTMLElement.offsetParent is null in jsdom; the focus trap is not under test here
+const names = (evs) => evs.map((e) => e[0]);
+
+{ const { P, evs } = await run("?gclid=x&rtt_ab=control", async () => {});
+  assert.equal(P.hidden, false); assert.equal(P.querySelector("[data-cp-em]").hidden, true, "control arm shows no email path");
+  assert.equal(evs.find((e) => e[0] === "check_pop_view")[1].popup_test, "control");
+  ok("control arm: plain popup, popup_test=control on its events"); }
+
+{ const { P, posts, evs } = await run("?gclid=x&rtt_ab=email", async (w, P, posts) => {
+    assert.equal(P.querySelector("[data-cp-em]").hidden, false);
+    P.querySelector("[data-cp-later]").click();
+    assert.equal(P.querySelector("[data-cp-form]").hidden, false);
+    const i = P.querySelector("#rtt-cp-e"); i.value = "not-an-email";
+    P.querySelector("[data-cp-form]").dispatchEvent(new w.Event("submit", { cancelable: true }));
+    assert.equal(i.getAttribute("aria-invalid"), "true"); assert.equal(posts.length, 0, "a bad email posts nothing");
+    i.value = "parent@example.com"; P.querySelector("[data-cp-2027]").checked = true;
+    P.querySelector("[data-cp-form]").dispatchEvent(new w.Event("submit", { cancelable: true }));
+  });
+  assert.equal(posts.length, 1); const b = posts[0].b;
+  assert.equal(posts[0].u, "https://hooks.zapier.com/hooks/catch/29219243/49kh13v/");
+  assert.equal(b.get("email"), "parent@example.com"); assert.equal(b.get("ride_id"), "ga-blueridge"); assert.equal(b.get("wants_next_season"), "yes");
+  assert.equal(b.get("list"), "christmas-train-alerts"); assert.equal(b.get("book_link"), "https://www.rallytakesthetrain.com/christmas-train-rides/go/ga-blueridge?src=email");
+  assert.equal(b.get("ride_page"), "https://www.rallytakesthetrain.com" + ride.page); assert.equal(b.get("trigger"), "link"); assert.equal(b.get("source"), "ride popup email link");
+  assert.equal(P.querySelector("[data-cp-sent]").hidden, false); assert.equal(P.hidden, false, "popup stays open with the booking button");
+  const nm = names(evs); for (const e of ["check_pop_email_open", "check_pop_email_error", "check_pop_email_submit", "generate_lead"]) assert.ok(nm.includes(e), e);
+  assert.equal(evs.find((e) => e[0] === "check_pop_email_submit")[1].optin_next_season, "yes");
+  ok("email arm: link opens the form, bad email blocked, good email posts ride, link and 2027 choice to Zapier, GA4 events fire"); }
+
+{ const { P, posts, evs } = await run("?gclid=x&rtt_ab=email", async (w, P) => {
+    P.querySelector(".rtt-cp__x").click();
+    assert.equal(P.hidden, false, "first close asks instead of closing"); assert.ok(P.classList.contains("is-ask"));
+    assert.ok(P.querySelector("[data-cp-ask]").textContent.startsWith("Not ready to book?"));
+    P.querySelector(".rtt-cp__x").click();
+  });
+  assert.equal(P.hidden, true, "second close closes"); assert.equal(posts.length, 0);
+  const nm = names(evs); assert.ok(nm.includes("check_pop_close_ask")); assert.equal(evs.find((e) => e[0] === "check_pop_email_open")[1].trigger, "close"); assert.ok(nm.includes("check_pop_close"));
+  ok("email arm: closing asks once for the email, closing again closes"); }
+
+{ const { posts } = await run("?gclid=x&rtt_ab=email", async (w, P) => {
+    P.querySelector("[data-cp-later]").click(); P.querySelector("#rtt-cp-e").value = "bot@example.com"; P.querySelector("input[name=website]").value = "spam";
+    P.querySelector("[data-cp-form]").dispatchEvent(new w.Event("submit", { cancelable: true })); });
+  assert.equal(posts.length, 0); ok("a filled bot trap field posts nothing"); }
+
+{ const { P } = await run("", async () => {}); assert.equal(P.hidden, true); ok("no ad click: no popup"); }
+
+{ const r = TR.trGoPage(ride, "email", false); const h = await r.text();
+  assert.equal(r.headers.get("x-robots-tag"), "noindex, nofollow");
+  assert.ok(h.includes('"email_link_click"') && h.includes(JSON.stringify(BOOK)), "counts the click, then the referral link");
+  assert.ok(h.includes(`url=${BOOK.replace(/&/g, "&amp;")}`), "refresh fallback carries the referral link");
+  const s = TR.trGoPage({ ...ride, fh_open: 0 }, "email", false); assert.equal(s.status, 302); assert.equal(s.headers.get("location"), "https://www.rallytakesthetrain.com" + ride.page + "?src=email");
+  const u = TR.trGoPage(null, "email", false); assert.equal(u.status, 302); assert.equal(u.headers.get("location"), "https://www.rallytakesthetrain.com/christmas-train-rides");
+  ok("go link: counts the click and goes to the referral link; nothing left to book goes to the ride page; unknown ride to the hub"); }
+
+console.log(`popemail: ${n} checks passed`);
