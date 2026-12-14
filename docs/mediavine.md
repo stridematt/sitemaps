@@ -95,3 +95,20 @@ After launch, when Mediavine says AdSense can come out: empty `ADS_OWN`.
 **Not covered by the Worker:** the bare domain (`rallytakesthetrain.com/ads.txt`, no www) answers 200 from something
 else on Cloudflare with two Google lines. The Worker's routes are www only. Mediavine asks for both addresses; the bare
 one should 301 to `https://www.rallytakesthetrain.com/ads.txt`, which is a Cloudflare dashboard change for Matt.
+
+## Google's consent library once (Dec 14 2026)
+
+Matt: "Fix the double consent script now. When Mediavine launches, remove AdSense rather than run both."
+
+Every ad page loaded Google's consent and messaging library (Funding Choices) twice: once from the site's ad-blocking
+recovery tag in Squarespace's header ("Ad-blocking recovery v1", Nov 29: `fundingchoicesmessages.google.com/i/pub-<id>?ers=1`,
+the "Make it magical for $1" message) and again from AdSense's own script (`/i/ca-pub-<id>`), about 140 KB and 15
+requests in all. The recovery tag only matters when an ad blocker stopped AdSense's script, since then AdSense's copy
+never loads. `fcOnce` (run by `mvInject` on every page the Worker serves) changes the tag's last line so it waits:
+AdSense's script ran, skip the tag; AdSense's script failed or never ran, load the tag as before; a page with no AdSense
+script, load it after 6 s as before. Still only through `rttAdGate`. If the block is edited in Squarespace, the text
+stops matching and the page behaves as before.
+
+**At Mediavine launch** (when Mediavine says AdSense can come out), remove in Squarespace's header code injection:
+the AdSense loader and preload, and the "Ad-blocking recovery v1" block (Mediavine runs its own ad block recovery,
+switched on in its dashboard), and empty `ADS_OWN` (the AdSense line in ads.txt). Then delete `fcOnce`.

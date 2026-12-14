@@ -1,7 +1,7 @@
 // Mediavine targeting (mediavine.js, Dec 13 2026): homepage script, mv-ad-slot, new slots, mv-dual-edge
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { mvInject, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL } from "../src/mediavine.js";
+import { mvInject, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -100,5 +100,48 @@ await t("ads.txt: served with a 200 as plain text; a broken answer from Mediavin
   r = await serveAdsTxt(new Request("https://www.rallytakesthetrain.com/ads.txt"), ctx);
   assert.equal(r.headers.get("x-rtt-ads"), "own"); assert.equal(await r.text(), "# Rally Takes the Train: our own lines\n" + ADS_OWN[0] + "\n");
   r = await serveAdsTxt(new Request("https://www.rallytakesthetrain.com/ads.txt", { method: "HEAD" }), ctx); assert.equal(r.status, 200);
+});
+// Dec 14 2026: the ad-blocking recovery tag loads Google's consent library only when AdSense's script was blocked
+const FC_BLOCK = String.raw`<script>
+(function(w,d){try{
+  var p=location.pathname.replace(/\/+$/,'');
+  if(/^\/(shop|cart|checkout|account)(\/|$)/.test(p))return;
+  function load(){
+    if(d.querySelector('script[data-rtt-fc]'))return;
+    var s=d.createElement('script');s.async=true;s.setAttribute('data-rtt-fc','1');
+    s.src='https://fundingchoicesmessages.google.com/i/pub-9969492367151468?ers=1';
+    (d.head||d.documentElement).appendChild(s);
+  }
+  ${FC_LOAD_OLD}
+}catch(e){w.__fcErr=e.message}})(window,document);
+</script>`;
+await t("consent library: the recovery tag's start is swapped once, nothing else changes; other pages untouched", () => {
+  const out = fcOnce(page("", FC_BLOCK));
+  assert.ok(out.includes(FC_LOAD_NEW) && !out.includes(FC_LOAD_OLD));
+  assert.equal(fcOnce(out), out);
+  assert.equal(fcOnce(page("", `<script>${FC_LOAD_OLD}</script>`)), page("", `<script>${FC_LOAD_OLD}</script>`), "only inside the recovery block");
+  assert.ok(mvInject(page("<main></main>", FC_BLOCK), "/blog/x").includes(FC_LOAD_NEW) && mvInject(page("", FC_BLOCK), "/").includes(FC_LOAD_NEW), "every page, the homepage too");
+  new Function("w", "d", "load", FC_LOAD_NEW);
+});
+const fcPage = async (ads, act) => {
+  const dom = new JSDOM(page("", fcOnce(FC_BLOCK) + (ads ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9969492367151468"></script>' : "")), { url: "https://www.rallytakesthetrain.com/blog/x", runScripts: "dangerously",
+    beforeParse(w) { w.rttAdGate = (f) => f(); } });
+  const w = dom.window, s = w.document.querySelector('script[src*="adsbygoogle.js"]');
+  assert.equal(w.__fcErr, undefined, "the recovery block runs");
+  if (act) act(w, s);
+  return w;
+};
+const fcTags = (w) => w.document.querySelectorAll("script[data-rtt-fc]").length;
+await t("consent library: AdSense ran, so the recovery tag is skipped (one copy, AdSense's)", async () => {
+  const w = await fcPage(true, (w, s) => { setTimeout(() => { w.adsbygoogle = { loaded: true }; s.dispatchEvent(new w.Event("load")); }, 100); });
+  await sleep(900); assert.equal(fcTags(w), 0);
+});
+await t("consent library: AdSense blocked, so the recovery tag loads (ad block message still shows)", async () => {
+  const w = await fcPage(true, (w, s) => { setTimeout(() => s.dispatchEvent(new w.Event("error")), 100); });
+  await sleep(400); assert.equal(fcTags(w), 1);
+});
+await t("consent library: a page with no AdSense script still gets the recovery tag, after 6 s", async () => {
+  const w = await fcPage(false);
+  await sleep(1000); assert.equal(fcTags(w), 0); await sleep(5600); assert.equal(fcTags(w), 1);
 });
 console.log(`${n} passed`);
