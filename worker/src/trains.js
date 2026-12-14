@@ -3623,8 +3623,20 @@ function trBuyAssets(html) {
   if (!o.includes('id="rtt-buy-css"')) o = o.replace("</head>", () => TR_BUY_CSS + "</head>");
   if (!o.includes('id="rtt-buy-js"')) o = o.replace(/<\/body>/, () => TR_BUY_JS + "</body>");
   if (!o.includes('id="rtt-lf-js"')) o = o.replace(/<\/body>/, () => TR_LF + "</body>");
+  if (!o.includes('id="rtt-adpop-js"')) o = o.replace(/<\/body>/, () => TR_ADPOP_JS + "</body>");
   return o;
 }
+// the loader for TR_HUB/adpop/<ride>.json: on a page that is not the ride's own page, a visitor whose ad click carried
+// rtt_ride (kept for the session) gets that ride's checking popup; its own script decides whether to show it (ad
+// visitors, once per ride per session). The popup's scripts are re-created so they run.
+var TR_ADPOP_JS = `<script id="rtt-adpop-js">(function(){if(window.__rttAdPop)return;window.__rttAdPop=1;var ss=null;try{ss=window.sessionStorage}catch(e){}
+function g(k){try{return ss&&ss.getItem(k)}catch(e){return null}}function s(k,v){try{ss&&ss.setItem(k,v)}catch(e){}}
+var m=location.search.match(/[?&]rtt_ride=([a-z0-9-]{2,80})/);if(m)s("rtt-ad-ride",m[1]);var id=m?m[1]:g("rtt-ad-ride");if(!id)return;
+var pg=document.querySelector("[data-tr-ride]");if(document.getElementById("rtt-cp")||pg&&pg.getAttribute("data-tr-ride")===id)return;
+if(g("rtt-cp-"+id))return;if(!window.fetch)return;
+fetch("/christmas-train-rides/adpop/"+id+".json",{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.html||document.getElementById("rtt-cp"))return;
+var d=document.createElement("div");d.innerHTML=j.html;[].slice.call(d.childNodes).forEach(function(n){if(n.nodeName==="SCRIPT"){var x=document.createElement("script");x.id=n.id;x.text=n.text;document.body.appendChild(x)}else document.body.appendChild(n)});
+try{window.gtag&&gtag("event","ad_ride_popup_load",{ride:id,page_type:"landing_other"})}catch(e){}}).catch(function(){})})();</script>`;
 // Dec 7 2026 (Matt: get tickets instantly from the city, state and hub pages): a "Book instantly" button beside each
 // FareHarbor ride wherever a list names it. It is the referral booking link, so the FareHarbor overlay (TR_LF) opens it
 // in place on wider screens and Rally's booking sheet on phones, and the commission tags travel with it. Not shown for a
@@ -7648,6 +7660,14 @@ async function trainsRoute(request, ctx, env, deps) {
       if (wm) { const T0 = await getTrains(ctx, env); const t = T0 && T0.byId.get(wm[1]);
         if (!t) return new Response(JSON.stringify({ ride: wm[1], error: "no such ride" }), { status: 404, headers: { "content-type": "application/json", "cache-control": "no-store" } });
         return new Response(JSON.stringify(await trWarmRide(env, t)), { headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex" } }); } }
+    // Dec 13 2026 (Matt: an ad's other links, the main Christmas train page, the state page and the museum page, should
+    // pop up the ride the ad is for, not make the visitor click around). Each campaign's final URL suffix carries
+    // rtt_ride=<ride id>; TR_ADPOP_JS on those pages asks here for that ride's checking popup (trCheckPop), which is
+    // empty unless the ride books through Rally's FareHarbor link and has open days.
+    { const am = /^\/christmas-train-rides\/adpop\/([a-z0-9-]{2,80})\.json$/.exec(path);
+      if (am) { const T1 = await getTrains(ctx, env); let t = T1 && T1.byId.get(am[1]); if (t && t.dup_of) t = T1.byId.get(t.dup_of) || t;
+        let html = ""; try { html = t ? trCheckPop(t, trLocal(t.tz).day) : ""; } catch (e) { html = ""; }
+        return new Response(request.method === "HEAD" ? null : JSON.stringify({ ride: am[1], html }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex" } }); } }
     if (path !== TR_HUB + "/near.json" && path !== TR_HUB + "/sheet.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path) && !/^\/christmas-train-rides\/[a-z-]+$/.test(path)) return null;
     const T = await getTrains(ctx, env); if (!T) return null;
     const head = request.method === "HEAD";
