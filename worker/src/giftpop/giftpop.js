@@ -35,6 +35,11 @@
     // 45 seconds after tucking it away and half way down, or (computers) when the mouse leaves for the tabs
     againPageSeconds: 20, againSeconds: 90, againScroll: 0.5, exitSeconds: 20,
     afterOtherSeconds: 8,                          // something else was just open (the bell's card, an email gate): give them this long before ours
+    // Dec 14 2026 (Matt: "for the pop up lets keep it closed and just let them tap or click it to open since we have so
+    // much going on with the page"): the card no longer opens by itself. The corner tab ("Get the book") is the way in.
+    // true brings back the timed first and second showings and the exit-intent one, exactly as they were (their
+    // timings are above and still tested).
+    auto: false,
     tabSeconds: 3,                                 // the corner tab ("Get the book") comes up this long after the page is ready
     titleSeconds: 2.2,                             // how long the book rests on its title page before turning it by itself
     bellHoldSeconds: 30,                           // after the card is tucked away, the Christmas Live bell waits this long before opening its own card
@@ -65,6 +70,7 @@
 
   function phone() { return W.matchMedia('(max-width:719px)').matches || W.matchMedia('(max-height:520px)').matches; }
   function link(u, place) { return u + '?tag=' + CFG.tag + '&utm_source=rallytakesthetrain&utm_medium=popup&utm_campaign=christmas_gift_' + place; }
+  var auto = CFG.auto || W.__rgpAuto === 1;   // window.__rgpAuto = 1 before this script runs: the old opening by itself, for the tests and for trying it
   var small = false;   // phones: the card first comes up as a small sheet that leaves the page usable; Look inside opens the rest
   var t0 = now, shownAt = 0, trigger = '', maxScroll = 0, maxPx = 0;
   // how long the page had been loading when this script started (capped: a tab opened in the background can sit for minutes)
@@ -622,7 +628,7 @@
   function tick() {
     // other languages still have the older email pop-up: if it (or anything else) opens while ours is up, ours steps aside
     if (open) { if (small) sit(); if (Date.now() - shownAt > 1500 && busy()) hide('yield'); return; }   // sit() only while small: once the page is inert it cannot be measured
-    if (done || shows >= 2) return;
+    if (!auto || done || shows >= 2) return;
     if (D.hidden || busy()) { busyAt = Date.now(); return; }
     if (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000) return;
     var on = (Date.now() - t0) / 1000, sc = scrolled();
@@ -643,7 +649,7 @@
     if (force) setTimeout(function () { show('forced'); }, 800);
     // computers: the mouse heads for the tabs after they have seen it once
     if (!phone()) D.addEventListener('mouseout', function (e) {
-      if (e.relatedTarget || e.clientY > 4 || done || open || shows !== 1 || !tabAt || Date.now() - tabAt < CFG.exitSeconds * 1000 || busy() || (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000)) return;
+      if (!auto || e.relatedTarget || e.clientY > 4 || done || open || shows !== 1 || !tabAt || Date.now() - tabAt < CFG.exitSeconds * 1000 || busy() || (busyAt && Date.now() - busyAt < CFG.afterOtherSeconds * 1000)) return;
       show('exit_intent');
     });
   }
