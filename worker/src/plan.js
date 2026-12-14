@@ -8,7 +8,16 @@
      something: event cards (old and new city guides), event pages, today pages, Christmas train and Christmas Eve
      service pages (their structured data), or a parent who already has a plan (the bar follows them site-wide);
    - the old loader (Squarespace code injection, id="rtt-plan-loader") is left out of every page (SITE_DIET).
-   The #1 Featured block of the old loader (paid #1 event of a city, from the organizer backend) is kept as it was. */
+   The #1 Featured block of the old loader (paid #1 event of a city, from the organizer backend) is kept as it was.
+
+   Dec 14 2026 (Matt: "move my christmas plan to the header menu and not load it on the page unless they click on it.
+   Have the text be start my christmas plan. That way it doesnt mess with the load speed of the pages or interfere with
+   the ads unless the users are actually using it"): the loader no longer loads the core because a page has events.
+   The header item "Start my Christmas plan" (src/headnav.js, English pages) calls window.RTTPlanStart: it loads the core, opens the plan and sets rtt-plan-on, so the planner (Add buttons, bar) follows that parent to every
+   page. It still loads by itself only for a parent who already has a plan or started one, a shared plan link
+   (?plan=, #going=), /#christmas-plan links, a weekend page's own Add button, and Christmas Live (its video cards add
+   to the plan). Click: plan_nav_start
+   (where: row, menu, link; had_plan). Test: test/plannav.test.mjs. */
 import { PLAN_CORE_JS } from "./plan-core.js";
 
 function fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
@@ -49,14 +58,13 @@ export const PLAN_LOADER = `<script data-cfasync="false" id="rtt-plan2">(functio
 if(window.__rttPlan2)return;window.__rttPlan2=1;
 var CFG=window.RTT_PLAN_CONFIG=window.RTT_PLAN_CONFIG||{},SQ=${JSON.stringify(SQ)},I=${JSON.stringify(I18N)},k;
 CFG.email=false;CFG.ldPaths=${JSON.stringify(PLAN_LD_PATHS)};CFG.i18n=CFG.i18n||{};for(k in I)CFG.i18n[k]=SQ+I[k];CFG.featured=CFG.featured||{};
-var CORE=${JSON.stringify(PLAN_PATH)},LD=new RegExp(CFG.ldPaths),FK="rtt-plan-feat",DK="rtt-plan-feat-added",started=false;
+var CORE=${JSON.stringify(PLAN_PATH)},FK="rtt-plan-feat",DK="rtt-plan-feat-added",ON="rtt-plan-on",started=false;
 function ls(n,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(n)||"null");localStorage.setItem(n,JSON.stringify(v));}catch(e){return null;}}
 function has(){
 var p=ls("rtt-plan-v1");if(p&&p.items){for(var x in p.items)return 1;}
+if(ls(ON))return 1;
 if(/(?:^|; )rtt-plan-c=/.test(document.cookie)||/[?&#](plan|going)=/.test(location.search+location.hash))return 1;
-if(document.querySelector("section.rtt-pe-ride[data-cal],#rvx,[data-wk-plan]"))return 1;
 if(/^\\/christmas-live-around-the-world\\/?$/.test(location.pathname))return 1;
-if(LD.test(location.pathname)){var s=document.querySelectorAll('script[type="application/ld+json"]');for(var i=0;i<s.length;i++)if(/"@type"\\s*:\\s*(\\[[^\\]]*)?"[A-Za-z]*Event"/.test(s[i].textContent))return 1;}
 return 0;}
 var CITY=location.pathname.replace(/\\/+$/,"").split("/").pop();
 function addFeatured(){
@@ -77,13 +85,23 @@ var q=0;tag();try{new MutationObserver(function(){if(!q){q=1;setTimeout(function
 function start(){if(started)return;started=true;try{addFeatured();}catch(e){}
 if(!document.querySelector('script[src*="rtt-plan-core"]')){var s=document.createElement("script");s.src=CORE;s.defer=true;document.head.appendChild(s);}
 try{label();}catch(e){}}
-function go(){
-if(!has())return;
-if(!document.querySelector("section.rtt-pe-ride[data-cal]"))return start();
+function boot(now){
+if(now||!document.querySelector("section.rtt-pe-ride[data-cal]"))return start();
 var c=ls(FK);if(c&&c.f&&typeof c.f==="object"){CFG.featured=c.f;if(Date.now()-c.t<18e5)return start();}
 setTimeout(start,3500);
 try{fetch(${JSON.stringify(FEATURED_API)},{method:"POST",body:'{"action":"plan_featured"}',credentials:"omit"}).then(function(r){return r.json();}).then(function(r){
 if(r&&r.ok&&r.f&&typeof r.f==="object"){if(!started)CFG.featured=r.f;ls(FK,{t:Date.now(),f:r.f});}start();},start);}catch(e){start();}}
+function opened(){var n=0;(function t(){var R=window.RallyPlan;if(R&&R.open&&document.querySelector(".rpl-bar")){try{R.open();}catch(e){}return;}if(++n<80)setTimeout(t,150);})();}
+function begin(where){ls(ON,1);try{window.gtag&&window.gtag("event","plan_nav_start",{where:where,had_plan:items()?1:0,page_path:location.pathname});}catch(e){}
+var H=".header-",b=document.body&&document.body.classList.contains("header--menu-open")&&(document.querySelector(H+"display-mobile "+H+"burger-btn")||document.querySelector(H+"burger-btn"));if(b)b.click();
+boot(true);opened();}
+function items(){var p=ls("rtt-plan-v1"),n=0;if(p&&p.items)for(var x in p.items)n++;return n;}
+window.RTTPlanStart=begin;   // the header item (src/headnav.js) calls it
+function go(){
+if(window.__rttPlanWant){window.__rttPlanWant=0;return begin(window.__rttPlanWantWhere||"row");}
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-wk-plan]");if(b&&!started){ls(ON,1);boot(true);}});
+if(location.hash==="#christmas-plan"){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}return begin("link");}
+if(has())boot(false);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();</script>`;
 
