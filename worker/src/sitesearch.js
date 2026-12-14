@@ -712,8 +712,17 @@ export const SS_LOADER = `<style id="rtt-ss-css0">
 @media (max-width:1279px){.rtt-ss-btn--d .rtt-ss-btn__t{padding-right:4px}.rtt-ss-btn--d kbd{display:none}}
 @media (max-width:1099px){.rtt-ss-btn--d{padding:0;width:40px;justify-content:center}.rtt-ss-btn--d .rtt-ss-btn__t{display:none}}
 @media (prefers-reduced-motion:reduce){.rtt-ss-btn{transition:none}}
+:is(.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q){position:relative;isolation:isolate}
+:is(.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgba(255,206,92,.5) 47%,rgba(255,236,170,.8) 50%,rgba(255,206,92,.5) 53%,transparent 62%) no-repeat 130% 0/300% 100%;mix-blend-mode:multiply;animation:rtt-shim 7s ease-in-out 1.2s 5}
+:is(.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q)::before{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 2px rgba(242,183,54,.6),0 0 18px 2px rgba(242,183,54,.4);opacity:0;animation:rtt-glow 7s ease-in-out 1.2s 5}
+.rtt-ss-btn--m{background:rgba(20,33,61,.05)}:is(.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q):hover::after{animation:rtt-shim 5s ease-out 1}
+.rtt-ss-seen :is(.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q)::before{animation:none}.rtt-ss-seen :is(.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q)::after{animation:rtt-shim 9s ease-in-out 2s 1}
+@keyframes rtt-shim{0%{background-position:130% 0}20%,to{background-position:-30% 0}}@keyframes rtt-glow{0%,to{opacity:0}9%{opacity:1}24%{opacity:0}}
+@media (prefers-reduced-motion:reduce){:is(.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q)::after,:is(.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q)::before{animation:none!important;opacity:0}}
 </style><script id="rtt-ss0">(function(){var d=document,w=window;if(w.__rttSS)return;w.__rttSS=1;
 var ICON='${ICON}';var st=0,cbs=[];
+function seen(){d.documentElement.classList.add('rtt-ss-seen');try{localStorage.setItem('rtt_ss_seen','1')}catch(e){}}try{if(localStorage.getItem('rtt_ss_seen'))d.documentElement.classList.add('rtt-ss-seen')}catch(e){}
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q,[data-rtt-ss-open]'))seen()},true);
 function load(cb){if(w.RTTSS){cb&&cb();return}cb&&cbs.push(cb);if(st)return;st=1;var s=d.createElement('script');s.src='${SS_JS_PATH}';s.async=true;s.onload=function(){var c=cbs;cbs=[];c.forEach(function(f){try{f()}catch(e){}})};s.onerror=function(){st=0;var c=cbs;cbs=[];if(c.length)location.href='/christmas-events-for-kids'};d.head.appendChild(s)}
 function open(btn,how,pre){var tmp=null;if(!w.RTTSS){tmp=d.createElement('input');tmp.setAttribute('aria-hidden','true');tmp.setAttribute('tabindex','-1');tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;height:1px;width:1px;font-size:16px';d.body.appendChild(tmp);try{tmp.focus()}catch(e){}}
 load(function(){w.RTTSS.open(btn,how,tmp,pre)})}

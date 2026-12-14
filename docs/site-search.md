@@ -21,6 +21,13 @@ Since Dec 9 2026 the events hub (`/christmas-events-for-kids`) has the header se
 is wrong on the main christmas events page it should look like the christmas trains page where there is search and it
 is centered"). It had been left out because it has its own finder, which left it with the one-row header.
 
+**Shimmer (Dec 14 2026).** Matt: "add some shimmer to the search bar on desktop and mobile to make people want to
+engage". Every search entry point (header button on desktop and phones, the hub pill `.hp-pill`, the train pills
+`.tf-pill`, the in-page find rows `.rtt-find__q`) gets a gold glow ring and a light sweep: first at 1.2 s, then every
+7 s, five times, then it rests. Hover replays the sweep. After a visitor's first search (`rtt_ss_seen` in
+localStorage, class `rtt-ss-seen` on `<html>`) it is one quiet sweep per page, no glow. Off with reduced motion. CSS
+only, in the loader's `rtt-ss-css0` (pseudo-elements, no layout shift); the loader is about 2.5 KB gzipped.
+
 **What a parent sees.** A search button in the header (desktop next to Login, phone beside the menu button). It opens
 a sheet: type a city, ZIP, event or kind ("santa austin", "polar express", "nutcracker near me"). Results come back
 grouped, city guides and their events first (since Dec 14 2026; Matt: "update search on the site so that city guides
