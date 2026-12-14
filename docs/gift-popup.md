@@ -247,3 +247,31 @@ it arrives before christmas." Where earlier sections of this page quote the olde
   320 pixel phones so it still fits beside the bell)
 - unchanged: from Dec 22 (`orderBy`) none of the delivery wording shows, and "Amazon shows your delivery date at
   checkout" stays under the buttons.
+
+## Phone and accessibility pass, Dec 13 2026 late
+
+Matt: "mobile optimize it and make sure it is ada compliant." Checked on the build with the small sheet, the page-flip
+book and the new wording, at 390x844, 320x568 and 844x390 (a phone on its side), in three states each: the small
+sheet, the opened card, the corner tab.
+
+| Check | Result |
+|---|---|
+| axe-core, WCAG 2.0, 2.1 and 2.2 A and AA plus best practices | 0 violations in all nine |
+| Tap targets | all 44 pixels or more |
+| Text size | nothing under 12 pixels |
+| Sideways overflow at 320 pixels | none |
+| Keyboard (opened card) | close, book, arrows, Read our story, reviews, the three Amazon links, Not now; focus stays inside; every stop has a visible ring; Escape tucks it away and lands on the tab |
+| Small sheet | takes no focus, traps nothing, the page behind stays usable |
+
+Fixed in this pass:
+- **The order button was not pinned on small phones and phones on their side** after the card was opened: it could
+  only pin inside the lower part of the card, which is off screen while the header and book fill a short screen. Now
+  it pins to the bottom of the card from the first moment at every size.
+- **Phones loaded the book's pictures before anyone asked for them.** The book is now built when "Look inside" is
+  tapped: the small sheet loads one picture (the cover) instead of three.
+- **An anchor ad would sit on top of the order button** (ads take the top layer). On phones the sheet and the opened
+  card now rest above anything pinned across the bottom of the screen (measured before the page goes inert, `sit()`).
+- Two labels were 11.5 pixels (now 12), and the corner tab on 320 pixel phones was 40 pixels tall (now 44).
+
+Not checked: a real phone with VoiceOver or TalkBack. An automated scan and keyboard walk-through find most problems
+but are not a full accessibility audit, and nothing here is a legal statement of ADA compliance.

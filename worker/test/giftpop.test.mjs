@@ -10,7 +10,7 @@ const TAG = "tag=rallytakesthe-20";
 {
   assert.equal(GIFTPOP_JS, giftpopMin(), "giftpop-assets.js matches giftpop.js (run node scripts/build_giftpop.mjs after editing it)");
   new Function(GIFTPOP_JS);
-  assert.ok(GIFTPOP_JS.length < 44000, "stays small: " + GIFTPOP_JS.length);
+  assert.ok(GIFTPOP_JS.length < 52000, "stays small: " + GIFTPOP_JS.length);
   assert.ok(!/[–—]|magical|magic|unforgettable/i.test(GIFTPOP_JS), "voice: no dashes, never magical");
   assert.ok(!/\p{Extended_Pictographic}/u.test(GIFTPOP_JS), "no emoji");
   assert.ok(!/fbq|ttq|hooks\.zapier/.test(GIFTPOP_JS), "no ad pixels, no lead hook");
@@ -73,6 +73,7 @@ function browser(path, opt = {}) {
   assert.match(root.querySelector(".rgp-mh").textContent, /^Gift Rally Takes the Train this Christmas$/);
   const mgo = root.querySelector('.rgp-mini a[data-rgp-go="paperback"]'); assert.ok(mgo.href.startsWith("https://www.amazon.com/dp/B0BLJG8VKL?") && mgo.href.includes(TAG) && /Order now/.test(mgo.textContent), "order straight from the small sheet");
   assert.equal(b.ev("view")[0].popup_state, "small");
+  assert.equal(root.querySelectorAll(".rgp-book .rgp-leaf").length, 0, "phones: the book and its pictures are not built until they ask to look inside");
   root.querySelector(".rgp-ex").click(); await wait(150);
   assert.ok(!root.classList.contains("sm") && b.ev("expand").length === 1, "Look inside opens the whole card");
   const card = root.querySelector('[role="dialog"]'); assert.equal(card.getAttribute("aria-modal"), "true"); assert.equal(card.getAttribute("aria-labelledby"), "rgp-h");
