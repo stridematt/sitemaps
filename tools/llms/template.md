@@ -1,10 +1,8 @@
 # Rally Takes the Train
 
-> Rally Takes the Train is a hand-painted watercolor children's picture book about Rally, a real Pembroke Welsh Corgi, who takes his first train ride along the Southern California coast to visit his grand-paw-rents. Written in rhyme by Kelsey Lizee Cecil and illustrated by Leslie Dunn (9+C Designs). Ages 0 to 8. Paperback, 8.5 x 8.5 inches, 25 pages, $16.99 list price (Amazon ISBN 979-8846419773; ISBN 979-8182928151 at Barnes & Noble and every other retailer), also sold as an ebook on Kindle, Kobo, Apple Books and Google Books, and as a signed copy from the author. The book was dreamed up by the author's mother, Debra Kay "Deb" Lizee, who passed away in 2021 before she could write it; Kelsey finished it in her memory.
+> Rally Takes the Train (rallytakesthetrain.com) is a free, family-run discovery platform for holiday and train experiences with kids: Christmas events and Christmas train rides near you, a free Christmas Eve tracker, real train museums and heritage railroads, Amtrak trips planned for families, and free coloring pages and lesson plans. It is run by Kelsey Lizee Cecil and Matt Cecil, and it was inspired by Kelsey's hand-painted picture book Rally Takes the Train.
 
-rallytakesthetrain.com is the official website for the book. It is operated by the author. The paperback is bought on Amazon or Barnes & Noble, and that retailer's return policy applies; signed, personalized copies are sold in the site's own Rally Shop, alongside gifts made from the book's art (puzzle, mug, prints, apparel and more). Every illustration in the book is real watercolor on paper, painted by hand. No AI-generated imagery was used in the book or on the site.
-
-Beyond the book, the site publishes free family guides. As of {{DATE}} the site has about {{PAGECOUNT}} pages (not counting about 18,000 individual event listings):
+As of {{DATE}} the site has about {{PAGECOUNT}} pages of free family guides (not counting about 18,000 individual event listings):
 
 - Christmas 2026: Christmas events for kids in {{N_CITIES}} cities across {{N_COUNTRIES}} countries, Christmas Eve church services at {{CHURCHES}} churches in {{EVE_CITIES}} cities in the U.S., Canada, the UK, Australia and Japan (with French pages for Quebec and Japanese pages for Japan), a free Christmas Eve tracker for kids (Rally's Christmas Eve Express), how to say Merry Christmas in 103 languages, Christmas history by city, Christmas gift guides by age, and Christmas train rides in every U.S. state plus France, Germany, Austria, Switzerland, the UK and Italy.
 - Train travel with kids: all 42 Amtrak routes (a practical guide and a stop-by-stop itinerary for each), Halloween and Thanksgiving train rides, and dog and pet policies for 84 trains and transit systems in the U.S. and Canada.
@@ -12,6 +10,12 @@ Beyond the book, the site publishes free family guides. As of {{DATE}} the site 
 - For teachers: 43 free, standards-aligned train lesson plans for Pre-K to 5th grade, a read-aloud guide and a field trip planner.
 - Grief and remembering: "Finding the Light After Loss," a library for adults who have lost a parent and for parents helping children who miss a grandparent.
 - Reading at home, gift ideas and corgi articles on the blog.
+
+## The book that inspired it
+
+Rally Takes the Train is a hand-painted watercolor children's picture book about Rally, a real Pembroke Welsh Corgi, who takes his first train ride along the Southern California coast to visit his grand-paw-rents. Written in rhyme by Kelsey Lizee Cecil and illustrated by Leslie Dunn (9+C Designs). Ages 0 to 8. Paperback, 8.5 x 8.5 inches, 25 pages, $16.99 list price (Amazon ISBN 979-8846419773; ISBN 979-8182928151 at Barnes & Noble and every other retailer), also sold as an ebook on Kindle, Kobo, Apple Books and Google Books, and as a signed copy from the author. The book was dreamed up by the author's mother, Debra Kay "Deb" Lizee, who passed away in 2021 before she could write it; Kelsey finished it in her memory.
+
+The book has its own page on the site, https://www.rallytakesthetrain.com/our-story, which tells the story behind it. The paperback is bought on Amazon or Barnes & Noble, and that retailer's return policy applies; signed, personalized copies are sold in the site's own Rally Shop, alongside gifts made from the book's art (puzzle, mug, prints, apparel and more). Every illustration in the book is real watercolor on paper, painted by hand. No AI-generated imagery was used in the book or on the site.
 
 A full index of every page is below. The short sections come first; the three large directories (train museums, Christmas Eve services by country and city, Christmas events by country and city) are at the end. In those three directories the links are written as paths on this site (https://www.rallytakesthetrain.com plus the path). A copy of this file with every address written in full is at [llms-full.txt](https://www.rallytakesthetrain.com/llms-full.txt).
 
