@@ -220,3 +220,10 @@ All 35 licensed Polar Express rides were researched and written one by one in th
 
 **Measured (render.mjs + uniqueness.py with the stories applied):** the 23 Worker-built Polar Express ride pages went
 from a median of 43% to 64% unique 5-word phrases (target 60%), and from 1,058 to 1,543 words.
+
+**Sister rides (Dec 14 2026, Tennessee Valley Railroad Museum).** Rides from the same railroad (or the same depot)
+already get the "which to pick" comparison (`trSisterHtml` in `worker/src/trains.js`), which compares one pair. A
+railroad with three or more ride pages now also lists every other ride under the table, with its town, the next day
+with seats, its fares and its ticket state; bookable rides come first, then sold-out ones, then rides that are over.
+The ride compared in the table is one with seats when any sister has seats, so the North Pole Limited page (nearly sold
+out) points at Santa's Hiwassee Holiday rather than the sold-out dinner train. Test: `trains` 2z2.
