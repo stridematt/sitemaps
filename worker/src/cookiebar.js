@@ -39,18 +39,42 @@ export const CC_CSS = `<style id="rtt-cc-slim">`
    still saw it at the bottom on Dec 14, so its Position (Site Styles, Cookie Banner) is now Top. Its look comes from "RTT
    cookie banner style" in the header code injection, made for the bottom: a yellow line and a shadow on its top edge,
    234px tall on a phone. On top it sits inside the header, under the announcement bar, so the line and shadow go to its
-   bottom edge, and on phones it is tighter: smaller text, the three buttons on one row. */
+   bottom edge. Matt, Dec 14: "one line, on desktop too". So it is one row 53px tall at every width from 320px: the words
+   (sqWords, below), then Decline and Accept (same size, equal choice). Manage cookies shows from 600px; on phones the
+   same choices are under "Cookie preferences" in the footer of every page. */
 const Q = "html body .gdpr-cookie-banner";
+const T = `${Q}.TOP`;
 export const SQ_CSS = `<style id="rtt-sq-cc">`
-  + `${Q}.TOP{border-top:0!important;border-bottom:3px solid #f2b705!important;box-shadow:0 6px 24px rgba(0,0,0,.25)!important}`
-  + `@media (max-width:640px){${Q}.TOP{padding:10px 14px!important}${Q}.TOP .disclaimer-text,${Q}.TOP .disclaimer-text p{font-size:13px!important;line-height:1.4!important}`
-  + `${Q}.TOP .button-group{flex-wrap:nowrap!important;gap:6px!important;margin-top:8px!important}${Q}.TOP .button-group button{min-width:0!important;min-height:40px!important;padding:4px 6px!important;font-size:13px!important;line-height:1.15!important;white-space:normal!important}}`
+  + `${T}{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;padding:6px 16px!important;border-top:0!important;border-bottom:3px solid #f2b705!important;box-shadow:0 6px 24px rgba(0,0,0,.25)!important}`
+  + `${T} .disclaimer-text{flex:1 1 auto!important;min-width:0!important;margin:0!important}`
+  + `${T} .disclaimer-text,${T} .disclaimer-text p{margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:14px!important;line-height:1.3!important}`
+  + `${Q} .rtt-sq-l{display:none}`
+  + `${T} .button-group{flex:none!important;flex-wrap:nowrap!important;gap:8px!important;margin:0!important;width:auto!important}`
+  + `${T} .button-group button{flex:none!important;min-width:0!important;min-height:38px!important;padding:0 16px!important;font-size:14px!important;line-height:1!important;white-space:nowrap!important}`
+  + `@media (max-width:599px){${T}{gap:8px!important;padding:6px 8px 6px 12px!important}${T} button.manage{display:none!important}${T} .button-group{gap:6px!important}${T} .button-group button{padding:0 12px!important;font-size:13px!important}${T} .disclaimer-text,${T} .disclaimer-text p{font-size:13px!important}}`
+  + `@media (max-width:359px){${T}{gap:6px!important;padding:6px 6px 6px 10px!important}${T} .button-group{gap:4px!important}${T} .button-group button{padding:0 8px!important;font-size:12px!important}${T} .disclaimer-text,${T} .disclaimer-text p{font-size:12px!important}}`
+  + `@media (min-width:1100px){${Q} .rtt-sq-l{display:inline}${Q} .rtt-sq-s{display:none}}`
   + `</style>`;
+
+/* The words, swapped in the page's Squarespace settings (the banner is drawn from them in the browser): a short line on
+   screens under 1,100px and a full sentence from 1,100px, like #rtt-cc, and shorter button labels. If the text or a
+   label is edited in Squarespace, that swap simply stops and the edited words show, on one line. */
+const js = (v) => JSON.stringify(v).slice(1, -1);
+export const SQ_TEXT_OLD = '"cookieBannerText":"<p data-rte-preserve-empty=\\"true\\" style=\\"white-space:pre-wrap;\\">We use essential cookies to run this site. With your OK, we\\u2019d also like to use cookies to count visits and measure our ads. You can change your mind at any time from Cookie preferences at the bottom of every page.</p>"';
+export const SQ_TEXT_NEW = '"cookieBannerText":"' + js('<p><span class="rtt-sq-l">We use cookies for site stats and to measure our ads, only if you say yes. Essential cookies are always on.</span><span class="rtt-sq-s">Cookies for stats and ads?</span></p>') + '"';
+export const SQ_LABELS = [['"cookieBannerCtaText":"Accept all"', '"cookieBannerCtaText":"Accept"'], ['"cookieBannerOptOutCtaText":"Decline all"', '"cookieBannerOptOutCtaText":"Decline"']];
+export function sqWords(html) {
+  let out = String(html);
+  if (out.includes(SQ_TEXT_OLD)) out = out.split(SQ_TEXT_OLD).join(SQ_TEXT_NEW);
+  for (const [a, b] of SQ_LABELS) if (out.includes(a)) out = out.split(a).join(b);
+  return out;
+}
 
 // pages that carry the banner's script get the new words and the style block (once)
 export function cookieSlim(html) {
   let out = String(html);
   if (out.includes('"isCookieBannerEnabled":true') && !out.includes('id="rtt-sq-cc"')) {
+    out = sqWords(out);
     const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + SQ_CSS + out.slice(h);
   }
   if (!out.includes("#rtt-cc{")) return out;
