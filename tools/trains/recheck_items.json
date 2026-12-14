@@ -993,5 +993,20 @@
     "title": ""
    }
   ]
+ },
+ "ca-santacruz-new-years-lights-train": {
+  "page": "/christmas-train-rides/california/new-years-holiday-lights-train-santa-cruz",
+  "items": [
+   {
+    "company": "roaringcamp",
+    "item": "348274",
+    "title": "New Years Holiday Lights Train - Standard Class Canopy Covered Car"
+   },
+   {
+    "company": "roaringcamp",
+    "item": "348275",
+    "title": "New Years Holiday Lights Train - 1st Class Coach Cars"
+   }
+  ]
  }
 }

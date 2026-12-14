@@ -72097,7 +72097,7 @@
    "page": "/christmas-train-rides/georgia/summerville-santa-special"
   },
   {
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-santacruz-v2-2-1280.jpg",
    "licensed": false,
    "exact": true,
    "dated": true,
@@ -72194,7 +72194,177 @@
     "Santa Cruz",
     6,
     0
-   ]
+   ],
+   "story": {
+    "lede": "Between Christmas and New Year's Eve, Roaring Camp turns its Holiday Lights Train into a New Year's party on rails: one departure a night at 6:30 pm from December 26 to 31, 2026, leaving the Santa Cruz Beach Boardwalk in front of Neptune's Kingdom for an hour through town to the edge of the forest at Highway 9 and back. A live DJ plays, light-up hula hoopers perform and every rider gets party favors. When we checked the booking calendar on December 14, all six nights had seats in both classes.",
+    "sections": [
+     {
+      "h": "Six nights, one train a night",
+      "p": [
+       "There is a single departure each evening at 6:30 pm, from Saturday, December 26 through New Year's Eve, Thursday, December 31. With only six trains in the whole run, New Year's Eve and the weekend nights are the ones we would book first. Roaring Camp says it can add departures without notice, so check the calendar if your night looks full.",
+       "It is an early evening ride, back at the Boardwalk around 7:30 pm. That makes it a way to mark the new year with young kids who will not stay up until midnight, then still be home for bedtime."
+      ]
+     },
+     {
+      "h": "Standard canopy car or First Class coach",
+      "p": [
+       "Standard Class rides the open canopy cars, $58.25 for adults 13 and up and $38.11 for children 2 to 12, fees included. First Class rides one of three enclosed coach cars, the Dickens, Victorian and Winter Wonderland cars, from $74.15 for adults and $48.71 for children. Under 2 ride free; everyone 2 and up needs a ticket.",
+       "No car is heated, and the canopy cars are open to the night air at the end of December. If your kids get cold easily, the coach cars are worth the difference. Either way, bring a warm layer for everyone."
+      ]
+     },
+     {
+      "h": "How we would plan the night",
+      "p": [
+       "We would park in the surface lot across the street from the Boardwalk, then collect tickets at the Party Room, left of the Boardwalk's main entrance, with the confirmation number ready. Give yourself time for both before 6:30, because the train leaves on time.",
+       "Tickets cannot be refunded unless you add Trip Protection when you book, which lets you refund, reschedule or turn tickets into a gift card up to an hour before departure. That is worth it on a winter night when rain can change plans. Dogs are not allowed, and the train is wheelchair accessible."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the New Year's Holiday Lights Train in Santa Cruz?",
+      "Every night from December 26 to 31, 2026, at 6:30 pm, from the Santa Cruz Beach Boardwalk. On December 14, all six nights had seats in both classes."
+     ],
+     [
+      "How much is the Roaring Camp New Year's train?",
+      "Standard canopy cars are $58.25 for adults and $38.11 for children 2 to 12, fees included. First Class coach cars start at $74.15 for adults and $48.71 for children. Under 2 ride free."
+     ],
+     [
+      "Is Santa on the New Year's train?",
+      "Roaring Camp lists a live DJ, light-up hula hoopers and party favors for the New Year's train, and does not list Santa. Santa rides the Holiday Lights Train through December 23."
+     ],
+     [
+      "Does the New Year's train run at midnight?",
+      "No. There is one train a night at 6:30 pm, including New Year's Eve, and it is back at the Boardwalk after about an hour."
+     ],
+     [
+      "Is the train heated?",
+      "No. The canopy cars are open and no car is heated, so bring jackets. First Class coach cars are enclosed and the warmer choice."
+     ],
+     [
+      "Can I get a refund?",
+      "Only if you add Trip Protection when you book, which allows a refund, reschedule or gift card up to an hour before departure."
+     ]
+    ],
+    "teaser": "One train a night at 6:30 pm, December 26 to 31, from the Santa Cruz Beach Boardwalk, with a live DJ, light-up hula hoopers and party favors. A New Year's ride kids can do before bedtime.",
+    "sources": [
+     "https://roaringcamp.com/holiday-lights/",
+     "https://fareharbor.com/embeds/book/roaringcamp/items/348274/calendar/",
+     "https://fareharbor.com/embeds/book/roaringcamp/items/348275/calendar/",
+     "https://fareharbor.com/embeds/book/roaringcamp/items/348274/?full-items=yes&flow=no"
+    ],
+    "checked": "2026-12-14",
+    "lightframe": true,
+    "media": {
+     "credit": "Roaring Camp Railroads",
+     "credit_url": "https://roaringcamp.com/",
+     "social": "ca-santacruz-v2-social",
+     "photos": [
+      {
+       "file": "ca-santacruz-v2-2",
+       "w": 1600,
+       "h": 1067,
+       "alt": "Canopy-covered open train cars outlined in colored lights and stars, parked by palm trees at dusk",
+       "cap": "The lit canopy cars, the Standard Class seats on the New Year's train."
+      },
+      {
+       "file": "ca-santacruz-v2-1",
+       "w": 2048,
+       "h": 1365,
+       "alt": "Locomotive 2641 with wreaths and outlined in lights at night beside a brightly lit Boardwalk building",
+       "cap": "Roaring Camp's light train locomotive at the Santa Cruz Beach Boardwalk."
+      },
+      {
+       "file": "ca-santacruz-v2-3",
+       "w": 2560,
+       "h": 2048,
+       "alt": "Riders leaning on the rail of a light-trimmed open car as it rolls past shops and parked cars at night",
+       "cap": "An open car rolling through Santa Cruz after dark."
+      }
+     ]
+    },
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Two classes, with prices from Roaring Camp's FareHarbor booking pages (checked December 14, 2026). Prices include fees.",
+     "lap": "Children under 2 ride free; everyone 2 and up needs a ticket.",
+     "cards": [
+      {
+       "name": "First Class coach cars",
+       "short": "First Class",
+       "adult": 74.15,
+       "child": 48.71,
+       "badge": "Out of the cold",
+       "top": true,
+       "who": "An enclosed coach car, the Dickens, Victorian or Winter Wonderland car, for a late December night when the open cars are chilly.",
+       "facts": [
+        "Enclosed coach cars",
+        "Same DJ, hula hoopers and party favors",
+        "Not heated, so still bring a layer"
+       ],
+       "child_ages": "2 to 12"
+      },
+      {
+       "name": "Standard Class canopy cars",
+       "short": "Standard",
+       "adult": 58.25,
+       "child": 38.11,
+       "badge": "Lowest price",
+       "who": "Open cars under a canopy roof, strung with lights, for families who like the night air.",
+       "facts": [
+        "Bench seating, no assigned seats",
+        "Open to the evening air",
+        "Same 6:30 pm train as First Class"
+       ],
+       "photo": "ca-santacruz-v2-2",
+       "photo_alt": "The lit canopy cars of the Holiday Lights Train",
+       "child_ages": "2 to 12"
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A New Year's Holiday Lights Train evening, from Roaring Camp's booking pages and FAQ.",
+     "source": "https://roaringcamp.com/holiday-lights/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Pack a warm layer",
+       "p": "No car is heated and the canopy cars are open. Add Trip Protection when you book if you might need to change nights."
+      },
+      {
+       "when": "Arriving",
+       "h": "Park across from the Boardwalk",
+       "p": "Use the surface lot across the street from the Santa Cruz Beach Boardwalk, and leave time to collect tickets."
+      },
+      {
+       "when": "Before 6:30 pm",
+       "h": "Collect tickets at the Party Room",
+       "p": "The Party Room is left of the Boardwalk's main entrance. Have your confirmation number ready."
+      },
+      {
+       "when": "About an hour on board",
+       "h": "DJ, hula hoopers and party favors",
+       "p": "The lit train leaves in front of Neptune's Kingdom and rolls through Santa Cruz to the edge of the forest at Highway 9 and back, with a live DJ and light-up hula hoopers."
+      },
+      {
+       "when": "Around 7:30 pm",
+       "h": "Back at the Boardwalk",
+       "p": "The train returns where it started, early enough for young kids to call it a New Year's celebration and still get to bed."
+      }
+     ]
+    },
+    "share_pitch": "A New Year's train ride from the Santa Cruz Beach Boardwalk, one train a night at 6:30 pm from December 26 to 31, with a live DJ, light-up hula hoopers and party favors.",
+    "seo": {
+     "why": "Dec 14 2026: new page for the New Year's run; no Search Console queries yet. Titles lead with Santa Cruz and New Year's, the words a parent searching after Christmas would use.",
+     "titles": [
+      "Santa Cruz New Year's Train {year}: Holiday Lights {from}",
+      "Santa Cruz New Year's Holiday Lights Train {year}",
+      "New Year's Train Santa Cruz {year}: Boardwalk Lights Ride"
+     ],
+     "lead": "Roaring Camp's New Year's Holiday Lights Train: one 6:30 pm train a night, December 26 to 31, from the Santa Cruz Beach Boardwalk."
+    }
+   },
+   "notes": []
   },
   {
    "image": null,

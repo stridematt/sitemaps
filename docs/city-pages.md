@@ -273,3 +273,31 @@ with French ones (`christmas-in-<city>-with-kids`). 70 have a today page; the 24
   when that page exists, and the live globe. English France pages link "Christmas events across France".
 - **Images:** French card text ("Noël à Paris", "Noël aujourd’hui et ce week-end"), files `christmas-events-<slug>-2026`
   and `-today-this-weekend-2026` in R2, rows in D1 with `lang` fr-FR / en-FR.
+
+## Build speed (Dec 14 2026): French rules, and visitors before background rebuilds
+
+Matt: Luxembourg (`noel-avec-les-enfants-luxembourg-ville`) took 6.2 s, Rouen 10 s, Kaunas 18 s. Two causes, both in
+the Worker; the browser side was fine (cached page: first paint 0.9 s, largest paint 1.0 s; the 3.4 s load event is the
+ads).
+
+1. **French pages: four rules ran over the whole 1.9 MB page** (scripts and styles included). `mdFrStale`'s sentence
+   rule tried up to 400 characters at every position, and its `: programme ... attendu` rule and `mdFrTrust`'s
+   `(date à confirmer)` rule start with optional spaces, tried at every position (quadratic in long runs of spaces:
+   Rouen's page has 223 KB of indentation, Luxembourg's 8 KB, which is why Rouen was slower). Now `segReplace` runs each
+   rule only on the stretch of text between tags (and, for the sentence rule, between full stops) that holds the word
+   every match needs. Same page byte for byte (`test/citybuild.test.mjs` compares with the old rules on 4,000 random
+   pages; Luxembourg, Rouen, Aix, Kaunas, Southampton, Aachen, Amersfoort, Ancona, A Coruna, Almada, Manchester and
+   Dublin built with old and new code are identical). Heal in Node: Luxembourg 936 to 622 ms, Rouen 1,878 to 640 ms,
+   Aix 1,777 to 577 ms.
+2. **Every city page waited for a build slot.** Workers Logs: Kaunas 765 ms of CPU in 18.05 s, Southampton 1.45 s of CPU
+   in 14.38 s. `healSlot` allows 2 builds per copy of the Worker, and since every page is shared (`sharedPage`) most
+   builds are background rebuilds of pages older than 5 minutes. A visitor with no copy to serve queued behind them, first
+   come first served, for up to 15 s (`HEAL_WAIT_MS`), then went ahead anyway. Now builds someone waits for go first
+   (rebuilds are marked in `HEAL_BG` by `sharedPage`'s refresh, and the cron warm-up by its `rtt-warm` user agent),
+   wait at most `HEAL_WAIT_FG_MS` (4 s), and a visitor asking for a page whose rebuild is still queued moves it to the
+   front (`healFg`). Still 2 builds at once. The hub goes through the same slots (`healed`, kind `hub`).
+
+Measure a page: `curl -s -o /dev/null -D - -H 'accept-encoding: gzip' https://www.rallytakesthetrain.com/<path>` shows
+`x-rtt-page` (hit, shared, stale, miss) and `x-rtt-build-ms` (how long the saved copy took to build, waits included);
+add `?x=123` to force a build. CPU against wall time per request: Workers Logs, Invocations, search the path. A big gap
+is waiting, not work.

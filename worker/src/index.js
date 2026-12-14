@@ -1848,6 +1848,7 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
   const refresh = () => {
     if (PAGE_REFRESHING.has(K.edge)) return;
     PAGE_REFRESHING.add(K.edge);
+    try { HEAL_BG.add(fr.req); } catch (e) { }   // Dec 14 2026: nobody waits for this build (healSlot)
     ctx.waitUntil((async () => { try { const m = await make(); if (m.save) await m.save; } catch (e) { console.log("page refresh", fr.path, e && e.message); } finally { PAGE_REFRESHING.delete(K.edge); } })());
   };
   let best = null;
@@ -5003,6 +5004,8 @@ root.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.cl
  try{if(window.gtag)window.gtag("event",on?"plan_remove":"plan_add",{event_slug:k,source:"weekend",city:CITY});}catch(e){}});
 paint();setInterval(paint,2000);document.addEventListener("visibilitychange",paint);
 tick();setInterval(tick,60000);})();</script>`;
+// bg (Dec 14 2026): nobody waits for this read (the state guides' recount after the page, a weekend page rebuilt behind
+// its last good copy): its build is a background build (HEAL_BG, healSlot), as is any read for a background request
 async function mdCityHtml(base, request, ctx, env, livePath, bg) {
   const live = await getLive(ctx, env);
   if (healerFor(base, live) !== "city") return null;
@@ -5011,7 +5014,9 @@ async function mdCityHtml(base, request, ctx, env, livePath, bg) {
   // (the today page and the .md copy included: healed() keys its cache by the old path, so reading the old post here
   // would put the old copy into the cache the new page is served from)
   const lp = livePath || MOVES.to.get(base) || "";
-  const h = await healed(new Request(new URL(lp || base, request.url).toString(), { headers: hd }), base, "city", live, ctx, env, bg);
+  const rq = new Request(new URL(lp || base, request.url).toString(), { headers: hd });
+  if (bg || healBg(request)) { try { HEAL_BG.add(rq); } catch (e) { } }
+  const h = await healed(rq, base, "city", live, ctx, env);
   return h && h.html ? h : null;
 }
 /* Dec 1 2026: a city page and its translation (Paris in English and in French) each have a today page; the two today
@@ -5126,13 +5131,15 @@ async function fhSlots(offers, days) {
     const m = /^fareharbor:([a-z0-9-]+):(\d+)$/.exec(x.id || ""); if (!m) return;
     const ds = days.filter((d) => (x.days || []).includes(d)).slice(0, 2); if (!ds.length) return;
     const base = `https://fareharbor.com/api/embed/${m[1]}/`;
-    const res = await Promise.all(ds.map((d) => get(`${base}availabilities-at-date/v1/?date=${d}&item_pks=${m[2]}&allow_unlisted_items=yes`)));
+    // Dec 14 2026 (weekend pages slow to build): the price lookup does not need the times, so both are asked for at once
+    // (it waited for them before: up to 2.5 s plus 2.5 s per experience). The same calls and the same card as before.
+    const [res, pj] = await Promise.all([Promise.all(ds.map((d) => get(`${base}availabilities-at-date/v1/?date=${d}&item_pks=${m[2]}&allow_unlisted_items=yes`))),
+      x.bs === "group" ? null : get(`${base}price-preview/per-item/v2/?date=${ds[0]}&item_pks=${m[2]}&include_breakdown=yes&allow_unlisted_items=yes`)]);
     const slots = [];
     res.forEach((j, i) => { for (const a of (j && j.availabilities) || []) { if (!a || a.status !== "bookable" || !/^\d+$/.test(String(a.id)) || String(a.item_id) !== m[2]) continue; const st = String(a.start_at || "").slice(11, 16); if (!/^\d{2}:\d{2}$/.test(st)) continue;
       slots.push({ d: ds[i], st, id: String(a.id), left: typeof a.remaining_capacity === "number" && a.remaining_capacity > 0 && a.remaining_capacity <= 10 ? a.remaining_capacity : null }); } });
     if (slots.length) x.slots = slots.sort((a, b) => (a.d + a.st).localeCompare(b.d + b.st));
     if (x.bs === "group") return;
-    const pj = await get(`${base}price-preview/per-item/v2/?date=${ds[0]}&item_pks=${m[2]}&include_breakdown=yes&allow_unlisted_items=yes`);
     const it = pj && (pj.items || [])[0], cts = ((it && it.price && it.price.breakdown && it.price.breakdown.customer_types) || []).filter((c) => c && c.price > 0);
     if (!cts.length || ((pj.details || {}).currency || "USD") !== "USD") return;
     const ad = cts.find((c) => /adult/i.test(c.singular || "")), ch = cts.find((c) => /child|kid|youth|junior/i.test(c.singular || ""));
@@ -5251,23 +5258,41 @@ function wkPoolCardsKey(base, day, gen, now = Date.now()) {
   return `https://rtt-heal.internal/pool-cards${base}?d=${day}&v=${encodeURIComponent(gen || "")}&t=${Math.floor(now / WK_POOL_CARDS_MS)}`;
 }
 __name(wkPoolCardsKey, "wkPoolCardsKey");
-async function wkPoolOne(b, request, ctx, env, day, gen, bg) {
+/* Dec 14 2026 (Matt: weekend pages slow; Florida's weekend page took 17 to 24 s to build): a state weekend page healed
+   every pool guide again whenever their ten minute copies had run out (Florida 20, about 1 s of Squarespace and 0.6 s of
+   healing each, two at a time), so whoever came then waited for all of them. Each guide's cards are now also kept for
+   the day (pool-cards-last, kept across deploys and events versions). A weekend build that asks for it (stale) takes that copy at
+   once when the ten minute one is gone, and the guides it took that way are healed again after the page has gone out,
+   one at a time (so a heal slot stays free for visitors), once per guide per copy of the Worker (WK_POOL_BG). Only a
+   guide with no cards today is healed while the visitor waits. The state guides' own counts do not ask for it. */
+var WK_POOL_LAST_S = 86400, WK_POOL_BG = new Map();
+function wkPoolLastKey(base, day) { return `https://rtt-heal.internal/pool-cards-last${base}?d=${day}`; }
+__name(wkPoolLastKey, "wkPoolLastKey");
+async function wkPoolOne(b, request, ctx, env, day, gen, stale, bg) {
   const key = wkPoolCardsKey(b, day, gen);
   try { const hit = await caches.default.match(key); if (hit) return await hit.text(); } catch (e) { }
+  if (stale) { try { const s = await caches.default.match(wkPoolLastKey(b, day)); if (s) { stale.push(b); return await s.text(); } } catch (e) { } }
   const x = await mdCityHtml(b, request, ctx, env, undefined, bg), cards = wkPoolCards((x && x.html) || "");
-  if (x && x.html) { try { ctx.waitUntil(caches.default.put(key, new Response(cards, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${WK_POOL_CARDS_MS / 1e3}` } })).catch(() => { })); } catch (e) { } }
+  if (x && x.html) { try { const hd = (s) => ({ headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${s}` } });
+    ctx.waitUntil(Promise.all([caches.default.put(key, new Response(cards, hd(WK_POOL_CARDS_MS / 1e3))), caches.default.put(wkPoolLastKey(b, day), new Response(cards, hd(WK_POOL_LAST_S)))]).catch(() => { })); } catch (e) { } }
   return cards;
 }
 __name(wkPoolOne, "wkPoolOne");
-// bg: nobody is waiting for these reads (the recount after the page, a weekend page rebuilt behind its last good copy):
-// their builds wait behind visitors' builds (healSlot)
-async function wkPoolOthers(pool, request, ctx, env, bg) {
-  const out = new Array(pool.length).fill("");
+// opt: { stale } today's last cards at once (weekend pages), { bg } nobody waits for these reads (background builds)
+async function wkPoolOthers(pool, request, ctx, env, opt) {
+  const out = new Array(pool.length).fill(""), stale = opt && opt.stale ? [] : null, bg = !!(opt && opt.bg);
   let gen = ""; try { const lv = await getLive(ctx, env); gen = (lv && lv.generated) || ""; } catch (e) { gen = ""; }
   const day = refToday();
   for (let i = 0; i < pool.length; i += WK_POOL_PAR) {
-    await Promise.all(pool.slice(i, i + WK_POOL_PAR).map((b, j) => wkPoolOne(b, request, ctx, env, day, gen, bg)
+    await Promise.all(pool.slice(i, i + WK_POOL_PAR).map((b, j) => wkPoolOne(b, request, ctx, env, day, gen, stale, bg)
       .then((c) => { out[i + j] = c || ""; }).catch(() => { out[i + j] = ""; })));
+  }
+  const due = (stale || []).filter((b) => !WK_POOL_BG.has(b));
+  if (due.length) {
+    const p = (async () => { for (const b of due) { try { await wkPoolOne(b, request, ctx, env, day, gen, null, true); } catch (e) { console.log("pool refresh", b, e && e.message); } } })()
+      .finally(() => { for (const b of due) if (WK_POOL_BG.get(b) === p) WK_POOL_BG.delete(b); });
+    for (const b of due) WK_POOL_BG.set(b, p);
+    try { ctx.waitUntil(p); } catch (e) { }
   }
   return out;
 }
@@ -5311,7 +5336,7 @@ async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
   const kv = env && env.RTT_ASSETS;
   const put = (k, v, age) => caches.default.put(k, new Response(JSON.stringify(v), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${age}` } })).catch(() => { });
   const run = async (bg) => {
-    const g = wkGuideCounts(await wkPoolHtml(html, pool, request, ctx, env, undefined, bg)); if (!g || !g.n) return;
+    const g = wkGuideCounts(await wkPoolHtml(html, pool, request, ctx, env, undefined, bg ? { bg: true } : undefined)); if (!g || !g.n) return;
     const v = { day, n: g.n, fr: g.fr }; WK_POOL_N.set(path, { ...v, at: Date.now() });
     const jobs = [put(key, v, 600), put(last, v, 43200)];
     if (kv) jobs.push(kv.put(wkPoolKvKey(path), JSON.stringify({ ...v, at: Date.now() }), { expirationTtl: WK_POOL_KV_TTL }).catch((e) => console.log("pool counts kv", e && e.message)));
@@ -5320,7 +5345,7 @@ async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
   /* Dec 14 2026: the recount behind a stale count starts once the page has gone out (afterPage), not while it is still
      being built: the Worker runs one thing at a time, so the 19 heals it started in the middle of the build held the
      reader of the stale page for about 10 s (California, measured) as if there were no count at all. Its builds are
-     background builds (healSlot), behind any visitor's. */
+     background builds (HEAL_BG), behind any visitor's. */
   const later = () => {
     if (WK_POOL_RUN.has(path)) return;
     let go; const p = new Promise((r) => { go = r; }).then(() => run(true)).catch((e) => console.log("pool counts", e && e.message)).finally(() => WK_POOL_RUN.delete(path)); WK_POOL_RUN.set(path, p);
@@ -5345,8 +5370,8 @@ async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
   const p = run().catch((e) => console.log("pool counts", e && e.message)).finally(() => WK_POOL_RUN.delete(path)); WK_POOL_RUN.set(path, p);
   await p;
 }
-async function wkPoolHtml(html, pool, request, ctx, env, top, bg) {
-  return wkPoolMerge(html, await wkPoolOthers(pool, request, ctx, env, bg), top);
+async function wkPoolHtml(html, pool, request, ctx, env, top, opt) {
+  return wkPoolMerge(html, await wkPoolOthers(pool, request, ctx, env, opt), top);
 }
 // the links under a capped state weekend page: every guide of the state, to its own weekend page
 /* Dec 10 2026 (Matt): the whole state's weekend numbers for a capped state weekend page (mdWeekendPage `pa`): events on
@@ -5369,16 +5394,23 @@ __name(wkPoolLinks, "wkPoolLinks");
    each deploy (the key carries BUILD). Whoever came first after that waited for the whole build. Now the last good copy
    of the day (wk-last, no BUILD, 6 hours) is served at once while a new one is built in the background, one build per
    page at a time in each copy of the Worker (WK_BUILD). Only a page never built today is built while the visitor waits. */
+var WK_LAST_KV_AT = new Map(), WK_LAST_KV_MS = 6e5;
 var WK_BUILD = new Map();
+function wkLastKv(path, day = refToday()) { return `wk-last:${day}:${path}`; }
+__name(wkLastKv, "wkLastKv");
 async function serveWeekend(base, path, request, ctx, env) {
   const head = request.method === "HEAD", key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`;
   const H = (x) => ({ "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": x });
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: H("hit") }); } catch (e) { }
   const last = `https://rtt-heal.internal/wk-last${path}?d=${refToday()}`;
-  // bg (Dec 14 2026): rebuilt behind the last good copy, so its pool reads wait behind visitors' builds (healSlot)
+  // bg (Dec 14 2026): rebuilt behind the last good copy, so its builds wait behind visitors' builds (HEAL_BG)
   const build = (bg) => { if (WK_BUILD.has(path)) return WK_BUILD.get(path);
     const p = buildWeekend(base, path, request, ctx, env, key, last, bg).finally(() => WK_BUILD.delete(path)); WK_BUILD.set(path, p); return p; };
   let old = null; try { old = await caches.default.match(last); } catch (e) { old = null; }
+  // Dec 14 2026: a data center with no copy of its own takes today's last good copy from KV (every data center shares it,
+  // and it outlives deploys), so only a page built nowhere today waits for a build
+  if (!old) { const kv = env && env.RTT_ASSETS; if (kv) { try { const t = await kv.get(wkLastKv(path)); if (t) { old = new Response(t);
+    ctx.waitUntil(caches.default.put(last, new Response(t, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=21600" } })).catch(() => { })); } } catch (e) { old = null; } } }
   if (old) {
     try { ctx.waitUntil(build(true).catch((e) => console.log("weekend rebuild", e && e.message))); } catch (e) { }
     return new Response(head ? null : old.body, { headers: H("stale") });
@@ -5388,21 +5420,42 @@ async function serveWeekend(base, path, request, ctx, env) {
   return new Response(head ? null : r.page, { headers: { ...H(r.status), "x-rtt-wx": r.wx ? "1" : "0" } });
 }
 __name(serveWeekend, "serveWeekend");
+/* Dec 14 2026 (Matt: "GET .../alabama-events/mobile-gulf-coast/best-christmas-activities/this-weekend" slow in Workers
+   Logs, 4 to 11 s): a weekend build waited for each of its sources one after another: the guide, then the services,
+   the place and its forecast (MET Norway), the weekend data (D1, Christmas Live, trains and FareHarbor's times and
+   prices), the hreflang index and the Christmas Live globe. None of them needs another, except the forecast (the guide
+   gives the place) and the weekend data (the guide gives the local day). Now the loaders and the weekend data start with
+   the guide (the day guessed from this page's last build or the city's longitude; asked for again in the rare case
+   the guide's own day differs), and the forecast is fetched while the weekend data is still coming in. The page is built from the
+   same answers as before, so it is the same page. */
+var WK_TZ = new Map();
+function wkDayGuess(base, now = Date.now()) {
+  // the guide's own offset from its last build here, else one from the city's longitude (an hour per 15 degrees)
+  let m = WK_TZ.get(base); if (typeof m !== "number") { const C = WK_CITY[base]; m = C && isFinite(+C.lng) ? Math.round(+C.lng / 15) * 60 : null; }
+  return typeof m === "number" ? new Date(now + m * 6e4).toISOString().slice(0, 10) : refToday(now);
+}
+__name(wkDayGuess, "wkDayGuess");
+export { serveWeekend, buildWeekend, wkDayGuess, wkLastKv, wkPoolLastKey };   // Dec 14 2026: weekend build speed (test/wkbuild.test.mjs)
 async function buildWeekend(base, path, request, ctx, env, key, last, bg) {
+  for (const j of [() => getServices(ctx), () => getIndex(ctx), () => getGlobe(ctx)]) { try { Promise.resolve(j()).catch(() => { }); } catch (e) { } }
+  const d0 = wkDayGuess(base), xd0 = wkNewBase(base) ? wkData(base, env, d0, ctx).then((v) => ({ v }), (e) => ({ e })) : null;
   let h = await mdCityHtml(base, request, ctx, env, undefined, bg);
   // Dec 10 2026 (Matt): a capped state page also keeps the uncapped merge of every pool guide (wkLeave ones too), for the
   // whole-state counts in its title, heading and description (poolAll; the list itself stays capped)
   let poolAll = null;
   { const PC = WK_CITY[base]; if (h && PC && PC.pool) { try { const lv = (PC.wkLeave && PC.wkLeave.bases) || [];
-    const others = await wkPoolOthers(PC.pool, request, ctx, env, bg);   // Dec 13 2026: a few at a time, cards only (memory)
+    const others = await wkPoolOthers(PC.pool, request, ctx, env, { stale: true, bg });   // Dec 13 2026: a few at a time, cards only (memory); Dec 14: today's last cards at once
     if (PC.poolTop) poolAll = wkPoolMerge(h.html, others);
     h = { ...h, html: wkPoolMerge(h.html, others.filter((x, i) => !lv.includes(PC.pool[i])), PC.poolTop) }; } catch (e) { console.log("weekend pool", e && e.message); } } }
   let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
-  let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }
+  const wxP = h ? (async () => { const ll = await mdGeo(h.html, base, ctx, env); return ll ? await mdForecast(ll[0], ll[1], ctx) : null; })().catch(() => null) : null;
   // Dec 4 2026: no city page to build from (Squarespace refusing the Worker and no saved copy yet): send the visitor to
   // the city page for now, not a 404; that visit saves the copy (healed) and the next request here is built from it
   if (!h) return new Response(null, { status: 302, headers: { location: SITE_ORIGIN + base, "cache-control": "no-store", "x-rtt-wk": "to-city" } });
-  let xd = null; if (wkNewBase(base)) { try { const L = mdLocalNow(h.html); xd = await wkData(base, env, L ? L.day : refToday(), ctx); } catch (e) { console.log("weekend data", e && e.message); } }
+  let xd = null; if (xd0) { try { const L = mdLocalNow(h.html), day = L ? L.day : refToday(); if (L) WK_TZ.set(base, L.tz);
+    const r = day === d0 ? await xd0 : await wkData(base, env, day, ctx).then((v) => ({ v }), (e) => ({ e }));
+    if (r.e) throw r.e; xd = r.v; } catch (e) { console.log("weekend data", e && e.message); } }
+  const wx = await wxP;
   let page = null; try { page = mdWeekendPage(h.html, base, sv, wx, xd, poolAll); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { page = crumbTidy(redirectLinks(page)); } catch (e) { }   // Dec 9 2026: the old state and town links point at the Virginia guides
@@ -5423,6 +5476,9 @@ async function buildWeekend(base, path, request, ctx, env, key, last, bg) {
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${wx ? 600 : 60}` } })).catch(() => { }));
   // the copy served while the next one is built (only a page with its weather: one without is rebuilt soon anyway)
   if (wx && last) ctx.waitUntil(caches.default.put(last, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=21600" } })).catch(() => { }));
+  // Dec 14 2026: and the copy every data center can take (KV), written at most every ten minutes per page per copy of the Worker
+  if (wx && last && env && env.RTT_ASSETS && Date.now() - (WK_LAST_KV_AT.get(path) || 0) > WK_LAST_KV_MS) { WK_LAST_KV_AT.set(path, Date.now());
+    ctx.waitUntil(env.RTT_ASSETS.put(wkLastKv(path), page, { expirationTtl: 21600 }).catch((e) => console.log("weekend last kv", e && e.message))); }
   return { page, status: h.status, wx };
 }
 __name(buildWeekend, "buildWeekend");
@@ -5989,7 +6045,8 @@ function mdFrTrust(html, today) {
     .replace(/Nous avons vérifié \d+ activités?/g, () => `Nous avons vérifié ${sg(N, "activité")}`)
     .replace(/(Oui[.,]\s*)\d+ sur \d+(\s*(?:sont gratuites|:|,|et dont|dont))?/g, (m, a, b) => `${a}${F} sur ${N}${b && /dont/.test(b) ? ", dont" : b || ""}`)
     .replace(/(?:L’une|L'une|l’une|l'une) des \d+ activités est gratuite/g, () => (F === 1 ? `L’une des ${N} activités est gratuite` : `${F} des ${N} activités sont gratuites`))
-    .replace(/\s*\((?:dates? encore provisoires?|date à confirmer)\)/g, "");
+;
+  out = segReplace(out, /\((?:dates? encore provisoires?|date à confirmer)\)/g, /\s*\((?:dates? encore provisoires?|date à confirmer)\)/g, "");   // Dec 14 2026: only where it can match (segReplace)
   out = cm.restore(out);
   // the jump links count the sections under them: what is still to come
   out = out.replace(/(<p class="rtt-fp__jump"[^>]*>[\s\S]*?<\/p>)/, (j) => j.replace(/>Gratuit </, ">Gratuites à venir <").replace(/>Payant ou tarif à vérifier </, ">Payantes à venir <"));
@@ -6057,20 +6114,46 @@ function mdFrTrust(html, today) {
 }
 /* Dec 1 2026: sentences written while the season was being researched ("n'étaient pas encore publiés début
    novembre", "Au 7 novembre 2026, …", "attendu le 13 novembre") lose their past date stamps and speak in the present */
+/* Dec 14 2026 (Matt: "fix this one 6.2 second load time", the Luxembourg page; Rouen took 10 s): these rules ran over
+   the whole 1.9 MB page, 750 KB of inline scripts and 350 KB of styles included. The sentence rule tries up to 400
+   characters forward at every one of the page's 1.9 million positions: about 600 ms of a French city page's 1 s heal in
+   Node, and on Rouen the ": programme ... attendu" rule (its leading spaces are tried at every position) and the
+   "(date à confirmer)" rule in mdFrTrust added 200 ms more. No match of any of these rules can hold a < or a >, so each
+   rule now runs only on the stretches between two tags that hold a word every match needs (segReplace). The page comes
+   out byte for byte the same (test/frstale.test.mjs). */
+function segReplace(html, needle, re, to, ends = "") {
+  // needle: a global regex for a piece of text every match of re contains; re: global, its matches never hold < or >,
+  // and to never reads the match's offset or the whole string (a stretch is not the whole page). ends: characters a
+  // match can only hold as its last one (the sentence rule's . ! ?): a stretch also stops just after one of them.
+  needle.lastIndex = 0; let parts = null, last = 0, m;
+  const E = [...ends].map((c) => c.charCodeAt(0)), stop = (c) => c === 60 || c === 62, end = (c) => E.includes(c);
+  while ((m = needle.exec(html))) {
+    const i = m.index; let s = i, e = i;
+    while (s > last) { const c = html.charCodeAt(s - 1); if (stop(c) || end(c)) break; s--; }
+    while (e < html.length) { const c = html.charCodeAt(e); if (stop(c)) break; e++; if (end(c)) break; }
+    const seg = html.slice(s, e), r = seg.replace(re, to);
+    if (r !== seg) { (parts || (parts = [])).push(html.slice(last, s), r); last = e; }
+    needle.lastIndex = Math.max(e, i + 1);
+  }
+  if (!parts) return html;
+  parts.push(html.slice(last));
+  return parts.join("");
+}
+__name(segReplace, "segReplace");
 function mdFrStale(html) {
   const A = "(?:’|'|&rsquo;|&#x27;|&#39;)", S = "(?:\\s|&nbsp;|\u00a0|\u202f)";
-  const R = (re, to) => (html = html.replace(new RegExp(re, "g"), to));
-  R(`(?:Début|Fin|Au début de|À la fin de) (?:novembre|octobre)(?: 2026)?, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
-  R(`Au \\d{1,2} (?:novembre|octobre) 2026, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
-  html = html.replace(/[^.!?<>]{0,400}?(?:\bpas\b|\baucune?\b|\bn’a été\b)[^.!?<>]{0,400}?[.!?]/g, (sent) => sent
+  const R = (needle, re, to) => (html = segReplace(html, needle, new RegExp(re, "g"), to));
+  R(/ (?:novembre|octobre)/g, `(?:Début|Fin|Au début de|À la fin de) (?:novembre|octobre)(?: 2026)?, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
+  R(/ (?:novembre|octobre)/g, `Au \\d{1,2} (?:novembre|octobre) 2026, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
+  html = segReplace(html, /\bpas\b|\baucune?\b|\bn’a été\b/g, /[^.!?<>]{0,400}?(?:\bpas\b|\baucune?\b|\bn’a été\b)[^.!?<>]{0,400}?[.!?]/g, (sent) => sent
     .replace(new RegExp(`${S}+(?:en${S}+)?(?:au début de|début|fin|en|à la mi-|mi-)${S}*(?:novembre|octobre)(?:${S}2026)?(?=${S}*(?:dans les sources consultées)?${S}*[.;:,)])`, "g"), "")
-    .replace(new RegExp(`${S}+(?:au moment de la consultation|dans les sources consultées|à ce jour|à ce stade)(?=${S}*[.;:,)])`, "g"), ""));
-  R(`n${A}étai(t|ent)${S}+pas${S}+(encore${S}+)?`, (m, t) => (t === "t" ? "n’est pas " : "ne sont pas ") + (m.includes("encore") ? "encore " : ""));
-  R(`n${A}avai(t|ent)${S}+pas${S}+(encore${S}+)?publié`, (m, t) => (t === "t" ? "n’a pas " : "n’ont pas ") + "encore publié");
-  R(`Le programme (complet|détaillé)(?: de l${A}édition 2026)? est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)\\.`, (m, k) => `Le programme ${k} est sur le site de l’organisateur.`);
-  R(`Programme complet attendu le \\d{1,2} novembre(?: 2026)?\\.`, "Programme complet sur le site de l’organisateur.");
-  R(`${S}*[:;]${S}*(?:le )?programme (?:complet|détaillé) (?:de l${A}édition 2026 )?est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)`, "");
-  R(`les fêtes d${A}Antibes commencent le 5 décembre`, "les fêtes d’Antibes commencent le 5 décembre");
+    .replace(new RegExp(`${S}+(?:au moment de la consultation|dans les sources consultées|à ce jour|à ce stade)(?=${S}*[.;:,)])`, "g"), ""), ".!?");
+  R(/étai/g, `n${A}étai(t|ent)${S}+pas${S}+(encore${S}+)?`, (m, t) => (t === "t" ? "n’est pas " : "ne sont pas ") + (m.includes("encore") ? "encore " : ""));
+  R(/avai/g, `n${A}avai(t|ent)${S}+pas${S}+(encore${S}+)?publié`, (m, t) => (t === "t" ? "n’a pas " : "n’ont pas ") + "encore publié");
+  R(/programme/g, `Le programme (complet|détaillé)(?: de l${A}édition 2026)? est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)\\.`, (m, k) => `Le programme ${k} est sur le site de l’organisateur.`);
+  R(/Programme/g, `Programme complet attendu le \\d{1,2} novembre(?: 2026)?\\.`, "Programme complet sur le site de l’organisateur.");
+  R(/programme/g, `${S}*[:;]${S}*(?:le )?programme (?:complet|détaillé) (?:de l${A}édition 2026 )?est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)`, "");
+  R(/Antibes/g, `les fêtes d${A}Antibes commencent le 5 décembre`, "les fêtes d’Antibes commencent le 5 décembre");
   return html;
 }
 /* the same box in French, built from the cards (the French pages' own summary box is written differently) */
@@ -11058,48 +11141,52 @@ var HEAL_SRC_PUT = new Map();
    - The same page asked for again while it is being built waits for that build (HEAL_RUN) instead of building it again.
    - At most HEAL_SLOTS (2) page builds run at once in one copy of the Worker; the rest wait their turn (never more
      than HEAL_WAIT_MS, then they go ahead). A page already in the cache never waits. */
-var HEAL_RUN = new Map(), HEAL_SLOTS = 2, HEAL_BUSY = 0, HEAL_QUEUE = [], HEAL_WAIT_MS = 15e3;
-/* Dec 14 2026 (Matt: "fix this type of page", /hawaii-events/best-christmas-activities in Workers Logs): a state guide's
-   whole-state count heals every pool guide (California 19, about 2.2 MB each, 11 s of CPU in Node) every ten minutes in
-   each data center. That recount took both slots, so for its whole length any other page that needed building in that
-   copy of the Worker (the Hawaii guide, a city page) waited behind it, up to HEAL_WAIT_MS each. Builds nobody is waiting
-   for (bg: the pool recount, a weekend page rebuilt behind its last good copy) now use at most HEAL_BG_SLOTS (1) of the
-   slots and wait behind every visitor's build; a visitor who asks for a page queued as a background build moves it to the
-   front (healPromote). The number of builds at once is unchanged (HEAL_SLOTS). */
-var HEAL_BG_SLOTS = 1, HEAL_BG_BUSY = 0;
+/* Dec 14 2026 (Matt: Luxembourg 6.2 s, Rouen 10 s, Kaunas 18 s; Workers Logs: Kaunas 765 ms of CPU in 18.05 s, Southampton
+   1.45 s of CPU in 14.38 s): a city page build mostly waited for a slot. Every page is shared now (sharedPage), and a page
+   older than 5 minutes is rebuilt after its response has gone out, so most builds in a copy of the Worker are these
+   background rebuilds, and a visitor with no copy to serve queued behind them, first come first served, for up to the
+   full 15 s before going ahead anyway. Now a build someone is waiting for (HEAL_FG) goes before every background one
+   (HEAL_BG: sharedPage's rebuilds and the cron's warm-up), waits at most HEAL_WAIT_FG_MS, and a visitor who asks for a
+   page whose background rebuild is still queued moves that build to the front. Still at most 2 builds at once. */
+var HEAL_RUN = new Map(), HEAL_SLOTS = 2, HEAL_BUSY = 0, HEAL_QUEUE = [], HEAL_WAIT_MS = 15e3, HEAL_WAIT_FG_MS = 4e3;
+var HEAL_BG = new WeakSet();
+function healBg(request) {
+  try { return !!request && (HEAL_BG.has(request) || /^rtt-warm\//.test(request.headers.get("user-agent") || "")); } catch (e) { return false; }
+}
+__name(healBg, "healBg");
+// tk: { bg } for this build; a waiting build is woken by tk.go, and gives up waiting after its own time limit
+async function healSlot(fn, tk = {}) {
+  if (HEAL_BUSY >= HEAL_SLOTS) await new Promise((r) => {
+    tk.go = () => { clearTimeout(tk.t); tk.go = null; const i = HEAL_QUEUE.indexOf(tk); if (i >= 0) HEAL_QUEUE.splice(i, 1); r(); };
+    tk.t = setTimeout(tk.go, tk.bg ? HEAL_WAIT_MS : HEAL_WAIT_FG_MS); HEAL_QUEUE.push(tk);
+  });
+  HEAL_BUSY++;
+  try { return await fn(); } finally { HEAL_BUSY--; healNext(); }
+}
 function healNext() {
-  const free = HEAL_SLOTS - HEAL_BUSY; if (free <= 0) return;
-  let i = HEAL_QUEUE.findIndex((q) => !q.bg);
-  if (i < 0 && HEAL_BG_BUSY < HEAL_BG_SLOTS) i = HEAL_QUEUE.findIndex((q) => q.bg);
-  if (i >= 0) { const [q] = HEAL_QUEUE.splice(i, 1); q.go(); }
+  if (!HEAL_QUEUE.length) return;
+  const i = HEAL_QUEUE.findIndex((w) => !w.bg), w = HEAL_QUEUE[i < 0 ? 0 : i];
+  if (w.go) w.go(); else HEAL_QUEUE.splice(HEAL_QUEUE.indexOf(w), 1);
 }
 __name(healNext, "healNext");
-async function healSlot(fn, bg, key) {
-  const room = () => HEAL_BUSY < HEAL_SLOTS && (!bg || HEAL_BG_BUSY < HEAL_BG_SLOTS) && !HEAL_QUEUE.some((q) => !q.bg || bg);
-  let q = null;
-  if (!room()) await new Promise((r) => { q = { bg: !!bg, key, go: null }; const t = setTimeout(() => { const i = HEAL_QUEUE.indexOf(q); if (i >= 0) HEAL_QUEUE.splice(i, 1); r(); }, HEAL_WAIT_MS); q.go = () => { clearTimeout(t); r(); }; HEAL_QUEUE.push(q); });
-  const asBg = q ? q.bg : !!bg;   // promoted while it waited: counted as a visitor's build from here
-  HEAL_BUSY++; if (asBg) HEAL_BG_BUSY++;
-  try { return await fn(); } finally { HEAL_BUSY--; if (asBg) HEAL_BG_BUSY--; healNext(); }
+// a visitor now waits for this build: it goes before the background ones, with a visitor's time limit
+function healFg(tk) {
+  if (!tk || !tk.bg) return;
+  tk.bg = false;
+  if (tk.go) { clearTimeout(tk.t); tk.t = setTimeout(tk.go, HEAL_WAIT_FG_MS); }
 }
+__name(healFg, "healFg");
 __name(healSlot, "healSlot");
-function healPromote(key) {
-  const q = HEAL_QUEUE.find((x) => x.bg && x.key === key); if (!q) return false;
-  q.bg = false; HEAL_QUEUE.splice(HEAL_QUEUE.indexOf(q), 1);
-  const i = HEAL_QUEUE.findIndex((x) => x.bg); HEAL_QUEUE.splice(i < 0 ? HEAL_QUEUE.length : i, 0, q);
-  healNext(); return true;
-}
-__name(healPromote, "healPromote");
-async function healed(request, path, kind, live, ctx, env, bg) {
+async function healed(request, path, kind, live, ctx, env) {
   const k = `${kind} ${path} ${refToday()} ${live && live.generated || ""}`;
-  const run = HEAL_RUN.get(k);
-  if (run) { if (!bg) healPromote(k); try { const r = await run; if (r && r.html) return r; } catch (e) { } }
-  const p = healed0(request, path, kind, live, ctx, env, false, bg, k);
-  HEAL_RUN.set(k, p);
+  const run = HEAL_RUN.get(k), bg = healBg(request);
+  if (run) { if (!bg) healFg(run.tk); try { const r = await run; if (r && r.html) return r; } catch (e) { } }
+  const tk = { bg }, p = healed0(request, path, kind, live, ctx, env, false, tk);
+  p.tk = tk; HEAL_RUN.set(k, p);
   try { return await p; } finally { if (HEAL_RUN.get(k) === p) HEAL_RUN.delete(k); }
 }
 __name(healed, "healed");
-async function healed0(request, path, kind, live, ctx, env, inSlot, bg, runKey) {
+async function healed0(request, path, kind, live, ctx, env, inSlot, tk) {
   const today = refToday();
   // Dec 2 2026 (Matt: "auto updates like the today pages"): explorer pages are rebuilt every 10 minutes, the same
   // rhythm as the today pages, so what's on today, the open/closed lines and the dates in the page stay current
@@ -11112,7 +11199,7 @@ async function healed0(request, path, kind, live, ctx, env, inSlot, bg, runKey) 
   }
   // not in the cache: build it in one of the slots (the cache is looked at again there: a build that finished while
   // this one waited has put the page in it)
-  if (!inSlot) return healSlot(() => healed0(request, path, kind, live, ctx, env, true), bg, runKey);
+  if (!inSlot) return healSlot(() => healed0(request, path, kind, live, ctx, env, true, tk), tk);
   let origin = await originFetch(request);
   let html;
   // Dec 4 2026: Squarespace answers the Worker's own requests (the today pages, the .md copies) with 429 while
@@ -13973,7 +14060,7 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, healBg, healFg, HEAL_BG, segReplace, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
 export { siteDietOnly };
 export { RTT_REDIRECTS, RTT_REDIRECT_KEYS, redirectTargets, flagshipWarm, wkPoolCountsLoad, wkPoolOthers, wkPoolCardsKey, wkPoolKvKey, wkPoolPrevDay };   // Dec 13 2026: state guide build speed (stateperf.test.mjs)
-export { healed, healPromote, afterPage, afterPageOpen, afterPageRun };   // Dec 14 2026: state guide recount after the page, background builds last (staterecount.test.mjs)
+export { healed, afterPage, afterPageOpen, afterPageRun };   // Dec 14 2026: state guide recount after the page, as a background build (staterecount.test.mjs)

@@ -509,7 +509,10 @@
     ],
     "ca-santacruz-new-years-lights-train": [
       "roaringcamp",
-      348274
+      [
+        348274,
+        348275
+      ]
     ],
     "ma-adams-mistletoe-magic": [
       "berkshiretrains",

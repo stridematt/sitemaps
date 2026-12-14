@@ -27,7 +27,7 @@ await t("the pieces are wired in: one pass in movePast and healCity, builds thro
   assert.match(src, /\{ const cut = cutCards\(html, ended\); out = cut\.out; for \(const b of cut\.blocks\) blocks\.push\(b\); \}/);
   assert.ok(!src.includes("blocks.push(out.slice(start, end)); out = out.slice(0, start) + out.slice(end)"), "no copy of the page per ended card");
   assert.ok(!/for \(const c of \[\.\.\.past\]\.sort\(\(a, b\) => b\.start - a\.start\)\) \{\s*const end = sectionEnd\(out, c\.start\);/.test(src), "no copy of the page per gone card");
-  assert.match(src, /if \(!inSlot\) return healSlot\(\(\) => healed0\(request, path, kind, live, ctx, env, true\), bg, runKey\);/);
-  assert.match(src, /const run = HEAL_RUN\.get\(k\);/);
+  assert.match(src, /if \(!inSlot\) return healSlot\(\(\) => healed0\(request, path, kind, live, ctx, env, true, tk\), tk\);/);
+  assert.match(src, /const run = HEAL_RUN\.get\(k\)/);
 });
 console.log(`${n} passed`);

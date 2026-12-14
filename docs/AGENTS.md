@@ -200,14 +200,18 @@ The repo is laid out so agents on different cities or features touch different l
   check, no new check after 20 s, a live guide believed for an hour, and the answers kept in the data center's cache
   (`test/guardsweep.test.mjs`). In Workers Logs, wall time far above CPU time with that message means background work,
   not the visitor's wait. Anything new in `ctx.waitUntil`: bounded, parallel where it can be, and with a deadline.
+- **Time: a page that is slow to arrive is usually waiting, not working.** Workers Logs show CPU and wall time per
+  request: Kaunas used 765 ms of CPU in 18 s (Dec 14 2026), queued in `healSlot` behind background rebuilds. Builds
+  someone waits for now go first (`HEAL_BG`, `healFg`, at most 4 s of waiting). And a regular expression that starts with
+  an optional part and runs over a whole 2 MB page is tried at every position: `mdFrStale` was 60% of a French city
+  page's build. Run such rules only where they can match (`segReplace`). [city-pages.md](city-pages.md), "Build speed".
 - **"In the background" is not free in a Worker.** One copy of the Worker runs one thing at a time, so `ctx.waitUntil`
   work started in the middle of a build still holds that build. The state guides' recount (19 heals on California) was
-  started before the page was finished: its reader waited 10.8 s for a page with a perfectly good stale count, and it
-  took both heal slots, so the Hawaii guide or any other page built in that copy waited behind it. Work nobody waits
-  for goes on `afterPage(ctx, job)` (starts once the response is out) and builds through `healSlot(fn, true)` (one
-  slot, behind visitors). In Workers Logs, wall time includes this after-the-page work: a 20 s wall time with 1 s of
-  CPU on a page view is not a slow page. The request Matt reported (Hawaii state guide, Dec 14 2026) had no error at
-  all; the memory errors had stopped at 00:18 PST, before #1228 deployed.
+  started before the page was finished: its reader waited 10.8 s for a page with a perfectly good stale count. Work
+  nobody waits for goes on `afterPage(ctx, job)` (starts once the response is out), and its builds are marked background
+  (`HEAL_BG`, through `mdCityHtml(..., { bg: true })`). In Workers Logs, wall time includes this after-the-page work: a
+  20 s wall time with 1 s of CPU on a page view is not a slow page. The request Matt reported (Hawaii state guide, Dec 14
+  2026) had no error at all; the memory errors had stopped at 00:18 PST, before #1228 deployed.
 - A style that arrives late in the HTML for something near the top shifts the page: the ride photo's Share button was
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,
