@@ -6,4 +6,4 @@
 - Files I will change: worker/src/index.js (guardedLinks, redirectLinks, guideLive, wkPoolOthers, wkPoolCountsLoad, flagshipWarm and the flagship sharedPage call), worker/test/stateperf.test.mjs, .github/workflows/worker.yml (one test line)
 - Files I will regenerate: none
 - Overlap: perf/flagship-guide-memory claims guardedLinks, redirectLinks, wkPoolCountsLoad and guideLive too; whichever merges second rebases on the other
-- Status: PR open
+- Status: PR #1227
