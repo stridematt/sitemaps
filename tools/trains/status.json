@@ -3017,7 +3017,7 @@
  "mo-monett": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "price": "Coach $25 adults, $19.60 children 3 to 12; Premium and Silver Feather downstairs $35 and $24.50; Silver Feather dome $45 and $31.50; toddlers under 3 on a lap $2",
   "price_low": 19.6,
   "price_high": 45,
@@ -3068,7 +3068,10 @@
     ""
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+  "note": "Ticket prices read from the FareHarbor listing on December 14, 2026.",
+  "sold_dates": [],
+  "tickets": "On sale: every remaining day had seats on the booking calendar (checked December 14, 2026)",
+  "few_left": null
  },
  "nh-lincoln-evening": {
   "status": "update",
