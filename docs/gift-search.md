@@ -147,6 +147,17 @@ rows and the gift list use a short **Get it**. The heart save button is now **+ 
 once saved); the heart stays only on the My gift list button. On phones the two buttons on cards and #1 tiles stack
 full width. GA events are unchanged.
 
+## Rally's Gift Matcher and its sticky bar on the guides (Dec 14 2026)
+
+The finder under the hero is now called **Rally's Gift Matcher** (widget eyebrow and the edge's no-script form).
+Once it scrolls off screen, a two-sided bar slides in under the site header (`#rgs-stk`, built by `stickyMatcher` in
+`inject.js`): left, Rally's Gift Matcher ("The perfect gift for a 6 year old in 3 taps", or "Back to your matches"
+after a search), which scrolls back up to it; right, the gift list ("Start a gift list", then "My gift list" with the
+count), which opens the list. It hides again when the Matcher is in view or the gifts are behind you, and while it
+shows the corner list button steps aside. Computers: over the main column, clear of the "On this page" sidebar. Phones:
+full width with 8px sides, titles only. GA: `gift_sticky_view` (first time it shows), `gift_sticky_click`
+(`side`: matcher or list, `list_count`). Checked in `gifts/test/visual/guide_top.py`.
+
 ## Search titles and descriptions of the 80 guides (Dec 14 2026)
 
 Matt: urgency of getting it before Christmas, tied to the age and the kind of gift. The Worker sets them as it serves

@@ -113,7 +113,7 @@ export function finderSlot(age, cat) {
   const what = CAT_WORD[cat] || "gift";
   return '<div id="rgs-top" data-top="1">'
     + '<form class="rgs-fb" action="/best-christmas-gifts-for-kids" method="get" role="search">'
-    + '<p class="rgs-fb__e">Gift finder</p><h2 class="rgs-fb__h">Find the perfect ' + what + ' for ' + (String(age) === "8" ? "an " : "a ") + age + ' year old</h2>'
+    + '<p class="rgs-fb__e">Rally&rsquo;s Gift Matcher</p><h2 class="rgs-fb__h">Find the perfect ' + what + ' for ' + (String(age) === "8" ? "an " : "a ") + age + ' year old</h2>'
     + '<input type="hidden" name="age" value="' + age + '">'
     + '<div class="rgs-fb__r"><input type="text" name="q" maxlength="200" aria-label="What do they love?" placeholder="e.g. loves dinosaurs and Bluey">'
     + '<button type="submit">Find gifts</button></div></form></div>';
