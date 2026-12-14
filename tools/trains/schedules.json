@@ -14797,13 +14797,8 @@
 "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/calendar/2026/12/",
 "status": "posted",
 "from": "guide",
-"checked": "2026-12-09",
-"departures": 52,
-"sold_times": {
-"2026-12-12": [
-"16:00"
-]
-}
+"checked": "2026-12-14",
+"departures": 52
 },
 "pa-rockhill-santas-trolley": {
 "sched": {

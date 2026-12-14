@@ -56788,7 +56788,7 @@
    "price_low": 22,
    "price_high": 32,
    "free": false,
-   "tickets": "On sale: on December 9, 2026, 25 of the 26 remaining departures were open and the Saturday, December 12 4:00 pm train was sold out; Fridays run at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sundays at 1:00, 2:30, 4:00 and 5:30 pm",
+   "tickets": "On sale: on December 14, 2026, all 13 departures on the last weekend, December 18 to 20, had seats, with 2 spots left on the Saturday, December 19 4:00 pm train; Friday trains at 4:00, 5:30 and 7:00 pm, Saturday at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sunday at 1:00, 2:30, 4:00 and 5:30 pm",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 on a lap ride free",
@@ -56894,11 +56894,6 @@
      "17:30"
     ]
    },
-   "sold_times": {
-    "2026-12-12": [
-     "16:00"
-    ]
-   },
    "tiers": [
     [
      "Adult coach (13+)",
@@ -56927,25 +56922,25 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/calendar/2026/12/",
-   "sched_checked": "2026-12-09",
+   "sched_checked": "2026-12-14",
    "departures": 52,
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Ticket prices and seats read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
-    "lede": "Christmas in Coal Country is the East Broad Top Railroad's hour-long Santa train from the decorated Orbisonia Station, 421 Meadow Street in Rockhill Furnace. You ride a three-foot narrow gauge line in historic cars warmed by coal stoves, Santa visits every family and gives each child a gift, and every passenger gets hot chocolate and a cookie. Trains run Friday through Sunday until December 20, four on Sundays.",
+    "lede": "Christmas in Coal Country is the East Broad Top Railroad's hour-long Santa train from the decorated Orbisonia Station, 421 Meadow Street in Rockhill Furnace. You ride a three-foot narrow gauge line in historic cars warmed by coal stoves, Santa visits every family and gives each child a gift, and every passenger gets hot chocolate and a cookie. The last weekend is December 18 to 20, with three trains on Friday, six on Saturday and four on Sunday, December 20.",
     "sections": [
      {
       "h": "When to go and what it costs",
       "p": [
-       "The 2026 season runs Fridays, Saturdays and Sundays from November 27 to December 20, with trains at 4:00, 5:30 and 7:00 pm on Fridays, six a day from 11:00 am to 7:00 pm on Saturdays, and at 1:00, 2:30, 4:00 and 5:30 pm on Sundays. The 4 pm train and later ones come back after dark in December; the late morning trains suit toddlers. Trains run rain, snow or shine.",
+       "The 2026 season ends with one more weekend: Friday, December 18 at 4:00, 5:30 and 7:00 pm, Saturday, December 19 at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, and Sunday, December 20 at 1:00, 2:30, 4:00 and 5:30 pm. When we checked the booking calendar on December 14, every one of those 13 trains had seats, with only 2 spots left on the Saturday 4:00 pm train. The 4 pm train and later ones come back after dark in December; the late morning trains suit toddlers. Trains run rain, snow or shine.",
        "Coach seats are $28 for adults 13 and up and $22 for children 2 to 12. Caboose seats are $32 and $26. Children under 2 ride free on the lap of a paying adult 18 or older. Coach seats are assigned, with big windows; the caboose is one the EBT scratch-built in its own shops in the 1920s, and riding in it puts children where the crew used to sit. There are no refunds, but the full value of a ticket can be moved to a credit. Groups of 20 or more book through the station."
       ]
      },
      {
       "h": "Before and after the ride",
       "p": [
-       "The ticket includes letters to Santa and the model train display at the station, so arrive early or stay after. The railroad asks everyone to be there at least half an hour before departure. Food vendors at Orbisonia Station sell meals, drinks and snacks.",
+       "The ticket includes letters to Santa and the model train display at the station, so arrive early or stay after. Check in at the ticket window at least 15 minutes before your train, or the railroad may release your seats. Food vendors at Orbisonia Station sell meals, drinks and snacks.",
        "There are no restrooms on the train, so use the public restrooms at the station first. A hydraulic lift that carries up to 600 pounds loads wheelchairs; book the wheelchair rider under the Wheelchair ticket type and the rest of your group sits in the same car. Boarding otherwise means several steep, narrow steps, and anyone can ask for the lift. Only trained service animals ride. Engines and cars can change without notice."
       ]
      },
@@ -56960,7 +56955,7 @@
     "qa": [
      [
       "When is Christmas in Coal Country at the East Broad Top in 2026?",
-      "Fridays through Sundays from November 27 to December 20, 2026: Fridays at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, and Sundays at 1:00, 2:30, 4:00 and 5:30 pm, from Orbisonia Station, 421 Meadow Street, Rockhill Furnace."
+      "Fridays through Sundays to December 20, 2026. The last trains are Friday, December 18 at 4:00, 5:30 and 7:00 pm, Saturday, December 19 at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, and Sunday, December 20 at 1:00, 2:30, 4:00 and 5:30 pm, from Orbisonia Station, 421 Meadow Street, Rockhill Furnace."
      ],
      [
       "How much is the East Broad Top Santa train?",
@@ -56986,7 +56981,7 @@
      "https://eastbroadtop.com/about/history/",
      "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/"
     ],
-    "checked": "2026-12-09",
+    "checked": "2026-12-14",
     "lightframe": true,
     "seo": {
      "why": "Search Console, 28 days to Dec 7 2026: 128 impressions and no clicks at position 6.5. 'christmas in coal country' and 'christmas in coal country train ride' lead, so the title uses the full phrase plus East Broad Top steam.",
@@ -57103,7 +57098,8 @@
     "Shippensburg",
     0,
     24
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
