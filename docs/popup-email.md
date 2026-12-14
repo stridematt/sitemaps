@@ -13,7 +13,10 @@ people who are not ready to book.
 - After sending: "Sent. Check your inbox for the booking link to <ride>." The booking button stays.
 - A hidden bot trap field: if it is filled, nothing is sent.
 
-## The test
+## The test (ended Dec 13 2026)
+
+Matt ended the split the same night: every ad visitor gets the email path (`popup_test` is `email`); `?rtt_ab=control` still shows the plain popup for checks. The notes below describe how it ran.
+
 
 Each ad session is put in one arm and keeps it for the session (`sessionStorage rtt-cp-ab`):
 `email` (sees the email path) or `control` (the popup as before). Every popup event carries `popup_test`. Compare the
@@ -80,3 +83,11 @@ The checking animation draws Rally's own Christmas train (`RallyTrain.draw` from
 the same art as the ride page boarding pass and Christmas Live) on a canvas in the track. The script loads as soon as
 an ad visitor's popup is due; until it is ready the small SVG train runs, and `has-rally` on `#rtt-cp` swaps them.
 Reduced motion: Rally waits at the end of the track.
+
+## The box on the ride page (Dec 13 2026)
+
+`trEmailBox` puts the same offer on the ride page, under the tickets box and date picker, for every visitor, on every
+ride that books through Rally's FareHarbor link while seats are open (the rides the ads run for). Same fields and
+hook, `gate_version` cp-email-1 (so the zap's Gmail step sends the booking link), `source` "ride page email box",
+`trigger` page_box. GA4: `ride_email_box_view`, `ride_email_box_start`, `ride_email_error`, `ride_email_submit`
+(`optin_next_season`), all with `from` page_box. No `generate_lead`.

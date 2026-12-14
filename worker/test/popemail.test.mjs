@@ -85,4 +85,30 @@ const names = (evs) => evs.map((e) => e[0]);
   const u = TR.trGoPage(null, "email", false); assert.equal(u.status, 302); assert.equal(u.headers.get("location"), "https://www.rallytakesthetrain.com/christmas-train-rides");
   ok("go link: counts the click and goes to the referral link; nothing left to book goes to the ride page; unknown ride to the hub"); }
 
+
+{ const { P, evs } = await run("?gclid=x", async () => {});
+  assert.equal(P.querySelector("[data-cp-em]").hidden, false, "no A/B: every ad visitor gets the email path");
+  assert.equal(evs.find((e) => e[0] === "check_pop_view")[1].popup_test, "email");
+  ok("no test split: the email path shows for every ad visitor"); }
+
+{ const box = TR.trEmailBox(ride, day);
+  assert.ok(box.includes('id="tr-email"') && box.includes("Not ready to book yet?") && box.includes("Also tell me when 2027 Christmas trains open"));
+  assert.ok(!/<input[^>]*data-eb-2027[^>]*checked/.test(box), "2027 box unticked");
+  assert.equal(TR.trEmailBox({ ...ride, fh_open: 0 }, day), "", "no open days: no box");
+  assert.equal(TR.trEmailBox({ ...ride, fhdn: false }, day), "", "no referral link: no box");
+  const posts = [], evs = [];
+  const dom = new JSDOM(`<!doctype html><html><body>${box}</body></html>`, { url: "https://www.rallytakesthetrain.com" + ride.page, runScripts: "dangerously",
+    beforeParse(w) { w.fetch = (u, o) => { posts.push({ u, b: new w.URLSearchParams(o.body) }); return Promise.resolve({}); }; w.__rttEv = (nm, x) => evs.push([nm, { ...x }]); } });
+  const w = dom.window, B = w.document.getElementById("tr-email"), F = B.querySelector("form");
+  F.querySelector("input[type=email]").value = "nope"; F.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  assert.equal(posts.length, 0);
+  F.querySelector("input[type=email]").value = "parent@example.com"; F.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  assert.equal(posts.length, 1); const b = posts[0].b;
+  assert.equal(b.get("gate_version"), "cp-email-1", "the zap's filter lets it through"); assert.equal(b.get("trigger"), "page_box");
+  assert.equal(b.get("wants_next_season"), "no"); assert.equal(b.get("list"), "christmas-train-link");
+  assert.equal(b.get("book_link"), "https://www.rallytakesthetrain.com/christmas-train-rides/go/ga-blueridge?src=email");
+  assert.equal(B.querySelector(".rtt-eb__ok").hidden, false); assert.equal(F.hidden, true);
+  const nm = evs.map((e) => e[0]); assert.ok(nm.includes("ride_email_submit") && nm.includes("ride_email_error")); assert.ok(!nm.includes("generate_lead"));
+  ok("ride page box: shows only while the referral link has open days, posts the booking link to the zap, no generate_lead"); }
+
 console.log(`popemail: ${n} checks passed`);

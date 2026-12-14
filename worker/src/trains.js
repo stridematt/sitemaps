@@ -5140,6 +5140,47 @@ function trSeatsHtml(t, sc, st) {
 // referral channel check (trFhTick, at most TR_FH_MAX old). The numbers it shows are that check's: open days, next
 // open day, the lowest ticket price, and how long ago the check ran. Once per ride per session, closes with the X, Esc
 // or a tap outside. ?rtt_check=1 shows it for testing.
+// Dec 13 2026 (Matt: "add this feature to the pages we are running ads on so that they can enter their email to get
+// 2027 train alerts and be sent the link if they are not ready to book now"). The same offer as the checking popup's
+// email path, as a box on every ride page that books through Rally's FareHarbor link while seats are open (the rides
+// the ads run for), for every visitor. It posts to the same Zapier hook with gate_version cp-email-1, so the same
+// Gmail step sends the booking link; trigger is page_box. No generate_lead (it opens the "lose the ads" offer).
+function trEmailBox(t, day) {
+  if (!t.fhdn || !t.book || !(t.fh_open > 0) || t.status === "postponed" || t.status === "cancelled") return "";
+  const cs = trCmpState(t, day)[2]; if (cs === "sold" || cs === "ended") return "";
+  const nm = trShortName(t).replace(/\bMagical\s+/g, ""), town = t.town ? String(t.town).split(" to ")[0] : "", ny = TR_YEAR + 1;
+  const rr = trClip(String(t.railroad || "").replace(/\s*\(.*?\)/g, ""), 90);
+  return `<section class="rtt-eb" id="tr-email" aria-labelledby="rtt-eb-h" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}" data-rr="${trEsc(rr)}" data-town="${trEsc(town)}" data-state="${trEsc(trStateName(t))}" data-page="${trEsc(t.page || "")}" data-y="${ny}">
+<img class="rtt-eb__seal" src="${TR_GATE_SEAL}" alt="" width="56" height="56" loading="lazy"><div class="rtt-eb__in"><h2 class="rtt-eb__h" id="rtt-eb-h">Not ready to book yet?</h2>
+<p class="rtt-eb__p" data-eb-ask>We’ll email you the booking link for ${trEsc(nm)}, so you can book when you’re ready.</p>
+<form class="rtt-eb__f" novalidate><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label class="rtt-tr-sr" for="rtt-eb-e">Your email</label><div class="rtt-eb__row"><input id="rtt-eb-e" type="email" autocomplete="email" inputmode="email" enterkeyhint="send" placeholder="Your email" required><button type="submit" class="rtt-eb__go">Email me the link</button></div>
+<label class="rtt-eb__opt"><input type="checkbox" data-eb-2027><span>Also tell me when ${ny} Christmas trains open</span></label><p class="rtt-eb__err" role="alert"></p><p class="rtt-eb__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p></form>
+<p class="rtt-eb__ok" role="status" hidden><b>Sent.</b> Check your inbox for the booking link to ${trEsc(nm)}.</p></div></section>${TR_EB}`;
+}
+var TR_EB = `<style id="rtt-eb-css">.rtt-eb{position:relative;display:flex;gap:16px;align-items:flex-start;margin:22px 0;padding:20px 18px;border-radius:20px;background:#172235;color:#fbf5ea;box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.35);font-family:"Nunito",sans-serif}
+.rtt-eb__seal{flex:none;width:56px;height:56px;border-radius:50%;background:#fff}.rtt-eb__in{flex:1;min-width:0}
+.rtt-eb .rtt-eb__h{margin:0 0 6px!important;font:800 21px/1.25 "Nunito",sans-serif!important;color:#fff!important}.rtt-eb__p{margin:0 0 12px!important;font:600 15px/1.5 "Nunito",sans-serif;color:#fbf5ea}
+.rtt-eb__row{display:flex;gap:8px}.rtt-eb input[type=email]{flex:1 1 auto;min-width:0;height:50px;margin:0;padding:0 14px;border:2px solid rgba(251,245,234,.35);border-radius:14px;background:#fffdf8;color:#2b2622;font:600 16px/1.2 "Nunito",sans-serif;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.rtt-eb input[aria-invalid=true]{border-color:#ff8a9a}.rtt-eb__go{flex:none;height:50px;padding:0 18px;border:0;border-radius:14px;background:#f2c14e;color:#172235;font:900 15px/1.1 "Nunito",sans-serif;cursor:pointer;touch-action:manipulation}.rtt-eb__go[disabled]{opacity:.7}
+.rtt-eb__go:focus-visible,.rtt-eb input:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.rtt-eb__opt{display:flex;align-items:flex-start;gap:10px;min-height:44px;margin:8px 0 0;padding-top:8px;font:600 14px/1.4 "Nunito",sans-serif;color:#fbf5ea;cursor:pointer}.rtt-eb__opt input{flex:none;width:22px;height:22px;margin:0;accent-color:#f2c14e}
+.rtt-eb__err{margin:6px 0 0!important;font:700 13.5px/1.35 "Nunito",sans-serif;color:#ffb3bd}.rtt-eb__err:empty{display:none}.rtt-eb__fine{margin:4px 0 0!important;font:500 12px/1.4 "Nunito",sans-serif;color:rgba(251,245,234,.6)}.rtt-eb__fine a{color:inherit!important}
+.rtt-eb__ok{margin:0!important;padding:12px;border-radius:14px;background:rgba(47,158,107,.22);color:#d6f5e6;font:700 15px/1.45 "Nunito",sans-serif}.rtt-eb [hidden]{display:none!important}.rtt-eb .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+@media (max-width:480px){.rtt-eb{padding:18px 14px;gap:12px}.rtt-eb__seal{width:44px;height:44px}.rtt-eb__row{flex-direction:column}.rtt-eb__go{width:100%}}</style><script id="rtt-eb-js">(function(){var B=document.getElementById("tr-email");if(!B||B.__on)return;B.__on=1;var F=B.querySelector("form"),T0=Date.now(),HOOK="https://hooks.zapier.com/hooks/catch/29219243/49kh13v/",seen=0;
+function ev(n,x){x=x||{};x.ride=B.getAttribute("data-ride");x.from="page_box";try{if(window.__rttEv)window.__rttEv(n,x);else window.gtag&&gtag("event",n,x)}catch(e){}}
+if(window.IntersectionObserver)new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!seen){seen=1;ev("ride_email_box_view");o.disconnect()}},{threshold:.5}).observe(B);
+var started=0;F.addEventListener("focusin",function(){if(!started){started=1;ev("ride_email_box_start")}});
+F.addEventListener("submit",function(e){e.preventDefault();var i=F.querySelector("input[type=email]"),er=F.querySelector(".rtt-eb__err"),bt=F.querySelector(".rtt-eb__go"),v=(i.value||"").trim(),o=!!(F.querySelector("[data-eb-2027]")||{}).checked,hp=F.querySelector("input[name=website]");
+if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v)){er.textContent="Please check your email address.";i.setAttribute("aria-invalid","true");try{i.focus()}catch(x){}ev("ride_email_error");return}
+i.removeAttribute("aria-invalid");er.textContent="";bt.disabled=true;bt.textContent="Sending…";
+var id=B.getAttribute("data-ride")||"",pg=B.getAttribute("data-page")||"",lst=o?"christmas-train-alerts":"christmas-train-link",cx={},q=location.search;try{cx=window.__rttCtx&&window.__rttCtx()||{}}catch(x){}
+var b=null;try{b=window.__keGeo?window.__keGeo.payload({email:v,city:B.getAttribute("data-town")||"",lang:"en",country:"US",state:B.getAttribute("data-state")||"",source:"ride page email box",list:lst,event:location.href.split("#")[0],friend:false}):null}catch(x){b=null}
+if(!b){b=new URLSearchParams();b.set("email",v);b.set("lang","en");b.set("country","US");b.set("page",location.pathname);b.set("page_url",location.href.split("#")[0]);b.set("submitted_at",new Date().toISOString())}
+var R={list:lst,source:"ride page email box",subscribe:o?"christmas-train-alerts":"",gate_version:"cp-email-1",page_type:"train_ride",alert:"booking_link",wants_next_season:o?"yes":"no",season:B.getAttribute("data-y")||"",ride_id:id,ride:B.getAttribute("data-name")||"",railroad:B.getAttribute("data-rr")||"",town:B.getAttribute("data-town")||"",state:B.getAttribute("data-state")||"",book_link:"https://www.rallytakesthetrain.com/christmas-train-rides/go/"+id+"?src=email",ride_page:pg?"https://www.rallytakesthetrain.com"+pg:"",ad_campaign:cx.ad_campaign||((q.match(/[?&]utm_campaign=([^&]*)/)||[])[1]||""),traffic_type:cx.traffic_type||"",trigger:"page_box",ms:String(Date.now()-T0)};for(var k in R)b.set(k,R[k]);
+if(!(hp&&hp.value))try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(x){}
+try{localStorage.setItem("ke-unlocked-v1","email");localStorage.setItem("rta-sub-v1","1")}catch(x){}try{document.cookie="ke-unlocked-v1=email;path=/;max-age=31536000;SameSite=Lax"}catch(x){}
+ev("ride_email_submit",{optin_next_season:o?"yes":"no"});F.hidden=true;var ok=B.querySelector(".rtt-eb__ok");ok.hidden=false;ok.setAttribute("tabindex","-1");try{ok.focus()}catch(x){}});
+})();</script>`;
 function trCheckPop(t, day) {
   if (!t.fhdn || !t.book || !(t.fh_open > 0) || !t.fh_at || t.status === "postponed" || t.status === "cancelled") return "";
   const cs = trCmpState(t, day)[2]; if (cs === "sold" || cs === "ended") return "";
@@ -5265,7 +5306,7 @@ var q=location.search,ss=null;try{ss=window.sessionStorage}catch(e){}
 function g(k){try{return ss&&ss.getItem(k)}catch(e){return null}}function s(k,v){try{ss&&ss.setItem(k,v)}catch(e){}}
 var paid=/[?&](gclid|gbraid|wbraid)=/.test(q)||/[?&]utm_medium=(cpc|ppc|paid[^&]*)(&|$)/i.test(q),test=/[?&]rtt_check=1/.test(q);
 if(paid)s("rtt-paid","1");if(!test&&(g("rtt-paid")!=="1"||g("rtt-cp-"+P.getAttribute("data-ride"))))return;
-var ab=(q.match(/[?&]rtt_ab=(email|control)(&|$)/)||[])[1]||g("rtt-cp-ab");if(ab!=="email"&&ab!=="control")ab=Math.random()<.5?"email":"control";s("rtt-cp-ab",ab);
+var ab=(q.match(/[?&]rtt_ab=(email|control)(&|$)/)||[])[1]||"email";
 // Dec 13 2026 (Matt: "make it rally on the train like the rest of the site"): Rally's own Christmas train from the
 // Christmas Live globe (RallyTrain.draw, the same one as the boarding pass, TR_GL_JS) drives across the track while
 // the seats are checked; the small SVG train stands in until it has loaded.
@@ -5638,7 +5679,7 @@ ${trRideHero(t, own && own.media)}<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? 
 <div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}${trHistGo(t)}
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
 <p class="rtt-rp__by"><img src="${TR_GATE_SEAL}" alt="" width="40" height="40" loading="lazy"><span>${trByline(t, nmB)}</span></p>
-${off ? "" : trJumpNav(t, own, { tix: !!tix, pick: !!pick, faq: faq.length })}${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${pick}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${trExpectHtml(own && own.expect, t)}${trMediaHtml(t, own && own.media, st)}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
+${off ? "" : trJumpNav(t, own, { tix: !!tix, pick: !!pick, faq: faq.length })}${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${pick}${off ? "" : trEmailBox(t, day)}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${trExpectHtml(own && own.expect, t)}${trMediaHtml(t, own && own.media, st)}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
 ${off ? "" : (own && own.seats && (own.seats.cards || []).length ? trGlance(t, day, { after: `${pick ? "" : cal}` }).replace('href="#tr-prices">Every ticket price</a>', 'href="#tr-seats">Compare every seat</a>') : trGlance(t, day, { after: `${pick ? "" : cal}${prices}` }))}
 ${own ? trStoryHtml(own, nmB) : (t.about || []).slice(1).length ? trNotes(nmB, [["What to know before you go", t.about.slice(1)]]) : ""}
 ${sisHtml}${trRideMetros(t, T, day)}${trPolarWatchRead(t)}
@@ -7935,7 +7976,7 @@ async function trEventLinks(html, ctx, env) {
 
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
 export { trHubSearchData as trHubSearchDataX, trHubFinderBk, trFh, trFhTick, trFhCheck, trSoldBtn, trAlertJs, trNoOutbound as trNoOutboundX, trCmpState as trCmpStateX, trRow as trRowX, trHubBookNow, trBookBtn, trBuyAssets as trBuyAssetsX, trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
-export { trPexAdJs, TR_PEX_SLIDE, trCheckPop, trGoPage };
+export { trPexAdJs, TR_PEX_SLIDE, trCheckPop, trGoPage, trEmailBox };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
 export { trGoodFallback };
