@@ -2095,7 +2095,7 @@
    "price_low": 69.99,
    "price_high": 84.99,
    "free": false,
-   "tickets": "On sale: every remaining night, December 7 to January 3, had tickets on the booking calendar (checked December 7, 2026)",
+   "tickets": "On sale: every remaining day, December 14 to January 3, had seats on the booking calendar (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -2251,11 +2251,11 @@
    ],
    "fee_note": "Taxes and booking fees are added at checkout.",
    "sched_src": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-14",
    "departures": 56,
-   "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "Grand Canyon Railway has run The Polar Express out of Williams for 25 years, and on a busy night as many as 3,000 people are on the property. Trains leave at 5:30 and 7:30 pm from the 1908 Santa Fe depot, in 1923 Pullman coaches that head out into the dark pines to the North Pole and back in about an hour.",
     "sections": [
@@ -2264,6 +2264,13 @@
       "p": [
        "The coaches are Harriman-style cars Pullman built in 1923 for commuter trains around San Francisco Bay. Grand Canyon Railway ran them every day until about 2006 and now keeps a set for The Polar Express. Seating is on benches for two, 80 to 88 people to a car, so a family of three will be split across a bench unless it books four seats or gets lucky.",
        "Checkout has a box to ask to sit near another reservation, which helps when grandparents book separately, but the railway does not promise it. There is only one class on this train. Every car is heated and has a restroom and overhead racks for coats."
+      ]
+     },
+     {
+      "h": "How we would plan the evening",
+      "p": [
+       "If we were bringing little ones, we would aim for the 5:30 train. The sun sets before 5:30 on every date the Polar Express runs, so the early train is still a ride in the dark with the lights on, and it gets everyone back to the depot about 90 minutes later.",
+       "We would arrive about 90 minutes before departure, as the railway asks: will call first with the photo ID of whoever paid, then Santa in the Polar Room and Mrs. Claus's story time, and back on the platform when boarding opens 15 minutes before the train. The Polar Express package is the easier choice if we wanted to stay over, with a room at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant and the train in one booking."
       ]
      },
      {
@@ -2313,7 +2320,11 @@
     "qa": [
      [
       "When is the Polar Express in Williams in 2026?",
-      "Nightly at 5:30 and 7:30 pm through January 3, 2027, except December 8, 25 and 31 and January 1, from the Williams depot. On December 7 every remaining night had tickets. Adults 16 and up are $84.99 and children 2 to 15 are $69.99."
+      "Nightly at 5:30 and 7:30 pm through January 3, 2027, except December 25 and 31 and January 1, from the Williams depot. When we checked the booking calendar on December 14, both trains had seats on every remaining night. Adults 16 and up are $84.99 and children 2 to 15 are $69.99."
+     ],
+     [
+      "What if the night we want shows no seats online?",
+      "Grand Canyon Railway says some departures may still have seats even when they are not available online, so call the railway for the latest before you give up on a night."
      ],
      [
       "How early should we get to the Polar Express in Williams?",
@@ -2355,8 +2366,8 @@
      "https://en.wikipedia.org/wiki/Grand_Canyon_Railway_4960",
      "https://fareharbor.com/embeds/book/thetrain/items/728844/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-04",
-    "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout.",
+    "checked": "2026-12-14",
+    "tip": "We would book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout.",
     "media": {
      "credit": "Grand Canyon Railway",
      "credit_url": "https://www.thetrain.com/",
@@ -2479,7 +2490,8 @@
      "stroller_no",
      "No strollers on board"
     ]
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
