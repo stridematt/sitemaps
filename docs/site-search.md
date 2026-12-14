@@ -123,6 +123,16 @@ carry `data-ke-skip` and `data-no-rbo` so the email gate and the Boarding pass p
 FareHarbor link on the site sends. `site_search_book_sheet` and `site_search_book_new_tab` stopped on Dec 9. `search` is sent **once per query** when the results have settled (1.4 s,
 the same moment `search_log` counts a view) and on a pick or Enter if it wasn't sent yet (`sentQ`).
 
+**Before typing (Dec 14 2026).** Matt: "make it even more engaging". When the sheet opens it reads
+`/rtt/search.json?q=&near=1` once per page (the reader's approximate location from Cloudflare, no prompt; `preload`):
+- **"This weekend near <city>"**: up to three events this weekend around the reader (or "Coming up near <city>" when
+  fewer than two are this weekend), then "See everything near <city>" (near me with the This weekend filter).
+- **"Families are searching"**: chips from `search_log` (`trending`): searches people opened a result from at least
+  twice in 3 days that named a place or a kind of event; no ZIP codes, nothing personal, no test words, one per place,
+  six at most, read once an hour. Only with that empty near-me request (`hot` in the answer).
+- **The box types examples** with the reader's city ("Try: Santa in San Diego", "Christmas lights in San Diego",
+  "Your ZIP code"; phones without "Try:"), letter by letter, until they type; none with reduced motion (`phStart`).
+
 **Speed and accuracy pass (Dec 14 2026).** Matt: "improve search speed and accuracy". From two weeks of `search_log`
 (1,434 result lists, 199 with nothing, 107 left without opening anything) and live timings (300 to 900 ms for a new
 search, about 3 ms repeated):
