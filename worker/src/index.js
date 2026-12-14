@@ -54,12 +54,12 @@ import { stripAds } from "./topstrip.js";
 import { audibleOffer } from "./audibleoffer.js";   // Dec 11 2026: the Audible card says 4 months for $0.99 a month   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { afStatus } from "./adfree-gate.js";   // Dec 12 2026: the pass page's paywall is never a 200
 import { passPrice } from "./pass-price.js";   // Dec 11 2026: the ad-free pass is $4.99 again
+import { anyOf } from "./onepass.js";   // Dec 14 2026: build CPU (one pass checks before many)
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
 import { EXP_PATHS, EXP_PATH, EXP_INDEXABLE, expServe } from "./experiences.js";   // Dec 10 2026: /experiences hub (indexable since Matt asked for SEO; listed in the new-pages sitemap)
 import { heroLean, cardsLean } from "./heroperf.js";   // Dec 13 2026: the events header animation without a layout per frame, cards laid out near the screen only (flagship guides)
-import { anyOf } from "./onepass.js";   // Dec 14 2026: build CPU (one pass checks before many)
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
