@@ -832,13 +832,13 @@
   "checked": "2026-12-02"
  },
  "ca-ranchocordova": {
-  "lede": "The Sacramento Valley Live Steamers Santa Train is a small, inexpensive outing: a ride on a scale railroad through Hagan Community Park in Rancho Cordova to Santa's Oasis, where Santa waits for photos with your family, then back to Cordova Station. It runs on two December weekends, 10:30 am to 2:30 pm, and tickets are about $13 each.",
+  "lede": "The Sacramento Valley Live Steamers Santa Train is a small, inexpensive outing: a ride on a scale railroad through Hagan Community Park in Rancho Cordova to Santa's Oasis, where Santa waits for photos with your family, then back to Cordova Station. In 2026 it ran on two December weekends, 10:30 am to 2:30 pm, and tickets were about $13 each.",
   "sections": [
    {
     "h": "Dates, tickets and the one rule that catches people",
     "p": [
-     "Santa Train days are Saturday and Sunday December 5 and 6 and Saturday and Sunday December 12 and 13, 2026, from 10:30 am to 2:30 pm, weather permitting. Tickets must be bought online in advance through FareHarbor; none are sold on the day. Adults 11 and up and children 3 to 10 are $12.72 each including fees, and children 2 and under are free. Each ticket is for a set departure time, and trains leave on time, so check in at Cordova Station at least 15 minutes ahead.",
-     "Sunday December 6 is also the California International Marathon, with road closures across the area. The club says it will try to fit in late arrivals if seats allow, so leave extra time that morning or pick another day."
+     "The 2026 Santa Train ran on Saturday and Sunday December 5 and 6 and Saturday and Sunday December 12 and 13, from 10:30 am to 2:30 pm, weather permitting, and the last train left on December 13. Tickets had to be bought online in advance through FareHarbor; none were sold on the day. Adults 11 and up and children 3 to 10 were $12.72 each including fees, and children 2 and under were free. Each ticket was for a set departure time, and trains left on time, so the club asked families to check in at Cordova Station at least 15 minutes ahead.",
+     "In 2026, Sunday December 6 was also the California International Marathon, with road closures across the area, and the club said it would try to fit in late arrivals if seats allowed. Race day is worth checking when the next season's dates come out."
     ]
    },
    {
@@ -846,6 +846,13 @@
     "p": [
      "The club takes the Santa photo on your own phone, so you have it straight away. Have one phone ready for the picture. Children can bring letters to Santa; put a return address on them so Santa can write back.",
      "Everyone rides the little train from Cordova Station to Santa's Oasis, visits Santa, and rides back once every family has had its turn. The Santa Train is a fundraiser that pays for track work and locomotive upkeep."
+    ]
+   },
+   {
+    "h": "How we would plan the visit",
+    "p": [
+     "If we were bringing a toddler, we would pick one of the first departures of the day and get to Cordova Station 15 minutes early, as the club asks, since the trains leave on time and the ride, Santa and the ride back all happen together. We would charge one phone and agree whose it is before we leave home, because the club takes the Santa photo on your own phone.",
+     "We would also have the kids write their letters the night before and put our return address on them, so Santa can write back. When we checked on December 8, 2026, the last two days, December 12 and 13, had no seats left online, so when the club opens tickets for the next Santa Train we would book as soon as we see the dates on its FareHarbor page."
     ]
    },
    {
@@ -863,24 +870,29 @@
   ],
   "qa": [
    [
-    "When is the Rancho Cordova Santa Train in 2026?",
-    "The last two days are Saturday and Sunday, December 12 and 13, 2026, 10:30 am to 2:30 pm (December 5 and 6 have run), at the Sacramento Valley Live Steamers track in Hagan Community Park, 2197 Chase Drive, Rancho Cordova."
+    "When is the Rancho Cordova Santa Train?",
+    "The 2026 Santa Train ran on Saturday and Sunday, December 5 and 6 and December 12 and 13, 10:30 am to 2:30 pm, and the season is over. When we checked the club's FareHarbor calendar on December 14, 2026, it showed no more dates. It runs at the Sacramento Valley Live Steamers track in Hagan Community Park, 2197 Chase Drive, Rancho Cordova."
    ],
    [
     "How much is the Sacramento Valley Live Steamers Santa Train?",
-    "$12.72 for adults 11 and up and for children 3 to 10, including fees. Children 2 and under are free."
+    "In 2026 tickets were $12.72 for adults 11 and up and for children 3 to 10, including fees. Children 2 and under were free."
    ],
    [
     "Can we buy Santa Train tickets at the park?",
-    "No. Tickets must be bought online in advance; none are sold on the day."
+    "No. The club sells tickets online in advance only; none are sold on the day."
    ],
    [
     "Are photos with Santa included?",
     "Yes. The club takes the photo on your own phone, so have one ready."
+   ],
+   [
+    "Does the Santa Train sell out?",
+    "It did in 2026. When we checked the FareHarbor calendar on December 8, the last two days, December 12 and 13, had no seats left online."
    ]
   ],
-  "teaser": "A small-scale steam railroad ride through Hagan Park in Rancho Cordova to Santa's Oasis for a photo on your own phone, on December 5, 6, 12 and 13. About $13 a ticket, booked online only.",
+  "teaser": "A small-scale train ride through Hagan Park in Rancho Cordova to Santa's Oasis for a photo on your own phone. The 2026 Santa Train ran December 5, 6, 12 and 13 at about $13 a ticket, booked online only.",
   "sources": [
+   "https://fareharbor.com/embeds/book/svlsrm/items/679535/",
    "https://www.svlsrm.org/",
    "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=651770",
    "https://www.svlsrm.org/schedule.php",
@@ -888,7 +900,7 @@
    "https://www.svlsrm.org/directions.php",
    "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "media": {
    "credit": "Sacramento Valley Live Steamers Railroad Museum",
    "credit_url": "https://www.svlsrm.org/",
@@ -900,12 +912,36 @@
      "h": 842,
      "alt": "Black scale steam locomotive 1425 pulling riders and Santa past an inflatable Christmas squirrel in a park",
      "cap": "A scale steam locomotive pulls riders, with Santa aboard, along the Sacramento Valley Live Steamers track."
+    },
+    {
+     "file": "ca-ranchocordova-v2-2",
+     "w": 640,
+     "h": 427,
+     "max": 640,
+     "alt": "Santa in a red suit waving from the seat of a black Southern Pacific scale locomotive beside the small Oasis station",
+     "cap": "Santa waves from the locomotive at the club's Oasis station."
+    },
+    {
+     "file": "ca-ranchocordova-v2-3",
+     "w": 640,
+     "h": 425,
+     "max": 640,
+     "alt": "A man riding behind a black scale steam locomotive as it crosses a low steel trestle in a grassy park",
+     "cap": "A scale steam locomotive crosses one of the club's trestles in Hagan Park."
+    },
+    {
+     "file": "ca-ranchocordova-v2-4",
+     "w": 640,
+     "h": 425,
+     "max": 640,
+     "alt": "A man riding a small red diesel locomotive pulling scale freight cars along double track under green trees",
+     "cap": "A small diesel and freight cars on the club's dual gauge track."
     }
    ]
   },
   "expect": {
    "title": "What to expect",
-   "intro": "A Santa Train visit from start to finish, from the club's booking page.",
+   "intro": "A Santa Train visit from start to finish, from the club's booking page for the 2026 season.",
    "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=no",
    "steps": [
     {
@@ -930,7 +966,7 @@
     }
    ]
   },
-  "share_pitch": "A ride on a small-scale train through Hagan Park in Rancho Cordova to visit Santa, with the photo taken on your own phone, then back to the station.",
+  "share_pitch": "A ride on a small-scale train through Hagan Park in Rancho Cordova to visit Santa, with the photo taken on your own phone, then back to the station. The 2026 season ran in December; the club sells tickets online only.",
   "lightframe": true,
   "seo": {
    "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use Rancho Cordova Santa Train, the ride's own name, plus the club name.",
