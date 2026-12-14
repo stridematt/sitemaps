@@ -22,13 +22,16 @@ with `?rtt_check=1&rtt_ab=email` or `rtt_ab=control`.
 
 ## GA4 events
 
+The popup never sends `generate_lead`: the site footer's "lose the ads" offer (Squarespace, "Post-signup ad-free
+prompt v2") opens on that event, and Matt does not want it after a train popup email. Mark `check_pop_email_submit`
+as the key event instead.
+
 | Event | When | Parameters |
 |---|---|---|
 | `check_pop_email_open` | the email field opens | `trigger`: link or close |
 | `check_pop_close_ask` | a close was turned into the email ask | `method` |
 | `check_pop_email_error` | an email that does not look valid | |
 | `check_pop_email_submit` | an email sent | `trigger`, `optin_next_season` yes or no |
-| `generate_lead` | the first signup from this browser | `lead_source` check_pop_email |
 | `email_link_click` | someone opens the booking link from the email | `ride`, `src` |
 
 All popup events also carry `ride`, `popup_variant`, `popup_test`, `phase`, `seconds_open`.
