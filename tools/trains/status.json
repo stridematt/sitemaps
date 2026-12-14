@@ -2150,10 +2150,10 @@
   "price": "Adults 16 and up $84.99; children 2 to 15 $69.99; taxes and booking fees are added at checkout",
   "price_low": 69.99,
   "price_high": 84.99,
-  "tickets": "On sale: every remaining night, December 7 to January 3, had tickets on the booking calendar (checked December 7, 2026)",
-  "note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: every remaining day, December 14 to January 3, had seats on the booking calendar (checked December 14, 2026)",
+  "note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
   "source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "tiers": [
    [
     "Adults (16+)",
@@ -2165,7 +2165,9 @@
     69.99,
     ""
    ]
-  ]
+  ],
+  "sold_dates": [],
+  "few_left": null
  },
  "nc-aberdeen": {
   "status": "update",

@@ -590,3 +590,13 @@ One file per city in `docs/weekend-cities/`: [new-york-ny.md](weekend-cities/new
 [dallas-tx.md](weekend-cities/dallas-tx.md), [salt-lake-city-ut.md](weekend-cities/salt-lake-city-ut.md).
 Chicago's is the worked example of section 0; Houston's adds the database-first FareHarbor check and the Squarespace
 SEO fields.
+
+
+## Serving: the last good copy first (Dec 14 2026)
+
+Matt: "/florida-events/best-christmas-activities/this-weekend took 23 seconds to load. fix it". A state weekend page is
+built from every guide in the state (Florida 20), its copy lasts 10 minutes, and a deploy starts it over (the key carries
+`BUILD`). `serveWeekend` now serves the last good copy of the day (`wk-last`, kept 6 hours, only pages built with their
+weather) at once (`x-rtt-wk: stale`) and builds the new one in the background (`buildWeekend`, one build per page at a
+time per copy of the Worker, `WK_BUILD`). Only a weekend page not yet built today is built while the visitor waits.
+Test: `test/wkstale.test.mjs`.
