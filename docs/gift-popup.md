@@ -211,3 +211,21 @@ Reading it in GA4 (Explore, free form; rows: the `method` dimension; values: Eve
 - filter Event name = `giftpop_preview_done`: how far each reader got (how many stopped at 2 pages, 3 pages ... read all 7);
 - compare with `giftpop_view` for how many saw the card and never turned a page. Page 1 is showing when the card
   opens, so it has no event of its own.
+
+## Layout by screen (Dec 13 2026, evening)
+
+Matt: "the desktop version just looks long. make it more rectangle and square. make it smaller on mobile so it is
+expandable if they are interested so it is less intrusive. optimize for tablet too."
+
+| Screen | What opens |
+|---|---|
+| Phones (up to 719 pixels wide, or any screen up to 520 pixels tall, so a phone on its side too) | **A small sheet** across the bottom, about a fifth of the screen: the countdown bar, the cover, "Gift Rally Takes the Train this Christmas", Reedsy's five stars, **Order on Amazon** and **Look inside**. Nothing is dimmed or locked: the page behind scrolls and works as before. **Look inside** (or pulling the sheet up) opens the whole card; the X (or pushing it down) tucks it into the corner tab. A tap on the corner tab opens the whole card at once. |
+| Tablets upright (720 to 919 pixels) | the whole card, one column, 600 pixels wide, book 400 |
+| Tablets on their side and computers (920 pixels and wider) | **a wide card, 960 by 600**: the book on the left on its own panel, and on the right the headline, the story, who it is for, the reviews and the order buttons (that column scrolls a little; the order button stays pinned). The small cover is left out there because the book is beside it. |
+
+- The small sheet is a plain region, not a dialog: it takes no focus and traps nothing. Opening it makes it the dialog.
+- GA4: every event carries `popup_state` (`small` or `full`); `giftpop_expand` when the small sheet is opened. A click
+  on the small sheet's order button is a `giftpop_click` like any other.
+- This also answers the open question in the QA section above: on phones the first showing no longer covers the page.
+- Checked at 1440x900, 1280x720, 1024x768, 768x1024, 390x844, 320x568 and 844x390: the order button is in view on every
+  one without scrolling, and axe-core finds no violations in the small sheet, the opened card or the corner tab.
