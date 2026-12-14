@@ -55,7 +55,8 @@ const names = (evs) => evs.map((e) => e[0]);
   assert.equal(b.get("list"), "christmas-train-alerts"); assert.equal(b.get("book_link"), "https://www.rallytakesthetrain.com/christmas-train-rides/go/ga-blueridge?src=email");
   assert.equal(b.get("ride_page"), "https://www.rallytakesthetrain.com" + ride.page); assert.equal(b.get("trigger"), "link"); assert.equal(b.get("source"), "ride popup email link");
   assert.equal(P.querySelector("[data-cp-sent]").hidden, false); assert.equal(P.hidden, false, "popup stays open with the booking button");
-  const nm = names(evs); for (const e of ["check_pop_email_open", "check_pop_email_error", "check_pop_email_submit", "generate_lead"]) assert.ok(nm.includes(e), e);
+  const nm = names(evs); for (const e of ["check_pop_email_open", "check_pop_email_error", "check_pop_email_submit"]) assert.ok(nm.includes(e), e);
+  assert.ok(!nm.includes("generate_lead"), "no generate_lead: it opens the lose the ads offer");
   assert.equal(evs.find((e) => e[0] === "check_pop_email_submit")[1].optin_next_season, "yes");
   ok("email arm: link opens the form, bad email blocked, good email posts ride, link and 2027 choice to Zapier, GA4 events fire"); }
 

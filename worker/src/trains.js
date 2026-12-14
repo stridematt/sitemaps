@@ -5161,7 +5161,8 @@ function trCheckPop(t, day) {
   // 2027 alerts box. Closing the popup once asks the same question before it goes. The booking button is untouched.
   // Half of ad sessions get it (popup_test email) and half the plain popup (control), so GA4 shows whether it adds
   // emails without costing FareHarbor clicks. The email carries /christmas-train-rides/go/<ride> (trGoPage), which
-  // counts the click and goes on to the same FareHarbor referral link.
+  // counts the click and goes on to the same FareHarbor referral link. No generate_lead here (Matt, Dec 13 2026: the
+  // site footer's "lose the ads" offer opens on generate_lead, and it must not follow a train popup email).
   const ny = TR_YEAR + 1, nmh = trEsc(nm);
   const em = `<div class="rtt-cp__em" data-cp-em hidden><button type="button" class="rtt-cp__later" data-cp-later aria-expanded="false" aria-controls="rtt-cp-ef">Not ready yet? Email me this link</button>
 <form class="rtt-cp__ef" id="rtt-cp-ef" data-cp-form hidden novalidate><p class="rtt-cp__ask" data-cp-ask>We’ll email you the booking link for ${nmh} so you can book when you’re ready.</p>
@@ -5276,10 +5277,9 @@ var id=P.getAttribute("data-ride")||"",pg=P.getAttribute("data-page")||"",Y=P.ge
 var b=null;try{b=window.__keGeo?window.__keGeo.payload({email:v,city:P.getAttribute("data-town")||"",lang:"en",country:"US",state:P.getAttribute("data-state")||"",source:"ride popup email link",list:lst,event:location.href.split("#")[0],friend:false}):null}catch(x){b=null}
 if(!b){b=new URLSearchParams();b.set("email",v);b.set("lang","en");b.set("country","US");b.set("page",location.pathname);b.set("page_url",location.href.split("#")[0]);b.set("submitted_at",new Date().toISOString())}
 var R={list:lst,source:"ride popup email link",subscribe:o?"christmas-train-alerts":"",gate_version:"cp-email-1",page_type:pg&&location.pathname===pg?"train_ride":"ad_popup_other",alert:"booking_link",wants_next_season:o?"yes":"no",season:Y,ride_id:id,ride:P.getAttribute("data-name")||"",railroad:P.getAttribute("data-rr")||"",town:P.getAttribute("data-town")||"",state:P.getAttribute("data-state")||"",book_link:"https://www.rallytakesthetrain.com/christmas-train-rides/go/"+id+"?src=email",ride_page:pg?"https://www.rallytakesthetrain.com"+pg:"",ad_campaign:cx.ad_campaign||((q.match(/[?&]utm_campaign=([^&]*)/)||[])[1]||""),traffic_type:cx.traffic_type||"paid",trigger:trg,ms:String(t0?Date.now()-t0:0)};for(var k in R)b.set(k,R[k]);
-var first=true;try{first=!localStorage.getItem("rta-sub-v1")}catch(x){}
 if(!(hp&&hp.value))try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(x){}
 sent=1;try{localStorage.setItem("ke-unlocked-v1","email");localStorage.setItem("rta-sub-v1","1")}catch(x){}try{document.cookie="ke-unlocked-v1=email;path=/;max-age=31536000;SameSite=Lax"}catch(x){}
-pe("check_pop_email_submit",{trigger:trg,optin_next_season:o?"yes":"no"});if(first)pe("generate_lead",{lead_source:"check_pop_email",value:1,currency:"USD"});
+pe("check_pop_email_submit",{trigger:trg,optin_next_season:o?"yes":"no"});
 F.hidden=true;var sn=P.querySelector("[data-cp-sent]");if(sn){sn.hidden=false;sn.setAttribute("tabindex","-1");try{sn.focus()}catch(x){}}});
 function close(m){if(!P.hidden&&F&&!asked&&!sent&&stage==="result"&&/^(close_button|outside|escape)$/.test(m||"")){asked=1;ask(m);return}
 if(!P.hidden&&m!=="cta")pe("check_pop_close",{method:m||"other"});T.forEach(clearTimeout);P.hidden=true;document.documentElement.classList.remove("rtt-cp-on");document.removeEventListener("keydown",key);if(last&&last.focus)try{last.focus()}catch(e){}}
