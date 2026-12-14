@@ -1,7 +1,7 @@
 // The shared finished page, served stale-while-revalidate (sharedPage), the flagship prefetch rules and the page-file
 // edge cache. Run: node test/pageswr.test.mjs
 import assert from 'node:assert/strict';
-import { sharedPage, pageKeys, sharedPageRequest, flagshipPrefetch, sitePrefetch, edgeAsset, EXT_PAGES } from '../src/index.js';
+import { sharedPage, pageKeys, sharedPageRequest, flagshipPrefetch, sitePrefetch, slimStyles, edgeAsset, EXT_PAGES } from '../src/index.js';
 
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
@@ -111,6 +111,49 @@ await t('a new day or a new deploy never serves the old page', async () => {
   const a = pageKeys(P, '2026-12-03', 'b1');
   assert.notEqual(a.edge, pageKeys(P, '2026-12-04', 'b1').edge); assert.notEqual(a.kv, pageKeys(P, '2026-12-04', 'b1').kv);
   assert.notEqual(a.edge, pageKeys(P, '2026-12-03', 'b2').edge); assert.notEqual(a.kv, pageKeys(P, '2026-12-03', 'b2').kv);
+});
+
+await t('after a deploy the last page built today is served once while the new one is built (Dec 13 2026)', async () => {
+  const cache = memCache(), ctx = ctxOf(), b = builder(), now = Date.now();
+  const r1 = await sharedPage(fr, b.f, ctx, {}, { cache, now, day: DAY, build: 'old' }); await r1.text(); await ctx.done();
+  const ctx2 = ctxOf();
+  const r2 = await sharedPage(fr, b.f, ctx2, {}, { cache, now: now + 60e3, day: DAY, build: 'new' });
+  assert.equal(r2.headers.get('x-rtt-page'), 'stale-deploy');
+  assert.ok((await r2.text()).endsWith('page1'), 'no visitor waits for the build');
+  await ctx2.done(); assert.equal(b.calls, 2, 'rebuilt for the new deploy after the response');
+  const r3 = await sharedPage(fr, b.f, ctxOf(), {}, { cache, now: Date.now() + 1e3, day: DAY, build: 'new' });
+  assert.equal(r3.headers.get('x-rtt-page'), 'hit'); assert.ok((await r3.text()).endsWith('page2'));
+  const r4 = await sharedPage(fr, b.f, ctxOf(), {}, { cache, now: now + 60e3, day: '2026-12-04', build: 'new' });
+  assert.equal(r4.headers.get('x-rtt-page'), 'miss', 'a new day still never gets yesterday\'s page'); await r4.text();
+});
+
+await t('event and city pages (Dec 13 2026): a cold build is shared in KV, refreshes never write KV, another data center takes it', async () => {
+  const kv = memKv(), b = builder(), now = Date.now(), EP = '/christmas-events/winterfest-elkhart-in';
+  const efr = sharedPageRequest(new Request('https://www.rallytakesthetrain.com' + EP), EP);
+  assert.equal(efr.wide, true); assert.equal(efr.kvCold, true);
+  assert.equal(sharedPageRequest(new Request('https://www.rallytakesthetrain.com/our-story'), '/our-story').kvCold, false);
+  const here = memCache(), c1 = ctxOf();
+  const r1 = await sharedPage(efr, b.f, c1, { RTT_ASSETS: kv }, opt(here, now)); assert.equal(r1.headers.get('x-rtt-page'), 'miss');
+  assert.match(r1.headers.get('x-rtt-build-ms'), /^\d+$/); await r1.text(); await c1.done();
+  assert.equal(kv.writes, 1, 'the cold build is shared');
+  const c2 = ctxOf(); const r2 = await sharedPage(efr, b.f, c2, { RTT_ASSETS: kv }, opt(here, now + FRESH + 60e3));
+  assert.equal(r2.headers.get('x-rtt-page'), 'stale'); await r2.text(); await c2.done();
+  assert.equal(b.calls, 2); assert.equal(kv.writes, 1, 'the refresh did not write KV');
+  const other = memCache(), c3 = ctxOf(); const r3 = await sharedPage(efr, b.f, c3, { RTT_ASSETS: kv }, opt(other, now + 60e3));
+  assert.equal(r3.headers.get('x-rtt-page'), 'shared'); assert.ok((await r3.text()).endsWith('page1')); await c3.done();
+  assert.equal(b.calls, 2, 'no build in the second data center');
+});
+
+await t('the padded header layout data loses its indentation and nothing else (slimStyles)', async () => {
+  const pad = ' '.repeat(1750), v = `{\n${pad}&quot;layout&quot;: &quot;navRight&quot;,\n${pad}&quot;action&quot;: {\n${pad}  &quot;href&quot;: &quot;/subscribe-1&quot;\n${pad}}\n}`;
+  const h = `<header data-current-styles="${v}" class="x">a\n   b</header><div data-current-styles="{&quot;a&quot;:1}"></div>`;
+  const o = slimStyles(h);
+  assert.ok(o.length < h.length / 10);
+  const m = o.match(/data-current-styles="([^"]*)"/);
+  assert.deepEqual(JSON.parse(m[1].replace(/&quot;/g, '"')), { layout: 'navRight', action: { href: '/subscribe-1' } });
+  assert.ok(o.includes('class="x">a\n   b</header>'), 'text outside the attribute is untouched');
+  assert.ok(o.includes('data-current-styles="{&quot;a&quot;:1}"'));
+  assert.equal(slimStyles(o), o); assert.equal(slimStyles('<p>x</p>'), '<p>x</p>');
 });
 
 await t('errors and non-HTML answers go back unchanged and are never saved', async () => {
