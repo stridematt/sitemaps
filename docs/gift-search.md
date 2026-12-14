@@ -147,6 +147,24 @@ rows and the gift list use a short **Get it**. The heart save button is now **+ 
 once saved); the heart stays only on the My gift list button. On phones the two buttons on cards and #1 tiles stack
 full width. GA events are unchanged.
 
+## Guides: centered on the hero, gift finder on top, phones (Dec 14 2026)
+
+Matt: center the guides on the header, optimize them for phones so they convert, and put the main gift shopping tool
+at the top of every guide under the header. All 80 `/gift-guides/best-christmas-{category}-for-{N}-year-olds` pages.
+
+- **Edge** (`worker/src/giftperf.js` `guideLayout`, test `worker/test/giftperf.test.mjs`): the guide body, its
+  sidebar grid and the "look inside" book band now line up with the hero card (1080px, 24px sides on phones; they were
+  1140px, 18px, and the band sat at the left). A slot right under the hero (`#rgs-top`) holds a plain search form that
+  works with no script (to the hub with the age set) and reserves the finder's height (480px computers, 700px phones),
+  so nothing jumps when it builds. Phones fold the intro after a few lines behind "Read more" (checkbox and label, no
+  script, every word stays in the HTML).
+- **Widget** (`inject.js`): on guides the finder is built in that slot, in a `top` mode: the hub's 3-tap wizard with
+  the page's age already set, so it opens on the budget, then what they're into (the category's own ideas on category
+  guides), plus "Or just type it" and the shipping note. Computers: heading, search and shipping on the left, the taps
+  on the right. Phones: budgets two to a row, search and button on one line, the shipping note cut to its first line.
+  Where the finder used to sit, under the gifts, a button jumps back up to it (GA `gift_finder_jump`).
+- Check: `python3 -I gifts/test/visual/guide_top.py` (slot height before and after, alignment, sideways scroll).
+
 ## All 80 age and category guides (Dec 14 2026 audit)
 
 The widget does the same on every `/gift-guides/best-christmas-{category}-for-{age}-year-olds` page (gifts,
