@@ -37,6 +37,39 @@ gifts row) and not on a Christmas Eve service search. Enter still opens the firs
 button a key event in GA") as **`search_gift_click`**, a GA4 key event: `placement` `banner` (this card) or
 `gift_search` (the gifts row on a gift search), `search_term`, `days_left`, `link_url`.
 
+**Phones and speed (Dec 14 2026).** Matt: "improve mobile friendliness and speed". Measured on an iPhone-sized
+screen with the CPU slowed 4x (network not counted): opening went from 574 to about 400 ms, and the first city guide
+moved up from 453 to 379 px.
+- The loader prefetches the sheet script (`<link rel=prefetch>`, low priority, cached a year) 2.5 s after the page has
+  loaded and gone idle, unless the reader saves data or is on 2G, so a tap does not wait on the network.
+- The first reach for search (hover, focus, touch) also starts the near-you answer (`window.__rttPreP`), so "This
+  weekend near you" arrives with the sheet instead of after it.
+- On phones the gift banner is one line ("Still need a gift?" and the days left) and the hotel card is its title and
+  the two date buttons.
+- The styles of the retired tile row are gone (1.3 KB).
+The loader is about 3.7 KB gzipped (test limit 10000 characters).
+
+**Gift banner and hotel card (Dec 14 2026, final).** Matt: "i liked the previous design when it was just christmas
+gifts. that was nice and on brand" and "i dont like that it says stay 22". The gold gift banner is back as it was. Under
+it, a matching gold card: "Need a hotel for the holidays?", "Family hotels near <place>, dates filled in", with two
+white date buttons, **Christmas** (Dec 24 to 26, until the 25th) and **New Year's** (Dec 31 to Jan 2). No Stay22 name
+on it (the links stay `rel="sponsored"`). On phones the two buttons sit side by side under the text. The short-lived
+"Plan your holidays" tile row is gone. The search answer cache key is `v3`: answers saved before the hotel card had no
+`geo`, so "san diego" showed no hotels while "san dieg" did; bump the key whenever the answer's fields change.
+
+**Hotel row (Dec 14 2026).** Matt: "add a need a hotel during christmas or new years? to search under gifts and
+integrate with stay 22". Right under the gift banner: "Need a hotel for Christmas or New Year's?", "Family hotels near
+<place> · Dec 24 to 26" (after Christmas: Dec 31 to Jan 2; gone after Jan 1), marked Stay22. It links to Stay22's Allez
+link, `https://www.stay22.com/allez/roam?aid=rallytakesthetrain&lat=&lng=&checkin=&checkout=&adults=2&campaign=site_search`,
+which sends the visitor to hotel results on the partner site Stay22 picks (Hotels.com for San Diego when checked), with
+Rally's affiliate tag and the dates filled in. The place is the answer's `geo` (the place searched, a ZIP's middle, or
+the reader's approximate city; two decimals). Shown only with guides, events, trains or things to book, not on a
+Christmas Eve service search. New tab, `rel="sponsored nofollow noopener"`. GA4: its own event, **`search_hotel_click`**
+(Matt: "make this click from search a unique event"), with `placement: site_search`, `partner: stay22`, `stay`
+(`christmas` or `new_year`), `city`, `search_term`, `link_url`; also `site_search_select` type `hotel`. It is not
+`stay22_click`, so search hotel clicks never mix with the hotel maps' clicks. To count it as a key event, the property
+needs a free slot (it is at GA4's limit of 30). Enter still opens the first guide or event.
+
 **Typing line (Dec 14 2026).** Matt: "animated text auto type words until they click? Ready for some christmas
 magic? one letter at a time so it draws their attention. then when they click in have that disappear and make the
 helper text be more helpful of telling them what to type". The loader (`tyGo`) picks the one search bar a visitor can
@@ -115,6 +148,11 @@ carry `data-ke-skip` and `data-no-rbo` so the email gate and the Boarding pass p
   per IP per day, and sent to the lead hook (Zapier, the same as the planner's) so it lands in the CRM.
 - Tables: `worker/offers/search.sql` (run once on rally-offers; Matt runs D1 SQL).
 
+- **`search_live`** (since Dec 14 2026, `worker/offers/search_live.sql`, run once): every logged event with its time
+  (`at`, `ev`, `q`, `country`, `place`, `kind`, `results`, and `url`/`type` for an opened result), about 3 days kept.
+  It feeds the live feed on Matt's search dashboard (a Claude Data artifact reading rally-offers live). Written as its
+  own statement, so the daily log never depends on it.
+
 **GA4 events.** `site_search_open`, `search` (key event since Dec 7: `search_term`, `source: site_search`, `results`),
 `site_search_select` (type, position, link_url), `site_search_no_results`, `site_search_filter`, `site_search_quick`,
 `site_search_locate`, `site_search_near_me` (the bar's Near me button, since Dec 14), `site_search_request_open`, `live_header_click` (Christmas Live row), and since Dec 9
@@ -155,7 +193,9 @@ search, about 3 ms repeated):
   wien, praha and others) find the English guide.
 - **Typos:** a wrong first letter in longer names ("oasadena"), kind words ("nurcracker"), page words ("museam").
 - **Rally's own pages** ("contact", "about", "registration", "wholesale", "teachers", "coloring") in an "On Rally"
-  group (`PAGES`, `pagesFor`); first when no place is named. "contact" and "about" go to Our Story (it has the email).
+  group (`PAGES`, `pagesFor`); first when no place is named. "about" goes to Our Story. Since Dec 14 (Matt: "if someone searches contact. say we would love to connect, please
+  email us at hello@rallytakesthetrain.com"), "contact", "email", "reach", "help" and "question" get "We would love to
+  connect", "Please email us at hello@rallytakesthetrain.com", a `mailto:` row with an envelope icon, first in the list.
 - **"this weekend" / "today"** turn on the sheet's matching filter, and a city with a weekend page gets a "This
   weekend in <City>" row under its guide.
 - **Trains and events by name** (`findJson`, shared with the hub finder): trains matching most of the words win

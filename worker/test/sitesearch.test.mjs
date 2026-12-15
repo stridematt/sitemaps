@@ -60,7 +60,7 @@ assert.ok(ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="rt
 assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
 const once = ssInject(ssInject(page("en-US"), "/x"), "/x");
 assert.equal((once.match(/id="rtt-ss0"/g) || []).length, 1, "added once");
-assert.ok(SS_LOADER.length < 9000, "loader stays small");   // Dec 14 2026: 9000 with the shimmer and the typing line (about 3.3 KB gzipped)
+assert.ok(SS_LOADER.length < 10000, "loader stays small");   // Dec 14 2026: 10000 with the shimmer, the typing line and the idle prefetch (about 3.6 KB gzipped)
 
 // ---- the server answer with stubbed data ----
 {
@@ -155,6 +155,7 @@ assert.ok(SS_LOADER.length < 9000, "loader stays small");   // Dec 14 2026: 9000
   await searchLog(post("/rtt/search-log", { q: "polar express", ev: "pick", url: "/christmas-train-rides/x", type: "train" }), env, ctx);
   await new Promise((z) => setTimeout(z, 5));
   assert.ok(ran.some((x) => /search_picks/.test(x.sql)), "the opened result is kept");
+  assert.ok(ran.some((x) => /INSERT INTO search_live/.test(x.sql) && x.b[0] === "pick" && x.b[1] === "polar express" && x.b[6] === "/christmas-train-rides/x"), "and the live feed gets the event with what was opened (Dec 14 2026)");
   // requests
   const hooks = [];
   const okReq = { email: "parent@example.com", wants: "Santa train near Fort Worth on Dec 19", q: "santa train fort worth", page: "/christmas-events/austin-tx", nl: 0, hp: "", t: 9000 };
@@ -495,6 +496,7 @@ assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/
   const P = async (q) => { const r = await S(q); return r.place ? r.place.nm : ""; };
   assert.equal(await P("salem ma"), "Salem, MA", "a state named after the town is that town, not Salem, OR");
   assert.equal(await P("winnemucca"), "Winnemucca, NV", "a town without a guide is found in the U.S. place list");
+  { const sm = await S("salem ma"); assert.equal(sm.geo.nm, "Salem, MA"); assert.ok(Math.abs(sm.geo.lat - 42.58) < 0.01, "where the results are, for the hotel row (Dec 14 2026)"); }
   assert.ok((await S("winnemucca")).g.length > 0, "and answered with the closest guides");
   assert.equal(await P("elkin"), "Elkin, NC", "a real town before a near spelling (it used to answer Elgin, IL)");
   assert.equal(await P("seneca sc christmas"), "Seneca, SC");
@@ -507,7 +509,8 @@ assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/
   assert.equal(await P("things to do in boston"), "Boston, MA");
   assert.equal((await S("nurcracker")).kind, "show", "a kind word typed wrong");
   const dw = await S("texas dallas this weekend"); assert.equal(dw.when, "wk"); assert.match(dw.place.wk || "", /\/this-weekend$/, "the city's weekend page");
-  assert.equal((await S("contact")).pg[0].u, "/our-story", "Rally's own pages");
+  { const c = (await S("contact")).pg[0]; assert.ok(/^mailto:hello@rallytakesthetrain\.com$/.test(c.u) && c.nm === "We would love to connect" && /Please email us at hello@/.test(c.m), "contact: the email (Dec 14 2026)"); }
+  assert.equal((await S("about")).pg[0].u, "/our-story", "Rally's own pages");
   assert.equal((await S("registration")).pg[0].u, "/verified-event-badge");
   assert.ok((await S("austin")).t && typeof (await S("austin")).t.all === "number", "timings in the answer");
   globalThis.caches = c0; }
@@ -519,4 +522,6 @@ assert.ok(/G\.pg=group\('pg','On Rally'/.test(SS_JS) && /'This weekend in '/.tes
   assert.deepEqual(H.map((x) => x.nm), ["San Diego", "New York City", "Santa", "San Marcos", "Tacoma"], "the place found, not the words typed; no ZIP codes, test words, phone numbers or the same place twice");
   assert.equal((await trending({}, 1e12 + 1000)).length, 5, "kept for an hour"); }
 assert.ok(/function preload\(\)/.test(SS_JS) && /'This weekend near '/.test(SS_JS) && /'Families are searching'/.test(SS_JS) && /function phStart\(\)/.test(SS_JS), "the empty sheet previews this weekend, families' searches and types examples");
+assert.ok(/stay22\.com\/allez\/roam\?'\+\['aid=rallytakesthetrain'/.test(SS_JS) && /track\('search_hotel_click',\{placement:'site_search'/.test(SS_JS) && !/'stay22_click'/.test(SS_JS) && /Need a hotel for the holidays\?/.test(SS_JS) && /t:'Christmas',dt:'Dec 24 to 26'/.test(SS_JS) && !/Stay22<|\\u00b7 Stay22/.test(SS_JS), "the Stay22 hotel row under the gift banner, counted as its own event, search_hotel_click");
+assert.ok(/l\.rel='prefetch'/.test(SS_LOADER) && /saveData/.test(SS_LOADER) && /__rttPreP/.test(SS_LOADER) && /__rttPreP/.test(SS_JS), "the sheet is fetched ahead on good connections, and the near-you answer starts on the first reach (Dec 14 2026)");
 console.log("sitesearch ok");

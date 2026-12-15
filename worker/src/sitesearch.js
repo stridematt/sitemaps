@@ -245,7 +245,9 @@ function fixKind(w) {
   return w;
 }
 const PAGES = [
-  ["/our-story", "Our story, and how to reach us", "Rally Takes the Train, written by Kelsey in memory of her mom", "contact about email reach story author kelsey who us team"],
+  // Dec 14 2026 (Matt: "if someone searches contact. say we would love to connect, please email us at hello@...")
+  ["mailto:hello@rallytakesthetrain.com", "We would love to connect", "Please email us at hello@rallytakesthetrain.com", "contact email mail reach touch hello connect support help question questions"],
+  ["/our-story", "Our story", "Rally Takes the Train, written by Kelsey in memory of her mom", "about story author kelsey who us team"],
   ["/", "Rally Takes the Train, the book", "The corgi train picture book behind this site", "book rally rtt corgi buy picture amazon kindle"],
   ["/verified-event-badge", "For event organizers: get Verified", "List your event and unlock your Verified badge", "organizer organizers register registration verified verify badge host list add submit management manage claim"],
   ["/press", "Press kit", "Media, reviews and images", "press media kit journalist reviews"],
@@ -335,7 +337,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v2/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
+  const key = `https://rtt-ss.internal/v4/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -424,7 +426,9 @@ export async function siteSearchJson(request, env, ctx, deps) {
   }
   const pg = pagesFor(toks);
   const hot = !toks.length && near ? await within(trending(env), 400, []) : undefined;
-  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, hot };
+  // Dec 14 2026: where the results are, for the Stay22 hotel row (two decimals is about a kilometer)
+  const geo = pt ? { lat: Math.round(pt.lat * 100) / 100, lng: Math.round(pt.lng * 100) / 100, nm: placeOut ? String(placeOut.nm).replace(/^ZIP \d+$/, "") : where !== "you" ? where : "" } : null;
+  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, geo, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, hot };
   const T2 = Date.now();
   try { await addLive(out, ctx, Object.assign({}, deps, globeP ? { getGlobe: () => globeP } : {}, { liveWait: 250 })); } catch (e) { console.log("ss live", e && e.message); }
   tm.live = Date.now() - T2;
@@ -478,7 +482,13 @@ export async function searchLog(request, env, ctx) {
   const url = String(j.url || "");
   if (ev === "pick" && /^\/[^\s]{1,300}$/.test(url)) st.push(db.prepare(`INSERT INTO search_picks (day, q, url, type, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT(day, q, url) DO UPDATE SET n = n + 1`).bind(day, q, url, String(j.type || "").slice(0, 12)));
   const run = db.batch(st).catch((e) => console.log("search log", e && e.message));
-  if (ctx) ctx.waitUntil(run); else await run;
+  // Dec 14 2026: the same event with its time, for the live feed on the search dashboard (worker/offers/search_live.sql).
+  // Its own statement, so the daily log never fails with it; about 1 in 200 writes also clears rows older than 3 days.
+  const live = db.prepare(`INSERT INTO search_live (ev, q, country, place, kind, results, url, type) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`)
+    .bind(ev, q, cc, j.place ? String(j.place).slice(0, 80) : null, j.kind ? String(j.kind).slice(0, 12) : null, Number.isFinite(+j.results) ? +j.results : null, ev === "pick" && /^\/[^\s]{1,300}$/.test(url) ? url : null, ev === "pick" ? String(j.type || "").slice(0, 12) : null).run()
+    .then(() => (Math.random() < 0.005 ? db.prepare(`DELETE FROM search_live WHERE at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-3 days')`).run() : null))
+    .catch((e) => console.log("search live", e && e.message));
+  if (ctx) { ctx.waitUntil(run); ctx.waitUntil(live); } else await Promise.all([run, live]);
   return reply(204);
 }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join(""); }
@@ -534,6 +544,8 @@ const SVG = {
   clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
   arrow: '<path d="m9.5 6 6 6-6 6"/>',
   x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/>',
+  bed: '<path d="M3.5 18.5v-10M3.5 14.5h17v4M20.5 14.5v-2a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11.5" r="1.8"/>',
   locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7"/>'
 };
 const ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SVG.search}</svg>`;
@@ -592,6 +604,11 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-on mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:#f0b429;text-decoration-thickness:2px;text-underline-offset:3px}'+
 '.s-tg{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;vertical-align:2px;font-family:inherit}'+
 '.s-tg--free{background:#e6f5ea;color:var(--ss-grn)}.s-tg--days{background:#fde8e7;color:#b3261e}'+
+'.s-hc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:4px 12px 4px;padding:10px 12px;border:1px solid #f1d9a8;border-radius:14px;background:linear-gradient(90deg,#fff7e6,#fff 70%)}'+
+'.s-hc>.s-ib{background:#fde8e7;color:#b3261e}.s-hc>.s-t{flex:1 1 220px;min-width:0}.s-hc>.s-t .s-on{font-weight:700}.s-hp{display:flex;gap:8px;margin-left:auto}'+
+'.s-o.s-hpo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:46px;margin:0;padding:5px 14px;border:1px solid #e9cf96;border-radius:12px;background:#fff;width:auto}'+
+'.s-hpo .s-t{display:flex;flex-direction:column}.s-hpo .s-on{font-size:14px;font-weight:700;white-space:nowrap}.s-hpo .s-om{font-size:12.5px;white-space:nowrap}.s-hpo .s-ar{display:none}.s-hpo:hover{border-color:#c98a00;background:#fffaf0}.s-hpo[aria-selected=true]{box-shadow:0 0 0 2px var(--ss-acc)}'+
+'@media (max-width:640px){.s-hp{flex:1 1 100%;margin-left:0}.s-o.s-hpo{flex:1 1 0;min-height:42px}.s-gx2,.s-gpo .s-om,.s-hc>.s-t .s-om{display:none}.s-o.s-gpo{min-height:50px;margin:6px 12px 4px;padding-top:6px;padding-bottom:6px}.s-hc{padding:8px 10px;gap:8px}.s-hc>.s-ib,.s-gpo .s-ib{width:34px;height:34px}}'+
 '.s-o.s-gpo{margin:8px 12px 4px;border:1px solid #f1d9a8;border-radius:14px;background:linear-gradient(90deg,#fff7e6,#fff 70%)}.s-gpo .s-ib{background:#fde8e7;color:#b3261e}.s-gpo .s-on{font-weight:700}'+
 '.s-tg--ad{background:var(--ss-soft);color:var(--ss-sub)}'+
 '.s-ar{flex:none;width:18px;height:18px;color:#a3abbb}'+
@@ -645,6 +662,18 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ymd(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
 function today(){return ymd(new Date())}
+/* Dec 14 2026 (Matt: "add a need a hotel during christmas or new years? to search under gifts and integrate with stay
+   22"): Stay22's Allez link (aid rallytakesthetrain) opens hotel results for the place searched, on the partner site
+   Stay22 picks, with Rally's affiliate tag. Christmas nights (Dec 24 to 26) until Christmas, then New Year's (Dec 31 to
+   Jan 2); gone after Jan 1. The click is its own GA4 event, search_hotel_click (Matt: "make this click from search a
+   unique event"). */
+function stay(j){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate();if(m!==11&&!(m===0&&dd<=1))return[];var g=j&&j.geo;if(!g||g.lat==null)return[];
+ var yy=m===0?y-1:y,L=[],u=function(ci,co){return 'https://www.stay22.com/allez/roam?'+['aid=rallytakesthetrain','lat='+g.lat,'lng='+g.lng,'checkin='+ci,'checkout='+co,'adults=2','campaign=site_search'].join('&')};
+ // Dec 14 2026 (Matt: "make it better ux", then "i liked the previous design when it was just christmas gifts"):
+ // the gold gift banner stays as it was, and a matching hotel card under it offers both stays as buttons
+ if(m===11&&dd<=25)L.push({k:'christmas',t:'Christmas',dt:'Dec 24 to 26',u:u(yy+'-12-24',yy+'-12-26')});
+ L.push({k:'new_year',t:'New Year\u2019s',dt:'Dec 31 to Jan 2',u:u(yy+'-12-31',(yy+1)+'-01-02')});
+ return L}
 function dleft(){var n=new Date(),c=new Date(n.getFullYear(),11,25);return Math.ceil((c-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
 function md(s){var t=new Date(s+'T12:00:00');return MON[t.getMonth()]+' '+t.getDate()}
 function tm(t){var m=/^(\d\d):(\d\d)/.exec(t||'');if(!m)return'';var h=+m[1],ap=h>=12?'pm':'am';h=h%12||12;return h+(m[2]==='00'?'':':'+m[2])+' '+ap}
@@ -713,6 +742,8 @@ function pick(o,e){var href=o.getAttribute('data-h')||o.getAttribute('href'),q=i
  if(tt==='book'&&/\/__rtt\/book\/viator%3A/i.test(href)){var vi=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]),von=o.querySelector('.s-on');track('site_search_book_sheet',{link_url:href,item_name:von?von.textContent:'',offer_id:vi,search_term:String(q||'').slice(0,80)});try{w.rttBk.open({surface:'search',lightframe:'new_tab',placement:'site_search',id:vi,name:von?von.textContent:'',partner:'viator',price:+(o.getAttribute('data-lo')||0),cur:o.getAttribute('data-cur')||'USD',pos:+(o.getAttribute('data-i')||0),city:'',page_type:'search',kind:'christmas_experience'});w.rttBk.newTab()}catch(x){}
   if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href+(href.indexOf('?')<0?'?':'&')+'from=site_search','_blank','noopener')}return}
  if(tt==='book'){bookTab(href,o,q,e);return}
+ if(tt==='hotel'){track('search_hotel_click',{placement:'site_search',partner:'stay22',stay:o.getAttribute('data-stay')||'',city:LJ&&LJ.geo?LJ.geo.nm:'',search_term:q.slice(0,80),link_url:href});
+  if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href,'_blank','noopener')}return}
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
 /* Dec 9 2026 (Matt: "for all fareharbor links in search change to open in new tab v.s. use lightframe", "track and
    search fareharbor paid"): the booking sheet over the search is gone. A FareHarbor partner row opens FareHarbor in a new
@@ -740,7 +771,7 @@ var QUICK=[['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights
 var HERO='Christmas trains and experiences',PRE=null,PREst=0,phT=0,phN=0;
 // Dec 14 2026 (Matt: "make it even more engaging"): the empty sheet shows what is on near the reader this weekend
 // (approximate location, no prompt) and what families are searching, and the box types examples with their own city
-function preload(){if(PREst)return;PREst=1;fetch(API+'?q=&near=1',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok)return;PRE=j;if(root&&!root.hidden&&input.value.trim().length<2&&!LJ)idle();phStart()}).catch(function(){})}
+function preload(){if(PREst)return;PREst=1;(w.__rttPreP||fetch(API+'?q=&near=1',{credentials:'omit'}).then(function(r){return r.ok?r.json():null})).then(function(j){if(!j||!j.ok)return;PRE=j;if(root&&!root.hidden&&input.value.trim().length<2&&!LJ)idle();phStart()}).catch(function(){})}
 function phStop(){clearTimeout(phT);phT=0;if(input)input.placeholder=PH0}
 function phStart(){if(!input||phT||input.value||(w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches))return;
  var W=PRE&&PRE.where&&PRE.where!=='you'?PRE.where:'',big=w.matchMedia&&w.matchMedia('(min-width:641px)').matches,pre=big?'Try: ':'';
@@ -826,15 +857,19 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">'+(/^viator:/.test(x.id||'')?'Viator':'Partner')+'</span><span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo'+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
  var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});if(ex&&j.kind!=='train'&&j.kind!=='eve')ex+=opt('hub',i++,'/experiences'+(j.kind&&/^(santa|lights|show|market|crafts)$/.test(j.kind)?'#'+({santa:'santa',lights:'lights',show:'show',market:'types',crafts:'workshop'})[j.kind]:''),box('star'),'See every Christmas experience to book','Lights tours, Santa, sleigh rides, cruises and workshops','','','s-hub');
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
- var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box('star'),mark(x.nm,q),x.m||'')});
+ var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box(/^mailto:/.test(x.u)?'mail':'star'),mark(x.nm,q),x.m||'')});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
- var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift? Our picks for kids','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
+ var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift?<span class="s-gx2"> Our picks for kids</span>','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
  var G={g:group('g',j.place&&!near?(j.place.u?'':'City guides near '+esc(j.place.nm)):near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
  G.pg=group('pg','On Rally',pg);
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
- if(gf)h+=group('gifts','Gift ideas',gf);else h+=gp;
+ if(gf)h+=group('gifts','Gift ideas',gf);
+ if(!gf)h+=gp;
+ var hs=j.kind!=='eve'&&(g||ev||tr||ex)?stay(j):[],hn=j.geo&&j.geo.nm?String(j.geo.nm).split(',')[0]:'';
+ if(hs.length){var hp='';hs.forEach(function(x){hp+=opt('hotel',i++,x.u,'',x.t+'<span class="s-vh"> hotels'+(hn?' near '+esc(hn):'')+'</span>',x.dt,'<span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo data-stay="'+x.k+'"','s-hpo')});
+  h+='<div class="s-hc" role="presentation"><span class="s-ib" aria-hidden="true">'+ic('bed')+'</span><span class="s-t" aria-hidden="true"><span class="s-on">Need a hotel for the holidays?</span><span class="s-om">Family hotels '+(hn?'near '+esc(hn):'nearby')+', dates filled in</span></span><span class="s-hp" role="presentation">'+hp+'</span></div>'}
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
@@ -842,7 +877,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  list.innerHTML=h;index();
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
- if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
+ if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo|hotel)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
@@ -897,7 +932,7 @@ if(tyT.closest('.rtt-ss-btn'))tyT.style.minWidth=tyT.style.maxWidth=wd+'px';tyT.
  else{tyX.textContent=t.slice(0,--k);tyT.scrollLeft=1e4;ms=22;if(k<=0){del=0;n++;ms=450}}
  tyH=setTimeout(step,ms)})()}
 if(d.readyState==='complete')setTimeout(tyGo,900);else w.addEventListener('load',function(){setTimeout(tyGo,900)});
-function load(cb){if(w.RTTSS){cb&&cb();return}cb&&cbs.push(cb);if(st)return;st=1;var s=d.createElement('script');s.src='${SS_JS_PATH}';s.async=true;s.onload=function(){var c=cbs;cbs=[];c.forEach(function(f){try{f()}catch(e){}})};s.onerror=function(){st=0;var c=cbs;cbs=[];if(c.length)location.href='/christmas-events-for-kids'};d.head.appendChild(s)}
+function load(cb){if(!w.__rttPreP&&w.fetch)w.__rttPreP=fetch('${SS_PATH}?q=&near=1',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});if(w.RTTSS){cb&&cb();return}cb&&cbs.push(cb);if(st)return;st=1;var s=d.createElement('script');s.src='${SS_JS_PATH}';s.async=true;s.onload=function(){var c=cbs;cbs=[];c.forEach(function(f){try{f()}catch(e){}})};s.onerror=function(){st=0;var c=cbs;cbs=[];if(c.length)location.href='/christmas-events-for-kids'};d.head.appendChild(s)}
 function open(btn,how,pre){tyStop();var tmp=null;if(!w.RTTSS){tmp=d.createElement('input');tmp.setAttribute('aria-hidden','true');tmp.setAttribute('tabindex','-1');tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;height:1px;width:1px;font-size:16px';d.body.appendChild(tmp);try{tmp.focus()}catch(e){}}
 load(function(){w.RTTSS.open(btn,how,tmp,pre)})}
 function mk(m){var b=d.createElement('button');b.type='button';b.className='rtt-ss-btn '+(m?'rtt-ss-btn--m':'rtt-ss-btn--d');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Search trains, events, cities and Christmas Eve services');b.innerHTML=ICON+(m?'<span class="rtt-ss-btn__t">Search trains, events, cities</span><span class="rtt-ss-btn__s">Search</span>':'<span class="rtt-ss-btn__t" data-short="Search">Search Christmas trains, events and cities</span><kbd class="rtt-ss-btn__k" aria-hidden="true">/</kbd>');
@@ -905,6 +940,10 @@ b.addEventListener('click',function(){open(b,m?'header_mobile':'header_desktop')
 function place(){var n=0;d.documentElement.classList.add('rtt-ss-on');[].forEach.call(d.querySelectorAll('.header-display-desktop .header-actions--right'),function(r){if(!r.querySelector('.rtt-ss-btn')){r.insertBefore(mk(0),r.firstChild);n++}});
 [].forEach.call(d.querySelectorAll('.header-display-mobile .header-burger'),function(b){var p=b.parentNode;if(p&&!p.querySelector('.rtt-ss-btn--m')){p.insertBefore(mk(1),b);n++}});return n}
 if(!place())d.addEventListener('DOMContentLoaded',place);
+/* Dec 14 2026 (Matt: "improve mobile friendliness and speed"): the sheet is fetched ahead (prefetch, low priority, cached a
+   year) 2.5 s after the page has loaded and gone idle, unless the reader saves data or is on 2G; a tap then opens it
+   without waiting for the network. The first reach also starts the near-you answer, so it arrives with the sheet. */
+w.addEventListener('load',function(){setTimeout(function(){(w.requestIdleCallback||function(f){f()})(function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;var l=d.createElement('link');l.rel='prefetch';l.as='script';l.href='${SS_JS_PATH}';d.head.appendChild(l)})},2500)});
 d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-rtt-ss-open]');if(!t||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();open(t,t.getAttribute('data-rtt-ss-how')||'in_page',t.getAttribute('data-rtt-ss-q')||'')});
 d.addEventListener('keydown',function(e){var t=e.target;if(e.key===' '&&t&&t.hasAttribute&&t.hasAttribute('data-rtt-ss-open')){e.preventDefault();t.click()}});
 ['pointerover','focusin','touchstart'].forEach(function(n){d.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('[data-rtt-ss-open]'))load()},{passive:true})});
