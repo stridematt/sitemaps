@@ -5410,7 +5410,7 @@ function trCheckPop(t, day) {
   // (cookie banner, remove ads bar, invite bar) can sit on top of it, those bars hide while it is open, and the box
   // grows smoothly from the checks to the result instead of jumping
   // Dec 15 2026 (Matt: "all get urgency"): every ride's popup gets the family tip, "Seats open for now" and an urgent
-  // line; the sell-out line is kept for rides whose seats are short, the others say Christmas trains are selling fast
+  // line; Matt (Dec 15 2026: "i want it on every ride"): the trending and will sell out line on every ride
   // Dec 15 2026 (Matt: "push like for corinth"): the family tip (still only while seats are short), Santa's pick (picks.json)
   // and Text a friend now show on every ride's popup; a story can turn the tip or the text off with cp_insight or cp_text false
   const tn = /^(the\s|[^\s]+['’]s\s)/i.test(nm) ? nm : `the ${nm}`;
@@ -5432,7 +5432,7 @@ function trCheckPop(t, day) {
 ${insight}<ol class="rtt-cp__steps">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
 <div class="rtt-cp__done" data-cp-done hidden><i class="rtt-cp__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><h2 class="rtt-cp__h rtt-cp__h--ok" id="rtt-cp-h2"><span class="rtt-cp__ok" aria-hidden="true">✓</span>${insight ? "Seats open for now" : "Seats are open"}</h2>
 <div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>
-<p class="rtt-cp__urg${few || insight ? " is-few" : ""}${insight ? " is-long" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${insight ? (few ? "This train experience is trending and will sell out. Book now." : "Christmas trains are selling fast. Book now to get your spots.") : few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
+<p class="rtt-cp__urg${few || insight ? " is-few" : ""}${insight ? " is-long" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${insight ? "This train experience is trending and will sell out. Book now." : few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
 <a class="rtt-cp__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}${town ? ` (${trEsc(town)})` : ""}"><span class="rtt-cp__shine" aria-hidden="true"></span>See current price and availability<span class="rtt-tr-sr"> for ${trEsc(nm)} (opens FareHarbor in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 ${insight}${pick}${dayBtns}${em}${txt}</div></div></div>${TR_CP}`;
 }
