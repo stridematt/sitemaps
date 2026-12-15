@@ -1,4 +1,4 @@
-import { FHDN_RIDES, fhdnLink } from "./fhdn.js";
+import { FHDN_RIDES, fhdnLink, fhdnDayLink } from "./fhdn.js";
 import { waitFlight, flightLive } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
 import { trSheet, trSheetHero } from "./trainsheet.js";
 import { MUSEUM_XMAS } from "./museum-xmas.js";
@@ -228,7 +228,13 @@ function trIndex(d, db) {
     // railroad's own ticket page; the railroad's home page stays the Organization's url in the schema (railroad_home)
     { const fh = FHDN_RIDES[t.dup_of || t.id]; if (fh && t.status !== "cancelled") { const bk = fhdnLink(fh[0], fh[1]); let home = "";
       if (t.railroad_url) { try { const u = new URL(t.railroad_url); if (!/(^|\.)fareharbor\.com$/.test(u.hostname)) home = u.origin + "/"; } catch (e) { } }
-      t = { ...t, book_direct: t.book, book: bk, fhdn: true, ...(t.railroad_url ? { railroad_url: bk, railroad_home: home, railroad_url_direct: t.railroad_url } : {}) }; } }
+      t = { ...t, book_direct: t.book, book: bk, fhdn: true, ...(t.railroad_url ? { railroad_url: bk, railroad_home: home, railroad_url_direct: t.railroad_url } : {}) };
+      // Dec 14 2026 (Matt, Seashore Lines): a ride whose FareHarbor listings each sell different days (story book_days,
+      // {day: [item, label]}) books each day on its own listing; the main button opens the next open day's listing
+      const bd = t.story && t.story.book_days;
+      if (bd && typeof bd === "object") { const dl = {}; for (const [d, v] of Object.entries(bd)) if (Array.isArray(v) && v[0]) dl[d] = [fhdnDayLink(fh[0], v[0], d, Array.isArray(fh[1]) ? fh[1] : null), String(v[1] || "")];
+        const today = trLocal(t.tz).day, so = new Set(t.sold_dates || []), nx = Object.keys(dl).sort().find((d) => d >= today && !so.has(d) && trLeft(t, d, today));
+        if (Object.keys(dl).length) t = { ...t, book_days: dl, ...(nx ? { book: dl[nx][0], ...(t.railroad_url_direct ? { railroad_url: dl[nx][0] } : {}) } : {}) }; } } }
     t = trAge(t);
     // what FareHarbor's referral channel actually has for sale (trFhTick): newer than any seat check, so it goes last
     if (t.fhdn) { const av = trFh.rides && trFh.rides[t.dup_of || t.id];
@@ -4204,7 +4210,7 @@ bt=document.querySelector("[data-sb] [data-pk-bar]");if(bt&&sel.t){bt.textConten
 function times(b){var ts=(b.getAttribute("data-t")||"").split(",").filter(Boolean),past=(b.getAttribute("data-past")||"").split(","),full=(b.getAttribute("data-full")||"").split(","),was=(b.getAttribute("data-was")||"").split(","),wl=R.getAttribute("data-was-l")||"";box.innerHTML="";sel.t=null;
 if(!ts.length){box.innerHTML='<p class="rtt-pk__note">This day has no fixed departures listed. Check the railroad\\'s calendar.</p>';show();return}
 ts.forEach(function(hm){var x=document.createElement("button");x.type="button";x.className="rtt-pk__time";x.setAttribute("role","radio");x.setAttribute("aria-checked","false");x.textContent=tm(hm);x.setAttribute("data-hm",hm);if(past.indexOf(hm)>-1){x.disabled=true;x.title="Already left"}else if(full.indexOf(hm)>-1){x.disabled=true;x.innerHTML=tm(hm)+"<small>Full</small>"}else if(was.indexOf(hm)>-1){x.innerHTML=tm(hm)+"<small>Full "+wl+"</small>"}box.appendChild(x)});show()}
-function day(b,user){days.forEach(function(x){x.setAttribute("aria-checked",x===b?"true":"false")});sel.d=b;times(b);if(user)try{window.gtag&&gtag("event","train_pick_day",{ride:ride,day:b.getAttribute("data-d")})}catch(e){}}
+function day(b,user){days.forEach(function(x){x.setAttribute("aria-checked",x===b?"true":"false")});sel.d=b;var bk=b.getAttribute("data-bk");if(bk){if(go)go.href=bk;var sg=document.querySelector("[data-sb] .rtt-sb__go");if(sg)sg.href=bk}times(b);if(user)try{window.gtag&&gtag("event","train_pick_day",{ride:ride,day:b.getAttribute("data-d")})}catch(e){}}
 R.addEventListener("click",function(e){var d=e.target.closest(".rtt-pk__day");if(d&&!d.disabled){day(d,1);return}
 var t=e.target.closest(".rtt-pk__time");if(t&&!t.disabled){[].forEach.call(box.children,function(x){x.setAttribute("aria-checked",x===t?"true":"false")});sel.t=t.getAttribute("data-hm");show();try{window.gtag&&gtag("event","train_pick_time",{ride:ride,day:sel.d.getAttribute("data-d"),time:sel.t})}catch(e2){}}});
 R.addEventListener("keydown",function(e){var b=e.target.closest&&e.target.closest("[role=radio]");if(!b)return;var g=b.closest("[role=radiogroup]"),bs=[].slice.call(g.querySelectorAll("[role=radio]")).filter(function(x){return !x.disabled}),i=bs.indexOf(b),k=e.key,n=null;if(k==="ArrowRight"||k==="ArrowDown")n=bs[(i+1)%bs.length];else if(k==="ArrowLeft"||k==="ArrowUp")n=bs[(i-1+bs.length)%bs.length];else if(k==="Home")n=bs[0];else if(k==="End")n=bs[bs.length-1];if(!n)return;e.preventDefault();n.click();var f=g===box?box.querySelector('[aria-checked="true"]'):n;(f||n).focus()});
@@ -4222,9 +4228,10 @@ function trPicker(t, byDay, day, tiers, st) {
   const fpk = trFromPrice(t), from = fpk > 0 ? fpk : t.price_low == null ? null : lows.length ? Math.min(...lows) : (t.price_low > 0 ? t.price_low : null);
   const fullOf = (o) => (o.sold ? [] : o.full || []), openN = (o) => o.ts.length - fullOf(o).length;
   const nDeps = entries.reduce((a, [, o]) => a + (o.sold ? 0 : Math.max(1, openN(o))), 0);
-  const label = (d) => `${WDN[trWd(d)]}, ${trDateShort(d)}`;
+  // Dec 14 2026 (Seashore Lines): a ride booked by day names the day's train and station, since each listing differs
+  const label = (d) => `${WDN[trWd(d)]}, ${trDateShort(d)}${t.book_days && t.book_days[d] && t.book_days[d][1] ? `, ${t.book_days[d][1]}` : ""}`;
   const pastOf = (d, ts) => d === L.day ? ts.filter((hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m < L.mins; }) : [];
-  const dayBtn = ([d, o]) => `<button type="button" class="rtt-pk__day" role="radio" aria-checked="${firstOpen && d === firstOpen[0] ? "true" : "false"}" data-d="${d}" data-label="${trEsc(label(d))}" data-t="${o.ts.join(",")}"${fullOf(o).length ? ` data-full="${fullOf(o).join(",")}"` : ""}${o.wasT && o.wasT.length ? ` data-was="${o.wasT.join(",")}"` : ""}${d === L.day ? ` data-past="${pastOf(d, o.ts).join(",")}"` : ""}${o.sold ? " disabled" : ""}><b>${d === L.day ? "Today" : WDN[trWd(d)].slice(0, 3)}</b><span>${trDateShort(d)}</span>${o.sold ? "<em>Sold out</em>" : o.was ? `<em>Full ${trDateShort(t.stale)}</em>` : o.ts.length ? `<em>${openN(o) < o.ts.length ? `${openN(o)} of ${o.ts.length} open` : trPlural(o.ts.length, "time")}</em>` : ""}</button>`;
+  const dayBtn = ([d, o]) => `<button type="button" class="rtt-pk__day" role="radio" aria-checked="${firstOpen && d === firstOpen[0] ? "true" : "false"}" data-d="${d}"${t.book_days && t.book_days[d] ? ` data-bk="${trEsc(t.book_days[d][0])}"` : ""} data-label="${trEsc(label(d))}" data-t="${o.ts.join(",")}"${fullOf(o).length ? ` data-full="${fullOf(o).join(",")}"` : ""}${o.wasT && o.wasT.length ? ` data-was="${o.wasT.join(",")}"` : ""}${d === L.day ? ` data-past="${pastOf(d, o.ts).join(",")}"` : ""}${o.sold ? " disabled" : ""}><b>${d === L.day ? "Today" : WDN[trWd(d)].slice(0, 3)}</b><span>${trDateShort(d)}</span>${o.sold ? "<em>Sold out</em>" : o.was ? `<em>Full ${trDateShort(t.stale)}</em>` : o.ts.length ? `<em>${openN(o) < o.ts.length ? `${openN(o)} of ${o.ts.length} open` : trPlural(o.ts.length, "time")}</em>` : ""}</button>`;
   const firstTimes = firstOpen ? firstOpen[1].ts.map((hm) => `<button type="button" class="rtt-pk__time" role="radio" aria-checked="false" data-hm="${hm}"${pastOf(firstOpen[0], firstOpen[1].ts).includes(hm) || fullOf(firstOpen[1]).includes(hm) ? " disabled" : ""}>${trTime(hm)}${fullOf(firstOpen[1]).includes(hm) ? "<small>Full</small>" : (firstOpen[1].wasT || []).includes(hm) ? `<small>Full ${trDateShort(t.stale)}</small>` : ""}</button>`).join("") : "";
   const rr = trEsc(trClip(t.railroad, 40));
   // Dec 7 2026: say when seats were last read from the booking calendar, since sold-out days and times change daily
@@ -5363,6 +5370,10 @@ function trCheckPop(t, day) {
   // counts the click and goes on to the same FareHarbor referral link. No generate_lead here (Matt, Dec 13 2026: the
   // site footer's "lose the ads" offer opens on generate_lead, and it must not follow a train popup email).
   const ny = TR_YEAR + 1, nmh = trEsc(nm);
+  // Dec 14 2026 (Matt, Seashore Lines): a ride booked by day (book_days) lists each open day under the main button,
+  // each opening that day's FareHarbor listing
+  const so = new Set(t.sold_dates || []), bdays = t.book_days ? Object.keys(t.book_days).sort().filter((d) => d >= day && !so.has(d) && trLeft(t, d, day)) : [];
+  const dayBtns = bdays.length > 1 ? `<div class="rtt-cp__days"><p class="rtt-cp__dl">Or pick your day:</p>${bdays.map((d) => `<a class="rtt-cp__day" href="${trEsc(t.book_days[d][0])}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop_day" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)} (${trEsc(t.book_days[d][1] || "")})"><b>${WD[trWd(d)].slice(0, 3)}, ${trDateShort(d)}</b><small>${trEsc(t.book_days[d][1] || "")}</small></a>`).join("")}</div>` : "";
   const em = `<div class="rtt-cp__em" data-cp-em hidden><button type="button" class="rtt-cp__later" data-cp-later aria-expanded="false" aria-controls="rtt-cp-ef">Not ready yet? Email me this link</button>
 <form class="rtt-cp__ef" id="rtt-cp-ef" data-cp-form hidden novalidate><p class="rtt-cp__ask" data-cp-ask>We’ll email you the booking link for ${nmh} so you can book when you’re ready.</p>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label class="rtt-tr-sr" for="rtt-cp-e">Your email</label><div class="rtt-cp__row"><input id="rtt-cp-e" type="email" autocomplete="email" inputmode="email" enterkeyhint="send" placeholder="Your email" required><button type="submit" class="rtt-cp__send">Email me the link</button></div>
@@ -5379,7 +5390,7 @@ function trCheckPop(t, day) {
 <p class="rtt-cp__urg${few ? " is-few" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
 <p class="rtt-cp__tease">Live prices and seat-by-seat availability are on the booking page.</p>
 <a class="rtt-cp__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}${town ? ` (${trEsc(town)})` : ""}"><span class="rtt-cp__shine" aria-hidden="true"></span>See current price and availability<span class="rtt-tr-sr"> for ${trEsc(nm)} (opens FareHarbor in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-${em}
+${dayBtns}${em}
 <p class="rtt-cp__f" data-cp-age>Seats checked with the railroad today. They sell in real time.</p></div></div></div>${TR_CP}`;
 }
 var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:none!important}.rtt-cp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -5414,6 +5425,9 @@ var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:non
 a.rtt-cp__go{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,#e0193b,#b50d29);color:#fff!important;text-decoration:none!important;font:900 17.5px/1.2 "Nunito",sans-serif;box-shadow:0 10px 26px rgba(200,16,46,.45),inset 0 1px 0 rgba(255,255,255,.25)}
 a.rtt-cp__go svg{flex:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 a.rtt-cp__go:hover{background:linear-gradient(180deg,#f02446,#c8102e)}
+.rtt-cp__days{position:relative;margin:12px 0 4px;text-align:left}.rtt-cp__dl{margin:0 0 6px!important;font:800 13px/1.3 "Nunito",sans-serif;color:#f2c14e}
+a.rtt-cp__day{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px;padding:10px 14px;border-radius:14px;background:rgba(251,245,234,.08);box-shadow:inset 0 0 0 1px rgba(251,245,234,.18);color:#fff!important;text-decoration:none!important;font:800 15px/1.2 "Nunito",sans-serif}
+a.rtt-cp__day small{font:600 12.5px/1.2 "Nunito",sans-serif;color:rgba(251,245,234,.8);text-align:right}a.rtt-cp__day:hover{background:rgba(251,245,234,.16)}a.rtt-cp__day:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
 .rtt-cp__tease{position:relative;margin:0 0 10px!important;font:700 14px/1.4 "Nunito",sans-serif;color:#fff}
 a.rtt-cp__go{overflow:hidden}.rtt-cp__shine{position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none}
 .rtt-cp__burst{position:absolute;left:50%;top:70px;width:0;height:0;pointer-events:none}

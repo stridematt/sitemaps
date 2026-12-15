@@ -142,4 +142,13 @@ const names = (evs) => evs.map((e) => e[0]);
   const nm = evs.map((e) => e[0]); assert.ok(nm.includes("ride_share") && nm.includes("ride_share_email_error")); assert.ok(!nm.includes("generate_lead"));
   ok("share box: shows only while seats are open, share links carry utm, friend email posts to the share zap, no generate_lead"); }
 
+// Dec 14 2026 (Seashore Lines): a ride booked by day lists each open day, each opening that day's own listing
+{ const L = (i) => `https://fareharbor.com/embeds/book/capemayseashorelines/items/${i}/calendar/2026/12/?selected-items=171112,171108,564841`;
+  const sea = { ...ride, id: "nj-cape-may-county", book: L(564841), book_days: { "2026-12-12": [L(171112), "Santa Express, Tuckahoe"], "2026-12-18": [L(564841), "Santa Starlight Express, Richland"], "2026-12-19": [L(171112), "Santa Express, Tuckahoe"], "2026-12-20": [L(171108), "Santa Express, Richland"] } };
+  const h = TR.trCheckPop(sea, day), hrefs = [...h.matchAll(/class="rtt-cp__day" href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+  assert.deepEqual(hrefs, [L(564841), L(171112), L(171108)], "one link per open day, past days left out");
+  assert.ok(h.includes("Santa Starlight Express, Richland"));
+  assert.ok(!TR.trCheckPop(ride, day).includes(`class="rtt-cp__day"`), "other rides keep the single button");
+  ok("check pop: a ride booked by day lists each open day with its own listing"); }
+
 console.log(`popemail: ${n} checks passed`);

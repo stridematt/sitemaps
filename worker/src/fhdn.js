@@ -529,6 +529,13 @@ export const FHDN_RIDES = {
 };
 // the Marketplace's own "Copy Referral Link" format. Dec 7 2026: a list of items (one ride sold as several seat classes)
 // opens FareHarbor's item list limited to those items, with the same referral tags.
+// Dec 14 2026 (Matt, Seashore Lines): one listing's calendar for a given month, with the ride's other listings still
+// selected, for rides whose listings each sell different days (stories' book_days)
+export function fhdnDayLink(company, item, day, items) {
+  const tags = `asn=fhdn&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&full-items=yes&marketplace=yes&flow=no`;
+  const sel = Array.isArray(items) && items.length > 1 ? `selected-items=${items.join(",")}&` : "";
+  return `https://fareharbor.com/embeds/book/${company}/items/${item}/calendar/${day.slice(0, 4)}/${day.slice(5, 7)}/?${sel}${tags}`;
+}
 export function fhdnLink(company, item) {
   const tags = `asn=fhdn&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`;
   if (Array.isArray(item)) return `https://fareharbor.com/embeds/book/${company}/items/?selected-items=${item.join(",")}&${tags}`;

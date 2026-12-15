@@ -393,7 +393,26 @@
     "Richland and Tuckahoe Santa Train {year}: Santa Express"
    ],
    "lead": "An 85-minute Santa train from Richland or Tuckahoe, with Santa visiting every child."
-  }
+  },
+  "book_days": {
+   "2026-12-18": [
+    564841,
+    "Santa Starlight Express, Richland"
+   ],
+   "2026-12-19": [
+    171112,
+    "Santa Express, Tuckahoe"
+   ],
+   "2026-12-20": [
+    171108,
+    "Santa Express, Richland"
+   ],
+   "2026-12-23": [
+    171112,
+    "Santa Express, Tuckahoe"
+   ]
+  },
+  "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser"
  },
  "nj-flemington": {
   "lede": "The Black River and Western Santa Express from Flemington is almost sold out: when this page was checked, the booking calendar showed seats only on Friday, December 18, 2026, at 11:45 am, 2:00, 4:15 and 6:30 pm, and the two later trains were down to their last few spots. Every other remaining date was full. If December 18 works, book now.",

@@ -39556,7 +39556,7 @@
    "price_low": 36.95,
    "price_high": 40.95,
    "free": false,
-   "tickets": "On sale: every remaining day, December 18 to December 23, had seats on the booking calendar (checked December 14, 2026)",
+   "tickets": "On sale: Fri Dec 18 (6:30 pm Santa Starlight Express from Richland), Sat Dec 19 (10:45, 1:30, 4:10 and 6:30 from Tuckahoe), Sun Dec 20 (10:45, 1:30 and 4:10 from Richland) and Wed Dec 23 (4:00 and 6:30 from Tuckahoe), all with seats on the booking calendar (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -39644,7 +39644,7 @@
     ]
    ],
    "sold_dates": [],
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from all three FareHarbor listings: Starlight Richland (564841), Tuckahoe (171112) and Richland (171108).",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
    "status_checked": "2026-12-14",
    "story": {
@@ -39810,7 +39810,26 @@
       "Richland and Tuckahoe Santa Train {year}: Santa Express"
      ],
      "lead": "An 85-minute Santa train from Richland or Tuckahoe, with Santa visiting every child."
-    }
+    },
+    "book_days": {
+     "2026-12-18": [
+      564841,
+      "Santa Starlight Express, Richland"
+     ],
+     "2026-12-19": [
+      171112,
+      "Santa Express, Tuckahoe"
+     ],
+     "2026-12-20": [
+      171108,
+      "Santa Express, Richland"
+     ],
+     "2026-12-23": [
+      171112,
+      "Santa Express, Tuckahoe"
+     ]
+    },
+    "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser"
    },
    "notes": [
     [
