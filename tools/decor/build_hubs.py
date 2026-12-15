@@ -6,7 +6,7 @@ so no sentence is shared with the guide it points to.
 
   python3 tools/decor/build_hubs.py
 """
-import json, os
+import glob, json, os
 
 D = os.path.dirname(os.path.abspath(__file__))
 SPEC = lambda s: json.load(open(os.path.join(D, 'specs', s + '.json')))
@@ -33,6 +33,10 @@ GUIDE = {
     'advent': ('best-advent-calendars', 'Advent calendars', 'advent calendars'),
     'kids': ('best-christmas-decorations-for-kids', 'For kids', 'decorations for kids'),
 }
+# Dec 15 2026: the 16 new guides carry their own hub label and copy (spec['hub'])
+for _p in sorted(glob.glob(os.path.join(D, 'specs', '*.json'))):
+    _s = json.load(open(_p))
+    if 'hub' in _s: GUIDE[_s['hub']['id']] = (_s['slug'], _s['hub']['label'], _s['hub']['plural'])
 
 COMMON_FAQ_LAST = {"q": "How were the picks in this guide chosen?", "a": "Every product passes Amazon’s above 4 star filter and ranks well in Amazon’s sales ranking, so each rating is backed by many buyers. Each section links to a full guide with up to 15 picks."}
 
@@ -46,7 +50,7 @@ def section(sid, copy, which):
     pick = first if which == 0 else rest[0]
     shop = [i for i in g['items'] if i['asin'] != pick['asin']][:4] if which == 0 else [i for i in rest[1:] if True][:4]
     return {
-        'slug': slug, 'label': label, 'plural': plural, 'count': len(g['items']), 'p': copy['p'],
+        'slug': slug, 'label': label, 'plural': plural, 'count': len(g['items']), 'p': copy['p'], 'h3': g.get('hub', {}).get('h3'),
         'card': {'asin': pick['asin'], 'name': pick['name'], 'bestFor': copy['best'], 'line': copy['line']},
         'shop': [{'asin': i['asin'], 'short': i.get('short', i['name'])} for i in shop],
     }

@@ -45,6 +45,20 @@
     // hubs (Dec 14 2026): one section per decoration guide, each with its first choice as a card, the next picks as
     // shop tiles and a link to the full guide. Copy is the hub's own, so it does not repeat the guide it points to.
     const cards = [];
+    // Dec 15 2026: a hub section whose guide is new gets its heading here (after the last section, before the tips)
+    // and a line in "On this page"; the loop below fills it like the others.
+    if (hub) {
+      const subs = [...main.querySelectorAll('h3.dx-sub')];
+      let end = subs[subs.length - 1]; while (end.nextElementSibling && !/^H2$/.test(end.nextElementSibling.tagName)) end = end.nextElementSibling;
+      const toc0 = q('.gg2-toc');
+      Object.keys(spec.sections).filter((id) => !d.getElementById(id)).forEach((id) => {
+        const s = spec.sections[id], h = d.createElement('h3'); h.className = 'dx-sub'; h.id = id;
+        h.innerHTML = '<a href="/gift-guides/' + s.slug + '">' + esc(s.h3 || s.label) + '</a>';
+        end.parentNode.insertBefore(h, end.nextSibling); end = h;
+        const before = toc0 && toc0.querySelector('a[href="#gg-tips"]');
+        if (before) { const li = before.closest('li').cloneNode(true); q('a', li).setAttribute('href', '#' + id); q('a', li).textContent = s.h3 || s.label; before.closest('li').parentNode.insertBefore(li, before.closest('li')); }
+      });
+    }
     if (hub) {
       const tpl = first.cloneNode(true);
       const shopA = q('.gg2-shop a[data-asin]', main) ? q('.gg2-shop a[data-asin]', main).cloneNode(true) : null;
@@ -84,6 +98,15 @@
     // the cards
     if (!hub) {
     const ol = q('ol.gg2-list', main), tpl = first.cloneNode(true);
+    // Dec 15 2026: a page that was rebuilt before may have lost Kelsey's take or the note from its first card, and
+    // some first cards carried a second plain paragraph that then repeated on every card. The template card gets
+    // one description paragraph, then the take and the note, borrowed from any card that still has them.
+    {
+      const body = q('.gg2-item__b', tpl), btns = q('.gg2-btns', body);
+      [...body.children].filter((n) => n.tagName === 'P' && !n.className).slice(1).forEach((n) => n.remove());
+      if (!q('.gg2-take', body)) { const t = q('ol.gg2-list .gg2-take', main); if (t) body.insertBefore(t.cloneNode(true), btns); }
+      if (!q('.gg2-note', body)) { const t = q('ol.gg2-list .gg2-note', main); if (t) body.insertBefore(t.cloneNode(true), btns); }
+    }
     ol.innerHTML = '';
     spec.items.forEach((it, i) => {
       const li = tpl.cloneNode(true);
@@ -95,9 +118,9 @@
       const desc = [...q('.gg2-item__b', li).children].find((n) => n.tagName === 'P' && !n.className);
       desc.innerHTML = rich(it.desc);
       const take = q('.gg2-take', li);
-      if (it.take) q('blockquote p', take).innerHTML = rich(it.take); else take.remove();
+      if (take) { if (it.take) q('blockquote p', take).innerHTML = rich(it.take); else take.remove(); }
       const note = q('.gg2-note', li);
-      if (it.worth) note.innerHTML = '<b>Worth knowing:</b> ' + rich(it.worth); else note.remove();
+      if (note) { if (it.worth) note.innerHTML = '<b>Worth knowing:</b> ' + rich(it.worth); else note.remove(); }
       const a = q('.gg2-btns a', li);
       a.setAttribute('href', linkFor(it.asin));
       a.setAttribute('data-asin', it.asin);
@@ -185,6 +208,52 @@
       });
       ld.textContent = JSON.stringify(j);
     }
+
+    // Dec 15 2026: the links to every decorating guide, by room (tools/decor/links.py). Replaces the room lines under
+    // "All decorating guides"; the hub line before them stays.
+    if (spec.decorLinks) {
+      const h = d.getElementById('gg-decor');
+      if (h) {
+        let n = h.nextElementSibling; const old = [];
+        while (n && n.tagName !== 'H2') { if (n.classList.contains('dx-links') && !/^\s*<a href="\/gift-guides\/best-christmas-decorations"><b>/.test(n.innerHTML)) old.push(n); n = n.nextElementSibling; }
+        const at = old.length ? old[0] : n;
+        spec.decorLinks.forEach((html) => { const p = d.createElement('p'); p.className = 'dx-links'; p.innerHTML = html; at.parentNode.insertBefore(p, at); });
+        old.forEach((x) => x.remove());
+      }
+    }
+
+    // Dec 15 2026: a new guide cloned from another (RTTDecor.create): its breadcrumb, its "Pairs well with" and
+    // "Related guides" rows, the price table's label and the schema's address and name are its own.
+    if (spec.page) {
+      const pg = spec.page, page = SITE + '/gift-guides/' + spec.slug;
+      const meta = q('.rtt-post__meta');
+      if (meta) {
+        const a = meta.querySelectorAll('a'); const room = a[a.length - 1];
+        room.setAttribute('href', '/gift-guides/' + pg.room); room.textContent = pg.roomLabel;
+        const sp = [...meta.querySelectorAll('span')].filter((s) => !s.getAttribute('aria-hidden'));
+        sp[0].textContent = pg.crumb; if (sp[1] && pg.read) sp[1].textContent = pg.read;
+      }
+      const navs = d.querySelectorAll('nav.gg2-bycat');
+      [pg.pairs, pg.related].forEach((list, k) => {
+        const nav = navs[k]; if (!nav || !list) return; const ul = q('ul', nav), li0 = q('li', ul).cloneNode(true); ul.innerHTML = '';
+        list.forEach(([slug, label]) => { const li = li0.cloneNode(true); const a = q('a', li); a.setAttribute('href', '/gift-guides/' + slug); a.textContent = label; ul.appendChild(li); });
+      });
+      const tw = q('.gg2-tblwrap'); if (tw) tw.setAttribute('aria-label', pg.tableLabel || (spec.tableH2 || 'By budget'));
+      if (ld) {
+        const old = pg.from && SITE + '/gift-guides/' + pg.from;
+        let s = ld.textContent; if (old) s = s.split(old + '#').join(page + '#').split('"' + old + '"').join('"' + page + '"');
+        const j = JSON.parse(s);
+        (j['@graph'] || [j]).forEach((x) => {
+          if (x['@type'] === 'CollectionPage') { x.name = pg.title; if (x.headline) x.headline = pg.title; x.datePublished = pg.published || now.toISOString().slice(0, 10); if (pg.keywords) x.keywords = pg.keywords; delete x.image; delete x.primaryImageOfPage; }
+          if (x['@type'] === 'BreadcrumbList' && Array.isArray(x.itemListElement)) {
+            const els = x.itemListElement, n = els.length;
+            if (n >= 2) { els[n - 2].name = pg.roomLabel; els[n - 2].item = SITE + '/gift-guides/' + pg.room; }
+            els[n - 1].name = pg.crumb; els[n - 1].item = page;
+          }
+        });
+        ld.textContent = JSON.stringify(j);
+      }
+    }
     return d.body.innerHTML;
   }
 
@@ -241,13 +310,41 @@
     await put(url, post);
     return { slug, written: true, after: out.length };
   }
+  // Dec 15 2026: a new decoration guide, cloned from a live one (spec.page.from) in the Gift Guides collection and
+  // rebuilt from its spec. Skips a slug that already answers. Squarespace may answer the first write after a page load
+  // with {crumbFail:true} and a new crumb: the call is sent again with it.
+  async function create(spec, { apply = false } = {}) {
+    const pg = spec.page;
+    if ((await fetch('/gift-guides/' + spec.slug + '?format=json')).status === 200) return { slug: spec.slug, exists: true };
+    const { url, post } = await load(pg.from);
+    const b = block(post);
+    const html = rebuild(b.html, spec);
+    if (!apply) return { slug: spec.slug, html, after: html.length };
+    const cid = url.split('/')[4];
+    for (const k of ['id', 'workflowState', 'fullUrl', 'addedOn', 'updatedOn', 'publishOn', 'pushedServices', 'pendingPushedServices', 'shareStates', 'commentCount', 'unsaved', 'assetUrl']) delete post[k];
+    b.html = html; if (b.wysiwyg) b.wysiwyg.source = html;
+    post.title = pg.title; post.urlId = spec.slug;
+    post.seoData = { seoTitle: pg.seoTitle, seoDescription: spec.seoDesc, seoHidden: false, seoImageId: (post.seoData || {}).seoImageId };   // the shared decorations share image
+    post.excerpt = { html: '<p>' + esc(spec.seoDesc) + '</p>' };
+    if (!post.authorId) { const acct = window.Static && Static.SQUARESPACE_CONTEXT && Static.SQUARESPACE_CONTEXT.authenticatedAccount; if (acct && acct.id) post.authorId = acct.id; }
+    post.workflowState = 1; post.publishOn = Date.now() - 60000;
+    let cr = crumb();
+    for (let i = 0; i < 4; i++) {
+      const r = await fetch('/api/content/blogs/' + cid + '/text-posts?crumb=' + encodeURIComponent(cr), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': cr }, body: JSON.stringify(post) });
+      const o = await r.json().catch(() => ({}));
+      if (o.crumbFail) { cr = o.crumb || crumb(); continue; }
+      if (!r.ok || o.error) throw new Error('POST ' + r.status + ' ' + String(o.error || '').slice(0, 80));
+      return { slug: spec.slug, created: true, urlId: o.urlId, after: html.length };
+    }
+    throw new Error('crumb');
+  }
   async function restore(slug, which = 0) {
     const list = await backups(slug); if (!list[which]) throw new Error('no backup for ' + slug);
     const { url, post } = await load(slug);
     await put(url, { ...list[which].post, updatedOn: post.updatedOn });
     return 'restored ' + slug;
   }
-  const api = { rebuild, run, runPage, restore, backups };
+  const api = { rebuild, run, runPage, create, restore, backups };
   if (typeof window !== 'undefined') window.RTTDecor = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

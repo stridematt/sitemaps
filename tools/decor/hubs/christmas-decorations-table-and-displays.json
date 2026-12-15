@@ -42,6 +42,7 @@
    "plural": "table decorations",
    "count": 15,
    "p": "Runner, placemats and napkins first. One centerpiece with light finishes it.",
+   "h3": null,
    "card": {
     "asin": "B0FG7MYRYT",
     "name": "Red Cheesecloth Table Runner, 10 Feet",
@@ -73,6 +74,7 @@
    "plural": "village pieces",
    "count": 15,
    "p": "Start with one building from a line you can keep adding to.",
+   "h3": null,
    "card": {
     "asin": "B01N3ZCC5I",
     "name": "Lemax Lucy’s Chocolate Shop, Battery Operated LED",
@@ -104,6 +106,7 @@
    "plural": "nativity sets",
    "count": 15,
    "p": "Decide first whether the set is for display or for children to hold.",
+   "h3": null,
    "card": {
     "asin": "B00164M9XA",
     "name": "Willow Tree 6 Piece Nativity, Hand Painted",
@@ -128,6 +131,102 @@
      "short": "25 in. Lighted 11 pc."
     }
    ]
+  },
+  "centerpieces": {
+   "slug": "best-christmas-centerpieces",
+   "label": "Centerpieces",
+   "plural": "centerpieces",
+   "count": 13,
+   "p": "Low, safe and sized to the table: a centerpiece that leaves room for the food and for elbows.",
+   "h3": "Christmas centerpieces",
+   "card": {
+    "asin": "B0HF8PMMXB",
+    "name": "Homemory Cardinal Christmas Flameless Candles, Glass, Set of 3, Remote and Timer",
+    "bestFor": "A glowing table with kids at it",
+    "line": "Three cardinal glass candles that light on a timer and never tip into a flame."
+   },
+   "shop": [
+    {
+     "asin": "B09HRZHT9C",
+     "short": "DRomance Red Tree Candles"
+    },
+    {
+     "asin": "B0FD7KBPNJ",
+     "short": "Lnymura 26 in. Pinecone Holder"
+    },
+    {
+     "asin": "B0FD7JW5FG",
+     "short": "Lnymura 26 in. Glitter Ball Holder"
+    },
+    {
+     "asin": "B0H8Z2GKX9",
+     "short": "Lnymura 16 in. Hurricane"
+    }
+   ]
+  },
+  "tablecloths": {
+   "slug": "best-christmas-tablecloths",
+   "label": "Tablecloths",
+   "plural": "tablecloths and runners",
+   "count": 14,
+   "p": "A cloth for the big dinner, a runner for the wooden table and placemats for every night in between.",
+   "h3": "Tablecloths, runners and placemats",
+   "card": {
+    "asin": "B07Q21ZRMQ",
+    "name": "Christmas Square Tablecloth, Holiday Winter Textured Xmas Table Cloth, 70 Inch",
+    "bestFor": "Dressing the table on a small budget",
+    "line": "A textured holiday cloth that sits among Amazon’s best selling table linens this month."
+   },
+   "shop": [
+    {
+     "asin": "B0CCYTHKPC",
+     "short": "Mebakuk Waterproof Jacquard"
+    },
+    {
+     "asin": "B0H1GYK5TJ",
+     "short": "Romanstile Ruffled Plaid Tablecloth"
+    },
+    {
+     "asin": "B0D9HPMKHP",
+     "short": "Threadmade Sherwood Tree Cloth"
+    },
+    {
+     "asin": "B074DY467B",
+     "short": "Maison d’Hermine Cotton Rectangle"
+    }
+   ]
+  },
+  "kitchen": {
+   "slug": "best-christmas-kitchen-decor",
+   "label": "Kitchen",
+   "plural": "kitchen decorations",
+   "count": 12,
+   "p": "The room where December happens: towels, a cookie jar and a cocoa corner, all easy to wipe after baking day.",
+   "h3": "Christmas kitchen decor",
+   "card": {
+    "asin": "B0DHCBKJ73",
+    "name": "RECYCO Christmas Waffle Kitchen Towels, Set of 2, Quick Dry Microfiber",
+    "bestFor": "Decorating the kitchen in five minutes",
+    "line": "Two waffle weave Christmas towels that dry hands as well as they look."
+   },
+   "shop": [
+    {
+     "asin": "B0CB3YW2RP",
+     "short": "Artoid Mode Snowman Towels, 4 pack"
+    },
+    {
+     "asin": "B0D91L3V8K",
+     "short": "Artoid Mode Merry Christmas Towels"
+    },
+    {
+     "asin": "B0FFB1QCT5",
+     "short": "Preboun Highland Cow Towels"
+    },
+    {
+     "asin": "B0D8PKQPDF",
+     "short": "VitalCozy Plaid Dishcloths, 12 pack"
+    }
+   ]
   }
  },
  "quick": [
@@ -147,5 +246,5 @@
    "short": "Willow Tree 6 Piece Nativity, Hand Painted"
   }
  ],
- "count": 15
+ "count": 30
 }

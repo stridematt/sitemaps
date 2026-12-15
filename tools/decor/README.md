@@ -35,3 +35,21 @@ await RTTDecor.run('best-christmas-wreaths', spec, { apply: true });
 
 Prices are never typed into the pages. The widget shows Amazon's price on every card, quick pick and tile, and the
 hourly refresh keeps all 299 decoration ASINs warm through `gift_watch`.
+
+## New guides (Dec 15 2026)
+
+Matt: "run all of it" (the 16 categories proposed on Dec 14; Hanukkah was dropped because Hanukkah 2026 ended Dec 12).
+16 guides were added: tree stands, tree storage bags, ornament and light storage, inflatables, light projectors, door
+mats, flameless candles, lanterns, snow globes, music boxes, centerpieces, tablecloths and runners, kitchen decor,
+gingerbread house kits, Elf on the Shelf accessories and Christmas Eve boxes. 36 guides, 511 picks in all.
+
+- Picks came from the same research queue (`gift_research`, tag `new:<slug>`), above 4 stars and best selling, with no
+  ASIN shared with another decoration guide. All 210 new ASINs are in `gift_watch` (source `decor-new`).
+- Each new spec has `hub` (its section copy on the room hub and the main hub) and `page` (title, SEO title, room,
+  breadcrumb, "Pairs well with" and "Related guides" rows, schema keywords). `RTTDecor.create(spec, {apply})` clones
+  the live wreaths guide (`page.from`), rebuilds it from the spec and POSTs a new published post.
+- `links.py` -> `links.json`: the room lines under "All decorating guides". Pass them as `spec.decorLinks` on every
+  run so all 36 guides link to each other. Room hubs get a section for each new guide (`build_hubs.py` adds a heading
+  when the page has none) and the main hub (`build_hub_page.py`) lists all 36.
+- The card template fix in `rebuild()` keeps one description paragraph per card. Before it, several guides repeated a
+  stray paragraph on every card.

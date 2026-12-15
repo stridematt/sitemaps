@@ -42,6 +42,7 @@
    "plural": "train sets",
    "count": 15,
    "p": "Pick by age. Preschoolers do well with a simple battery engine, while older kids enjoy a remote or a real Lionel.",
+   "h3": null,
    "card": {
     "asin": "B087TQC21Y",
     "name": "Hot Bee Train Set with Smoke, Lights and Sound",
@@ -73,6 +74,7 @@
    "plural": "advent calendars",
    "count": 15,
    "p": "Pick a daily surprise that matches the age: books for little ones, building and science for older kids.",
+   "h3": null,
    "card": {
     "asin": "B0GJ9V42V9",
     "name": "Little Golden Books Advent Calendar: 24 Winter Holiday Books",
@@ -104,6 +106,7 @@
    "plural": "decorations for kids",
    "count": 15,
    "p": "Decorations kids can touch keep the fragile ones safe and keep small hands happy.",
+   "h3": null,
    "card": {
     "asin": "B07XQDBDLP",
     "name": "Max Fun DIY Felt Christmas Tree with 49 Ornaments",
@@ -128,6 +131,102 @@
      "short": "LUDILO 3D Window Clings"
     }
    ]
+  },
+  "gingerbread": {
+   "slug": "best-gingerbread-house-kits",
+   "label": "Gingerbread kits",
+   "plural": "gingerbread kits",
+   "count": 13,
+   "p": "A house, a train or a whole village: the night you build it is as much a tradition as the house itself.",
+   "h3": "Gingerbread house kits",
+   "card": {
+    "asin": "B0HK61TM8S",
+    "name": "Baketivity Gingerbread House Kit, Edible Christmas Baking Kit for Kids",
+    "bestFor": "A family baking night",
+    "line": "Bake the walls, build the house and decorate it, with steps written for kids to follow."
+   },
+   "shop": [
+    {
+     "asin": "B0HF1CMT3T",
+     "short": "Large Gingerbread House Kit"
+    },
+    {
+     "asin": "B0FGK2L39Q",
+     "short": "Two House Kit, 16 Pieces"
+    },
+    {
+     "asin": "B0HC72CM1X",
+     "short": "680 g Kit with Icing and Sweets"
+    },
+    {
+     "asin": "B0H3HLJWNP",
+     "short": "Mini Village, set of 4"
+    }
+   ]
+  },
+  "elf": {
+   "slug": "best-elf-on-the-shelf-accessories",
+   "label": "Elf on the Shelf",
+   "plural": "elf accessories",
+   "count": 14,
+   "p": "Out of ideas by mid December? A kit with the scenes already planned turns a late night job into two minutes.",
+   "h3": "Elf on the Shelf accessories",
+   "card": {
+    "asin": "B0CSHNRB37",
+    "name": "The Elf on the Shelf Polar Props Super Daily Scene Kit, 80+ Props, 24 Scenes",
+    "bestFor": "Planning every elf night at once",
+    "line": "Twenty four numbered scenes and more than 80 props, so tonight’s idea is already in the box."
+   },
+   "shop": [
+    {
+     "asin": "B0D2DV2GJ1",
+     "short": "24 Day Ultimate Daily Scene Kit"
+    },
+    {
+     "asin": "B0FKKKQQX7",
+     "short": "Polar Props Fun and Games Kit"
+    },
+    {
+     "asin": "B0FNS28GF6",
+     "short": "30 Day Kit, 130+ props"
+    },
+    {
+     "asin": "B09DCV4T67",
+     "short": "JOYIN 4 Elf Sweaters"
+    }
+   ]
+  },
+  "eve-box": {
+   "slug": "best-christmas-eve-box-ideas",
+   "label": "Christmas Eve boxes",
+   "plural": "Christmas Eve box picks",
+   "count": 13,
+   "p": "Pajamas, a book and cocoa in one box for the night before: the slowest, coziest tradition of the month.",
+   "h3": "Christmas Eve boxes",
+   "card": {
+    "asin": "B0H33LJW89",
+    "name": "WRAPAHOLIC Christmas Eve Gift Box with Satin Ribbon, 8 x 8 x 4 Inches, Merry Christmas",
+    "bestFor": "Holding the whole night before Christmas",
+    "line": "A printed box with a satin ribbon, sized for a picture book and a mug of cocoa."
+   },
+   "shop": [
+    {
+     "asin": "B0H33QQK6B",
+     "short": "WRAPAHOLIC Santa Sleigh Box"
+    },
+    {
+     "asin": "B0CB3JKGPH",
+     "short": "WRAPAHOLIC Large Box"
+    },
+    {
+     "asin": "B0HJ1YX8LV",
+     "short": "Personalized Wooden Box"
+    },
+    {
+     "asin": "B0H3ZRNVRM",
+     "short": "Clastyle Tree Gift Basket"
+    }
+   ]
   }
  },
  "quick": [
@@ -147,5 +246,5 @@
    "short": "For kids pick"
   }
  ],
- "count": 15
+ "count": 30
 }
