@@ -1,5 +1,5 @@
 import vocab from "./vocab.json" with { type: "json" };
-import { getItems, searchItems } from "./creators.js";
+import { getItems, searchItems, researchItems } from "./creators.js";
 
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 const STOP = new Set("a an and the for of to with who whose that loves love like likes likes into is are my our his her their kid kids child boy girl son daughter nephew niece grandson granddaughter year years old yo gift gifts present ideas idea something best good great under over around about".split(" "));
@@ -358,6 +358,28 @@ export default {
     return new Response("Not found", { status: 404 });
   },
   async scheduled(event, env, ctx) {
+    if (event && event.cron === "*/2 * * * *") { ctx.waitUntil(runResearch(env)); return; }
     ctx.waitUntil(refreshAll(env));
   },
 };
+
+/* Research queue (Dec 14 2026, rebuilding the decoration guides). An agent inserts searches into gift_research with
+   the D1 console or wrangler; every 2 minutes the Worker runs up to 20 of them against the Creators API (Amazon's rating
+   filter and sort) and writes the shaped results back. Nothing public: no route reads or writes this table.
+   gifts/sql/research.sql creates it. */
+export async function runResearch(env, fetchImpl, max = 20) {
+  let rows;
+  try { ({ results: rows } = await env.DB.prepare("SELECT id, keywords, search_index, min_rating, sort_by, page, min_price, max_price FROM gift_research WHERE status='queued' ORDER BY id LIMIT ?").bind(max).all()); }
+  catch { return { ran: 0 }; }
+  let ran = 0;
+  for (const r of rows || []) {
+    try {
+      const items = await researchItems(env, { keywords: r.keywords, searchIndex: r.search_index || "All", minReviewsRating: r.min_rating, sortBy: r.sort_by || "Relevance", itemPage: r.page || 1, minPrice: r.min_price, maxPrice: r.max_price }, fetchImpl);
+      await env.DB.prepare("UPDATE gift_research SET status='done', result=?, done_at=datetime('now') WHERE id=?").bind(JSON.stringify(items), r.id).run();
+    } catch (e) {
+      await env.DB.prepare("UPDATE gift_research SET status='error', err=?, done_at=datetime('now') WHERE id=?").bind(String(e.message || e).slice(0, 300), r.id).run();
+    }
+    ran++;
+  }
+  return { ran };
+}
