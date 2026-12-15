@@ -929,7 +929,8 @@
     "Corinth Christmas Train {year}: Candy Cane Express"
    ],
    "lead": "A 60-minute Santa train from Corinth through the Southern Adirondacks and back."
-  }
+  },
+  "cp_insight": true
  },
  "ny-gowanda": {
   "lede": "The New York and Lake Erie Railroad's Santa Express is a one-hour round trip from the depot at 50 Commercial Street in Gowanda, in Cattaraugus County south of Buffalo. Santa walks from car to car greeting children and handing each one a small gift, with holiday music and decorations on board. Tickets are $24 for adults and $20 for children, and it runs on only four December days.",

@@ -5373,6 +5373,10 @@ function trCheckPop(t, day) {
   // counts the click and goes on to the same FareHarbor referral link. No generate_lead here (Matt, Dec 13 2026: the
   // site footer's "lose the ads" offer opens on generate_lead, and it must not follow a train popup email).
   const ny = TR_YEAR + 1, nmh = trEsc(nm);
+  // Dec 15 2026 (Matt, Corinth demo): after the checks, an insight that the train will sell out and to book the whole
+  // group on one reservation to sit together. Shown only on rides whose story turns it on (cp_insight) and only while
+  // the ride data says seats are short (few), so the sell-out line is backed by the seat check
+  const insight = t.story && t.story.cp_insight && few ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Insight</p><p class="rtt-cp__inst">This train will sell out. We recommend booking your whole group now under one reservation so you can sit together.</p></div>` : "";
   // Dec 14 2026 (Matt, Seashore Lines): a ride booked by day (book_days) lists each open day under the main button,
   // each opening that day's FareHarbor listing
   const so = new Set(t.sold_dates || []), bdays = t.book_days ? Object.keys(t.book_days).sort().filter((d) => d >= day && !so.has(d) && trLeft(t, d, day)) : [];
@@ -5389,7 +5393,7 @@ function trCheckPop(t, day) {
 <div class="rtt-cp__track" aria-hidden="true"><span class="rtt-cp__fill" data-cp-fill></span>${train}<canvas class="rtt-cp__rt"></canvas></div>
 <ol class="rtt-cp__steps" role="status">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
 <div class="rtt-cp__done" data-cp-done hidden><i class="rtt-cp__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><h2 class="rtt-cp__h rtt-cp__h--ok"><span class="rtt-cp__ok" aria-hidden="true">✓</span>Seats are open</h2>
-<div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>
+<div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>${insight}
 <p class="rtt-cp__urg${few ? " is-few" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
 <p class="rtt-cp__tease">Live prices and seat-by-seat availability are on the booking page.</p>
 <a class="rtt-cp__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}${town ? ` (${trEsc(town)})` : ""}"><span class="rtt-cp__shine" aria-hidden="true"></span>See current price and availability<span class="rtt-tr-sr"> for ${trEsc(nm)} (opens FareHarbor in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -5428,6 +5432,10 @@ var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:non
 a.rtt-cp__go{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,#e0193b,#b50d29);color:#fff!important;text-decoration:none!important;font:900 17.5px/1.2 "Nunito",sans-serif;box-shadow:0 10px 26px rgba(200,16,46,.45),inset 0 1px 0 rgba(255,255,255,.25)}
 a.rtt-cp__go svg{flex:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 a.rtt-cp__go:hover{background:linear-gradient(180deg,#f02446,#c8102e)}
+.rtt-cp__ins{position:relative;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:rgba(242,193,78,.1);box-shadow:inset 0 0 0 1px rgba(242,193,78,.35);text-align:left}
+.rtt-cp__insl{display:flex;align-items:center;gap:6px;margin:0 0 4px!important;font:900 12px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f2c14e}
+.rtt-cp__insl svg{flex:none;width:16px;height:16px;fill:none;stroke:#f2c14e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rtt-cp__inst{margin:0!important;font:600 14.5px/1.45 "Nunito",sans-serif;color:#fbf5ea}
 .rtt-cp__days{position:relative;margin:12px 0 4px;text-align:left}.rtt-cp__dl{margin:0 0 6px!important;font:800 13px/1.3 "Nunito",sans-serif;color:#f2c14e}
 a.rtt-cp__day{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px;padding:10px 14px;border-radius:14px;background:rgba(251,245,234,.08);box-shadow:inset 0 0 0 1px rgba(251,245,234,.18);color:#fff!important;text-decoration:none!important;font:800 15px/1.2 "Nunito",sans-serif}
 a.rtt-cp__day small{font:600 12.5px/1.2 "Nunito",sans-serif;color:rgba(251,245,234,.8);text-align:right}a.rtt-cp__day:hover{background:rgba(251,245,234,.16)}a.rtt-cp__day:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}

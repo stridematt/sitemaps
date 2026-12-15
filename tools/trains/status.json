@@ -1526,9 +1526,9 @@
  "ny-corinth": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026. Dec 13 2026: FareHarbor calendar lists a December 23 evening (5:00 and 7:00 pm).",
-  "tickets": "On sale: all 18 remaining departures, December 13 to December 23, were open for booking on FareHarbor, including the 5:00 and 7:00 pm trains on Wednesday, December 23 (checked December 13, 2026)",
+  "tickets": "Last 5 days: Wednesday, December 16 and 23 had open seats on both trains (5:00 and 7:00 pm); Friday, December 18 was down to 1 spot at 5:00 and 2 at 7:00; Saturday, December 19 had open seats at 1:00 pm and 1 to 3 spots on later trains; Sunday, December 20 had open seats at 1:00 and 7:00 pm and 1 to 3 spots at 3:00 and 5:00 (checked December 15, 2026)",
   "price": "Standard coaches Polar Palace and Adirondack Lodge $40 adults 13 and up, $30 children 12 and under; Lounge Car Spier Falls and Deluxe Coach Macoy Hicks $45 and $35; First Class $50 and $40, $200 private table for 4; lap children 1 to 3 $18 in the coaches and the lounge car (no lap fare in First Class); under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200; FareHarbor adds taxes and fees at checkout (a $40 coach ticket comes to $45.60), and its 10% trip protection box is ticked by default",
   "price_low": 18,
   "price_high": 890,
@@ -1625,7 +1625,8 @@
    ]
   ],
   "santa": true,
-  "season": "December 4 to 23, 2026"
+  "season": "December 4 to 23, 2026",
+  "few_left": true
  },
  "or-portland": {
   "status": "update",
