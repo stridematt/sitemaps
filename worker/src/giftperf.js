@@ -303,7 +303,8 @@ export function decorSeo(html, now = Date.now()) {
   if (!kw || kw.length > 44) return s;
   const own = plain((/<title>([^<]*)<\/title>/.exec(s) || [, ""])[1]);
   const cm = /(\d+\+?)\s+(?:Top-Rated\s+)?Picks/i.exec(own);
-  const n = cm ? cm[1] : String((s.match(/<li class="gg2-item/g) || []).length || "");
+  const dm = /<meta name="description" content="(?:Get it before Christmas: |Last-minute [^:"]*: )?(\d+\+?) [^"]*?(?:picked|chosen) by a mom/.exec(s);
+  const n = cm ? cm[1] : dm ? dm[1] : String((s.match(/<li class="gg2-item/g) || []).length || "");
   let top = "";
   for (const m of s.matchAll(/<span class="gg2-q__l">([^<]*)<\/span><span class="gg2-q__n">([^<]*)<\/span>/g)) { top = plain(m[2]); break; }
   if (top.length > 48) top = "";

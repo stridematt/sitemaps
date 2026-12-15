@@ -165,6 +165,10 @@ assert.ok(hub.includes('id="cyber-monday">On sale on Amazon today for the tree</
 assert.ok(hub.includes("Our first choices are the Dunhill Fir, the PREXTEX Lights.") && hub.includes("<p>The front door.</p>"), "hub quick answer and intro");
 const FQ = decorPage(DEC.replace("<p>About two thirds of the door width.</p>", "<p>Most cost $20 to $60 on Amazon and last checked prices at 8:45 a.m. PT on November 28, 2026. About two thirds of the door width. Prices were checked at 8:45 a.m. PT on November 28, 2026.</p>").replace('"About two thirds of the door width."', '"About two thirds of the door width. Prices were checked at 8:45 a.m. PT on November 28, 2026."'), dp, PT(12, 14));
 assert.ok(FQ.includes("<p>Most cost $20 to $60 on Amazon. About two thirds of the door width.</p>") && !/November 28/.test(FQ), "old check times out of FAQ answers and schema");
+const longT = DEC.replace("<title>Best Christmas Wreaths 2026: 9 Top-Rated Picks</title>", "<title>Best Christmas Pillows and Blankets for 2026: 14 Top-Rated Picks</title>").replace("The Best Christmas Wreaths for 2026", "The Best Christmas Pillows and Blankets for 2026");
+const once = decorPage(longT, dp, PT(12, 14));
+assert.ok(/content="Get it before Christmas: 14 /.test(once), "count from the page title");
+assert.equal(decorPage(once, dp, PT(12, 14)), once, "idempotent when the title has no count left");
 console.log("ok decoration guides");
 
 // wired into discover() after siteDiet
