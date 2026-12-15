@@ -4,13 +4,16 @@
   "church_page": "https://www.dskny.org/b/julegudstjeneste-5244819",
   "website_label": "dskny.org",
   "svc_links": {
-    "14:00": "https://www.dskny.org/b/julegudstjeneste-5244819"
+    "14:00": "https://www.dskny.org/b/julegudstjeneste-5244819",
+    "16:00": "https://www.dskny.org/b/julegudstjeneste-45533285"
   },
   "svc_notes": {
-    "14:00": "Julegudstjeneste, the Christmas Eve service in Danish, from 2 to 3 PM in the church's brownstone on Willow Street."
+    "14:00": "Julegudstjeneste, the Christmas Eve service in Danish, from 2 to 3 PM in the church's brownstone on Willow Street.",
+    "16:00": "The second Julegudstjeneste of the afternoon, in Danish, from 4 to 5 PM."
   },
   "langs": {
-    "14:00": "Danish"
+    "14:00": "Danish",
+    "16:00": "Danish"
   },
   "stream": {
     "channel_id": "UCCP8Y0PkiZTl4wJd3TWo27Q",
@@ -28,7 +31,7 @@
   "families": {
     "title": "A Danish Christmas afternoon",
     "paras": [
-      "At 2 PM and about an hour long, the Danish service leaves the evening free for a Danish juleaften at home. Families who came to the church's Christmas Fair in November will know the hall: the fair sold Danish candy, Christmas calendars, pork roast and cherry sauce for risalamande."
+      "There are two Danish services, at 2 PM and 4 PM, each about an hour long, and either one leaves the evening free for a Danish juleaften at home. Families who came to the church's Christmas Fair in November will know the hall: the fair sold Danish candy, Christmas calendars, pork roast and cherry sauce for risalamande."
     ],
     "links": [
       {
@@ -84,8 +87,8 @@
   },
   "know": [
     {
-      "h": "In Danish, one hour",
-      "p": "Julegudstjeneste is on Thursday, December 24, from 2 to 3 PM.",
+      "h": "In Danish, one hour each",
+      "p": "Julegudstjeneste is on Thursday, December 24, from 2 to 3 PM and again from 4 to 5 PM.",
       "src": {
         "label": "Danish Seamen's Church: Julegudstjeneste",
         "url": "https://www.dskny.org/b/julegudstjeneste-5244819"
@@ -102,8 +105,8 @@
   ],
   "faq_extra": [
     [
-      "Is the Danish Seamen's Church Christmas service in English?",
-      "It is a Danish service, Julegudstjeneste, at 2 PM on Christmas Eve."
+      "Are the Danish Seamen's Church Christmas services in English?",
+      "Both are Danish services, Julegudstjeneste, at 2 PM and 4 PM on Christmas Eve."
     ]
   ]
 }

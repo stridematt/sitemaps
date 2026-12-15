@@ -5,4 +5,4 @@
 - Scope: every confirmed NYC and Bronx church, then churches that newly posted 2026 times
 - Files I will change: tools/ce/data/overlays/new-york-ny.json, bronx-ny.json, a new brooklyn-ny.json if needed, church profiles whose times changed
 - Files I will regenerate: tools/ce/out/new-york-ny.sql, bronx-ny.sql, brooklyn-ny.sql, profiles.sql
-- Status: working
+- Status: done, PR open. Next: the leads in christmas-eve-handoff.md section 8, for the Dec 21 recheck
