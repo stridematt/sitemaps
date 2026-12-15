@@ -63,6 +63,9 @@ not scrolled, tapped or pressed a key and results lie below what they can see (o
 navy button says "8 more results below" with a bobbing arrow and the bottom of the list fades. Any scroll, tap, key or
 new search puts it away; a tap on it closes the keyboard and scrolls the list down by three quarters of its height.
 No motion with reduced motion. GA4: `site_search_more_click` (`n`). (`moreArm`, `moreShow`, `moreHide`.)
+Then (Matt: "make it better"): the button names what waits below, the one or two kinds there are ("6 more events and 2
+trains below", "3 more things to book below", "2 more events and a city guide below"; "N more results below" when
+there are more kinds or none it names), and a tap lands on the first result the reader could not see (`moreLabel`).
 
 **Phones, round two (Dec 14 2026).** Matt: "make the mobile experience better". With the decorations banner the three
 cards took about 260 px before any result: on an iPhone SE the first event started below the screen. The cards now sit

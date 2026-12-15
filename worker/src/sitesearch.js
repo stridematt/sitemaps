@@ -702,7 +702,17 @@ function plural(n,a,b){return n+' '+(n===1?a:b)}
 function mi(x){return x!=null&&x>=2&&x<150?x+'\u00a0mi':''}
 var ask,logged={},picked=false,shown=0,lastView='',vt=0,qlabel='',root,panel,input,list,live,clr,fbar,opener,seq=0,ctl=null,cache={},act=-1,opts=[],tmr=0,sentQ='',inerted=[],how='',F='all',LJ=null,LQ='',LN=false,GEO=null,comp=false,nmb=null,
 FINE=!!(w.matchMedia&&w.matchMedia('(pointer:fine)').matches);
-var PH0='',mArm=0,mT=0,moreB=null,moreTx=null,lsEl=null,moreN=0;
+var PH0='',mArm=0,mT=0,moreB=null,moreTx=null,lsEl=null,moreN=0,moreTo=null;
+// Dec 14 2026 (Matt: "make it better"): the hint names what waits below ("6 more events and 2 trains below") and a tap
+// lands on the first result the reader could not see
+var MORE_W={event:['event','events'],train:['train','trains'],book:['thing to book','things to book'],guide:['city guide','city guides'],service:['Christmas Eve service','Christmas Eve services']};
+function moreLabel(L){var c={},o=[],k,x;L.forEach(function(e){k=e.getAttribute('data-t');k=MORE_W[k]?k:'r';if(!c[k]){c[k]=0;o.push(k)}c[k]++});
+ o.sort(function(a,b){return (a==='r')-(b==='r')||c[b]-c[a]});
+ x=o.slice(0,2).map(function(k,i){var n=c[k],wd=k==='r'?['result','results']:MORE_W[k];return (i?(n===1?'a':n)+' ':n+' more ')+(n===1?wd[0]:wd[1])});
+ var nm=o.filter(function(k){return k!=='r'});
+ if(nm.length&&nm.length<=2)return nm.map(function(k,i){var n=c[k],wd=MORE_W[k];return (i?(n===1?'a':n)+' ':n+' more ')+(n===1?wd[0]:wd[1])}).join(' and ')+' below';
+ if(nm.length>2||!nm.length)return L.length+(L.length===1?' more result':' more results')+' below';
+ return x.join(' and ')+' below'}
 /* Dec 14 2026 (Matt: "if they are looking or dont click/tap after 2 seconds i want to hint to keep scrolling so they
    can see all of the results, mobile first"): 2 s after a list of results, if the reader has not scrolled, tapped or
    pressed a key and results lie below what they can see (above the phone keyboard too), a button says "8 more results
@@ -713,8 +723,8 @@ function moreArm(){moreHide();mArm=Date.now();if(moreB)mT=setTimeout(moreShow,20
 function moreScroll(){if(Date.now()-mArm>400)moreHide()}
 function moreShow(){mT=0;if(!root||root.hidden||!lsEl||!moreB)return;if(lsEl.scrollHeight-lsEl.scrollTop-lsEl.clientHeight<60)return;
  var lb=lsEl.getBoundingClientRect(),vv=w.visualViewport,vis=vv?Math.min(lb.bottom,vv.offsetTop+vv.height):lb.bottom,n=0;
- list.querySelectorAll('[role=option]').forEach(function(o){if(o.getBoundingClientRect().top>vis-24)n++});
- if(!n)return;moreN=n;moreTx.textContent=n===1?'1 more result below':n+' more results below';
+ var L=[];list.querySelectorAll('[role=option]').forEach(function(o){if(o.getBoundingClientRect().top>vis-24)L.push(o)});n=L.length;
+ if(!n)return;moreN=n;moreTo=L[0];moreTx.textContent=moreLabel(L);
  moreB.style.bottom=Math.max(16,Math.round(panel.getBoundingClientRect().bottom-vis+16))+'px';
  moreB.hidden=false;panel.classList.add('s-hasmore')}
 function build(){
@@ -751,7 +761,7 @@ function build(){
  input.addEventListener('compositionstart',function(){comp=true});input.addEventListener('compositionend',function(){comp=false;onInput()});
  input.addEventListener('keydown',onKey);
  lsEl.addEventListener('scroll',moreScroll,{passive:true});panel.addEventListener('pointerdown',function(e){if(!e.target.closest('[data-ss-more]'))moreHide()},{passive:true});input.addEventListener('keydown',moreHide);
- moreB.addEventListener('click',function(){var n=moreN;moreHide();if(!FINE)try{input.blur()}catch(e){}lsEl.scrollBy({top:Math.round(lsEl.clientHeight*.75),behavior:w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});track('site_search_more_click',{n:n})});
+ moreB.addEventListener('click',function(){var n=moreN;moreHide();if(!FINE)try{input.blur()}catch(e){}var to=moreTo&&lsEl.contains(moreTo)?Math.round(moreTo.getBoundingClientRect().top-lsEl.getBoundingClientRect().top-56):Math.round(lsEl.clientHeight*.75);lsEl.scrollBy({top:Math.max(40,to),behavior:w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});track('site_search_more_click',{n:n})});
  list.addEventListener('touchstart',function(){if(!FINE&&d.activeElement===input)try{input.blur()}catch(e){}},{passive:true});
  root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
  ask.addEventListener('submit',sendAsk);
