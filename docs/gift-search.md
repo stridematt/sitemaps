@@ -415,8 +415,10 @@ From the guide page, in the page's code block:
 
 Not touched, on purpose:
 
-- `/gift-guides/best-black-friday-gifts-*` still exist and are indexed. Decide between a 301 to the main guide and
-  leaving them.
+- Dec 14 2026: all 26 Black Friday and Cyber Week guides now 301 (worker/src/bf-redirects.js, merged into
+  RTT_REDIRECTS, so links to them are rewritten too). Age pages go to their Christmas age guide, toddler deals to the
+  2 year old guide, the decoration deals to /gift-guides/best-christmas-decorations, brand and toy-kind deals to
+  /best-christmas-gifts-for-kids. The sitemap fix job drops them on its next run, since they now redirect.
 - Site-wide header code still holds Black Friday copy: the top-of-page Prime trial card on event pages (class
   `rtt-ad--book`, ribbon "Black Friday"), and a commented-out Kindle popup. The sitemap and llms files in this repo
   were not changed.
