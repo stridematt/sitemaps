@@ -312,8 +312,11 @@ export async function trending(env, now = Date.now()) {
     for (const x of r.results || []) {
       const q = String(x.q || "").trim();
       if (!/^[a-z][a-z ,'.-]{2,30}$/.test(q) || q.split(" ").length > 4 || personal(q) || /\b(test|xyz|sitemap|exist|asdf|null|undefined)\b/.test(q)) continue;
-      const k = String(x.place || q).toLowerCase(); if (seen.has(k)) continue; seen.add(k);
-      list.push({ q, nm: q.replace(/\b[a-z]/g, (c) => c.toUpperCase()) });
+      // the place the search found, not the words typed ("san marcoos" is San Marcos, "washington tacoma this weekend" is Tacoma)
+      const pl = x.place && !x.kind && !/^ZIP /.test(x.place) ? String(x.place).split(",")[0].trim() : "";
+      if (x.kind && q.split(" ").length > 3) continue;
+      const qq = pl || q, k = String(x.place || q).toLowerCase(); if (seen.has(k) || !/^[A-Za-z][A-Za-z .'-]{1,30}$/.test(qq)) continue; seen.add(k);
+      list.push({ q: qq.toLowerCase(), nm: qq.replace(/\b[a-z]/g, (c) => c.toUpperCase()) });
       if (list.length >= 6) break;
     }
   } catch (e) { console.log("ss trending", e && e.message); }
