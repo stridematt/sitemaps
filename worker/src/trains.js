@@ -8090,6 +8090,10 @@ async function trainsRoute(request, ctx, env, deps) {
     if (request.method !== "GET" && request.method !== "HEAD") return null;
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
     var diag = new URL(request.url).searchParams.get("rtt-diag") === "1";
+    // Dec 15 2026 (Matt: is the popup right for the ad's train): the redirects below keep the query, so an ad click's
+    // gclid and rtt_ride survive (they were dropped, so /christmas-train-rides/<state> from an ad showed no popup and lost
+    // the click's Google Ads attribution). Only the redirect target changes; the query is passed on as it came.
+    const qs = new URL(request.url).search;
     if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx, await getTrains(ctx, env)); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
     if (path === TR_HUB + "/live.json") { const T0 = await getTrains(ctx, env); if (!T0) return null; const j = await trTrainLiveJson(T0); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600" } }); }
     if (path === TR_PEX_AD_PATH) return await trPexAdResponse(ctx);
@@ -8134,7 +8138,7 @@ async function trainsRoute(request, ctx, env, deps) {
     // /christmas-train-rides/near/<city>: Christmas trains near a big city (Dec 3 2026); /near alone goes to the hub's city list
     { const mm = /^\/christmas-train-rides\/near(?:\/([a-z-]+))?$/.exec(path);
       if (mm) {
-        if (!mm[1]) return new Response(null, { status: 301, headers: { location: TR_SITE + TR_HUB + "#tr-cities", "cache-control": "public, max-age=86400" } });
+        if (!mm[1]) return new Response(null, { status: 301, headers: { location: TR_SITE + TR_HUB + qs + "#tr-cities", "cache-control": "public, max-age=86400" } });
         const m = TR_METROS.find((x) => x.slug === mm[1]); if (!m || !trMetroOk(m, T)) return null;
         const ver = (env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id || "dev").slice(0, 10);
         const key = `https://rtt-trains.internal${path}?t=${Math.floor(Date.now() / 6e5)}&g=${T.generated}&s=${T.source}&v=${ver}`;
@@ -8146,7 +8150,7 @@ async function trainsRoute(request, ctx, env, deps) {
         return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "metro" } });
       } }
     // /christmas-train-rides/<state> (the parent the ride addresses imply) goes to the state's guide (Dec 3 2026)
-    { const sm = /^\/christmas-train-rides\/([a-z-]+)$/.exec(path); if (sm && T.byState.has(sm[1])) return new Response(null, { status: 301, headers: { location: TR_SITE + trGuideUrl(sm[1]), "cache-control": "public, max-age=86400" } }); }
+    { const sm = /^\/christmas-train-rides\/([a-z-]+)$/.exec(path); if (sm && T.byState.has(sm[1])) return new Response(null, { status: 301, headers: { location: TR_SITE + trGuideUrl(sm[1]) + qs, "cache-control": "public, max-age=86400" } }); }
     const [, st, leaf] = TR_PAGE_RE.exec(path);
     const isWk = leaf === "this-weekend", t = isWk ? null : T.byPage.get(path);
     // a ride page makes sure its photos are in R2, at most once a day per ride, after the page is sent
@@ -8158,7 +8162,7 @@ async function trainsRoute(request, ctx, env, deps) {
     } catch (e) { } })());
     if (!T.byState.has(st) || (!isWk && !t)) return null;
     // the same train listed in a neighbouring state's guide (Reardan WA in Idaho, Duluth MN in North Dakota) has one page, in its home state
-    if (t && t.dup_of) { const home = T.byId.get(t.dup_of); if (home && home.page && home.page !== path) return Response.redirect(TR_SITE + home.page, 301); }
+    if (t && t.dup_of) { const home = T.byId.get(t.dup_of); if (home && home.page && home.page !== path) return Response.redirect(TR_SITE + home.page + qs, 301); }
     const ver = (env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id || "dev").slice(0, 10);
     const key = `https://rtt-trains.internal${path}?t=${Math.floor(Date.now() / 6e5)}&g=${T.generated}&s=${T.source}&v=${ver}`;
     try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "hit" } }); } catch (e) { }
