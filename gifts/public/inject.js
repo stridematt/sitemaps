@@ -1140,12 +1140,12 @@
     [].forEach.call(root.querySelectorAll('.rdx-tile'),function(t){var a=t.getAttribute('data-asin'),h=t.querySelector('h3');if(!a||!h)return;
       var b=document.createElement('button');b.type='button';b.className='rgc-save rdx-save';b.setAttribute('data-heart','');b.setAttribute('data-lbl','1');b.setAttribute('data-p','/go/'+a);b.setAttribute('data-t',h.getAttribute('data-t')||h.textContent);b.setAttribute('aria-pressed','false');t.appendChild(b);
       var buy=t.querySelector('.rdx-tile__buy');if(buy)buy.textContent=GETIT});
-    paintLive(root.querySelector('.rdx-tiles')||root);
+    syncHearts();paintLive(root.querySelector('.rdx-tiles')||root);
     var miss=function(){[].forEach.call(root.querySelectorAll('.rdx-tile .lv-shp:not(.on)'),function(n){if(n.getAttribute('data-la') in LIVE){n.textContent='See price on Amazon';n.classList.add('on')}})};setTimeout(miss,5000);
     root.addEventListener('click',function(e){
       var h=e.target.closest('[data-heart]');if(h){e.preventDefault();toggle(h.getAttribute('data-t'),h.getAttribute('data-p'),'decor_hub');return}
       if(e.target.closest('[data-rdx="list"]')){e.preventDefault();var bar=document.getElementById('rgs-bar');if(bar)bar.click();return}
-      var c=e.target.closest('.rdx-chips a');if(c){[].forEach.call(root.querySelectorAll('.rdx-chips a'),function(x){x.classList.toggle('on',x===c)})}
+      var c=e.target.closest('.rdx-chips a');if(c){[].forEach.call(root.querySelectorAll('.rdx-chips a'),function(x){x.classList.toggle('on',x===c);if(x===c)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}
     });
     /* the finder */
     var BUD=[['25','Under $25',0,25],['50','$25 to $50',25,50],['100','$50 to $100',50,100],['any','Any budget',0,1e9]];
@@ -1157,10 +1157,10 @@
       var out=[],i=0,more=true;while(more){more=false;cats.forEach(function(c){var it=c.items[i];if(it){more=true;out.push({a:it[0],n:it[1],c:c.name,s:c.slug})}});i++}return out}
     function opt(k,v,lab,on){return '<button type="button" class="rdx-ob'+(on?' on':'')+'" data-'+k+'="'+v+'" aria-pressed="'+(on?'true':'false')+'">'+lab+'</button>'}
     function render(){
-      var h='<p class="rdx-q">Which part of the house?</p><div class="rdx-opts">'+data.rooms.map(function(r){return opt('room',r.id,esc(r.name)+' <small>'+count(r)+'</small>',room===r.id)}).join('')+opt('room','all','Everything <small>'+data.rooms.reduce(function(t,r){return t+count(r)},0)+'</small>',room==='all')+'</div>';
-      if(room){h+='<p class="rdx-q">Budget per decoration?</p><div class="rdx-opts rdx-opts--b">'+BUD.map(function(b){return opt('bud',b[0],b[1],bud===b[0])}).join('')+'</div>'}
+      var h='<p class="rdx-q" id="rdx-q1">Which part of the house?</p><div class="rdx-opts" role="group" aria-labelledby="rdx-q1">'+data.rooms.map(function(r){return opt('room',r.id,esc(r.name)+' <small>'+count(r)+'</small>',room===r.id)}).join('')+opt('room','all','Everything <small>'+data.rooms.reduce(function(t,r){return t+count(r)},0)+'</small>',room==='all')+'</div>';
+      if(room){h+='<p class="rdx-q" id="rdx-q2">Budget per decoration?</p><div class="rdx-opts rdx-opts--b" role="group" aria-labelledby="rdx-q2">'+BUD.map(function(b){return opt('bud',b[0],b[1],bud===b[0])}).join('')+'</div>'}
       if(room&&bud){var r=rm();
-        h+='<div class="rdx-rh"><p class="rdx-rt" aria-live="polite">Finding the best rated picks…</p>'+(r?'<div class="rdx-cf"><button type="button" class="rdx-cb'+(cat?'':' on')+'" data-cat="">All</button>'+r.cats.map(function(c){return '<button type="button" class="rdx-cb'+(cat===c.id?' on':'')+'" data-cat="'+c.id+'">'+esc(c.name)+'</button>'}).join('')+'</div>':'')+'</div><ol class="rdx-res" role="list"></ol><div class="rdx-more"></div>';
+        h+='<div class="rdx-rh"><p class="rdx-rt">Finding the best rated picks…</p>'+(r?'<div class="rdx-cf" role="group" aria-label="Category"><button type="button" class="rdx-cb'+(cat?'':' on')+'" data-cat="" aria-pressed="'+(cat?'false':'true')+'">All</button>'+r.cats.map(function(c){return '<button type="button" class="rdx-cb'+(cat===c.id?' on':'')+'" data-cat="'+c.id+'" aria-pressed="'+(cat===c.id?'true':'false')+'">'+esc(c.name)+'</button>'}).join('')+'</div>':'')+'</div><ol class="rdx-res" role="list"></ol><div class="rdx-more"></div>';
       }
       box.innerHTML=h;
       if(room&&bud)results();
@@ -1177,6 +1177,7 @@
             +'<p class="rdx-rc__k"><a href="/gift-guides/'+x.s+'">'+esc(x.c)+'</a></p><b data-t="'+esc(x.n)+'">'+esc(x.n)+'</b><span class="lv-pr" data-la="'+x.a+'"></span>'
             +'<div class="rdx-rc__a"><a class="rdx-rc__buy" href="'+go+'" target="_blank" rel="sponsored nofollow noopener">'+GETIT+'</a><button type="button" class="rgc-save" data-heart data-lbl="1" data-p="/go/'+x.a+'" data-t="'+esc(x.n)+'" aria-pressed="false"></button></div></li>'}).join('');
         mo.innerHTML=(keep.length>shown?'<button type="button" class="rdx-ob rdx-sm" data-more="1">Show '+Math.min(12,keep.length-shown)+' more</button>':'')+(r?'<a class="rdx-hub" href="/gift-guides/'+r.hub+'">See the full '+esc(r.name.toLowerCase())+' guide →</a>':'');
+        var lv=document.getElementById('rdx-live');if(lv)lv.textContent=rt.textContent;
         syncHearts();paintLive(list);stkSync();
         var k=room+'|'+bud+'|'+cat;if(k!==doneKey){doneKey=k;ga('gift_wizard_done',{surface:'decor_hub',room:room,budget:bud,category:cat||'all',result_count:keep.length})}
       });
