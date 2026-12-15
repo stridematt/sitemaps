@@ -12889,8 +12889,7 @@
     10
    ],
    "cp_rec": {
-    "name": "Sky Lounge seats for a group of 4",
-    "why": "Your family of four sits together up in the Sky Lounge for the whole Christmas ride."
+    "text": "For the ultimate Christmas magic, book the Premium Coach seats. Every child gets a gift from Santa's toy bag and a bell from Santa. Before you board, grab hot chocolate and cookies from the Nutmeg Fudge Company at Thomaston Station."
    },
    "cp_addr": "242 East Main Street, Thomaston, CT 06787"
   },
@@ -13417,8 +13416,7 @@
     10
    ],
    "cp_rec": {
-    "name": "Sky Lounge seats for a group of 4",
-    "why": "Your family of four sits together up in the Sky Lounge for the whole Christmas ride."
+    "text": "Book the Premium Coach seats for the most magical Christmas ride. The train is lit and decorated for the season inside and out. Kids sing along to Christmas carols, get a special toy and a bell from Santa, and visit Santa's Workshop."
    },
    "cp_addr": "242 East Main Street, Thomaston, CT 06787"
   },
@@ -14802,7 +14800,10 @@
     11,
     0
    ],
-   "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808"
+   "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808",
+   "cp_rec": {
+    "text": "Every child gets a special treat from Santa on this 60-minute round trip, so bring your camera for a photo of Santa with your little one. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."
+   }
   },
   {
    "about": [

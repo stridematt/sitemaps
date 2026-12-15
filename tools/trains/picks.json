@@ -14,12 +14,10 @@
   "text": "Book the Lounge Car seats. Your family settles into its own booth for a 2-hour ride through Colorado’s snow-covered Rocky Mountains, with holiday cheer the whole way."
  },
  "ct-thomaston-santa": {
-  "name": "Sky Lounge seats for a group of 4",
-  "why": "Your family of four sits together up in the Sky Lounge for the whole Christmas ride."
+  "text": "For the ultimate Christmas magic, book the Premium Coach seats. Every child gets a gift from Santa's toy bag and a bell from Santa. Before you board, grab hot chocolate and cookies from the Nutmeg Fudge Company at Thomaston Station."
  },
  "ct-thomaston-lights": {
-  "name": "Sky Lounge seats for a group of 4",
-  "why": "Your family of four sits together up in the Sky Lounge for the whole Christmas ride."
+  "text": "Book the Premium Coach seats for the most magical Christmas ride. The train is lit and decorated for the season inside and out. Kids sing along to Christmas carols, get a special toy and a bell from Santa, and visit Santa's Workshop."
  },
  "fl-clewiston": {
   "name": "First Class Palmdale Family Package",
@@ -140,5 +138,8 @@
  },
  "de-lights": {
   "text": "Ride in festively decorated, 100-year-old heated coaches covered in thousands of holiday lights. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."
+ },
+ "de-santa": {
+  "text": "Every child gets a special treat from Santa on this 60-minute round trip, so bring your camera for a photo of Santa with your little one. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."
  }
 }
