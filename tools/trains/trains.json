@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T03:24Z",
+ "generated": "2026-12-15T09:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -9,7 +9,7 @@
   "steam": 32,
   "with_event_page": 46,
   "dated": 268,
-  "departures": 6913
+  "departures": 6918
  },
  "states": {
   "alabama": {
@@ -5899,6 +5899,27 @@
    "sold_dates": [
     "2026-12-06"
    ],
+   "sold_times": {
+    "2026-12-15": [
+     "17:00"
+    ],
+    "2026-12-16": [
+     "17:00"
+    ],
+    "2026-12-17": [
+     "17:00"
+    ],
+    "2026-12-19": [
+     "17:00"
+    ],
+    "2026-12-22": [
+     "18:30"
+    ],
+    "2026-12-23": [
+     "17:00",
+     "18:30"
+    ]
+   },
    "tiers": [
     [
      "Standard Class canopy car, Adult (13+)",
@@ -6125,28 +6146,7 @@
     "Santa Cruz",
     6,
     0
-   ],
-   "sold_times": {
-    "2026-12-15": [
-     "17:00"
-    ],
-    "2026-12-16": [
-     "17:00"
-    ],
-    "2026-12-17": [
-     "17:00"
-    ],
-    "2026-12-19": [
-     "17:00"
-    ],
-    "2026-12-22": [
-     "18:30"
-    ],
-    "2026-12-23": [
-     "17:00",
-     "18:30"
-    ]
-   }
+   ]
   },
   {
    "about": [
@@ -18802,16 +18802,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
     "addressRegion": "GA",
-    "postalCode": "31401",
+    "postalCode": "31548",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -25628,18 +25628,10 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-union-passenger-terminal-louisiana",
+   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
-   "museum_address": {
-    "name": "New Orleans Union Passenger Terminal",
-    "streetAddress": "1001 Loyola Avenue",
-    "addressLocality": "New Orleans",
-    "addressRegion": "LA",
-    "postalCode": "70113",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -47711,6 +47703,25 @@
     "2026-12-19",
     "2026-12-20"
    ],
+   "sold_times": {
+    "2026-12-15": [
+     "20:00"
+    ],
+    "2026-12-17": [
+     "18:00"
+    ],
+    "2026-12-21": [
+     "16:00",
+     "18:00"
+    ],
+    "2026-12-22": [
+     "18:00"
+    ],
+    "2026-12-23": [
+     "17:00",
+     "19:00"
+    ]
+   },
    "tiers": [
     [
      "Coach Class adult (18 to 61), December 10 to 21",
@@ -47965,26 +47976,7 @@
     "Lebanon",
     1,
     0
-   ],
-   "sold_times": {
-    "2026-12-15": [
-     "20:00"
-    ],
-    "2026-12-17": [
-     "18:00"
-    ],
-    "2026-12-21": [
-     "16:00",
-     "18:00"
-    ],
-    "2026-12-22": [
-     "18:00"
-    ],
-    "2026-12-23": [
-     "17:00",
-     "19:00"
-    ]
-   }
+   ]
   },
   {
    "about": [
@@ -52083,10 +52075,18 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-hope-railroad-pennsylvania",
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
+   "museum_address": {
+    "name": "New Hope Railroad",
+    "streetAddress": "32 West Bridge Street",
+    "addressLocality": "New Hope",
+    "addressRegion": "PA",
+    "postalCode": "18938",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -60169,7 +60169,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-v2-1-1280.jpg",
@@ -60178,7 +60178,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60744,12 +60744,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-v2-1-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -61134,12 +61134,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-2-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -61485,12 +61485,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-v2-1-1093.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -69537,19 +69537,10 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
-   "lat": 41.78513,
-   "lng": -107.22465,
+   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+   "lat": null,
+   "lng": null,
    "image": null,
-   "museum_address": {
-    "name": "Historic Rawlins Union Pacific Depot",
-    "streetAddress": "400 W. Front Street",
-    "addressLocality": "Rawlins",
-    "addressRegion": "WY",
-    "postalCode": "82301",
-    "addressCountry": "US"
-   },
-   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -69894,6 +69885,7 @@
      "17:00"
     ]
    },
+   "sold_dates": [],
    "sched_src": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
    "sched_checked": "2026-12-14",
    "departures": 101,
@@ -69909,7 +69901,6 @@
      "no ticket needed with a paying adult"
     ]
    ],
-   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
    "status_checked": "2026-12-14",
@@ -75008,12 +74999,6 @@
    [
     "az-scottsdale",
     54
-   ]
-  ],
-  "/christmas-events/casper-wy": [
-   [
-    "wy-cheyenne",
-    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -80448,11 +80433,11 @@
     87
    ],
    [
-    "wy-cheyenne",
-    90
+    "co-golden",
+    110
    ],
    [
-    "co-golden",
+    "co-georgetown-day",
     110
    ]
   ],
@@ -85132,12 +85117,6 @@
    [
     "nc-spencer",
     63
-   ]
-  ],
-  "/christmas-events/rock-springs-wy": [
-   [
-    "wy-cheyenne",
-    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -92616,10 +92595,6 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/georgia-state-railroad-museum-savannah",
-     "Coastal Heritage Society"
-    ],
-    [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ]
@@ -93199,7 +93174,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/new-orleans-union-passenger-terminal-louisiana",
+     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
      "New Orleans City Park"
     ]
    ],
@@ -94767,6 +94742,10 @@
      "Strasburg Rail Road"
     ],
     [
+     "/museums/new-hope-railroad-pennsylvania",
+     "New Hope Railroad"
+    ],
+    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -94797,10 +94776,6 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
-    ],
-    [
-     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
-     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -95046,7 +95021,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-chattanooga",
+     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
      "Tennessee Valley Railroad Museum"
     ],
     [
@@ -95587,6 +95562,11 @@
      13
     ],
     [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
+    ],
+    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -95595,17 +95575,12 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
-    ],
-    [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/historic-rawlins-union-pacific-depot-wyoming",
+     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
