@@ -245,7 +245,9 @@ function fixKind(w) {
   return w;
 }
 const PAGES = [
-  ["/our-story", "Our story, and how to reach us", "Rally Takes the Train, written by Kelsey in memory of her mom", "contact about email reach story author kelsey who us team"],
+  // Dec 14 2026 (Matt: "if someone searches contact. say we would love to connect, please email us at hello@...")
+  ["mailto:hello@rallytakesthetrain.com", "We would love to connect", "Please email us at hello@rallytakesthetrain.com", "contact email mail reach touch hello connect support help question questions"],
+  ["/our-story", "Our story", "Rally Takes the Train, written by Kelsey in memory of her mom", "about story author kelsey who us team"],
   ["/", "Rally Takes the Train, the book", "The corgi train picture book behind this site", "book rally rtt corgi buy picture amazon kindle"],
   ["/verified-event-badge", "For event organizers: get Verified", "List your event and unlock your Verified badge", "organizer organizers register registration verified verify badge host list add submit management manage claim"],
   ["/press", "Press kit", "Media, reviews and images", "press media kit journalist reviews"],
@@ -335,7 +337,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v3/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
+  const key = `https://rtt-ss.internal/v4/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -542,6 +544,7 @@ const SVG = {
   clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
   arrow: '<path d="m9.5 6 6 6-6 6"/>',
   x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/>',
   bed: '<path d="M3.5 18.5v-10M3.5 14.5h17v4M20.5 14.5v-2a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11.5" r="1.8"/>',
   locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7"/>'
 };
@@ -854,7 +857,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">'+(/^viator:/.test(x.id||'')?'Viator':'Partner')+'</span><span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo'+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
  var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});if(ex&&j.kind!=='train'&&j.kind!=='eve')ex+=opt('hub',i++,'/experiences'+(j.kind&&/^(santa|lights|show|market|crafts)$/.test(j.kind)?'#'+({santa:'santa',lights:'lights',show:'show',market:'types',crafts:'workshop'})[j.kind]:''),box('star'),'See every Christmas experience to book','Lights tours, Santa, sleigh rides, cruises and workshops','','','s-hub');
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
- var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box('star'),mark(x.nm,q),x.m||'')});
+ var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box(/^mailto:/.test(x.u)?'mail':'star'),mark(x.nm,q),x.m||'')});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
  var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift?<span class="s-gx2"> Our picks for kids</span>','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
