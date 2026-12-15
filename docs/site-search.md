@@ -359,3 +359,17 @@ the **Search term** and **Search source** custom dimensions (created Dec 7).
   after its guide is live and counted.
 - New partner experiences appear in search as soon as they're live in rally-offers with open dates (section 8 of
   [weekend-page-playbook.md](weekend-page-playbook.md) and `tools/offers/`).
+
+## Fixes from "Results nobody opened" (Dec 15 2026)
+
+Taken from the dashboard list of searches with results that nobody opened, last 7 days.
+
+- **ZIP codes and towns** (92647, 93635, 61938): the closest city guide is the highlighted top card.
+- **States** ("wisconsin"): the state guide is the top card even when it has no map point.
+- **A state named late in a long search** ("museums lebanon mason monroe railroad ohio"): towns in that state come first, so Lebanon, OH beats Lebanon, TN.
+- **Free**: "free events" runs near the reader with the Free filter on. A search of only free, today or this weekend counts as near me. The edge cache key includes the when word.
+- **Kind words in titles**: events whose name has the kind word typed come first ("nutcracker" now leads with Nutcracker shows, not a light show).
+- **Title search without a place**: every word must start a word of the event name ("gra" no longer finds "Advent programme").
+- **Pages**: a search that names one of Rally's pages ("about", "contact") shows the page and no events.
+- **Trains**: a train search lists only train events, and trains come before guides.
+- Cache key `v5`.
