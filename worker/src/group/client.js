@@ -1,0 +1,378 @@
+/* The invite group card and the share-link helper (served at /rtt/group.<hash>.js; see index.js for the story).
+   Written as plain ES2017 inside String.raw: no backticks and no dollar-brace inside, so the text is the script as is. */
+export const GROUP_JS = String.raw`(function(){
+"use strict";
+if (window.__rgi) return; window.__rgi = 1;
+var d = document, w = window, html = d.documentElement, L = null;
+try { L = w.localStorage; L.setItem("rgi-t", "1"); L.removeItem("rgi-t"); } catch (e) { L = null; }
+var API = "/rtt/group/", PATH = location.pathname.replace(/\/+$/, "") || "/";
+function phone() { try { return w.matchMedia("(max-width:759px)").matches; } catch (e) { return false; } }
+function get(k, def) { try { var v = L && L.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+function put(k, v) { try { L && L.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function rnd(n) { var a = "abcdefghijkmnpqrstuvwxyz23456789", s = "", c = w.crypto && w.crypto.getRandomValues ? w.crypto.getRandomValues(new Uint8Array(n)) : null; for (var i = 0; i < n; i++) s += a[(c ? c[i] : Math.floor(Math.random() * 256)) % 32]; return s; }
+var DEV = get("rgi-dev", ""); if (!/^[a-z0-9]{12,32}$/.test(DEV)) { DEV = rnd(20); put("rgi-dev", DEV); }
+function ga(n, p) { try { if (w.gtag) w.gtag("event", n, p || {}); } catch (e) {} }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function $(s, r) { return (r || d).querySelector(s); }
+function api(op, q, body) {
+  var u = API + op + (q ? "?" + Object.keys(q).filter(function (k) { return q[k] != null && q[k] !== ""; }).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&") : "");
+  return fetch(u, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" } : { credentials: "same-origin", cache: "no-store" })
+    .then(function (r) { return r.json().catch(function () { return { ok: 0 }; }); }).catch(function () { return { ok: 0 }; });
+}
+function cleanName(s) { var t = String(s || "").trim().split(/[\s,.;:!?\/\\()\[\]{}<>"@#$%^&*+=|~_0-9]+/).filter(Boolean)[0] || ""; t = t.replace(/[^A-Za-z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff'\u2019-]/g, "").slice(0, 20); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; }
+function names(list) { return list.length < 2 ? (list[0] || "") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1]; }
+
+/* ---------- what the page says about itself ---------- */
+function pageTitle() {
+  var h = $("h1"), t = h ? h.textContent : (d.title || "");
+  return t.replace(/\s+/g, " ").replace(/\s*\b20\d\d\b\s*$/, "").trim().slice(0, 120);
+}
+function pageEvent() {
+  var out = null;
+  if (!/^\/christmas-events\/[a-z0-9-]+$/.test(PATH)) return null;   /* a guide lists many events: no single date */
+  try {
+    var ss = d.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < ss.length && !out; i++) {
+      var j = JSON.parse(ss[i].textContent), list = [].concat(j && j["@graph"] ? j["@graph"] : j);
+      for (var k = 0; k < list.length; k++) { var x = list[k]; if (x && /Event$/.test([].concat(x["@type"] || "").join(" ")) && x.startDate) { out = x; break; } }
+    }
+  } catch (e) {}
+  if (!out) return null;
+  var loc = out.location || {}, place = (Array.isArray(loc) ? loc[0] : loc) || {};
+  return { start: String(out.startDate || ""), end: String(out.endDate || ""), place: place.name || "", addr: place.address && (place.address.streetAddress ? [place.address.streetAddress, place.address.addressLocality, place.address.addressRegion].filter(Boolean).join(", ") : typeof place.address === "string" ? place.address : "") || "" };
+}
+var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function dayOf(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ""); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; }
+function when(ev) {
+  if (!ev) return ""; var a = dayOf(ev.start), b = dayOf(ev.end);
+  if (!a) return ""; var s = MON[a.m - 1] + " " + a.d;
+  if (b && (b.y !== a.y || b.m !== a.m || b.d !== a.d)) s += " to " + MON[b.m - 1] + " " + b.d;
+  return s;
+}
+
+/* ---------- the group id for this page (sender side) ---------- */
+function myGroups() { return get("rgi-groups", {}); }
+function saveGroup(g, o) { var m = myGroups(); m[g] = Object.assign(m[g] || {}, o, { path: PATH }); put("rgi-groups", m); }
+function gForPage() {
+  var m = myGroups(), best = null;
+  for (var g in m) if (m[g] && m[g].path === PATH && (!best || (m[g].t || 0) > (m[best].t || 0))) best = g;
+  if (best) return best;
+  var own = get("rgi-own", {}); if (!own[PATH]) { own[PATH] = rnd(10); put("rgi-own", own); }
+  return own[PATH];
+}
+var claimed = {};
+function claim(g, name) {
+  if (claimed[g]) return; claimed[g] = 1;
+  saveGroup(g, { own: 1, t: Date.now(), title: pageTitle() });
+  api("claim", null, { g: g, path: PATH, name: name || "", title: pageTitle(), dev: DEV });
+}
+// Add &g=<id> after #inv=<name> in a link or a message, in plain, encoded and double-encoded form.
+function addG(s) {
+  if (typeof s !== "string" || !/inv(=|%3D|%253D)/i.test(s) || /[&]g=|%26g%3D|%2526g%253D/i.test(s)) return s;
+  var g = gForPage(), name = "";
+  var m = /#inv=([^&\s"'<>#]*)/.exec(s) || /%23inv%3D([^&\s"'%]*(?:%(?!26|20|0A|0D)[0-9A-F]{2}[^&\s"'%]*)*)/i.exec(s);
+  try { name = m ? decodeURIComponent(decodeURIComponent(m[1])) : ""; } catch (e) { name = ""; }
+  var t = s.replace(/(#inv=[^&\s"'<>#]*)/g, "$1&g=" + g)
+    .replace(/(%23inv%3D(?:(?!%26|%20|%0A|%0D|&|\s|"|')[^])*)/gi, "$1%26g%3D" + g)
+    .replace(/(%2523inv%253D(?:(?!%2526|%2520|%250A|&|\s|"|')[^])*)/gi, "$1%2526g%253D" + g);
+  if (t !== s) claim(g, cleanName(name) || cleanName(($(".ris input") || {}).value));
+  return t;
+}
+function wrapShare() {
+  var n = w.navigator;
+  if (n.share && !n.share.__rgi) { var s0 = n.share.bind(n), s1 = function (o) { try { if (o) { o = Object.assign({}, o); if (o.url) o.url = addG(o.url); if (o.text) o.text = addG(o.text); } } catch (e) {} return s0(o); }; s1.__rgi = 1; try { n.share = s1; } catch (e) {} }
+  if (n.clipboard && n.clipboard.writeText && !n.clipboard.writeText.__rgi) { var c0 = n.clipboard.writeText.bind(n.clipboard), c1 = function (t) { return c0(addG(t)); }; c1.__rgi = 1; try { n.clipboard.writeText = c1; } catch (e) {} }
+  if (!w.open.__rgi) { var o0 = w.open, o1 = function (u) { var a = [].slice.call(arguments); if (typeof u === "string") a[0] = addG(u); return o0.apply(w, a); }; o1.__rgi = 1; w.open = o1; }
+  d.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(".ris a[href], .ris button, .rtt-iv a[href]") : null; if (!t) return;
+    if (t.tagName === "A") { var h = t.getAttribute("href"), h2 = addG(h); if (h2 !== h) t.setAttribute("href", h2); }
+    var ta = $(".ris textarea"); if (ta && ta.value) { var v2 = addG(ta.value); if (v2 !== ta.value) ta.value = v2; }
+  }, true);
+}
+
+/* ---------- the card ---------- */
+var CSS = ".rgi{position:fixed;inset:0;z-index:2147483200;display:flex;align-items:center;justify-content:center;font-family:Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}"
+ + ".rgi__bg{position:absolute;inset:0;background:rgba(11,21,48,.55);animation:rgi-fade .25s ease}"
+ + ".rgi__c{position:relative;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:#fffaf1;color:#24301f;border-radius:24px;border:2px solid #f2c14e;box-shadow:0 30px 70px -20px rgba(11,21,48,.6);padding:22px 20px 18px;animation:rgi-up .35s cubic-bezier(.2,.9,.25,1.1)}"
+ + "@media (max-width:759px){.rgi{align-items:flex-end}.rgi__c{width:100%;max-height:92dvh;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}.rgi__c:before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#e3d6bd;margin:-6px auto 12px}}"
+ + "@keyframes rgi-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@keyframes rgi-fade{from{opacity:0}}"
+ + ".rgi__x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#5b4636;font-size:26px;line-height:44px;cursor:pointer}"
+ + ".rgi__x:focus-visible,.rgi button:focus-visible,.rgi a:focus-visible,.rgi input:focus-visible{outline:3px solid #c8102e;outline-offset:2px}"
+ + ".rgi__eb{margin:0 0 6px;font:800 12px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c8102e}"
+ + ".rgi__h{margin:0 40px 6px 0;font:800 23px/1.2 Fraunces,Georgia,serif;color:#0b1530}"
+ + ".rgi__m{margin:0 0 14px;font:600 15px/1.4 Nunito,system-ui,sans-serif;color:#5b4636}"
+ + ".rgi__g{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px;border-radius:16px;background:#fff;border:1px solid #efe3cc}"
+ + ".rgi__av{display:flex;flex:none}.rgi__av span{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin-left:-10px;border-radius:50%;border:2px solid #fff;color:#fff;font:800 16px/1 Nunito,system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.15)}.rgi__av span:first-child{margin-left:0}"
+ + ".rgi__av .more{background:#0b1530;font-size:13px}"
+ + ".rgi__gt{flex:1;min-width:0;font:700 15.5px/1.35 Nunito,system-ui,sans-serif;color:#24301f}.rgi__gt b{color:#0b1530}"
+ + ".rgi__live{display:inline-flex;align-items:center;gap:6px;margin-top:3px;font:700 12px/1 Nunito,system-ui,sans-serif;color:#2b7a4b}.rgi__live i{width:8px;height:8px;border-radius:50%;background:#2fbf71;animation:rgi-pulse 1.6s ease-out infinite}"
+ + "@keyframes rgi-pulse{0%{box-shadow:0 0 0 0 rgba(47,191,113,.6)}100%{box-shadow:0 0 0 8px rgba(47,191,113,0)}}"
+ + ".rgi__chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px;padding:0;list-style:none}.rgi__chips li{padding:5px 11px;border-radius:999px;background:#f6ecd8;font:700 13.5px/1.2 Nunito,system-ui,sans-serif;color:#24301f}.rgi__chips li.me{background:#0b1530;color:#fff}.rgi__chips li.new{animation:rgi-pop .6s cubic-bezier(.2,1.6,.4,1)}"
+ + "@keyframes rgi-pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}"
+ + ".rgi__f{display:flex;gap:8px;margin:0 0 6px}.rgi__f label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"
+ + ".rgi__in{flex:1;min-width:0;height:54px;padding:0 16px;border-radius:14px;border:2px solid #d9c7a3;background:#fff;font:700 17px/1 Nunito,system-ui,sans-serif;color:#0b1530}.rgi__in::placeholder{color:#8a7a62}"
+ + ".rgi__b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 20px;border:0;border-radius:14px;background:#c8102e;color:#fff;font:800 17px/1 Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 18px -8px rgba(200,16,46,.8);text-decoration:none;-webkit-tap-highlight-color:transparent}"
+ + ".rgi__b svg{width:20px;height:20px;flex:none}.rgi__b:active{transform:scale(.98)}.rgi__b[disabled]{opacity:.6}"
+ + ".rgi__b.gold{background:#f2c14e;color:#0b1530;box-shadow:0 8px 18px -8px rgba(160,110,0,.8)}.rgi__b.wide{width:100%}"
+ + ".rgi__b.line{background:#fff;color:#0b1530;border:2px solid #0b1530;box-shadow:none}"
+ + ".rgi__row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}.rgi__row .rgi__b,.rgi__cal .rgi__b{min-height:50px;padding:0 10px;font-size:15.5px;white-space:nowrap}.rgi__row .rgi__b:only-child{grid-column:1 / -1}"
+ + ".rgi__note{margin:6px 0 12px;font:600 12.5px/1.4 Nunito,system-ui,sans-serif;color:#7a6a52}"
+ + ".rgi__err{margin:4px 0 8px;font:700 14px/1.3 Nunito,system-ui,sans-serif;color:#a1111f}"
+ + ".rgi__sk{display:block;width:100%;margin:10px 0 0;padding:12px;border:0;background:none;font:800 15px/1 Nunito,system-ui,sans-serif;color:#5b4636;text-decoration:underline;cursor:pointer}"
+ + ".rgi__cal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}"
+ + ".rgi__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"
+ + ".rgi__fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}.rgi__fx i{position:absolute;top:-12px;width:9px;height:9px;border-radius:2px;animation:rgi-fall 1.6s ease-in forwards}"
+ + "@keyframes rgi-fall{to{transform:translateY(420px) rotate(320deg);opacity:0}}"
+ + ".rgi-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147483100;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:12px 14px 12px 16px;border-radius:16px;background:#0b1530;color:#fff;border:1px solid #f2c14e;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);font:700 15px/1.3 Nunito,system-ui,sans-serif;animation:rgi-up .35s ease}"
+ + ".rgi-toast a{color:#f2c14e;font-weight:800;white-space:nowrap}.rgi-toast button{width:36px;height:36px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}"
+ + "html.rgi-open{overflow:hidden}"
+ + "@media (prefers-reduced-motion:reduce){.rgi__c,.rgi__bg,.rgi__chips li.new,.rgi__live i,.rgi-toast,.rgi__fx{animation:none!important}.rgi__fx{display:none}}";
+var COLORS = ["#c8102e", "#0b1530", "#2b7a4b", "#8a5a00", "#6a3fa0", "#0a66c2", "#b3261e", "#1f5a3a"];
+function color(n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0; return COLORS[h % COLORS.length]; }
+var ICON = {
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>'
+};
+function addCss() { if ($("#rgi-css")) return; var s = d.createElement("style"); s.id = "rgi-css"; s.textContent = CSS; d.head.appendChild(s); }
+
+var S = { g: "", from: "", title: "", ev: null, people: [], mine: null, open: false, poll: 0, pollEnd: 0, view: "join", last: null, joinedNow: false };
+function others() { return S.people.filter(function (p) { return !p.me; }).map(function (p) { return p.n || "A friend"; }); }
+function groupLine() {
+  var o = S.people.filter(function (p) { return !p.me; }).map(function (p) { return p.n || "A friend"; }), me = S.people.some(function (p) { return p.me; });
+  var all = me ? o.concat(["you"]) : o, n = all.length;
+  if (!n) return "Be the first to say you are in.";
+  if (n === 1) return me ? "<b>You</b> are in." : "<b>" + esc(all[0]) + "</b> is in.";
+  if (n <= 4) return "<b>" + esc(names(all)) + "</b> are in.";
+  return "<b>" + esc(o.slice(0, 2).join(", ")) + "</b>" + (me ? ", <b>you</b>" : "") + " and <b>" + (n - (me ? 3 : 2)) + " others</b> are in.";
+}
+function avatars() {
+  var list = S.people.slice(0, 5), h = "";
+  for (var i = 0; i < list.length; i++) { var nm = list[i].me ? (S.mine || "You") : (list[i].n || "?"); h += '<span style="background:' + color(nm) + '">' + esc(nm.charAt(0).toUpperCase()) + "</span>"; }
+  if (S.people.length > 5) h += '<span class="more">+' + (S.people.length - 5) + "</span>";
+  return '<div class="rgi__av" aria-hidden="true">' + h + "</div>";
+}
+function chips(fresh) {
+  return '<ul class="rgi__chips" aria-label="Who is in">' + S.people.map(function (p) {
+    var nm = p.me ? "You" : (p.n || "A friend"); return '<li class="' + (p.me ? "me" : "") + (fresh && fresh[nm] ? " new" : "") + '">' + esc(nm) + (p.host ? " (invited you)" : "") + "</li>";
+  }).join("") + "</ul>";
+}
+function link(g, myName) {
+  var who = cleanName(myName) || S.mine || S.from || "";
+  return location.origin + PATH + "?utm_source=native&utm_medium=share&utm_campaign=invite_group&utm_content=" + (S.ev ? "event" : "guide") + "#inv=" + encodeURIComponent(who) + "&g=" + g;
+}
+function shareText() {
+  var o = others(), t = S.title || "this";
+  var w2 = when(S.ev);
+  return (o.length ? names(o.slice(0, 3)) + (o.length > 3 ? " and " + (o.length - 3) + " more" : "") + " and I are going to " : "I'm going to ") + t + (w2 ? " (" + w2 + ")" : "") + ". Want to come with us? Tap I'm in here:";
+}
+function render(fresh) {
+  var c = $(".rgi__c"); if (!c) return;
+  var joined = !!S.mine || S.view === "joined";
+  var w2 = when(S.ev), meta = [w2, S.ev && S.ev.place].filter(Boolean).join(" \u00b7 ");
+  var h = '<button type="button" class="rgi__x" aria-label="Close">\u00d7</button>';
+  if (!joined) {
+    h += '<p class="rgi__eb">You\u2019re invited</p>'
+      + '<h2 class="rgi__h" id="rgi-h">' + (S.from ? esc(S.from) + " invited you to " : "Join us at ") + esc(S.title || "this Christmas event") + "</h2>"
+      + (meta ? '<p class="rgi__m">' + esc(meta) + "</p>" : "")
+      + '<div class="rgi__g">' + avatars() + '<div class="rgi__gt">' + groupLine() + '<br><span class="rgi__live"><i></i>Updates as people say yes</span></div></div>'
+      + (S.people.length > 1 ? chips(fresh) : "")
+      + '<form class="rgi__f" novalidate><label for="rgi-name">Your first name</label><input class="rgi__in" id="rgi-name" name="n" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Your first name" enterkeyhint="go"><button class="rgi__b" type="submit">I\u2019m in</button></form>'
+      + '<p class="rgi__err" role="alert" hidden></p>'
+      + '<p class="rgi__note">Only first names are shown, to people who have this link.</p>'
+      + '<button type="button" class="rgi__sk" data-a="details">See the details first</button>';
+  } else {
+    var nm = S.mine || "";
+    h += '<p class="rgi__eb">' + (S.joinedNow ? "See you there" : "Your group") + "</p>"
+      + '<h2 class="rgi__h" id="rgi-h">' + (S.joinedNow ? "You\u2019re in" + (nm ? ", " + esc(nm) : "") : esc(S.title || "Your Christmas plan")) + "</h2>"
+      + '<p class="rgi__m">' + (S.joinedNow ? esc(S.title) + (w2 ? " \u00b7 " + esc(w2) : "") : esc(meta || "")) + "</p>"
+      + '<div class="rgi__g">' + avatars() + '<div class="rgi__gt">' + groupLine() + '<br><span class="rgi__live"><i></i>Updates as people say yes</span></div></div>'
+      + chips(fresh)
+      + '<button type="button" class="rgi__b wide" data-a="invite">' + ICON.share + "<span>Invite someone else</span></button>"
+      + '<div class="rgi__row">'
+      + (S.from && S.from !== nm ? '<button type="button" class="rgi__b line" data-a="tell">' + ICON.msg + "<span>Tell " + esc(S.from) + "</span></button>" : "")
+      + (S.ev ? '<button type="button" class="rgi__b gold" data-a="cal" aria-expanded="false" aria-controls="rgi-cal">' + ICON.cal + "<span>Add to calendar</span></button>" : "")
+      + "</div>"
+      + (S.ev ? '<div class="rgi__cal" id="rgi-cal" hidden><a class="rgi__b line" data-a="gcal" target="_blank" rel="noopener" href="' + esc(gcal()) + '">Google</a><button type="button" class="rgi__b line" data-a="ics">Apple, Outlook</button></div>' : "")
+      + '<button type="button" class="rgi__sk" data-a="details">See the details</button>';
+  }
+  h += '<p class="rgi__sr" aria-live="polite" id="rgi-live"></p><div class="rgi__fx" aria-hidden="true"></div>';
+  c.innerHTML = h;
+  c.setAttribute("aria-labelledby", "rgi-h");
+  var x = $(".rgi__x", c); x.onclick = close;
+  var f = $(".rgi__f", c); if (f) f.onsubmit = function (e) { e.preventDefault(); join($("#rgi-name").value); };
+  [].forEach.call(c.querySelectorAll("[data-a]"), function (b) { b.addEventListener("click", act); });
+}
+function act(e) {
+  var a = e.currentTarget.getAttribute("data-a");
+  if (a === "details") { ga("invite_details", { joined: S.mine ? 1 : 0 }); close(); }
+  else if (a === "invite") reinvite();
+  else if (a === "tell") tell();
+  else if (a === "cal") { var p = $("#rgi-cal"), b = e.currentTarget, o = p.hidden; p.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o) { var f = $("a,button", p); f && f.focus(); } }
+  else if (a === "gcal") ga("invite_calendar", { type: "google" });
+  else if (a === "ics") { ga("invite_calendar", { type: "ics" }); ics(); }
+}
+function ymd(o, add) { var x = new Date(Date.UTC(o.y, o.m - 1, o.d + (add || 0))); return x.getUTCFullYear() + String(x.getUTCMonth() + 1).padStart(2, "0") + String(x.getUTCDate()).padStart(2, "0"); }
+function gcal() {
+  var a = dayOf(S.ev && S.ev.start); if (!a) return "#";
+  var q = "action=TEMPLATE&text=" + encodeURIComponent(S.title) + "&dates=" + ymd(a) + "/" + ymd(a, 1)
+    + "&details=" + encodeURIComponent((others().length ? "With " + names(others()) + ". " : "") + "Details: " + location.origin + PATH)
+    + "&location=" + encodeURIComponent([S.ev.place, S.ev.addr].filter(Boolean).join(", "));
+  return "https://calendar.google.com/calendar/render?" + q;
+}
+function ics() {
+  var a = dayOf(S.ev && S.ev.start); if (!a) return;
+  var e = function (s) { return String(s || "").replace(/[\\,;]/g, function (c) { return "\\" + c; }).replace(/\n/g, "\\n"); };
+  var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Rally Takes the Train//Invite//EN", "BEGIN:VEVENT", "UID:" + S.g + "-" + DEV + "@rallytakesthetrain.com",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART;VALUE=DATE:" + ymd(a), "DTEND;VALUE=DATE:" + ymd(a, 1),
+    "SUMMARY:" + e(S.title), "LOCATION:" + e([S.ev.place, S.ev.addr].filter(Boolean).join(", ")),
+    "DESCRIPTION:" + e((others().length ? "With " + names(others()) + ". " : "") + "Details: " + location.origin + PATH), "URL:" + location.origin + PATH, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  var u = URL.createObjectURL(new Blob([body], { type: "text/calendar" })), l = d.createElement("a");
+  l.href = u; l.download = (S.title || "christmas-event").replace(/[^A-Za-z0-9]+/g, "-").slice(0, 60) + ".ics"; d.body.appendChild(l); l.click(); l.remove();
+  setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+}
+function reinvite() {
+  var g = S.g, url = link(g), text = shareText();
+  saveGroup(g, { t: Date.now(), title: S.title });
+  ga("invite_reshare", { group_size: S.people.length });
+  if (w.navigator.share && phone()) {
+    w.navigator.share({ title: S.title, text: text, url: url }).catch(function () {});
+    return;
+  }
+  var go = $(".rib__go");
+  if (go) {
+    close(); go.click();
+    setTimeout(function () { var inp = $(".ris input"); if (inp && S.mine) { inp.value = S.mine; inp.dispatchEvent(new Event("input", { bubbles: true })); } }, 250);
+    return;
+  }
+  var full = text + " " + url;
+  (w.navigator.clipboard ? w.navigator.clipboard.writeText(full) : Promise.reject()).then(function () { toast("Link copied. Paste it to a friend."); }, function () { w.prompt("Copy this and send it to a friend", full); });
+}
+function tell() {
+  var t = "I\u2019m in. Let\u2019s go to " + S.title + " together." + (others().length > 1 ? " " + names(others().filter(function (n) { return n !== S.from; })) + " " + (others().length > 2 ? "are" : "is") + " coming too." : "");
+  ga("invite_tell", {});
+  var url = link(S.g);
+  if (w.navigator.share && phone()) { w.navigator.share({ text: t, url: url }).catch(function () {}); return; }
+  if (/iPhone|iPad|Android/i.test(navigator.userAgent)) { location.href = "sms:?&body=" + encodeURIComponent(t + " " + url); return; }
+  (w.navigator.clipboard ? w.navigator.clipboard.writeText(t + " " + url) : Promise.reject()).then(function () { toast("Message copied. Paste it to " + S.from + "."); }, function () {});
+}
+function confetti() {
+  var fx = $(".rgi__fx"); if (!fx || (w.matchMedia && w.matchMedia("(prefers-reduced-motion:reduce)").matches)) return;
+  var cs = ["#c8102e", "#f2c14e", "#2fbf71", "#0b1530", "#fff"], h = "";
+  for (var i = 0; i < 28; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;background:" + cs[i % cs.length] + ";animation-delay:" + (Math.random() * .4).toFixed(2) + "s;animation-duration:" + (1.2 + Math.random() * .8).toFixed(2) + 's"></i>';
+  fx.innerHTML = h; setTimeout(function () { fx.innerHTML = ""; }, 2600);
+}
+function apply(r, announce) {
+  if (!r || !r.ok) return false;
+  var before = {}; S.people.forEach(function (p) { before[p.me ? "You" : (p.n || "A friend")] = 1; });
+  S.g = r.g; S.people = r.people || []; S.mine = r.mine || S.mine; if (!S.title && r.title) S.title = r.title; if (!S.from && r.from) S.from = r.from;
+  var sig = S.people.map(function (p) { return (p.me ? "*" : "") + p.n; }).join("|");
+  if (sig === S.last && announce !== "force") return true;
+  S.last = sig;
+  var fresh = {}, added = [];
+  S.people.forEach(function (p) { var k = p.me ? "You" : (p.n || "A friend"); if (!before[k] && Object.keys(before).length) { fresh[k] = 1; if (!p.me) added.push(k); } });
+  var ae = d.activeElement, focusName = ae && ae.id === "rgi-name" ? ae.value : null, focusAct = ae && ae.getAttribute ? ae.getAttribute("data-a") : null;
+  var typed = $("#rgi-name") ? $("#rgi-name").value : "";
+  render(fresh);
+  var ni = $("#rgi-name"); if (ni && typed) ni.value = typed;
+  if (focusName !== null && ni) ni.focus(); else if (focusAct) { var fb = $('[data-a="' + focusAct + '"]'); fb && fb.focus(); }
+  if (announce !== "force" && added.length) { var lv = $("#rgi-live"); if (lv) lv.textContent = names(added) + (added.length > 1 ? " are" : " is") + " in."; }
+  return true;
+}
+function join(raw) {
+  var n = cleanName(raw), err = $(".rgi__err"), btn = $(".rgi__f button");
+  if (String(raw || "").trim() && !n) { err.textContent = "Please use your first name, letters only."; err.hidden = false; return; }
+  if (btn) btn.disabled = true;
+  api("join", null, { g: S.g, path: PATH, from: S.from, name: n, title: S.title, dev: DEV }).then(function (r) {
+    if (btn) btn.disabled = false;
+    if (!r || !r.ok) { err.textContent = r && r.error === "name" ? "Please use your first name, letters only." : r && r.error === "full" ? "This group is full. You can still go and invite your own friends." : "That did not go through. Please try again."; err.hidden = false; return; }
+    S.mine = r.mine || n || "Friend"; S.joinedNow = true; S.view = "joined";
+    saveGroup(r.g, { t: Date.now(), title: S.title, name: S.mine, joined: 1 });
+    ga("invite_join", { group_size: (r.people || []).length, has_name: n ? 1 : 0 });
+    apply(r, "force"); confetti();
+    var b = $('[data-a="invite"]'); b && b.focus();
+  });
+}
+function refresh() {
+  if (!S.open || d.visibilityState === "hidden") return;
+  api("g", { path: PATH, g: S.g, from: S.from, dev: DEV }).then(function (r) { if (S.open) apply(r); });
+}
+function startPoll() { stopPoll(); S.pollEnd = Date.now() + 15 * 60000; S.poll = setInterval(function () { if (Date.now() > S.pollEnd) stopPoll(); else refresh(); }, 8000); }
+function stopPoll() { if (S.poll) clearInterval(S.poll); S.poll = 0; }
+var lastFocus = null;
+function open() {
+  addCss();
+  if ($(".rgi")) return;
+  lastFocus = d.activeElement;
+  var box = d.createElement("div"); box.className = "rgi";
+  box.innerHTML = '<div class="rgi__bg"></div><div class="rgi__c" role="dialog" aria-modal="true"></div>';
+  d.body.appendChild(box); html.classList.add("rgi-open"); S.open = true;
+  $(".rgi__bg", box).onclick = close;
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key !== "Tab") return;
+    var f = [].filter.call(box.querySelectorAll("button,a[href],input"), function (x) { return !x.disabled && x.offsetParent !== null; }); if (!f.length) return;
+    if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  render();
+  setTimeout(function () { var t = $("#rgi-name") || $(".rgi__b") || $(".rgi__x"); if (t && !phone()) t.focus(); else { var c = $(".rgi__c"); c.setAttribute("tabindex", "-1"); c.focus({ preventScroll: true }); } }, 60);
+  startPoll();
+  d.addEventListener("visibilitychange", refresh);
+}
+function close() {
+  var b = $(".rgi"); if (!b) return;
+  b.remove(); html.classList.remove("rgi-open"); S.open = false; stopPoll();
+  try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
+}
+function toast(msg, href, cta) {
+  addCss(); var t = $(".rgi-toast"); if (t) t.remove();
+  t = d.createElement("div"); t.className = "rgi-toast"; t.setAttribute("role", "status");
+  t.innerHTML = "<span>" + esc(msg) + "</span>" + (href ? '<a href="' + esc(href) + '">' + esc(cta || "See") + "</a>" : "") + '<button type="button" aria-label="Close">\u00d7</button>';
+  d.body.appendChild(t); $("button", t).onclick = function () { t.remove(); };
+  setTimeout(function () { t && t.parentNode && t.remove(); }, 9000);
+}
+
+/* ---------- landing: #inv=Name&g=id, or #grp=id (from an alert) ---------- */
+function landing() {
+  var h = location.hash.replace(/^#/, ""), q = {};
+  h.split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) { var k = kv.slice(0, i), v = kv.slice(i + 1); try { v = decodeURIComponent(v); } catch (e) {} q[k] = v; } });
+  if (!("inv" in q) && !q.grp) return false;
+  var g = /^[a-z0-9]{8,16}$/.test(q.g || q.grp || "") ? (q.g || q.grp) : "";
+  S.from = cleanName(q.inv || ""); S.g = g; S.title = pageTitle(); S.ev = pageEvent();
+  var mine = g && myGroups()[g];
+  if (mine && mine.name) { S.mine = mine.name; S.view = "joined"; }
+  ga("invite_land", { has_group: g ? 1 : 0, view: q.grp ? "alert" : "link" });
+  api("g", { path: PATH, g: g, from: S.from, title: S.title, dev: DEV }).then(function (r) {
+    /* no group service (not set up yet, or down): give the page back its old "Matt invited you" card */
+    if (!r || !r.ok) { html.classList.remove("rgi-land"); ga("invite_land_fallback", {}); return; }
+    if (r.mine) { S.mine = r.mine; S.view = "joined"; }
+    if (S.g && S.mine) saveGroup(S.g, { t: Date.now(), title: S.title, name: S.mine, joined: 1 });
+    open();
+    apply(r, "force");
+  });
+  return true;
+}
+
+/* ---------- "Sarah is in": alerts for people in a group, on their next visit ---------- */
+function alerts() {
+  var m = myGroups(); if (!Object.keys(m).length && !Object.keys(get("rgi-own", {})).length) return;
+  var since = get("rgi-since", ""), seen = get("rgi-seen", {});
+  api("mine", { dev: DEV, since: since }).then(function (r) {
+    if (!r || !r.ok) return; put("rgi-since", r.now);
+    var list = (r.joins || []).filter(function (x) { var k = x.g + "|" + x.n + "|" + x.t; if (seen[k]) return false; seen[k] = 1; return true; }).reverse();
+    put("rgi-seen", seen);
+    if (!list.length) return;
+    list.forEach(function (x, i) {
+      var who = x.n || "A friend", title = x.title || "your Christmas plan", href = x.path + "#grp=" + x.g;
+      var msg = who + " is in for " + title;
+      ga("invite_alert", { group: x.g });
+      try { w.dispatchEvent(new CustomEvent("rhub-note", { detail: { id: "rgi-" + x.g + "-" + i, title: msg, cta: "See group", href: href } })); } catch (e) {}
+      if (!html.classList.contains("rhub-on") && i === list.length - 1) toast(list.length > 1 ? names(list.map(function (y) { return y.n || "A friend"; }).slice(0, 3)) + " said yes to your invites" : msg, href, "See who is going");
+    });
+  });
+}
+
+wrapShare();
+if (!landing()) setTimeout(alerts, 400);
+w.addEventListener("hashchange", function () { if (!S.open) landing(); });
+})();`;

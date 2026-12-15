@@ -1,0 +1,68 @@
+# Invite groups: "I'm in", who is coming, invite someone else (Dec 15 2026)
+
+Matt, Dec 15: "the experience when someone who opens the link that was sent to them needs to be optimized. It just says
+I'm in. I would like for this to be truly viral. The next step is to add I'm in and I want to invite someone else so it
+opens the share again and also has all the people in the group that agreed to come."
+
+Matt's choices: first names and a count; the server in this Worker; notify the inviter, add to calendar, live updates.
+
+## How it works
+
+1. **Sending.** The "Invite a friend" bar and share sheet (Squarespace footer, "RTT invite bar v7") makes links ending
+   `#inv=<first name>`. On event pages and guides this Worker adds `/rtt/group.<hash>.js` (`groupInject`), which adds
+   `&g=<group id>` to every link the sheet makes (the phone's share sheet, Copy link, links it opens, the message box)
+   and tells the server the group exists (`POST /rtt/group/claim`). A link opened by an app the browser could not catch
+   has no id; the server then finds the group by page and sender's first name (last 30 days).
+2. **Opening.** A link with `#inv=` (or `#grp=` from an alert) hides the old "Matt invited you" card from the first paint
+   and opens the group card: who invited them, the event and its dates (from the page's Event schema), everyone who is in
+   (avatars, a sentence and name chips), a first name box and **I'm in**. The list refreshes every 8 seconds while the card
+   is open (15 minutes at most, paused when the tab is hidden), and a new name pops in and is read out to screen readers.
+3. **After I'm in.** "You're in, Sarah", a short burst of confetti (none with reduced motion), then:
+   - **Invite someone else**: the phone's share sheet with the group in the message ("Matt, Jess and I are going to
+     Jungle Bells at the San Diego Zoo (Dec 19 to Jan 3). Want to come with us? Tap I'm in here:") and the same group id
+     in the link (`utm_campaign=invite_group`). On a computer it opens the site's share sheet with their name filled in.
+   - **Tell Matt**: the old reply, by text or the share sheet.
+   - **Add to calendar**: Google, or an .ics file for Apple Calendar and Outlook (event pages only; guides have no single date).
+4. **Alerts.** Everyone in a group (the sender and everyone who joined) gets "Sarah is in for Jungle Bells" on their next
+   visit to an event page or guide: in the bell on phones (the mobile hub listens for the `rhub-note` event) and as a
+   small note at the bottom of the screen on computers. It links to `#grp=<id>`, which opens the group.
+
+Phone notifications while the site is closed need the `rally-push` service worker to show a message from the push
+itself (today it always builds the daily Christmas Live text). That is a change in the Cloudflare dashboard, not here.
+
+## Server
+
+`worker/src/group/index.js`, tables in `worker/offers/invite_groups.sql` (D1 `rally-offers`, binding `OFFERS_DB`).
+Load once after merging:
+
+```
+cd /Users/matt/sitemaps && git checkout main && git pull && npx wrangler d1 execute rally-offers --remote --file worker/offers/invite_groups.sql --yes
+```
+
+Until the tables exist the API answers 503 and the page shows the old card, unchanged.
+
+| Path | What |
+|---|---|
+| `GET /rtt/group/g?path&from&g&dev` | the group as the card shows it; makes it if the link is new |
+| `POST /rtt/group/claim {g,path,name,title,dev}` | the sender's browser when they share |
+| `POST /rtt/group/join {g,path,from,name,title,dev}` | I'm in (same phone again: renames, no second row) |
+| `GET /rtt/group/mine?dev&since` | who joined my groups since I last looked |
+
+Only the site's own pages may call it (Origin or Referer). Kept: a first name (one word, letters, 20 characters, a short
+block list), the page, the event name, times, and a random device id made in the browser. No email, phone, IP or place;
+the join limit uses a salted hash of the network address. Device ids never leave the server. Limits: 60 people a group,
+20 joins an hour from one network. The card says first names are shown to people who have the link.
+
+## GA4
+
+`invite_land` (has_group, view), `invite_join` (group_size, has_name), `invite_reshare` (group_size), `invite_tell`,
+`invite_calendar` (type), `invite_details`, `invite_alert`, `invite_land_fallback`. The share sheet's own `share` event
+(a key event since Dec 14) still fires for every reshare made through it. `invite_join` is the one to make a key event;
+the property is at its 30 key event limit, so one has to come off first.
+
+## Tests
+
+`node test/group.test.mjs`: pages, names, the API on Node's SQLite (claim, join, rename, names not ids, alerts, the
+fallback by name, limits), the card in jsdom (landing, I'm in, invite someone else with the group in the message,
+calendar link, Escape), the fallback to the old card, and the share helper adding the id in plain, encoded and
+double-encoded links.
