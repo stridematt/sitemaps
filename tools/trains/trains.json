@@ -952,8 +952,7 @@
     9
    ],
    "cp_rec": {
-    "name": "Premium Table Car",
-    "why": "Your group gets its own table for the North Pole Express, so everyone sits together."
+    "text": "Hear a Christmas story and sing carols on the way to the North Pole, where Santa, Mrs. Claus and the elves board to take photos with every child. Chocolate drinks and a treat follow, served by the North Pole Express chefs."
    }
   },
   {
@@ -1314,7 +1313,10 @@
     1,
     9
    ],
-   "cp_addr": "1919 9th St, Calera, AL 35040"
+   "cp_addr": "1919 9th St, Calera, AL 35040",
+   "cp_rec": {
+    "text": "One ticket covers it all: a 30-minute ride on the decorated train, a photo with Santa, a narrow-gauge steam train trip down Candy Cane Lane and activities around the museum."
+   }
   },
   {
    "about": [
@@ -5768,8 +5770,7 @@
     5
    ],
    "cp_rec": {
-    "name": "First Class dome seats",
-    "why": "You ride up top in the glass dome for the best view of the canyon."
+    "text": "Grab a seat in a roofed open car for the best views of the lights through the canyon. Seating is general, so come early to sit together on the 90-minute trip to Sunol and back."
    },
    "cp_addr": "37029 Mission Boulevard, Fremont, CA 94536"
   },
@@ -7072,7 +7073,10 @@
     1,
     19
    ],
-   "cp_addr": "299 E Commercial St, Willits, CA 95490"
+   "cp_addr": "299 E Commercial St, Willits, CA 95490",
+   "cp_rec": {
+    "text": "Book VIP seats for advanced boarding, priority concessions and a commemorative gift for everyone. The 2-hour ride takes you to Mr. Skunk's giant Christmas tree, and your dog can come too, up to two per person."
+   }
   },
   {
    "about": [
@@ -7780,7 +7784,10 @@
     2,
     7
    ],
-   "cp_addr": "18095 County Road 117, West Sacramento, CA 95691"
+   "cp_addr": "18095 County Road 117, West Sacramento, CA 95691",
+   "cp_rec": {
+    "text": "Book VIP for front of line access, a gourmet cookie, a snow globe, a DIY train ornament and a drink in a souvenir mug. Elves help the kids write letters to Santa before he comes aboard."
+   }
   },
   {
    "about": [
@@ -8618,8 +8625,7 @@
     10
    ],
    "cp_rec": {
-    "name": "First Class cupola seats",
-    "why": "You sit up high in the caboose cupola for the best view of the forest."
+    "text": "Book First Class Cupola seats for the best view of the twinkling lights from up top. Every ticket includes hot cocoa on this one-hour steam train ride."
    }
   },
   {
@@ -9196,8 +9202,7 @@
     0
    ],
    "cp_rec": {
-    "name": "First Class table of four",
-    "why": "Your family of four gets its own table for the whole Christmas ride."
+    "text": "Book First Class for a private table of four in an elegant parlor car, and Santa joins you on the return trip to give everyone a Silver Bell. Add Preferred Viewing for front seats at the show and window seats."
    },
    "cp_addr": "17155 W 44th Ave, Golden, CO 80403"
   },
@@ -9979,7 +9984,10 @@
     2,
     0
    ],
-   "cp_addr": "646 Loop Drive, Georgetown, CO 80444"
+   "cp_addr": "646 Loop Drive, Georgetown, CO 80444",
+   "cp_rec": {
+    "text": "Book a Presidential (Waldorf) table for four so your family has its own table on the 55-minute ride through Santa's Lighted Forest."
+   }
   },
   {
    "about": [
@@ -10367,7 +10375,10 @@
     2,
     0
    ],
-   "cp_addr": "646 Loop Drive, Georgetown, CO 80444"
+   "cp_addr": "646 Loop Drive, Georgetown, CO 80444",
+   "cp_rec": {
+    "text": "Book a Parlor table for four so your family sits together for the ride with Santa through the Colorado Rockies."
+   }
   },
   {
    "about": [
@@ -13899,7 +13910,10 @@
     4,
     0
    ],
-   "cp_addr": "120 White Street, Danbury, CT 06810"
+   "cp_addr": "120 White Street, Danbury, CT 06810",
+   "cp_rec": {
+    "text": "Bring a wrapped present, or pick one from their online menu, and Santa and Mrs. Claus hand it to your child as the first gift of Christmas. After the ride, enjoy a no-rush visit in Santa's living room with a fresh baked cookie."
+   }
   },
   {
    "about": [
@@ -15836,7 +15850,10 @@
     "Ellenton",
     2,
     16
-   ]
+   ],
+   "cp_rec": {
+    "text": "Pre-order the North Pole S'mores Kit and the Engineer Adventure Pack with a hat, whistle and bandana when you book, and save on both. Most cars are open air, so bring a warm layer for the evening."
+   }
   },
   {
    "about": [
@@ -16262,8 +16279,7 @@
    },
    "notes": [],
    "cp_rec": {
-    "name": "First Class Palmdale Family Package",
-    "why": "It is a First Class table for four, so your family shares the Christmas ride at its own table."
+    "text": "Book the First Class Palmdale Family Package: your own table for four in the first class dining car, open to all ages, so the whole family rides together in style with Santa."
    },
    "cp_addr": "165 Basilan Crescent, Clewiston, FL 33440"
   },
@@ -16697,8 +16713,7 @@
    },
    "notes": [],
    "cp_rec": {
-    "name": "First Class Palmdale Family Package",
-    "why": "It is a First Class table for four, so your family shares the Christmas ride at its own table."
+    "text": "Book the First Class Palmdale Family Package for your own table for four in the first class dining car. It is open to all ages, so your family sits together for the 2-hour ride with Santa."
    },
    "cp_addr": "100 Blue Streak Boulevard, Sebring, FL 33870"
   },
@@ -17393,7 +17408,10 @@
      "No refunds"
     ]
    ],
-   "cp_addr": "241 Depot Street, Blue Ridge, GA 30513"
+   "cp_addr": "241 Depot Street, Blue Ridge, GA 30513",
+   "cp_rec": {
+    "text": "Kids get a Blue Ridge Scenic Railway jingle bell, a candy cane and a visit from Santa, plus a reading of The Night Before Christmas. Closed coach seats face each other in fours, just right for a family of four."
+   }
   },
   {
    "about": [
@@ -18111,7 +18129,10 @@
      "No refunds"
     ]
    ],
-   "cp_addr": "105 9th Ave E, Cordele, GA 31015"
+   "cp_addr": "105 9th Ave E, Cordele, GA 31015",
+   "cp_rec": {
+    "text": "Book Deluxe Seating for the whole family. Santa gives a gift to every passenger, and hot chocolate and cookies come with holiday music on this one-hour ride."
+   }
   },
   {
    "about": [
@@ -18819,7 +18840,10 @@
     5,
     25
    ],
-   "cp_addr": "503 E Marion Ave, Nashville, GA 31639"
+   "cp_addr": "503 E Marion Ave, Nashville, GA 31639",
+   "cp_rec": {
+    "text": "Book the Club Car, their most popular seats: a table with movable chairs, great views and power outlets. Every rider gets unlimited hot cocoa, and families get one-on-one time with Santa."
+   }
   },
   {
    "about": [
@@ -21592,8 +21616,7 @@
     0
    ],
    "cp_rec": {
-    "name": "Platinum Class private table for 4",
-    "why": "Your family of four gets its own private table for the Christmas ride."
+    "text": "Seasonal music, treats and a letter to Santa activity fill this 75-minute ride on the historic Nickel Plate Express. It is their most popular ride of the year, so book the whole family in one reservation."
    },
    "cp_addr": "825 Forest Park Drive, Noblesville, IN 46060"
   },
@@ -21958,7 +21981,10 @@
     3,
     23
    ],
-   "cp_addr": "507 Mulberry Street, North Judson, IN 46366"
+   "cp_addr": "507 Mulberry Street, North Judson, IN 46366",
+   "cp_rec": {
+    "text": "Book a First Class Private Room for 4 on the Norfolk and Western 300 so your family has its own space. Santa visits and poses for family photos on this one-hour ride."
+   }
   },
   {
    "about": [
@@ -24337,7 +24363,10 @@
     "Bardstown",
     2,
     13
-   ]
+   ],
+   "cp_rec": {
+    "text": "Kids can wear their pajamas while Santa visits every boy and girl on board, so bring your camera. Before or after the ride, share a cookie and hot chocolate at Ms. Claus's Cookie Caboose."
+   }
   },
   {
    "about": [
@@ -24697,7 +24726,10 @@
     "Elizabethtown",
     4,
     16
-   ]
+   ],
+   "cp_rec": {
+    "text": "Ride to the North Pole to pick up Santa, then take your child's photo with him in the depot when you get back. Pajamas are welcome, and Ms. Claus's Cookie Caboose has hot chocolate and cookies."
+   }
   },
   {
    "about": [
@@ -24964,7 +24996,10 @@
     "Bardstown",
     2,
     13
-   ]
+   ],
+   "cp_rec": {
+    "text": "Enjoy brunch with Santa at the Legacy on the campus of Log Still Distillery. Bring the kids' wish lists and your camera for a cozy Christmas morning together."
+   }
   },
   {
    "about": [
@@ -25508,7 +25543,10 @@
     2,
     0
    ],
-   "cp_addr": "My Old Kentucky Dinner Train Depot, 602 North 3rd Street, Bardstown, KY 40004"
+   "cp_addr": "My Old Kentucky Dinner Train Depot, 602 North 3rd Street, Bardstown, KY 40004",
+   "cp_rec": {
+    "text": "A three-course meal and hot cocoa are included, and kids get an activity bag, a souvenir ticket and cup, a coloring book and a bell from Santa. Santa joins you before, during and after the ride."
+   }
   },
   {
    "about": [
@@ -28280,8 +28318,7 @@
     0
    ],
    "cp_rec": {
-    "name": "Table Class 4-top",
-    "why": "Your family of four sits together at its own table for the Polar Express ride."
+    "text": "Book a Dome Class table for four, the premium seats up top, for your family. Everyone gets hot chocolate, a cookie and a silver sleigh bell, so wear your pajamas."
    },
    "cp_addr": "Western Maryland Scenic Railroad, 13 Canal Street, Cumberland, MD 21502"
   },
@@ -28716,8 +28753,7 @@
     4
    ],
    "cp_rec": {
-    "name": "Table Car",
-    "why": "It seats four at your own table, so the whole family rides together to see Santa."
+    "text": "Book a Table Car table for four so your family sits together at your own table, and the table cars have an on-board restroom. Santa visits each family for photos and a gift."
    },
    "cp_addr": "34 West Pennsylvania Avenue, Walkersville, MD 21793"
   },
@@ -30176,8 +30212,7 @@
     14
    ],
    "cp_rec": {
-    "name": "Table for Four",
-    "why": "Your family sits together at its own table for the whole Christmas ride."
+    "text": "Book a First Class Table for Four so your family sits together on the Tinseliner, a Berkshires holiday tradition. Tables seat four riders, with no room for a lap infant."
    },
    "cp_addr": "55 Depot Street, Adams, MA 01220"
   },
@@ -30795,7 +30830,10 @@
     2,
     6
    ],
-   "cp_addr": "306 Main Street, Coopersville, MI 49404"
+   "cp_addr": "306 Main Street, Coopersville, MI 49404",
+   "cp_rec": {
+    "text": "Book early to choose seats together as a family. Elves walk each child to Santa one at a time so you can take pictures, and the Story Princess reads in every coach."
+   }
   },
   {
    "about": [
@@ -31882,8 +31920,7 @@
     0
    ],
    "cp_rec": {
-    "name": "dome car seats",
-    "why": "You ride up top under the glass dome for the best view of the ride."
+    "text": "Start with live holiday music inside the decorated Lake Superior Railroad Museum, then board the Christmas City Express for a holiday story and train ride, about 90 minutes in all."
    },
    "cp_addr": "506 West Michigan Street, Duluth, MN 55802"
   },
@@ -33313,8 +33350,7 @@
     0
    ],
    "cp_rec": {
-    "name": "Family of 4 Bundle",
-    "why": "Four tickets in one bundle, so the whole family books together."
+    "text": "Book the Family of 4 Bundle for all-day admission and a Christmas caboose ride, plus pictures with Santa aboard the North Pole Mail Train."
    },
    "cp_addr": "193 Pennsylvania Avenue East, Saint Paul, MN 55130"
   },
@@ -33808,7 +33844,10 @@
     3,
     0
    ],
-   "cp_addr": "615 Pass Road, Gulfport, MS 39501"
+   "cp_addr": "615 Pass Road, Gulfport, MS 39501",
+   "cp_rec": {
+    "text": "Kids get Polar Experience keepsakes, the First Gift of Christmas ceremony, hot chocolate and treats, crafts, sock skating and the igloo lounge. Space is limited each night, so book every child now."
+   }
   },
   {
    "about": [
@@ -34095,7 +34134,10 @@
     3,
     0
    ],
-   "cp_addr": "615 Pass Road, Gulfport, MS 39501"
+   "cp_addr": "615 Pass Road, Gulfport, MS 39501",
+   "cp_rec": {
+    "text": "Stroll through more than 2 million twinkling lights at TrainTastic. Kids 2 and under get in free, and the lights glow from 5:30 to 8:30 pm, so arrive early for family photos."
+   }
   },
   {
    "about": [
@@ -34912,8 +34954,7 @@
     25
    ],
    "cp_rec": {
-    "name": "Silver Feather dome seats",
-    "why": "You ride up top under the glass dome, the best view on the whole train."
+    "text": "Book Silver Feather Dome seats for the best view of the Ozarks. Hot cocoa and cookies come with the one-hour round trip from Monett to Exeter."
    },
    "cp_addr": "Monett Soccer Fields, Monett, MO"
   },
@@ -35681,7 +35722,10 @@
     2,
     0
    ],
-   "cp_addr": "4650 Eastgate Siding Road, Carson City, NV 89701"
+   "cp_addr": "4650 Eastgate Siding Road, Carson City, NV 89701",
+   "cp_rec": {
+    "text": "Book a Table Car table for four so your family has its own table on THE POLAR EXPRESS. Bigger groups can book a private car for 12 or a private lounge for 15."
+   }
   },
   {
    "about": [
@@ -37700,7 +37744,10 @@
      "No refunds"
     ]
    ],
-   "cp_addr": "64 Railroad Street, Lincoln, NH 03251"
+   "cp_addr": "64 Railroad Street, Lincoln, NH 03251",
+   "cp_rec": {
+    "text": "Every child gets a candy cane, writes a letter to Santa when he visits each car, and takes home a holiday sleigh bell to ring. Coach Class keeps the whole family together for one festive hour."
+   }
   },
   {
    "about": [
@@ -38179,8 +38226,7 @@
     3
    ],
    "cp_rec": {
-    "name": "Upper Dome seats",
-    "why": "You ride up top under the glass dome for the best view of the night ride to the North Pole."
+    "text": "Book Upper Dome seats for the best views on the way to the North Pole. Santa's chefs serve exclusive treats, and his helpers walk you up to Santa's Workshop."
    },
    "cp_addr": "Conway Scenic Railroad, 38 Norcross Circle, North Conway, NH 03860"
   },
@@ -38643,7 +38689,10 @@
     }
    },
    "notes": [],
-   "cp_addr": "64 Railroad Street, Lincoln, NH 03251"
+   "cp_addr": "64 Railroad Street, Lincoln, NH 03251",
+   "cp_rec": {
+    "text": "Book Premier seats for the 2.5-hour trip to Santa's Workshop on the hill at the North Pole. Leave your letters at the North Pole Post Office on the way."
+   }
   },
   {
    "about": [
@@ -39444,7 +39493,10 @@
     5,
     11
    ],
-   "cp_addr": "80 Stangl Road, Flemington, NJ 08822"
+   "cp_addr": "80 Stangl Road, Flemington, NJ 08822",
+   "cp_rec": {
+    "text": "Book a Premium Coach table for four so your family sits together. Each child gets a souvenir golden ticket, Santa and Mrs. Claus ride along, and the stop at Ringoes Station has cookies, hot cocoa and model trains."
+   }
   },
   {
    "about": [
@@ -39980,7 +40032,10 @@
     2,
     6
    ],
-   "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)"
+   "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)",
+   "cp_rec": {
+    "text": "Each day boards from its own station, Tuckahoe or Richland, so check yours before you go. Santa rides along on the 85-minute round trip, and the Starlight Express runs after dark."
+   }
   },
   {
    "about": [
@@ -40299,7 +40354,10 @@
     0,
     7
    ],
-   "cp_addr": "650 Alloway-Woodstown Rd, Woodstown, NJ 08098"
+   "cp_addr": "650 Alloway-Woodstown Rd, Woodstown, NJ 08098",
+   "cp_rec": {
+    "text": "Coach Class has flip-over seats, so your family can face each other in a heated vintage coach. Santa visits every family, and each child receives a special gift on the 60-minute ride."
+   }
   },
   {
    "about": [
@@ -40832,7 +40890,10 @@
     7,
     13
    ],
-   "cp_addr": "152 Old Lamy Trail, Lamy, NM 87540"
+   "cp_addr": "152 Old Lamy Trail, Lamy, NM 87540",
+   "cp_rec": {
+    "text": "New Mexico residents save with local rates, so bring a photo ID to check in. Kids under 2 can ride on a lap with an adult ticket on this one-hour holiday ride from Lamy."
+   }
   },
   {
    "about": [
@@ -41683,8 +41744,7 @@
     0
    ],
    "cp_rec": {
-    "name": "First Class seats",
-    "why": "Your family sits together at a First Class table for the whole Polar Express ride."
+    "text": "Book a First Class table for four so your family sits together, and wear your pajamas for hot chocolate and cookies on the way to the North Pole. Santa gives every passenger a silver bell, just like in the book."
    },
    "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501"
   },
@@ -42925,7 +42985,10 @@
      "No restroom on the train"
     ]
    ],
-   "cp_addr": "278 Main Street, Arcade, NY 14009"
+   "cp_addr": "278 Main Street, Arcade, NY 14009",
+   "cp_rec": {
+    "text": "This 2 hour 20 minute trip takes your family to a festive North Pole to visit Santa, his reindeer and the elves, and to see Santa's Workshop."
+   }
   },
   {
    "about": [
@@ -43193,7 +43256,10 @@
     }
    },
    "notes": [],
-   "cp_addr": "136 New York 166, Milford, NY 13807"
+   "cp_addr": "136 New York 166, Milford, NY 13807",
+   "cp_rec": {
+    "text": "Ride with Santa, Mrs. Claus and their helpers on a train strung with lights outside and garland and ornaments inside. Holiday music, goodies and refreshments come along on the 2.5-hour trip, so dress warm."
+   }
   },
   {
    "about": [
@@ -46248,7 +46314,10 @@
     0,
     22
    ],
-   "cp_addr": "107 Saunders Avenue, Aberdeen, NC 28315"
+   "cp_addr": "107 Saunders Avenue, Aberdeen, NC 28315",
+   "cp_rec": {
+    "text": "Book Summit View Upper seats for the best views on this 50-minute holiday ride. Every seat costs the same, and kids under 2 ride free on a lap."
+   }
   },
   {
    "about": [
@@ -48483,7 +48552,10 @@
      "lead": "A two-hour Santa train from Nelsonville Depot to East Logan and back in heated coaches."
     }
    },
-   "notes": []
+   "notes": [],
+   "cp_rec": {
+    "text": "Santa visits every child on this 2-hour ride through the Hocking River Valley in heated, decorated coaches. Bring the kids' wish lists, and each child gets a candy cane treat at the end."
+   }
   },
   {
    "about": [
@@ -48849,7 +48921,10 @@
     "Granville",
     1,
     20
-   ]
+   ],
+   "cp_rec": {
+    "text": "Pick indoor or open-air seats for this 40-minute ride with Santa, who hands out treats and gifts. Bring a new toy or food donation for a discount, and dress warmly."
+   }
   },
   {
    "about": [
@@ -50068,7 +50143,10 @@
      "Restroom on board"
     ]
    ],
-   "cp_addr": "110 Railroad Avenue, Hood River, OR 97031"
+   "cp_addr": "110 Railroad Avenue, Hood River, OR 97031",
+   "cp_rec": {
+    "text": "Tickets are sold by the seat, so buy four to get your family a whole table on this 1.5-hour trip to the North Pole."
+   }
   },
   {
    "about": [
@@ -50979,8 +51057,7 @@
    },
    "notes": [],
    "cp_rec": {
-    "name": "caboose rental",
-    "why": "Up to 10 people get the whole caboose, so your family and friends ride together."
+    "text": "Hot cocoa and locally baked cookies come right to your seat on this steam train along the Oregon coast. Kids write letters to Santa before he visits, and a live musician leads Christmas carols."
    },
    "cp_addr": "306 American Ave, Garibaldi, OR 97118"
   },
@@ -52793,7 +52870,10 @@
     12,
     0
    ],
-   "cp_addr": "230 E Market Street, West Chester, PA 19382"
+   "cp_addr": "230 E Market Street, West Chester, PA 19382",
+   "cp_rec": {
+    "text": "Book the Table Car so your family sits together at a table. Santa greets everyone at Market Street Station, then visits every passenger on the heated, decorated train, so bring the wish lists."
+   }
   },
   {
    "about": [
@@ -53536,8 +53616,7 @@
     15
    ],
    "cp_rec": {
-    "name": "Family class",
-    "why": "Your family gets table service in the Dining Car or Beaver Car on the night ride."
+    "text": "Wear your pajamas while Santa reads 'Twas the Night Before Christmas, and every child gets a gift. Arrive early for free hot cocoa and Christmas cookies in the decorated train yard."
    },
    "cp_addr": "64 S Washington Street, Boyertown, PA 19512"
   },
@@ -54885,7 +54964,10 @@
     22,
     17
    ],
-   "cp_addr": "1258 Muddy Creek Forks Road, Airville, PA 17302"
+   "cp_addr": "1258 Muddy Creek Forks Road, Airville, PA 17302",
+   "cp_rec": {
+    "text": "Hunt for the pickle ornament, make holiday crafts and hear a Christmas story in the mill before your train ride. Every child gets a keepsake ornament, and Santa waits at the station for photos when you return."
+   }
   },
   {
    "about": [
@@ -55306,7 +55388,10 @@
     3,
     16
    ],
-   "cp_addr": "Historic New Freedom Station, 117 N Front St, New Freedom, PA 17349"
+   "cp_addr": "Historic New Freedom Station, 117 N Front St, New Freedom, PA 17349",
+   "cp_rec": {
+    "text": "Board at the Historic New Freedom Station and ride with Kris Kringle in 1800s coach cars decked out for the season. Children under two ride free on a lap for this one-hour holiday trip."
+   }
   },
   {
    "about": [
@@ -55502,7 +55587,10 @@
     1,
     8
    ],
-   "cp_addr": "136 Brown Street, Middletown, PA 17057"
+   "cp_addr": "136 Brown Street, Middletown, PA 17057",
+   "cp_rec": {
+    "text": "Every child 11 and under gets a gift from Santa on this 1.5-hour ride. Lap infants need a ticket too, so count them when you book."
+   }
   },
   {
    "about": [
@@ -56667,7 +56755,10 @@
     1,
     0
    ],
-   "cp_addr": "350 Cliff Street, Scranton, PA 18503"
+   "cp_addr": "350 Cliff Street, Scranton, PA 18503",
+   "cp_rec": {
+    "text": "Santa walks the train and stops at every seat, and Mrs. Claus has a small gift for every child, all behind Baldwin No. 26, a steam locomotive nearly 100 years old. Come early for activities in the museum."
+   }
   },
   {
    "about": [
@@ -57282,7 +57373,10 @@
     "lightframe": true
    },
    "notes": [],
-   "cp_addr": "812 Main Street, Honesdale, PA 18431"
+   "cp_addr": "812 Main Street, Honesdale, PA 18431",
+   "cp_rec": {
+    "text": "Ride heated coaches to a private Christmas Wonderland with Santa, free hot chocolate and activities, with about an hour to explore. You can buy your Christmas tree there, and food vendors take cash only."
+   }
   },
   {
    "about": [
@@ -57651,8 +57745,7 @@
     24
    ],
    "cp_rec": {
-    "name": "caboose seats",
-    "why": "Riding in the caboose is a Christmas treat kids remember long after the ride."
+    "text": "Ride behind a 107-year-old steam locomotive in cars warmed by real coal stoves. Santa gives each child a coal-themed gift, and everyone gets a cookie and hot chocolate. Write a letter to Santa at the station."
    }
   },
   {
@@ -58283,7 +58376,10 @@
     1,
     5
    ],
-   "cp_addr": "244 Pullman Drive, Hollidaysburg, PA 16648"
+   "cp_addr": "244 Pullman Drive, Hollidaysburg, PA 16648",
+   "cp_rec": {
+    "text": "Upgrade to First Class seats for this one-hour steam train ride. Cocoa, cookies and a gift for every child are included, and Santa visits guests on board."
+   }
   },
   {
    "about": [
@@ -58563,7 +58659,10 @@
     2,
     23
    ],
-   "cp_addr": "320 West High Street, Bellefonte, PA 16823"
+   "cp_addr": "320 West High Street, Bellefonte, PA 16823",
+   "cp_rec": {
+    "text": "Santa and his friends parade through the cars, and cookies and candy canes are handed out on this hour-long ride. Kids under 3 can ride on a lap for free."
+   }
   },
   {
    "about": [
@@ -58956,7 +59055,10 @@
     3,
     0
    ],
-   "cp_addr": "1 Electric Way, Washington, PA 15301"
+   "cp_addr": "1 Electric Way, Washington, PA 15301",
+   "cp_rec": {
+    "text": "Meet Santa aboard a restored antique streetcar and take a picture with him before the ride ends. Afterward, explore the train display and LEGO table with hot chocolate and cookies."
+   }
   },
   {
    "about": [
@@ -59533,7 +59635,10 @@
     9,
     25
    ],
-   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180"
+   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180",
+   "cp_rec": {
+    "text": "Book Dining Car seats for a cozy table ride. Santa walks through the train to visit every child with no lines, and pajamas are welcome, so bring your letters to Santa."
+   }
   },
   {
    "about": [
@@ -59839,7 +59944,10 @@
     9,
     25
    ],
-   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180"
+   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180",
+   "cp_rec": {
+    "text": "You get both: hot chocolate, chocolate chip cookies and stories in the historic dining car, then carols and a visit with Santa in a coach. Book your party together, since dining tables seat four."
+   }
   },
   {
    "about": [
@@ -60877,7 +60985,10 @@
     8,
     0
    ],
-   "cp_addr": "4119 Cromwell Rd, Chattanooga, TN 37421"
+   "cp_addr": "4119 Cromwell Rd, Chattanooga, TN 37421",
+   "cp_rec": {
+    "text": "Santa boards at the North Pole on this 60-minute holiday train. Hot chocolate, a cookie and keepsakes are included, with festive lights, music and storytelling the whole way."
+   }
   },
   {
    "about": [
@@ -61264,7 +61375,10 @@
     "Chattanooga",
     8,
     0
-   ]
+   ],
+   "cp_rec": {
+    "text": "Reserve the B&O Private Car, or a Dining Car or Pullman table, for a four-course holiday dinner on the 2.5-hour ride. Arrive 30 minutes early for parking and check-in."
+   }
   },
   {
    "about": [
@@ -62015,8 +62129,7 @@
    },
    "notes": [],
    "cp_rec": {
-    "name": "Holly Class dome seats",
-    "why": "You ride up top in the glass dome for the best view of the ride."
+    "text": "Book a Dome seat to see the Hiwassee River Gorge from above. Every child gets a chocolate chip cookie, chocolate milk, a holiday bell, a boarding pass and a letter kit, plus a visit from Santa."
    },
    "cp_addr": "Delano Station, 9406 Highway 411, Delano, TN 37325"
   },
@@ -62345,7 +62458,10 @@
     16,
     0
    ],
-   "cp_addr": "2560 University Commons Way, Knoxville, TN 37919"
+   "cp_addr": "2560 University Commons Way, Knoxville, TN 37919",
+   "cp_rec": {
+    "text": "Sip free hot chocolate with gingerbread men while local celebrities read The Christmas Lantern on this two-hour ride. Dress in layers for the covered open-air car, and watch for a surprise visitor in red."
+   }
   },
   {
    "about": [
@@ -66977,8 +67093,7 @@
     ]
    ],
    "cp_rec": {
-    "name": "two staterooms for up to 4",
-    "why": "Your family gets its own stateroom space for the Christmas ride."
+    "text": "Book a First Class Parlor for six or the Dining Room for eight so your family has its own space. Hot chocolate, live performances, the story and a gift from Santa are all part of the 75-minute trip."
    },
    "cp_addr": "1101 SW Sylvenus St, Chehalis, WA 98532"
   },
@@ -68535,7 +68650,10 @@
     3,
     17
    ],
-   "cp_addr": "149 Eagle Dr, Romney, WV 26757"
+   "cp_addr": "149 Eagle Dr, Romney, WV 26757",
+   "cp_rec": {
+    "text": "Santa boards at the North Pole, and every child receives a gift from him. Milk and Mrs. Claus' famous cookies, caroling and storytelling are on board, and the event barn has letters to Santa and photo spots."
+   }
   },
   {
    "about": [
@@ -68756,7 +68874,10 @@
      "Restroom on board"
     ]
    ],
-   "cp_addr": "12363 Cass Road, Cass, WV 24927"
+   "cp_addr": "12363 Cass Road, Cass, WV 24927",
+   "cp_rec": {
+    "text": "Book a 4-top table in Coach Car 3607 or 202 so your family sits together, or try the historic C&O caboose. Each child gets a surprise gift on this 1-hour steam train ride along the Greenbrier River."
+   }
   },
   {
    "about": [
@@ -69708,7 +69829,10 @@
     "lightframe": true
    },
    "notes": [],
-   "cp_addr": "N6639 Dilly Lake Road, Trego, WI 54888"
+   "cp_addr": "N6639 Dilly Lake Road, Trego, WI 54888",
+   "cp_rec": {
+    "text": "Pizza is cooked fresh on board and brought hot to your table, with your first soda included. Kids visit Santa in his private car, then enjoy a holiday cookie and hot chocolate on the way back."
+   }
   },
   {
    "about": [
@@ -70972,7 +71096,10 @@
     3,
     16
    ],
-   "cp_addr": "Brittany’s Hope, 1160 N Market Street, Elizabethtown, PA 17022"
+   "cp_addr": "Brittany’s Hope, 1160 N Market Street, Elizabethtown, PA 17022",
+   "cp_rec": {
+    "text": "Ride behind a replica 1868 steam locomotive across a 400-foot wooden trestle through Stone Gables Estate. Sing along to Christmas tunes, and St. Nick hands each child a gift, so have the camera ready."
+   }
   },
   {
    "licensed": false,
@@ -71221,7 +71348,10 @@
     2,
     24
    ],
-   "cp_addr": "Williamsport Lumber Yards, 2 Rose Street, Williamsport, PA 17701"
+   "cp_addr": "Williamsport Lumber Yards, 2 Rose Street, Williamsport, PA 17701",
+   "cp_rec": {
+    "text": "Santa and his friends ride along on this one-hour trip from the Williamsport Lumber Yards. Arrive 15 to 20 minutes early and check in as a family with your QR code ready."
+   }
   },
   {
    "licensed": false,
@@ -71894,7 +72024,10 @@
     1,
     13
    ],
-   "cp_addr": "106 North Washington Street, Gettysburg, PA 17325"
+   "cp_addr": "106 North Washington Street, Gettysburg, PA 17325",
+   "cp_rec": {
+    "text": "Santa strolls through the decorated train greeting families, chatting with kids and posing for photos. Park at the station, or use the lot at 260 Constitution Avenue, a short walk away."
+   }
   },
   {
    "licensed": false,
@@ -72254,8 +72387,7 @@
     ]
    ],
    "cp_rec": {
-    "name": "VIP Family 4-Pack",
-    "why": "Four VIP tickets together, so your whole family shares the best seats for the Christmas show."
+    "text": "Book the VIP Family 4-Pack for dinner, the live holiday musical comedy, the North Pole Christmas train and a visit with Santa for the whole family."
    },
    "cp_addr": "1875 Mabery Ranch Rd, Cottonwood, AZ 86326"
   },
@@ -72453,7 +72585,10 @@
     4,
     0
    ],
-   "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501"
+   "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501",
+   "cp_rec": {
+    "text": "Kids get a special contract to fill out and give to Santa to help him get ready for next Christmas. Santa visits every family on this one-hour ride."
+   }
   },
   {
    "image": null,
@@ -72905,7 +73040,10 @@
     6,
     0
    ],
-   "cp_addr": "400 Beach St, Santa Cruz, CA 95060"
+   "cp_addr": "400 Beach St, Santa Cruz, CA 95060",
+   "cp_rec": {
+    "text": "Book the 1st Class Coach Cars, fully enclosed with plush seats and Victorian decor. Party favors and music ring in the new year on this one-hour lights train."
+   }
   },
   {
    "image": null,

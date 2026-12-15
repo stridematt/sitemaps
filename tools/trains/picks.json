@@ -7,8 +7,7 @@
   "text": "Book the Silver Feather Dome seats for the most magical ride. Sip hot cocoa and enjoy holiday treats while you listen to classic Christmas stories, then watch Santa make his rounds, greeting every passenger and posing for photos."
  },
  "mo-monett": {
-  "name": "Silver Feather dome seats",
-  "why": "You ride up top under the glass dome, the best view on the whole train."
+  "text": "Book Silver Feather Dome seats for the best view of the Ozarks. Hot cocoa and cookies come with the one-hour round trip from Monett to Exeter."
  },
  "co-leadville": {
   "text": "Book the Lounge Car seats. Your family settles into its own booth for a 2-hour ride through Colorado’s snow-covered Rocky Mountains, with holiday cheer the whole way."
@@ -20,97 +19,78 @@
   "text": "Book the Premium Coach seats for the most magical Christmas ride. The train is lit and decorated for the season inside and out. Kids sing along to Christmas carols, get a special toy and a bell from Santa, and visit Santa's Workshop."
  },
  "fl-clewiston": {
-  "name": "First Class Palmdale Family Package",
-  "why": "It is a First Class table for four, so your family shares the Christmas ride at its own table."
+  "text": "Book the First Class Palmdale Family Package: your own table for four in the first class dining car, open to all ages, so the whole family rides together in style with Santa."
  },
  "fl-sebring-santa-express": {
-  "name": "First Class Palmdale Family Package",
-  "why": "It is a First Class table for four, so your family shares the Christmas ride at its own table."
+  "text": "Book the First Class Palmdale Family Package for your own table for four in the first class dining car. It is open to all ages, so your family sits together for the 2-hour ride with Santa."
  },
  "in-noblesville": {
-  "name": "Platinum Class private table for 4",
-  "why": "Your family of four gets its own private table for the Christmas ride."
+  "text": "Seasonal music, treats and a letter to Santa activity fill this 75-minute ride on the historic Nickel Plate Express. It is their most popular ride of the year, so book the whole family in one reservation."
  },
  "md-walkersville": {
-  "name": "Table Car",
-  "why": "It seats four at your own table, so the whole family rides together to see Santa."
+  "text": "Book a Table Car table for four so your family sits together at your own table, and the table cars have an on-board restroom. Santa visits each family for photos and a gift."
  },
  "md-walkersville-christmas-lights-train": {
   "name": "Table Car",
   "why": "It seats four at your own table, so the whole family enjoys the Christmas lights together."
  },
  "ma-adams": {
-  "name": "Table for Four",
-  "why": "Your family sits together at its own table for the whole Christmas ride."
+  "text": "Book a First Class Table for Four so your family sits together on the Tinseliner, a Berkshires holiday tradition. Tables seat four riders, with no room for a lap infant."
  },
  "or-portland": {
   "text": "Ride behind a real steam locomotive, the Polson #2, decked out in holiday lights. Santa and his elves join you for a 45-minute round trip beside the wintry Willamette River, with free parking at the Oregon Rail Heritage Center."
  },
  "or-garibaldi": {
-  "name": "caboose rental",
-  "why": "Up to 10 people get the whole caboose, so your family and friends ride together."
+  "text": "Hot cocoa and locally baked cookies come right to your seat on this steam train along the Oregon coast. Kids write letters to Santa before he visits, and a live musician leads Christmas carols."
  },
  "tn-delano-hiwassee-holiday": {
-  "name": "Holly Class dome seats",
-  "why": "You ride up top in the glass dome for the best view of the ride."
+  "text": "Book a Dome seat to see the Hiwassee River Gorge from above. Every child gets a chocolate chip cookie, chocolate milk, a holiday bell, a boarding pass and a letter kit, plus a visit from Santa."
  },
  "ny-utica": {
-  "name": "First Class seats",
-  "why": "Your family sits together at a First Class table for the whole Polar Express ride."
+  "text": "Book a First Class table for four so your family sits together, and wear your pajamas for hot chocolate and cookies on the way to the North Pole. Santa gives every passenger a silver bell, just like in the book."
  },
  "ca-santacruz": {
   "text": "Book the whole family together in the Standard Class canopy cars. They glow with holiday decorations as the train rolls through the streets of Santa Cruz."
  },
  "az-cottonwood-holiday-hoedown": {
-  "name": "VIP Family 4-Pack",
-  "why": "Four VIP tickets together, so your whole family shares the best seats for the Christmas show."
+  "text": "Book the VIP Family 4-Pack for dinner, the live holiday musical comedy, the North Pole Christmas train and a visit with Santa for the whole family."
  },
  "al-calera-npe": {
-  "name": "Premium Table Car",
-  "why": "Your group gets its own table for the North Pole Express, so everyone sits together."
+  "text": "Hear a Christmas story and sing carols on the way to the North Pole, where Santa, Mrs. Claus and the elves board to take photos with every child. Chocolate drinks and a treat follow, served by the North Pole Express chefs."
  },
  "ca-fishcamp": {
-  "name": "First Class cupola seats",
-  "why": "You sit up high in the caboose cupola for the best view of the forest."
+  "text": "Book First Class Cupola seats for the best view of the twinkling lights from up top. Every ticket includes hot cocoa on this one-hour steam train ride."
  },
  "ca-niles": {
-  "name": "First Class dome seats",
-  "why": "You ride up top in the glass dome for the best view of the canyon."
+  "text": "Grab a seat in a roofed open car for the best views of the lights through the canyon. Seating is general, so come early to sit together on the 90-minute trip to Sunol and back."
  },
  "co-golden": {
-  "name": "First Class table of four",
-  "why": "Your family of four gets its own table for the whole Christmas ride."
+  "text": "Book First Class for a private table of four in an elegant parlor car, and Santa joins you on the return trip to give everyone a Silver Bell. Add Preferred Viewing for front seats at the show and window seats."
  },
  "md-cumberland": {
-  "name": "Table Class 4-top",
-  "why": "Your family of four sits together at its own table for the Polar Express ride."
+  "text": "Book a Dome Class table for four, the premium seats up top, for your family. Everyone gets hot chocolate, a cookie and a silver sleigh bell, so wear your pajamas."
  },
  "mn-duluth": {
-  "name": "dome car seats",
-  "why": "You ride up top under the glass dome for the best view of the ride."
+  "text": "Start with live holiday music inside the decorated Lake Superior Railroad Museum, then board the Christmas City Express for a holiday story and train ride, about 90 minutes in all."
  },
  "mn-st-paul": {
-  "name": "Family of 4 Bundle",
-  "why": "Four tickets in one bundle, so the whole family books together."
+  "text": "Book the Family of 4 Bundle for all-day admission and a Christmas caboose ride, plus pictures with Santa aboard the North Pole Mail Train."
  },
  "nh-conway-day": {
   "name": "dome seats",
   "why": "You ride up top under the glass dome for the best view of the White Mountains."
  },
  "nh-conway-evening": {
-  "name": "Upper Dome seats",
-  "why": "You ride up top under the glass dome for the best view of the night ride to the North Pole."
+  "text": "Book Upper Dome seats for the best views on the way to the North Pole. Santa's chefs serve exclusive treats, and his helpers walk you up to Santa's Workshop."
  },
  "pa-colebrookdale": {
   "text": "Book First Class for a complimentary drink and a Christmas dessert. Santa visits every car with a gift for each child, and kids can hand him their Christmas letter and take home a Colebrookdale Railroad coloring book."
  },
  "pa-colebrookdale-night": {
-  "name": "Family class",
-  "why": "Your family gets table service in the Dining Car or Beaver Car on the night ride."
+  "text": "Wear your pajamas while Santa reads 'Twas the Night Before Christmas, and every child gets a gift. Arrive early for free hot cocoa and Christmas cookies in the decorated train yard."
  },
  "pa-ebt": {
-  "name": "caboose seats",
-  "why": "Riding in the caboose is a Christmas treat kids remember long after the ride."
+  "text": "Ride behind a 107-year-old steam locomotive in cars warmed by real coal stoves. Santa gives each child a coal-themed gift, and everyone gets a cookie and hot chocolate. Write a letter to Santa at the station."
  },
  "va-staunton": {
   "name": "Table seating",
@@ -121,8 +101,7 @@
   "why": "Your group sits together at a table for the whole Santa Express ride."
  },
  "wa-chehalis": {
-  "name": "two staterooms for up to 4",
-  "why": "Your family gets its own stateroom space for the Christmas ride."
+  "text": "Book a First Class Parlor for six or the Dining Room for eight so your family has its own space. Hot chocolate, live performances, the story and a gift from Santa are all part of the 75-minute trip."
  },
  "ca-griffith-park-holiday-lights": {
   "text": "Ride past thousands of holiday lights, then stop at the open-air photo area for your family’s Christmas picture. It’s the photo you’ll keep coming back to."
@@ -141,5 +120,164 @@
  },
  "de-santa": {
   "text": "Every child gets a special treat from Santa on this 60-minute round trip, so bring your camera for a photo of Santa with your little one. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."
+ },
+ "ca-willits": {
+  "text": "Book VIP seats for advanced boarding, priority concessions and a commemorative gift for everyone. The 2-hour ride takes you to Mr. Skunk's giant Christmas tree, and your dog can come too, up to two per person."
+ },
+ "fl-parrish": {
+  "text": "Pre-order the North Pole S'mores Kit and the Engineer Adventure Pack with a hat, whistle and bandana when you book, and save on both. Most cars are open air, so bring a warm layer for the evening."
+ },
+ "ga-blueridge": {
+  "text": "Kids get a Blue Ridge Scenic Railway jingle bell, a candy cane and a visit from Santa, plus a reading of The Night Before Christmas. Closed coach seats face each other in fours, just right for a family of four."
+ },
+ "ky-new-haven-day": {
+  "text": "Kids can wear their pajamas while Santa visits every boy and girl on board, so bring your camera. Before or after the ride, share a cookie and hot chocolate at Ms. Claus's Cookie Caboose."
+ },
+ "ky-new-haven-evening": {
+  "text": "Ride to the North Pole to pick up Santa, then take your child's photo with him in the depot when you get back. Pajamas are welcome, and Ms. Claus's Cookie Caboose has hot chocolate and cookies."
+ },
+ "ky-new-haven-brunch-with-santa": {
+  "text": "Enjoy brunch with Santa at the Legacy on the campus of Log Still Distillery. Bring the kids' wish lists and your camera for a cozy Christmas morning together."
+ },
+ "ms-gulfport": {
+  "text": "Kids get Polar Experience keepsakes, the First Gift of Christmas ceremony, hot chocolate and treats, crafts, sock skating and the igloo lounge. Space is limited each night, so book every child now."
+ },
+ "ms-gulfport-holiday-lights": {
+  "text": "Stroll through more than 2 million twinkling lights at TrainTastic. Kids 2 and under get in free, and the lights glow from 5:30 to 8:30 pm, so arrive early for family photos."
+ },
+ "nh-lincoln-day": {
+  "text": "Every child gets a candy cane, writes a letter to Santa when he visits each car, and takes home a holiday sleigh bell to ring. Coach Class keeps the whole family together for one festive hour."
+ },
+ "nj-cape-may-county": {
+  "text": "Each day boards from its own station, Tuckahoe or Richland, so check yours before you go. Santa rides along on the 85-minute round trip, and the Starlight Express runs after dark."
+ },
+ "nj-woodstown": {
+  "text": "Coach Class has flip-over seats, so your family can face each other in a heated vintage coach. Santa visits every family, and each child receives a special gift on the 60-minute ride."
+ },
+ "ny-arcade": {
+  "text": "This 2 hour 20 minute trip takes your family to a festive North Pole to visit Santa, his reindeer and the elves, and to see Santa's Workshop."
+ },
+ "ny-milford": {
+  "text": "Ride with Santa, Mrs. Claus and their helpers on a train strung with lights outside and garland and ornaments inside. Holiday music, goodies and refreshments come along on the 2.5-hour trip, so dress warm."
+ },
+ "oh-mount-perry-santa-train": {
+  "text": "Pick indoor or open-air seats for this 40-minute ride with Santa, who hands out treats and gifts. Bring a new toy or food donation for a discount, and dress warmly."
+ },
+ "pa-westchester": {
+  "text": "Book the Table Car so your family sits together at a table. Santa greets everyone at Market Street Station, then visits every passenger on the heated, decorated train, so bring the wish lists."
+ },
+ "pa-muddycreekforks": {
+  "text": "Hunt for the pickle ornament, make holiday crafts and hear a Christmas story in the mill before your train ride. Every child gets a keepsake ornament, and Santa waits at the station for photos when you return."
+ },
+ "pa-newfreedom": {
+  "text": "Board at the Historic New Freedom Station and ride with Kris Kringle in 1800s coach cars decked out for the season. Children under two ride free on a lap for this one-hour holiday trip."
+ },
+ "pa-steamtown": {
+  "text": "Santa walks the train and stops at every seat, and Mrs. Claus has a small gift for every child, all behind Baldwin No. 26, a steam locomotive nearly 100 years old. Come early for activities in the museum."
+ },
+ "pa-hollidaysburg": {
+  "text": "Upgrade to First Class seats for this one-hour steam train ride. Cocoa, cookies and a gift for every child are included, and Santa visits guests on board."
+ },
+ "sc-winnsboro-day": {
+  "text": "Book Dining Car seats for a cozy table ride. Santa walks through the train to visit every child with no lines, and pajamas are welcome, so bring your letters to Santa."
+ },
+ "sc-winnsboro-twilight": {
+  "text": "You get both: hot chocolate, chocolate chip cookies and stories in the historic dining car, then carols and a visit with Santa in a coach. Book your party together, since dining tables seat four."
+ },
+ "tn-chattanooga": {
+  "text": "Santa boards at the North Pole on this 60-minute holiday train. Hot chocolate, a cookie and keepsakes are included, with festive lights, music and storytelling the whole way."
+ },
+ "tn-chattanooga-christmas-dinner-train": {
+  "text": "Reserve the B&O Private Car, or a Dining Car or Pullman table, for a four-course holiday dinner on the 2.5-hour ride. Arrive 30 minutes early for parking and check-in."
+ },
+ "tn-knoxville": {
+  "text": "Sip free hot chocolate with gingerbread men while local celebrities read The Christmas Lantern on this two-hour ride. Dress in layers for the covered open-air car, and watch for a surprise visitor in red."
+ },
+ "wv-romney": {
+  "text": "Santa boards at the North Pole, and every child receives a gift from him. Milk and Mrs. Claus' famous cookies, caroling and storytelling are on board, and the event barn has letters to Santa and photo spots."
+ },
+ "oh-nelsonville": {
+  "text": "Santa visits every child on this 2-hour ride through the Hocking River Valley in heated, decorated coaches. Bring the kids' wish lists, and each child gets a candy cane treat at the end."
+ },
+ "in-north-judson": {
+  "text": "Book a First Class Private Room for 4 on the Norfolk and Western 300 so your family has its own space. Santa visits and poses for family photos on this one-hour ride."
+ },
+ "nc-aberdeen": {
+  "text": "Book Summit View Upper seats for the best views on this 50-minute holiday ride. Every seat costs the same, and kids under 2 ride free on a lap."
+ },
+ "pa-bellefonte": {
+  "text": "Santa and his friends parade through the cars, and cookies and candy canes are handed out on this hour-long ride. Kids under 3 can ride on a lap for free."
+ },
+ "ga-nashville-santa-train": {
+  "text": "Book the Club Car, their most popular seats: a table with movable chairs, great views and power outlets. Every rider gets unlimited hot cocoa, and families get one-on-one time with Santa."
+ },
+ "pa-elizabethtown-santa-express": {
+  "text": "Ride behind a replica 1868 steam locomotive across a 400-foot wooden trestle through Stone Gables Estate. Sing along to Christmas tunes, and St. Nick hands each child a gift, so have the camera ready."
+ },
+ "pa-williamsport-santa-express": {
+  "text": "Santa and his friends ride along on this one-hour trip from the Williamsport Lumber Yards. Arrive 15 to 20 minutes early and check in as a family with your QR code ready."
+ },
+ "pa-gettysburg-santa-express": {
+  "text": "Santa strolls through the decorated train greeting families, chatting with kids and posing for photos. Park at the station, or use the lot at 260 Constitution Avenue, a short walk away."
+ },
+ "al-calera-day": {
+  "text": "One ticket covers it all: a 30-minute ride on the decorated train, a photo with Santa, a narrow-gauge steam train trip down Candy Cane Lane and activities around the museum."
+ },
+ "ca-wsac": {
+  "text": "Book VIP for front of line access, a gourmet cookie, a snow globe, a DIY train ornament and a drink in a souvenir mug. Elves help the kids write letters to Santa before he comes aboard."
+ },
+ "co-georgetown-night": {
+  "text": "Book a Presidential (Waldorf) table for four so your family has its own table on the 55-minute ride through Santa's Lighted Forest."
+ },
+ "co-georgetown-day": {
+  "text": "Book a Parlor table for four so your family sits together for the ride with Santa through the Colorado Rockies."
+ },
+ "ct-danbury": {
+  "text": "Bring a wrapped present, or pick one from their online menu, and Santa and Mrs. Claus hand it to your child as the first gift of Christmas. After the ride, enjoy a no-rush visit in Santa's living room with a fresh baked cookie."
+ },
+ "ga-cordele": {
+  "text": "Book Deluxe Seating for the whole family. Santa gives a gift to every passenger, and hot chocolate and cookies come with holiday music on this one-hour ride."
+ },
+ "ky-bardstown": {
+  "text": "A three-course meal and hot cocoa are included, and kids get an activity bag, a souvenir ticket and cup, a coloring book and a bell from Santa. Santa joins you before, during and after the ride."
+ },
+ "mi-coopersville": {
+  "text": "Book early to choose seats together as a family. Elves walk each child to Santa one at a time so you can take pictures, and the Story Princess reads in every coach."
+ },
+ "nh-lincoln-evening": {
+  "text": "Book Premier seats for the 2.5-hour trip to Santa's Workshop on the hill at the North Pole. Leave your letters at the North Pole Post Office on the way."
+ },
+ "nj-flemington": {
+  "text": "Book a Premium Coach table for four so your family sits together. Each child gets a souvenir golden ticket, Santa and Mrs. Claus ride along, and the stop at Ringoes Station has cookies, hot cocoa and model trains."
+ },
+ "nm-lamy": {
+  "text": "New Mexico residents save with local rates, so bring a photo ID to check in. Kids under 2 can ride on a lap with an adult ticket on this one-hour holiday ride from Lamy."
+ },
+ "nv-carson-polar": {
+  "text": "Book a Table Car table for four so your family has its own table on THE POLAR EXPRESS. Bigger groups can book a private car for 12 or a private lounge for 15."
+ },
+ "or-hood-river": {
+  "text": "Tickets are sold by the seat, so buy four to get your family a whole table on this 1.5-hour trip to the North Pole."
+ },
+ "pa-middletown": {
+  "text": "Every child 11 and under gets a gift from Santa on this 1.5-hour ride. Lap infants need a ticket too, so count them when you book."
+ },
+ "pa-honesdale": {
+  "text": "Ride heated coaches to a private Christmas Wonderland with Santa, free hot chocolate and activities, with about an hour to explore. You can buy your Christmas tree there, and food vendors take cash only."
+ },
+ "pa-trolley": {
+  "text": "Meet Santa aboard a restored antique streetcar and take a picture with him before the ride ends. Afterward, explore the train display and LEGO table with hot chocolate and cookies."
+ },
+ "wi-trego": {
+  "text": "Pizza is cooked fresh on board and brought hot to your table, with your first soda included. Kids visit Santa in his private car, then enjoy a holiday cookie and hot chocolate on the way back."
+ },
+ "wv-cass": {
+  "text": "Book a 4-top table in Coach Car 3607 or 202 so your family sits together, or try the historic C&O caboose. Each child gets a surprise gift on this 1-hour steam train ride along the Greenbrier River."
+ },
+ "ny-utica-return-santa": {
+  "text": "Kids get a special contract to fill out and give to Santa to help him get ready for next Christmas. Santa visits every family on this one-hour ride."
+ },
+ "ca-santacruz-new-years-lights-train": {
+  "text": "Book the 1st Class Coach Cars, fully enclosed with plush seats and Victorian decor. Party favors and music ring in the new year on this one-hour lights train."
  }
 }
