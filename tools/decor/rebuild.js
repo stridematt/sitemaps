@@ -176,6 +176,8 @@
     // when the post is saved from the editor
     if (!post.authorId) { const acct = window.Static && Static.SQUARESPACE_CONTEXT && Static.SQUARESPACE_CONTEXT.authenticatedAccount; if (acct && acct.id) post.authorId = acct.id; }
     if (spec.seoDesc) { post.seoData = post.seoData || {}; post.seoData.seoDescription = spec.seoDesc; }
+    // the pick count in the SEO title (the edge builds the before Christmas title from it)
+    if (post.seoData && post.seoData.seoTitle) post.seoData.seoTitle = post.seoData.seoTitle.replace(/\b\d+\+?(\s+(?:Top-Rated\s+)?Picks)/i, spec.items.length + '$1');
     await put(url, post);
     return { slug, written: true, after: html.length };
   }
