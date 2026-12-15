@@ -197,7 +197,7 @@
   }
   function block(post) {
     let found = null;
-    const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.type === 1337 && o.value && /class="gg2 /.test(o.value.html || '')) found = o.value; Object.values(o).forEach(walk); } };
+    const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.type === 1337 && o.value && /class="gg2 |id="rdx"/.test(o.value.html || '')) found = o.value; Object.values(o).forEach(walk); } };
     walk(post.body); if (!found) throw new Error('no guide code block'); return found;
   }
   const DB = 'rtt-decor-rebuild';
@@ -224,13 +224,30 @@
     await put(url, post);
     return { slug, written: true, after: html.length };
   }
+  // The decorations hub page (Dec 14 2026): its whole code block comes from tools/decor/build_hub_page.py. The font
+  // <link> at the top of the old block stays. seo = { title, description }.
+  async function runPage(slug, html, seo, { apply = false } = {}) {
+    const { url, post } = await load(slug);
+    const b = block(post);
+    const link = (/^\s*<link\b[^>]*>/.exec(b.html) || [''])[0];
+    const out = link + '\n' + html;
+    if (!apply) return { slug, html: out, before: b.html.length, after: out.length };
+    await save(slug, post);
+    b.html = out; if (b.wysiwyg) b.wysiwyg.source = out;
+    post.seoData = post.seoData || {};
+    if (seo && seo.title) post.seoData.seoTitle = seo.title;
+    if (seo && seo.description) post.seoData.seoDescription = seo.description;
+    if (!post.authorId) { const acct = window.Static && Static.SQUARESPACE_CONTEXT && Static.SQUARESPACE_CONTEXT.authenticatedAccount; if (acct && acct.id) post.authorId = acct.id; }
+    await put(url, post);
+    return { slug, written: true, after: out.length };
+  }
   async function restore(slug, which = 0) {
     const list = await backups(slug); if (!list[which]) throw new Error('no backup for ' + slug);
     const { url, post } = await load(slug);
     await put(url, { ...list[which].post, updatedOn: post.updatedOn });
     return 'restored ' + slug;
   }
-  const api = { rebuild, run, restore, backups };
+  const api = { rebuild, run, runPage, restore, backups };
   if (typeof window !== 'undefined') window.RTTDecor = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();
