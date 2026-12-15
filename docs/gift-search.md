@@ -441,6 +441,16 @@ first choice and four tiles per category. Picks come from Creators API searches 
 a good sales rank (the API gives no star numbers). Everything, and how to rerun or undo it, is in tools/decor/README.md.
 The widget now enhances every card list on a page, since the hubs have one list per section.
 
+## Decorations hub page (Dec 14 2026)
+
+/gift-guides/best-christmas-decorations is now a gifts-hub style page, not a gg2 guide: hero card with stats, chip
+nav, Rally's Decoration Finder, the five rooms, the #1 pick in every category, all 20 guides, tips, the book and a
+FAQ, with one JSON-LD graph. The code block comes from tools/decor/build_hub_page.py (+ hub-page.css) and is written
+with RTTDecor.runPage. The page embeds its catalog (#rdx-data); the widget's decorHub() turns it into the finder
+(room, budget, category chips, live prices, list buttons), adds prices and list buttons to the 20 tiles and shows the
+two-sided sticky bar (stickyMatcher takes name, sub, end, res). GA surface: decor_hub. The edge's decorPage leaves
+this page alone (no gg2), so its title and description come from the post's SEO fields.
+
 ## Changing or testing it
 
 - **New curated gift:** add it to `gift_items` with tags and a row in `gift_fts` (see `seed.sql` in the gift hub folder on the owner's computer, not in this repo,
