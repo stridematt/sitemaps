@@ -321,12 +321,14 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
 {
   for (const kind of ["event", "gift"]) {
     const loader = groupLoader(kind).replace(/^<script[^>]*>|<\/script>$/g, "");
-    const dom = new JSDOM(`<!doctype html><html><head></head><body><div class="rib"><div class="rib__in"><span class="rib__t">Invite a friend to join you this Christmas</span><button class="rib__go"><span>Invite</span></button></div></div></body></html>`,
+    const dom = new JSDOM(`<!doctype html><html><head></head><body><div class="rib"><div class="rib__in"><span class="rib__ic"></span><button class="rib__tx"><span class="rib__t">Invite a friend to join you this Christmas</span></button><button class="rib__go"><span>Invite</span></button></div></div></body></html>`,
       { url: SITE + "/x", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
     const W = dom.window, D = W.document, added = [];
     const ap = D.head.appendChild.bind(D.head); D.head.appendChild = (el) => { if (el.tagName === "SCRIPT" && el.src) { added.push(el.src); return el; } return ap(el); };
     W.eval(loader);
-    const b = D.querySelector(".rib > .rgh-tab");
+    const b = D.querySelector(".rib__in > .rgh-col > .rgh-tab");
+    assert.ok(D.querySelector(".rib__in > .rgh-col > .rib__tx + .rgh-tab"), kind + ": inside the bar, under its words");
+    assert.equal(D.querySelector(".rib__in").children[1].className, "rgh-col", "in the words' place, between the picture and the button");
     assert.ok(b && b.tagName === "BUTTON" && /How it works/.test(b.textContent) && b.getAttribute("aria-label") === "How inviting works", kind + " tab");
     assert.ok(D.getElementById("rgh-tab-css"), "its style");
     let opened = null; b.click();
