@@ -3425,6 +3425,27 @@
     "Williamsport Christmas Train Ride {year}: Santa Express"
    ],
    "lead": "An hour-long Santa train from the Williamsport Lumber Yards, with Santa and his friends."
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on the Chamber's FareHarbor booking page, checked December 15, 2026.",
+   "lap": "Each adult can bring one lap rider 2 or under for free, but every lap rider needs a free lap ticket.",
+   "cards": [
+    {
+     "name": "Santa Express seat",
+     "short": "seats",
+     "each": 14,
+     "each_label": "per person",
+     "badge": "One price for ages 3 and up",
+     "top": true,
+     "who": "Every rider 3 and up pays the same, and children 3 to 10 get a free goodie bag.",
+     "facts": [
+      "About an hour out and back",
+      "Santa and his friends visit every family",
+      "Non-refundable, runs rain or shine"
+     ]
+    }
+   ]
   }
  },
  "pa-sunbury-holiday-express": {
