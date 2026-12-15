@@ -42388,7 +42388,11 @@
      ],
      "lead": "A 60-minute Santa train from Corinth through the Southern Adirondacks and back."
     },
-    "cp_insight": true
+    "cp_insight": true,
+    "cp_rec": {
+     "name": "Private Lounge Adirondack Lodge",
+     "why": "a private lounge at the rear of the train for up to 15 guests, so your whole group rides together."
+    }
    },
    "notes": [
     [

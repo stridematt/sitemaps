@@ -5381,6 +5381,10 @@ function trCheckPop(t, day) {
   // Dec 15 2026 (Matt): it also shows while the checks run, above the step list, so it stays on screen throughout
   // Dec 15 2026 (Matt): the train's own name, never the town, and a candy cane in place of the lightbulb (Unicode
   // has no candy cane emoji, so it is drawn)
+  // Dec 15 2026 (Matt: "unique recommendation per railroad"): a ride's story can name one seat or car we recommend
+  // (cp_rec: {name, why}), shown after the checks as Our pick; the name and reason come from the railroad's own listing
+  const cr = t.story && t.story.cp_rec && t.story.cp_rec.name ? t.story.cp_rec : null;
+  const pick = cr ? `<div class="rtt-cp__pick" role="note"><p class="rtt-cp__pkl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>Our pick</p><p class="rtt-cp__pkt">We recommend the <b>${trEsc(cr.name)}</b> for this train${cr.why ? `: ${trEsc(cr.why)}` : "."}</p></div>` : "";
   const tn = /^(the\s|[^\s]+['’]s\s)/i.test(nm) ? nm : `the ${nm}`;
   const insight = t.story && t.story.cp_insight && few ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cc-w" d="M8 22V9a4 4 0 0 1 8 0v1"/><path class="cc-r" d="M8 22V9a4 4 0 0 1 8 0v1"/></svg>Family tip</p><p class="rtt-cp__inst">Seats on ${trEsc(tn)} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of ${trEsc(tn)}.</p></div>` : "";
   // Dec 14 2026 (Matt, Seashore Lines): a ride booked by day (book_days) lists each open day under the main button,
@@ -5399,7 +5403,7 @@ function trCheckPop(t, day) {
 <div class="rtt-cp__track" aria-hidden="true"><span class="rtt-cp__fill" data-cp-fill></span>${train}<canvas class="rtt-cp__rt"></canvas></div>
 ${insight}<ol class="rtt-cp__steps">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
 <div class="rtt-cp__done" data-cp-done hidden><i class="rtt-cp__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><h2 class="rtt-cp__h rtt-cp__h--ok" id="rtt-cp-h2"><span class="rtt-cp__ok" aria-hidden="true">✓</span>${insight ? "Seats open for now" : "Seats are open"}</h2>
-<div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>${insight}
+<div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>${insight}${pick}
 <p class="rtt-cp__urg${few ? " is-few" : ""}${insight ? " is-long" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${insight ? "This train experience is trending and will sell out. Book now." : few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
 <p class="rtt-cp__tease">Live prices and seat-by-seat availability are on the booking page.</p>
 <a class="rtt-cp__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}${town ? ` (${trEsc(town)})` : ""}"><span class="rtt-cp__shine" aria-hidden="true"></span>See current price and availability<span class="rtt-tr-sr"> for ${trEsc(nm)} (opens FareHarbor in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -5443,6 +5447,12 @@ a.rtt-cp__go:hover{background:linear-gradient(180deg,#f02446,#c8102e)}
 .rtt-cp__insl svg{flex:none;width:20px;height:20px;fill:none;stroke-linecap:round;stroke-linejoin:round}.rtt-cp__insl .cc-w{stroke:#fff;stroke-width:3.4}.rtt-cp__insl .cc-r{stroke:#e0193b;stroke-width:3.4;stroke-dasharray:2.6 2.6}
 .rtt-cp__inst{margin:0!important;font:600 14.5px/1.45 "Nunito",sans-serif;color:#fbf5ea}
 .rtt-cp__wait .rtt-cp__ins{margin:0 0 16px}
+.rtt-cp__pick{position:relative;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:rgba(47,158,107,.14);box-shadow:inset 0 0 0 1px rgba(47,158,107,.55);text-align:left}
+.rtt-cp__pkl{display:flex;align-items:center;gap:6px;margin:0 0 4px!important;font:900 12px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8fe0b8}
+.rtt-cp__pkl svg{flex:none;width:18px;height:18px;fill:#8fe0b8}
+.rtt-cp__pkt{margin:0!important;font:600 14.5px/1.45 "Nunito",sans-serif;color:#fbf5ea}.rtt-cp__pkt b{color:#fff;font-weight:900}
+@media (max-width:360px){.rtt-cp__pick{padding:10px 12px}.rtt-cp__pkt{font-size:14px}}@media (max-height:520px){.rtt-cp__pick{margin-bottom:8px!important;padding:8px 12px}.rtt-cp__pkt{font-size:13.5px;line-height:1.35}}
+@media (forced-colors:active){.rtt-cp__pick{border:1px solid CanvasText}.rtt-cp__pkl svg{fill:CanvasText}}
 @media (max-width:360px){.rtt-cp__ins{padding:10px 12px}.rtt-cp__inst,.rtt-cp__urg.is-long{font-size:14px}}
 @media (max-height:520px){.rtt-cp__ins{margin-bottom:8px!important;padding:8px 12px}.rtt-cp__inst{font-size:13.5px;line-height:1.35}}
 @media (forced-colors:active){.rtt-cp__box{border:2px solid CanvasText}.rtt-cp__tile,.rtt-cp__ins,.rtt-cp__urg,a.rtt-cp__day,.rtt-cp__ef{border:1px solid CanvasText}a.rtt-cp__go{border:2px solid LinkText;forced-color-adjust:none;background:LinkText;color:Canvas!important}a.rtt-cp__go svg{stroke:Canvas}.rtt-cp__steps li::before{border-color:CanvasText}.rtt-cp__steps li.is-ok::before{background:Highlight;border-color:Highlight;color:HighlightText}.rtt-cp__dot{background:CanvasText}.rtt-cp__shine,.rtt-cp__burst{display:none}}
@@ -5539,7 +5549,7 @@ requestAnimationFrame(function(){requestAnimationFrame(function(){P.classList.ad
 var LV=P.querySelector("[data-cp-live]");function say(x){if(LV)LV.textContent=x}say((P.querySelector("#rtt-cp-h")||{}).textContent||"");
 [].forEach.call(L,function(li,i){T.push(setTimeout(function(){li.className="is-on"},i*d));T.push(setTimeout(function(){li.className="is-ok";li.setAttribute("aria-label",li.textContent+", done")},i*d+d-80))});
 T.push(setTimeout(function(){stage="result";pe("check_pop_result");P.querySelector("[data-cp-wait]").hidden=true;var dn=P.querySelector("[data-cp-done]");dn.hidden=false;if(P.querySelector("#rtt-cp-h2"))box.setAttribute("aria-labelledby","rtt-cp-h2");
-var tx=function(sel){return [].map.call(dn.querySelectorAll(sel),function(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll("[aria-hidden=true]"),function(h){h.remove()});return (c.textContent||"").replace(/\\s+/g," ").trim().replace(/[.]+$/,"")}).filter(Boolean)};say(tx(".rtt-cp__h--ok").concat([].map.call(dn.querySelectorAll(".rtt-cp__tile"),function(x){return [].map.call(x.children,function(c){return c.textContent}).join(" ")}),tx(".rtt-cp__ins .rtt-cp__inst"),tx(".rtt-cp__urg")).join(". ")+".");
+var tx=function(sel){return [].map.call(dn.querySelectorAll(sel),function(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll("[aria-hidden=true]"),function(h){h.remove()});return (c.textContent||"").replace(/\\s+/g," ").trim().replace(/[.]+$/,"")}).filter(Boolean)};say(tx(".rtt-cp__h--ok").concat([].map.call(dn.querySelectorAll(".rtt-cp__tile"),function(x){return [].map.call(x.children,function(c){return c.textContent}).join(" ")}),tx(".rtt-cp__ins .rtt-cp__inst"),tx(".rtt-cp__pick .rtt-cp__pkt"),tx(".rtt-cp__urg")).join(". ")+".");
 var go=P.querySelector(".rtt-cp__go");T.push(setTimeout(function(){go&&go.focus({preventScroll:true})},rm?0:400))},L.length*d+(rm?100:350)))},1000))})();</script>`;
 // Dec 13 2026 (Matt: "enhance the google analytics dimensions so we can see everything happening on these pages so
 // that we can optimise"). Every ride page sends one context event and then what the visitor does, each event carrying
