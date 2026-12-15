@@ -335,16 +335,16 @@ export async function siteSearchJson(request, env, ctx, deps) {
   const u = new URL(request.url), cf = request.cf || {};
   const raw = (u.searchParams.get("q") || "").slice(0, 80).replace(/([a-z]{3,})[\s,]+me\s*$/i, (m, w) => (/^(near|around|to|for|with|by|help|tell|show)$/i.test(w) ? m : w + " maine"));
   const toks = nfTokens(raw).filter((w) => !/^(nearby|around|closest|close|today|tonight|weekend|this|free|whats|things|do|fun|best|top|ideas)$/.test(w)).map(fixKind);
-  const when = /\bweekend\b/i.test(raw) ? "wk" : /\b(today|tonight)\b/i.test(raw) ? "today" : "";
+  const when = /\bweekend\b/i.test(raw) ? "wk" : /\b(today|tonight)\b/i.test(raw) ? "today" : /\bfree\b/i.test(raw) ? "free" : "";
   if (ssBlocked(u.searchParams.get("q") || "", request)) return { ok: 1, blocked: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [], pg: [] };
   // "near me" typed, or only a kind of event ("santa", "christmas lights", "polar express"): around the reader
-  const near = u.searchParams.get("near") === "1" || /\b(near me|nearby|around me|close to me|closest)\b/i.test(raw) || (toks.length > 0 && toks.every((w) => KIND_OF[norm(w)]));
+  const near = u.searchParams.get("near") === "1" || /\b(near me|nearby|around me|close to me|closest)\b/i.test(raw) || (toks.length > 0 && toks.every((w) => KIND_OF[norm(w)])) || (!toks.length && !!when);   // "free events", "this weekend": around the reader
   let lat = parseFloat(u.searchParams.get("lat")), lng = parseFloat(u.searchParams.get("lng"));
   const hasLoc = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v4/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
+  const key = `https://rtt-ss.internal/v5/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -358,6 +358,11 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (M.length && !M[0].exact && M[0].pre && M[0].e.k === "city" && toks.join(" ").length >= 4 && (M.length === 1 || M[0].score >= M[1].score + 8)) M[0].exact = true;
   // no English guide by that name: a guide written in the city's own language ("poza rica mx", "regensburg")
   if (live && toks.length && !(M.length && M[0].exact && !M[0].fuzzy)) { const O = matchGuides(otherGuides(live, moves), toks).filter((m) => m.exact && !m.fuzzy); if (O.length) M = O.concat(M.filter((m) => !m.exact)).slice(0, 8); }
+  // Dec 15 2026 (search log, "museums lebanon mason monroe railroad ohio" opened nothing: Lebanon, TN): a U.S. state
+  // spelled out anywhere in the words, even past the five the matcher reads, puts that state's towns first
+  { const W = norm(raw).split(" "); let named = "";
+    for (let i = W.length - 1; i >= 0 && !named; i--) { const two = i ? W[i - 1] + " " + W[i] : ""; named = (two && STATE_OF[two]) || (W[i].length > 3 && STATE_OF[W[i]]) || ""; }
+    if (named && M.length) { const off = (m) => m.e.reg && US[m.e.reg] && m.e.reg !== named; M.forEach((m) => { if (off(m)) m.exact = false; }); M = M.filter((m) => !off(m)).concat(M.filter(off)); } }
   let top = M.length && M[0].exact ? M[0] : null, topPt = null;
   // a U.S. town the guides don't name ("winnemucca", "salem ma", "elkin"): before guessing a near spelling
   let town = null;
@@ -366,7 +371,8 @@ export async function siteSearchJson(request, env, ctx, deps) {
     if (town) { top = null; M = M.filter((m) => !m.fuzzy); }
   }
   tm.place = Date.now() - T0;
-  if (top) { topPt = await coordsFor(env, top.e); if (!topPt) top = null; }
+  let stTop = null;
+  if (top) { topPt = await coordsFor(env, top.e); if (!topPt) { if (top.e.k === "state" || top.e.k === "country") stTop = top; top = null; } }
   tm.coords = Date.now() - T0 - tm.place;
   // a U.S. ZIP code: the middle of its area (the hub finder's ZIP3 table)
   const zip = /^\d{5}$/.test(toks[0] || "") && toks.length <= 2 ? toks[0] : "", zpt = zip && XN_Z3[zip.slice(0, 3)];
@@ -379,6 +385,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   let where = "";
   if (top) { pt = topPt; placeOut = { nm: top.e.label, u: top.e.u, n: top.e.n, f: top.e.f }; if (WK_BASE.has(top.e.op) && top.e.u !== top.e.op) placeOut.wk = top.e.u.replace(/\/$/, "") + "/this-weekend"; }
   else if (town) { pt = { lat: town.lat, lng: town.lng }; placeOut = { nm: town.nm, u: "", town: 1 }; }
+  else if (stTop) placeOut = { nm: stTop.e.label, u: stTop.e.u, n: stTop.e.n, f: stTop.e.f, area: 1 };   // "wisconsin": its guide on top
   else if (zpt && zpt[0]) { pt = { lat: zpt[0], lng: zpt[1] }; placeOut = { nm: "ZIP " + zip, u: "", zip }; }
   else if (near) {
     if (hasLoc) { pt = { lat, lng }; where = "you"; }
@@ -418,7 +425,13 @@ export async function siteSearchJson(request, env, ctx, deps) {
     } catch (e) { console.log("ss find", e && e.message); }
   }
   tm.events = Date.now() - T1;
-  if (kind === "train") ev = ev.filter((x) => /train|express|railway|railroad/i.test(x.nm)).concat(ev.filter((x) => !/train|express|railway|railroad/i.test(x.nm))).slice(0, 12);
+  // Dec 15 2026, from "results nobody opened": events whose name has the kind word typed come first ("nutcracker"
+  // showed Lightshow Spectacular first); a search by title keeps events with every word at the start of a word ("gra"
+  // showed "Advent programme")
+  { const kw = toks.map(norm).filter((w) => KIND_OF[w] && w.length >= 4);
+    if (kw.length && ev.length) { const hit = (x) => kw.some((w) => norm(x.nm).includes(w)); ev = ev.filter(hit).concat(ev.filter((x) => !hit(x))); }
+    if (!pt) { const W = toks.map(norm).filter((w) => w && !KIND_OF[w]); if (W.length) ev = ev.filter((x) => { const h = " " + norm(x.nm) + " "; return W.every((w) => h.includes(" " + w)); }); } }
+  if (kind === "train") ev = ev.filter((x) => /train|express|railway|railroad/i.test(x.nm)).slice(0, 12);   // Dec 15 2026: only train events ("polar express" listed gingerbread houses)
   // more train experiences to book (Dec 6 2026, Matt: every train on FareHarbor, Christmas or not, in its own section):
   // near the place, or by name for a train search, never a seller already shown above (read at the same time, Dec 14)
   const [ex0, xt0] = await Promise.all([ex0P, xtP]); const xt = xt0 || [];
@@ -432,6 +445,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
       .sort((a, b) => a.d - b.d).filter((x, i) => x.d < 120 || i < 2).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
   }
   const pg = pagesFor(toks);
+  if (pg.length && !pt) { ev = []; tr = []; }
   const hot = !toks.length && near ? await within(trending(env), 400, []) : undefined;
   // Dec 14 2026: where the results are, for the Stay22 hotel row (two decimals is about a kilometer)
   const geo = pt ? { lat: Math.round(pt.lat * 100) / 100, lng: Math.round(pt.lng * 100) / 100, nm: placeOut ? String(placeOut.nm).replace(/^ZIP \d+$/, "") : where !== "you" ? where : "" } : null;
@@ -889,10 +903,10 @@ function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)ret
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
 function render(q,j,near,refilter){busy(0);setTimeout(moreArm,0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;
  if(j&&j.blocked){list.innerHTML='<p class="s-nt" role="status">This search is blocked.</p>';fbar.hidden=true;index();if(ask)ask.innerHTML='';logged[qlabel||q]=1;sentQ=qlabel||q;say('This search is blocked.');return}if(!refilter&&j.when&&F==='all')setF(j.when);if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
- var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl?' near '+esc(pl):'';
- var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&x.u===j.place.u;var row=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+'\u00a0mi':''),'','',top?'s-top':'');
+ var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl&&!(j.place&&j.place.area)?' near '+esc(pl):'';
+ var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&(x.u===j.place.u||!j.place.u);var row=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+'\u00a0mi':''),'','',top?'s-top':'');
  if(x.lv){var cn=String(x.nm).split(',')[0];if(top)row+=lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<b><span class="s-lvd"></span>LIVE</b><span class="s-lvt">Watch live in '+esc(cn)+'</span>'+(x.lvn?'<span class="s-lvn">'+plural(x.lvn,'video','videos')+'</span>':''),' s-lvrow');else row='<div class="s-lw" role="presentation">'+row+lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<span class="s-lvd"></span>LIVE')+'</div>'}
- g+=row;if(top&&j.place.wk&&j.when)g+=opt('weekend',i++,j.place.wk,box('cal'),'This weekend in '+esc(String(j.place.nm).split(',')[0]),'Events, trains and things to book, Saturday and Sunday')});
+ g+=row;if(top&&j.place.wk&&j.when==='wk')g+=opt('weekend',i++,j.place.wk,box('cal'),'This weekend in '+esc(String(j.place.nm).split(',')[0]),'Events, trains and things to book, Saturday and Sunday')});
  var EV=j.ev||[],td=today();fbar.hidden=EV.length<4;
  var EVf=EV.filter(function(x){return F==='all'||(F==='free'&&x.free)||(F==='today'&&x.d<=td&&(x.e||x.d)>=td)||(F==='wk'&&isWk(x))});
  var ev='';EVf.slice(0,5).forEach(function(x){var row=opt('event',i++,x.u,dtile(x.d,x.e,x.one),mark(x.nm,q),[emeta(x),x.city+(x.st&&x.st.length===2?', '+x.st:''),mi(x.mi)].filter(Boolean).join(' \u00b7 '),x.free?'<span class="s-tg s-tg--free">Free</span>':'');
@@ -924,7 +938,7 @@ function render(q,j,near,refilter){busy(0);setTimeout(moreArm,0);var i=0,h='',to
  // decorations guide, in the gift banner's gold, under the hotel card; a decorations search shows it even with no results
  if(dl>0&&j.kind!=='eve'&&((g||ev||tr||ex)||DECOR_RX.test(q)))pd='<div class="s-pr-d" role="presentation">'+opt('decor',i++,DECOR,box('tree'),'Still need to decorate?<span class="s-gx2"> Our picks for your home</span>','Decorations for the tree, front door, mantel and table','','','s-gpo')+'</div>';
  if(pv||ph||pd)h+='<div class="s-prw'+(pv&&pd?' s-pr2':'')+'" role="presentation">'+pv+ph+pd+'</div>';
- (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
+ (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.kind==='train'?['tr','g','ev','xt','ex','ch','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';

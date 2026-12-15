@@ -507,6 +507,11 @@ assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/
   assert.equal(await P("nuernberg de"), "Nuremberg, Germany", "local names of cities abroad");
   assert.equal(await P("oasadena"), "Pasadena, CA", "a typo in the first letter");
   assert.equal(await P("portland me"), "Portland, ME", "me after a place is Maine");
+  // Dec 15 2026, from "results nobody opened"
+  assert.match(await P("museums lebanon mason monroe railroad ohio"), /Lebanon.*OH/, "a state named late in the words wins");
+  { const w = await S("wisconsin"); assert.equal(w.place && w.place.u, "/christmas-events/wisconsin", "a state guide is the top card"); }
+  assert.equal((await S("free events")).when, "free", "free turns on the Free filter");
+  assert.equal(((await S("about")).ev || []).length, 0, "a page search shows no events");
   assert.equal(await P("santa near me"), "", "near me is still near me");
   assert.equal(await P("things to do in boston"), "Boston, MA");
   assert.equal((await S("nurcracker")).kind, "show", "a kind word typed wrong");
