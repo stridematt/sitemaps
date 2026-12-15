@@ -176,8 +176,10 @@ var CSS = ".rgi{position:fixed;inset:0;z-index:2147483200;display:flex;align-ite
  + ".rgh-train{position:absolute;z-index:2;top:9px;left:22px;width:60px;height:56.4px;margin-left:-30px;pointer-events:none;transition:left .6s cubic-bezier(.5,0,.15,1)}.rgh-dots[data-at='1'] .rgh-train{left:50%}.rgh-dots[data-at='2'] .rgh-train{left:calc(100% - 22px)}"
  + ".rgh-next{display:flex;width:100%;min-height:54px}"
  + "@media (prefers-reduced-motion:reduce){.rgh-s.on .rgh-toast{animation:none}.rgh-train{transition:none}}"
+ + ".rgh{overscroll-behavior:contain;touch-action:manipulation}.rgh__bg{touch-action:none}.rgh button{touch-action:manipulation}.rgh-art{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}"
+ + ".rgh-sl.rgh-nudge .rgh-s{animation:rgh-nudge .8s cubic-bezier(.3,0,.3,1)}@keyframes rgh-nudge{0%,100%{transform:none}45%{transform:translateX(-34px)}}"
  + ".rgh__c{box-sizing:border-box}.rgh .rgi__sr{bottom:0;left:0;margin:0}"
- + "@media (max-width:340px){.rgh-art>*{zoom:.84}}"
+ + "@media (max-width:340px){.rgh-art>*{zoom:.84}.rgh-art>.rgh-phone{zoom:.76}}"
  + "@media (max-width:759px){.rgh-sl{margin:0 -18px}.rgh-s{padding:0 18px}}"
  /* short phones (iPhone SE and smaller) and phones on their side: keep every step on one screen, no scrolling */
  + "@media (max-height:600px){.rgh-art{height:138px;padding:10px 12px 32px;background-size:100% 34px}.rgh-art>*{zoom:.88}.rgh__t{font-size:21px;margin-bottom:8px}.rgh-sp{font-size:15px}.rgh-nav{margin-top:2px}.rgh-next{min-height:50px}.rgh-dots{padding-top:46px}.rgh-dots:before{top:49px}.rgh-dots:after{top:52.5px}.rgh-train{top:7px;width:50px;height:47px;margin-left:-25px}}"
@@ -463,7 +465,7 @@ function helpHtml(from) {
     + '<p class="rgi__sr" aria-live="polite" id="rgh-live"></p>'
     + '<template id="rgh-cta">' + cta + "</template>";
 }
-var helpFrom = null, helpCtx = "";
+var helpFrom = null, helpCtx = "", helpPop = null;
 function help(from) {
   addCss(); if ($(".rgh")) return;
   helpFrom = d.activeElement; helpCtx = from || "sheet";
@@ -474,9 +476,21 @@ function help(from) {
   var c = $(".rgh__c", box), sl = $(".rgh-sl", box), dots = [].slice.call(box.querySelectorAll(".rgh-dots button")), next = $(".rgh-next", box), n = dots.length, cur = 0, seenAll = false;
   var ctaText = ($("#rgh-cta", box) || {}).innerHTML || "Got it";
   var shut = function () { helpClose(); };
+  /* Dec 15 2026 (Matt: "improve mobile ux"): tap the picture to move on (its left third goes back), like a story; the
+     phone's back button closes the sheet instead of leaving the page; the first time, the steps nudge sideways once to
+     show they swipe; a short buzz on each step where the phone has one; the page behind cannot scroll or zoom. */
+  sl.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest(".rgh-art") : null; if (!a) return;
+    var r = a.getBoundingClientRect(), back = e.clientX - r.left < r.width * .3;
+    if (back ? cur > 0 : cur < n - 1) { ga("invite_help_tap", { dir: back ? "back" : "next" }); go(cur + (back ? -1 : 1)); }
+  });
+  try { if (KIND !== "exp" && w.history && history.pushState) { history.pushState({ rgh: 1 }, ""); helpPop = function () { helpPop = null; helpClose(); }; w.addEventListener("popstate", helpPop); } } catch (e) {}
+  if (phone() && !reduced() && !get("rgh-seen", 0)) { put("rgh-seen", 1); setTimeout(function () { if ($(".rgh") && cur === 0) { sl.classList.add("rgh-nudge"); setTimeout(function () { sl.classList.remove("rgh-nudge"); }, 900); } }, 900); }
+  var buzzed = false;
   function go(i, instant) { i = Math.max(0, Math.min(n - 1, i)); var x = i * sl.clientWidth; if (sl.scrollTo) sl.scrollTo({ left: x, behavior: instant || reduced() ? "auto" : "smooth" }); else sl.scrollLeft = x; mark(i); }
   function mark(i) {
     if (i === cur && next.getAttribute("data-i") === String(i)) return;
+    if (buzzed) { try { w.navigator.vibrate && w.navigator.vibrate(8); } catch (e) {} } buzzed = true;
     cur = i; next.setAttribute("data-i", String(i)); dots[0].parentNode.setAttribute("data-at", String(i));
     dots.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     var last = i === n - 1; next.textContent = last ? ctaText : "Next"; next.classList.toggle("rgh-go", last);
@@ -515,6 +529,8 @@ function reduced() { try { return w.matchMedia("(prefers-reduced-motion:reduce)"
 function helpClose() {
   var b = $(".rgh"); if (!b) return;
   b.remove(); html.classList.remove("rgh-open");
+  /* closed with the X, a swipe or the button: take our entry back out of the phone's history */
+  if (helpPop) { w.removeEventListener("popstate", helpPop); helpPop = null; try { if (history.state && history.state.rgh) history.back(); } catch (e) {} }
   try { if (helpFrom && helpFrom.focus && d.contains(helpFrom)) helpFrom.focus(); } catch (e) {}
 }
 /* the share sheet from the bar: add "How this works" under its heading whenever it is built */

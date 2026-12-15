@@ -135,3 +135,9 @@ his Santa hat at the window of the red engine. `rallyEngineSvg()` in `worker/src
 `TR_NIGHT_SCENE` (`trains-night.js`), drops its smoke, lamp beam and glow, and puts it into the script in place of the
 simple engine, which stays as the fallback if the scene changes shape. The script is about 84 KB (28 KB of it the
 drawing); it loads after the page, or on a tap.
+
+**Phone UX** (Dec 15 2026, Matt: "improve mobile ux"): tap the picture to go on (its left third goes back), like a
+story; the phone's back button closes the walkthrough instead of leaving the page (`history.pushState`, not on
+/experiences, whose own page listens for history changes); the first time on a phone the steps nudge sideways once to
+show they swipe (`rgh-seen` in localStorage); a short buzz on each step where the phone has one; the page behind cannot
+scroll or zoom on a double tap. GA4: `invite_help_tap` (dir).
