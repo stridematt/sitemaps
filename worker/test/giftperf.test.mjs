@@ -1,7 +1,7 @@
 // Phone speed of the gift hub (src/giftperf.js): hero photo priority, off-screen bands, the cookie language read once.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout, guideSeo, guideFacts, guideSeoText, guidePhase } from "../src/giftperf.js";
+import { giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout, guideSeo, guideFacts, guideSeoText, guidePhase, DECOR_RE, decorPage } from "../src/giftperf.js";
 
 const IMG = '<img src="https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg" srcset="https://www.rallytakesthetrain.com/img/events/gift-hub-family-560.jpg 560w, https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg 960w" sizes="(max-width:820px) 92vw, 400px" width="960" height="1265" fetchpriority="high" decoding="async" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree">';
 const COOKIE = "<script id=\"rtt-cookie-l10n\">function lang(){ return 'en'; }\nfunction run(){\n  var L=lang(); if(!L) return; var tr=T[L];\n}</script>";
@@ -79,7 +79,7 @@ for (const [cat, n] of [["gifts", 1], ["train-gifts", 3], ["books", 2], ["stem-t
 assert.ok(giftPerf(G(8), "/gift-guides/best-christmas-gifts-for-8-year-olds").includes("Find the perfect gift for an 8 year old"), "an 8");
 assert.ok(giftPerf(G(3), "/gift-guides/best-christmas-stem-toys-for-3-year-olds").includes("Find the perfect STEM toy for a 3 year old"), "category word");
 for (const p of ["/gift-guides/best-christmas-decorations", "/gift-guides/best-christmas-gifts-for-11-year-olds", "/gift-guides/best-christmas-gifts-for-0-year-olds"]) {
-  assert.ok(!giftPerf(G(5), p).includes("rtt-guide-layout"), "not a kids age guide: " + p);
+  assert.ok(!giftPerf(G(5), p).includes('id="rgs-top"'), "no finder slot off the kids age guides: " + p);
 }
 assert.ok(!giftPerf("<html><head></head><body><p>x</p></body></html>", "/gift-guides/best-christmas-gifts-for-5-year-olds").includes("rtt-guide-layout"), "no guide body, no change");
 console.log("ok guide layout");
@@ -115,6 +115,61 @@ assert.equal(guideSeo("<html><head><title>x</title></head><body></body></html>",
 const und = SEOP(3).replace(/<b>[^<]*<\/b> · Best/g, "<b>Under $25</b> · Best");
 assert.ok(guideSeo(und, "/gift-guides/best-christmas-stocking-stuffers-for-10-year-olds", PT(12, 14)).includes("stocking stuffers for 10 year olds, all under $25, picked by"), "all under $25");
 console.log("ok guide seo");
+
+// Decoration guides: layout without the finder, the Black Friday copy out of page and FAQ schema alike, dated titles
+const FAQLD = { "@context": "https://schema.org", "@graph": [{ "@type": "FAQPage", mainEntity: [
+  { "@type": "Question", name: "How big should a front door wreath be?", acceptedAnswer: { "@type": "Answer", text: "About two thirds of the door width." } },
+  { "@type": "Question", name: "Do wreaths and the front door go on sale for Black Friday and Cyber Monday?", acceptedAnswer: { "@type": "Answer", text: "Yes." } }] }] };
+const DEC = `<!doctype html><html><head><title>Best Christmas Wreaths 2026: 9 Top-Rated Picks</title><meta name="description" content="Black Friday wreath deals"><meta property="og:title" content="x"><meta property="og:description" content="Black Friday"><script type="application/ld+json">${JSON.stringify(FAQLD)}</script></head><body>`
+  + `<h1 class="entry-title">The Best Christmas Wreaths for 2026</h1><div class="gg2 rtt-gg" id="rtt-gg-1"><div class="gg2-wrap"><div class="gg2-main">`
+  + `<p class="gg2-note dx-qa"><b>Quick answer:</b> Of the 9 Christmas wreaths we compared, our top pick is the National Tree Company 24 Inch Wreath at $36.86. On a budget, choose the Sattiyrch Hanger at $5.24. 5 of the 9 are on sale for Black Friday and Cyber Monday, led by the National Tree Company wreath at 39% off. Prices checked 8:45 a.m. PT on November 28, 2026.</p>`
+  + `<div class="gg2-intro"><p>The front door.</p><p class="dx-chk">Prices last checked 8:45 a.m. PT, November 28, 2026. They change.</p></div><aside class="gg2-kelsey" aria-label="A note from Kelsey">K</aside>`
+  + `<ul><li><a href="#gg-list">The 6 best</a></li><li><a href="#gg-cyber">Black Friday and Cyber Monday deals</a></li></ul>`
+  + `<section class="gg2-quick"><a href="#p1"><span class="gg2-q__l">Top pick</span><span class="gg2-q__n">National Tree Company 24 Inch Wreath</span></a></section>`
+  + `<ol class="gg2-list"><li class="gg2-item" id="p1">a</li><li class="gg2-item" id="p2">b</li></ol>`
+  + `<h2 id="gg-cyber">Black Friday and Cyber Monday wreaths and the front door deals</h2><p>5 of the 9 are on sale right now. Cyber Monday is Monday, November 30, 2026.</p><div class="gg2-shop"><a href="https://www.amazon.com/dp/B07K4FC32F?tag=rallytakesthe-20" data-asin="B07K4FC32F"><b>Tree</b><span>$89.99</span></a></div><p>For every decoration on sale, see our <a href="/gift-guides/best-cyber-week-christmas-decoration-deals">Black Friday and Cyber Monday decoration deals</a>.</p>`
+  + `<h2 id="gg-tips">What to look for</h2><p>Size.</p>`
+  + `<details><summary>How big should a front door wreath be?</summary><p>About two thirds of the door width.</p></details><details><summary>Do wreaths and the front door go on sale for Black Friday and Cyber Monday?</summary><p>Yes.</p></details>`
+  + `<p class="dx-links"><a href="/best-christmas-gifts-for-kids">Christmas gifts for kids</a> &middot; <a href="/gift-guides/best-black-friday-gifts-for-kids">Black Friday and Cyber Monday toy deals</a></p>`
+  + `</div></div></div></body></html>`;
+const dp = "/gift-guides/best-christmas-wreaths";
+assert.ok(DECOR_RE.test(dp) && DECOR_RE.test("/gift-guides/christmas-decorations-outdoor"), "decoration paths");
+for (const no of ["/gift-guides/best-cyber-week-christmas-decoration-deals", "/gift-guides/best-black-friday-gifts-for-kids", "/gift-guides/best-christmas-gifts-for-6-year-olds"]) assert.ok(!DECOR_RE.test(no), no);
+const dec = decorPage(DEC, dp, PT(12, 14));
+const vis = dec.slice(dec.indexOf("<body>"));
+assert.ok(!/Black Friday|Cyber Monday|Cyber Week|November 28|\$36\.86|\$5\.24/.test(vis.replace(/<script[\s\S]*?<\/script>/g, "")), "no Black Friday, old date or typed price left in the page");
+assert.ok(dec.includes("Of the 9 Christmas wreaths we compared, our top pick is the National Tree Company 24 Inch Wreath. On a budget, choose the Sattiyrch Hanger.</p>"), "quick answer keeps its picks");
+assert.ok(dec.includes('<h2 id="gg-cyber">On sale on Amazon today: wreaths and the front door</h2>') && dec.includes('<a href="#gg-cyber">On sale today</a>'), "deals section and its link");
+assert.ok(dec.includes('data-asin="B07K4FC32F"'), "the sale products stay");
+assert.ok(dec.includes('<a href="/best-christmas-gifts-for-kids">Christmas gifts for kids</a></p>'), "other links stay, the dead one and its separator go");
+const ldOut = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(dec)[1]);
+const qs = ldOut["@graph"][0].mainEntity.map((q) => q.name), summaries = [...dec.matchAll(/<summary>([^<]*)<\/summary>/g)].map((m) => m[1]);
+assert.deepEqual(qs, summaries, "FAQ schema matches the page, question for question");
+assert.ok(dec.includes("<title>Best Christmas Wreaths 2026: 9 Picks to Get Before Christmas</title>"), dec.slice(0, 300));
+assert.ok(dec.includes('<meta name="description" content="Get it before Christmas: 9 Christmas wreaths, picked by a mom and children') && !/content="[^"]*Black Friday/.test(dec), "description");
+assert.ok(dec.includes("rtt-guide-layout") && !dec.includes('id="rgs-top"') && dec.includes('class="gg2-rm-c"'), "layout and read more, no finder");
+assert.ok(decorPage(DEC, dp, PT(12, 23)).includes("<title>Last-Minute Christmas Wreaths: 9 Picks (2026)</title>"), "last minute");
+const after = decorPage(DEC, dp, PT(12, 27));
+assert.ok(after.includes("<title>Best Christmas Wreaths 2026: 9 Top-Rated Picks</title>") && after.includes('<meta name="description" content="9 Christmas wreaths, picked by'), "after Christmas: own title, no urgency, no Black Friday");
+assert.equal(decorPage(dec, dp, PT(12, 14)), dec, "idempotent");
+assert.equal(decorPage("<html><head></head><body><p>x</p></body></html>", dp, PT(12, 14)), "<html><head></head><body><p>x</p></body></html>", "not a guide page");
+// the room hubs: their deals section is #cyber-monday and the intro and quick answer name Black Friday too
+const HUB = DEC.replace("Of the 9 Christmas wreaths we compared, our top pick is the National Tree Company 24 Inch Wreath at $36.86.", "This guide covers 6 kinds of decoration and 51 picks. Our first choices are the Dunhill Fir ($138.62), the PREXTEX Lights ($12.74).")
+  .replace("<p>The front door.</p>", "<p>The front door.</p><p>24 of the picks in this guide are on sale for Black Friday and Cyber Monday. Cyber Monday is Monday, November 30, 2026. The full list is on our <a href=\"/gift-guides/best-cyber-week-christmas-decoration-deals\">decoration deals</a> page.</p>")
+  .replace('id="gg-cyber">Black Friday and Cyber Monday wreaths and the front door deals', 'id="cyber-monday">Black Friday and Cyber Monday deals for the tree').replace('href="#gg-cyber"', 'href="#cyber-monday"')
+  .replace('"@type": "FAQPage"', '"@type": "FAQPage", "about": [{ "@type": "Thing", "name": "Christmas decorations" }, { "@type": "Thing", "name": "Black Friday" }]');
+const hub = decorPage(HUB.replace(/"@type":"FAQPage"/, '"@type":"FAQPage","about":[{"@type":"Thing","name":"Christmas decorations"},{"@type":"Thing","name":"Black Friday"}]'), "/gift-guides/christmas-decorations-for-the-tree", PT(12, 14));
+assert.ok(!/Black Friday|Cyber|November|\$138|\$12\.74/.test(hub.replace(/<head>[\s\S]*?<\/head>/, "")), "hub page clean");
+assert.ok(!/Black Friday/.test(hub) && hub.includes('"name":"Christmas decorations"'), "schema about cleaned, rest kept");
+assert.ok(hub.includes('id="cyber-monday">On sale on Amazon today for the tree</h2>') && hub.includes('<a href="#cyber-monday">On sale today</a>'), "hub deals heading");
+assert.ok(hub.includes("Our first choices are the Dunhill Fir, the PREXTEX Lights.") && hub.includes("<p>The front door.</p>"), "hub quick answer and intro");
+const FQ = decorPage(DEC.replace("<p>About two thirds of the door width.</p>", "<p>Most cost $20 to $60 on Amazon and last checked prices at 8:45 a.m. PT on November 28, 2026. About two thirds of the door width. Prices were checked at 8:45 a.m. PT on November 28, 2026.</p>").replace('"About two thirds of the door width."', '"About two thirds of the door width. Prices were checked at 8:45 a.m. PT on November 28, 2026."'), dp, PT(12, 14));
+assert.ok(FQ.includes("<p>Most cost $20 to $60 on Amazon. About two thirds of the door width.</p>") && !/November 28/.test(FQ), "old check times out of FAQ answers and schema");
+const longT = DEC.replace("<title>Best Christmas Wreaths 2026: 9 Top-Rated Picks</title>", "<title>Best Christmas Pillows and Blankets for 2026: 14 Top-Rated Picks</title>").replace("The Best Christmas Wreaths for 2026", "The Best Christmas Pillows and Blankets for 2026");
+const once = decorPage(longT, dp, PT(12, 14));
+assert.ok(/content="Get it before Christmas: 14 /.test(once), "count from the page title");
+assert.equal(decorPage(once, dp, PT(12, 14)), once, "idempotent when the title has no count left");
+console.log("ok decoration guides");
 
 // wired into discover() after siteDiet
 const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");

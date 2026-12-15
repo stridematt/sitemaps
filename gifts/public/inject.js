@@ -12,7 +12,11 @@
     var clean=function(){[].forEach.call(document.querySelectorAll('.rtt-bf-banner'),function(n){n.remove()})};
     clean();document.addEventListener('DOMContentLoaded',clean);window.addEventListener('load',clean);
   }
-  if(!isHub&&!isAge)return;
+  /* Decoration guides (Dec 14 2026): every other /gift-guides/ page built on the guide cards (.gg2-list): live photos,
+     prices, "Get it before Christmas", "+ Add to list", the gift list, and today's prices on the shop rows. No finder,
+     which is for kids' ages. Black Friday and Cyber pages stay as they are. */
+  var isDecor=isGG&&!isAge&&!isBFPage;
+  if(!isHub&&!isAge&&!isDecor)return;
 
   /* The old "Find the perfect gift in 10 seconds" age+category form is replaced by this tool.
      Hide it at once, remove it when the page is ready, and keep #finder pointing at the new tool. */
@@ -107,7 +111,8 @@
      guide_category) so reports can split hub and guides. If gtag has not loaded yet the event waits in dataLayer,
      which gtag reads when it starts, so early taps are not lost. */
   function ga(n,p){try{p=p||{};if(FROM)p.entry=FROM;
-    p.page_type=isAge?'age_guide':'hub';p.guide_type=isAge?'gift_guide':'gift_hub';
+    p.page_type=isAge?'age_guide':isDecor?'decor_guide':'hub';p.guide_type=isAge||isDecor?'gift_guide':'gift_hub';
+    if(isDecor)p.guide_category=path.replace(/^\/gift-guides\//,'');
     if(isAge){p.page_age=String(AGE);p.guide_category=am[1].replace(/-for$/,'')}
     if(window.gtag)gtag('event',n,p);else{window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments)})('event',n,p)}}catch(e){}}
   function az(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag='+TAG}
@@ -153,6 +158,7 @@
         var x=LIVE[n.getAttribute('data-la')];if(!x||n.getAttribute('data-lv'))return;
         if(n.classList.contains('lv-img')){var src=n.classList.contains('lv-sm')?(x.thumb||x.image):(x.image||x.thumb);if(!src)return;
           n.innerHTML='<img loading="lazy" decoding="async" alt="'+esc(n.getAttribute('data-alt')||'')+'" src="'+esc(src)+'">';n.classList.add('on')}
+        else if(n.classList.contains('lv-shp')){if(x.livePrice){n.innerHTML=esc(x.livePrice)+(x.savePct?' · <b>'+x.savePct+'% off</b>':'')}else{n.textContent=x.inStock===false?'Check availability on Amazon':'See price on Amazon'}n.classList.add('on')}
         else if(n.classList.contains('lv-qp')){if(!x.livePrice)return;n.textContent=x.livePrice+(x.savePct?' · Save '+x.savePct+'%':'');n.classList.add('on')}
         else if(n.classList.contains('lv-pr')){var h=priceHtml(x,'');if(!h)return;n.innerHTML=h;n.classList.add('on');
           var cli=n.closest('li.gg2-item');if(cli&&x.livePrice&&typeof x.amount==='number'){cli.setAttribute('data-price',x.amount.toFixed(2));if(x.savePct)cli.setAttribute('data-discount',String(x.savePct))}
@@ -213,6 +219,8 @@
     +'@media (max-width:600px){#rgs-stk,#rgs-stk.on{left:8px;right:8px;width:auto;transform:translateY(-14px)}#rgs-stk.on{transform:none}#rgs-stk{margin-top:6px;padding:6px;gap:6px;border-radius:16px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#rgs-stk button{min-height:48px;padding:6px 10px;gap:8px}#rgs-stk small{display:none}#rgs-stk b{font-size:.9rem}#rgs-stk .ar{display:none}#rgs-stk svg{width:20px;height:20px}}'
     +'@media (max-width:360px){#rgs-stk .sm b::after{content:""}#rgs-stk b{font-size:.84rem}}'
     +'@media (prefers-reduced-motion:reduce){#rgs-stk{transition:none}}'
+    +'.gg2-shop.rgs-sh a{display:grid!important;grid-template-columns:46px minmax(0,1fr);column-gap:10px;align-items:center}.gg2-shop.rgs-sh a>.lv-shi{grid-row:1/3;grid-column:1}.gg2-shop.rgs-sh a>b,.gg2-shop.rgs-sh a>.lv-shp{grid-column:2}.gg2-shop.rgs-sh a>.lv-shi:not(.on){display:block;visibility:hidden;width:46px;height:46px}.gg2-shop.rgs-sh .lv-shp:not(.on){visibility:hidden}.gg2-shop .lv-shp.on b{color:#b3261e}'
+    +'.gg2-shop .lv-img.lv-shi.on{flex:none;width:46px;height:46px;border-radius:10px;overflow:hidden;border:1px solid #f0e6dc;background:#fff;order:-1}.gg2-shop .lv-img.lv-shi img{padding:3px;box-sizing:border-box}'
     +'.rgs-again{margin:18px 0 26px}.rgs-again a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid #ecd2cb;background:#fff7f4;color:#b8443a;font-weight:800;text-decoration:none;text-align:center}'
     +'#rgs.top h2{margin:0 0 6px!important;padding:0!important;font-size:clamp(1.4rem,3.2vw,2rem)!important;line-height:1.15!important}#rgs.top .tey,#rgs.top .sub{margin-top:0!important}#rgs.top form.row .go{width:auto!important}#rgs.top form.row input{width:auto!important}#rgs.top .in:not(:has(.res > *)) .beyond{display:none}'
     +'#rgs.top .chips,#rgs.top .chiplab{display:none!important}#rgs.top .sum:empty{display:none}#rgs.compact.top{box-sizing:border-box;width:100%}#rgs.top .wg.bud{grid-template-columns:repeat(3,1fr)}#rgs.top .wb{min-height:50px;font-size:1rem}'
@@ -1102,7 +1110,27 @@
       if(e.target.closest('.sl')){ga('gift_sticky_click',{side:'list',list_count:LIST.length});var bar=document.getElementById('rgs-bar');if(bar)bar.click()}
     });
   }
+  /* Shop rows under each decoration card: a thumbnail and today's Amazon price and saving replace the price typed when
+     the page was written. The typed price stays hidden once this runs, so it never flashes; with no live price the
+     tile says "See price on Amazon". */
+  function enhanceShops(){
+    [].forEach.call(document.querySelectorAll('.gg2-shop'),function(sh){
+      if(sh.classList.contains('rgs-sh'))return;sh.classList.add('rgs-sh');
+      [].forEach.call(sh.querySelectorAll('a[data-asin]'),function(a){
+        var asin=a.getAttribute('data-asin');if(!/^[A-Z0-9]{10}$/.test(asin))return;
+        var im=document.createElement('span');im.className='lv-img lv-sm lv-shi';im.setAttribute('data-la',asin);a.insertBefore(im,a.firstChild);
+        var sp=a.querySelector(':scope>span:not(.lv-img)');if(sp){sp.classList.add('lv-shp');sp.setAttribute('data-la',asin)}
+        a.setAttribute('aria-label','Buy '+((a.querySelector('b')||{}).textContent||'this')+' on Amazon');
+      });
+    });
+    var miss=function(){[].forEach.call(document.querySelectorAll('.gg2-shop .lv-shp:not(.on)'),function(n){if(n.getAttribute('data-la') in LIVE){n.textContent='See price on Amazon';n.classList.add('on')}})};
+    paintLive(document.querySelector('.gg2-main')||document);setTimeout(miss,4000);setTimeout(miss,9000);
+  }
   function mount(){
+    if(isDecor){
+      var dl=document.querySelector('.gg2-list');if(!dl)return false;if(dl.getAttribute('data-rgc'))return true;
+      css();liveCss();initList();enhanceCards();enhanceShops();paintLive(document.querySelector('.gg2-quick')||document.createElement('div'));return true;
+    }
     if(document.getElementById('rgs'))return true;
     var anchor,mode;
     if(isHub){

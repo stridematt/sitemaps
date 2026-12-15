@@ -421,6 +421,16 @@ Not touched, on purpose:
   `rtt-ad--book`, ribbon "Black Friday"), and a commented-out Kindle popup. The sitemap and llms files in this repo
   were not changed.
 
+## Decoration guides (Dec 14 2026)
+
+The 26 decoration guides under /gift-guides/ (wreaths, trees, lights, the room hubs like christmas-decorations-for-the-tree) are gg2 pages with Amazon products but no age, so they get a shopping layer without the Gift Matcher.
+
+- Edge (worker/src/giftperf.js, `DECOR_RE`, `decorPage`): the guide layout without the finder slot (`guideLayout(..., { noSlot: true })`), then `decorClean`, then `decorSeo`. The Black Friday and Cyber Week deals pages are not matched.
+- `decorClean` takes the Nov 28 Black Friday copy out: sale and "prices checked" sentences and typed prices in the quick answer, the dx-chk note (now says prices are Amazon's, hourly), the deals section (#gg-cyber or #cyber-monday) retitled "On sale on Amazon today", its nav link "On sale today", Black Friday sentences in any other paragraph, the Black Friday FAQ from the page and FAQPage schema alike, "about" Things in schema, and links to the dead Black Friday and Cyber pages. Products stay.
+- `decorSeo`: keyword from the h1, the count from the page's own title, top pick from the quick picks. Through Dec 21 "Best Christmas Wreaths 2026: 9 Picks to Get Before Christmas"; Dec 22 to 24 "Last-Minute ..."; after that the page's own title and a description with no urgency.
+- Widget (gifts/public/inject.js): `isDecor` mounts list, card upgrades (photo, live price, stars, Get it before Christmas, + Add to list), quick-pick prices and `enhanceShops` (thumbnail and live price on each `.gg2-shop` tile, "See price on Amazon" when there is none). GA page_type is `decor_guide`, guide_category the slug.
+- Live prices: the 166 decoration ASINs are in `gift_watch` (gifts/sql/watch-decor.sql), which the hourly refresh reads next to gift_items.
+
 ## Changing or testing it
 
 - **New curated gift:** add it to `gift_items` with tags and a row in `gift_fts` (see `seed.sql` in the gift hub folder on the owner's computer, not in this repo,

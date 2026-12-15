@@ -177,7 +177,11 @@ async function enrich(env, ctx, items) {
 export async function refreshAll(env, fetchImpl) {
   if (!env.CREATORS_CLIENT_ID) return { refreshed: 0, skipped: "no credentials" };
   const { results } = await env.DB.prepare("SELECT asin FROM gift_items WHERE active = 1 ORDER BY curated DESC, asin").all();
-  const asins = (results || []).map((r) => r.asin).filter((a) => ASIN_RE.test(a));
+  // Dec 14 2026: products on the decoration guides (gift_watch, gifts/sql/watch-decor.sql). Not kids' gifts, so not in
+  // gift_items or the gift search; only kept warm. Missing table (before the SQL is loaded): kids' gifts only.
+  let watch = [];
+  try { watch = ((await env.DB.prepare("SELECT asin FROM gift_watch").all()).results || []).map((r) => r.asin); } catch { watch = []; }
+  const asins = [...new Set([...(results || []).map((r) => r.asin), ...watch])].filter((a) => ASIN_RE.test(a));
   let done = 0, failed = 0;
   for (let i = 0; i < asins.length; i += 10) {
     const part = asins.slice(i, i + 10);
