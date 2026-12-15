@@ -324,7 +324,7 @@
     for (const k of ['id', 'workflowState', 'fullUrl', 'addedOn', 'updatedOn', 'publishOn', 'pushedServices', 'pendingPushedServices', 'shareStates', 'commentCount', 'unsaved', 'assetUrl']) delete post[k];
     b.html = html; if (b.wysiwyg) b.wysiwyg.source = html;
     post.title = pg.title; post.urlId = spec.slug;
-    post.seoData = { seoTitle: pg.seoTitle, seoDescription: spec.seoDesc, seoHidden: false };
+    post.seoData = { seoTitle: pg.seoTitle, seoDescription: spec.seoDesc, seoHidden: false, seoImageId: (post.seoData || {}).seoImageId };   // the shared decorations share image
     post.excerpt = { html: '<p>' + esc(spec.seoDesc) + '</p>' };
     if (!post.authorId) { const acct = window.Static && Static.SQUARESPACE_CONTEXT && Static.SQUARESPACE_CONTEXT.authenticatedAccount; if (acct && acct.id) post.authorId = acct.id; }
     post.workflowState = 1; post.publishOn = Date.now() - 60000;
