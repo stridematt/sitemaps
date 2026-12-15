@@ -1536,7 +1536,8 @@
 ],
 "2026-12-20": [
 "17:00",
-"18:30"
+"18:30",
+"20:00"
 ],
 "2026-12-21": [
 "17:00",
@@ -1589,8 +1590,29 @@
 "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-09",
-"departures": 31
+"checked": "2026-12-14",
+"departures": 32,
+"sold_times": {
+"2026-12-15": [
+"17:00"
+],
+"2026-12-16": [
+"17:00"
+],
+"2026-12-17": [
+"17:00"
+],
+"2026-12-19": [
+"17:00"
+],
+"2026-12-22": [
+"18:30"
+],
+"2026-12-23": [
+"17:00",
+"18:30"
+]
+}
 },
 "ca-irvine": {
 "sched": {
@@ -18682,10 +18704,18 @@
 "source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-13",
+"checked": "2026-12-14",
 "departures": 101,
 "sold_times": {
+"2026-12-14": [
+"17:00",
+"18:00",
+"19:00"
+],
 "2026-12-19": [
+"17:00"
+],
+"2026-12-20": [
 "17:00"
 ]
 }

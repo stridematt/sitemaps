@@ -2221,8 +2221,8 @@
    "end": "2027-01-03",
    "dated": true,
    "tz": "-07:00",
-   "length": "A little over an hour on the train, about 90 minutes in all",
-   "minutes": 150,
+   "length": "About an hour on the train; Grand Canyon Railway's booking page lists 2 hours for the whole visit",
+   "minutes": 120,
    "included": "Hot chocolate and chocolate chip cookies while the story is read, and Santa and his reindeer at the North Pole; Mrs. Claus story time and photos with Santa at the depot",
    "price": "Adults 16 and up $84.99; children 2 to 15 $69.99; taxes and booking fees are added at checkout",
    "price_low": 69.99,
@@ -2609,14 +2609,14 @@
     "share_pitch": "An evening Polar Express ride from the Williams depot with hot chocolate, a cookie, the story read aloud and Santa at the North Pole, about an hour on the train.",
     "lightframe": true,
     "seo": {
-     "why": "Dec 9 2026 (batch 8, museum agent H), Search Console 90 days, each query's CTR against the line for its position (museum playbook 3a): 'polar express arizona 2026' 88 impressions at 9.0, 0% (line 3%); 'polar express tickets' 65 at 7.2, 1.5% (line 5%); 'expreso polar arizona tickets 2026' 51 at 6.5, 0%; 'polar express train' 47 at 6.6, 0%; 'williams polar express train' 46 at 10.9, 0%; 'polar express phoenix' 40 at 9.8, 2.5%; 'williams polar express' 36 at 8.4, 0%; 'polar express train ride' 33 at 8.5, 3%; 'polar express williams az tickets' 31 at 11.4, 0%; all under their lines. Last 28 days: 18 clicks from 2,073 impressions (0.9%, position 9.8). The title now leads with the biggest search, Polar Express Arizona and the year, then Tickets and Williams. Earlier (Dec 7): 'polar express train ride' led (33 impressions, 1 click, position 8.5), then 'polar express phoenix' (20) and 'polar express ticket prices' (6); Phoenix is left out because the train runs from Williams.",
+     "why": "Dec 9 2026 (batch 8, museum agent H), Search Console 90 days, each query's CTR against the line for its position (museum playbook 3a): 'polar express arizona 2026' 88 impressions at 9.0, 0% (line 3%); 'polar express tickets' 65 at 7.2, 1.5% (line 5%); 'expreso polar arizona tickets 2026' 51 at 6.5, 0%; 'polar express train' 47 at 6.6, 0%; 'williams polar express train' 46 at 10.9, 0%; 'polar express phoenix' 40 at 9.8, 2.5%; 'williams polar express' 36 at 8.4, 0%; 'polar express train ride' 33 at 8.5, 3%; 'polar express williams az tickets' 31 at 11.4, 0%; all under their lines. Last 28 days: 18 clicks from 2,073 impressions (0.9%, position 9.8). The title now leads with the biggest search, Polar Express Arizona and the year, then Tickets and Williams. Earlier (Dec 7): 'polar express train ride' led (33 impressions, 1 click, position 8.5), then 'polar express phoenix' (20) and 'polar express ticket prices' (6); Phoenix is left out because the train runs from Williams. Dec 14 2026 (Matt): the description lead now names Polar Express Arizona and Grand Canyon Railway, the two searches the old lead left out.",
      "titles": [
       "Polar Express Arizona {year} Tickets: Williams, {from}",
       "Polar Express Arizona {year}: Williams Train Ride Tickets",
       "Williams Polar Express Train Ride {year}: {from}",
       "Polar Express Train Ride {year}: Williams, Arizona"
      ],
-     "lead": "An hour-long night train ride from the Williams depot to the North Pole and back."
+     "lead": "Polar Express Arizona: Grand Canyon Railway's 1-hour night train from Williams to the North Pole."
     }
    },
    "notes": [
@@ -5806,7 +5806,7 @@
    "price_low": 38.11,
    "price_high": 74.15,
    "free": false,
-   "tickets": "On sale: on December 9, 2026 seats were left from December 12 to 23 in both classes, including a new 8:00 pm train on December 23",
+   "tickets": "On sale: on December 14, 2026 seats were left on December 15 to 23 in canopy or coach cars, but several 5:00 pm trains (December 15, 16, 17, 19 and 23) and the 6:30 pm trains on December 22 and 23 were full; an 8:00 pm train runs December 19, 20 and 23",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 ride free",
@@ -5879,7 +5879,8 @@
     ],
     "2026-12-20": [
      "17:00",
-     "18:30"
+     "18:30",
+     "20:00"
     ],
     "2026-12-21": [
      "17:00",
@@ -5926,11 +5927,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "sched_checked": "2026-12-09",
-   "departures": 31,
-   "status_note": "Roaring Camp's FareHarbor calendar showed open trains on all 12 evenings from December 12 to 23 on December 9, 2026 (15 canopy and 16 coach departures, an 8:00 pm train added on December 23). Fares read from the FareHarbor book pages on December 9, 2026.",
+   "sched_checked": "2026-12-14",
+   "departures": 32,
+   "status_note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "Roaring Camp's Santa Cruz Holiday Lights Train leaves from in front of the Merry Go Round on the Santa Cruz Beach Boardwalk for a 60-minute round trip in vintage cars strung with thousands of lights, rolling through city streets past Santa Cruz homes to the edge of the forest at Highway 9. Santa and his elves are on board, Steve Bennett plays holiday songs to sing along to, and there is hot cider.",
     "sections": [
@@ -6124,7 +6125,28 @@
     "Santa Cruz",
     6,
     0
-   ]
+   ],
+   "sold_times": {
+    "2026-12-15": [
+     "17:00"
+    ],
+    "2026-12-16": [
+     "17:00"
+    ],
+    "2026-12-17": [
+     "17:00"
+    ],
+    "2026-12-19": [
+     "17:00"
+    ],
+    "2026-12-22": [
+     "18:30"
+    ],
+    "2026-12-23": [
+     "17:00",
+     "18:30"
+    ]
+   }
   },
   {
    "about": [
@@ -69611,7 +69633,7 @@
    "price_low": 17.17,
    "price_high": 17.17,
    "free": false,
-   "tickets": "On sale nightly through January 3, 2027; on December 13 only the 5:00 pm train on December 19 was sold out and the 5:00 pm train on December 20 was down to 3 spots (checked December 13, 2026)",
+   "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on December 14 the 5:00 pm entry was full on December 19 and 20 and down to 1 spot on December 16, and every other entry time had space (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 18 months and under free with a paid adult",
@@ -69807,12 +69829,20 @@
     ]
    },
    "sold_times": {
+    "2026-12-14": [
+     "17:00",
+     "18:00",
+     "19:00"
+    ],
     "2026-12-19": [
+     "17:00"
+    ],
+    "2026-12-20": [
      "17:00"
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
-   "sched_checked": "2026-12-13",
+   "sched_checked": "2026-12-14",
    "departures": 101,
    "tiers": [
     [
@@ -69827,9 +69857,9 @@
     ]
    ],
    "sold_dates": [],
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "The Griffith Park and Southern Railroad's Holiday Lights Train Ride is a short evening loop, about 10 minutes, around the railroad's one-mile track in Griffith Park, past festive scenes made of thousands of lights. It runs nightly from November 21, 2026 to January 3, 2027 at 4400 Crystal Springs Drive, and the railroad says general entry starts at $10 before online fees; on the booking page, Monday, December 7 was $17.17 a person with fees. Santa is not part of it.",
     "sections": [
@@ -69985,13 +70015,13 @@
      ]
     },
     "seo": {
-     "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use 'Griffith Park Holiday Lights Train' and 'Los Angeles Christmas Train' with the ride's name, the Springdale pattern.",
+     "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use 'Griffith Park Holiday Lights Train' and 'Los Angeles Christmas Train' with the ride's name, the Springdale pattern. Dec 14 2026 (Matt): Google Ads search terms for this ride, 30 days: 'griffith park train christmas 2026', 'griffith park lights', 'north pole railway griffith park' and 'christmas train los angeles' (99 impressions); the title leads with Griffith Park Christmas Lights Train.",
      "titles": [
+      "Griffith Park Christmas Lights Train {year}: {from}",
       "Griffith Park Holiday Lights Train {year}: {from}",
-      "Griffith Park Holiday Lights Train Ride {year}",
       "Los Angeles Christmas Train {year}: Griffith Park Lights"
      ],
-     "lead": "A 10-minute evening loop on Griffith Park's one-mile track, past thousands of lights."
+     "lead": "Griffith Park's Christmas lights train in LA: a 10-minute night loop past thousands of lights."
     }
    },
    "notes": [
