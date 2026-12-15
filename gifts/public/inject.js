@@ -988,10 +988,11 @@
     if(sd){sd.querySelector('span').textContent=n?n+(n===1?' gift saved':' gifts saved')+'. Add them all to Amazon in one tap.':'Tap Add to list on any gift to build a list you can text to family or add to your Amazon cart.';sd.querySelector('button').innerHTML=n?ic('cart')+' View my list ('+n+')':ic('heart')+' See how it works'}
   }
   function enhanceCards(){
-    var list=document.querySelector('.gg2-list');if(!list||list.getAttribute('data-rgc'))return;
-    list.setAttribute('data-rgc','1');cardsCss();list.classList.add('rgc');
+    /* Every card list on the page (Dec 14 2026: the decoration hubs have one list per section, not one per page). */
+    var lists=[].slice.call(document.querySelectorAll('.gg2-list')),list=lists[0];if(!list||list.getAttribute('data-rgc'))return;
+    lists.forEach(function(l){l.setAttribute('data-rgc','1');l.classList.add('rgc')});cardsCss();
     var k=0;
-    [].forEach.call(list.children,function(li){
+    lists.forEach(function(l){[].forEach.call(l.children,function(li){
       if(!/(^|\s)gg2-item(\s|$)/.test(li.className))return;
       var b=li.querySelector('.gg2-item__b'),btns=b&&b.querySelector('.gg2-btns'),a=btns&&btns.querySelector('a[href*="amazon."]'),h=b&&b.querySelector('h3');
       if(!b||!btns||!a||!h)return;
@@ -1023,7 +1024,7 @@
         var tg=document.createElement('button');tg.type='button';tg.className='rgc-tg';tg.setAttribute('aria-expanded','false');tg.setAttribute('aria-controls',more.id);tg.textContent=why?'Why kids love it':'Read more';tg.setAttribute('data-rgc','tg');tg.setAttribute('data-lbl0',tg.textContent);
         btns.parentNode.insertBefore(tg,btns);btns.parentNode.insertBefore(more,btns);
       }
-    });
+    })});
     /* Quick picks box: today's price and a small photo for every pick that jumps to a gift card. */
     [].forEach.call(document.querySelectorAll('.gg2-quick a[href^="#"]'),function(q){
       if(q.querySelector('[data-la]'))return;
@@ -1032,13 +1033,13 @@
       var im=document.createElement('span');im.className='lv-img lv-sm lv-q';im.setAttribute('data-la',asin);q.insertBefore(im,q.firstChild);
       var p=q.querySelector('.gg2-q__p');if(p){p.classList.add('lv-qp');p.setAttribute('data-la',asin)}
     });
-    paintLive(list);paintLive(document.querySelector('.gg2-quick')||document.createElement('div'));
+    lists.forEach(paintLive);paintLive(document.querySelector('.gg2-quick')||document.createElement('div'));
     var all=cardItems();if(!all.length)return;
     var top=document.createElement('div');top.id='rgc-top';top.className='rgc-top';
     top.innerHTML='<div class="tx"><b>Make a gift list in one tap</b><span>Tap Add to list on the gifts you like. Then add them all to your Amazon cart at once, or text the list to family.</span></div><div class="ac"><button type="button" class="rgc-pri rgc-all" data-rgc="all"></button><button type="button" class="rgc-sec rgc-open" data-rgc="open" hidden></button></div>';
-    list.parentNode.insertBefore(top,list);
+    var at=lists.length>1?(document.getElementById('gg-list')||list.previousElementSibling&&list.previousElementSibling.previousElementSibling||list):list;at.parentNode.insertBefore(top,lists.length>1&&at.id==='gg-list'?at.nextSibling:at);
     var bot=document.createElement('div');bot.id='rgc-bot';bot.className='rgc-bot';bot.innerHTML='<div class="tx"></div><div class="ac"></div>';
-    list.parentNode.insertBefore(bot,list.nextSibling);
+    var last=lists[lists.length-1];last.parentNode.insertBefore(bot,last.nextSibling);
     var toc=document.querySelector('.gg2-side__in .gg2-toc');
     if(toc){var sd=document.createElement('div');sd.id='rgc-side';sd.className='rgc-side';sd.innerHTML='<b>My gift list</b><span></span><button type="button" class="rgc-sec" data-rgc="side"></button>';toc.parentNode.insertBefore(sd,toc.nextSibling)}
     function saveAll(where){
