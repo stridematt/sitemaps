@@ -41988,9 +41988,9 @@
    "price_low": 18,
    "price_high": 890,
    "free": false,
-   "tickets": "On sale: all 18 remaining departures, December 13 to December 23, were open for booking on FareHarbor, including the 5:00 and 7:00 pm trains on Wednesday, December 23 (checked December 13, 2026)",
+   "tickets": "Last 5 days: Wednesday, December 16 and 23 had open seats on both trains (5:00 and 7:00 pm); Friday, December 18 was down to 1 spot at 5:00 and 2 at 7:00; Saturday, December 19 had open seats at 1:00 pm and 1 to 3 spots on later trains; Sunday, December 20 had open seats at 1:00 and 7:00 pm and 1 to 3 spots at 3:00 and 5:00 (checked December 15, 2026)",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://corinthtrain.com/train-rides/the-candy-cane-express/",
@@ -42172,11 +42172,11 @@
    ],
    "fee_note": "FareHarbor adds taxes and fees at checkout: a $40 coach ticket comes to $45.60 (checked December 13, 2026). The 10% trip protection box is ticked by default; untick it if you do not want it.",
    "sched_src": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-   "sched_checked": "2026-12-13",
+   "sched_checked": "2026-12-15",
    "departures": 36,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026. Dec 13 2026: FareHarbor calendar lists a December 23 evening (5:00 and 7:00 pm).",
    "status_source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-15",
    "story": {
     "lede": "The Saratoga Corinth and Hudson Railway's Candy Cane Express is a 60-minute Christmas ride from the Corinth station at 9 Railroad Place, south through the Southern Adirondacks and back, with Santa on board and candy canes, cookies and hot chocolate for the children. The railroad sells seats car by car, and the car you pick changes the price and the feel of the trip more than anything else.",
     "sections": [
@@ -42387,7 +42387,8 @@
       "Corinth Christmas Train {year}: Candy Cane Express"
      ],
      "lead": "A 60-minute Santa train from Corinth through the Southern Adirondacks and back."
-    }
+    },
+    "cp_insight": true
    },
    "notes": [
     [
