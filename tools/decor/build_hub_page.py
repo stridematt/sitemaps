@@ -16,7 +16,8 @@ spec = lambda s: json.load(open(os.path.join(D, 'specs', s + '.json')))
 hubspec = lambda s: json.load(open(os.path.join(D, 'hubs', s + '.json')))
 E = lambda s: html.escape(str(s), quote=True)
 SITE = 'https://www.rallytakesthetrain.com'
-IMG = lambda i: f'https://m.media-amazon.com/images/I/{i}._SL400_.jpg'
+IMG = lambda i: f'https://m.media-amazon.com/images/I/{i}._SL200_.jpg'
+SRC = lambda i, sizes: f'src="https://m.media-amazon.com/images/I/{i}._SL200_.jpg" srcset="https://m.media-amazon.com/images/I/{i}._SL200_.jpg 200w, https://m.media-amazon.com/images/I/{i}._SL400_.jpg 400w" sizes="{sizes}"'
 UPDATED = 'December 14, 2026'
 
 # Amazon image ids from the Creators API cache (gift_api_cache, Dec 14 2026)
@@ -67,7 +68,7 @@ def build():
     o = [f'<style id="rdx-css">{css}</style>', '<div class="rdx" id="rdx">']
 
     # hero
-    mosaic = ''.join(f'<img src="{IMG(IMGS[a])}" alt="{E(first_name)}" width="200" height="200"{" fetchpriority=\"high\"" if k == 0 else " loading=\"lazy\""} decoding="async">'
+    mosaic = ''.join(f'<img {SRC(IMGS[a], "(min-width:900px) 190px, 22vw")} alt="{E(first_name)}" width="200" height="200" decoding="async">'
                      for k, (a, first_name) in enumerate([('B00486GE48', 'Artificial Christmas tree'), ('B00EJ2DAX4', 'Prelit Christmas wreath'),
                                                           ('B00EJ2E1HI', 'Prelit Christmas garland'), ('B0CNCVYMR4', 'Embroidered Christmas stocking')]))
     o.append(f'''<section class="rdx-hero" aria-label="Christmas decorations for every room"><div class="rdx-card"><div class="rdx-copy">
@@ -86,16 +87,17 @@ def build():
 </div></section>''')
 
     # chips
-    o.append('<nav class="rdx-chips" aria-label="On this page"><a class="on" href="#rdx-find">Decoration finder</a><a href="#rooms">By room</a>'
+    o.append('<nav class="rdx-chips" aria-label="On this page"><a class="on" aria-current="true" href="#rdx-find">Decoration finder</a><a href="#rooms">By room</a>'
              '<a href="#top-picks">#1 in every category</a><a href="#guides">All 20 guides</a><a href="#how">How to decorate</a>'
-             '<a href="#faq">Questions</a><a class="rdx-ml" href="#rdx-find" data-rdx="list">My list</a></nav>')
+             '<a href="#faq">Questions</a><a class="rdx-ml" href="#rdx-find" data-rdx="list" role="button">My gift list</a></nav>')
 
     # finder (the widget replaces the inside of .rdx-fbox; the links are the no-script version)
     fb = ''.join(f'<a class="rdx-fl" href="/gift-guides/{r[2]}">{E(r[1])}</a>' for r in ROOMS)
     o.append(f'''<section class="rdx-band rdx-band--cream" id="rdx-find" aria-labelledby="rdx-find-h"><div class="rdx-in"><div class="rdx-head">
 <p class="rdx-k">Rally’s Decoration Finder</p><h2 id="rdx-find-h">Find decorations for your home in 2 taps</h2>
 <p class="rdx-sub">Pick a part of the house and a budget. You get the best rated picks with today’s price, ready to add to your list.</p></div>
-<div class="rdx-fbox" id="rdx-fbox" data-ga-view="decor_finder"><p class="rdx-q">Which part of the house?</p><div class="rdx-opts">{fb}</div></div>
+<div class="rdx-fbox" id="rdx-fbox" data-ga-view="decor_finder"><p class="rdx-q" id="rdx-q1">Which part of the house?</p><div class="rdx-opts" role="group" aria-labelledby="rdx-q1">{fb}</div></div>
+<p class="rdx-sr" id="rdx-live" role="status" aria-live="polite"></p>
 </div></section>''')
 
     # rooms
@@ -103,7 +105,7 @@ def build():
     for rid, name, hub, cats, blurb, img in ROOMS:
         n = sum(len(guides[c]['items']) for c in cats)
         links = ''.join(f'<a href="/gift-guides/{CAT[c][0]}">{E(CAT[c][1])}</a>' for c in cats)
-        cards.append(f'''<li class="rdx-room"><a class="rdx-room__img" href="/gift-guides/{hub}" tabindex="-1" aria-hidden="true"><img src="{IMG(IMGS[img])}" alt="" width="200" height="200" loading="lazy" decoding="async"></a>
+        cards.append(f'''<li class="rdx-room"><a class="rdx-room__img" href="/gift-guides/{hub}" tabindex="-1" aria-hidden="true"><img {SRC(IMGS[img], "(min-width:900px) 130px, 88px")} alt="" width="200" height="200" loading="lazy" decoding="async"></a>
 <div class="rdx-room__b"><h3><a href="/gift-guides/{hub}">{E(name)}</a></h3><p>{E(blurb)}</p><p class="rdx-room__c">{links}</p>
 <a class="rdx-room__go" href="/gift-guides/{hub}">Shop {E(name[0].lower() + name[1:])} · {n} picks <span aria-hidden="true">→</span></a></div></li>''')
     o.append(f'''<section class="rdx-band" id="rooms" aria-labelledby="rooms-h"><div class="rdx-in"><div class="rdx-head"><p class="rdx-k">Room by room</p>
@@ -115,7 +117,7 @@ def build():
     for rid, name, hub, cats, blurb, img in ROOMS:
         for c in cats:
             it = first[c]
-            tiles.append(f'''<li class="rdx-tile" data-asin="{it['asin']}"><a class="rdx-tile__img" href="/go/{it['asin']}?src=hub" rel="sponsored nofollow noopener" target="_blank" tabindex="-1" aria-hidden="true"><img src="{IMG(IMGS[it['asin']])}" alt="" width="200" height="200" loading="lazy" decoding="async"></a>
+            tiles.append(f'''<li class="rdx-tile" data-asin="{it['asin']}"><a class="rdx-tile__img" href="/go/{it['asin']}?src=hub" rel="sponsored nofollow noopener" target="_blank" tabindex="-1" aria-hidden="true"><img {SRC(IMGS[it['asin']], "(min-width:900px) 200px, (min-width:600px) 30vw, 45vw")} alt="" width="200" height="200" loading="lazy" decoding="async"></a>
 <p class="rdx-tile__k"><a href="/gift-guides/{CAT[c][0]}">{E(CAT[c][1])}</a></p><h3 data-t="{E(it['name'])}">{E(it.get('short', it['name']))}</h3><span class="rdx-tile__p lv-shp" data-la="{it['asin']}"></span>
 <a class="rdx-tile__buy" href="/go/{it['asin']}?src=hub" rel="sponsored nofollow noopener" target="_blank">Get it before Christmas</a></li>''')
     o.append(f'''<section class="rdx-band rdx-band--cream" id="top-picks" aria-labelledby="top-h"><div class="rdx-in"><div class="rdx-head"><p class="rdx-k">Start here</p>
@@ -125,7 +127,7 @@ def build():
     # all guides
     cols = []
     for rid, name, hub, cats, blurb, img in ROOMS:
-        lis = ''.join(f'<li><a href="/gift-guides/{CAT[c][0]}">{E(CAT[c][1])}</a><span>{len(guides[c]["items"])} picks</span></li>' for c in cats)
+        lis = ''.join(f'<li><a href="/gift-guides/{CAT[c][0]}">{E(CAT[c][1])}<span class="rdx-sr">, {len(guides[c]["items"])} picks</span></a><span aria-hidden="true">{len(guides[c]["items"])} picks</span></li>' for c in cats)
         cols.append(f'<div class="rdx-gcol"><h3><a href="/gift-guides/{hub}">{E(name)}</a></h3><ul role="list">{lis}</ul></div>')
     o.append(f'''<section class="rdx-band" id="guides" aria-labelledby="guides-h"><div class="rdx-in"><div class="rdx-head"><p class="rdx-k">Every guide</p>
 <h2 id="guides-h">All {len(CAT)} Christmas decoration guides</h2><p class="rdx-sub">Each guide has 12 to 15 picks, a budget table, buying tips and answers to the questions parents ask.</p></div>
