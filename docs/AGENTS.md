@@ -105,6 +105,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Create Your Christmas (planner) | `plan.js`, `plan-core.js` | [create-your-christmas.md](create-your-christmas.md) | `plan`, `planev` |
 | Christmas Live links (videos per city and event) | `livelink.js`; videos from `rally-social` | [browser-notifications.md](browser-notifications.md) | `livelink` |
 | Header, navigation, phone menu, banner | `headnav.js`, `menu.js`, `xhsettle.js` | [phone-menu.md](phone-menu.md) (the phone menu and its Christmas Live card) | `headnav`, `menu` |
+| Header Christmas Eve Countdown pill, "Decorating?" nav item, My Christmas plan in More (Dec 14 2026) | `headnav.js` (`cd`, `decor`, `pn`, `hnInject`) | [header-countdown.md](header-countdown.md) | `countdown`, `headnav`, `plannav` |
 | International (languages, hreflang) | `index.js` (`MD_PAGES_*`), `*-client.js`, `tools/auto_pair.py`, `tools/clusters.json`, `tools/intl/` | [international.md](international.md) | `intl` tests in CI |
 | Counts (home, hub, guides) | `index.js` (healers), `tools/truth/`, `sqsp.js` | the `rally-country-builder` skill, `claude/counts-sync.md` | `counts`, `sqsp` |
 | Sitemaps, llms.txt, IndexNow | `index.js` (`serveSitemap`, `LLMS`), `tools/sitemap/`, `tools/llms/`, `tools/indexnow/` | README.md | `sitemap` |

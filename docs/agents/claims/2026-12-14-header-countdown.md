@@ -3,6 +3,6 @@
 - Branch: header-countdown
 - Started: 2026-12-14 22:10 Pacific
 - Scope: the header on every page
-- Files I will change: worker/src/headnav.js, worker/test/headnav.test.mjs, worker/test/plannav.test.mjs, docs/header-countdown.md
+- Files I will change: worker/src/headnav.js, worker/test/headnav.test.mjs, worker/test/plannav.test.mjs, worker/test/countdown.test.mjs (new), .github/workflows/worker.yml, docs/header-countdown.md (new), docs/AGENTS.md
 - Files I will regenerate: none
-- Status: working
+- Status: PR open (header-countdown)

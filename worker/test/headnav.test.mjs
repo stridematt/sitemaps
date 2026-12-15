@@ -70,7 +70,10 @@ assert.ok(d.documentElement.classList.contains("rtt-hn"));
 // desktop: four main sections in order, then More; Live beside the search
 const list = d.querySelector(".header-display-desktop .header-nav-list");
 // Dec 9 2026 (Matt): "Remove Ads" closes the centre row, before More, and links to the ad-free pass page
-assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Train Rides", "Christmas Events", "Christmas\u00a0Experiences", "Christmas Eve Tracker", "Christmas Gifts For Kids", "Remove Ads"]);
+assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Train Rides", "Christmas Events", "Christmas\u00a0Experiences", "Decorating?", "Christmas Gifts For Kids", "Remove Ads"]);
+// Dec 14 2026 (Matt): the tracker's slot is "Decorating?" to the decorations guide
+assert.equal(list.querySelector('a[href="/gift-guides/best-christmas-decorations"]').textContent, "Decorating?");
+assert.ok(!list.querySelector('a[href="/christmas-eve-tracker"]'), "the tracker is off the row (it is the countdown pill)");
 // Dec 10 2026 (Matt): Christmas Experiences right after Christmas Events, a copy of its item; short label and a copy in More for narrow widths
 { const xr = list.querySelector(":scope > .rtt-hn-xp-row > a");
   assert.equal(xr.getAttribute("href"), "/experiences");
@@ -85,7 +88,8 @@ afA.addEventListener("click", (e) => e.preventDefault()); afA.click();
 assert.ok(calls.includes("nav_remove_ads_click"));
 assert.ok(d.querySelector(".rtt-hn-live a[href*='christmas-live']"), "Christmas Live sits in row 1");
 const more = d.querySelector(".rtt-hn-more > button"), pop = d.querySelector(".rtt-hn-pop");
-assert.deepEqual(txt(pop.querySelectorAll("a")), ["Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+assert.deepEqual(txt(pop.querySelectorAll("a")), ["Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
+assert.ok(pop.querySelector('[data-plan-nav="more"]').classList.contains("rtt-plan-more") && !pop.querySelector(".rtt-plan-nav"), "the plan sits in More as a plain link, not a pill");
 assert.ok(pop.querySelector(".rtt-hn-xp-more"), "the More copy only shows from 800 to 919px");
 assert.equal(more.getAttribute("aria-expanded"), "false"); assert.ok(pop.hidden);
 assert.equal(more.getAttribute("aria-controls"), pop.id);
@@ -100,8 +104,8 @@ d.body.click(); assert.ok(pop.hidden, "a click elsewhere closes it");
 
 // phone menu: main sections first, then More
 const wrap = d.querySelector(".header-menu-nav-wrapper");
-assert.deepEqual([...wrap.children].map((x) => x.classList.contains("rtt-hn-h") ? "#" + x.textContent : x.textContent.trim()),
-  ["Christmas Train Rides", "Christmas Events", "Christmas Experiences", "Christmas Eve Tracker", "Christmas Gifts For Kids", "Start my Christmas plan", "Remove Ads", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+assert.deepEqual([...wrap.children].map((x) => x.classList.contains("rtt-hn-h") ? "#" + x.textContent : x.hasAttribute("data-cd-nav") ? "COUNTDOWN" : x.textContent.trim()),
+  ["Christmas Train Rides", "Christmas Events", "Christmas Experiences", "Decorating?", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Remove Ads", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
 assert.equal(wrap.querySelector('a[href="/experiences"]').textContent.trim(), "Christmas Experiences", "phone menu: below Christmas Events");
 assert.equal(wrap.querySelector(".rtt-hn-af a").getAttribute("href"), "/ad-free");
 
@@ -218,7 +222,7 @@ assert.ok(l2.firstElementChild.querySelector("a[href*='christmas-live']"), "Live
 assert.ok(!dom2.window.document.querySelector(".rtt-hn-live"));
 // ... and Remove Ads is the first link in its More menu, where there is room
 assert.ok(!l2.querySelector(":scope > .rtt-hn-af"));
-assert.deepEqual([...dom2.window.document.querySelectorAll(".rtt-hn-pop a")].map((a) => a.textContent.trim()), ["Remove Ads", "Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+assert.deepEqual([...dom2.window.document.querySelectorAll(".rtt-hn-pop a")].map((a) => a.textContent.trim()), ["Remove Ads", "Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
 // a narrower computer with the search layout: the link moves into More, and back when the window widens
 { let narrow = true, onChange = null;
   const dom3 = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true,
@@ -243,3 +247,7 @@ console.log("headnav ok");
   assert.ok(/it\.setAttribute\("data-hn-xp",where\)/.test(H), "the item the animation targets");
   console.log("ok Christmas Experiences pulses and cycles colors");
 }
+
+// Dec 14 2026: the header countdown ticks while a page is visible (pretendToBeVisual), so the open pages would keep
+// node running; every assertion above has run by now
+setTimeout(() => process.exit(process.exitCode || 0), 50);
