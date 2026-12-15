@@ -261,6 +261,12 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(h.querySelectorAll(".rgh-dots button").length, 3);
   const nx = h.querySelector(".rgh-next");
   assert.equal(nx.textContent, "Next");
+  // tap the picture to move on; its left third goes back
+  const art = h.querySelector(".rgh-art"); art.getBoundingClientRect = () => ({ left: 0, width: 300 });
+  const at = () => h.querySelector(".rgh-dots").getAttribute("data-at");
+  art.dispatchEvent(new W.MouseEvent("click", { bubbles: true, clientX: 200 })); assert.equal(at(), "1", "a tap on the picture goes to the next step");
+  art.dispatchEvent(new W.MouseEvent("click", { bubbles: true, clientX: 40 })); assert.equal(at(), "0", "a tap on its left third goes back");
+  assert.ok(W.history.state && W.history.state.rgh === 1, "the phone's back button has something to close");
   nx.click(); nx.click();
   assert.equal(nx.textContent, "Back to sending", "the last step, opened from the share sheet");
   assert.equal(h.querySelectorAll('.rgh-dots [aria-current="step"]').length, 1);
