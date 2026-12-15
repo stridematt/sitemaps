@@ -44,8 +44,8 @@ async function run(search, act) {
   ok("check pop a11y: steps and result announced, dialog renamed, focus on the button, no age line"); }
 // Dec 15 2026: a ride's own recommended seat or car (cp_rec) shows after the checks; other rides show none
 { assert.ok(!TR.trCheckPop(ride, day).includes(`class="rtt-cp__pick"`), "none by default");
-  const h = TR.trCheckPop({ ...ride, story: { cp_rec: { name: "Private Lounge Adirondack Lodge", why: "a private lounge at the rear of the train for up to 15 guests." } } }, day);
-  assert.ok(h.includes("We recommend the <b>Private Lounge Adirondack Lodge</b> for this train: a private lounge at the rear of the train for up to 15 guests."));
+  const h = TR.trCheckPop({ ...ride, story: { cp_rec: { name: "Private Lounge Adirondack Lodge", why: "It is your own cozy lounge at the back of the train." } } }, day);
+  assert.ok(h.includes("We recommend the <b>Private Lounge Adirondack Lodge</b> for this train. It is your own cozy lounge at the back of the train.") && !/for this train:/.test(h) && h.includes("Santa&rsquo;s pick"));
   assert.ok(h.indexOf("rtt-cp__pick") > h.indexOf("rtt-cp__tiles") && h.indexOf("rtt-cp__pick") < h.indexOf("rtt-cp__go"), "after the checks, before the button");
   ok("check pop: per-ride recommendation after the checks"); }
 // HTMLElement.offsetParent is null in jsdom; the focus trap is not under test here
