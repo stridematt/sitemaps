@@ -161,6 +161,8 @@ const names = (evs) => evs.map((e) => e[0]);
   assert.ok(h.lastIndexOf("rtt-cp__ins\"") > h.indexOf("rtt-cp__tiles") && h.lastIndexOf("rtt-cp__ins\"") < h.indexOf("rtt-cp__go"), "after the checks, before the button");
   const w = h.slice(h.indexOf("data-cp-wait"), h.indexOf("data-cp-done"));
   assert.ok(w.indexOf("rtt-cp__ins") > -1 && w.indexOf("rtt-cp__ins") < w.indexOf("rtt-cp__steps"), "also shown during the checks, above the step list");
+  assert.ok(h.includes("Seats open for now</h2>") && h.includes("This train experience is trending and will sell out. Book now."), "result and urgency lines");
+  assert.ok(TR.trCheckPop(ride, day).includes("Seats are open</h2>"), "other rides keep their result line");
   ok("check pop insight: opt-in per ride, only when seats are short, after the checks"); }
 
 console.log(`popemail: ${n} checks passed`);
