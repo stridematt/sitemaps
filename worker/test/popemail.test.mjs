@@ -192,7 +192,7 @@ const names = (evs) => evs.map((e) => e[0]);
 // seats are short
 { const ins = (r) => TR.trCheckPop(r, day).includes(`class="rtt-cp__ins"`);
   assert.ok(ins(ride), "on by default while seats are short"); assert.ok(!ins({ ...ride, story: { cp_insight: false } }), "a story can turn it off");
-  assert.ok(!ins({ ...ride, story: { cp_insight: true }, fh_open: 9 }), "off while seats are plentiful");
+  assert.ok(ins({ ...ride, fh_open: 9 }) && TR.trCheckPop({ ...ride, fh_open: 9 }, day).includes("Christmas trains are selling fast. Book now to get your spots."), "every ride gets urgency; plenty of seats says selling fast, not sell out");
   const h = TR.trCheckPop({ ...ride, story: { cp_insight: true }, few_left: true }, day);
   const tip = (h.match(/<p class="rtt-cp__inst">([^<]*)<\/p>/) || [])[1] || "", nm = (h.match(/data-name="([^"]*)"/) || [])[1] || "";
   assert.equal(tip, `Seats on the ${nm} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of the ${nm}.`, tip);
@@ -201,7 +201,7 @@ const names = (evs) => evs.map((e) => e[0]);
   const w = h.slice(h.indexOf("data-cp-wait"), h.indexOf("data-cp-done"));
   assert.ok(w.indexOf("rtt-cp__ins") > -1 && w.indexOf("rtt-cp__ins") < w.indexOf("rtt-cp__steps"), "also shown during the checks, above the step list");
   assert.ok(h.includes("Seats open for now</h2>") && h.includes("This train experience is trending and will sell out. Book now."), "result and urgency lines");
-  assert.ok(TR.trCheckPop({ ...ride, fh_open: 9 }, day).includes("Seats are open</h2>"), "plenty of seats keeps the plain result line");
+  assert.ok(TR.trCheckPop({ ...ride, fh_open: 9, story: { cp_insight: false } }, day).includes("Seats are open</h2>"), "a story can turn it off");
   ok("check pop insight: opt-in per ride, only when seats are short, after the checks"); }
 
 console.log(`popemail: ${n} checks passed`);
