@@ -331,12 +331,21 @@ export function decorPage(html, path, now = Date.now()) {
   return decorSeo(decorClean(guideLayout(html, path, { noSlot: true })), now);
 }
 
+/* Dec 14 2026: the widget file is cached 5 minutes and then served stale for up to a day while it revalidates, so a
+   browser that had the old file showed the old widget once more after each upload (Matt saw no photos on the
+   decoration guides). The footer loader's file name gets a 10 minute version, so a new upload reaches everyone
+   within 10 minutes. */
+export function widgetFresh(html, now = Date.now()) {
+  const v = Math.floor(now / 600000).toString(36);
+  return String(html).replace(/ld\('gift-hub-widget\.js(?:\?v=[a-z0-9]+)?'\)/g, `ld('gift-hub-widget.js?v=${v}')`);
+}
+
 export function giftPerf(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   const hub = p === GIFT_HUB_PATH;
   if (!hub && !GIFT_GUIDE_RE.test(p)) return html;
-  let out = cookieLangOnce(String(html));
+  let out = widgetFresh(cookieLangOnce(String(html)));
   if (!hub) return GUIDE_RE.test(p) ? guideSeo(guideLayout(out, p), p) : DECOR_RE.test(p) ? decorPage(out, p) : out;
   out = heroPriority(out);
   if (!out.includes('id="rtt-gift-perf"') && out.includes('class="rhub"')) {

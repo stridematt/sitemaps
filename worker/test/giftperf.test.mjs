@@ -1,7 +1,7 @@
 // Phone speed of the gift hub (src/giftperf.js): hero photo priority, off-screen bands, the cookie language read once.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout, guideSeo, guideFacts, guideSeoText, guidePhase, DECOR_RE, decorPage } from "../src/giftperf.js";
+import { widgetFresh, giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout, guideSeo, guideFacts, guideSeoText, guidePhase, DECOR_RE, decorPage } from "../src/giftperf.js";
 
 const IMG = '<img src="https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg" srcset="https://www.rallytakesthetrain.com/img/events/gift-hub-family-560.jpg 560w, https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg 960w" sizes="(max-width:820px) 92vw, 400px" width="960" height="1265" fetchpriority="high" decoding="async" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree">';
 const COOKIE = "<script id=\"rtt-cookie-l10n\">function lang(){ return 'en'; }\nfunction run(){\n  var L=lang(); if(!L) return; var tr=T[L];\n}</script>";
@@ -176,3 +176,13 @@ const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
 assert.match(src, /import \{ giftPerf \} from "\.\/giftperf\.js";/, "imported");
 assert.match(src, /out = siteDiet\(out, new URL\(req\.url\)\.pathname\); \} catch \(e\) \{\}\n\s+try \{ out = giftPerf\(out, new URL\(req\.url\)\.pathname\); \} catch \(e\) \{\}/, "runs right after siteDiet");
 console.log("ok giftperf wired");
+
+// the footer loader asks for a 10 minute version of the widget, so a new upload is not hidden by the stale cache
+{
+  const L = `<script id="rtt-gift-search">(function(){function ld(f){}if(1){ld('gift-hub-widget.js');return}ld('gift-hub-teaser.js')})();</script>`;
+  const a = widgetFresh(L, 600000 * 37), b = widgetFresh(a, 600000 * 38);
+  assert.ok(a.includes("ld('gift-hub-widget.js?v=11')") && a.includes("ld('gift-hub-teaser.js')"), a);
+  assert.ok(b.includes("ld('gift-hub-widget.js?v=12')") && !b.includes("v=11"), "replaced, not stacked");
+  assert.ok(/gift-hub-widget\.js\?v=[a-z0-9]+'/.test(giftPerf(`<html><head></head><body>${L}</body></html>`, "/gift-guides/best-christmas-wreaths")), "applied on gift pages");
+  console.log("ok widget fresh");
+}
