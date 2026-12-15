@@ -42,6 +42,21 @@ async function run(search, act) {
   assert.ok(!P.querySelector("[data-cp-age]") && !/Seats checked with the railroad/.test(P.textContent), "no seats checked line");
   assert.ok([].every.call(P.querySelectorAll(".rtt-cp__steps li"), (li) => / done$/.test(li.getAttribute("aria-label") || "")), "each finished check says done");
   ok("check pop a11y: steps and result announced, dialog renamed, focus on the button, no age line"); }
+// Dec 15 2026: a ride's own recommended seat or car (cp_rec) shows after the checks; other rides show none
+{ assert.ok(!TR.trCheckPop(ride, day).includes(`class="rtt-cp__pick"`), "none by default");
+  const h = TR.trCheckPop({ ...ride, story: { cp_rec: { name: "Private Lounge Adirondack Lodge", why: "It is your own cozy lounge at the back of the train." } } }, day);
+  assert.ok(h.includes("We recommend the <b>Private Lounge Adirondack Lodge</b> for this train. It is your own cozy lounge at the back of the train.") && !/for this train:/.test(h) && h.includes("Santa&rsquo;s pick"));
+  assert.ok(h.indexOf("rtt-cp__pick") > h.indexOf("rtt-cp__tiles") && h.indexOf("rtt-cp__pick") < h.indexOf("rtt-cp__go"), "after the checks, before the button");
+  ok("check pop: per-ride recommendation after the checks"); }
+// Dec 15 2026: Text a friend opens the messages app with the train's name, the line Matt wrote and the address
+{ assert.ok(!TR.trCheckPop(ride, day).includes(`class="rtt-cp__txt"`), "off by default");
+  const h = TR.trCheckPop({ ...ride, story: { cp_text: true }, museum_address: { streetAddress: "9 Railroad Place", addressLocality: "Corinth", addressRegion: "NY", postalCode: "12822" } }, day);
+  const href = ((h.match(/class="rtt-cp__txt" href="([^"]+)"/) || [])[1] || "").replace(/&amp;/g, "&");
+  assert.ok(href.startsWith("sms:?&body="), href);
+  const body = decodeURIComponent(href.slice("sms:?&body=".length));
+  assert.ok(/^Should we book the .+\? It looks like a magical way to celebrate Christmas\./.test(body) && body.includes("Here is the address of where the train is: 9 Railroad Place, Corinth, NY 12822"), body);
+  assert.ok(h.indexOf(`class="rtt-cp__txt"`) > h.indexOf("data-cp-em"), "below Not ready yet");
+  ok("check pop: text a friend link with the train, the line and the address"); }
 // HTMLElement.offsetParent is null in jsdom; the focus trap is not under test here
 const names = (evs) => evs.map((e) => e[0]);
 
