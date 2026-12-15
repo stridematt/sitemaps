@@ -480,7 +480,13 @@ export async function searchLog(request, env, ctx) {
   const url = String(j.url || "");
   if (ev === "pick" && /^\/[^\s]{1,300}$/.test(url)) st.push(db.prepare(`INSERT INTO search_picks (day, q, url, type, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT(day, q, url) DO UPDATE SET n = n + 1`).bind(day, q, url, String(j.type || "").slice(0, 12)));
   const run = db.batch(st).catch((e) => console.log("search log", e && e.message));
-  if (ctx) ctx.waitUntil(run); else await run;
+  // Dec 14 2026: the same event with its time, for the live feed on the search dashboard (worker/offers/search_live.sql).
+  // Its own statement, so the daily log never fails with it; about 1 in 200 writes also clears rows older than 3 days.
+  const live = db.prepare(`INSERT INTO search_live (ev, q, country, place, kind, results, url, type) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`)
+    .bind(ev, q, cc, j.place ? String(j.place).slice(0, 80) : null, j.kind ? String(j.kind).slice(0, 12) : null, Number.isFinite(+j.results) ? +j.results : null, ev === "pick" && /^\/[^\s]{1,300}$/.test(url) ? url : null, ev === "pick" ? String(j.type || "").slice(0, 12) : null).run()
+    .then(() => (Math.random() < 0.005 ? db.prepare(`DELETE FROM search_live WHERE at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-3 days')`).run() : null))
+    .catch((e) => console.log("search live", e && e.message));
+  if (ctx) { ctx.waitUntil(run); ctx.waitUntil(live); } else await Promise.all([run, live]);
   return reply(204);
 }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join(""); }

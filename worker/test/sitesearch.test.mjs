@@ -155,6 +155,7 @@ assert.ok(SS_LOADER.length < 10000, "loader stays small");   // Dec 14 2026: 100
   await searchLog(post("/rtt/search-log", { q: "polar express", ev: "pick", url: "/christmas-train-rides/x", type: "train" }), env, ctx);
   await new Promise((z) => setTimeout(z, 5));
   assert.ok(ran.some((x) => /search_picks/.test(x.sql)), "the opened result is kept");
+  assert.ok(ran.some((x) => /INSERT INTO search_live/.test(x.sql) && x.b[0] === "pick" && x.b[1] === "polar express" && x.b[6] === "/christmas-train-rides/x"), "and the live feed gets the event with what was opened (Dec 14 2026)");
   // requests
   const hooks = [];
   const okReq = { email: "parent@example.com", wants: "Santa train near Fort Worth on Dec 19", q: "santa train fort worth", page: "/christmas-events/austin-tx", nl: 0, hp: "", t: 9000 };
