@@ -296,6 +296,29 @@ export async function geoTown(toks, ctx, deps) {
   return null;
 }
 const WK_BASE = new Set(WK_CITIES.map((c) => c.base));
+/* Dec 14 2026 (Matt: "make it even more engaging"): "Families are searching" in the empty sheet. Only searches people
+   opened a result from at least twice in 3 days, that named a place or a kind of event, in plain words: no ZIP codes,
+   nothing personal, no stray test words. Read once an hour per copy of the Worker. */
+let HOT = { at: 0, list: [] };
+export async function trending(env, now = Date.now()) {
+  if (now - HOT.at < 36e5 && HOT.at) return HOT.list;
+  const db = env && env.OFFERS_DB; if (!db) return [];
+  let list = [];
+  try {
+    const r = await db.prepare(`SELECT lower(q) AS q, SUM(picks) AS p, MAX(place) AS place, MAX(kind) AS kind FROM search_log
+      WHERE day >= date('now','-3 days') AND q NOT LIKE '%(%' GROUP BY lower(q)
+      HAVING SUM(picks) >= 2 AND (MAX(place) IS NOT NULL OR MAX(kind) IS NOT NULL) ORDER BY p DESC LIMIT 40`).all();
+    const seen = new Set();
+    for (const x of r.results || []) {
+      const q = String(x.q || "").trim();
+      if (!/^[a-z][a-z ,'.-]{2,30}$/.test(q) || q.split(" ").length > 4 || personal(q) || /\b(test|xyz|sitemap|exist|asdf|null|undefined)\b/.test(q)) continue;
+      const k = String(x.place || q).toLowerCase(); if (seen.has(k)) continue; seen.add(k);
+      list.push({ q, nm: q.replace(/\b[a-z]/g, (c) => c.toUpperCase()) });
+      if (list.length >= 6) break;
+    }
+  } catch (e) { console.log("ss trending", e && e.message); }
+  HOT = { at: now, list }; return list;
+}
 
 export async function siteSearchJson(request, env, ctx, deps) {
   const u = new URL(request.url), cf = request.cf || {};
@@ -397,7 +420,8 @@ export async function siteSearchJson(request, env, ctx, deps) {
       .sort((a, b) => a.d - b.d).filter((x, i) => x.d < 120 || i < 2).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
   }
   const pg = pagesFor(toks);
-  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg };
+  const hot = !toks.length && near ? await within(trending(env), 400, []) : undefined;
+  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, hot };
   const T2 = Date.now();
   try { await addLive(out, ctx, Object.assign({}, deps, globeP ? { getGlobe: () => globeP } : {}, { liveWait: 250 })); } catch (e) { console.log("ss live", e && e.message); }
   tm.live = Date.now() - T2;
@@ -628,6 +652,7 @@ function plural(n,a,b){return n+' '+(n===1?a:b)}
 function mi(x){return x!=null&&x>=2&&x<150?x+'\u00a0mi':''}
 var ask,logged={},picked=false,shown=0,lastView='',vt=0,qlabel='',root,panel,input,list,live,clr,fbar,opener,seq=0,ctl=null,cache={},act=-1,opts=[],tmr=0,sentQ='',inerted=[],how='',F='all',LJ=null,LQ='',LN=false,GEO=null,comp=false,nmb=null,
 FINE=!!(w.matchMedia&&w.matchMedia('(pointer:fine)').matches);
+var PH0='';
 function build(){
  var st=d.createElement('style');st.id='rtt-ss-css';st.textContent=CSS;d.head.appendChild(st);
  root=d.createElement('div');root.className='s-r';root.hidden=true;
@@ -645,7 +670,7 @@ function build(){
  '<div class="s-ft" aria-hidden="true"><span><span class="s-k">\u2191</span><span class="s-k">\u2193</span>move</span><span><span class="s-k">Enter</span>open</span><span><span class="s-k">Esc</span>close</span></div>'+
  '<p class="s-vh" role="status" aria-live="polite" aria-atomic="true" id="rtt-ss-live"></p></div>';
  d.body.appendChild(root);
- panel=root.querySelector('.s-p');ask=root.querySelector('#rtt-ss-ask');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');nmb=root.querySelector('[data-ss-nm]');
+ panel=root.querySelector('.s-p');PH0=root.querySelector('#rtt-ss-q').placeholder;ask=root.querySelector('#rtt-ss-ask');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');nmb=root.querySelector('[data-ss-nm]');
  if(w.matchMedia&&w.matchMedia('(min-width:641px)').matches)root.querySelector('.s-cx').className='s-vh';
  root.addEventListener('click',function(e){var t=e.target;
   if(t.closest('[data-ss-x]')){e.preventDefault();close(true);return}
@@ -709,13 +734,28 @@ function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
 var LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
 var QUICK=[['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
-var HERO='Christmas trains and experiences';
+var HERO='Christmas trains and experiences',PRE=null,PREst=0,phT=0,phN=0;
+// Dec 14 2026 (Matt: "make it even more engaging"): the empty sheet shows what is on near the reader this weekend
+// (approximate location, no prompt) and what families are searching, and the box types examples with their own city
+function preload(){if(PREst)return;PREst=1;fetch(API+'?q=&near=1',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok)return;PRE=j;if(root&&!root.hidden&&input.value.trim().length<2&&!LJ)idle();phStart()}).catch(function(){})}
+function phStop(){clearTimeout(phT);phT=0;if(input)input.placeholder=PH0}
+function phStart(){if(!input||phT||input.value||(w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+ var W=PRE&&PRE.where&&PRE.where!=='you'?PRE.where:'',big=w.matchMedia&&w.matchMedia('(min-width:641px)').matches,pre=big?'Try: ':'';
+ var X=W?['Santa in '+W,'Christmas lights in '+W,'Nutcracker near me','Your ZIP code','Santa train','Christmas markets']:['Santa near me','Christmas lights near me','Your city or ZIP code','Santa train','Nutcracker'];
+ var k=0,del=0;(function step(){if(!root||root.hidden||input.value){phStop();return}var t=pre+X[phN%X.length],ms=60;
+  if(!del){input.placeholder=t.slice(0,++k);if(k>=t.length){del=1;ms=2200}}else{input.placeholder=t.slice(0,--k);ms=24;if(k<=pre.length){del=0;phN++;k=pre.length;ms=350}}
+  phT=setTimeout(step,ms)})()}
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
  h+='<p class="s-tip" role="presentation">Type your <b>city</b> or <b>ZIP code</b> to see everything near you, or what you want, like <b>Santa</b>, <b>train rides</b> or <b>Christmas lights</b>.</p>';
+ if(PRE&&PRE.ev&&PRE.ev.length&&PRE.where&&PRE.where!=='you'){var wk=PRE.ev.filter(isWk),L=wk.length>=2?wk:PRE.ev,pv='';
+  L.slice(0,3).forEach(function(x){pv+=opt('event',i++,x.u,dtile(x.d,x.e,x.one),esc(x.nm),[emeta(x),x.city+(x.st&&x.st.length===2?', '+x.st:''),mi(x.mi)].filter(Boolean).join(' \u00b7 '),x.free?'<span class="s-tg s-tg--free">Free</span>':'')});
+  pv+=opt('quick',i++,HUB+'?q=near me',box('pin'),'See everything near '+esc(PRE.where),'','',' data-ss-q="" data-ss-near data-ss-fl="'+(wk.length>=2?'wk':'all')+'" data-ss-lbl="'+(wk.length>=2?'This weekend':'Everything near me')+'"');
+  h+=group('pv',(wk.length>=2?'This weekend near ':'Coming up near ')+esc(PRE.where),pv)}
  h+='<div class="s-g s-hg" role="group" aria-label="Featured"><a class="s-o s-hero" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="quick" data-i="'+(i++)+'" href="'+esc(HUB+'?q=train near me')+'" data-ss-q="train" data-ss-near data-ss-fl="all" data-ss-lbl="'+HERO+'" tabindex="-1"><span class="s-hx" aria-hidden="true">'+ic('train')+'</span><span class="s-t"><span class="s-hk">Book near you</span><span class="s-on">'+HERO+'</span><span class="s-om">Santa trains, lights cruises, sleigh rides and more</span></span><span class="s-hgo" aria-hidden="true">'+ic('arrow')+'</span></a></div>';
  QUICK.forEach(function(x){c+=opt('quick',i++,HUB+'?q='+encodeURIComponent((x[0]||'')+' near me'),box(x[3]),esc(x[2]),'','',' data-ss-q="'+x[0]+'" data-ss-near data-ss-fl="'+x[1]+'" data-ss-lbl="'+esc(x[2])+'"')});
  c+=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','','',' data-ss-lbl="Christmas gifts for kids"');
  h+=group('quick','Popular',c,'s-qk');
+ if(PRE&&PRE.hot&&PRE.hot.length){var hc='';PRE.hot.forEach(function(x){hc+=opt('quick',i++,HUB+'?q='+encodeURIComponent(x.q),box('search'),esc(x.nm),'','',' data-ss-q="'+esc(x.q)+'" data-ss-lbl="trending"')});h+=group('hot','Families are searching',hc,'s-qk')}
  if(r.length){var rr='';r.forEach(function(q){rr+=opt('recent',i++,HUB+'?q='+encodeURIComponent(q),box('clock'),esc(q),'','',' data-ss-q="'+esc(q)+'"')});h+=group('recent','Recent',rr,'','<button type="button" data-ss-rclr>Clear</button>')}
  list.innerHTML=h;busy(0);fbar.hidden=true;LJ=null;index();say('');if(ask)ask.innerHTML=''}
 function index(){opts=[].slice.call(list.querySelectorAll('[role=option]'));act=-1;input.removeAttribute('aria-activedescendant')}
@@ -723,7 +763,7 @@ function say(t){live.textContent='';if(t)setTimeout(function(){live.textContent=
 function busy(on){if(!root)return;root.classList.toggle('s-busy',!!on);if(on)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy')}
 function skel(){list.innerHTML='<div aria-hidden="true"><div class="s-sk"></div><div class="s-sk"></div><div class="s-sk"></div></div>';opts=[];act=-1}
 function key(q){return q.toLowerCase().replace(/\s+/g,' ').trim()}
-function onInput(){var q=input.value.trim();if(q)qlabel='';if(nmb){nmb.setAttribute('aria-pressed','false');nmb.querySelector('.s-nmw').hidden=true;nmb.querySelector('.s-nml').hidden=false}clr.hidden=!input.value;if(key(q)!==key(LQ))setF('all');clearTimeout(tmr);
+function onInput(){var q=input.value.trim();if(input.value)phStop();else setTimeout(phStart,600);if(q)qlabel='';if(nmb){nmb.setAttribute('aria-pressed','false');nmb.querySelector('.s-nmw').hidden=true;nmb.querySelector('.s-nml').hidden=false}clr.hidden=!input.value;if(key(q)!==key(LQ))setF('all');clearTimeout(tmr);
  if(comp)return;
  if(q.length<2){if(ctl)try{ctl.abort()}catch(e){};idle();return}
  var k=key(q);if(cache[k]){render(q,cache[k]);return}
@@ -805,11 +845,11 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
 function setInert(on){if(on){inerted=[];[].forEach.call(d.body.children,function(el){if(el!==root&&!/^(SCRIPT|STYLE|LINK)$/.test(el.tagName)&&!el.hasAttribute('inert')){el.setAttribute('inert','');inerted.push(el)}})}else{inerted.forEach(function(el){el.removeAttribute('inert')});inerted=[]}}
 function lock(on){var v=on?'hidden':'';d.documentElement.style.overflow=v;d.body.style.overflow=v}
-function open(btn,h,tmp,pre){if(!root)build();if(!root.hidden){input.focus();return}picked=false;opener=btn||d.activeElement;how=h||'';root.hidden=false;if(pre){input.value=pre+' ';clr.hidden=false}
+function open(btn,h,tmp,pre){if(!root)build();preload();setTimeout(phStart,400);if(!root.hidden){input.focus();return}picked=false;opener=btn||d.activeElement;how=h||'';root.hidden=false;if(pre){input.value=pre+' ';clr.hidden=false}
  input.focus({preventScroll:true});if(tmp&&tmp.parentNode)tmp.parentNode.removeChild(tmp);
  setInert(true);lock(true);[].forEach.call(d.querySelectorAll('.rtt-ss-btn,[data-rtt-ss-open]'),function(b){b.setAttribute('aria-expanded','true')});
  if(input.value.trim().length>=2)onInput();else idle();if(pre)try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}track('site_search_open',{placement:how})}
-function close(back){if(!root||root.hidden)return;if(lastView&&!picked)logS('left');lastView='';picked=false;root.hidden=true;setInert(false);lock(false);busy(0);
+function close(back){if(!root||root.hidden)return;phStop();if(lastView&&!picked)logS('left');lastView='';picked=false;root.hidden=true;setInert(false);lock(false);busy(0);
  [].forEach.call(d.querySelectorAll('.rtt-ss-btn,[data-rtt-ss-open]'),function(b){b.setAttribute('aria-expanded','false')});
  if(ctl)try{ctl.abort()}catch(e){}if(back&&opener&&opener.focus)try{opener.focus()}catch(e){}}
 w.addEventListener('pageshow',function(e){if(e.persisted&&root&&!root.hidden)close(false)});
