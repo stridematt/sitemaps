@@ -92,3 +92,8 @@ three numbered steps, a privacy line and "Got it". Swipe down, the X, the backdr
 not reach the share sheet under it, and focus goes back to the button. Gift guides get their own steps (send, they see it
 is from you, shop together). GA4: `invite_help_open` (from sheet or card, kind), plus `invite_gift_send`,
 `invite_gift_list`, and `kind` on `invite_land`. `window.rttInviteHelp()` opens it from anywhere.
+
+**On the bar itself** (Dec 15 2026, Matt: "i want them to be able click see how this works on mobile"): the loader adds a
+small "? How it works" tab on the top edge of the sticky bar on every page that has it (`.rgh-tab`, absolutely placed on
+`.rib`, so the bar does not change size; its tap area is 42px tall). A tap before the script has loaded loads it and opens
+the sheet (`__rghWant`). It hides with the bar (closed, typing, the bell card open). GA4: `invite_help_open` with `from: bar`.

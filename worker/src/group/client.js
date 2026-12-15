@@ -460,6 +460,7 @@ function sheetHelp() {
 }
 function watchSheet() { sheetHelp(); try { new MutationObserver(sheetHelp).observe(d.body, { childList: true, subtree: true }); } catch (e) {} }
 w.rttInviteHelp = help;
+if (w.__rghWant) { w.__rghWant = 0; setTimeout(function () { help("bar"); }, 0); }
 
 /* ---------- landing: #inv=Name&g=id, or #grp=id (from an alert) ---------- */
 function landing() {
