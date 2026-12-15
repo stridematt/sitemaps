@@ -669,6 +669,11 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '@media (max-width:640px){.s-r{align-items:stretch}.s-sc{display:none}.s-p{width:100%;max-height:none;height:100%;height:100dvh;margin:0;border-radius:0;box-shadow:none;animation:s-up .2s cubic-bezier(.2,.8,.2,1)}'+
 '@keyframes s-up{from{opacity:0;transform:translateY(16px)}}'+
 '.s-bar{padding:calc(8px + env(safe-area-inset-top)) 6px 8px 14px;border-bottom:1px solid var(--ss-line)}.s-in{font-size:18px}.s-ls{padding-bottom:calc(24px + env(safe-area-inset-bottom))}.s-ft,.s-k{display:none}}'+
+'.s-more{position:absolute;left:50%;bottom:64px;z-index:4;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ss-acc);color:#fff;font:inherit;font-size:14.5px;font-weight:700;white-space:nowrap;box-shadow:0 12px 28px -8px rgba(10,16,32,.55);cursor:pointer;transform:translateX(-50%);animation:s-mo .25s ease-out}'+
+'.s-more[hidden]{display:none}.s-mi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:s-mb 1.2s ease-in-out .3s infinite}'+
+'@keyframes s-mo{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}@keyframes s-mb{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}'+
+'.s-p.s-hasmore .s-ls{-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),rgba(0,0,0,.35));mask-image:linear-gradient(#000 calc(100% - 90px),rgba(0,0,0,.35))}'+
+'@media (prefers-reduced-motion:reduce){.s-more,.s-mi{animation:none}}'+
 '@media (prefers-reduced-motion:reduce){.s-p,.s-sc{animation:none}.s-sk,.s-busy .s-prog i{animation:none}}'+
 '@media (forced-colors:active){.s-o[aria-selected=true]{outline:2px solid Highlight}}';
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -697,7 +702,21 @@ function plural(n,a,b){return n+' '+(n===1?a:b)}
 function mi(x){return x!=null&&x>=2&&x<150?x+'\u00a0mi':''}
 var ask,logged={},picked=false,shown=0,lastView='',vt=0,qlabel='',root,panel,input,list,live,clr,fbar,opener,seq=0,ctl=null,cache={},act=-1,opts=[],tmr=0,sentQ='',inerted=[],how='',F='all',LJ=null,LQ='',LN=false,GEO=null,comp=false,nmb=null,
 FINE=!!(w.matchMedia&&w.matchMedia('(pointer:fine)').matches);
-var PH0='';
+var PH0='',mArm=0,mT=0,moreB=null,moreTx=null,lsEl=null,moreN=0;
+/* Dec 14 2026 (Matt: "if they are looking or dont click/tap after 2 seconds i want to hint to keep scrolling so they
+   can see all of the results, mobile first"): 2 s after a list of results, if the reader has not scrolled, tapped or
+   pressed a key and results lie below what they can see (above the phone keyboard too), a button says "8 more results
+   below" with a bobbing arrow and the list's bottom fades. Any scroll, tap, key or new search puts it away; a tap on
+   it closes the keyboard and scrolls the list down. */
+function moreHide(){clearTimeout(mT);mT=0;if(moreB&&!moreB.hidden){moreB.hidden=true;panel.classList.remove('s-hasmore')}}
+function moreArm(){moreHide();mArm=Date.now();if(moreB)mT=setTimeout(moreShow,2000)}
+function moreScroll(){if(Date.now()-mArm>400)moreHide()}
+function moreShow(){mT=0;if(!root||root.hidden||!lsEl||!moreB)return;if(lsEl.scrollHeight-lsEl.scrollTop-lsEl.clientHeight<60)return;
+ var lb=lsEl.getBoundingClientRect(),vv=w.visualViewport,vis=vv?Math.min(lb.bottom,vv.offsetTop+vv.height):lb.bottom,n=0;
+ list.querySelectorAll('[role=option]').forEach(function(o){if(o.getBoundingClientRect().top>vis-24)n++});
+ if(!n)return;moreN=n;moreTx.textContent=n===1?'1 more result below':n+' more results below';
+ moreB.style.bottom=Math.max(16,Math.round(panel.getBoundingClientRect().bottom-vis+16))+'px';
+ moreB.hidden=false;panel.classList.add('s-hasmore')}
 function build(){
  var st=d.createElement('style');st.id='rtt-ss-css';st.textContent=CSS;d.head.appendChild(st);
  root=d.createElement('div');root.className='s-r';root.hidden=true;
@@ -712,10 +731,11 @@ function build(){
  '<p id="rtt-ss-hint" class="s-vh">Results appear as you type. Use the up and down arrow keys to move through them and Enter to open one.</p>'+
  '<div class="s-fl" role="group" aria-label="Show events" hidden>'+['all:All','today:Today','wk:This weekend','free:Free'].map(function(x){x=x.split(':');return '<button type="button" class="s-ch" data-ss-f="'+x[0]+'" aria-pressed="'+(x[0]==='all')+'">'+x[1]+'</button>'}).join('')+'</div>'+
  '<div class="s-ls"><div id="rtt-ss-l" role="listbox" aria-label="Search suggestions"></div><div class="s-ask" id="rtt-ss-ask"></div></div>'+
+ '<button type="button" class="s-more" data-ss-more hidden><span data-ss-moret>More results below</span><svg class="s-mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6"/></svg></button>'+
  '<div class="s-ft" aria-hidden="true"><span><span class="s-k">\u2191</span><span class="s-k">\u2193</span>move</span><span><span class="s-k">Enter</span>open</span><span><span class="s-k">Esc</span>close</span></div>'+
  '<p class="s-vh" role="status" aria-live="polite" aria-atomic="true" id="rtt-ss-live"></p></div>';
  d.body.appendChild(root);
- panel=root.querySelector('.s-p');PH0=root.querySelector('#rtt-ss-q').placeholder;ask=root.querySelector('#rtt-ss-ask');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');nmb=root.querySelector('[data-ss-nm]');
+ panel=root.querySelector('.s-p');moreB=root.querySelector('[data-ss-more]');moreTx=root.querySelector('[data-ss-moret]');lsEl=root.querySelector('.s-ls');PH0=root.querySelector('#rtt-ss-q').placeholder;ask=root.querySelector('#rtt-ss-ask');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');nmb=root.querySelector('[data-ss-nm]');
  if(w.matchMedia&&w.matchMedia('(min-width:641px)').matches)root.querySelector('.s-cx').className='s-vh';
  root.addEventListener('click',function(e){var t=e.target;
   if(t.closest('[data-ss-x]')){e.preventDefault();close(true);return}
@@ -730,6 +750,8 @@ function build(){
  input.addEventListener('input',onInput);
  input.addEventListener('compositionstart',function(){comp=true});input.addEventListener('compositionend',function(){comp=false;onInput()});
  input.addEventListener('keydown',onKey);
+ lsEl.addEventListener('scroll',moreScroll,{passive:true});panel.addEventListener('pointerdown',function(e){if(!e.target.closest('[data-ss-more]'))moreHide()},{passive:true});input.addEventListener('keydown',moreHide);
+ moreB.addEventListener('click',function(){var n=moreN;moreHide();if(!FINE)try{input.blur()}catch(e){}lsEl.scrollBy({top:Math.round(lsEl.clientHeight*.75),behavior:w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});track('site_search_more_click',{n:n})});
  list.addEventListener('touchstart',function(){if(!FINE&&d.activeElement===input)try{input.blur()}catch(e){}},{passive:true});
  root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
  ask.addEventListener('submit',sendAsk);
@@ -811,7 +833,7 @@ function say(t){live.textContent='';if(t)setTimeout(function(){live.textContent=
 function busy(on){if(!root)return;root.classList.toggle('s-busy',!!on);if(on)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy')}
 function skel(){list.innerHTML='<div aria-hidden="true"><div class="s-sk"></div><div class="s-sk"></div><div class="s-sk"></div></div>';opts=[];act=-1}
 function key(q){return q.toLowerCase().replace(/\s+/g,' ').trim()}
-function onInput(){var q=input.value.trim();if(input.value)phStop();else setTimeout(phStart,600);if(q)qlabel='';if(nmb){nmb.setAttribute('aria-pressed','false');nmb.querySelector('.s-nmw').hidden=true;nmb.querySelector('.s-nml').hidden=false}clr.hidden=!input.value;if(key(q)!==key(LQ))setF('all');clearTimeout(tmr);
+function onInput(){moreHide();var q=input.value.trim();if(input.value)phStop();else setTimeout(phStart,600);if(q)qlabel='';if(nmb){nmb.setAttribute('aria-pressed','false');nmb.querySelector('.s-nmw').hidden=true;nmb.querySelector('.s-nml').hidden=false}clr.hidden=!input.value;if(key(q)!==key(LQ))setF('all');clearTimeout(tmr);
  if(comp)return;
  if(q.length<2){if(ctl)try{ctl.abort()}catch(e){};idle();return}
  var k=key(q);if(cache[k]){render(q,cache[k]);return}
@@ -855,7 +877,7 @@ function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)ret
   track('site_search_request',{search_term:String(body.q).slice(0,80),newsletter:body.nl});track('generate_lead',{lead_source:'search_request',value:1,currency:'USD'})
  }).catch(function(){bt.disabled=false;bt.textContent='Send request';er.textContent='That didn\u2019t send. Please check your connection and try again.';er.hidden=false})}
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
-function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;
+function render(q,j,near,refilter){busy(0);setTimeout(moreArm,0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;
  if(j&&j.blocked){list.innerHTML='<p class="s-nt" role="status">This search is blocked.</p>';fbar.hidden=true;index();if(ask)ask.innerHTML='';logged[qlabel||q]=1;sentQ=qlabel||q;say('This search is blocked.');return}if(!refilter&&j.when&&F==='all')setF(j.when);if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
  var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl?' near '+esc(pl):'';
  var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&x.u===j.place.u;var row=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+'\u00a0mi':''),'','',top?'s-top':'');
@@ -909,7 +931,7 @@ function open(btn,h,tmp,pre){if(!root)build();preload();setTimeout(phStart,400);
  input.focus({preventScroll:true});if(tmp&&tmp.parentNode)tmp.parentNode.removeChild(tmp);
  setInert(true);lock(true);[].forEach.call(d.querySelectorAll('.rtt-ss-btn,[data-rtt-ss-open]'),function(b){b.setAttribute('aria-expanded','true')});
  if(input.value.trim().length>=2)onInput();else idle();if(pre)try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}track('site_search_open',{placement:how})}
-function close(back){if(!root||root.hidden)return;phStop();if(lastView&&!picked)logS('left');lastView='';picked=false;root.hidden=true;setInert(false);lock(false);busy(0);
+function close(back){if(!root||root.hidden)return;phStop();moreHide();if(lastView&&!picked)logS('left');lastView='';picked=false;root.hidden=true;setInert(false);lock(false);busy(0);
  [].forEach.call(d.querySelectorAll('.rtt-ss-btn,[data-rtt-ss-open]'),function(b){b.setAttribute('aria-expanded','false')});
  if(ctl)try{ctl.abort()}catch(e){}if(back&&opener&&opener.focus)try{opener.focus()}catch(e){}}
 w.addEventListener('pageshow',function(e){if(e.persisted&&root&&!root.hidden)close(false)});

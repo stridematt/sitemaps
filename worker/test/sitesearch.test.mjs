@@ -540,4 +540,5 @@ assert.ok(/l\.rel='prefetch'/.test(SS_LOADER) && /saveData/.test(SS_LOADER) && /
   await searchLog(new Request("https://www.rallytakesthetrain.com/rtt/search-log", { method: "POST", headers: { origin: "https://www.rallytakesthetrain.com" }, body: JSON.stringify({ q: "sitemap xml", ev: "zero" }) }), { OFFERS_DB: db }, null);
   assert.equal(ran.length, 0, "and it never reaches the search log"); }
 assert.ok(/This search is blocked\./.test(SS_JS), "the sheet says so");
+assert.ok(/data-ss-more/.test(SS_JS) && /mT=setTimeout\(moreShow,2000\)/.test(SS_JS) && /more results below/.test(SS_JS) && /site_search_more_click/.test(SS_JS), "a hint to scroll after 2 seconds without a scroll or tap (Dec 14 2026)");
 console.log("sitesearch ok");
