@@ -37,6 +37,13 @@ gifts row) and not on a Christmas Eve service search. Enter still opens the firs
 button a key event in GA") as **`search_gift_click`**, a GA4 key event: `placement` `banner` (this card) or
 `gift_search` (the gifts row on a gift search), `search_term`, `days_left`, `link_url`.
 
+**Plan your holidays row (Dec 14 2026).** Matt: "make it better ux". The gift banner and the hotel card are now one
+compact row of tiles above the results, "Plan your holidays in <place>": "Still need a gift?" (days left in red),
+"Christmas hotels" (Dec 24 to 26, until the 25th) and "New Year's hotels" (Dec 31 to Jan 2), each "· Stay22". The
+reader picks the dates in one tap. Desktop: three tiles across; phones: a sideways scroll, a little over one and a
+half tiles visible (about 60 px tall instead of about 230 for the two cards). Without a place, only the gift tile.
+What follows describes the links and events, which are unchanged.
+
 **Hotel row (Dec 14 2026).** Matt: "add a need a hotel during christmas or new years? to search under gifts and
 integrate with stay 22". Right under the gift banner: "Need a hotel for Christmas or New Year's?", "Family hotels near
 <place> · Dec 24 to 26" (after Christmas: Dec 31 to Jan 2; gone after Jan 1), marked Stay22. It links to Stay22's Allez

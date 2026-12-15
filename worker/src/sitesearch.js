@@ -595,6 +595,12 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-on mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:#f0b429;text-decoration-thickness:2px;text-underline-offset:3px}'+
 '.s-tg{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;vertical-align:2px;font-family:inherit}'+
 '.s-tg--free{background:#e6f5ea;color:var(--ss-grn)}.s-tg--days{background:#fde8e7;color:#b3261e}'+
+'.s-pl{display:flex;gap:8px;padding:2px 12px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.s-pl::-webkit-scrollbar{display:none}'+
+'.s-o.s-pt{flex:1 1 0;min-width:0;min-height:58px;margin:0;padding:9px 12px;gap:10px;border:1px solid var(--ss-line);border-radius:14px;background:#fff;scroll-snap-align:start}.s-pt .s-ar{display:none}'+
+'.s-pt .s-ib{width:34px;height:34px;border-radius:10px}.s-pt .s-ib .s-i{width:18px;height:18px}.s-pt .s-on{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-pt .s-om{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.s-pt--gift{border-color:#f1d9a8;background:linear-gradient(180deg,#fff7e6,#fff)}.s-pt--gift .s-ib{background:#fde8e7;color:#b3261e}.s-pt--gift .s-om{color:#b3261e;font-weight:600}.s-pt--hotel{border-color:#cfe0f2;background:linear-gradient(180deg,#eef5fc,#fff)}.s-pt--hotel .s-ib{background:#e3eefa;color:#1f4f8a}'+
+'.s-pt[aria-selected=true]{box-shadow:0 0 0 2px var(--ss-acc)}'+
+'@media (max-width:640px){.s-o.s-pt{flex:0 0 62%}.s-pl{padding-right:24px}}'+
 '.s-o.s-gpo{margin:8px 12px 4px;border:1px solid #f1d9a8;border-radius:14px;background:linear-gradient(90deg,#fff7e6,#fff 70%)}.s-gpo .s-ib{background:#fde8e7;color:#b3261e}.s-gpo .s-on{font-weight:700}'+
 '.s-o.s-hto{border-color:#cfe0f2;background:linear-gradient(90deg,#eef5fc,#fff 70%)}.s-hto .s-ib{background:#e3eefa;color:#1f4f8a}'+
 '.s-tg--ad{background:var(--ss-soft);color:var(--ss-sub)}'+
@@ -654,9 +660,12 @@ function today(){return ymd(new Date())}
    Stay22 picks, with Rally's affiliate tag. Christmas nights (Dec 24 to 26) until Christmas, then New Year's (Dec 31 to
    Jan 2); gone after Jan 1. The click is its own GA4 event, search_hotel_click (Matt: "make this click from search a
    unique event"). */
-function stay(j){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate();if(m!==11&&!(m===0&&dd<=1))return null;var g=j&&j.geo;if(!g||g.lat==null)return null;
- var xm=m===11&&dd<=25,yy=m===0?y-1:y,ci=xm?yy+'-12-24':yy+'-12-31',co=xm?yy+'-12-26':(yy+1)+'-01-02';
- return{u:'https://www.stay22.com/allez/roam?'+['aid=rallytakesthetrain','lat='+g.lat,'lng='+g.lng,'checkin='+ci,'checkout='+co,'adults=2','campaign=site_search'].join('&'),xm:xm,nm:g.nm||''}}
+function stay(j){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate();if(m!==11&&!(m===0&&dd<=1))return[];var g=j&&j.geo;if(!g||g.lat==null)return[];
+ var yy=m===0?y-1:y,L=[],u=function(ci,co){return 'https://www.stay22.com/allez/roam?'+['aid=rallytakesthetrain','lat='+g.lat,'lng='+g.lng,'checkin='+ci,'checkout='+co,'adults=2','campaign=site_search'].join('&')};
+ // Dec 14 2026 (Matt: "make it better ux"): both stays side by side, the reader picks; Christmas until the 25th
+ if(m===11&&dd<=25)L.push({k:'christmas',t:'Christmas hotels',dt:'Dec 24 to 26',u:u(yy+'-12-24',yy+'-12-26')});
+ L.push({k:'new_year',t:'New Year\u2019s hotels',dt:'Dec 31 to Jan 2',u:u(yy+'-12-31',(yy+1)+'-01-02')});
+ return L}
 function dleft(){var n=new Date(),c=new Date(n.getFullYear(),11,25);return Math.ceil((c-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
 function md(s){var t=new Date(s+'T12:00:00');return MON[t.getMonth()]+' '+t.getDate()}
 function tm(t){var m=/^(\d\d):(\d\d)/.exec(t||'');if(!m)return'';var h=+m[1],ap=h>=12?'pm':'am';h=h%12||12;return h+(m[2]==='00'?'':':'+m[2])+' '+ap}
@@ -843,14 +852,15 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box('star'),mark(x.nm,q),x.m||'')});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
- var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift? Our picks for kids','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
+ var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp=opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift?',(dl===1?'1 day left':dl+' days left'),'','','s-pt s-pt--gift');
  var G={g:group('g',j.place&&!near?(j.place.u?'':'City guides near '+esc(j.place.nm)):near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
  G.pg=group('pg','On Rally',pg);
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
- if(gf)h+=group('gifts','Gift ideas',gf);else h+=gp;
- var hs=j.kind!=='eve'&&(g||ev||tr||ex)?stay(j):null;
- if(hs){var hn=hs.nm?String(hs.nm).split(',')[0]:'';h+='<div role="presentation">'+opt('hotel',i++,hs.u,box('bed'),'Need a hotel for Christmas or New Year\u2019s?',(hn?'Family hotels near '+hn:'Family hotels nearby')+' \u00b7 '+(hs.xm?'Dec 24 to 26':'Dec 31 to Jan 2'),'<span class="s-tg s-tg--ad">Stay22</span><span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo data-stay="'+(hs.xm?'christmas':'new_year')+'"','s-gpo s-hto')+'</div>'}
+ if(gf)h+=group('gifts','Gift ideas',gf);
+ var hs=j.kind!=='eve'&&(g||ev||tr||ex)?stay(j):[],hn=j.geo&&j.geo.nm?String(j.geo.nm).split(',')[0]:'',tl=gp;
+ hs.forEach(function(x){tl+=opt('hotel',i++,x.u,box('bed'),x.t,x.dt+' \u00b7 Stay22','<span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo data-stay="'+x.k+'"','s-pt s-pt--hotel')});
+ if(tl)h+=group('pl',hs.length?'Plan your holidays'+(hn?' in '+esc(hn):''):'','<div class="s-pl" role="presentation">'+tl+'</div>');
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
