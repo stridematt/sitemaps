@@ -5376,7 +5376,7 @@ function trCheckPop(t, day) {
   // Dec 15 2026 (Matt, Corinth demo): after the checks, an insight that the train will sell out and to book the whole
   // group on one reservation to sit together. Shown only on rides whose story turns it on (cp_insight) and only while
   // the ride data says seats are short (few), so the sell-out line is backed by the seat check
-  const insight = t.story && t.story.cp_insight && few ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Insight</p><p class="rtt-cp__inst">This train will sell out. We recommend booking your whole group now under one reservation so you can sit together.</p></div>` : "";
+  const insight = t.story && t.story.cp_insight && few ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Family tip</p><p class="rtt-cp__inst">Seats on this train are going fast. Book your whole family in one reservation now, so you get your spots and can all sit together on the ride.</p></div>` : "";
   // Dec 14 2026 (Matt, Seashore Lines): a ride booked by day (book_days) lists each open day under the main button,
   // each opening that day's FareHarbor listing
   const so = new Set(t.sold_dates || []), bdays = t.book_days ? Object.keys(t.book_days).sort().filter((d) => d >= day && !so.has(d) && trLeft(t, d, day)) : [];
