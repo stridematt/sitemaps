@@ -1,7 +1,7 @@
 // Mediavine targeting (mediavine.js, Dec 13 2026): homepage script, mv-ad-slot, new slots, mv-dual-edge
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { mvInject, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW } from "../src/mediavine.js";
+import { mvInject, mvOrganizer, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -14,7 +14,7 @@ await t("homepage: the wrapper's homepage check is taken out, nothing else is ad
 });
 await t("homepage: an edited wrapper or another script with the same start is left alone", () => {
   const other = `<script>${MV_HOME_SKIP}s.src='/other.js';</script>`;
-  assert.equal(mvInject(page("", other), "/"), page("", other));
+  assert.equal(mvInject(page("", other), "/").replace(MV_AF, ""), page("", other));   // Dec 15: only the mv-ad-free script is added
 });
 await t("other pages: the wrapper is untouched, the style and the script go in once; Our Story too (Dec 14)", () => {
   const out = mvInject(page("<main></main>", WRAP), "/blog/x");
@@ -24,10 +24,10 @@ await t("other pages: the wrapper is untouched, the style and the script go in o
   const os = mvInject(page("<main></main>"), "/our-story");
   assert.equal(os.split('id="rtt-mv-js"').length, 2);
 });
-await t("the organizer page and Our Story get slots before headings (Jacob, Dec 14: no mv-ad-slot on either)", () => {
+await t("Our Story gets slots before headings (Jacob, Dec 14); the organizer page is no longer on that list (Dec 15)", () => {
   const list = new RegExp(MV_JS.match(/var LIST=\/(.+?)\/;/)[1].replace(/\\\\/g, "\\"));
-  for (const p of ["/christmas-events/organizer", "/our-story", "/whistle-stop"]) assert.ok(list.test(p), p);
-  for (const p of ["/christmas-events/organizer/x", "/christmas-events", "/our-story-2"]) assert.ok(!list.test(p), p);
+  for (const p of ["/our-story", "/whistle-stop"]) assert.ok(list.test(p), p);
+  for (const p of ["/christmas-events/organizer", "/christmas-events", "/our-story-2"]) assert.ok(!list.test(p), p);   // Dec 15: organizer slots come from mvOrganizer
   assert.ok(!MV_JS.includes('"/our-story")return'));
 });
 
@@ -152,3 +152,51 @@ await t("consent library: a page with no AdSense script still gets the recovery 
   await sleep(1000); assert.equal(fcTags(w), 0); await sleep(5600); assert.equal(fcTags(w), 1);
 });
 console.log(`${n} passed`);
+
+// Dec 15 2026, Jacob's final pass
+const ORG = '<html><head></head><body><div id="rod-wrap"><div class="rod mv-dual-edge" id="rod"><div class="rod-card" data-step="email" id="rod-signin"><h2>Sign in</h2></div></div>'
+  + '<div class="rod rod-demo" id="rod-demo" role="region"><ul class="rl-trust"></ul><section class="rod-free" aria-labelledby="a"></section><section id="lye-proof" class="lye-sec lyp"></section>'
+  + '<section class="rl-how"></section><section style="margin:0 0 22px" class="lye-sec rst" id="story"></section><div class="rod-demo__intro"></div><div class="rod-demo__frame"></div>'
+  + '<section class="rod-call" id="calendar"></section><section class="rod-faq" id="organizer-faq"></section></div></div></body></html>';
+await t("organizer page: a slot between the sign-in area and the demo, and before each main section; none inside a card; once", () => {
+  const o = mvOrganizer(ORG, ORG_PATH);
+  const doc = new JSDOM(o).window.document;
+  const slots = [...doc.querySelectorAll("aside.mv-ad-slot")];
+  assert.equal(slots.length, ORG_BEFORE.length);
+  assert.equal(slots.length, 6);
+  assert.equal(doc.querySelectorAll(".rod-card .mv-ad-slot, section .mv-ad-slot, .rod-demo__frame .mv-ad-slot").length, 0);
+  assert.equal(slots[0].parentElement.id, "rod-wrap"); assert.equal(slots[0].nextElementSibling.id, "rod-demo");
+  for (const s of slots.slice(1)) assert.equal(s.parentElement.id, "rod-demo");
+  assert.deepEqual(slots.slice(1).map((s) => s.nextElementSibling.id || s.nextElementSibling.className), ["rod-free", "lye-proof", "story", "rod-demo__intro", "organizer-faq"]);
+  assert.equal(mvOrganizer(o, ORG_PATH), o);
+  assert.equal(mvOrganizer(ORG, "/christmas-events/organizer-fr"), ORG);
+  assert.match(o, /#rod-demo \.rod-demo__frame:before\{max-width:calc\(100% - 24px\)!important;box-sizing:border-box!important;white-space:normal!important/);
+  assert.equal(mvInject(ORG, ORG_PATH).split('<aside class="rtt-ad rtt-ad--mv mv-ad-slot"').length - 1, 6);
+});
+await t("pass holders and the kids view: body gets mv-ad-free, and loses it when the class goes; every page, the homepage too", async () => {
+  for (const path of ["/", "/blog/x"]) {
+    const html = mvInject(page("<main></main>", WRAP), path);
+    assert.equal(html.split('id="rtt-mv-af"').length, 2, path);
+  }
+  const dom = new JSDOM(mvInject(page("<main></main>"), "/blog/x"), { url: "https://www.rallytakesthetrain.com/blog/x", runScripts: "dangerously" });
+  const { document: d } = dom.window; await new Promise((r) => setTimeout(r, 50));
+  assert.equal(d.body.classList.contains("mv-ad-free"), false);
+  d.documentElement.classList.add("rtt-adfree"); await new Promise((r) => setTimeout(r, 20));
+  assert.equal(d.body.classList.contains("mv-ad-free"), true);
+  d.documentElement.classList.remove("rtt-adfree"); d.documentElement.classList.add("rtt-kids-mode"); await new Promise((r) => setTimeout(r, 20));
+  assert.equal(d.body.classList.contains("mv-ad-free"), true);
+  d.documentElement.classList.remove("rtt-kids-mode"); await new Promise((r) => setTimeout(r, 20));
+  assert.equal(d.body.classList.contains("mv-ad-free"), false);
+  dom.window.close();
+});
+await t("the chat bubble: a style inside its shadow root lifts it to 300px, only while ads can run", async () => {
+  const dom = new JSDOM(mvInject(page("<main></main><chat-widget></chat-widget>"), "/our-story"), { url: "https://www.rallytakesthetrain.com/our-story", runScripts: "dangerously" });
+  const { document: d } = dom.window; const c = d.querySelector("chat-widget"); const root = c.attachShadow({ mode: "open" });
+  await new Promise((r) => setTimeout(r, 650));
+  const st = root.getElementById("rtt-mv-chat"); assert.ok(st);
+  assert.equal(st.textContent, ":host([data-rtt-mv]) .lc_text-widget,:host([data-rtt-mv]) .lc_text-widget--bubble{bottom:300px!important}");
+  assert.ok(c.hasAttribute("data-rtt-mv"));
+  d.documentElement.classList.add("rtt-adfree"); await new Promise((r) => setTimeout(r, 20));
+  assert.ok(!c.hasAttribute("data-rtt-mv"));
+  dom.window.close();
+});

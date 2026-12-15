@@ -59,7 +59,7 @@ function mk(){var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-a
 function vis(e){return e.offsetHeight>0||e.getClientRects().length>0}
 function y(e){return e.getBoundingClientRect().top+(w.scrollY||0)}
 function isAd(e){return !!(e&&e.matches&&e.matches("aside.rtt-ad,aside.rtt-vb,.rtt-house-ad"))}
-var LIST=/^\\/(christmas-events\\/organizer|our-story|amtrak-routes-with-kids|dogs-on-trains|halloween-train-rides|thanksgiving-train-rides|merry-christmas-in-different-languages|merry-christmas\\/.+|whistle-stop|losing-a-parent|pain-of-losing-a-parent|dead-parents-club|holidays-without-parents|finding-home-again|parenting-without-parents|new-family-traditions|helping-children-with-grief)$/;
+var LIST=/^\\/(our-story|amtrak-routes-with-kids|dogs-on-trains|halloween-train-rides|thanksgiving-train-rides|merry-christmas-in-different-languages|merry-christmas\\/.+|whistle-stop|losing-a-parent|pain-of-losing-a-parent|dead-parents-club|holidays-without-parents|finding-home-again|parenting-without-parents|new-family-traditions|helping-children-with-grief)$/;
 function display(){var n=0,l=d.querySelectorAll("aside.rtt-ad");for(var i=0;i<l.length;i++)if(slot(l[i])||l[i].classList.contains("mv-ad-slot"))n++;return n}
 function cards(){var made=0,groups=[],seen=[],l=d.querySelectorAll("section.rtt-pe-ride");
 for(var i=0;i<l.length;i++){var p=l[i].parentElement,k=seen.indexOf(p);if(k<0){seen.push(p);groups.push([])}groups[k<0?groups.length-1:k].push(l[i])}
@@ -104,9 +104,58 @@ if(d.readyState==="complete")later();else w.addEventListener("load",later);
 
 export const MV_CSS = `<style id="rtt-mv-css">aside.rtt-ad.rtt-ad--mv{display:block;margin:0;padding:0;border:0;min-height:0;clear:both}aside.rtt-ad.rtt-ad--mv:not(:has(*)){height:0;overflow:hidden}html.rtt-adfree aside.rtt-ad--mv,html.rtt-kids-mode aside.rtt-ad--mv{display:none!important}</style>`;
 
+/* Jacob DiBiase's final pass (Dec 15 2026), four items.
+
+   1. The organizer page. Slots before its headings (LIST) gave no slot on computers and one inside the sign-in card
+      (#rod-signin) on phones. He asked for slots outside every card, between the page's sections, so an ad can center
+      itself on any screen. The page is one Squarespace code block (#rod-wrap: the sign-in area #rod, then #rod-demo), so
+      the Worker puts the slots in as the page is served: one between #rod and #rod-demo, and one before each of
+      #rod-demo's main sections (six in all; none before the short calendar box, which sits right above the FAQ). Mediavine fills them in order and keeps its own spacing.
+   2. Also there: the "Sample dashboard, example numbers" label is width:max-content and pushed the page sideways on
+      phones 360px wide and under. It now stays inside its box and wraps.
+   3. The GoHighLevel chat bubble (on Our Story, from that page's own code) sits bottom right, where Mediavine puts the
+      adhesion ad and the video player. It draws itself inside its own shadow root, which Mediavine's CSS cannot reach,
+      so a script puts a style inside it: 300px up from the bottom (Jacob's first option), only while ads can run.
+   4. Ad-free pass holders. They already get no Mediavine at all: its script is added through rttAdGate, which never
+      runs for a pass holder (html.rtt-adfree, from the pass check in the header code) or in the kids view of museum
+      pages (html.rtt-kids-mode). As Jacob asked, body gets the class mv-ad-free whenever either is on, so Mediavine's
+      targeting can stand down too. test/mediavine.test.mjs */
+const MV_SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';
+export const ORG_PATH = "/christmas-events/organizer";
+export const ORG_BEFORE = [
+  '<div class="rod rod-demo" id="rod-demo"',
+  '<section class="rod-free"',
+  '<section id="lye-proof"',
+  '<section style="margin:0 0 22px" class="lye-sec rst" id="story"',
+  '<div class="rod-demo__intro">',
+  '<section class="rod-faq" id="organizer-faq"',
+];
+export const ORG_CSS = '<style id="rtt-org-mv">#rod-wrap>aside.rtt-ad--mv,#rod-demo>aside.rtt-ad--mv{width:100%;margin:0 auto;text-align:center}'
+  + '#rod-demo .rod-demo__frame:before{max-width:calc(100% - 24px)!important;box-sizing:border-box!important;white-space:normal!important;text-align:center}</style>';
+export function mvOrganizer(html, p) {
+  let out = String(html);
+  if (p !== ORG_PATH || out.includes('id="rtt-org-mv"')) return out;
+  for (const m of ORG_BEFORE) {
+    const i = out.indexOf(m);
+    if (i > -1 && out.indexOf(m, i + 1) < 0) out = out.slice(0, i) + MV_SLOT + out.slice(i);
+  }
+  const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + ORG_CSS + out.slice(h);
+  return out;
+}
+export const MV_AF = `<script id="rtt-mv-af">(function(w,d){var H=d.documentElement;
+function no(){return H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")}
+function chat(){var c=d.querySelector("chat-widget"),r=c&&c.shadowRoot;if(!r)return;if(no())c.removeAttribute("data-rtt-mv");else c.setAttribute("data-rtt-mv","");if(!r.getElementById("rtt-mv-chat")){var s=d.createElement("style");s.id="rtt-mv-chat";s.textContent=":host([data-rtt-mv]) .lc_text-widget,:host([data-rtt-mv]) .lc_text-widget--bubble{bottom:300px!important}";r.appendChild(s)}}
+function sync(){if(d.body)d.body.classList.toggle("mv-ad-free",no());chat()}
+try{new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:["class"]})}catch(e){}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",sync);else sync();
+var n=0,t=setInterval(function(){sync();var c=d.querySelector("chat-widget");if((c&&c.shadowRoot&&c.shadowRoot.getElementById("rtt-mv-chat"))||++n>60)clearInterval(t)},500);
+})(window,document);</script>`;
+
 export function mvInject(html, p) {
   let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
+  if (!out.includes('id="rtt-mv-af"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_AF + out.slice(h); }
+  out = mvOrganizer(out, p);
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);
     if (i > -1 && out.slice(i, i + 600).includes(MV_TAG)) out = out.slice(0, i) + MV_HOME_ON + out.slice(i + MV_HOME_SKIP.length);

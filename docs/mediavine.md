@@ -136,3 +136,23 @@ every width from 320px: "Cookies for stats and ads?" under 1,100px and "We use c
 ads, only if you say yes. Essential cookies are always on." from 1,100px, then Decline and Accept; Manage cookies from
 600px (on phones it is under Cookie preferences in the footer). The words and labels are swapped in the page's
 Squarespace settings (`sqWords` in cookiebar.js); the settings themselves are unchanged.
+
+## Jacob's final pass, Dec 15 2026
+
+1. **Organizer page slots** (`mvOrganizer`, `ORG_BEFORE`). Slots before headings put none on computers and one inside
+   the sign-in card on phones. The page is one Squarespace code block, so the Worker now adds six slots between its
+   sections, outside every card: between the sign-in area (`#rod`) and the demo (`#rod-demo`), then before the free
+   listing box, the proof carousel (`#lye-proof`), the story (`#story`), the dashboard intro and the FAQ
+   (`#organizer-faq`). The organizer page is off `LIST`. Checked with `?test=placeholders` at 1366, 820, 390, 360 and
+   320px: six filled slots, none inside a card.
+2. **Sideways scroll under 360px** on the organizer page: the "Sample dashboard, example numbers" label
+   (`.rod-demo__frame:before`, `width:max-content`) now has `max-width:calc(100% - 24px)` and wraps.
+3. **Chat bubble.** The GoHighLevel chat widget (`<chat-widget>`, only on Our Story, from that page's own code
+   injection) draws itself in a shadow root that Mediavine's CSS cannot reach. `MV_AF` puts a style inside it: the bubble
+   and its greeting sit 300px from the bottom on the right (Jacob's first option), only while ads can run
+   (`:host([data-rtt-mv])`). Mediavine already moved "Get the book" and the back to top button; nothing else is fixed
+   near the bottom (checked on guides, weekend pages, the hub, services, Christmas Live, Whistle Stop, train pages).
+4. **Ad-free visitors.** Pass holders never load Mediavine: the wrapper in the header adds its script through
+   `rttAdGate`, which never runs for `html.rtt-adfree` (the pass check) or `html.rtt-kids-mode`. `MV_AF` also mirrors
+   either class to `body.mv-ad-free` on every page, the homepage included, as Jacob asked, and takes it away if the
+   class goes.
