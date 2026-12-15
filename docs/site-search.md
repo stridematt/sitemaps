@@ -37,6 +37,18 @@ gifts row) and not on a Christmas Eve service search. Enter still opens the firs
 button a key event in GA") as **`search_gift_click`**, a GA4 key event: `placement` `banner` (this card) or
 `gift_search` (the gifts row on a gift search), `search_term`, `days_left`, `link_url`.
 
+**Phones and speed (Dec 14 2026).** Matt: "improve mobile friendliness and speed". Measured on an iPhone-sized
+screen with the CPU slowed 4x (network not counted): opening went from 574 to about 400 ms, and the first city guide
+moved up from 453 to 379 px.
+- The loader prefetches the sheet script (`<link rel=prefetch>`, low priority, cached a year) 2.5 s after the page has
+  loaded and gone idle, unless the reader saves data or is on 2G, so a tap does not wait on the network.
+- The first reach for search (hover, focus, touch) also starts the near-you answer (`window.__rttPreP`), so "This
+  weekend near you" arrives with the sheet instead of after it.
+- On phones the gift banner is one line ("Still need a gift?" and the days left) and the hotel card is its title and
+  the two date buttons.
+- The styles of the retired tile row are gone (1.3 KB).
+The loader is about 3.7 KB gzipped (test limit 10000 characters).
+
 **Gift banner and hotel card (Dec 14 2026, final).** Matt: "i liked the previous design when it was just christmas
 gifts. that was nice and on brand" and "i dont like that it says stay 22". The gold gift banner is back as it was. Under
 it, a matching gold card: "Need a hotel for the holidays?", "Family hotels near <place>, dates filled in", with two
