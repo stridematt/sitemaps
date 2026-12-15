@@ -31,6 +31,17 @@ async function run(search, act) {
   await new Promise((r) => setTimeout(r, 120));
   return { w, P, posts, evs };
 }
+// Dec 15 2026 (Matt: mobile and ADA): screen readers hear the checks and the result, the dialog is named by the result,
+// focus lands on the booking button, no "seats checked" age line
+{ const { w, P } = await run("?gclid=x&rtt_ab=control", async () => {});
+  const box = P.querySelector(".rtt-cp__box"), live = P.querySelector("[data-cp-live]");
+  assert.equal(live.getAttribute("role"), "status"); assert.equal(live.getAttribute("aria-live"), "polite");
+  assert.ok(/Seats are open/.test(live.textContent) && /Days with open seats/.test(live.textContent) && /Book now/.test(live.textContent), "result read out: " + live.textContent);
+  assert.equal(box.getAttribute("aria-labelledby"), "rtt-cp-h2", "dialog named by the result heading");
+  assert.equal(w.document.activeElement, P.querySelector(".rtt-cp__go"), "focus on the booking button");
+  assert.ok(!P.querySelector("[data-cp-age]") && !/Seats checked with the railroad/.test(P.textContent), "no seats checked line");
+  assert.ok([].every.call(P.querySelectorAll(".rtt-cp__steps li"), (li) => / done$/.test(li.getAttribute("aria-label") || "")), "each finished check says done");
+  ok("check pop a11y: steps and result announced, dialog renamed, focus on the button, no age line"); }
 // HTMLElement.offsetParent is null in jsdom; the focus trap is not under test here
 const names = (evs) => evs.map((e) => e[0]);
 
@@ -157,7 +168,9 @@ const names = (evs) => evs.map((e) => e[0]);
   assert.ok(!ins(ride), "off by default");
   assert.ok(!ins({ ...ride, story: { cp_insight: true }, fh_open: 9 }), "off while seats are plentiful");
   const h = TR.trCheckPop({ ...ride, story: { cp_insight: true }, few_left: true }, day);
-  assert.ok(h.includes("Seats on this train are going fast. Book your whole family in one reservation now, so you get your spots and can all sit together on the ride."));
+  const tip = (h.match(/<p class="rtt-cp__inst">([^<]*)<\/p>/) || [])[1] || "", nm = (h.match(/data-name="([^"]*)"/) || [])[1] || "";
+  assert.equal(tip, `Seats on the ${nm} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of the ${nm}.`, tip);
+  assert.ok(!/Blue Ridge\b/.test(tip) || /Blue Ridge/.test(nm), "train name, not the town");
   assert.ok(h.lastIndexOf("rtt-cp__ins\"") > h.indexOf("rtt-cp__tiles") && h.lastIndexOf("rtt-cp__ins\"") < h.indexOf("rtt-cp__go"), "after the checks, before the button");
   const w = h.slice(h.indexOf("data-cp-wait"), h.indexOf("data-cp-done"));
   assert.ok(w.indexOf("rtt-cp__ins") > -1 && w.indexOf("rtt-cp__ins") < w.indexOf("rtt-cp__steps"), "also shown during the checks, above the step list");
