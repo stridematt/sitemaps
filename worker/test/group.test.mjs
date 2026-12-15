@@ -308,4 +308,25 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(W.document.querySelector(".rgi"), null);
   console.log("ok gift");
 }
+
+// "? How it works" tab on the bar, on every kind of page; a tap before the script has loaded loads it and opens the sheet
+{
+  for (const kind of ["event", "gift"]) {
+    const loader = groupLoader(kind).replace(/^<script[^>]*>|<\/script>$/g, "");
+    const dom = new JSDOM(`<!doctype html><html><head></head><body><div class="rib"><div class="rib__in"><span class="rib__t">Invite a friend to join you this Christmas</span><button class="rib__go"><span>Invite</span></button></div></div></body></html>`,
+      { url: SITE + "/x", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+    const W = dom.window, D = W.document, added = [];
+    const ap = D.head.appendChild.bind(D.head); D.head.appendChild = (el) => { if (el.tagName === "SCRIPT" && el.src) { added.push(el.src); return el; } return ap(el); };
+    W.eval(loader);
+    const b = D.querySelector(".rib > .rgh-tab");
+    assert.ok(b && b.tagName === "BUTTON" && /How it works/.test(b.textContent) && b.getAttribute("aria-label") === "How inviting works", kind + " tab");
+    assert.ok(D.getElementById("rgh-tab-css"), "its style");
+    let opened = null; b.click();
+    assert.ok(added.some((s) => s.includes("/rtt/group.")) && W.__rghWant === 1, "loads the script and remembers the tap");
+    W.rttInviteHelp = (f) => { opened = f; }; b.click();
+    assert.equal(opened, "bar", "opens How this works");
+    assert.equal(D.querySelectorAll(".rgh-tab").length, 1, "once");
+  }
+  console.log("ok bar tab");
+}
 console.log("group tests passed");
