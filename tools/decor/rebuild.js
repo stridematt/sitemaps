@@ -172,6 +172,9 @@
     if (!apply) return { slug, html, before: b.html.length, after: html.length };
     await save(slug, post);
     b.html = html; if (b.wysiwyg) b.wysiwyg.source = html;
+    // Posts made through the API have no author, and Squarespace refuses a save without one: the signed-in editor, as
+    // when the post is saved from the editor
+    if (!post.authorId) { const acct = window.Static && Static.SQUARESPACE_CONTEXT && Static.SQUARESPACE_CONTEXT.authenticatedAccount; if (acct && acct.id) post.authorId = acct.id; }
     if (spec.seoDesc) { post.seoData = post.seoData || {}; post.seoData.seoDescription = spec.seoDesc; }
     await put(url, post);
     return { slug, written: true, after: html.length };
