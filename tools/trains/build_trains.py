@@ -805,7 +805,17 @@ def apply_stories(rides, states=None):
             S.update(json.load(open(f, encoding='utf-8')))
         except Exception as e:
             print(f'skipping {f}: {e}', file=sys.stderr)
+    # Dec 15 2026 (Matt): Santa's pick for the check popup, one small file for every ride (tools/trains/picks.json,
+    # keyed by ride id: name and why, from the railroad's own booking listing)
+    try:
+        PK = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
+    except Exception:
+        PK = {}
     for r in rides:
+        if PK.get(r['id']):
+            r['cp_rec'] = PK[r['id']]
+        else:
+            r.pop('cp_rec', None)
         st = S.get(r['id'])
         if st:
             r['story'] = st

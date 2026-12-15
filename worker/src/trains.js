@@ -5393,24 +5393,26 @@ function trCheckPop(t, day) {
   // Dec 15 2026 (Matt): the train's own name, never the town, and a candy cane in place of the lightbulb (Unicode
   // has no candy cane emoji, so it is drawn)
   // Dec 15 2026 (Matt: "unique recommendation per railroad"): a ride's story can name one seat or car we recommend
-  // (cp_rec: {name, why}), shown after the checks as Our pick; the name and reason come from the railroad's own listing
-  const cr = t.story && t.story.cp_rec && t.story.cp_rec.name ? t.story.cp_rec : null;
-  const pick = cr ? `<div class="rtt-cp__pick" role="note"><p class="rtt-cp__pkl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="gb" x="3.5" y="10" width="17" height="10.5" rx="1.5"/><rect class="gl" x="2.5" y="7" width="19" height="4" rx="1"/><path class="gr" d="M12 7v13.5M12 7c-1.5-3.5-5.5-3.5-5-.5.4 1.6 3.4 1 5 .5zm0 0c1.5-3.5 5.5-3.5 5-.5-.4 1.6-3.4 1-5 .5z"/></svg>Santa&rsquo;s pick</p><p class="rtt-cp__pkt">We recommend the <b>${trEsc(cr.name)}</b> for this train.${cr.why ? ` ${trEsc(cr.why)}` : ""}</p></div>` : "";
+  // (cp_rec: {name, why}, or Matt's own words as {text}), shown after the checks as Santa's pick; the name and reason come from the railroad's own listing
+  const cr0 = t.cp_rec || (t.story && t.story.cp_rec), cr = cr0 && (cr0.name || cr0.text) ? cr0 : null;
+  const pick = cr ? `<div class="rtt-cp__pick" role="note"><p class="rtt-cp__pkl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="gb" x="3.5" y="10" width="17" height="10.5" rx="1.5"/><rect class="gl" x="2.5" y="7" width="19" height="4" rx="1"/><path class="gr" d="M12 7v13.5M12 7c-1.5-3.5-5.5-3.5-5-.5.4 1.6 3.4 1 5 .5zm0 0c1.5-3.5 5.5-3.5 5-.5-.4 1.6-3.4 1-5 .5z"/></svg>Santa&rsquo;s pick</p><p class="rtt-cp__pkt">${cr.text ? trEsc(cr.text) : `We recommend the <b>${trEsc(cr.name)}</b> for this train.${cr.why ? ` ${trEsc(cr.why)}` : ""}`}</p></div>` : "";
   // Dec 15 2026 (Matt): under "Not ready yet?", a link that opens the phone's messages app with a ready text to a friend:
   // the train's name, why, and where it leaves from (the railroad's street address when we have it). Opt-in per ride
   // (story cp_text)
   const ma = t.museum_address || null, addr = ma && ma.streetAddress ? `${ma.streetAddress}, ${ma.addressLocality}, ${ma.addressRegion} ${ma.postalCode || ""}`.trim() : [t.station, trStateName(t)].filter(Boolean).join(", ");
   const tn0 = /^(the\s|[^\s]+['’]s\s)/i.test(nm) ? nm : `the ${nm}`;
   const smsBody = `Should we book ${tn0}? It looks like a magical way to celebrate Christmas.${addr ? `\n\nHere is the address of where the train is: ${addr}` : ""}${t.page ? `\n\nhttps://www.rallytakesthetrain.com${t.page}?utm_source=sms&utm_medium=share&utm_campaign=check_pop_text` : ""}`;
-  const txt = t.story && t.story.cp_text ? `<a class="rtt-cp__txt" href="${trEsc("sms:?&body=" + encodeURIComponent(smsBody))}" data-cp-text><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Text a friend about this train<span class="rtt-tr-sr"> (opens your messages app)</span></a>` : "";
+  const txt = !(t.story && t.story.cp_text === false) ? `<a class="rtt-cp__txt" href="${trEsc("sms:?&body=" + encodeURIComponent(smsBody))}" data-cp-text><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Text a friend about this train<span class="rtt-tr-sr"> (opens your messages app)</span></a>` : "";
   // Dec 15 2026 (Matt: "show the button sooner"): the result reads check mark, tiles, urgency line, then the booking
   // button; the family tip and the pick follow it, and the "Live prices and seat-by-seat availability" line is gone
   // (it repeated the button). The whole check now runs in about 1.5 seconds (it took about 4)
   // Dec 15 2026 (Matt: "its a little glitchy"): the popup moves to the end of <body> when it opens, so no site bar
   // (cookie banner, remove ads bar, invite bar) can sit on top of it, those bars hide while it is open, and the box
   // grows smoothly from the checks to the result instead of jumping
+  // Dec 15 2026 (Matt: "push like for corinth"): the family tip (still only while seats are short), Santa's pick (picks.json)
+  // and Text a friend now show on every ride's popup; a story can turn the tip or the text off with cp_insight or cp_text false
   const tn = /^(the\s|[^\s]+['’]s\s)/i.test(nm) ? nm : `the ${nm}`;
-  const insight = t.story && t.story.cp_insight && few ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cc-w" d="M8 22V9a4 4 0 0 1 8 0v1"/><path class="cc-r" d="M8 22V9a4 4 0 0 1 8 0v1"/></svg>Family tip</p><p class="rtt-cp__inst">Seats on ${trEsc(tn)} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of ${trEsc(tn)}.</p></div>` : "";
+  const insight = !(t.story && t.story.cp_insight === false) && few ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cc-w" d="M8 22V9a4 4 0 0 1 8 0v1"/><path class="cc-r" d="M8 22V9a4 4 0 0 1 8 0v1"/></svg>Family tip</p><p class="rtt-cp__inst">Seats on ${trEsc(tn)} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of ${trEsc(tn)}.</p></div>` : "";
   // Dec 14 2026 (Matt, Seashore Lines): a ride booked by day (book_days) lists each open day under the main button,
   // each opening that day's FareHarbor listing
   const so = new Set(t.sold_dates || []), bdays = t.book_days ? Object.keys(t.book_days).sort().filter((d) => d >= day && !so.has(d) && trLeft(t, d, day)) : [];
@@ -5511,7 +5513,7 @@ a.rtt-cp__txt svg{flex:none;width:18px;height:18px;fill:none;stroke:#f2c14e;stro
 .rtt-cp.is-ask .rtt-cp__tiles,.rtt-cp.is-ask .rtt-cp__urg,.rtt-cp.is-ask .rtt-cp__tease,.rtt-cp.is-ask .rtt-cp__burst,.rtt-cp.is-ask .rtt-cp__later{display:none}
 .rtt-cp.is-ask .rtt-cp__em{margin:0 0 12px;order:-1}.rtt-cp.is-ask [data-cp-done]{display:flex;flex-direction:column}.rtt-cp.is-ask .rtt-cp__h--ok{order:-2;margin-bottom:10px!important}
 @media (max-width:360px){.rtt-cp__row{flex-direction:column}.rtt-cp__send{width:100%}}
-html.rtt-cp-on,html.rtt-cp-on body{overflow:hidden!important;overscroll-behavior:none}html.rtt-cp-on .rtt-sb,html.rtt-cp-on .rtt-mxs,html.rtt-cp-on .rpl-bar,html.rtt-cp-on .rib,html.rtt-cp-on .rtl-ms,html.rtt-cp-on .gdpr-cookie-banner{visibility:hidden}.rtt-cp{z-index:2147483646!important}.rtt-cp__bg{touch-action:none}
+html.rtt-cp-on,html.rtt-cp-on body{overflow:hidden!important;overscroll-behavior:none}html.rtt-cp-on .rtt-sb,html.rtt-cp-on .rtt-mxs,html.rtt-cp-on .rpl-bar,html.rtt-cp-on .rib,html.rtt-cp-on .rtl-ms,html.rtt-cp-on .rtb,html.rtt-cp-on .gdpr-cookie-banner{visibility:hidden}.rtt-cp{z-index:2147483646!important}.rtt-cp__bg{touch-action:none}
 .rtt-cp{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 .rtt-cp__box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .rtt-cp__tile{overflow-wrap:anywhere}.rtt-cp__x,a.rtt-cp__go{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
