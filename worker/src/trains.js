@@ -5376,6 +5376,7 @@ function trCheckPop(t, day) {
   // Dec 15 2026 (Matt, Corinth demo): after the checks, an insight that the train will sell out and to book the whole
   // group on one reservation to sit together. Shown only on rides whose story turns it on (cp_insight) and only while
   // the ride data says seats are short (few), so the sell-out line is backed by the seat check
+  // Dec 15 2026 (Matt): it also shows while the checks run, above the step list, so it stays on screen throughout
   const insight = t.story && t.story.cp_insight && few ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Family tip</p><p class="rtt-cp__inst">Seats on this train are going fast. Book your whole family in one reservation now, so you get your spots and can all sit together on the ride.</p></div>` : "";
   // Dec 14 2026 (Matt, Seashore Lines): a ride booked by day (book_days) lists each open day under the main button,
   // each opening that day's FareHarbor listing
@@ -5391,7 +5392,7 @@ function trCheckPop(t, day) {
 <p class="rtt-cp__eb">${trEsc(nm)}${town ? ` · ${trEsc(town)}` : ""}</p>
 <div class="rtt-cp__wait" data-cp-wait><h2 class="rtt-cp__h" id="rtt-cp-h">Checking prices and availability</h2>
 <div class="rtt-cp__track" aria-hidden="true"><span class="rtt-cp__fill" data-cp-fill></span>${train}<canvas class="rtt-cp__rt"></canvas></div>
-<ol class="rtt-cp__steps" role="status">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
+${insight}<ol class="rtt-cp__steps" role="status">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
 <div class="rtt-cp__done" data-cp-done hidden><i class="rtt-cp__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><h2 class="rtt-cp__h rtt-cp__h--ok"><span class="rtt-cp__ok" aria-hidden="true">✓</span>Seats are open</h2>
 <div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>${insight}
 <p class="rtt-cp__urg${few ? " is-few" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
