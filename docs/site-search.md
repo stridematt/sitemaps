@@ -57,6 +57,14 @@ on it (the links stay `rel="sponsored"`). On phones the two buttons sit side by 
 "Plan your holidays" tile row is gone. The search answer cache key is `v3`: answers saved before the hotel card had no
 `geo`, so "san diego" showed no hotels while "san dieg" did; bump the key whenever the answer's fields change.
 
+**Decorations banner (Dec 14 2026).** Matt: "add a 4th thing under gifts, same style and have it say still need to
+decorate? and link to /gift-guides/best-christmas-decorations". Under the hotel card, in the gift banner's gold: "Still
+need to decorate? Our picks for your home", "Decorations for the tree, front door, mantel and table" (phones: the title
+alone), a tree icon. Same conditions as the gift banner (with results, before December 25, not on a Christmas Eve
+service search), and also on a decorations search with no results (`DECOR_RX`: decorations, ornaments, wreaths,
+garlands, tree toppers, stockings, tinsel, mantel). Enter still opens the first guide or event. GA4:
+**`search_decor_click`** (`search_term`, `days_left`, `link_url`), plus `site_search_select` type `decor`.
+
 **Hotel row (Dec 14 2026).** Matt: "add a need a hotel during christmas or new years? to search under gifts and
 integrate with stay 22". Right under the gift banner: "Need a hotel for Christmas or New Year's?", "Family hotels near
 <place> · Dec 24 to 26" (after Christmas: Dec 31 to Jan 2; gone after Jan 1), marked Stay22. It links to Stay22's Allez
