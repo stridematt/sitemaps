@@ -112,3 +112,5 @@ there too"): the "? How it works" line now sits inside the bar, under its words 
 `.rgh-col`, in the words' place between the picture and the button). The words still open the share sheet; the line opens
 the walkthrough. The bar grows by one short line (about 65px tall on a 390px phone); the mobile hub measures it, so the
 lift for the gift list button still clears it.
+Made easier to tap the same day (Matt: "make it better for tapping"): a filled 28px pill with a ? circle and an arrow,
+13px words, a tap area about 46px tall and 26px wider than the pill, a pressed look, and no text selection on a long press.
