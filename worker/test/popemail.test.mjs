@@ -38,6 +38,7 @@ async function run(search, act) {
   assert.equal(live.getAttribute("role"), "status"); assert.equal(live.getAttribute("aria-live"), "polite");
   assert.ok(/Seats are open/.test(live.textContent) && /Days with open seats/.test(live.textContent) && /Book now/.test(live.textContent), "result read out: " + live.textContent);
   assert.equal(box.getAttribute("aria-labelledby"), "rtt-cp-h2", "dialog named by the result heading");
+  assert.equal(P.parentNode, w.document.body, "opens at the end of body, above every site bar");
   assert.equal(w.document.activeElement, P.querySelector(".rtt-cp__go"), "focus on the booking button");
   assert.ok(!P.querySelector("[data-cp-age]") && !/Seats checked with the railroad/.test(P.textContent), "no seats checked line");
   assert.ok([].every.call(P.querySelectorAll(".rtt-cp__steps li"), (li) => / done$/.test(li.getAttribute("aria-label") || "")), "each finished check says done");
