@@ -934,7 +934,8 @@
   "cp_rec": {
    "name": "Private Lounge Adirondack Lodge",
    "why": "It is your own cozy lounge at the back of the train for up to 15 guests, so the whole family can share the Christmas ride together."
-  }
+  },
+  "cp_text": true
  },
  "ny-gowanda": {
   "lede": "The New York and Lake Erie Railroad's Santa Express is a one-hour round trip from the depot at 50 Commercial Street in Gowanda, in Cattaraugus County south of Buffalo. Santa walks from car to car greeting children and handing each one a small gift, with holiday music and decorations on board. Tickets are $24 for adults and $20 for children, and it runs on only four December days.",
