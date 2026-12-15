@@ -52678,7 +52678,7 @@
    "price_low": 20,
    "price_high": 130,
    "free": false,
-   "tickets": "On sale: the Sunday, December 13 5:00 pm train and every train December 19 to 24 were open for booking on FareHarbor (checked December 13, 2026)",
+   "tickets": "On sale: every train December 19 to 24 was open for booking on FareHarbor; on Saturday, December 19 the 11:00 am train was down to 14 seats (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; heated coaches",
@@ -52776,7 +52776,7 @@
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
-   "sched_checked": "2026-12-03",
+   "sched_checked": "2026-12-14",
    "departures": 47,
    "tiers": [
     [
@@ -52812,7 +52812,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor booking page on December 13, 2026; prices are for the first train each day and change by date.",
    "status_source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "The Colebrookdale Railroad runs restored Edwardian-era coaches out of Boyertown into what it calls the Secret Valley, a wooded stretch of Berks County where Pennsylvania's iron industry was born. On Santa's Polar Bear Express, a one-hour round trip, Santa visits every car with a gift for each child and takes their Christmas letters.",
     "sections": [
@@ -61120,9 +61120,9 @@
    "price_low": 17,
    "price_high": 26,
    "free": false,
-   "tickets": "On sale: on December 14 every night from December 26 to January 10 had seats; December 26 to 28 were down to 1 spot on several trains, and the 8:00 pm December 26 and 5:00 pm December 27 trains were waitlist only (checked December 14, 2026)",
+   "tickets": "Limited this weekend: on Saturday, December 26 and Sunday, December 27 only the 6:30 pm train had a seat (1 spot each), with 5:00 and 8:00 pm on a waitlist; December 28 was down to its last few spots at 5:00 and 6:30 pm. Every train December 29 to January 10 had seats (checked December 14, 2026)",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
@@ -61208,10 +61208,12 @@
    },
    "sold_times": {
     "2026-12-26": [
+     "17:00",
      "20:00"
     ],
     "2026-12-27": [
-     "17:00"
+     "17:00",
+     "20:00"
     ]
    },
    "tiers": [

@@ -13916,7 +13916,7 @@
 "source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-14",
 "departures": 47
 },
 "pa-colebrookdale-night": {
@@ -15854,10 +15854,12 @@
 "departures": 32,
 "sold_times": {
 "2026-12-26": [
+"17:00",
 "20:00"
 ],
 "2026-12-27": [
-"17:00"
+"17:00",
+"20:00"
 ]
 }
 },

@@ -1179,7 +1179,7 @@
   "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
   "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "On sale: on December 14 every night from December 26 to January 10 had seats; December 26 to 28 were down to 1 spot on several trains, and the 8:00 pm December 26 and 5:00 pm December 27 trains were waitlist only (checked December 14, 2026)",
+  "tickets": "Limited this weekend: on Saturday, December 26 and Sunday, December 27 only the 6:30 pm train had a seat (1 spot each), with 5:00 and 8:00 pm on a waitlist; December 28 was down to its last few spots at 5:00 and 6:30 pm. Every train December 29 to January 10 had seats (checked December 14, 2026)",
   "price": "Coach: adults 13 and up $26; children 2 to 12 $17; under 2 free on a lap",
   "price_low": 17,
   "price_high": 26,
@@ -1201,7 +1201,7 @@
    ]
   ],
   "tz": "-05:00",
-  "few_left": null,
+  "few_left": true,
   "sold_dates": []
  },
  "tn-delano-hiwassee-holiday": {
@@ -3976,9 +3976,9 @@
  "pa-colebrookdale": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor booking page on December 13, 2026; prices are for the first train each day and change by date.",
-  "tickets": "On sale: the Sunday, December 13 5:00 pm train and every train December 19 to 24 were open for booking on FareHarbor (checked December 13, 2026)",
+  "tickets": "On sale: every train December 19 to 24 was open for booking on FareHarbor; on Saturday, December 19 the 11:00 am train was down to 14 seats (checked December 14, 2026)",
   "price": "December 13, 19 and 20: coach $60 adults and seniors, $50 children 2 to 12; family class (Dining Car, Beaver Car) $65 and $55; first class (Parlor Car, Lounge Car) $105 a seat. December 21 to 23: coach $70 and $60, family class $80 and $65, first class $130. Christmas Eve: coach $55 and $45, family class $60 and $50. Toddlers under 2 $20 in coach, $25 to $30 in family class; FareHarbor adds a 6% booking fee at checkout",
   "price_low": 20,
   "price_high": 130,
