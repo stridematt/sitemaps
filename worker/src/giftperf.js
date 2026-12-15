@@ -233,26 +233,33 @@ export function decorClean(html) {
   // quick answer: drop the sale and "prices checked" sentences and the typed prices
   out = out.replace(/(<p class="gg2-note dx-qa">)([\s\S]*?)(<\/p>)/, (m, a, body, z) => {
     const lead = (/^<b>[^<]*<\/b>\s*/.exec(body) || [""])[0];
-    const sent = body.slice(lead.length).split(/(?<=\.)\s+(?=[A-Z0-9])/)
+    const sent = body.slice(lead.length).replace(/\s*Prices (?:last )?checked[\s\S]*$/i, "").split(/(?<=[a-z0-9%)]\.)\s+(?=[A-Z0-9])/)
       .filter((t) => !BF.test(t) && !/^Prices checked/i.test(t))
-      .map((t) => t.replace(/\s+at \$[\d,]+(?:\.\d\d)?(?=[\s.,;])/g, "").replace(/\s+at \d+% off(?=[\s.,;])/g, ""));
+      .map((t) => t.replace(/\s*\(\$[\d,]+(?:\.\d\d)?\)/g, "").replace(/\s+at \$[\d,]+(?:\.\d\d)?(?=[\s.,;])/g, "").replace(/\s+at \d+% off(?=[\s.,;])/g, ""));
     return a + lead + sent.join(" ") + z;
   });
   // the "prices last checked" note: prices are live now
   out = out.replace(/<p class="dx-chk">[\s\S]*?<\/p>/, '<p class="dx-chk">Prices on this page are Amazon&rsquo;s, updated every hour, each with the time it was checked. They can change, and the price on Amazon when you buy is the one that applies. As an Amazon Associate we earn from qualifying purchases.</p>');
   // the deals section: today's deals, no Black Friday dates, no link to the Cyber page
-  const c = out.indexOf('id="gg-cyber"');
-  if (c > 0) {
+  const sid = out.includes('id="gg-cyber"') ? "gg-cyber" : out.includes('id="cyber-monday"') ? "cyber-monday" : "";
+  const c = sid ? out.indexOf(`id="${sid}"`) : -1;
+  if (c > 0 && !out.includes(`id="${sid}">On sale on Amazon today`)) {
     const hs = out.lastIndexOf("<h2", c), he = out.indexOf("</h2>", c) + 5;
     const next = out.indexOf("<h2", he), end = next > 0 ? next : out.length;
     let sec = out.slice(hs, end);
-    const topic = (/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(sec) || [, ""])[1].replace(/^\s*Black Friday and Cyber Monday\s*/i, "").replace(/\s*deals\s*$/i, "").trim();
-    sec = sec.replace(/(<h2[^>]*>)[\s\S]*?(<\/h2>)/, `$1On sale on Amazon today${topic ? ": " + topic : ""}$2`);
+    const topic = (/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(sec) || [, ""])[1].replace(/^\s*Black Friday and Cyber Monday\s*/i, "").replace(/^deals\s+/i, "").replace(/\s*deals\s*$/i, "").trim();
+    sec = sec.replace(/(<h2[^>]*>)[\s\S]*?(<\/h2>)/, `$1On sale on Amazon today${!topic ? "" : /^for\b/i.test(topic) ? " " + topic : ": " + topic}$2`);
     sec = sec.replace(/(<\/h2>)\s*<p>[\s\S]*?<\/p>/, "$1<p>These are marked down on Amazon as we write, with today&rsquo;s price and saving on each. Sales change daily, so check the price before you buy.</p>");
     sec = sec.replace(/<p>(?:(?!<\/p>)[\s\S])*?<\/p>(?=\s*$)/, (p) => (BF.test(p) || DEAD_LINK.test(p) ? "" : p));
     out = out.slice(0, hs) + sec + out.slice(end);
-    out = out.replace(/(<a href="#gg-cyber">)[^<]*(<\/a>)/g, "$1On sale today$2");
+    out = out.replace(new RegExp(`(<a href="#${sid}">)[^<]*(</a>)`, "g"), "$1On sale today$2");
   }
+  // other paragraphs that still talk about Black Friday or Cyber Monday: drop those sentences
+  out = out.replace(/<p>((?:(?!<\/?p[ >])[\s\S])*?)<\/p>/g, (m, body) => {
+    if (!BF.test(body)) return m;
+    const keep = body.split(/(?<=[a-z0-9%)]\.)\s+(?=[A-Z0-9<])/).filter((t) => !BF.test(t) && !DEAD_LINK.test(t));
+    return keep.length ? `<p>${keep.join(" ")}</p>` : "";
+  });
   // FAQ: the Black Friday question, from the page and from FAQPage alike
   out = out.replace(/<details>\s*<summary>(?:(?!<\/summary>)[\s\S])*?(?:Black Friday|Cyber Monday)(?:(?!<\/summary>)[\s\S])*?<\/summary>[\s\S]*?<\/details>/gi, "");
   out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, json, z) => {
@@ -262,6 +269,10 @@ export function decorClean(html) {
       if (Array.isArray(o)) return o.map(walk);
       if (o && typeof o === "object") {
         if (o["@type"] === "FAQPage" && Array.isArray(o.mainEntity)) o.mainEntity = o.mainEntity.filter((q) => !BF.test(q.name || ""));
+        for (const k of ["about", "mentions", "keywords"]) {
+          if (Array.isArray(o[k])) o[k] = o[k].filter((t) => !BF.test(typeof t === "string" ? t : t && t.name || ""));
+          else if (typeof o[k] === "string" && k === "keywords") o[k] = o[k].split(/\s*,\s*/).filter((t) => !BF.test(t)).join(", ");
+        }
         for (const k of Object.keys(o)) o[k] = walk(o[k]);
       }
       return o;
