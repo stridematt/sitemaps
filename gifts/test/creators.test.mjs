@@ -2,7 +2,7 @@
 // Run: node gifts/test/creators.test.mjs
 import assert from "node:assert/strict";
 import { shape, getItems, _resetForTests } from "../worker/src/creators.js";
-import worker, { liveDetails, liveFields, refreshAll } from "../worker/src/index.js";
+import worker, { liveDetails, liveFields, refreshAll, runResearch } from "../worker/src/index.js";
 
 let n = 0;
 const t = async (name, fn) => { _resetForTests(); await fn(); n++; console.log("ok  ", name); };
@@ -180,6 +180,34 @@ await t("hourly refresh also keeps the decoration watch list warm, and works bef
   assert.ok(db.cache.has("a:B0F3DECO01"));
   const r2 = await refreshAll(env(fakeDB(kids)), fakeNet(calls));
   assert.equal(r2.refreshed, 2, "no gift_watch table yet: kids only, no error");
+});
+
+
+await t("research queue runs queued searches with Amazon's rating filter, retries without sales rank, records errors", async () => {
+  const rows = [{ id: 1, keywords: "christmas wreath", search_index: "HomeAndKitchen", min_rating: 4, sort_by: "AvgCustomerReviews", page: 1 }, { id: 2, keywords: "broken", search_index: "All", min_rating: 4, sort_by: "Relevance", page: 1 }];
+  const upd = [];
+  const db = { prepare: (sql) => ({ _a: [], bind(...a) { return { ...this, _a: a }; }, async all() { return { results: /gift_research/.test(sql) ? rows : [] }; }, async run() { upd.push([sql, this._a]); return {}; } }) };
+  const calls = [];
+  const net = async (url, init) => {
+    const body = JSON.parse(init.body); calls.push(body);
+    if (url.endsWith("/auth/o2/token")) return new Response(JSON.stringify({ access_token: "tok", expires_in: 3600 }));
+    if (body.keywords === "broken") return new Response("x", { status: 500 });
+    if (body.resources.includes("browseNodeInfo.websiteSalesRank")) return new Response("bad", { status: 400 });
+    return new Response(JSON.stringify({ searchResult: { items: [item("B0WREATH01", { reviews: true })] } }));
+  };
+  const r = await runResearch(env(db), net);
+  assert.equal(r.ran, 2);
+  const s1 = calls.filter((c) => c.keywords === "christmas wreath");
+  assert.equal(s1.length, 2, "retried without the sales rank resource");
+  assert.equal(s1[0].minReviewsRating, 4); assert.equal(s1[0].sortBy, "AvgCustomerReviews"); assert.equal(s1[0].searchIndex, "HomeAndKitchen");
+  const done = upd.find((u) => /status='done'/.test(u[0]));
+  assert.equal(JSON.parse(done[1][0])[0].asin, "B0WREATH01"); assert.equal(done[1][1], 1);
+  assert.ok(upd.some((u) => /status='error'/.test(u[0]) && u[1][1] === 2));
+});
+
+await t("research queue does nothing before its table exists", async () => {
+  const db = { prepare: () => ({ bind() { return this; }, async all() { throw new Error("no such table: gift_research"); } }) };
+  assert.deepEqual(await runResearch(env(db), async () => { throw new Error("no calls"); }), { ran: 0 });
 });
 
 console.log(`ALL PASS (${n})`);

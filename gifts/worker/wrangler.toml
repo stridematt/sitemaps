@@ -29,6 +29,6 @@ CREATORS_DISCOVER = "0"
 
 # Hourly refresh of every active gift's photo, price and stars (about 70 Creators API calls an hour).
 [triggers]
-crons = ["7 * * * *"]
+crons = ["7 * * * *", "*/2 * * * *"]
 
 # Secrets (never in this file):  wrangler secret put CREATORS_CLIENT_ID / CREATORS_CLIENT_SECRET

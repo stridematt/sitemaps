@@ -110,4 +110,18 @@ export async function searchItems(env, keywords, { minPrice, maxPrice, searchInd
   return (j.searchResult?.items || []).map((it) => shape(it));
 }
 
+// Research search (Dec 14 2026, decoration guides): Amazon's own rating filter and sort, plus the sales rank when
+// Amazon returns it. minReviewsRating keeps items rated above that value; sortBy is one of Amazon's strings
+// (AvgCustomerReviews, Featured, Relevance, ...). If Amazon refuses the sales rank resource, the search runs without it.
+export async function researchItems(env, { keywords, searchIndex = "All", minReviewsRating = 4, sortBy = "Relevance", itemPage = 1, minPrice, maxPrice } = {}, fetchImpl) {
+  const base = { keywords, itemCount: 10, searchIndex, itemPage, sortBy };
+  if (minReviewsRating) base.minReviewsRating = minReviewsRating;
+  if (minPrice) base.minPrice = Math.round(minPrice);
+  if (maxPrice) base.maxPrice = Math.round(maxPrice);
+  let j;
+  try { j = await call(env, "/catalog/v1/searchItems", { ...base, resources: [...RES, "browseNodeInfo.websiteSalesRank"] }, fetchImpl); }
+  catch (e) { if (!/ 400$/.test(String(e.message))) throw e; j = await call(env, "/catalog/v1/searchItems", { ...base, resources: RES }, fetchImpl); }
+  return (j.searchResult?.items || []).map((it) => ({ ...shape(it), salesRank: it.browseNodeInfo?.websiteSalesRank?.salesRank ?? null }));
+}
+
 export function _resetForTests() { tokenCache = { value: null, exp: 0 }; lastCall = 0; }
