@@ -38,6 +38,7 @@ async function run(search, act) {
   assert.equal(live.getAttribute("role"), "status"); assert.equal(live.getAttribute("aria-live"), "polite");
   assert.ok(/Seats are open/.test(live.textContent) && /Days with open seats/.test(live.textContent) && /Book now/.test(live.textContent), "result read out: " + live.textContent);
   assert.equal(box.getAttribute("aria-labelledby"), "rtt-cp-h2", "dialog named by the result heading");
+  assert.equal(P.parentNode, w.document.body, "opens at the end of body, above every site bar");
   assert.equal(w.document.activeElement, P.querySelector(".rtt-cp__go"), "focus on the booking button");
   assert.ok(!P.querySelector("[data-cp-age]") && !/Seats checked with the railroad/.test(P.textContent), "no seats checked line");
   assert.ok([].every.call(P.querySelectorAll(".rtt-cp__steps li"), (li) => / done$/.test(li.getAttribute("aria-label") || "")), "each finished check says done");
@@ -60,6 +61,11 @@ async function run(search, act) {
   assert.ok(/^Should we book the .+\? It looks like a magical way to celebrate Christmas\./.test(body) && body.includes("Here is the address of where the train is: 9 Railroad Place, Corinth, NY 12822"), body);
   assert.ok(h.indexOf(`class="rtt-cp__txt"`) > h.indexOf("data-cp-em"), "below Not ready yet");
   ok("check pop: text a friend link with the train, the line and the address"); }
+// Dec 15 2026: the popup, its styles and script move to the top of <body> so it shows before the rest of the page
+{ const pg = `<html><head></head><body class="b"><header>H</header><main><p>x</p>${html}<footer>F</footer></main></body></html>`, o = TR.trCpFirst(pg);
+  assert.ok(o.startsWith('<html><head></head><body class="b"><div class="rtt-cp" id="rtt-cp"') && o.indexOf("<header>") > o.indexOf('id="rtt-cp-js"') && o.length === pg.length, "moved whole to the top of body");
+  assert.equal(TR.trCpFirst("<html><body><p>no popup</p></body></html>"), "<html><body><p>no popup</p></body></html>");
+  ok("check pop: placed at the top of body"); }
 // HTMLElement.offsetParent is null in jsdom; the focus trap is not under test here
 const names = (evs) => evs.map((e) => e[0]);
 
