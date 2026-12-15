@@ -21,6 +21,7 @@ import { menuInject } from "./menu.js";
 import { hnInject, hnSteady } from "./headnav.js";
 import { xhSettle, bgSettle } from "./xhsettle.js";
 import { inviteInject } from "./invite.js";
+import { groupInject, groupApi, groupAsset, GROUP_API, GROUP_JS_PREFIX } from "./group/index.js";   // Dec 15 2026: invite groups (I'm in, who is coming, invite someone else)
 import { nfInject } from "./notfound.js";
 import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS_PREFIX, SS_JS, ssInject, searchLog, searchRequest, SS_LOG_PATH, SS_REQ_PATH, planCount, PLAN_COUNT_PATH, ssPersonal } from "./sitesearch.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
@@ -11912,7 +11913,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return giftpopInject(inviteInject(popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p), p), p);   // Dec 13 2026: the Christmas gift pop-up on every page (src/giftpop/index.js)   // Dec 11 2026: Invite a friend on every guide (src/invite.js)   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
+  return groupInject(giftpopInject(inviteInject(popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p), p), p), p);   // Dec 15 2026: invite groups on event pages and guides (src/group/index.js)   // Dec 13 2026: the Christmas gift pop-up on every page (src/giftpop/index.js)   // Dec 11 2026: Invite a friend on every guide (src/invite.js)   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
      // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
      // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
@@ -13917,6 +13918,9 @@ var index_default = {
       // the hub search: events, Christmas trains and Christmas Eve services around one place (src/nearall.js)
       // Dec 6 2026: the header search on every page (src/sitesearch.js): one answer per query, and the sheet's script
       // Dec 6 2026: what people search for, and "We'll find it for you" requests (src/sitesearch.js, rally-offers)
+      // Dec 15 2026: invite groups (src/group/index.js): the API and the card's script
+      if (du.pathname.startsWith(GROUP_API)) return await groupApi(request, env, ctx);
+      if (du.pathname.startsWith(GROUP_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return groupAsset(du.pathname, request.method);
       if (du.pathname === PLAN_COUNT_PATH) { try { return await planCount(request, env); } catch (e) { return new Response(null, { status: 204 }); } }
       if (du.pathname === SS_LOG_PATH) { try { return await searchLog(request, env, ctx); } catch (e) { console.log("search log", e && e.message); return new Response(null, { status: 204 }); } }
       if (du.pathname === SS_REQ_PATH) { try { return await searchRequest(request, env, ctx); } catch (e) { console.log("search request", e && e.message); return new Response('{"ok":0}', { status: 500, headers: { "content-type": "application/json" } }); } }
