@@ -226,6 +226,14 @@ export function guideSeo(html, path, now = Date.now()) {
    word). The typed prices in the quick answer go too: the cards and shop rows show Amazon's own, updated hourly. */
 export const DECOR_RE = /^\/gift-guides\/(?!best-black-friday|best-cyber)(?![a-z0-9-]*-year-olds$)[a-z0-9-]+$/;
 const BF = /Black Friday|Cyber Monday|Cyber Week/i;
+const STALE = /November \d{1,2}, 2026/;
+// "checked at 8:45 a.m. PT on November 28, 2026": prices are live now, so the old check time goes
+function unstale(t) {
+  let x = String(t).replace(/a\.m\./g, "a\u2024m\u2024").replace(/p\.m\./g, "p\u2024m\u2024");
+  x = x.replace(/,?\s+and (?:last )?checked (?:the )?prices (?:at|on) [^.]*?November \d{1,2}, 2026/g, "");
+  x = x.split(/(?<=[.?!])\s+(?=[A-Z0-9])/).filter((u) => !STALE.test(u)).join(" ");
+  return x.replace(/\u2024/g, ".");
+}
 const DEAD_LINK = /\/gift-guides\/best-(?:black-friday|cyber)[a-z0-9-]*/;
 
 export function decorClean(html) {
@@ -256,19 +264,21 @@ export function decorClean(html) {
   }
   // other paragraphs that still talk about Black Friday or Cyber Monday: drop those sentences
   out = out.replace(/<p>((?:(?!<\/?p[ >])[\s\S])*?)<\/p>/g, (m, body) => {
-    if (!BF.test(body)) return m;
+    if (STALE.test(body)) body = unstale(body);
+    if (!BF.test(body)) return body.trim() ? `<p>${body}</p>` : "";
     const keep = body.split(/(?<=[a-z0-9%)]\.)\s+(?=[A-Z0-9<])/).filter((t) => !BF.test(t) && !DEAD_LINK.test(t));
     return keep.length ? `<p>${keep.join(" ")}</p>` : "";
   });
   // FAQ: the Black Friday question, from the page and from FAQPage alike
   out = out.replace(/<details>\s*<summary>(?:(?!<\/summary>)[\s\S])*?(?:Black Friday|Cyber Monday)(?:(?!<\/summary>)[\s\S])*?<\/summary>[\s\S]*?<\/details>/gi, "");
   out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, json, z) => {
-    if (!BF.test(json)) return m;
+    if (!BF.test(json) && !STALE.test(json)) return m;
     let j; try { j = JSON.parse(json); } catch { return m; }
     const walk = (o) => {
       if (Array.isArray(o)) return o.map(walk);
       if (o && typeof o === "object") {
         if (o["@type"] === "FAQPage" && Array.isArray(o.mainEntity)) o.mainEntity = o.mainEntity.filter((q) => !BF.test(q.name || ""));
+        if (o["@type"] === "Answer" && typeof o.text === "string" && STALE.test(o.text)) o.text = unstale(o.text);
         for (const k of ["about", "mentions", "keywords"]) {
           if (Array.isArray(o[k])) o[k] = o[k].filter((t) => !BF.test(typeof t === "string" ? t : t && t.name || ""));
           else if (typeof o[k] === "string" && k === "keywords") o[k] = o[k].split(/\s*,\s*/).filter((t) => !BF.test(t)).join(", ");

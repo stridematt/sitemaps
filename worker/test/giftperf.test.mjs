@@ -163,6 +163,8 @@ assert.ok(!/Black Friday|Cyber|November|\$138|\$12\.74/.test(hub.replace(/<head>
 assert.ok(!/Black Friday/.test(hub) && hub.includes('"name":"Christmas decorations"'), "schema about cleaned, rest kept");
 assert.ok(hub.includes('id="cyber-monday">On sale on Amazon today for the tree</h2>') && hub.includes('<a href="#cyber-monday">On sale today</a>'), "hub deals heading");
 assert.ok(hub.includes("Our first choices are the Dunhill Fir, the PREXTEX Lights.") && hub.includes("<p>The front door.</p>"), "hub quick answer and intro");
+const FQ = decorPage(DEC.replace("<p>About two thirds of the door width.</p>", "<p>Most cost $20 to $60 on Amazon and last checked prices at 8:45 a.m. PT on November 28, 2026. About two thirds of the door width. Prices were checked at 8:45 a.m. PT on November 28, 2026.</p>").replace('"About two thirds of the door width."', '"About two thirds of the door width. Prices were checked at 8:45 a.m. PT on November 28, 2026."'), dp, PT(12, 14));
+assert.ok(FQ.includes("<p>Most cost $20 to $60 on Amazon. About two thirds of the door width.</p>") && !/November 28/.test(FQ), "old check times out of FAQ answers and schema");
 console.log("ok decoration guides");
 
 // wired into discover() after siteDiet
