@@ -513,10 +513,10 @@ assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/
   globalThis.caches = c0; }
 assert.ok(/G\.pg=group\('pg','On Rally'/.test(SS_JS) && /'This weekend in '/.test(SS_JS) && /if\(!refilter&&j\.when&&F==='all'\)setF\(j\.when\)/.test(SS_JS), "the sheet shows pages, the weekend page and follows this weekend");
 // Dec 14 2026 (Matt: "make it even more engaging"): "Families are searching" keeps only clean, opened searches
-{ const rows = [{ q: "san diego", p: 17, place: "San Diego, CA" }, { q: "92078", p: 5, place: "ZIP 92078" }, { q: "this does not exist xyz", p: 3, place: "x" }, { q: "new york", p: 17, place: "New York City, NY" }, { q: "new york city", p: 9, place: "New York City, NY" }, { q: "call me 555 123 4567", p: 4, place: "x" }, { q: "santa", p: 3, place: null, kind: "santa" }];
+{ const rows = [{ q: "san diego", p: 17, place: "San Diego, CA" }, { q: "92078", p: 5, place: "ZIP 92078" }, { q: "this does not exist xyz", p: 3, place: "x" }, { q: "new york", p: 17, place: "New York City, NY" }, { q: "new york city", p: 9, place: "New York City, NY" }, { q: "call me 555 123 4567", p: 4, place: "x" }, { q: "santa", p: 3, place: null, kind: "santa" }, { q: "san marcoos", p: 2, place: "San Marcos, CA" }, { q: "washington tacoma this weekend", p: 2, place: "Tacoma, WA" }];
   const env = { OFFERS_DB: { prepare: (sql) => ({ all: async () => { assert.match(sql, /SUM\(picks\) >= 2/); return { results: rows }; } }) } };
   const H = await trending(env, 1e12);
-  assert.deepEqual(H.map((x) => x.nm), ["San Diego", "New York", "Santa"], "no ZIP codes, test words, phone numbers or the same place twice; title case");
-  assert.equal((await trending({}, 1e12 + 1000)).length, 3, "kept for an hour"); }
+  assert.deepEqual(H.map((x) => x.nm), ["San Diego", "New York City", "Santa", "San Marcos", "Tacoma"], "the place found, not the words typed; no ZIP codes, test words, phone numbers or the same place twice");
+  assert.equal((await trending({}, 1e12 + 1000)).length, 5, "kept for an hour"); }
 assert.ok(/function preload\(\)/.test(SS_JS) && /'This weekend near '/.test(SS_JS) && /'Families are searching'/.test(SS_JS) && /function phStart\(\)/.test(SS_JS), "the empty sheet previews this weekend, families' searches and types examples");
 console.log("sitesearch ok");

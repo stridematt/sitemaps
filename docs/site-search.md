@@ -129,7 +129,8 @@ the same moment `search_log` counts a view) and on a pick or Enter if it wasn't 
   fewer than two are this weekend), then "See everything near <city>" (near me with the This weekend filter).
 - **"Families are searching"**: chips from `search_log` (`trending`): searches people opened a result from at least
   twice in 3 days that named a place or a kind of event; no ZIP codes, nothing personal, no test words, one per place,
-  six at most, read once an hour. Only with that empty near-me request (`hot` in the answer).
+  six at most, read once an hour. Only with that empty near-me request (`hot` in the answer). A chip shows the place
+  the search found, not the words typed ("san marcoos" shows San Marcos, "washington tacoma this weekend" Tacoma).
 - **The box types examples** with the reader's city ("Try: Santa in San Diego", "Christmas lights in San Diego",
   "Your ZIP code"; phones without "Try:"), letter by letter, until they type; none with reduced motion (`phStart`).
 
