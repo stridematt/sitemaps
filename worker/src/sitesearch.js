@@ -599,15 +599,8 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-hc>.s-ib{background:#fde8e7;color:#b3261e}.s-hc>.s-t{flex:1 1 220px;min-width:0}.s-hc>.s-t .s-on{font-weight:700}.s-hp{display:flex;gap:8px;margin-left:auto}'+
 '.s-o.s-hpo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:46px;margin:0;padding:5px 14px;border:1px solid #e9cf96;border-radius:12px;background:#fff;width:auto}'+
 '.s-hpo .s-t{display:flex;flex-direction:column}.s-hpo .s-on{font-size:14px;font-weight:700;white-space:nowrap}.s-hpo .s-om{font-size:12.5px;white-space:nowrap}.s-hpo .s-ar{display:none}.s-hpo:hover{border-color:#c98a00;background:#fffaf0}.s-hpo[aria-selected=true]{box-shadow:0 0 0 2px var(--ss-acc)}'+
-'@media (max-width:640px){.s-hp{flex:1 1 100%;margin-left:0}.s-o.s-hpo{flex:1 1 0}}'+
-'.s-pl{display:flex;gap:8px;padding:2px 12px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.s-pl::-webkit-scrollbar{display:none}'+
-'.s-o.s-pt{flex:1 1 0;min-width:0;min-height:58px;margin:0;padding:9px 12px;gap:10px;border:1px solid var(--ss-line);border-radius:14px;background:#fff;scroll-snap-align:start}.s-pt .s-ar{display:none}'+
-'.s-pt .s-ib{width:34px;height:34px;border-radius:10px}.s-pt .s-ib .s-i{width:18px;height:18px}.s-pt .s-on{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-pt .s-om{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-'.s-pt--gift{border-color:#f1d9a8;background:linear-gradient(180deg,#fff7e6,#fff)}.s-pt--gift .s-ib{background:#fde8e7;color:#b3261e}.s-pt--gift .s-om{color:#b3261e;font-weight:600}.s-pt--hotel{border-color:#cfe0f2;background:linear-gradient(180deg,#eef5fc,#fff)}.s-pt--hotel .s-ib{background:#e3eefa;color:#1f4f8a}'+
-'.s-pt[aria-selected=true]{box-shadow:0 0 0 2px var(--ss-acc)}'+
-'@media (max-width:640px){.s-o.s-pt{flex:0 0 62%}.s-pl{padding-right:24px}}'+
+'@media (max-width:640px){.s-hp{flex:1 1 100%;margin-left:0}.s-o.s-hpo{flex:1 1 0;min-height:42px}.s-gx2,.s-gpo .s-om,.s-hc>.s-t .s-om{display:none}.s-o.s-gpo{min-height:50px;margin:6px 12px 4px;padding-top:6px;padding-bottom:6px}.s-hc{padding:8px 10px;gap:8px}.s-hc>.s-ib,.s-gpo .s-ib{width:34px;height:34px}}'+
 '.s-o.s-gpo{margin:8px 12px 4px;border:1px solid #f1d9a8;border-radius:14px;background:linear-gradient(90deg,#fff7e6,#fff 70%)}.s-gpo .s-ib{background:#fde8e7;color:#b3261e}.s-gpo .s-on{font-weight:700}'+
-'.s-o.s-hto{border-color:#cfe0f2;background:linear-gradient(90deg,#eef5fc,#fff 70%)}.s-hto .s-ib{background:#e3eefa;color:#1f4f8a}'+
 '.s-tg--ad{background:var(--ss-soft);color:var(--ss-sub)}'+
 '.s-ar{flex:none;width:18px;height:18px;color:#a3abbb}'+
 '.s-top{margin:4px 12px 2px;padding:14px;border:1px solid var(--ss-line);border-radius:16px;background:linear-gradient(180deg,#fff,#f7f9fc)}'+
@@ -769,7 +762,7 @@ var QUICK=[['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights
 var HERO='Christmas trains and experiences',PRE=null,PREst=0,phT=0,phN=0;
 // Dec 14 2026 (Matt: "make it even more engaging"): the empty sheet shows what is on near the reader this weekend
 // (approximate location, no prompt) and what families are searching, and the box types examples with their own city
-function preload(){if(PREst)return;PREst=1;fetch(API+'?q=&near=1',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok)return;PRE=j;if(root&&!root.hidden&&input.value.trim().length<2&&!LJ)idle();phStart()}).catch(function(){})}
+function preload(){if(PREst)return;PREst=1;(w.__rttPreP||fetch(API+'?q=&near=1',{credentials:'omit'}).then(function(r){return r.ok?r.json():null})).then(function(j){if(!j||!j.ok)return;PRE=j;if(root&&!root.hidden&&input.value.trim().length<2&&!LJ)idle();phStart()}).catch(function(){})}
 function phStop(){clearTimeout(phT);phT=0;if(input)input.placeholder=PH0}
 function phStart(){if(!input||phT||input.value||(w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches))return;
  var W=PRE&&PRE.where&&PRE.where!=='you'?PRE.where:'',big=w.matchMedia&&w.matchMedia('(min-width:641px)').matches,pre=big?'Try: ':'';
@@ -858,7 +851,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box('star'),mark(x.nm,q),x.m||'')});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
- var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift? Our picks for kids','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
+ var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift?<span class="s-gx2"> Our picks for kids</span>','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
  var G={g:group('g',j.place&&!near?(j.place.u?'':'City guides near '+esc(j.place.nm)):near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
  G.pg=group('pg','On Rally',pg);
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
@@ -930,7 +923,7 @@ if(tyT.closest('.rtt-ss-btn'))tyT.style.minWidth=tyT.style.maxWidth=wd+'px';tyT.
  else{tyX.textContent=t.slice(0,--k);tyT.scrollLeft=1e4;ms=22;if(k<=0){del=0;n++;ms=450}}
  tyH=setTimeout(step,ms)})()}
 if(d.readyState==='complete')setTimeout(tyGo,900);else w.addEventListener('load',function(){setTimeout(tyGo,900)});
-function load(cb){if(w.RTTSS){cb&&cb();return}cb&&cbs.push(cb);if(st)return;st=1;var s=d.createElement('script');s.src='${SS_JS_PATH}';s.async=true;s.onload=function(){var c=cbs;cbs=[];c.forEach(function(f){try{f()}catch(e){}})};s.onerror=function(){st=0;var c=cbs;cbs=[];if(c.length)location.href='/christmas-events-for-kids'};d.head.appendChild(s)}
+function load(cb){if(!w.__rttPreP&&w.fetch)w.__rttPreP=fetch('${SS_PATH}?q=&near=1',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});if(w.RTTSS){cb&&cb();return}cb&&cbs.push(cb);if(st)return;st=1;var s=d.createElement('script');s.src='${SS_JS_PATH}';s.async=true;s.onload=function(){var c=cbs;cbs=[];c.forEach(function(f){try{f()}catch(e){}})};s.onerror=function(){st=0;var c=cbs;cbs=[];if(c.length)location.href='/christmas-events-for-kids'};d.head.appendChild(s)}
 function open(btn,how,pre){tyStop();var tmp=null;if(!w.RTTSS){tmp=d.createElement('input');tmp.setAttribute('aria-hidden','true');tmp.setAttribute('tabindex','-1');tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;height:1px;width:1px;font-size:16px';d.body.appendChild(tmp);try{tmp.focus()}catch(e){}}
 load(function(){w.RTTSS.open(btn,how,tmp,pre)})}
 function mk(m){var b=d.createElement('button');b.type='button';b.className='rtt-ss-btn '+(m?'rtt-ss-btn--m':'rtt-ss-btn--d');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Search trains, events, cities and Christmas Eve services');b.innerHTML=ICON+(m?'<span class="rtt-ss-btn__t">Search trains, events, cities</span><span class="rtt-ss-btn__s">Search</span>':'<span class="rtt-ss-btn__t" data-short="Search">Search Christmas trains, events and cities</span><kbd class="rtt-ss-btn__k" aria-hidden="true">/</kbd>');
@@ -938,6 +931,10 @@ b.addEventListener('click',function(){open(b,m?'header_mobile':'header_desktop')
 function place(){var n=0;d.documentElement.classList.add('rtt-ss-on');[].forEach.call(d.querySelectorAll('.header-display-desktop .header-actions--right'),function(r){if(!r.querySelector('.rtt-ss-btn')){r.insertBefore(mk(0),r.firstChild);n++}});
 [].forEach.call(d.querySelectorAll('.header-display-mobile .header-burger'),function(b){var p=b.parentNode;if(p&&!p.querySelector('.rtt-ss-btn--m')){p.insertBefore(mk(1),b);n++}});return n}
 if(!place())d.addEventListener('DOMContentLoaded',place);
+/* Dec 14 2026 (Matt: "improve mobile friendliness and speed"): the sheet is fetched ahead (prefetch, low priority, cached a
+   year) 2.5 s after the page has loaded and gone idle, unless the reader saves data or is on 2G; a tap then opens it
+   without waiting for the network. The first reach also starts the near-you answer, so it arrives with the sheet. */
+w.addEventListener('load',function(){setTimeout(function(){(w.requestIdleCallback||function(f){f()})(function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;var l=d.createElement('link');l.rel='prefetch';l.as='script';l.href='${SS_JS_PATH}';d.head.appendChild(l)})},2500)});
 d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-rtt-ss-open]');if(!t||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();open(t,t.getAttribute('data-rtt-ss-how')||'in_page',t.getAttribute('data-rtt-ss-q')||'')});
 d.addEventListener('keydown',function(e){var t=e.target;if(e.key===' '&&t&&t.hasAttribute&&t.hasAttribute('data-rtt-ss-open')){e.preventDefault();t.click()}});
 ['pointerover','focusin','touchstart'].forEach(function(n){d.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('[data-rtt-ss-open]'))load()},{passive:true})});

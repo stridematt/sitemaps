@@ -60,7 +60,7 @@ assert.ok(ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="rt
 assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
 const once = ssInject(ssInject(page("en-US"), "/x"), "/x");
 assert.equal((once.match(/id="rtt-ss0"/g) || []).length, 1, "added once");
-assert.ok(SS_LOADER.length < 9000, "loader stays small");   // Dec 14 2026: 9000 with the shimmer and the typing line (about 3.3 KB gzipped)
+assert.ok(SS_LOADER.length < 10000, "loader stays small");   // Dec 14 2026: 10000 with the shimmer, the typing line and the idle prefetch (about 3.6 KB gzipped)
 
 // ---- the server answer with stubbed data ----
 {
@@ -521,4 +521,5 @@ assert.ok(/G\.pg=group\('pg','On Rally'/.test(SS_JS) && /'This weekend in '/.tes
   assert.equal((await trending({}, 1e12 + 1000)).length, 5, "kept for an hour"); }
 assert.ok(/function preload\(\)/.test(SS_JS) && /'This weekend near '/.test(SS_JS) && /'Families are searching'/.test(SS_JS) && /function phStart\(\)/.test(SS_JS), "the empty sheet previews this weekend, families' searches and types examples");
 assert.ok(/stay22\.com\/allez\/roam\?'\+\['aid=rallytakesthetrain'/.test(SS_JS) && /track\('search_hotel_click',\{placement:'site_search'/.test(SS_JS) && !/'stay22_click'/.test(SS_JS) && /Need a hotel for the holidays\?/.test(SS_JS) && /t:'Christmas',dt:'Dec 24 to 26'/.test(SS_JS) && !/Stay22<|\\u00b7 Stay22/.test(SS_JS), "the Stay22 hotel row under the gift banner, counted as its own event, search_hotel_click");
+assert.ok(/l\.rel='prefetch'/.test(SS_LOADER) && /saveData/.test(SS_LOADER) && /__rttPreP/.test(SS_LOADER) && /__rttPreP/.test(SS_JS), "the sheet is fetched ahead on good connections, and the near-you answer starts on the first reach (Dec 14 2026)");
 console.log("sitesearch ok");
