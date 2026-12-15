@@ -27,7 +27,8 @@
     const d = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html');
     const q = (s, r = d) => r.querySelector(s);
     const main = q('.gg2-main');
-    if (!main || !q('ol.gg2-list', main)) throw new Error('not a single-topic guide');
+    if (!main || !q('ol.gg2-list', main)) throw new Error('not a guide page');
+    const hub = !!spec.sections;
     const first = q('ol.gg2-list > li.gg2-item', main);
     const btn = q('.gg2-btns a[data-asin]', first);
     const linkFor = (asin) => btn.getAttribute('href').replace(/\/dp\/[A-Z0-9]{10}/, '/dp/' + asin);
@@ -41,7 +42,47 @@
     const kp = q('.gg2-kelsey p', main);
     if (kp) kp.innerHTML = '<b>Picked by Kelsey Lizee Cecil</b><br>' + rich(spec.kelsey);
 
+    // hubs (Dec 14 2026): one section per decoration guide, each with its first choice as a card, the next picks as
+    // shop tiles and a link to the full guide. Copy is the hub's own, so it does not repeat the guide it points to.
+    const cards = [];
+    if (hub) {
+      const tpl = first.cloneNode(true);
+      const shopA = q('.gg2-shop a[data-asin]', main) ? q('.gg2-shop a[data-asin]', main).cloneNode(true) : null;
+      let num = 0;
+      [...main.querySelectorAll('h3.dx-sub')].forEach((h3) => {
+        const sec = spec.sections[h3.id]; if (!sec) return;
+        let n = h3.nextElementSibling; const old = [];
+        while (n && !/^H[23]$/.test(n.tagName)) { old.push(n); n = n.nextElementSibling; }
+        old.forEach((x) => x.remove());
+        const p = d.createElement('p'); p.innerHTML = rich(sec.p);
+        const ol = d.createElement('ol'); ol.className = 'gg2-list'; ol.setAttribute('role', 'list');
+        const c = sec.card, li = tpl.cloneNode(true);
+        li.id = 'p-' + c.asin; q('.gg2-num', li).textContent = String(++num);
+        q('.gg2-meta', li).textContent = sec.label + ' · First choice';
+        q('h3', li).textContent = c.name;
+        q('.gg2-fit', li).innerHTML = '<b>Best for:</b> ' + rich(c.bestFor);
+        const desc = [...q('.gg2-item__b', li).children].find((x) => x.tagName === 'P' && !x.className); desc.innerHTML = rich(c.line);
+        const tk = q('.gg2-take', li); if (tk) tk.remove(); const nt = q('.gg2-note', li); if (nt) nt.remove();
+        const a = q('.gg2-btns a', li); a.setAttribute('href', linkFor(c.asin)); a.setAttribute('data-asin', c.asin); a.setAttribute('data-book', c.name);
+        ol.appendChild(li); cards.push(c);
+        const at = n || null, par = h3.parentNode;
+        par.insertBefore(p, at); par.insertBefore(ol, at);
+        if (shopA && sec.shop && sec.shop.length) {
+          const row = d.createElement('div'); row.className = 'gg2-shop';
+          sec.shop.forEach((x) => { const t = shopA.cloneNode(true); t.setAttribute('href', linkFor(x.asin)); t.setAttribute('data-asin', x.asin); t.setAttribute('data-book', x.short); t.innerHTML = '<b>' + esc(x.short) + '</b><span></span>'; row.appendChild(t); });
+          par.insertBefore(row, at);
+        }
+        const more = d.createElement('p'); more.className = 'dx-more';
+        more.innerHTML = '<a href="/gift-guides/' + sec.slug + '">See all ' + sec.count + ' ' + esc(sec.plural) + '</a>';
+        par.insertBefore(more, at);
+      });
+      const lh = q('#gg-list', main);
+      if (lh && spec.listH2) { lh.textContent = spec.listH2; if (lh.nextElementSibling && lh.nextElementSibling.tagName === 'P') lh.nextElementSibling.innerHTML = rich(spec.listP || ''); }
+      (spec.groups || []).forEach((g) => { const h = d.getElementById(g.id); if (h) { h.textContent = g.h2; } });
+    }
+
     // the cards
+    if (!hub) {
     const ol = q('ol.gg2-list', main), tpl = first.cloneNode(true);
     ol.innerHTML = '';
     spec.items.forEach((it, i) => {
@@ -66,12 +107,13 @@
     const lh = q('#gg-list', main);
     lh.textContent = spec.listH2;
     lh.nextElementSibling.innerHTML = rich(spec.listP);
+    }
 
     // quick picks: label and name; the widget adds today's price and a photo
     const qol = q('.gg2-quick ol', main), qtpl = q('li', qol).cloneNode(true);
     qol.innerHTML = '';
     spec.quick.forEach((x) => {
-      const it = spec.items.find((y) => y.asin === x.asin);
+      const it = (spec.items || cards).find((y) => y.asin === x.asin) || {};
       const li = qtpl.cloneNode(true);
       q('a', li).setAttribute('href', '#p-' + x.asin);
       q('.gg2-q__l', li).textContent = x.label;
@@ -112,7 +154,8 @@
 
     // "On this page": one link per section that is still there
     const toc = q('.gg2-toc');
-    if (toc) {
+    if (toc && hub) [...toc.querySelectorAll('a[href^="#"]')].forEach((a) => { if (!d.getElementById(a.getAttribute('href').slice(1))) a.closest('li').remove(); else if (a.getAttribute('href') === '#gg-tips') a.textContent = 'How to choose'; });
+    else if (toc) {
       const lbl = { 'gg-list': spec.tocList || 'The picks', 'gg-price': 'By budget', 'gg-tips': 'How to choose', 'gg-faq': 'Questions parents ask', 'gg-decor': 'All decorating guides' };
       const li0 = q('li', toc).cloneNode(true); toc.innerHTML = '';
       Object.keys(lbl).filter((id) => d.getElementById(id)).forEach((id) => { const li = li0.cloneNode(true); const a = q('a', li); a.setAttribute('href', '#' + id); a.textContent = lbl[id]; toc.appendChild(li); });
@@ -137,7 +180,7 @@
       const page = SITE + '/gift-guides/' + spec.slug;
       g.forEach((x) => {
         if (x['@type'] === 'CollectionPage') { x.description = spec.seoDesc; x.dateModified = now.toISOString().slice(0, 10); delete x.temporalCoverage; if (Array.isArray(x.keywords)) x.keywords = x.keywords.filter((k) => !/black friday|cyber/i.test(k)); }
-        if (x['@type'] === 'ItemList') { x.name = spec.listH2; x.numberOfItems = spec.items.length; x.itemListElement = spec.items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: page + '#p-' + it.asin })); }
+        if (x['@type'] === 'ItemList') { x.name = spec.listH2 || x.name; x.numberOfItems = (spec.items || cards).length; x.itemListElement = (spec.items || cards).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: page + '#p-' + it.asin })); }
         if (x['@type'] === 'FAQPage') x.mainEntity = spec.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(rich(f.a)).replace(/&amp;/g, '&') } }));
       });
       ld.textContent = JSON.stringify(j);
@@ -177,7 +220,7 @@
     if (!post.authorId) { const acct = window.Static && Static.SQUARESPACE_CONTEXT && Static.SQUARESPACE_CONTEXT.authenticatedAccount; if (acct && acct.id) post.authorId = acct.id; }
     if (spec.seoDesc) { post.seoData = post.seoData || {}; post.seoData.seoDescription = spec.seoDesc; }
     // the pick count in the SEO title (the edge builds the before Christmas title from it)
-    if (post.seoData && post.seoData.seoTitle) post.seoData.seoTitle = post.seoData.seoTitle.replace(/\b\d+\+?(\s+(?:Top-Rated\s+)?Picks)/i, spec.items.length + '$1');
+    if (post.seoData && post.seoData.seoTitle && (spec.items || spec.count)) post.seoData.seoTitle = post.seoData.seoTitle.replace(/\b\d+\+?(\s+(?:Top-Rated\s+)?Picks)/i, (spec.items ? spec.items.length : spec.count) + '$1');
     await put(url, post);
     return { slug, written: true, after: html.length };
   }

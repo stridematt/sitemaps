@@ -8,8 +8,10 @@ copy, list and tips text, FAQ). Score = share of a page's 5-word shingles that a
 import json, re, glob, os, sys, collections
 
 def text(spec):
-    parts = [spec['qa'], spec['kelsey'], spec.get('listP', ''), spec.get('nextP', '')] + spec['intro'] + spec['tips']
-    for it in spec['items']:
+    parts = [spec['qa'], spec['kelsey'], spec.get('listP', '')] + spec['intro'] + spec['tips']
+    for sec in spec.get('sections', {}).values():
+        parts += [sec['p'], sec['card']['bestFor'], sec['card']['line']]
+    for it in spec.get('items', []):
         parts += [it.get('bestFor', ''), it.get('desc', ''), it.get('take', ''), it.get('worth', '')]
     for f in spec['faq']:
         parts += [f['q'], f['a']]
@@ -32,5 +34,5 @@ def main(paths):
     return worst
 
 if __name__ == '__main__':
-    w = main(sorted(glob.glob(os.path.join(os.path.dirname(__file__), 'specs', '*.json'))))
+    w = main(sorted(glob.glob(os.path.join(os.path.dirname(__file__), 'specs', '*.json')) + glob.glob(os.path.join(os.path.dirname(__file__), 'hubs', '*.json'))))
     sys.exit(0 if w >= 0.8 else 1)

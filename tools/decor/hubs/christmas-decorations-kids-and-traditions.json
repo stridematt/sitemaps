@@ -1,0 +1,151 @@
+{
+ "seoDesc": "Christmas decorations for kids and family traditions: train sets for under the tree, advent calendars and hands on decorations, each rated above 4 stars on Amazon.",
+ "qa": "Three traditions kids remember: a train circling the tree, an advent calendar that counts down the days, and decorations they make or put up themselves. Start with the Hot Bee train set, the Little Golden Books advent calendar and a felt tree for the youngest. Each section links to a full guide.",
+ "intro": [
+  "The decorations children remember are the ones they get to do something with: watch, open, build or hang. Those are the start of family traditions.",
+  "You will find three here: something that runs around the tree, something to open each morning and something small hands can hang. Every section starts with one favorite, adds four more ideas and links onward. Amazon shoppers rate all of them above 4 stars."
+ ],
+ "kelsey": "Mom, and author of the corgi picture book Rally Takes the Train. Watching, opening and making are how kids take part in Christmas, so these three categories matter most to me as a parent.",
+ "listH2": "Traditions for kids",
+ "listP": "A train, a countdown and decorations for little hands. Today's Amazon price shows on every pick.",
+ "tipsH2": "Starting Christmas traditions with kids",
+ "tips": [
+  "<b>Keep it small and repeatable.</b> A tradition is anything you do every year. One book a night or one ornament a year is plenty.",
+  "<b>Let kids own a job.</b> Opening the advent door, starting the train or placing the topper gives each child a role.",
+  "<b>Make one thing.</b> A handmade ornament each year becomes a timeline of childhood on the tree.",
+  "<b>Write it down.</b> Date ornaments and keep notes in the advent box. Next year’s Christmas will thank you."
+ ],
+ "faq": [
+  {
+   "q": "What are easy Christmas traditions to start with young kids?",
+   "a": "A train around the tree, an advent calendar countdown, a book each night of December and one handmade ornament a year."
+  },
+  {
+   "q": "How do I keep a tree train running smoothly?",
+   "a": "Lay the track on a hard floor or a board under the tree skirt, keep fresh batteries on hand and wipe the rails if the train starts to stall."
+  },
+  {
+   "q": "What can go in a homemade advent countdown?",
+   "a": "Notes with small family plans, like a cocoa night, a drive to see lights or baking cookies, mixed with stickers and tiny treats."
+  },
+  {
+   "q": "How can toddlers help decorate?",
+   "a": "Give them a felt tree, window clings or shatterproof ornaments on the lower branches."
+  }
+ ],
+ "nextP": "Every decorating guide:",
+ "slug": "christmas-decorations-kids-and-traditions",
+ "sections": {
+  "trains": {
+   "slug": "best-christmas-train-sets",
+   "label": "Train sets",
+   "plural": "train sets",
+   "count": 15,
+   "p": "Pick by age. Preschoolers do well with a simple battery engine, while older kids enjoy a remote or a real Lionel.",
+   "card": {
+    "asin": "B087TQC21Y",
+    "name": "Hot Bee Train Set with Smoke, Lights and Sound",
+    "bestFor": "Circling the tree with smoke and sound",
+    "line": "A smoke puffing engine with a headlight and sound effects that runs on batteries."
+   },
+   "shop": [
+    {
+     "asin": "B0CQP2X8NR",
+     "short": "Hot Bee Remote Train"
+    },
+    {
+     "asin": "B0F66M45WK",
+     "short": "Funwee Under the Tree Train"
+    },
+    {
+     "asin": "B0B9JQ4985",
+     "short": "Gloween Christmas Train"
+    },
+    {
+     "asin": "B0B9J8H6GW",
+     "short": "Shemira Christmas Train"
+    }
+   ]
+  },
+  "advent": {
+   "slug": "best-advent-calendars",
+   "label": "Advent calendars",
+   "plural": "advent calendars",
+   "count": 15,
+   "p": "Pick a daily surprise that matches the age: books for little ones, building and science for older kids.",
+   "card": {
+    "asin": "B0GJ9V42V9",
+    "name": "Little Golden Books Advent Calendar: 24 Winter Holiday Books",
+    "bestFor": "A bedtime story countdown",
+    "line": "Twenty four little holiday books, one to open and read each night."
+   },
+   "shop": [
+    {
+     "asin": "B0HJL3XLDP",
+     "short": "Catch the Christmas Thief"
+    },
+    {
+     "asin": "152353575X",
+     "short": "Sticker Countdown Book"
+    },
+    {
+     "asin": "B0B75R26QM",
+     "short": "National Geographic Gemstones"
+    },
+    {
+     "asin": "B0BSRBSG1R",
+     "short": "National Geographic Science"
+    }
+   ]
+  },
+  "kids": {
+   "slug": "best-christmas-decorations-for-kids",
+   "label": "For kids",
+   "plural": "decorations for kids",
+   "count": 15,
+   "p": "Decorations kids can touch keep the fragile ones safe and keep small hands happy.",
+   "card": {
+    "asin": "B07XQDBDLP",
+    "name": "Max Fun DIY Felt Christmas Tree with 49 Ornaments",
+    "bestFor": "Toddlers who want their own tree",
+    "line": "A felt tree for the wall with plenty of ornaments to stick on, peel off and rearrange."
+   },
+   "shop": [
+    {
+     "asin": "B075MY3NFW",
+     "short": "Aytai 3 ft. Felt Tree"
+    },
+    {
+     "asin": "B0986PMR5Q",
+     "short": "Felt Tree with Light"
+    },
+    {
+     "asin": "B09CR6YVHS",
+     "short": "Made By Me Suncatchers"
+    },
+    {
+     "asin": "B0GZVTCVJS",
+     "short": "LUDILO 3D Window Clings"
+    }
+   ]
+  }
+ },
+ "quick": [
+  {
+   "label": "Under the tree",
+   "asin": "B087TQC21Y",
+   "short": "Train sets pick"
+  },
+  {
+   "label": "Countdown",
+   "asin": "B0GJ9V42V9",
+   "short": "Advent calendars pick"
+  },
+  {
+   "label": "Little hands",
+   "asin": "B07XQDBDLP",
+   "short": "For kids pick"
+  }
+ ],
+ "count": 15
+}

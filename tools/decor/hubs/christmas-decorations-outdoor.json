@@ -1,0 +1,151 @@
+{
+ "seoDesc": "Decorate the outside of the house: roofline lights, a front door wreath and yard decorations, each with a first choice rated above 4 stars on Amazon.",
+ "qa": "Three things make a house look ready from the street: lights on the roofline, a wreath on the door and one focal point in the yard. Start with 66 feet of icicle lights, a 24 inch prelit wreath and a lighted deer family. Each section has more options and a full guide.",
+ "intro": [
+  "The outside of the house gets decorated once a year and seen by everyone who passes. It pays to plan it in three zones: the roofline, the front door and the yard.",
+  "Every zone below opens with the easiest thing to put up, offers four other ways to do it and points to a longer guide. Nothing made the cut without passing Amazon’s above 4 star filter and being rated for outdoor use."
+ ],
+ "kelsey": "Mom, and author of Rally Takes the Train. Kids measure December by which houses on the street are lit. This page is how to make yours one of the good ones without a whole weekend on a ladder.",
+ "listH2": "The outside of the house, zone by zone",
+ "listP": "Roofline, front door, then yard. Every pick shows today's Amazon price.",
+ "tipsH2": "Planning the outside",
+ "tips": [
+  "<b>Map your outlets.</b> Count outdoor outlets before you buy. Everything outside should plug into a GFCI outlet with outdoor cords.",
+  "<b>Roofline first.</b> It is the hardest job and the biggest impact. Do it on a dry, calm day with a helper holding the ladder.",
+  "<b>One focal point.</b> A single strong piece in the yard reads better than many small ones scattered around.",
+  "<b>Put it all on timers.</b> Dusk to bedtime, every night, without anyone going outside in the cold."
+ ],
+ "faq": [
+  {
+   "q": "Where should I start decorating the outside of my house?",
+   "a": "With the roofline lights, then the front door, then the yard. The roof is the biggest job and the biggest impact."
+  },
+  {
+   "q": "What size wreath fits a front door?",
+   "a": "24 inches for a standard 36 inch door, 30 to 36 inches for wide or double doors."
+  },
+  {
+   "q": "Are inflatables or lighted figures better for a yard?",
+   "a": "Lighted 2D figures look elegant and pack flat. Inflatables are bigger and kids love them, but need power all evening."
+  },
+  {
+   "q": "How do I keep outdoor decorations safe in bad weather?",
+   "a": "Use outdoor rated products, stake everything firmly, keep connections off wet ground and turn inflatables off in storms."
+  }
+ ],
+ "nextP": "Every decorating guide:",
+ "slug": "christmas-decorations-outdoor",
+ "sections": {
+  "outdoor-lights": {
+   "slug": "best-outdoor-christmas-lights",
+   "label": "Outdoor lights",
+   "plural": "outdoor lights",
+   "count": 15,
+   "p": "Icicles hide the gutter and need no clips at every bulb. Projectors are the no ladder option.",
+   "card": {
+    "asin": "B0BY7YJCCQ",
+    "name": "Icicle Christmas Lights, 66 Feet, 640 LED",
+    "bestFor": "The front edge of a typical roof",
+    "line": "Sixty six feet of hanging drops, enough for most single story fronts."
+   },
+   "shop": [
+    {
+     "asin": "B0HC34966Q",
+     "short": "670 LED Icicles, warm white"
+    },
+    {
+     "asin": "B0B8ZQ1SLL",
+     "short": "1000 LED Icicles, 98 ft."
+    },
+    {
+     "asin": "B014Q0E186",
+     "short": "Holiday Essence Clear Icicles"
+    },
+    {
+     "asin": "B07W61WVCM",
+     "short": "Minetom C9, 50 ft."
+    }
+   ]
+  },
+  "wreaths": {
+   "slug": "best-christmas-wreaths",
+   "label": "Wreaths",
+   "plural": "wreaths and hangers",
+   "count": 15,
+   "p": "A wreath should cover about two thirds of the door’s width. That is 24 inches on most doors.",
+   "card": {
+    "asin": "B00EJ2DAX4",
+    "name": "National Tree Company 24 Inch Prelit Flocked Wintry Pine Wreath",
+    "bestFor": "A standard front door",
+    "line": "A frosted, battery lit wreath with a timer, so it glows every evening without a cord."
+   },
+   "shop": [
+    {
+     "asin": "B00LKRN7WK",
+     "short": "National Tree Co. Wintry Pine, clear lights"
+    },
+    {
+     "asin": "B00LKRMNWK",
+     "short": "National Tree Co. Crestwood Spruce"
+    },
+    {
+     "asin": "B01IQDWKV4",
+     "short": "National Tree Co. Colonial Fir"
+    },
+    {
+     "asin": "B0FTMN8N25",
+     "short": "Best Choice 24 in. with lighted bow"
+    }
+   ]
+  },
+  "outdoor": {
+   "slug": "best-outdoor-christmas-decorations",
+   "label": "Yard decorations",
+   "plural": "outdoor decorations",
+   "count": 15,
+   "p": "Choose one focal point near the walk and let pathway lights lead to it.",
+   "card": {
+    "asin": "B0DG59YPDB",
+    "name": "HOYECHI 3 Piece Lighted 2D Deer Family",
+    "bestFor": "A classic focal point for the lawn",
+    "line": "Three lighted deer that stake into the grass and fold flat in January."
+   },
+   "shop": [
+    {
+     "asin": "B0CLM9LXSN",
+     "short": "Best Choice 4 ft. White Deer"
+    },
+    {
+     "asin": "B08L49GJCF",
+     "short": "Best Choice 5 ft. Gold Deer"
+    },
+    {
+     "asin": "B0DK6C5N19",
+     "short": "Best Choice Snowman Family"
+    },
+    {
+     "asin": "B0H58RCBNT",
+     "short": "Gingerbread Family"
+    }
+   ]
+  }
+ },
+ "quick": [
+  {
+   "label": "Roofline",
+   "asin": "B0BY7YJCCQ",
+   "short": "Icicle Christmas Lights, 66 Feet, 640 LED"
+  },
+  {
+   "label": "Front door",
+   "asin": "B00EJ2DAX4",
+   "short": "Wreaths pick"
+  },
+  {
+   "label": "Yard",
+   "asin": "B0DG59YPDB",
+   "short": "HOYECHI 3 Piece Lighted 2D Deer Family"
+  }
+ ],
+ "count": 15
+}

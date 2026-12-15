@@ -1,0 +1,151 @@
+{
+ "seoDesc": "Christmas table and display ideas: table runners and napkins, a Christmas village and a nativity set, each with a first choice rated above 4 stars on Amazon.",
+ "qa": "For the table, a red cheesecloth runner with plaid placemats and cotton napkins is the easiest look. For a display, start a Christmas village with one lighted Lemax building, or set out a nativity like Willow Tree’s 6 piece set. Each section links to the full guide.",
+ "intro": [
+  "Tables and sideboards are the places where Christmas becomes a scene: the dinner table set for the big meal, a village glowing on a buffet, a nativity on a shelf.",
+  "Each of the three sections offers a starting pick, four more options and a path to its full guide. The common thread is ratings: every product here sits above 4 stars with Amazon shoppers."
+ ],
+ "kelsey": "Mom, and author of Rally Takes the Train. Kids will spend more time looking at a village or a nativity than at any other decoration. Put one where they can see it at their own eye level.",
+ "listH2": "Tables and displays",
+ "listP": "The table, then a village, then a nativity. Every pick shows today's Amazon price.",
+ "tipsH2": "Setting up tables and displays",
+ "tips": [
+  "<b>Keep the dinner table low.</b> Centerpieces under about 12 inches let everyone see each other.",
+  "<b>Give displays height.</b> Stack books or boxes under white batting to make hills for a village or a stable.",
+  "<b>Battery over cords.</b> Battery lit pieces can sit anywhere and keep cords off a table kids reach across.",
+  "<b>Grow it each year.</b> One new village building or nativity figure a year becomes a family tradition."
+ ],
+ "faq": [
+  {
+   "q": "What is an easy way to decorate a Christmas table?",
+   "a": "Lay a runner, add placemats and cloth napkins, and put one low centerpiece with soft light in the middle."
+  },
+  {
+   "q": "Where should a Christmas village go?",
+   "a": "On a sideboard, a bookshelf or a deep windowsill, away from heat and at a height kids can see."
+  },
+  {
+   "q": "What is a good nativity set for a family with young children?",
+   "a": "Pair a keepsake set on a high shelf with a soft or playset nativity the children can handle."
+  },
+  {
+   "q": "How do I make snow for a village or nativity display?",
+   "a": "A white batting blanket or snow cloth draped over books or boxes creates hills and hides cords."
+  }
+ ],
+ "nextP": "Every decorating guide:",
+ "slug": "christmas-decorations-table-and-displays",
+ "sections": {
+  "table": {
+   "slug": "best-christmas-table-decorations",
+   "label": "Table",
+   "plural": "table decorations",
+   "count": 15,
+   "p": "Runner, placemats and napkins first. One centerpiece with light finishes it.",
+   "card": {
+    "asin": "B0FG7MYRYT",
+    "name": "Red Cheesecloth Table Runner, 10 Feet",
+    "bestFor": "A relaxed, draped table",
+    "line": "A long gauze runner that scrunches down the table and never needs ironing."
+   },
+   "shop": [
+    {
+     "asin": "B0CL4NCP7L",
+     "short": "Burgundy Cheesecloth Runner"
+    },
+    {
+     "asin": "B0B6BV4MNX",
+     "short": "Green Velvet Runner"
+    },
+    {
+     "asin": "B09GLYZCB2",
+     "short": "Artoid Buffalo Plaid Runner"
+    },
+    {
+     "asin": "B0F5VGQQLK",
+     "short": "Artoid Faux Fur Runner"
+    }
+   ]
+  },
+  "villages": {
+   "slug": "best-christmas-village-sets",
+   "label": "Villages",
+   "plural": "village pieces",
+   "count": 15,
+   "p": "Start with one building from a line you can keep adding to.",
+   "card": {
+    "asin": "B01N3ZCC5I",
+    "name": "Lemax Lucy’s Chocolate Shop, Battery Operated LED",
+    "bestFor": "The first building in a village",
+    "line": "A lighted, battery powered Lemax chocolate shop that can sit anywhere."
+   },
+   "shop": [
+    {
+     "asin": "B07CZNDLVM",
+     "short": "Lemax Claus Cottage"
+    },
+    {
+     "asin": "B07CZNNDLL",
+     "short": "Lemax Elf Workshop"
+    },
+    {
+     "asin": "B0B2VBNG9S",
+     "short": "Lemax Village Library"
+    },
+    {
+     "asin": "B07FMBYBFP",
+     "short": "Lemax Snow Day"
+    }
+   ]
+  },
+  "nativity": {
+   "slug": "best-nativity-sets",
+   "label": "Nativity sets",
+   "plural": "nativity sets",
+   "count": 15,
+   "p": "Decide first whether the set is for display or for children to hold.",
+   "card": {
+    "asin": "B00164M9XA",
+    "name": "Willow Tree 6 Piece Nativity, Hand Painted",
+    "bestFor": "A keepsake set that grows over the years",
+    "line": "Simple sculpted figures that many families add to one piece at a time."
+   },
+   "shop": [
+    {
+     "asin": "B0072F920U",
+     "short": "Willow Tree Little Shepherdess"
+    },
+    {
+     "asin": "B002RJ8WRU",
+     "short": "Lenox 7 Piece Mini"
+    },
+    {
+     "asin": "B00IGQHRDI",
+     "short": "Kurt Adler 12 pc. with Stable"
+    },
+    {
+     "asin": "B0FQCMVZJ5",
+     "short": "25 in. Lighted 11 pc."
+    }
+   ]
+  }
+ },
+ "quick": [
+  {
+   "label": "The table",
+   "asin": "B0FG7MYRYT",
+   "short": "Red Cheesecloth Table Runner, 10 Feet"
+  },
+  {
+   "label": "A village",
+   "asin": "B01N3ZCC5I",
+   "short": "Villages pick"
+  },
+  {
+   "label": "A nativity",
+   "asin": "B00164M9XA",
+   "short": "Willow Tree 6 Piece Nativity, Hand Painted"
+  }
+ ],
+ "count": 15
+}
