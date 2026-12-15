@@ -128,3 +128,10 @@ sheet, nothing off screen, the engine on the current stop, labels not touching, 
 phones (under 600px tall) get a shorter picture; a phone on its side puts the picture beside the words; the screen
 reader line no longer adds 9px of scroll; the step strip matches the sheet's padding on phones. Finger swipes both ways,
 drag down to close and reduced motion checked with real touch events in Chromium.
+
+**Rally on the engine** (Dec 15 2026, Matt: "make the train rally on the train from christmas eve express so the design
+matches"): the engine on the walkthrough's track is the same drawing as the night scene at the top of the pages: Rally in
+his Santa hat at the window of the red engine. `rallyEngineSvg()` in `worker/src/group/index.js` cuts the first car out of
+`TR_NIGHT_SCENE` (`trains-night.js`), drops its smoke, lamp beam and glow, and puts it into the script in place of the
+simple engine, which stays as the fallback if the scene changes shape. The script is about 84 KB (28 KB of it the
+drawing); it loads after the page, or on a tap.

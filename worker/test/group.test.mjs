@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { JSDOM, VirtualConsole } from "jsdom";
 const quiet = () => { const v = new VirtualConsole(); v.on("jsdomError", (e) => { if (!/Not implemented/.test(e.message)) console.error(e); }); return v; };
+import { rallyEngineSvg } from "../src/group/index.js";
 import { GROUP_JS, GROUP_JS_PATH, GROUP_LOADER, groupInject, kindOf, groupLoader, groupApi, groupAsset, cleanName, isGroupPage, view, GROUP_MAX, JOIN_MAX_HOUR } from "../src/group/index.js";
 
 const SITE = "https://www.rallytakesthetrain.com";
@@ -49,7 +50,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(groupAsset("/rtt/group.old.js", "GET").headers.get("cache-control"), "public, max-age=600", "an older name gets today's script briefly");
   new Function(GROUP_JS);
   assert.ok(!/[–—]|magical/i.test(GROUP_JS), "voice: no dashes, never magical");
-  assert.ok(GROUP_JS.length < 60000, "small: " + GROUP_JS.length);
+  assert.ok(GROUP_JS.length < 95000, "small: " + GROUP_JS.length);
   console.log("ok pages and script", GROUP_JS.length);
 }
 
@@ -360,5 +361,15 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(W.document.querySelector(".rgh"), null, "closes");
   assert.equal(sheet, 1, "and opens the share sheet");
   console.log("ok walkthrough cta");
+}
+// the engine in the walkthrough is Rally on the Christmas Eve Express engine, cut from the pages' own night scene
+{
+  const s = rallyEngineSvg();
+  assert.ok(s.startsWith('<svg class="rgh-train"') && s.includes('class="xn-rally"') && s.includes('id="rgh-wheel"'), "Rally, the engine and its wheels");
+  assert.ok(!/xn-puff|url\(#/.test(s), "no smoke, beam or glow");
+  assert.equal((s.match(/href="#rgh-wheel"/g) || []).length, 4);
+  assert.ok(GROUP_JS.includes('class=\\"xn-rally\\"'), "it is in the script");
+  assert.equal(rallyEngineSvg("<svg></svg>"), "", "a changed scene falls back to the simple engine");
+  console.log("ok rally engine");
 }
 console.log("group tests passed");
