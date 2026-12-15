@@ -1,0 +1,249 @@
+{
+ "seoDesc": "Everything for the Christmas tree in one place: the tree, lights, ornaments, topper, skirt and ribbon, each with a first choice rated above 4 stars on Amazon.",
+ "qa": "Build the tree in six steps: a full tree like the National Tree Company 7.5 Foot Dunhill Fir, warm white mini lights, a shatterproof ornament set, a gold star, a faux fur skirt and red velvet ribbon. Each section below shows the first choice and four more, with a link to the full guide.",
+ "intro": [
+  "A finished tree is really six decisions made in the right order: tree, lights, ornaments, ribbon, topper and skirt. Get them in that order and each choice makes the next one easier.",
+  "This page walks the tree from the trunk out. You get one first choice per step, four smaller alternatives and a link to a deeper guide, all drawn from products that clear Amazon’s above 4 star filter and sell steadily."
+ ],
+ "kelsey": "Mom, and author of Rally Takes the Train. Decorating the tree is the night many families remember most, and it goes better with every piece ready before you start. Think of this page as the checklist.",
+ "listH2": "The tree, step by step",
+ "listP": "In the order you will put them on. Today's Amazon price shows on every pick.",
+ "tipsH2": "Trimming the tree, in order",
+ "tips": [
+  "<b>Fluff first.</b> An hour of shaping branches before anything goes on is the single biggest difference between a sparse tree and a full one.",
+  "<b>Lights before anything else.</b> Work branch by branch from the trunk out, about 100 lights per foot of tree.",
+  "<b>Ribbon, then ornaments.</b> Loop ribbon down the tree next, then hang large ornaments deep and small ones on the tips.",
+  "<b>Topper and skirt last.</b> Lift the littlest helper for the topper, then tuck the skirt or set the collar around the stand."
+ ],
+ "faq": [
+  {
+   "q": "In what order should I decorate a Christmas tree?",
+   "a": "Shape the branches, add lights, then ribbon or garland, then ornaments from large to small, and finish with the topper and the skirt."
+  },
+  {
+   "q": "How many lights and ornaments does a 7 foot tree need?",
+   "a": "About 700 lights and 70 to 100 ornaments for a full look."
+  },
+  {
+   "q": "Should a tree have a skirt or a collar?",
+   "a": "A skirt is soft and covers more floor. A collar is tidy, modern and keeps toddlers away from the stand."
+  },
+  {
+   "q": "Is a prelit tree a good choice for families?",
+   "a": "Yes, it saves an evening each year. Choose unlit if you want to pick your own light color or replace strands easily."
+  }
+ ],
+ "nextP": "Every decorating guide:",
+ "slug": "christmas-decorations-for-the-tree",
+ "sections": {
+  "trees": {
+   "slug": "best-artificial-christmas-trees",
+   "label": "Trees",
+   "plural": "artificial trees",
+   "count": 15,
+   "p": "Start with height: about a foot shorter than the ceiling. Then pick prelit for speed or unlit for choice.",
+   "card": {
+    "asin": "B00486GE48",
+    "name": "National Tree Company 7.5 Foot Unlit Dunhill Fir Tree",
+    "bestFor": "A full family tree for rooms with 8 foot ceilings",
+    "line": "Over 2,500 tips for a dense, classic shape, and unlit so the lights are yours to choose."
+   },
+   "shop": [
+    {
+     "asin": "B00ED7A0P6",
+     "short": "NTC 7 ft. Dunhill Fir"
+    },
+    {
+     "asin": "B00S1116J4",
+     "short": "NTC 6 ft. Dunhill Fir"
+    },
+    {
+     "asin": "B01LYIKJ26",
+     "short": "Best Choice 7.5 ft. Twinkling"
+    },
+    {
+     "asin": "B07XJRCX3J",
+     "short": "Best Choice 6 ft. Twinkling"
+    }
+   ]
+  },
+  "lights": {
+   "slug": "best-christmas-tree-lights",
+   "label": "Tree lights",
+   "plural": "tree lights",
+   "count": 15,
+   "p": "Warm white glows gold and calm. Multicolor feels playful. Two color sets switch between them.",
+   "card": {
+    "asin": "B0H2HFYD23",
+    "name": "Minetom 100 LED Warm White Mini String Lights, 33 Feet",
+    "bestFor": "A soft golden tree on a budget",
+    "line": "Warm white minis that link end to end, so you add a strand for every two or three feet of tree."
+   },
+   "shop": [
+    {
+     "asin": "B0H28F15PW",
+     "short": "99 ft. 300 LED Warm White"
+    },
+    {
+     "asin": "B07CSWR8K4",
+     "short": "Brizled 2 x 100 Warm White"
+    },
+    {
+     "asin": "B07CFWX1VY",
+     "short": "JMEXSUSS 100 LED Warm White"
+    },
+    {
+     "asin": "B0CB3BJ5ML",
+     "short": "TW SHINE 100 ct. Clear"
+    }
+   ]
+  },
+  "ornaments": {
+   "slug": "best-christmas-ornaments",
+   "label": "Ornaments",
+   "plural": "ornaments",
+   "count": 15,
+   "p": "Fill the tree with one shatterproof set, then hang the special pieces where little hands cannot reach.",
+   "card": {
+    "asin": "B0GH6VJST2",
+    "name": "MoonXmas 30 Piece Red, Green and Gold Shatterproof Ball Ornaments",
+    "bestFor": "Filling the lower branches safely",
+    "line": "Thirty shatterproof balls in the three colors that match any tree."
+   },
+   "shop": [
+    {
+     "asin": "B0CW2HC7LD",
+     "short": "30 pc. Multi Size Clear Set"
+    },
+    {
+     "asin": "B0D9VX98S9",
+     "short": "PICKBEAU 100 pc. Set"
+    },
+    {
+     "asin": "B07WZM18CP",
+     "short": "SHareconn 30 pc. Red and Gold"
+    },
+    {
+     "asin": "B0DY7RNPPY",
+     "short": "30 pc. Burgundy Velvet"
+    }
+   ]
+  },
+  "tree-toppers": {
+   "slug": "best-christmas-tree-toppers",
+   "label": "Toppers",
+   "plural": "tree toppers",
+   "count": 15,
+   "p": "Size the topper to the tree: about 8 inches for 6 feet, 10 to 12 for anything taller.",
+   "card": {
+    "asin": "B0HQ168DXP",
+    "name": "Stargo 8 Inch Gold Glitter 3D Star Tree Topper",
+    "bestFor": "A topper that suits any style",
+    "line": "A glittering gold 3D star that sparkles even when it is not lit."
+   },
+   "shop": [
+    {
+     "asin": "B0F2FDGZ71",
+     "short": "8 in. Shatterproof Gold Star"
+    },
+    {
+     "asin": "B0FHTLLGKW",
+     "short": "Glitter Star Topper"
+    },
+    {
+     "asin": "B07ZTBSQ44",
+     "short": "BinaryABC Iron Star"
+    },
+    {
+     "asin": "B099N673XK",
+     "short": "8.7 in. Warm White Star"
+    }
+   ]
+  },
+  "tree-skirts": {
+   "slug": "best-christmas-tree-skirts-and-collars",
+   "label": "Skirts and collars",
+   "plural": "skirts and collars",
+   "count": 15,
+   "p": "A 48 inch skirt fits most 7 foot trees. Collars sit tight around the stand instead.",
+   "card": {
+    "asin": "B07G43KS2G",
+    "name": "AOGU 48 Inch White Faux Fur Tree Skirt",
+    "bestFor": "A snowy base for a standard tree",
+    "line": "Thick white faux fur that photographs beautifully under a pile of presents."
+   },
+   "shop": [
+    {
+     "asin": "B09B94HW9B",
+     "short": "AOGU 60 in. Faux Fur"
+    },
+    {
+     "asin": "B0CXXM226G",
+     "short": "Mr. Pen 36 in. Faux Fur"
+    },
+    {
+     "asin": "B0DF2XVRKH",
+     "short": "multiwins 48 in. Faux Fur"
+    },
+    {
+     "asin": "B0D9PWLX7L",
+     "short": "60 in. Puff Quilt, Ivory"
+    }
+   ]
+  },
+  "ribbon": {
+   "slug": "best-christmas-ribbon-and-bows",
+   "label": "Ribbon and bows",
+   "plural": "ribbons and bows",
+   "count": 15,
+   "p": "Wired ribbon holds loops on the branches. Velvet is the look of the year.",
+   "card": {
+    "asin": "B07T4XSKB9",
+    "name": "Red Velvet Ribbon Spool, 1 Inch x 10 Yards",
+    "bestFor": "Bows on branches and gifts",
+    "line": "Soft red velvet by the spool, for tying bows on branches or around wrapped gifts."
+   },
+   "shop": [
+    {
+     "asin": "B07FCKDMR1",
+     "short": "QIANF Burgundy Velvet, 25 yd."
+    },
+    {
+     "asin": "B0773WW2ZV",
+     "short": "Royal Imports Wired Velvet"
+    },
+    {
+     "asin": "B0CSCVL64Z",
+     "short": "MEEDEE Red Satin, 50 yd."
+    },
+    {
+     "asin": "B0CHG1QKRK",
+     "short": "Ribbli Green Burlap Wired"
+    }
+   ]
+  }
+ },
+ "quick": [
+  {
+   "label": "The tree",
+   "asin": "B00486GE48",
+   "short": "Trees pick"
+  },
+  {
+   "label": "Lights",
+   "asin": "B0H2HFYD23",
+   "short": "Tree lights pick"
+  },
+  {
+   "label": "Ornaments",
+   "asin": "B0GH6VJST2",
+   "short": "Ornaments pick"
+  },
+  {
+   "label": "Topper",
+   "asin": "B0HQ168DXP",
+   "short": "Toppers pick"
+  }
+ ],
+ "count": 30
+}

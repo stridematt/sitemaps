@@ -1,0 +1,680 @@
+{
+ "seoDesc": "The best Christmas decorations for every room, rated above 4 stars on Amazon: the tree, outside the house, the living room, tables and displays, and kids, with 20 full guides.",
+ "qa": "Decorate in five areas: the tree, the outside of the house, the mantel and living room, tables and displays, and the kids’ traditions. Each area below has a pick for every category plus four alternatives, and every category links to its own guide with up to 15 picks rated above 4 stars on Amazon.",
+ "intro": [
+  "Christmas decorating is a big project made of small ones. This is the map: every category we cover, grouped by where it goes in the house, with a pick and a few alternatives for each.",
+  "To show you more of what is out there, the picks on this page are different from the ones on our room pages. Each has cleared Amazon’s above 4 star filter and ranks well in Amazon’s sales ranking. Every category ends with a link to its full guide."
+ ],
+ "kelsey": "Mom, and author of Rally Takes the Train. I made this page for the night you sit down with a cup of cocoa to plan the whole house. Start with the room you use most and work outward.",
+ "tipsH2": "Planning Christmas decorating",
+ "tips": [
+  "<b>Start with what you use most.</b> The tree and the front door are seen every day. Decorate those first and add rooms as time allows.",
+  "<b>Pick a palette.</b> Two or three colors repeated through the house look calm and planned.",
+  "<b>Choose battery and timers.</b> Fewer cords and lights that switch themselves off make December easier.",
+  "<b>Store it well in January.</b> Labeled boxes by room make next year’s decorating an afternoon instead of a weekend."
+ ],
+ "faq": [
+  {
+   "q": "Where should I start decorating for Christmas?",
+   "a": "With the tree and the front door, the two decorations everyone sees. Then the mantel, the table and the rest."
+  },
+  {
+   "q": "What Christmas decorations are worth spending more on?",
+   "a": "An artificial tree, a good wreath and stockings, since they last for years. Ornaments, ribbon and table linens can be budget picks."
+  },
+  {
+   "q": "How can I decorate for Christmas on a budget?",
+   "a": "Ribbon, window candles, pillow covers and a cheesecloth table runner change a room for very little money."
+  },
+  {
+   "q": "What decorations are safe with toddlers?",
+   "a": "Shatterproof ornaments, felt trees, window clings, battery lights and a tree collar around the stand."
+  }
+ ],
+ "slug": "best-christmas-decorations",
+ "sections": {
+  "trees": {
+   "slug": "best-artificial-christmas-trees",
+   "label": "Trees",
+   "plural": "artificial trees",
+   "count": 15,
+   "p": "A slightly shorter tree fits more rooms and leaves space for a tall topper.",
+   "card": {
+    "asin": "B00ED7A0P6",
+    "name": "National Tree Company 7 Foot Unlit Dunhill Fir Tree",
+    "bestFor": "Standard 8 foot ceilings with a taller topper",
+    "line": "The same full Dunhill fir shape at 7 feet, with a stand included."
+   },
+   "shop": [
+    {
+     "asin": "B00S1116J4",
+     "short": "NTC 6 ft. Dunhill Fir"
+    },
+    {
+     "asin": "B01LYIKJ26",
+     "short": "Best Choice 7.5 ft. Twinkling"
+    },
+    {
+     "asin": "B07XJRCX3J",
+     "short": "Best Choice 6 ft. Twinkling"
+    },
+    {
+     "asin": "B0GVDB1CG6",
+     "short": "SHareconn 7.5 ft. Spruce"
+    }
+   ]
+  },
+  "lights": {
+   "slug": "best-christmas-tree-lights",
+   "label": "Tree lights",
+   "plural": "tree lights",
+   "count": 15,
+   "p": "One long strand saves fiddling with connectors on a full size tree.",
+   "card": {
+    "asin": "B0H28F15PW",
+    "name": "LED Mini String Lights, 300 Count, 99 Feet, Warm White",
+    "bestFor": "Lighting a whole tree from one plug",
+    "line": "Three hundred warm white minis on a single 99 foot run."
+   },
+   "shop": [
+    {
+     "asin": "B07CSWR8K4",
+     "short": "Brizled 2 x 100 Warm White"
+    },
+    {
+     "asin": "B07CFWX1VY",
+     "short": "JMEXSUSS 100 LED Warm White"
+    },
+    {
+     "asin": "B0CB3BJ5ML",
+     "short": "TW SHINE 100 ct. Clear"
+    },
+    {
+     "asin": "B0B5MZB3C4",
+     "short": "Dazzle Bright 100 ct. Multi"
+    }
+   ]
+  },
+  "ornaments": {
+   "slug": "best-christmas-ornaments",
+   "label": "Ornaments",
+   "plural": "ornaments",
+   "count": 15,
+   "p": "Mixed sizes are the trick behind trees that look professionally decorated.",
+   "card": {
+    "asin": "B0CW2HC7LD",
+    "name": "30 Piece Multi Size Shatterproof Ornament Set in Red, Green and White",
+    "bestFor": "A layered look without planning",
+    "line": "Shatterproof balls in several sizes, red, green and white."
+   },
+   "shop": [
+    {
+     "asin": "B0D9VX98S9",
+     "short": "PICKBEAU 100 pc. Set"
+    },
+    {
+     "asin": "B07WZM18CP",
+     "short": "SHareconn 30 pc. Red and Gold"
+    },
+    {
+     "asin": "B0DY7RNPPY",
+     "short": "30 pc. Burgundy Velvet"
+    },
+    {
+     "asin": "B0FGNZ19L5",
+     "short": "Brightown 15 pc. Red Velvet"
+    }
+   ]
+  },
+  "tree-toppers": {
+   "slug": "best-christmas-tree-toppers",
+   "label": "Toppers",
+   "plural": "tree toppers",
+   "count": 15,
+   "p": "If a child is placing the topper, shatterproof matters.",
+   "card": {
+    "asin": "B0F2FDGZ71",
+    "name": "8 Inch Gold Glitter Shatterproof Star Topper",
+    "bestFor": "Little helpers doing the honors",
+    "line": "A gold glitter star that survives a tumble from the top."
+   },
+   "shop": [
+    {
+     "asin": "B0FHTLLGKW",
+     "short": "Glitter Star Topper"
+    },
+    {
+     "asin": "B07ZTBSQ44",
+     "short": "BinaryABC Iron Star"
+    },
+    {
+     "asin": "B099N673XK",
+     "short": "8.7 in. Warm White Star"
+    },
+    {
+     "asin": "B0DC692Y13",
+     "short": "Sunset Gold Battery Star"
+    }
+   ]
+  },
+  "tree-skirts": {
+   "slug": "best-christmas-tree-skirts-and-collars",
+   "label": "Skirts and collars",
+   "plural": "skirts and collars",
+   "count": 15,
+   "p": "Very full trees need a 60 inch skirt to hide the stand.",
+   "card": {
+    "asin": "B09B94HW9B",
+    "name": "AOGU 60 Inch White Faux Fur Tree Skirt",
+    "bestFor": "Big trees and big gift piles",
+    "line": "Plush white faux fur in the larger 60 inch size."
+   },
+   "shop": [
+    {
+     "asin": "B0CXXM226G",
+     "short": "Mr. Pen 36 in. Faux Fur"
+    },
+    {
+     "asin": "B0DF2XVRKH",
+     "short": "multiwins 48 in. Faux Fur"
+    },
+    {
+     "asin": "B0D9PWLX7L",
+     "short": "60 in. Puff Quilt, Ivory"
+    },
+    {
+     "asin": "B0FGQVPSVH",
+     "short": "Huntsman 60 in. Brown Faux Fur"
+    }
+   ]
+  },
+  "ribbon": {
+   "slug": "best-christmas-ribbon-and-bows",
+   "label": "Ribbon and bows",
+   "plural": "ribbons and bows",
+   "count": 15,
+   "p": "A longer roll means bows everywhere: tree, gifts and banister.",
+   "card": {
+    "asin": "B07FCKDMR1",
+    "name": "QIANF Vintage Burgundy Velvet Ribbon, 1 Inch x 25 Yards",
+    "bestFor": "Wrapping with a vintage feel",
+    "line": "Twenty five yards of burgundy velvet ribbon."
+   },
+   "shop": [
+    {
+     "asin": "B0773WW2ZV",
+     "short": "Royal Imports Wired Velvet"
+    },
+    {
+     "asin": "B0CSCVL64Z",
+     "short": "MEEDEE Red Satin, 50 yd."
+    },
+    {
+     "asin": "B0CHG1QKRK",
+     "short": "Ribbli Green Burlap Wired"
+    },
+    {
+     "asin": "B00LX63T5I",
+     "short": "Morex Natural Burlap"
+    }
+   ]
+  },
+  "outdoor-lights": {
+   "slug": "best-outdoor-christmas-lights",
+   "label": "Outdoor lights",
+   "plural": "outdoor lights",
+   "count": 15,
+   "p": "Warm white icicles give the roofline a golden, gentle glow.",
+   "card": {
+    "asin": "B0HC34966Q",
+    "name": "Warm White Icicle Lights, 66 Feet, 670 LED, 148 Drops",
+    "bestFor": "A softer roofline",
+    "line": "Waterproof warm white icicles with 148 drops."
+   },
+   "shop": [
+    {
+     "asin": "B0B8ZQ1SLL",
+     "short": "1000 LED Icicles, 98 ft."
+    },
+    {
+     "asin": "B014Q0E186",
+     "short": "Holiday Essence Clear Icicles"
+    },
+    {
+     "asin": "B07W61WVCM",
+     "short": "Minetom C9, 50 ft."
+    },
+    {
+     "asin": "B00P2V6YU2",
+     "short": "Wintergreen 25 C9 LED"
+    }
+   ]
+  },
+  "wreaths": {
+   "slug": "best-christmas-wreaths",
+   "label": "Wreaths",
+   "plural": "wreaths and hangers",
+   "count": 15,
+   "p": "Clear lights match older roofline strands.",
+   "card": {
+    "asin": "B00LKRN7WK",
+    "name": "National Tree Company 24 Inch Prelit Wintry Pine Wreath, Clear Lights",
+    "bestFor": "Houses with clear incandescent lights",
+    "line": "A snowy bristled 24 inch pine wreath with clear lights and a timer."
+   },
+   "shop": [
+    {
+     "asin": "B00LKRMNWK",
+     "short": "National Tree Co. Crestwood Spruce"
+    },
+    {
+     "asin": "B01IQDWKV4",
+     "short": "National Tree Co. Colonial Fir"
+    },
+    {
+     "asin": "B0FTMN8N25",
+     "short": "Best Choice 24 in. with lighted bow"
+    },
+    {
+     "asin": "B0HMJCJHZD",
+     "short": "Best Choice 24 in. Cedar Cypress"
+    }
+   ]
+  },
+  "outdoor": {
+   "slug": "best-outdoor-christmas-decorations",
+   "label": "Yard decorations",
+   "plural": "outdoor decorations",
+   "count": 15,
+   "p": "White silhouettes read as snow in daylight and glow at night.",
+   "card": {
+    "asin": "B0CLM9LXSN",
+    "name": "Best Choice Products 4 Foot 3 Piece Lighted Deer Family, White",
+    "bestFor": "A snowy white yard",
+    "line": "A 48 inch white deer family outlined in lights."
+   },
+   "shop": [
+    {
+     "asin": "B08L49GJCF",
+     "short": "Best Choice 5 ft. Gold Deer"
+    },
+    {
+     "asin": "B0DK6C5N19",
+     "short": "Best Choice Snowman Family"
+    },
+    {
+     "asin": "B0H58RCBNT",
+     "short": "Gingerbread Family"
+    },
+    {
+     "asin": "B0923QCGCL",
+     "short": "Penguin and Polar Bear Inflatable"
+    }
+   ]
+  },
+  "garlands": {
+   "slug": "best-christmas-garlands",
+   "label": "Garlands",
+   "plural": "garlands",
+   "count": 15,
+   "p": "More tips per foot means less fluffing on the mantel.",
+   "card": {
+    "asin": "B003MAEC1I",
+    "name": "National Tree Company 9 Foot Prelit Carolina Pine Garland",
+    "bestFor": "The fullest prelit garland",
+    "line": "Two hundred forty pine tips and 100 clear lights on 9 feet."
+   },
+   "shop": [
+    {
+     "asin": "B00EJ2DFZ2",
+     "short": "NTC 9 ft. Crestwood Spruce"
+    },
+    {
+     "asin": "B0HPGDRYH1",
+     "short": "Best Choice 9 ft. Aspen"
+    },
+    {
+     "asin": "B0H7YPPVRV",
+     "short": "Realistic Touch 9 ft. Prelit Pine"
+    },
+    {
+     "asin": "B0H7YHGK3P",
+     "short": "Realistic Touch 6 ft. Prelit Pine"
+    }
+   ]
+  },
+  "stockings": {
+   "slug": "best-christmas-stockings",
+   "label": "Stockings",
+   "plural": "stockings",
+   "count": 15,
+   "p": "Different designs for each child, the same embroidered names.",
+   "card": {
+    "asin": "B0BLHPHBXN",
+    "name": "Personalized Reindeer Stocking with Embroidered Name, 18.5 Inch",
+    "bestFor": "Siblings who each want their own design",
+    "line": "A reindeer stocking with the name embroidered in classic lettering."
+   },
+   "shop": [
+    {
+     "asin": "B0HNJRKGYN",
+     "short": "3D Plush Name Stocking"
+    },
+    {
+     "asin": "B0FX3VB7XC",
+     "short": "Novgarden Knit Name Stocking"
+    },
+    {
+     "asin": "B0DHXHDMGH",
+     "short": "Pinkfulum Knit Initial Stocking"
+    },
+    {
+     "asin": "B0CCVWDDSK",
+     "short": "20 in. Velvet Monogram"
+    }
+   ]
+  },
+  "pillows": {
+   "slug": "best-christmas-pillows-and-blankets",
+   "label": "Pillows and throws",
+   "plural": "pillows and blankets",
+   "count": 14,
+   "p": "Grey prints carry from Christmas into January.",
+   "card": {
+    "asin": "B08HMMQCQB",
+    "name": "PAVILIA Premium Sherpa Throw, Grey Snowman",
+    "bestFor": "Neutral living rooms",
+    "line": "A reversible sherpa throw with a soft grey snowman print."
+   },
+   "shop": [
+    {
+     "asin": "B076JN1723",
+     "short": "PAVILIA Cabin Reindeer Sherpa"
+    },
+    {
+     "asin": "B07YF5HP7B",
+     "short": "PAVILIA Navy Snowflake Fleece"
+    },
+    {
+     "asin": "B08CXW8SVN",
+     "short": "Touchat Plaid Sherpa, twin"
+    },
+    {
+     "asin": "B0CBNBZGQK",
+     "short": "Bedsure Deer Sherpa"
+    }
+   ]
+  },
+  "candles": {
+   "slug": "best-christmas-window-candles",
+   "label": "Window candles",
+   "plural": "window candles",
+   "count": 15,
+   "p": "A set of six covers a typical front of house.",
+   "card": {
+    "asin": "B0C3ZHWVL3",
+    "name": "Homemory Ivory Window Candles with Dusk to Dawn Sensor, 6 Pack",
+    "bestFor": "Six front windows",
+    "line": "Six flickering ivory candles with dusk to dawn sensors."
+   },
+   "shop": [
+    {
+     "asin": "B0BDRTRSJT",
+     "short": "Homemory 6 Striped Sensor"
+    },
+    {
+     "asin": "B0HV3QBSWB",
+     "short": "Enpornk 12 Pack with Sensor"
+    },
+    {
+     "asin": "B0GXMXK35K",
+     "short": "CAKETYCG 12 Taper Sensor"
+    },
+    {
+     "asin": "B07JMCY6V8",
+     "short": "612 Vermont Pewter"
+    }
+   ]
+  },
+  "nutcrackers": {
+   "slug": "best-christmas-nutcrackers",
+   "label": "Nutcrackers",
+   "plural": "nutcrackers",
+   "count": 15,
+   "p": "Two matching soldiers flanking a fireplace look intentional.",
+   "card": {
+    "asin": "B0GKH6BTZB",
+    "name": "THE TWIDDLERS 12 Inch Wooden Nutcracker, Alternate Design",
+    "bestFor": "A matched pair",
+    "line": "A second gift boxed design from the same 12 inch line."
+   },
+   "shop": [
+    {
+     "asin": "B0FD3G5HHD",
+     "short": "Joliyoou 12 in. with Halberd"
+    },
+    {
+     "asin": "B093J8KPJF",
+     "short": "Clever Creations 12 in. Red"
+    },
+    {
+     "asin": "B0195A2Y9K",
+     "short": "Clever Creations 14 in."
+    },
+    {
+     "asin": "B0C58SNN7K",
+     "short": "14.75 in. Soldier Figurine"
+    }
+   ]
+  },
+  "nativity": {
+   "slug": "best-nativity-sets",
+   "label": "Nativity sets",
+   "plural": "nativity sets",
+   "count": 15,
+   "p": "Add on figures let a keepsake set grow year by year.",
+   "card": {
+    "asin": "B0072F920U",
+    "name": "Willow Tree Little Shepherdess, 3 Piece Nativity Add On",
+    "bestFor": "Adding to a Willow Tree set",
+    "line": "A shepherdess with lambs to extend the Willow Tree nativity."
+   },
+   "shop": [
+    {
+     "asin": "B002RJ8WRU",
+     "short": "Lenox 7 Piece Mini"
+    },
+    {
+     "asin": "B00IGQHRDI",
+     "short": "Kurt Adler 12 pc. with Stable"
+    },
+    {
+     "asin": "B0FQCMVZJ5",
+     "short": "25 in. Lighted 11 pc."
+    },
+    {
+     "asin": "B0F8HJH5KN",
+     "short": "NEROSUN 13 pc. Wooden"
+    }
+   ]
+  },
+  "villages": {
+   "slug": "best-christmas-village-sets",
+   "label": "Villages",
+   "plural": "village pieces",
+   "count": 15,
+   "p": "North Pole pieces make a village kids can name.",
+   "card": {
+    "asin": "B07CZNDLVM",
+    "name": "Lemax Santa’s Wonderland Claus Cottage, Lighted",
+    "bestFor": "A North Pole village",
+    "line": "Santa and Mrs. Claus’s lighted cottage from Lemax."
+   },
+   "shop": [
+    {
+     "asin": "B07CZNNDLL",
+     "short": "Lemax Elf Workshop"
+    },
+    {
+     "asin": "B0B2VBNG9S",
+     "short": "Lemax Village Library"
+    },
+    {
+     "asin": "B07FMBYBFP",
+     "short": "Lemax Snow Day"
+    },
+    {
+     "asin": "B0045CNJLG",
+     "short": "Lemax Christmas Band"
+    }
+   ]
+  },
+  "table": {
+   "slug": "best-christmas-table-decorations",
+   "label": "Table",
+   "plural": "table decorations",
+   "count": 15,
+   "p": "Burgundy reads richer under candlelight than bright red.",
+   "card": {
+    "asin": "B0CL4NCP7L",
+    "name": "Burgundy Cheesecloth Table Runner, 120 Inches",
+    "bestFor": "An evening dinner table",
+    "line": "A long burgundy gauze runner that drapes down the table."
+   },
+   "shop": [
+    {
+     "asin": "B0B6BV4MNX",
+     "short": "Green Velvet Runner"
+    },
+    {
+     "asin": "B09GLYZCB2",
+     "short": "Artoid Buffalo Plaid Runner"
+    },
+    {
+     "asin": "B0F5VGQQLK",
+     "short": "Artoid Faux Fur Runner"
+    },
+    {
+     "asin": "B0C8SSFSLX",
+     "short": "Buffalo Plaid Placemats, 8"
+    }
+   ]
+  },
+  "trains": {
+   "slug": "best-christmas-train-sets",
+   "label": "Train sets",
+   "plural": "train sets",
+   "count": 15,
+   "p": "A remote lets kids stop the train at the station themselves.",
+   "card": {
+    "asin": "B0CQP2X8NR",
+    "name": "Hot Bee Remote Control Train Set with Smoke, Lights and Sound",
+    "bestFor": "Kids who want to drive",
+    "line": "The popular smoke and sound train with a remote control."
+   },
+   "shop": [
+    {
+     "asin": "B0F66M45WK",
+     "short": "Funwee Under the Tree Train"
+    },
+    {
+     "asin": "B0B9JQ4985",
+     "short": "Gloween Christmas Train"
+    },
+    {
+     "asin": "B0B9J8H6GW",
+     "short": "Shemira Christmas Train"
+    },
+    {
+     "asin": "B0B8S5DZ9B",
+     "short": "BainGesk Around the Tree"
+    }
+   ]
+  },
+  "advent": {
+   "slug": "best-advent-calendars",
+   "label": "Advent calendars",
+   "plural": "advent calendars",
+   "count": 15,
+   "p": "Older kids like a daily challenge more than a daily treat.",
+   "card": {
+    "asin": "B0HJL3XLDP",
+    "name": "Catch the Christmas Thief Advent Calendar Book: 24 Detective Cases",
+    "bestFor": "Puzzle loving 7 to 11 year olds",
+    "line": "A detective case a day leading to the Christmas thief."
+   },
+   "shop": [
+    {
+     "asin": "152353575X",
+     "short": "Sticker Countdown Book"
+    },
+    {
+     "asin": "B0B75R26QM",
+     "short": "National Geographic Gemstones"
+    },
+    {
+     "asin": "B0BSRBSG1R",
+     "short": "National Geographic Science"
+    },
+    {
+     "asin": "B0DW97H6ZR",
+     "short": "MAGNA-TILES microMAGS"
+    }
+   ]
+  },
+  "kids": {
+   "slug": "best-christmas-decorations-for-kids",
+   "label": "For kids",
+   "plural": "decorations for kids",
+   "count": 15,
+   "p": "A taller felt tree fills a playroom wall.",
+   "card": {
+    "asin": "B075MY3NFW",
+    "name": "Aytai 3 Foot DIY Felt Christmas Tree for Toddlers",
+    "bestFor": "A playroom wall",
+    "line": "A 3 foot felt tree with ornaments to hang again and again."
+   },
+   "shop": [
+    {
+     "asin": "B0986PMR5Q",
+     "short": "Felt Tree with Light"
+    },
+    {
+     "asin": "B09CR6YVHS",
+     "short": "Made By Me Suncatchers"
+    },
+    {
+     "asin": "B0GZVTCVJS",
+     "short": "LUDILO 3D Window Clings"
+    },
+    {
+     "asin": "B0HFHCKS4V",
+     "short": "Christmas Window Clings"
+    }
+   ]
+  }
+ },
+ "quick": [
+  {
+   "label": "The tree",
+   "asin": "B00ED7A0P6",
+   "short": "Trees pick"
+  },
+  {
+   "label": "Outside",
+   "asin": "B0HC34966Q",
+   "short": "Outdoor lights pick"
+  },
+  {
+   "label": "Mantel",
+   "asin": "B003MAEC1I",
+   "short": "Garlands pick"
+  },
+  {
+   "label": "For kids",
+   "asin": "B0CQP2X8NR",
+   "short": "Train sets pick"
+  }
+ ],
+ "count": 100
+}

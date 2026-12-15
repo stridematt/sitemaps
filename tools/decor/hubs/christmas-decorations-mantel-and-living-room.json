@@ -1,0 +1,218 @@
+{
+ "seoDesc": "Decorate the mantel and living room: garland, stockings, pillows and throws, window candles and nutcrackers, each with a first choice rated above 4 stars on Amazon.",
+ "qa": "Dress the fireplace first with a full 9 foot garland and a named stocking per person, put a soldier nutcracker at each end, then make the couch soft with a sherpa throw and set a sensor candle in each front window.",
+ "intro": [
+  "The living room is where Christmas is lived in: movies, stories, wrapping paper on the floor. It looks finished when the mantel, the couch and the windows all say Christmas.",
+  "Work from the hearth outward. Each area here leads with one pick, follows with four tiles you can tap for today’s price and ends with a link to the full list. Amazon shoppers rate all of it above 4 stars."
+ ],
+ "kelsey": "Mom, and author of Rally Takes the Train. The mantel is the photo backdrop for the whole season in most homes. Get it right and everything else in the room falls into place.",
+ "listH2": "The living room, piece by piece",
+ "listP": "Mantel first, then the couch, then the windows. Today's Amazon price shows on every pick.",
+ "tipsH2": "Styling the mantel and living room",
+ "tips": [
+  "<b>Garland first, then everything else.</b> Lay garland across the mantel with a dip in the middle, then place stockings and figures around it.",
+  "<b>Heavy stockings need real hooks.</b> Use weighted holders or screw hooks. Adhesive hooks fail on Christmas morning.",
+  "<b>Repeat a color.</b> Pick one accent, like red, and repeat it on the mantel, the pillows and the throw.",
+  "<b>Light the windows.</b> A candle in each front window makes the room glow from inside and from the street."
+ ],
+ "faq": [
+  {
+   "q": "How do I decorate a mantel for Christmas?",
+   "a": "Start with garland, add stockings below, then place nutcrackers or candles at the ends and a few accents in the middle."
+  },
+  {
+   "q": "What goes on a Christmas mantel besides garland?",
+   "a": "Stockings below, a pair of nutcrackers or lanterns at the ends, and a few small accents like candles or a framed family photo in the middle."
+  },
+  {
+   "q": "Should every stocking match?",
+   "a": "Either works. A matching set looks tidy, while different designs let each child choose their own. Embroidered names tie a mixed set together."
+  },
+  {
+   "q": "What makes a living room feel cozy at Christmas?",
+   "a": "Soft throws, warm lights and candles. Swap in Christmas pillow covers and drape a sherpa throw on the couch."
+  }
+ ],
+ "nextP": "Every decorating guide:",
+ "slug": "christmas-decorations-mantel-and-living-room",
+ "sections": {
+  "garlands": {
+   "slug": "best-christmas-garlands",
+   "label": "Garlands",
+   "plural": "garlands",
+   "count": 15,
+   "p": "Look for 180 or more tips on 9 feet. Anything less looks thin across a mantel.",
+   "card": {
+    "asin": "B00EJ2E1HI",
+    "name": "National Tree Company 9 Foot Prelit Flocked Wintry Pine Garland",
+    "bestFor": "A full mantel with built in light",
+    "line": "Frosted pine garland with lights already strung, long enough for a generous swag."
+   },
+   "shop": [
+    {
+     "asin": "B003MAEC1I",
+     "short": "NTC 9 ft. Carolina Pine"
+    },
+    {
+     "asin": "B00EJ2DFZ2",
+     "short": "NTC 9 ft. Crestwood Spruce"
+    },
+    {
+     "asin": "B0HPGDRYH1",
+     "short": "Best Choice 9 ft. Aspen"
+    },
+    {
+     "asin": "B0H7YPPVRV",
+     "short": "Realistic Touch 9 ft. Prelit Pine"
+    }
+   ]
+  },
+  "stockings": {
+   "slug": "best-christmas-stockings",
+   "label": "Stockings",
+   "plural": "stockings",
+   "count": 15,
+   "p": "Names embroidered on the cuff last the longest. Order custom ones two weeks ahead.",
+   "card": {
+    "asin": "B0CNCVYMR4",
+    "name": "Personalized Embroidered Christmas Stocking with Name, 18.5 Inch",
+    "bestFor": "A named stocking for everyone",
+    "line": "Custom embroidered names at a price that covers the whole family."
+   },
+   "shop": [
+    {
+     "asin": "B0BLHPHBXN",
+     "short": "Embroidered Reindeer Stocking"
+    },
+    {
+     "asin": "B0HNJRKGYN",
+     "short": "3D Plush Name Stocking"
+    },
+    {
+     "asin": "B0FX3VB7XC",
+     "short": "Novgarden Knit Name Stocking"
+    },
+    {
+     "asin": "B0DHXHDMGH",
+     "short": "Pinkfulum Knit Initial Stocking"
+    }
+   ]
+  },
+  "pillows": {
+   "slug": "best-christmas-pillows-and-blankets",
+   "label": "Pillows and throws",
+   "plural": "pillows and blankets",
+   "count": 14,
+   "p": "Covers over your own inserts are the cheapest seasonal swap in the house.",
+   "card": {
+    "asin": "B07XW83ZG4",
+    "name": "PAVILIA Reversible Sherpa Throw, Red and White Snowflake Reindeer",
+    "bestFor": "Movie nights on the couch",
+    "line": "A reversible sherpa throw with a classic snowflake and reindeer print."
+   },
+   "shop": [
+    {
+     "asin": "B08HMMQCQB",
+     "short": "PAVILIA Grey Snowman Sherpa"
+    },
+    {
+     "asin": "B076JN1723",
+     "short": "PAVILIA Cabin Reindeer Sherpa"
+    },
+    {
+     "asin": "B07YF5HP7B",
+     "short": "PAVILIA Navy Snowflake Fleece"
+    },
+    {
+     "asin": "B08CXW8SVN",
+     "short": "Touchat Plaid Sherpa, twin"
+    }
+   ]
+  },
+  "candles": {
+   "slug": "best-christmas-window-candles",
+   "label": "Window candles",
+   "plural": "window candles",
+   "count": 15,
+   "p": "Sensor candles switch on at dusk and off at dawn, so nobody has to remember.",
+   "card": {
+    "asin": "B07G5L1L8V",
+    "name": "Xodus Innovations Battery LED Window Candle with Dusk to Dawn Sensor",
+    "bestFor": "Windows that light themselves",
+    "line": "A single battery window candle with a dusk to dawn sensor."
+   },
+   "shop": [
+    {
+     "asin": "B0C3ZHWVL3",
+     "short": "Homemory 6 Sensor Candles"
+    },
+    {
+     "asin": "B0BDRTRSJT",
+     "short": "Homemory 6 Striped Sensor"
+    },
+    {
+     "asin": "B0HV3QBSWB",
+     "short": "Enpornk 12 Pack with Sensor"
+    },
+    {
+     "asin": "B0GXMXK35K",
+     "short": "CAKETYCG 12 Taper Sensor"
+    }
+   ]
+  },
+  "nutcrackers": {
+   "slug": "best-christmas-nutcrackers",
+   "label": "Nutcrackers",
+   "plural": "nutcrackers",
+   "count": 15,
+   "p": "Twelve inches suits a shelf. Fourteen and up holds its own on a mantel.",
+   "card": {
+    "asin": "B08MFMCR7G",
+    "name": "THE TWIDDLERS 12 Inch Wooden Nutcracker Soldier",
+    "bestFor": "A classic first nutcracker",
+    "line": "A painted wooden soldier that comes gift boxed."
+   },
+   "shop": [
+    {
+     "asin": "B0GKH6BTZB",
+     "short": "THE TWIDDLERS 12 in., second style"
+    },
+    {
+     "asin": "B0FD3G5HHD",
+     "short": "Joliyoou 12 in. with Halberd"
+    },
+    {
+     "asin": "B093J8KPJF",
+     "short": "Clever Creations 12 in. Red"
+    },
+    {
+     "asin": "B0195A2Y9K",
+     "short": "Clever Creations 14 in."
+    }
+   ]
+  }
+ },
+ "quick": [
+  {
+   "label": "Mantel garland",
+   "asin": "B00EJ2E1HI",
+   "short": "Garlands pick"
+  },
+  {
+   "label": "Stockings",
+   "asin": "B0CNCVYMR4",
+   "short": "Stockings pick"
+  },
+  {
+   "label": "Couch throw",
+   "asin": "B07XW83ZG4",
+   "short": "Pillows and throws pick"
+  },
+  {
+   "label": "Window candles",
+   "asin": "B07G5L1L8V",
+   "short": "Window candles pick"
+  }
+ ],
+ "count": 25
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "best-advent-calendars",
+ "seoDesc": "15 advent calendars for kids rated above 4 stars on Amazon: 24 Little Golden Books, National Geographic gem and science calendars, MAGNA-TILES, reusable wooden calendars.",
+ "qa": "For young readers, the Little Golden Books Advent Calendar with 24 small books is the standout. Curious 6 to 12 year olds love the National Geographic gemstone and science calendars. For a calendar you reuse every year, the Melissa and Doug wooden countdown or the SUNGIFT 24 drawer box are the picks. It is not too late: these arrive in time to open several doors at once and catch up.",
+ "intro": [
+  "Counting down the days is half the fun of December for kids, and an advent calendar turns the wait into a small daily surprise. The best ones give a child something to do, read or build, not just a chocolate.",
+  "Some calendars are one season, like books, gems and building sets. Others are wooden or fabric frames you fill yourself and keep for years. Both are here, from Amazon’s best sellers that pass its above 4 star filter. Starting late? Many families open the missed doors on the first day and carry on. For more countdown fun, see our <a href=\"/gift-guides/best-christmas-decorations-for-kids\">decorations for kids</a>."
+ ],
+ "kelsey": "Mom, and author of Rally Takes the Train. A book a day is my favorite kind of advent calendar, because it ends with a story at bedtime. Second favorite is anything kids build, so they have something to show at dinner.",
+ "listH2": "The 15 best advent calendars for kids",
+ "tocList": "The 15 best advent calendars",
+ "listP": "Book and learning calendars first, then building and toy calendars, then reusable ones. Each card shows today's Amazon price.",
+ "quick": [
+  { "label": "Best for readers", "asin": "B0GJ9V42V9", "short": "Little Golden Books Advent" },
+  { "label": "Best for curious kids", "asin": "B0B75R26QM", "short": "National Geographic Gemstones" },
+  { "label": "Builders", "asin": "B0DW97H6ZR", "short": "MAGNA-TILES microMAGS" },
+  { "label": "Reusable", "asin": "B00EXYG7FG", "short": "Melissa and Doug Wooden" }
+ ],
+ "items": [
+  { "asin": "B0GJ9V42V9", "short": "Little Golden Books Advent", "name": "Little Golden Books Advent Calendar: 24 Winter Holiday Books", "meta": "Books · Ages 2 to 6 · Kelsey’s pick", "bestFor": "A bedtime story every night of December", "desc": "Twenty four small Little Golden Books with winter and holiday stories, one for each day.", "take": "One small book a night turns December into a reading habit. Keep them in a basket for next year.", "worth": "" },
+  { "asin": "B0HJL3XLDP", "short": "Catch the Christmas Thief", "name": "Catch the Christmas Thief Advent Calendar Book: 24 Detective Cases", "meta": "Books · Ages 7 to 11", "bestFor": "Older kids who love puzzles", "desc": "A daily detective case to solve, with clues that build toward unmasking the Christmas thief.", "take": "", "worth": "" },
+  { "asin": "152353575X", "short": "Sticker Countdown Book", "name": "Christmas Countdown: 25 Days of Sticker Activities", "meta": "Activity book · Budget", "bestFor": "A low cost calendar for preschoolers", "desc": "A sticker activity book with 300 stickers and a pull out advent calendar.", "take": "", "worth": "" },
+  { "asin": "B0B75R26QM", "short": "National Geographic Gemstones", "name": "National Geographic 2026 Gemstone Advent Calendar, 24 Gems", "meta": "Science · Ages 6+", "bestFor": "Rock collectors and curious kids", "desc": "Twenty four real gems and minerals, one per day, with a guide to learn what each one is.", "take": "", "worth": "" },
+  { "asin": "B0BSRBSG1R", "short": "National Geographic Science", "name": "National Geographic 2026 Science Advent Calendar, Ages 8 to 12", "meta": "Science · Ages 8 to 12", "bestFor": "A daily experiment at the kitchen table", "desc": "Twenty four days of hands on experiments and science activities.", "take": "Daily experiments make December mornings something to get up for.", "worth": "Some experiments need a grown up nearby." },
+  { "asin": "B0DW97H6ZR", "short": "MAGNA-TILES microMAGS", "name": "MAGNA-TILES microMAGS Advent Calendar, 34 Pieces", "meta": "Building · Ages 3+", "bestFor": "Kids who already love magnetic tiles", "desc": "Small magnetic tiles and pieces from the original magnetic tile brand, revealed day by day.", "take": "", "worth": "" },
+  { "asin": "B0G5QHSJBB", "short": "LEGO Disney Princess 2026", "name": "LEGO Disney Princess Advent Calendar 2026", "meta": "Building · LEGO", "bestFor": "Princess fans who build", "desc": "A daily LEGO build with Disney Princess mini dolls and Christmas pieces.", "take": "", "worth": "" },
+  { "asin": "B091Z7R2YJ", "short": "PLAYMOBIL Advent Calendar", "name": "PLAYMOBIL Advent Calendar: Novelmore", "meta": "Toy · PLAYMOBIL", "bestFor": "Kids who play out stories with figures", "desc": "A PLAYMOBIL scene that grows behind each door, ending with a complete playset.", "take": "", "worth": "" },
+  { "asin": "B0F19FFSNN", "short": "Schleich Horse Club", "name": "Schleich Horse Club Advent Calendar, 34 Pieces", "meta": "Toy · Horses", "bestFor": "Horse lovers", "desc": "Schleich horse figures and stable accessories, a piece at a time.", "take": "", "worth": "" },
+  { "asin": "B0BSLXCNXK", "short": "Bluey Advent Calendar 2026", "name": "Bluey Advent Calendar 2026 with Mini Tree", "meta": "Toy · Preschool", "bestFor": "Little Bluey fans", "desc": "Twenty four surprises including mini figures and a small tree to decorate.", "take": "", "worth": "" },
+  { "asin": "B0GCGSPB8K", "short": "Mini Brands Mini Masterpieces", "name": "ZURU Mini Brands Mini Masterpieces Advent Calendar", "meta": "Toy · Collectible", "bestFor": "Kids who love tiny things", "desc": "Twenty days of miniature art themed surprises to collect.", "take": "", "worth": "" },
+  { "asin": "B0H32DJJJ2", "short": "Capybara Slime Advent", "name": "Capybara Slime Advent Calendar 2026", "meta": "Craft · Slime", "bestFor": "Slime makers", "desc": "A 24 day slime kit with mix ins, ending in a full slime collection.", "take": "", "worth": "Slime and carpet do not mix. Make it at the table." },
+  { "asin": "B0HDXRB5SC", "short": "Monster Truck Advent", "name": "Monster Truck Advent Calendar 2026 with Pull Back Cars", "meta": "Toy · Vehicles", "bestFor": "Little truck fans", "desc": "Twenty four days of pull back dinosaur monster trucks to race across the floor.", "take": "", "worth": "" },
+  { "asin": "B00EXYG7FG", "short": "Melissa and Doug Wooden", "name": "Melissa and Doug Countdown to Christmas Wooden Advent Calendar", "meta": "Reusable · Wooden", "bestFor": "A calendar you set up every year", "desc": "A wooden tree with 26 magnetic ornament pieces that kids add each day.", "take": "The reusable kind becomes part of the decorations. Kids look forward to unpacking it.", "worth": "" },
+  { "asin": "B0C8N6HPWW", "short": "SUNGIFT 24 Drawer Box", "name": "SUNGIFT Reusable Wooden Advent Calendar with 24 Drawers", "meta": "Reusable · Fillable", "bestFor": "Filling with your own treats and notes", "desc": "A wooden house with 24 small drawers to fill with treats, notes or small toys.", "take": "", "worth": "Tuck in a note with a family activity some days, like hot cocoa or a lights drive." }
+ ],
+ "tableH2": "Advent calendars by budget",
+ "table": [
+  { "budget": "Under $20", "asins": ["152353575X", "B0B75R26QM", "B0GCGSPB8K", "B0H32DJJJ2", "B0HDXRB5SC", "B0C8N6HPWW"], "good": "Easy daily surprises" },
+  { "budget": "$20 to $35", "asins": ["B0GJ9V42V9", "B0HJL3XLDP", "B0BSRBSG1R", "B0DW97H6ZR", "B0G5QHSJBB", "B0F19FFSNN", "B0BSLXCNXK", "B00EXYG7FG"], "good": "Books, science and building" },
+  { "budget": "$35 and up", "asins": ["B091Z7R2YJ"], "good": "Big playsets" }
+ ],
+ "tipsH2": "Choosing an advent calendar for kids",
+ "tips": [
+  "<b>Match the daily task to the age.</b> Preschoolers like books and stickers. Ages 6 to 10 love building sets and experiments. Tweens enjoy puzzles and mysteries.",
+  "<b>Starting late is fine.</b> Open the missed doors on the first day for a fun catch up, then go one a day.",
+  "<b>Reusable pays off.</b> A wooden or fabric calendar costs more once and then lasts for years. Fill it with small treats, notes and family plans.",
+  "<b>One per child, or one to share.</b> Siblings can take turns on a shared calendar, alternating days, which saves money and squabbles."
+ ],
+ "nextP": "More Christmas fun for kids:",
+ "faq": [
+  { "q": "Is it too late to buy an advent calendar in December?", "a": "No. Open the missed days together the day it arrives, then continue one a day until Christmas." },
+  { "q": "What is a good advent calendar for a 4 year old?", "a": "The Little Golden Books calendar, the Bluey calendar or a sticker countdown book. Simple, safe and fun every day." },
+  { "q": "What is a good advent calendar for an 8 to 12 year old?", "a": "The National Geographic science or gemstone calendars, a LEGO calendar, or the Catch the Christmas Thief detective book." },
+  { "q": "What do I put in a reusable advent calendar?", "a": "Small treats, mini toys, stickers, notes with family activities like a light drive or cookie baking, and coupons for extra story time." },
+  { "q": "How were these advent calendars chosen?", "a": "Each one passes Amazon’s above 4 star filter and ranks among Amazon’s best sellers in toys and books." }
+ ]
+}
