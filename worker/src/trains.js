@@ -5395,6 +5395,9 @@ function trCheckPop(t, day) {
   // Dec 15 2026 (Matt: "show the button sooner"): the result reads check mark, tiles, urgency line, then the booking
   // button; the family tip and the pick follow it, and the "Live prices and seat-by-seat availability" line is gone
   // (it repeated the button). The whole check now runs in about 1.5 seconds (it took about 4)
+  // Dec 15 2026 (Matt: "its a little glitchy"): the popup moves to the end of <body> when it opens, so no site bar
+  // (cookie banner, remove ads bar, invite bar) can sit on top of it, those bars hide while it is open, and the box
+  // grows smoothly from the checks to the result instead of jumping
   const tn = /^(the\s|[^\s]+['’]s\s)/i.test(nm) ? nm : `the ${nm}`;
   const insight = t.story && t.story.cp_insight && few ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cc-w" d="M8 22V9a4 4 0 0 1 8 0v1"/><path class="cc-r" d="M8 22V9a4 4 0 0 1 8 0v1"/></svg>Family tip</p><p class="rtt-cp__inst">Seats on ${trEsc(tn)} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of ${trEsc(tn)}.</p></div>` : "";
   // Dec 14 2026 (Matt, Seashore Lines): a ride booked by day (book_days) lists each open day under the main button,
@@ -5420,7 +5423,7 @@ ${insight}${pick}${dayBtns}${em}${txt}</div></div></div>${TR_CP}`;
 }
 var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:none!important}.rtt-cp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px}
 .rtt-cp__bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(23,34,53,.55),rgba(11,18,32,.82))}
-.rtt-cp__box{position:relative;overflow:hidden;width:100%;max-width:440px;padding:30px 24px 22px;border-radius:26px;background:linear-gradient(170deg,#1c2a44 0%,#172235 55%,#10192a 100%);color:#fbf5ea;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(242,193,78,.35);font:500 15px/1.5 "Nunito",sans-serif;text-align:center}
+.rtt-cp__box{position:relative;overflow:hidden;box-sizing:border-box;width:100%;max-width:440px;padding:30px 24px 22px;border-radius:26px;background:linear-gradient(170deg,#1c2a44 0%,#172235 55%,#10192a 100%);color:#fbf5ea;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(242,193,78,.35);font:500 15px/1.5 "Nunito",sans-serif;text-align:center}
 .rtt-cp__box:focus{outline:none}
 .rtt-cp__snow{position:absolute;inset:-40px 0 0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 20px,#fff,transparent),radial-gradient(2px 2px at 240px 110px,#fff,transparent),radial-gradient(1.5px 1.5px at 320px 50px,#fff,transparent),radial-gradient(2px 2px at 400px 140px,#fff,transparent);background-size:440px 180px}
 .rtt-cp__x{position:absolute;z-index:3;top:4px;right:4px;width:48px;height:48px;border:0;border-radius:14px;background:transparent;color:#fbf5ea;font:400 28px/1 system-ui,sans-serif;cursor:pointer}
@@ -5497,7 +5500,7 @@ a.rtt-cp__txt svg{flex:none;width:18px;height:18px;fill:none;stroke:#f2c14e;stro
 .rtt-cp.is-ask .rtt-cp__tiles,.rtt-cp.is-ask .rtt-cp__urg,.rtt-cp.is-ask .rtt-cp__tease,.rtt-cp.is-ask .rtt-cp__burst,.rtt-cp.is-ask .rtt-cp__later{display:none}
 .rtt-cp.is-ask .rtt-cp__em{margin:0 0 12px;order:-1}.rtt-cp.is-ask [data-cp-done]{display:flex;flex-direction:column}.rtt-cp.is-ask .rtt-cp__h--ok{order:-2;margin-bottom:10px!important}
 @media (max-width:360px){.rtt-cp__row{flex-direction:column}.rtt-cp__send{width:100%}}
-html.rtt-cp-on,html.rtt-cp-on body{overflow:hidden!important;overscroll-behavior:none}html.rtt-cp-on .rtt-sb,html.rtt-cp-on .rtt-mxs,html.rtt-cp-on .rpl-bar{visibility:hidden}.rtt-cp__bg{touch-action:none}
+html.rtt-cp-on,html.rtt-cp-on body{overflow:hidden!important;overscroll-behavior:none}html.rtt-cp-on .rtt-sb,html.rtt-cp-on .rtt-mxs,html.rtt-cp-on .rpl-bar,html.rtt-cp-on .rib,html.rtt-cp-on .rtl-ms,html.rtt-cp-on .gdpr-cookie-banner{visibility:hidden}.rtt-cp{z-index:2147483646!important}.rtt-cp__bg{touch-action:none}
 .rtt-cp{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 .rtt-cp__box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .rtt-cp__tile{overflow-wrap:anywhere}.rtt-cp__x,a.rtt-cp__go{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -5508,6 +5511,7 @@ html.rtt-cp-on,html.rtt-cp-on body{overflow:hidden!important;overscroll-behavior
 .rtt-cp__snow{animation:rtt-cp-sn 5s ease-out 1 forwards}@keyframes rtt-cp-sn{to{background-position-y:180px}}
 .rtt-cp__tr{animation:rtt-cp-bob .35s ease-in-out infinite alternate}@keyframes rtt-cp-bob{to{margin-bottom:2px}}
 .rtt-cp__steps li.is-on::before{animation:rtt-cp-r .7s linear infinite}@keyframes rtt-cp-r{to{transform:rotate(360deg)}}
+.rtt-cp__done:not([hidden]){animation:rtt-cp-fd .28s ease-out both}@keyframes rtt-cp-fd{from{opacity:0}to{opacity:1}}
 .rtt-cp__done:not([hidden]) .rtt-cp__tile{animation:rtt-cp-up .45s cubic-bezier(.2,1.3,.4,1) both}.rtt-cp__done .rtt-cp__tile:nth-child(2){animation-delay:.08s}.rtt-cp__done .rtt-cp__tile:nth-child(3){animation-delay:.16s}@keyframes rtt-cp-up{from{transform:translateY(14px) scale(.9);opacity:0}to{transform:none;opacity:1}}
 .rtt-cp__dot{animation:rtt-cp-ping 1.3s ease-out 3}@keyframes rtt-cp-ping{to{box-shadow:0 0 0 8px transparent}}
 a.rtt-cp__go{animation:rtt-cp-glow 1.8s ease-in-out .6s 2}@keyframes rtt-cp-glow{50%{box-shadow:0 10px 34px rgba(200,16,46,.75),0 0 0 6px rgba(200,16,46,.18),inset 0 1px 0 rgba(255,255,255,.25)}}
@@ -5555,13 +5559,13 @@ P.querySelector(".rtt-cp__bg").addEventListener("touchmove",function(e){e.preven
 var t0=0,stage="checking",V=P.getAttribute("data-variant")||"";function pe(n,x){x=x||{};x.ride=P.getAttribute("data-ride");x.popup_variant=V;x.popup_test=ab;x.phase=stage;if(t0)x.seconds_open=Math.round((Date.now()-t0)/1e3);if(window.__rttEv)window.__rttEv(n,x);else try{window.gtag&&gtag("event",n,x)}catch(e){}}
 var TX=P.querySelector("[data-cp-text]");if(TX)TX.addEventListener("click",function(){pe("check_pop_text_friend")});
 P.querySelector(".rtt-cp__go").addEventListener("click",function(){pe("check_pop_click");setTimeout(function(){close("cta")},300)});
-T.push(setTimeout(function(){if(document.querySelector("#fareharbor-lightframe.fareharbor-is-showing"))return;s("rtt-cp-"+P.getAttribute("data-ride"),"1");last=document.activeElement;P.hidden=false;document.documentElement.classList.add("rtt-cp-on");box.focus();document.addEventListener("keydown",key);
+T.push(setTimeout(function(){if(document.querySelector("#fareharbor-lightframe.fareharbor-is-showing"))return;s("rtt-cp-"+P.getAttribute("data-ride"),"1");last=document.activeElement;if(P.parentNode!==document.body)document.body.appendChild(P);P.hidden=false;document.documentElement.classList.add("rtt-cp-on");box.focus();document.addEventListener("keydown",key);
 t0=Date.now();window.__rttCpSeen=1;pe("check_pop_view");
 var L=P.querySelectorAll(".rtt-cp__steps li"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,d=rm?200:270;
 requestAnimationFrame(function(){requestAnimationFrame(function(){P.classList.add("is-run")})});rt0=Date.now();rtTry(0);
 var LV=P.querySelector("[data-cp-live]");function say(x){if(LV)LV.textContent=x}say((P.querySelector("#rtt-cp-h")||{}).textContent||"");
 [].forEach.call(L,function(li,i){T.push(setTimeout(function(){li.className="is-on"},i*d));T.push(setTimeout(function(){li.className="is-ok";li.setAttribute("aria-label",li.textContent+", done")},i*d+d-40))});
-T.push(setTimeout(function(){stage="result";pe("check_pop_result");P.querySelector("[data-cp-wait]").hidden=true;var dn=P.querySelector("[data-cp-done]");dn.hidden=false;if(P.querySelector("#rtt-cp-h2"))box.setAttribute("aria-labelledby","rtt-cp-h2");
+T.push(setTimeout(function(){stage="result";pe("check_pop_result");var h0=box.offsetHeight;P.querySelector("[data-cp-wait]").hidden=true;var dn=P.querySelector("[data-cp-done]");dn.hidden=false;if(!rm&&box.animate){var h1=box.offsetHeight;if(Math.abs(h1-h0)>2)try{box.animate([{height:h0+"px"},{height:h1+"px"}],{duration:280,easing:"cubic-bezier(.2,.8,.3,1)"})}catch(x){}}if(P.querySelector("#rtt-cp-h2"))box.setAttribute("aria-labelledby","rtt-cp-h2");
 var tx=function(sel){return [].map.call(dn.querySelectorAll(sel),function(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll("[aria-hidden=true]"),function(h){h.remove()});return (c.textContent||"").replace(/\\s+/g," ").trim().replace(/[.]+$/,"")}).filter(Boolean)};say(tx(".rtt-cp__h--ok").concat([].map.call(dn.querySelectorAll(".rtt-cp__tile"),function(x){return [].map.call(x.children,function(c){return c.textContent}).join(" ")}),tx(".rtt-cp__ins .rtt-cp__inst"),tx(".rtt-cp__pick .rtt-cp__pkt"),tx(".rtt-cp__urg")).join(". ")+".");
 var go=P.querySelector(".rtt-cp__go");T.push(setTimeout(function(){go&&go.focus({preventScroll:true})},rm?0:400))},L.length*d+(rm?80:120)))},400))})();</script>`;
 // Dec 13 2026 (Matt: "enhance the google analytics dimensions so we can see everything happening on these pages so
