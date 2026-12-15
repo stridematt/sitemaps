@@ -37,7 +37,13 @@ var TR_SOURCES = [
   "https://sitemaps.rallytakesthetrain.com/tools/trains/trains.json"
 ];
 var TR_SAVED = "https://rtt-hreflang.internal/trains.json";
-var TR_REFRESH = 5 * 60 * 1e3;
+// Dec 15 2026: one minute (was five). Each refresh first asks GitHub for main's latest commit (a 40 character answer,
+// cached 30s per data center); the 3.4 MB file is only downloaded when that commit changes, and then by its commit
+// address, which is never stale. GitHub's own copy of .../main/... can lag up to 5 min, so a merged pick took up to
+// ~18 min to show. Any failure falls back to the old sources, so the site never loses its data.
+var TR_REFRESH = 60 * 1e3;
+var TR_HEAD = "https://api.github.com/repos/stridematt/sitemaps/commits/main";
+var TR_AT_SHA = (sha) => "https://raw.githubusercontent.com/stridematt/sitemaps/" + sha + "/tools/trains/trains.json";
 var TR_SITEMAP = "/sitemap-train-pages.xml";
 var TR_YEAR = 2026;
 var TR_STATE_NAMES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
@@ -52,15 +58,26 @@ function trRefresh(ctx, force) {
   const rf = trState.rf = { at: Date.now() };
   trState.refreshing = (async () => {
     try {
-      let text = null, fresh = false;
-      for (const src of TR_SOURCES) {
-        try { const r = await fetch(src, { cf: { cacheTtl: 300, cacheEverything: true } }); if (r.ok) { text = await r.text(); fresh = true; break; } } catch (e) { }
+      let text = null, fresh = false, sha = null;
+      try {
+        const h = await fetch(TR_HEAD, { headers: { accept: "application/vnd.github.sha", "user-agent": "rtt-hreflang" }, cf: { cacheTtl: 30, cacheEverything: true }, signal: AbortSignal.timeout(2000) });
+        if (h.ok) { const v = (await h.text()).trim(); if (/^[0-9a-f]{40}$/.test(v)) sha = v; }
+      } catch (e) { }
+      if (sha && trState.data && sha === trState.sha) return;   // nothing merged since the last download
+      const srcs = sha ? [TR_AT_SHA(sha)].concat(TR_SOURCES) : TR_SOURCES;
+      for (const src of srcs) {
+        try {
+          const r = await fetch(src, { cf: { cacheTtl: src === srcs[0] && sha ? 86400 : 60, cacheEverything: true } });
+          if (r.ok) { text = await r.text(); fresh = true; if (src !== TR_AT_SHA(sha)) sha = null; break; }
+        } catch (e) { }
       }
       if (!text) { try { const r = await caches.default.match(TR_SAVED); if (r) text = await r.text(); } catch (e) { } }
-      if (text && trSig(text) !== trState.text) {
+      const sig = text && trSig(text);
+      if (sig && sig === trState.text) trState.sha = sha;   // a merge that did not change the rides
+      if (text && sig !== trState.text) {
         const d = JSON.parse(text);
         if (d && d.trains && d.trains.length) {
-          trState.data = d; trState.text = trSig(text); trState.ix = null;
+          trState.data = d; trState.text = sig; trState.ix = null; trState.sha = sha;
           if (fresh && ctx) ctx.waitUntil(caches.default.put(TR_SAVED, new Response(text, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => { }));
         }
       }
