@@ -176,6 +176,12 @@ var CSS = ".rgi{position:fixed;inset:0;z-index:2147483200;display:flex;align-ite
  + ".rgh-train{position:absolute;z-index:2;top:5px;left:22px;width:46px;height:27px;margin-left:-23px;pointer-events:none;transition:left .6s cubic-bezier(.5,0,.15,1)}.rgh-dots[data-at='1'] .rgh-train{left:50%}.rgh-dots[data-at='2'] .rgh-train{left:calc(100% - 22px)}"
  + ".rgh-next{display:flex;width:100%;min-height:54px}"
  + "@media (prefers-reduced-motion:reduce){.rgh-s.on .rgh-toast{animation:none}.rgh-train{transition:none}}"
+ + ".rgh__c{box-sizing:border-box}.rgh .rgi__sr{bottom:0;left:0;margin:0}"
+ + "@media (max-width:340px){.rgh-art>*{zoom:.84}}"
+ + "@media (max-width:759px){.rgh-sl{margin:0 -18px}.rgh-s{padding:0 18px}}"
+ /* short phones (iPhone SE and smaller) and phones on their side: keep every step on one screen, no scrolling */
+ + "@media (max-height:600px){.rgh-art{height:148px;padding:10px 12px 32px;background-size:100% 34px}.rgh-art>*{zoom:.88}.rgh__t{font-size:21px;margin-bottom:8px}.rgh-sp{font-size:15px}.rgh-nav{margin-top:6px}.rgh-next{min-height:50px}}"
+ + "@media (max-height:480px) and (orientation:landscape){.rgh .rgh__c{max-height:100dvh;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.rgh__c:before{margin-bottom:4px!important}.rgh__t{font-size:19px;margin-bottom:6px}.rgh__x{top:0}.rgh-s{display:grid;grid-template-columns:44% 1fr;column-gap:16px}.rgh-art{grid-row:1 / span 2;height:122px;border-radius:14px;background-image:none;padding:8px}.rgh-art>*{zoom:.74}.rgh-sh{align-self:end;margin:0 0 3px;font-size:18px}.rgh-sp{align-self:start;min-height:0;font-size:14px}.rgh-nav{margin-top:2px}.rgh-dots{margin-bottom:2px}.rgh-next{min-height:46px}}"
  + ".rgh__pv{display:flex;gap:7px;align-items:center;justify-content:center;margin:10px 0 0;font:600 12.5px/1.35 Nunito,system-ui,sans-serif;color:#7a6a52;text-align:center}.rgh__pv svg{flex:none;width:14px;height:14px}"
  + "@media (prefers-reduced-motion:reduce){.rgi__c,.rgi__bg,.rgi__chips li.new,.rgi__live i,.rgi-toast,.rgi__fx{animation:none!important}.rgi__fx{display:none}}";
 var COLORS = ["#c8102e", "#0b1530", "#2b7a4b", "#8a5a00", "#6a3fa0", "#0a66c2", "#b3261e", "#1f5a3a"];

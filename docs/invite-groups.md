@@ -121,3 +121,10 @@ red engine that rolls to the stop you are on (`.rgh-dots[data-at]`, `.rgh-train`
 is the site's flat night sky ending in a snow hill that runs into the sheet, with the message, card and bell note set
 slightly askew like pasted scraps. Gone: the caps label, the gold step number, the gradient with dots, the boxed lock
 line and the pulse. Step headings are in Fraunces. Next is full width under the line.
+
+**Phone QA** (Dec 15 2026): checked at 320 x 568, 360 x 640, 375 x 667, 390 x 844, 430 x 932 and on its side at 667 x 375
+and 844 x 390, both the event and gift versions, all three steps, with a 90 character page title: no scrolling inside the
+sheet, nothing off screen, the engine on the current stop, labels not touching, buttons 44px or more. Fixed: short
+phones (under 600px tall) get a shorter picture; a phone on its side puts the picture beside the words; the screen
+reader line no longer adds 9px of scroll; the step strip matches the sheet's padding on phones. Finger swipes both ways,
+drag down to close and reduced motion checked with real touch events in Chromium.
