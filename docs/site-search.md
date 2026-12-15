@@ -57,6 +57,13 @@ on it (the links stay `rel="sponsored"`). On phones the two buttons sit side by 
 "Plan your holidays" tile row is gone. The search answer cache key is `v3`: answers saved before the hotel card had no
 `geo`, so "san diego" showed no hotels while "san dieg" did; bump the key whenever the answer's fields change.
 
+**Phones, round two (Dec 14 2026).** Matt: "make the mobile experience better". With the decorations banner the three
+cards took about 260 px before any result: on an iPhone SE the first event started below the screen. The cards now sit
+in one box (`.s-prw`). On a computer nothing changes (gift, hotel, decorations, stacked). On a phone gift and
+decorations share a row (`.s-pr2`, title and the days left only) and the hotel card is "Need a hotel?" with its two
+date buttons on the same line (under 380 px wide the buttons go to a second line). iPhone 13: the city guide moved from
+451 to 339 px down, the first event from 580 to 468.
+
 **Decorations banner (Dec 14 2026).** Matt: "add a 4th thing under gifts, same style and have it say still need to
 decorate? and link to /gift-guides/best-christmas-decorations". Under the hotel card, in the gift banner's gold: "Still
 need to decorate? Our picks for your home", "Decorations for the tree, front door, mantel and table" (phones: the title

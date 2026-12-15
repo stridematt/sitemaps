@@ -612,6 +612,11 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-on mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:#f0b429;text-decoration-thickness:2px;text-underline-offset:3px}'+
 '.s-tg{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;vertical-align:2px;font-family:inherit}'+
 '.s-tg--free{background:#e6f5ea;color:var(--ss-grn)}.s-tg--days{background:#fde8e7;color:#b3261e}'+
+'.s-prw{display:grid;grid-template-columns:minmax(0,1fr)}.s-pr-g,.s-pr-d{min-width:0}'+
+'@media (max-width:640px){.s-prw{gap:8px;padding:6px 12px 4px}.s-prw .s-o.s-gpo,.s-prw .s-hc{margin:0}.s-pr2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"g d" "h h"}.s-pr2 .s-pr-g{grid-area:g}.s-pr2 .s-pr-d{grid-area:d}.s-pr2 .s-pr-h{grid-area:h}'+
+'.s-pr2 .s-o.s-gpo{min-height:52px;padding:8px 10px;gap:8px}.s-pr2 .s-gpo .s-ar{display:none}.s-pr2 .s-gpo .s-ib{width:30px;height:30px;border-radius:9px}.s-pr2 .s-gpo .s-on{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:14px;line-height:1.25}.s-pr2 .s-gpo .s-tg{margin:0}'+
+'.s-prw .s-hc{padding:8px 10px;gap:6px 10px}.s-prw .s-hc>.s-ib{display:none}.s-prw .s-hc>.s-t{flex:0 1 auto}.s-prw .s-hc{flex-wrap:nowrap;justify-content:space-between}.s-prw .s-hp{flex:0 1 auto;margin-left:auto;gap:6px}.s-prw .s-o.s-hpo{flex:0 0 auto;min-height:40px;padding:3px 10px}.s-prw .s-hpo .s-on{font-size:13px}.s-prw .s-hpo .s-om{font-size:11.5px}}'+
+'@media (max-width:380px){.s-prw .s-hc{flex-wrap:wrap;justify-content:flex-start}.s-prw .s-hc>.s-ib{display:flex;width:30px;height:30px}.s-prw .s-hp{flex:1 1 100%}.s-prw .s-o.s-hpo{flex:1 1 0}}'+
 '.s-hc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:4px 12px 4px;padding:10px 12px;border:1px solid #f1d9a8;border-radius:14px;background:linear-gradient(90deg,#fff7e6,#fff 70%)}'+
 '.s-hc>.s-ib{background:#fde8e7;color:#b3261e}.s-hc>.s-t{flex:1 1 220px;min-width:0}.s-hc>.s-t .s-on{font-weight:700}.s-hp{display:flex;gap:8px;margin-left:auto}'+
 '.s-o.s-hpo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:46px;margin:0;padding:5px 14px;border:1px solid #e9cf96;border-radius:12px;background:#fff;width:auto}'+
@@ -876,13 +881,17 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
  if(gf)h+=group('gifts','Gift ideas',gf);
- if(!gf)h+=gp;
+ // Dec 14 2026 (Matt: "make the mobile experience better"): the gift, hotel and decorations cards sit in one box. On a
+ // computer they stack as before (gift, hotel, decorations); on a phone gift and decorations share a row and the hotel
+ // card is one line where it fits, so results start about 100 px higher (an iPhone SE showed no event before)
+ var pv=!gf&&gp?gp.replace('<div role="presentation">','<div class="s-pr-g" role="presentation">'):'',ph='',pd='';
  var hs=j.kind!=='eve'&&(g||ev||tr||ex)?stay(j):[],hn=j.geo&&j.geo.nm?String(j.geo.nm).split(',')[0]:'';
  if(hs.length){var hp='';hs.forEach(function(x){hp+=opt('hotel',i++,x.u,'',x.t+'<span class="s-vh"> hotels'+(hn?' near '+esc(hn):'')+'</span>',x.dt,'<span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo data-stay="'+x.k+'"','s-hpo')});
-  h+='<div class="s-hc" role="presentation"><span class="s-ib" aria-hidden="true">'+ic('bed')+'</span><span class="s-t" aria-hidden="true"><span class="s-on">Need a hotel for the holidays?</span><span class="s-om">Family hotels '+(hn?'near '+esc(hn):'nearby')+', dates filled in</span></span><span class="s-hp" role="presentation">'+hp+'</span></div>'}
+  ph='<div class="s-hc s-pr-h" role="presentation"><span class="s-ib" aria-hidden="true">'+ic('bed')+'</span><span class="s-t" aria-hidden="true"><span class="s-on">Need a hotel<span class="s-gx2"> for the holidays</span>?</span><span class="s-om">Family hotels '+(hn?'near '+esc(hn):'nearby')+', dates filled in</span></span><span class="s-hp" role="presentation">'+hp+'</span></div>'}
  // Dec 14 2026 (Matt: "add a 4th thing under gifts, same style and have it say still need to decorate?"): the
  // decorations guide, in the gift banner's gold, under the hotel card; a decorations search shows it even with no results
- if(dl>0&&j.kind!=='eve'&&((g||ev||tr||ex)||DECOR_RX.test(q)))h+='<div role="presentation">'+opt('decor',i++,DECOR,box('tree'),'Still need to decorate?<span class="s-gx2"> Our picks for your home</span>','Decorations for the tree, front door, mantel and table','','','s-gpo')+'</div>';
+ if(dl>0&&j.kind!=='eve'&&((g||ev||tr||ex)||DECOR_RX.test(q)))pd='<div class="s-pr-d" role="presentation">'+opt('decor',i++,DECOR,box('tree'),'Still need to decorate?<span class="s-gx2"> Our picks for your home</span>','Decorations for the tree, front door, mantel and table','','','s-gpo')+'</div>';
+ if(pv||ph||pd)h+='<div class="s-prw'+(pv&&pd?' s-pr2':'')+'" role="presentation">'+pv+ph+pd+'</div>';
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
