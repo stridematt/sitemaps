@@ -552,6 +552,7 @@ const SVG = {
   arrow: '<path d="m9.5 6 6 6-6 6"/>',
   x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/>',
+  tree: '<path d="M12 3 6.5 10h3L5.5 15.5h4L6 20.5h12l-3.5-5h4L14.5 10h3z"/><path d="M12 20.5V22"/>',
   bed: '<path d="M3.5 18.5v-10M3.5 14.5h17v4M20.5 14.5v-2a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11.5" r="1.8"/>',
   locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7"/>'
 };
@@ -743,7 +744,8 @@ function pick(o,e){var href=o.getAttribute('data-h')||o.getAttribute('href'),q=i
   if(o.hasAttribute('data-ss-near')){qlabel=(o.getAttribute('data-ss-lbl')||nq)+' (near me)';input.value='';clr.hidden=true;setF(o.getAttribute('data-ss-fl')||'all');track('site_search_quick',{quick:o.getAttribute('data-ss-lbl')||nq});run(nq,true);return}
   input.value=nq;onInput();input.focus();return}
  track('site_search_select',{type:o.getAttribute('data-t')||'',position:+(o.getAttribute('data-i')||0),search_term:q.slice(0,80),link_url:href});
- picked=true;var tt=o.getAttribute('data-t');if(tt==='gift_promo'||tt==='gifts')track('search_gift_click',{placement:tt==='gift_promo'?'banner':'gift_search',search_term:q.slice(0,80),days_left:dleft(),link_url:href});if(tt==='live')track('live_header_click',{placement:'search',city:o.getAttribute('data-hub')||''});if(tt==='all')logS('enter');else logS('pick',{url:href,type:tt});
+ picked=true;var tt=o.getAttribute('data-t');if(tt==='decor')track('search_decor_click',{search_term:q.slice(0,80),days_left:dleft(),link_url:href});
+ if(tt==='gift_promo'||tt==='gifts')track('search_gift_click',{placement:tt==='gift_promo'?'banner':'gift_search',search_term:q.slice(0,80),days_left:dleft(),link_url:href});if(tt==='live')track('live_header_click',{placement:'search',city:o.getAttribute('data-hub')||''});if(tt==='all')logS('enter');else logS('pick',{url:href,type:tt});
  if(q&&sentQ!==q){sentQ=q;track('search',{search_term:q.slice(0,80),source:'site_search'})}
  if(q)rec(q);
  if(tt==='book'&&/\/__rtt\/book\/viator%3A/i.test(href)){var vi=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]),von=o.querySelector('.s-on');track('site_search_book_sheet',{link_url:href,item_name:von?von.textContent:'',offer_id:vi,search_term:String(q||'').slice(0,80)});try{w.rttBk.open({surface:'search',lightframe:'new_tab',placement:'site_search',id:vi,name:von?von.textContent:'',partner:'viator',price:+(o.getAttribute('data-lo')||0),cur:o.getAttribute('data-cur')||'USD',pos:+(o.getAttribute('data-i')||0),city:'',page_type:'search',kind:'christmas_experience'});w.rttBk.newTab()}catch(x){}
@@ -773,7 +775,7 @@ function group(id,label,inner,cls,act,gc){return inner?'<div class="s-g'+(gc||''
 function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '<span class="s-dt s-dt--now" aria-hidden="true"><b>'+(e&&e>td&&!one?'Now':'Today')+'</b></span>';var t=new Date(s+'T12:00:00');return '<span class="s-dt" aria-hidden="true"><b>'+MON[t.getMonth()]+'</b><i>'+t.getDate()+'</i></span>'}
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
-var LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
+var LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',DECOR='/gift-guides/best-christmas-decorations',DECOR_RX=/\b(decorat\w*|ornaments?|wreaths?|garlands?|tree\s*toppers?|stockings?|tinsel|mantel)\b/i,GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
 var QUICK=[['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
 var HERO='Christmas trains and experiences',PRE=null,PREst=0,phT=0,phN=0;
 // Dec 14 2026 (Matt: "make it even more engaging"): the empty sheet shows what is on near the reader this weekend
@@ -878,6 +880,9 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  var hs=j.kind!=='eve'&&(g||ev||tr||ex)?stay(j):[],hn=j.geo&&j.geo.nm?String(j.geo.nm).split(',')[0]:'';
  if(hs.length){var hp='';hs.forEach(function(x){hp+=opt('hotel',i++,x.u,'',x.t+'<span class="s-vh"> hotels'+(hn?' near '+esc(hn):'')+'</span>',x.dt,'<span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo data-stay="'+x.k+'"','s-hpo')});
   h+='<div class="s-hc" role="presentation"><span class="s-ib" aria-hidden="true">'+ic('bed')+'</span><span class="s-t" aria-hidden="true"><span class="s-on">Need a hotel for the holidays?</span><span class="s-om">Family hotels '+(hn?'near '+esc(hn):'nearby')+', dates filled in</span></span><span class="s-hp" role="presentation">'+hp+'</span></div>'}
+ // Dec 14 2026 (Matt: "add a 4th thing under gifts, same style and have it say still need to decorate?"): the
+ // decorations guide, in the gift banner's gold, under the hotel card; a decorations search shows it even with no results
+ if(dl>0&&j.kind!=='eve'&&((g||ev||tr||ex)||DECOR_RX.test(q)))h+='<div role="presentation">'+opt('decor',i++,DECOR,box('tree'),'Still need to decorate?<span class="s-gx2"> Our picks for your home</span>','Decorations for the tree, front door, mantel and table','','','s-gpo')+'</div>';
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
@@ -885,7 +890,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  list.innerHTML=h;index();
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
- if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo|hotel)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
+ if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo|hotel|decor)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
