@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T18:26Z",
+ "generated": "2026-12-15T21:23Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -894,6 +894,9 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: December 17, 18, 19 and 20 are full, every departure showing Waitlist. FareHarbor also lists Thursday, December 17, which the schedule data does not have. Fares from hodrrm.org/north-pole-express.",
    "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/332585/calendar/2026/12/",
    "status_checked": "2026-12-14",
+   "cp_rec": {
+    "text": "Hear a Christmas story and sing carols on the way to the North Pole, where Santa, Mrs. Claus and the elves board to take photos with every child. Chocolate drinks and a treat follow, served by the North Pole Express chefs."
+   },
    "story": {
     "lede": "The North Pole Express runs on a railroad that a group of Birmingham rail fans saved one rail at a time, and the cars you ride in are the real thing: a 1910 Frisco coach, a Long Island commuter car and a Burlington diner among them. It is an evening ride of about an hour and a half out of the old Calera depot, with Santa, Mrs. Claus and the elves coming aboard at the North Pole lights.",
     "sections": [
@@ -950,10 +953,7 @@
     "Alabaster",
     1,
     9
-   ],
-   "cp_rec": {
-    "text": "Hear a Christmas story and sing carols on the way to the North Pole, where Santa, Mrs. Claus and the elves board to take photos with every child. Chocolate drinks and a treat follow, served by the North Pole Express chefs."
-   }
+   ]
   },
   {
    "about": [
@@ -1060,6 +1060,10 @@
    "status_note": "Read from the ride's FareHarbor calendar and book page on December 14, 2026: December 19 at 10:00 am and 1:00 pm on sale, $20 for every age; December 5 and 12 have run. Ticket prices read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "1919 9th St, Calera, AL 35040",
+   "cp_rec": {
+    "text": "One ticket covers it all: a 30-minute ride on the decorated train, a photo with Santa, a narrow-gauge steam train trip down Candy Cane Lane and activities around the museum."
+   },
    "story": {
     "lede": "Christmas at the Station is the Heart of Dixie Railroad Museum's daylight Christmas: a ride on the decorated Calera & Shelby train, a photo with Santa on the museum grounds and a short steam run on the narrow gauge Shelby & Southern down Candy Cane Lane, all for one $20 ticket. Only Saturday, December 19 is left in 2026, and when we read the FareHarbor calendar on December 14 both trains that day, 10:00 am and 1:00 pm, still had plenty of open seats.",
     "sections": [
@@ -1312,11 +1316,7 @@
     "Alabaster",
     1,
     9
-   ],
-   "cp_addr": "1919 9th St, Calera, AL 35040",
-   "cp_rec": {
-    "text": "One ticket covers it all: a 30-minute ride on the decorated train, a photo with Santa, a narrow-gauge steam train trip down Candy Cane Lane and activities around the museum."
-   }
+   ]
   },
   {
    "about": [
@@ -2397,6 +2397,10 @@
    "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "235 North Grand Canyon Boulevard, Williams, AZ 86046",
+   "cp_rec": {
+    "text": "Grand Canyon Railway has run The Polar Express from Williams for 25 years. The train rolls through the dark wilderness to the North Pole, where Santa and his reindeer wait for every child. Sip hot chocolate, share cookies and watch their faces light up."
+   },
    "story": {
     "lede": "Grand Canyon Railway has run The Polar Express out of Williams for 25 years, and on a busy night as many as 3,000 people are on the property. Trains leave at 5:30 and 7:30 pm from the 1908 Santa Fe depot, in 1923 Pullman coaches that head out into the dark pines to the North Pole and back in about an hour.",
     "sections": [
@@ -2631,11 +2635,7 @@
      "stroller_no",
      "No strollers on board"
     ]
-   ],
-   "cp_rec": {
-    "text": "Grand Canyon Railway has run The Polar Express from Williams for 25 years. The train rolls through the dark wilderness to the North Pole, where Santa and his reindeer wait for every child. Sip hot chocolate, share cookies and watch their faces light up."
-   },
-   "cp_addr": "235 North Grand Canyon Boulevard, Williams, AZ 86046"
+   ]
   },
   {
    "about": [
@@ -3520,6 +3520,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026. Dec 9 2026: the calendar no longer lists December 22 (it did on Dec 4), so that date is dropped. Dec 13 2026: read the calendar and one checkout on the public booking page; $25 coach adult came to $32.91 with cocoa line, tax and fees.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "Springdale Depot, 306 East Emma Ave, Springdale, AR 72764",
+   "cp_rec": {
+    "text": "Book the Silver Feather Dome seats for the most magical ride. Sip hot cocoa and enjoy holiday treats while you listen to classic Christmas stories, then watch Santa make his rounds, greeting every passenger and posing for photos."
+   },
    "story": {
     "lede": "From the brick depot at 306 East Emma Avenue in downtown Springdale, the Arkansas & Missouri Railroad runs its Holiday Express Pajama Train an hour up the line to Johnson and back, with cocoa, cookies, music, stories and Santa. The last Springdale trains run December 14, 15, 18 and 19, 2026, and coach is $25 for adults and $17.50 for children 3 to 12 before tax and fees. Most trains were down to a handful of seats when this page was checked on December 13.",
     "sections": [
@@ -3841,11 +3845,7 @@
     "Springdale",
     8,
     0
-   ],
-   "cp_rec": {
-    "text": "Book the Silver Feather Dome seats for the most magical ride. Sip hot cocoa and enjoy holiday treats while you listen to classic Christmas stories, then watch Santa make his rounds, greeting every passenger and posing for photos."
-   },
-   "cp_addr": "Springdale Depot, 306 East Emma Ave, Springdale, AR 72764"
+   ]
   },
   {
    "about": [
@@ -5701,6 +5701,10 @@
    "sched_src": "https://www.ncry.org/ride/train-of-lights/",
    "sched_checked": "2026-12-02",
    "departures": 48,
+   "cp_addr": "37029 Mission Boulevard, Fremont, CA 94536",
+   "cp_rec": {
+    "text": "Grab a seat in a roofed open car for the best views of the lights through the canyon. Seating is general, so come early to sit together on the 90-minute trip to Sunol and back."
+   },
    "story": {
     "lede": "Niles Canyon Railway's Train of Lights is sold out for 2026: every seat on every date was gone by early October, so treat this page as your plan for next year. If you already hold tickets, it is a 90-minute round trip through Niles Canyon at night in antique coaches and open cars lit inside and out, leaving Niles in Fremont at 4:30 pm or Sunol at 7:30 pm.",
     "sections": [
@@ -5768,11 +5772,7 @@
     "Milpitas",
     0,
     5
-   ],
-   "cp_rec": {
-    "text": "Grab a seat in a roofed open car for the best views of the lights through the canyon. Seating is general, so come early to sit together on the 90-minute trip to Sunol and back."
-   },
-   "cp_addr": "37029 Mission Boulevard, Fremont, CA 94536"
+   ]
   },
   {
    "about": [
@@ -5972,6 +5972,10 @@
    "status_note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "400 Beach St, Santa Cruz, CA 95060",
+   "cp_rec": {
+    "text": "Book the whole family together in the Standard Class canopy cars. They glow with holiday decorations as the train rolls through the streets of Santa Cruz."
+   },
    "story": {
     "lede": "Roaring Camp's Santa Cruz Holiday Lights Train leaves from in front of the Merry Go Round on the Santa Cruz Beach Boardwalk for a 60-minute round trip in vintage cars strung with thousands of lights, rolling through city streets past Santa Cruz homes to the edge of the forest at Highway 9. Santa and his elves are on board, Steve Bennett plays holiday songs to sing along to, and there is hot cider.",
     "sections": [
@@ -6165,11 +6169,7 @@
     "Santa Cruz",
     6,
     0
-   ],
-   "cp_rec": {
-    "text": "Book the whole family together in the Standard Class canopy cars. They glow with holiday decorations as the train rolls through the streets of Santa Cruz."
-   },
-   "cp_addr": "400 Beach St, Santa Cruz, CA 95060"
+   ]
   },
   {
    "about": [
@@ -6841,6 +6841,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: the ride is built around Mr. Skunk, and the listing promises a visit with Mr. Skunk, not Santa.",
    "status_source": "https://fareharbor.com/embeds/book/skunktrain/items/133455/calendar/",
    "status_checked": "2026-12-04",
+   "cp_addr": "299 E Commercial St, Willits, CA 95490",
+   "cp_rec": {
+    "text": "Book VIP seats for advanced boarding, priority concessions and a commemorative gift for everyone. The 2-hour ride takes you to Mr. Skunk's giant Christmas tree, and your dog can come too, up to two per person."
+   },
    "story": {
     "lede": "Mr. Skunk and the Giant Christmas Tree is the Skunk Train's two-hour holiday ride from the Willits Depot, 299 East Commercial Street, into the Mendocino County redwoods. Elves lead carols and games while cocoa and cookies go around, and the train stops at Mr. Skunk's workshop at a decorated living redwood the railroad bills as the world's largest living Christmas tree. Dogs can ride too.",
     "sections": [
@@ -7072,11 +7076,7 @@
     "Ukiah",
     1,
     19
-   ],
-   "cp_addr": "299 E Commercial St, Willits, CA 95490",
-   "cp_rec": {
-    "text": "Book VIP seats for advanced boarding, priority concessions and a commemorative gift for everyone. The 2-hour ride takes you to Mr. Skunk's giant Christmas tree, and your dog can come too, up to two per person."
-   }
+   ]
   },
   {
    "about": [
@@ -7666,6 +7666,10 @@
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "18095 County Road 117, West Sacramento, CA 95691",
+   "cp_rec": {
+    "text": "Book VIP for front of line access, a gourmet cookie, a snow globe, a DIY train ornament and a drink in a souvenir mug. Elves help the kids write letters to Santa before he comes aboard."
+   },
    "story": {
     "lede": "River Fox Train's Magical Christmas Train is a one-hour ride from 18095 County Road 117 in West Sacramento, off I-5 at exit 531, through the Yolo countryside to Santa's Village at Elkhorn Station. Elves lead songs and help children write letters to Santa, everyone gets hot chocolate and a cookie, there is a snowball fight on board, and Santa walks through every car. It runs every day until Christmas Eve.",
     "sections": [
@@ -7783,11 +7787,7 @@
     "Woodland",
     2,
     7
-   ],
-   "cp_addr": "18095 County Road 117, West Sacramento, CA 95691",
-   "cp_rec": {
-    "text": "Book VIP for front of line access, a gourmet cookie, a snow globe, a DIY train ornament and a drink in a souvenir mug. Elves help the kids write letters to Santa before he comes aboard."
-   }
+   ]
   },
   {
    "about": [
@@ -8527,6 +8527,9 @@
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/ymsprr/items/678093/calendar/",
    "status_checked": "2026-12-13",
+   "cp_rec": {
+    "text": "Book First Class Cupola seats for the best view of the twinkling lights from up top. Every ticket includes hot cocoa on this one-hour steam train ride."
+   },
    "story": {
     "lede": "The Yosemite Mountain Sugar Pine Railroad's Holiday Magic Train is a one-hour evening ride through the Sierra forest near the south entrance of Yosemite, on an old logging railroad strung with lights, with holiday music and a cup of hot cocoa for everyone. It boards at 56001 Highway 41 in Fish Camp, welcomes leashed dogs, and runs most nights in December until the weather stops it.",
     "sections": [
@@ -8623,10 +8626,7 @@
     "Oakhurst",
     4,
     10
-   ],
-   "cp_rec": {
-    "text": "Book First Class Cupola seats for the best view of the twinkling lights from up top. Every ticket includes hot cocoa on this one-hour steam train ride."
-   }
+   ]
   },
   {
    "about": [
@@ -9000,6 +9000,10 @@
    "status_note": "The Colorado Railroad Museum's FareHarbor calendar lists every show from December 4 to 23 as waitlist.",
    "status_source": "https://fareharbor.com/embeds/book/coloradorailroadmuseum/items/334118/calendar/",
    "status_checked": "2026-12-08",
+   "cp_addr": "17155 W 44th Ave, Golden, CO 80403",
+   "cp_rec": {
+    "text": "Book First Class for a private table of four in an elegant parlor car, and Santa joins you on the return trip to give everyone a Silver Bell. Add Preferred Viewing for front seats at the show and window seats."
+   },
    "story": {
     "lede": "At the Colorado Railroad Museum in Golden, The Polar Express is a show in three acts: a cabaret and the Hot Chocolate number in a heated pavilion, a coal-fired steam engine rolling out of the dark beside the 15-acre railyard, then a ride to the North Pole and a visit with Santa. Shows start at 5:00, 6:30 and 8:00 pm, daily from November 27 to December 23, and the museum says it has sold out ahead every year since 2020.",
     "sections": [
@@ -9200,11 +9204,7 @@
     "Golden",
     5,
     0
-   ],
-   "cp_rec": {
-    "text": "Book First Class for a private table of four in an elegant parlor car, and Santa joins you on the return trip to give everyone a Silver Bell. Add Preferred Viewing for front seats at the show and window seats."
-   },
-   "cp_addr": "17155 W 44th Ave, Golden, CO 80403"
+   ]
   },
   {
    "about": [
@@ -9833,6 +9833,10 @@
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661461/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "646 Loop Drive, Georgetown, CO 80444",
+   "cp_rec": {
+    "text": "Book a Presidential (Waldorf) table for four so your family has its own table on the 55-minute ride through Santa's Lighted Forest."
+   },
    "story": {
     "lede": "Santa's Lighted Forest is the Georgetown Loop Railroad's after-dark Christmas train: a round trip of just under an hour from the Devil's Gate depot through more than 300,000 lights strung over the station, the mountainside and the forest along the track, with Santa on every departure before Christmas. Trains leave at 5:00 and 6:30 pm, and most nights at 8:00 pm.",
     "sections": [
@@ -9983,11 +9987,7 @@
     "Georgetown",
     2,
     0
-   ],
-   "cp_addr": "646 Loop Drive, Georgetown, CO 80444",
-   "cp_rec": {
-    "text": "Book a Presidential (Waldorf) table for four so your family has its own table on the 55-minute ride through Santa's Lighted Forest."
-   }
+   ]
   },
   {
    "about": [
@@ -10212,6 +10212,10 @@
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "646 Loop Drive, Georgetown, CO 80444",
+   "cp_rec": {
+    "text": "Book a Parlor table for four so your family sits together for the ride with Santa through the Colorado Rockies."
+   },
    "story": {
     "lede": "Santa's Rocky Mountain Adventure is the Georgetown Loop Railroad's daylight Christmas train: about an hour from the Devil's Gate depot in Georgetown up the 1884 Loop toward Silver Plume and back, across the 95-foot High Bridge, with Santa visiting the children on board. It runs daily through Christmas Eve, and it is the holiday train to pick if you want to see the mountains and the engineering, not just the lights.",
     "sections": [
@@ -10374,11 +10378,7 @@
     "Georgetown",
     2,
     0
-   ],
-   "cp_addr": "646 Loop Drive, Georgetown, CO 80444",
-   "cp_rec": {
-    "text": "Book a Parlor table for four so your family sits together for the ride with Santa through the Colorado Rockies."
-   }
+   ]
   },
   {
    "about": [
@@ -10704,6 +10704,10 @@
    "status_note": "Read from the Leadville Railroad's FareHarbor calendar on December 14, 2026. Holiday Coach $71.60, 1007 Coach $87.50 and Lounge Car $98.10 confirmed on the December 19 booking page.",
    "status_source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "326 E 7th St, Leadville, CO 80461",
+   "cp_rec": {
+    "text": "Book the Lounge Car seats. Your family settles into its own booth for a 2-hour ride through Colorado’s snow-covered Rocky Mountains, with holiday cheer the whole way."
+   },
    "story": {
     "lede": "The Leadville Railroad's Holiday Express is a two-hour round trip from the depot at 326 E. 7th St. in Leadville, up through the San Isabel National Forest at 10,152 feet, with a stop at Santa's Mountain Outpost where Santa comes aboard to greet riders, or sends Mrs. Claus or an elf when he cannot make it. It runs most days into January, and when this page was checked almost every December date still had seats.",
     "sections": [
@@ -10933,11 +10937,7 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "cp_rec": {
-    "text": "Book the Lounge Car seats. Your family settles into its own booth for a 2-hour ride through Colorado’s snow-covered Rocky Mountains, with holiday cheer the whole way."
-   },
-   "cp_addr": "326 E 7th St, Leadville, CO 80461"
+   ]
   },
   {
    "about": [
@@ -12511,6 +12511,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
    "status_checked": "2026-12-04",
+   "cp_addr": "242 East Main Street, Thomaston, CT 06787",
+   "cp_rec": {
+    "text": "For the ultimate Christmas magic, book the Premium Coach seats. Every child gets a gift from Santa's toy bag and a bell from Santa. Before you board, grab hot chocolate and cookies from the Nutmeg Fudge Company at Thomaston Station."
+   },
    "story": {
     "lede": "The Railroad Museum of New England's Santa Express is its afternoon Christmas train from Thomaston Station: Santa, Mrs. Claus, elves and reindeer visit passengers as the train runs through the winter woods of the Naugatuck Valley, and every child gets a gift from Santa's toy bag, a bell and a cookie. It leaves at noon and 2:15 pm; the trains still to come are Fridays to Sundays, December 11 to 13 and 18 to 20, plus Wednesday, December 23, 2026.",
     "sections": [
@@ -12898,11 +12902,7 @@
     "Woodbury",
     1,
     10
-   ],
-   "cp_rec": {
-    "text": "For the ultimate Christmas magic, book the Premium Coach seats. Every child gets a gift from Santa's toy bag and a bell from Santa. Before you board, grab hot chocolate and cookies from the Nutmeg Fudge Company at Thomaston Station."
-   },
-   "cp_addr": "242 East Main Street, Thomaston, CT 06787"
+   ]
   },
   {
    "about": [
@@ -13086,6 +13086,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
    "status_checked": "2026-12-04",
+   "cp_addr": "242 East Main Street, Thomaston, CT 06787",
+   "cp_rec": {
+    "text": "Book the Premium Coach seats for the most magical Christmas ride. The train is lit and decorated for the season inside and out. Kids sing along to Christmas carols, get a special toy and a bell from Santa, and visit Santa's Workshop."
+   },
    "story": {
     "lede": "The Northern Lights Limited is the Railroad Museum of New England's after-dark Christmas train from Thomaston Station. It leaves at nightfall with every car lit in a soft glow, runs straight to Santa's Workshop to collect Santa and Mrs. Claus, and then carries them back through the dark while they take turns visiting each passenger. Departures are at 5:00 and 7:15 pm; the nights still to come are December 10 to 13 and 17 to 23, 2026.",
     "sections": [
@@ -13425,11 +13429,7 @@
     "Woodbury",
     1,
     10
-   ],
-   "cp_rec": {
-    "text": "Book the Premium Coach seats for the most magical Christmas ride. The train is lit and decorated for the season inside and out. Kids sing along to Christmas carols, get a special toy and a bell from Santa, and visit Santa's Workshop."
-   },
-   "cp_addr": "242 East Main Street, Thomaston, CT 06787"
+   ]
   },
   {
    "about": [
@@ -13752,6 +13752,10 @@
    "status_note": "Ticket prices read from the FareHarbor listing on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
    "status_checked": "2026-12-09",
+   "cp_addr": "120 White Street, Danbury, CT 06810",
+   "cp_rec": {
+    "text": "Bring a wrapped present, or pick one from their online menu, and Santa and Mrs. Claus hand it to your child as the first gift of Christmas. After the ride, enjoy a no-rush visit in Santa's living room with a fresh baked cookie."
+   },
    "story": {
     "lede": "The Danbury Railway Museum's Santa Trains this year are the First Gift Express: a very short ride through the historic Danbury rail yard in a restored 1950s Rail Diesel Car called the Snow Clipper, then an unhurried meet-and-greet at the restored 1903 station where Santa and Mrs. Claus hand your children the first gift of Christmas, one you bring or order through the museum. It runs weekends through December 20, plus Monday December 21, 2026, at 120 White Street.",
     "sections": [
@@ -13909,11 +13913,7 @@
     "Danbury",
     4,
     0
-   ],
-   "cp_addr": "120 White Street, Danbury, CT 06810",
-   "cp_rec": {
-    "text": "Bring a wrapped present, or pick one from their online menu, and Santa and Mrs. Claus hand it to your child as the first gift of Christmas. After the ride, enjoy a no-rush visit in Santa's living room with a fresh baked cookie."
-   }
+   ]
   },
   {
    "about": [
@@ -14563,6 +14563,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808",
+   "cp_rec": {
+    "text": "Every child gets a special treat from Santa on this 60-minute round trip, so bring your camera for a photo of Santa with your little one. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."
+   },
    "story": {
     "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. The trains still to come are December 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, plus five on Christmas Eve, December 24. On December 9 the 12:30 pm train on December 12 had a waitlist and the 3:30 pm train on December 13 was sold out.",
     "sections": [
@@ -14813,11 +14817,7 @@
     "Wilmington",
     11,
     0
-   ],
-   "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808",
-   "cp_rec": {
-    "text": "Every child gets a special treat from Santa on this 60-minute round trip, so bring your camera for a photo of Santa with your little one. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."
-   }
+   ]
   },
   {
    "about": [
@@ -15058,6 +15058,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808",
+   "cp_rec": {
+    "text": "Ride in festively decorated, 100-year-old heated coaches covered in thousands of holiday lights. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."
+   },
    "story": {
     "lede": "The Wilmington & Western Railroad's Holiday Lights Express is a 60 minute evening round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, in 100-year-old heated coaches covered in thousands of lights, through the Red Clay Valley past trackside homes that neighbors decorate for passengers. Trains leave at 5:30, 7:00 and 8:30 pm on most nights from December 3 to 31, 2026; the nights still to come start Thursday, December 10. Coach is $20 for adults and $18 for children 2 to 12. Santa is not on this train.",
     "sections": [
@@ -15319,11 +15323,7 @@
     "Wilmington",
     11,
     0
-   ],
-   "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808",
-   "cp_rec": {
-    "text": "Ride in festively decorated, 100-year-old heated coaches covered in thousands of holiday lights. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."
-   }
+   ]
   },
   {
    "about": [
@@ -15679,6 +15679,9 @@
    "status_note": "Read from the Florida Railroad Museum's FareHarbor calendars for Coach Class and First Class on December 14, 2026. A departure counts as full only when every class was full.",
    "status_source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
    "status_checked": "2026-12-14",
+   "cp_rec": {
+    "text": "Pre-order the North Pole S'mores Kit and the Engineer Adventure Pack with a hat, whistle and bandana when you book, and save on both. Most cars are open air, so bring a warm layer for the evening."
+   },
    "story": {
     "lede": "The Florida Railroad Museum's North Pole Express is an evening, not just a ride: a 45-minute train trip from Parrish to the museum's North Pole, about two and a half hours there with campfires, unlimited cookies and hot chocolate, activities and Santa in his private office, then the train back. Allow about 3 hours 45 minutes. The evenings still to come run from December 9 to 22, 2026, most with trains at 5:15 and 7:15 pm; on the December 4 check every evening but December 19 still had seats, and the private cabooses had sold out.",
     "sections": [
@@ -15850,10 +15853,7 @@
     "Ellenton",
     2,
     16
-   ],
-   "cp_rec": {
-    "text": "Pre-order the North Pole S'mores Kit and the Engineer Adventure Pack with a hat, whistle and bandana when you book, and save on both. Most cars are open air, so bring a warm layer for the evening."
-   }
+   ]
   },
   {
    "about": [
@@ -16002,6 +16002,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged; December 12 is the steam date).",
    "status_source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "165 Basilan Crescent, Clewiston, FL 33440",
+   "cp_rec": {
+    "text": "Book the First Class Palmdale Family Package: your own table for four in the first class dining car, open to all ages, so the whole family rides together in style with Santa."
+   },
    "story": {
     "lede": "Sugar Express runs its Santa Express from Clewiston as a two-hour round trip through Florida's sugarcane country with no stop along the way; midway, Santa climbs aboard to greet every child with cookies and a commemorative gift. The remaining dates are December 11, 12, 13, 22 and 23, 2026, and all five were bookable when this page was checked.",
     "sections": [
@@ -16277,11 +16281,7 @@
      "lead": "A two-hour Santa train from Clewiston through Florida's sugarcane fields, with no stops."
     }
    },
-   "notes": [],
-   "cp_rec": {
-    "text": "Book the First Class Palmdale Family Package: your own table for four in the first class dining car, open to all ages, so the whole family rides together in style with Santa."
-   },
-   "cp_addr": "165 Basilan Crescent, Clewiston, FL 33440"
+   "notes": []
   },
   {
    "about": [
@@ -16427,6 +16427,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged). price_high is the top seat fare, as on the Clewiston ride; the private car for up to 14 is $1,800.",
    "status_source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "100 Blue Streak Boulevard, Sebring, FL 33870",
+   "cp_rec": {
+    "text": "Book the First Class Palmdale Family Package for your own table for four in the first class dining car. It is open to all ages, so your family sits together for the 2-hour ride with Santa."
+   },
    "story": {
     "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring; the days still to come are December 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child.",
     "sections": [
@@ -16711,11 +16715,7 @@
      "lead": "A two-hour Sugar Express round trip from Sebring, with carols, cookies and Santa on board."
     }
    },
-   "notes": [],
-   "cp_rec": {
-    "text": "Book the First Class Palmdale Family Package for your own table for four in the first class dining car. It is open to all ages, so your family sits together for the 2-hour ride with Santa."
-   },
-   "cp_addr": "100 Blue Streak Boulevard, Sebring, FL 33870"
+   "notes": []
   },
   {
    "about": [
@@ -17248,6 +17248,10 @@
    "status_note": "Read from the ride's FareHarbor calendars (Closed Coach 668055, Open Air 668058, caboose 776540) on December 9, 2026. Ticket prices read from the Closed Coach and Open Air booking pages on December 9, 2026 (the same fares in both).",
    "status_source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "241 Depot Street, Blue Ridge, GA 30513",
+   "cp_rec": {
+    "text": "Kids get a Blue Ridge Scenic Railway jingle bell, a candy cane and a visit from Santa, plus a reading of The Night Before Christmas. Closed coach seats face each other in fours, just right for a family of four."
+   },
    "story": {
     "lede": "The Blue Ridge Scenic Railway's Holiday Express is a one-hour ride from the depot at 241 Depot Street in Blue Ridge, in the North Georgia mountains, with holiday music, a reading of The Night Before Christmas, a chance to see Santa, and a jingle bell and candy cane for every child. After flooding in McCaysville and Copperhill, the railroad is running only the Holiday Express and two-hour trips through the end of 2026, so this short ride is the Christmas train here this year.",
     "sections": [
@@ -17407,11 +17411,7 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "cp_addr": "241 Depot Street, Blue Ridge, GA 30513",
-   "cp_rec": {
-    "text": "Kids get a Blue Ridge Scenic Railway jingle bell, a candy cane and a visit from Santa, plus a reading of The Night Before Christmas. Closed coach seats face each other in fours, just right for a family of four."
-   }
+   ]
   },
   {
    "about": [
@@ -18041,6 +18041,10 @@
    "status_note": "Read from the ride's FareHarbor calendar and booking page on December 9, 2026: Fridays have no 3:30 pm train (5:00, 6:30 and 8:00 pm, as samshortline.com lists them); coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap, Deluxe $39 any age, plus tax and handling.",
    "status_source": "https://fareharbor.com/embeds/book/samshortline/items/664226/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "105 9th Ave E, Cordele, GA 31015",
+   "cp_rec": {
+    "text": "Book Deluxe Seating for the whole family. Santa gives a gift to every passenger, and hot chocolate and cookies come with holiday music on this one-hour ride."
+   },
    "story": {
     "lede": "The SAM Shortline's Cordele Holiday Train is a one-hour evening Christmas ride for kids from the downtown Cordele depot at 105 9th Avenue East, with Santa on board handing a gift to every passenger, holiday music, and hot chocolate and cookies. It runs on two weekends only, Friday and Saturday December 11 and 12 and December 18 and 19, 2026.",
     "sections": [
@@ -18128,11 +18132,7 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "cp_addr": "105 9th Ave E, Cordele, GA 31015",
-   "cp_rec": {
-    "text": "Book Deluxe Seating for the whole family. Santa gives a gift to every passenger, and hot chocolate and cookies come with holiday music on this one-hour ride."
-   }
+   ]
   },
   {
    "about": [
@@ -18662,6 +18662,10 @@
    "status_note": "The Azalea Sprinter's FareHarbor calendar; prices are the same in Coach and the Club Car. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
    "status_checked": "2026-12-07",
+   "cp_addr": "503 E Marion Ave, Nashville, GA 31639",
+   "cp_rec": {
+    "text": "Book the Club Car, their most popular seats: a table with movable chairs, great views and power outlets. Every rider gets unlimited hot cocoa, and families get one-on-one time with Santa."
+   },
    "story": {
     "lede": "The Azalea Sprinter's Santa Train is a two-hour Christmas round trip from Nashville's Farmers Market, 503 East Marion Avenue in Nashville, Georgia, on the old Georgia and Florida Railroad. Every rider gets unlimited hot cocoa, and each family gets one-on-one time with Santa. It runs on three days in December, and the price is the same whichever regular car you choose. On December 7 only the 8:30 am train on Saturday, December 12 still had seats.",
     "sections": [
@@ -18839,11 +18843,7 @@
     "Valdosta",
     5,
     25
-   ],
-   "cp_addr": "503 E Marion Ave, Nashville, GA 31639",
-   "cp_rec": {
-    "text": "Book the Club Car, their most popular seats: a table with movable chairs, great views and power outlets. Every rider gets unlimited hot cocoa, and families get one-on-one time with Santa."
-   }
+   ]
   },
   {
    "about": [
@@ -19090,6 +19090,7 @@
    "status_note": "The Hawaiian Railway Society's homepage says the 2026 Holiday Express is sold out, and its booking calendar shows no December availability.",
    "status_source": "https://www.hawaiianrailway.com/",
    "status_checked": "2026-12-08",
+   "cp_addr": "91-1001 Renton Road, Ewa Beach, HI 96706",
    "story": {
     "lede": "The Hawaiian Railway Society's 2026 Holiday Express in Ewa Beach is sold out. The society's homepage says so, and its booking calendar showed no December availability when this page was checked. If you already have tickets, the ride is a 90-minute evening trip from 91-1001 Renton Road on a train decorated with hundreds of lights, with a special guest waiting at the station at the end.",
     "sections": [
@@ -19159,8 +19160,7 @@
      "restroom_no",
      "No restroom on the train"
     ]
-   ],
-   "cp_addr": "91-1001 Renton Road, Ewa Beach, HI 96706"
+   ]
   },
   {
    "about": [
@@ -21368,6 +21368,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 8, 2026: Dec 11 7:30 pm, Dec 13 noon, Dec 19 noon and 6:30 pm, Dec 20 noon and 4:30 pm, Dec 21 2:00 pm, Dec 22 2:00 and 4:30 pm, Dec 23 2:00 and 4:30 pm were bookable; Dec 12 and 18 were full. Fares read from the FareHarbor booking pages for the December 11, 13, 19, 20, 21 and 22 trains on December 8, 2026: weekday afternoons are the lowest, weekend and Friday evening trains the highest.",
    "status_source": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "825 Forest Park Drive, Noblesville, IN 46060",
+   "cp_rec": {
+    "text": "Seasonal music, treats and a letter to Santa activity fill this 75-minute ride on the historic Nickel Plate Express. It is their most popular ride of the year, so book the whole family in one reservation."
+   },
    "story": {
     "lede": "The Reindeer Express in Noblesville is sold out for December 2026. When this page was checked, the Nickel Plate Express booking calendar showed no seats left on any remaining date, and tickets have no refunds or exchanges. Families near Indianapolis who still want a Santa train should look at the Indiana Christmas Train from Pleasant Lake or the Santa Trains in North Judson, or the indoor Snowfall Express at the Indiana State Museum.",
     "sections": [
@@ -21614,11 +21618,7 @@
     "Noblesville",
     4,
     0
-   ],
-   "cp_rec": {
-    "text": "Seasonal music, treats and a letter to Santa activity fill this 75-minute ride on the historic Nickel Plate Express. It is their most popular ride of the year, so book the whole family in one reservation."
-   },
-   "cp_addr": "825 Forest Park Drive, Noblesville, IN 46060"
+   ]
   },
   {
    "about": [
@@ -21763,6 +21763,10 @@
    "status_note": "Hoosier Valley's FareHarbor calendar lists all five trains on December 12 and 19 and nothing after December 19. Fares read from the FareHarbor booking pages for December 12 at 4:00 pm and December 19 at noon, December 9, 2026; the museum's Santa Trains page lists Coach and First Class sold out apart from the December 12, 4 pm private room.",
    "status_source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "507 Mulberry Street, North Judson, IN 46366",
+   "cp_rec": {
+    "text": "Book a First Class Private Room for 4 on the Norfolk and Western 300 so your family has its own space. Santa visits and poses for family photos on this one-hour ride."
+   },
    "story": {
     "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. When this page was checked on December 9, Economy Coach seats were on sale on both Saturdays; Coach was sold out, and the only First Class seats left were on the 4:00 pm train on December 12.",
     "sections": [
@@ -21980,11 +21984,7 @@
     "Valparaiso",
     3,
     23
-   ],
-   "cp_addr": "507 Mulberry Street, North Judson, IN 46366",
-   "cp_rec": {
-    "text": "Book a First Class Private Room for 4 on the Norfolk and Western 300 so your family has its own space. Santa visits and poses for family photos on this one-hour ride."
-   }
+   ]
   },
   {
    "about": [
@@ -24086,6 +24086,9 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 9: calendar reread; every December 12 to 20 departure and its Premium Seating item sold out.",
    "status_source": "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/",
    "status_checked": "2026-12-09",
+   "cp_rec": {
+    "text": "Kids can wear their pajamas while Santa visits every boy and girl on board, so bring your camera. Before or after the ride, share a cookie and hot chocolate at Ms. Claus's Cookie Caboose."
+   },
    "story": {
     "lede": "In daylight, the Kentucky Railway Museum runs its Santa Claus Express out of New Haven, about an hour south of Louisville: 90 minutes through the Rolling Fork River valley with Santa already aboard. It runs at 11:30 am and 2:30 pm on December Saturdays and some Sundays. Every departure still to come, December 12 to 20, showed as sold out when the calendar was checked on December 4.",
     "sections": [
@@ -24363,10 +24366,7 @@
     "Bardstown",
     2,
     13
-   ],
-   "cp_rec": {
-    "text": "Kids can wear their pajamas while Santa visits every boy and girl on board, so bring your camera. Before or after the ride, share a cookie and hot chocolate at Ms. Claus's Cookie Caboose."
-   }
+   ]
   },
   {
    "about": [
@@ -24488,6 +24488,9 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 9: calendar reread; every December 12 to 20 departure and its Premium Seating item sold out.",
    "status_source": "https://fareharbor.com/embeds/book/kyrail/items/129262/calendar/",
    "status_checked": "2026-12-09",
+   "cp_rec": {
+    "text": "Ride to the North Pole to pick up Santa, then take your child's photo with him in the depot when you get back. Pajamas are welcome, and Ms. Claus's Cookie Caboose has hot chocolate and cookies."
+   },
    "story": {
     "lede": "The North Pole Express is the Kentucky Railway Museum's after-dark Santa train, one 5:30 pm departure on each of six December nights from the New Haven depot. Santa is not on the train when you leave: he climbs aboard at the North Pole and rides back with you. For 2026 every night still to come was full when the calendar was checked on December 4, for regular and Premium Seating alike.",
     "sections": [
@@ -24726,10 +24729,7 @@
     "Elizabethtown",
     4,
     16
-   ],
-   "cp_rec": {
-    "text": "Ride to the North Pole to pick up Santa, then take your child's photo with him in the depot when you get back. Pajamas are welcome, and Ms. Claus's Cookie Caboose has hot chocolate and cookies."
-   }
+   ]
   },
   {
    "about": [
@@ -24822,6 +24822,9 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: Santa meets families at the brunch, not on the train. Dec 9: calendar and fares reread (Dec 13 and 20 at 9:45 am both open; FareHarbor sells Adult, ages 13+, $73 and Child, ages 2 to 12, $58).",
    "status_source": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
    "status_checked": "2026-12-09",
+   "cp_rec": {
+    "text": "Enjoy brunch with Santa at the Legacy on the campus of Log Still Distillery. Bring the kids' wish lists and your camera for a cozy Christmas morning together."
+   },
    "story": {
     "lede": "Brunch with Santa is the Kentucky Railway Museum's Sunday morning outing: a 30-minute train from New Haven to Gethsemane, a shuttle to The Legacy at Log Still for a buffet, crafts and Santa, and the train home. It runs December 13 and 20, 2026, at 9:45 am, and both Sundays still had room when we checked on December 2, when the museum's other Santa trains were full or nearly so.",
     "sections": [
@@ -24996,10 +24999,7 @@
     "Bardstown",
     2,
     13
-   ],
-   "cp_rec": {
-    "text": "Enjoy brunch with Santa at the Legacy on the campus of Log Still Distillery. Bring the kids' wish lists and your camera for a cozy Christmas morning together."
-   }
+   ]
   },
   {
    "about": [
@@ -25474,6 +25474,10 @@
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/kydinnertrain/items/351825/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "My Old Kentucky Dinner Train Depot, 602 North 3rd Street, Bardstown, KY 40004",
+   "cp_rec": {
+    "text": "A three-course meal and hot cocoa are included, and kids get an activity bag, a souvenir ticket and cup, a coloring book and a bell from Santa. Santa joins you before, during and after the ride."
+   },
    "story": {
     "lede": "My Old Kentucky Dinner Train's North Pole Express in Bardstown is sold out: every remaining 2026 date, December 13, 19, 20 and 23, was full in the booking calendar when this page was checked on December 9. The same railroad's one-hour Santa Streamliner still had seats on December 10, 17 and 22, at $49 for adults and $39 for children, and that is the one to book now.",
     "sections": [
@@ -25542,11 +25546,7 @@
     "Bardstown",
     2,
     0
-   ],
-   "cp_addr": "My Old Kentucky Dinner Train Depot, 602 North 3rd Street, Bardstown, KY 40004",
-   "cp_rec": {
-    "text": "A three-course meal and hot cocoa are included, and kids get an activity bag, a souvenir ticket and cup, a coloring book and a bell from Santa. Santa joins you before, during and after the ride."
-   }
+   ]
   },
   {
    "about": [
@@ -28185,6 +28185,10 @@
    "status_note": null,
    "status_source": "https://wmsr.com/the-polar-express-train-ride",
    "status_checked": "2026-12-13",
+   "cp_addr": "Western Maryland Scenic Railroad, 13 Canal Street, Cumberland, MD 21502",
+   "cp_rec": {
+    "text": "Book a Dome Class table for four, the premium seats up top, for your family. Everyone gets hot chocolate, a cookie and a silver sleigh bell, so wear your pajamas."
+   },
    "story": {
     "lede": "Western Maryland Scenic Railroad runs The Polar Express from its depot at 13 Canal Street in Cumberland, on the old Western Maryland Railway's Connellsville Extension, from November 21 right through Christmas Eve. The ride is an hour, the train is climate controlled, and the seats run all the way from a $40 coach seat to an eight-person table in a dome car.",
     "sections": [
@@ -28316,11 +28320,7 @@
     "Cumberland",
     3,
     0
-   ],
-   "cp_rec": {
-    "text": "Book a Dome Class table for four, the premium seats up top, for your family. Everyone gets hot chocolate, a cookie and a silver sleigh bell, so wear your pajamas."
-   },
-   "cp_addr": "Western Maryland Scenic Railroad, 13 Canal Street, Cumberland, MD 21502"
+   ]
   },
   {
    "about": [
@@ -28496,6 +28496,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "34 West Pennsylvania Avenue, Walkersville, MD 21793",
+   "cp_rec": {
+    "text": "Book a Table Car table for four so your family sits together at your own table, and the table cars have an on-board restroom. Santa visits each family for photos and a gift."
+   },
    "story": {
     "lede": "The Walkersville Southern Railroad's Santa Train is a 1 hour 10 minute ride from 34 West Pennsylvania Avenue, Walkersville, on which Santa visits each family for photos and a gift. The days still to come are December 12, 13, 19 and 20 and Christmas Eve, December 24. Coach is $30 for ages 13 and up and $28 for children 2 to 12, and a table for four is $150.",
     "sections": [
@@ -28751,11 +28755,7 @@
     "Frederick",
     6,
     4
-   ],
-   "cp_rec": {
-    "text": "Book a Table Car table for four so your family sits together at your own table, and the table cars have an on-board restroom. Santa visits each family for photos and a gift."
-   },
-   "cp_addr": "34 West Pennsylvania Avenue, Walkersville, MD 21793"
+   ]
   },
   {
    "about": [
@@ -28872,6 +28872,11 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: the listing does not mention Santa on this train.",
    "status_source": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "34 West Pennsylvania Avenue, Walkersville, MD 21793",
+   "cp_rec": {
+    "name": "Table Car",
+    "why": "It seats four at your own table, so the whole family enjoys the Christmas lights together."
+   },
    "story": {
     "lede": "The Walkersville Southern Railroad's Christmas Lights Train runs on three Friday evenings in December 2026 at 6:00 pm; the two still to come are December 11 and 18, from 34 West Pennsylvania Avenue, Walkersville. It is a 1 hour 10 minute ride on a decorated train past homes lit for the holidays, and riders vote for their favorite display.",
     "sections": [
@@ -29127,12 +29132,7 @@
     "Frederick",
     6,
     4
-   ],
-   "cp_rec": {
-    "name": "Table Car",
-    "why": "It seats four at your own table, so the whole family enjoys the Christmas lights together."
-   },
-   "cp_addr": "34 West Pennsylvania Avenue, Walkersville, MD 21793"
+   ]
   },
   {
    "about": [
@@ -30000,6 +30000,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/",
    "status_checked": "2026-12-04",
+   "cp_addr": "55 Depot Street, Adams, MA 01220",
+   "cp_rec": {
+    "text": "Book a First Class Table for Four so your family sits together on the Tinseliner, a Berkshires holiday tradition. Tables seat four riders, with no room for a lap infant."
+   },
    "story": {
     "lede": "The Tinseliner is the Berkshire Scenic Railway Museum's Santa train: about 75 minutes on the Hoosac Valley line from Adams, with holiday decorations and music, letters to Santa, and Santa and, on most dates, Mrs. Claus spending time with everyone on board and giving children a gift. The two days still to come are Sunday, December 13, and Saturday, December 19, 2026. Coach is $26.50 for adults and $19.08 for children 3 to 12, fees included.",
     "sections": [
@@ -30210,11 +30214,7 @@
     "Pittsfield",
     1,
     14
-   ],
-   "cp_rec": {
-    "text": "Book a First Class Table for Four so your family sits together on the Tinseliner, a Berkshires holiday tradition. Tables seat four riders, with no room for a lap infant."
-   },
-   "cp_addr": "55 Depot Street, Adams, MA 01220"
+   ]
   },
   {
    "about": [
@@ -30762,6 +30762,10 @@
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/",
    "status_checked": "2026-12-08",
+   "cp_addr": "306 Main Street, Coopersville, MI 49404",
+   "cp_rec": {
+    "text": "Book early to choose seats together as a family. Elves walk each child to Santa one at a time so you can take pictures, and the Story Princess reads in every coach."
+   },
    "story": {
     "lede": "The Coopersville and Marne Railway's Santa Train near Grand Rapids is a 90-minute ride in heated, 100-year-old coaches where elves bring each child to Santa one at a time and every child gets a gift. On December 8, 2026 every remaining departure, December 12, 13, 19 and 20, was sold out. There is no waitlist, but returned seats reappear on the booking calendar as soon as someone cancels.",
     "sections": [
@@ -30829,11 +30833,7 @@
     "Allendale",
     2,
     6
-   ],
-   "cp_addr": "306 Main Street, Coopersville, MI 49404",
-   "cp_rec": {
-    "text": "Book early to choose seats together as a family. Elves walk each child to Santa one at a time so you can take pictures, and the Story Princess reads in every coach."
-   }
+   ]
   },
   {
    "about": [
@@ -31832,6 +31832,10 @@
    "sched_src": "https://fareharbor.com/embeds/book/northshorescenicrailroad/?full-items=yes&flow=1467318",
    "sched_checked": "2026-12-03",
    "departures": 39,
+   "cp_addr": "506 West Michigan Street, Duluth, MN 55802",
+   "cp_rec": {
+    "text": "Start with live holiday music inside the decorated Lake Superior Railroad Museum, then board the Christmas City Express for a holiday story and train ride, about 90 minutes in all."
+   },
    "story": {
     "lede": "The Christmas City Express is the North Shore Scenic Railroad's storybook Christmas show at the Duluth Depot: a reading of the Christmas City Express story with carolers and a visit from Santa inside the Lake Superior Railroad Museum, then a 30-minute train ride out along Lake Superior with holiday music, lights, hot chocolate and cookies. The whole thing takes about 90 minutes, and the railroad built it for children under 10.",
     "sections": [
@@ -31918,11 +31922,7 @@
     "Duluth",
     4,
     0
-   ],
-   "cp_rec": {
-    "text": "Start with live holiday music inside the decorated Lake Superior Railroad Museum, then board the Christmas City Express for a holiday story and train ride, about 90 minutes in all."
-   },
-   "cp_addr": "506 West Michigan Street, Duluth, MN 55802"
+   ]
   },
   {
    "about": [
@@ -33184,6 +33184,10 @@
    "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026; prices and caboose ride times checked again on FareHarbor December 9, 2026 (rides every half hour from 10:30 am to 3:30 pm, none at 12:30).",
    "status_source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
    "status_checked": "2026-12-09",
+   "cp_addr": "193 Pennsylvania Avenue East, Saint Paul, MN 55130",
+   "cp_rec": {
+    "text": "Book the Family of 4 Bundle for all-day admission and a Christmas caboose ride, plus pictures with Santa aboard the North Pole Mail Train."
+   },
    "story": {
     "lede": "Santa's Train Shop at the Minnesota Transportation Museum turns the Jackson Street Roundhouse, 193 Pennsylvania Avenue East in St. Paul, into an all-day Christmas fair on December weekends: pictures with Santa aboard the North Pole Mail Train, a Christmas caboose ride, crafts, story time, a scavenger hunt, a Lego village and food. It runs Saturdays and Sundays, December 5 and 6, 12 and 13, and 19 and 20, 2026, from 10 am to 4 pm.",
     "sections": [
@@ -33348,11 +33352,7 @@
     "Saint Paul",
     15,
     0
-   ],
-   "cp_rec": {
-    "text": "Book the Family of 4 Bundle for all-day admission and a Christmas caboose ride, plus pictures with Santa aboard the North Pole Mail Train."
-   },
-   "cp_addr": "193 Pennsylvania Avenue East, Saint Paul, MN 55130"
+   ]
   },
   {
    "about": [
@@ -33676,6 +33676,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7: the listing calendar showed every remaining night available, plus a new Tuesday, December 22.",
    "status_source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
    "status_checked": "2026-12-07",
+   "cp_addr": "615 Pass Road, Gulfport, MS 39501",
+   "cp_rec": {
+    "text": "Kids get Polar Experience keepsakes, the First Gift of Christmas ceremony, hot chocolate and treats, crafts, sock skating and the igloo lounge. Space is limited each night, so book every child now."
+   },
    "story": {
     "lede": "The Polar Experience at TrainTastic, the model railroad museum at 615 Pass Road, Gulfport, is a pajama night with train rides, including the outdoor train, a visit with Santa and a 6:00 pm bell ceremony in which Santa calls each child by name for a keepsake bell. It runs 5:30 to 8:00 pm. When this page was checked, Thursday, December 10 and 17, Sunday, December 13 and 20, and Tuesday, December 22 could all still be booked.",
     "sections": [
@@ -33843,11 +33847,7 @@
     "Gulfport",
     3,
     0
-   ],
-   "cp_addr": "615 Pass Road, Gulfport, MS 39501",
-   "cp_rec": {
-    "text": "Kids get Polar Experience keepsakes, the First Gift of Christmas ceremony, hot chocolate and treats, crafts, sock skating and the igloo lounge. Space is limited each night, so book every child now."
-   }
+   ]
   },
   {
    "about": [
@@ -33953,6 +33953,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/calendar/",
    "status_checked": "2026-12-04",
+   "cp_addr": "615 Pass Road, Gulfport, MS 39501",
+   "cp_rec": {
+    "text": "Stroll through more than 2 million twinkling lights at TrainTastic. Kids 2 and under get in free, and the lights glow from 5:30 to 8:30 pm, so arrive early for family photos."
+   },
    "story": {
     "lede": "Holiday Lights at TrainTastic, 615 Pass Road, Gulfport, turns the model railroad museum into an evening of more than 2 million lights with an outdoor holiday train ride, Santa photos, sock skating, crafts, hot chocolate and s'mores. It runs 5:30 to 8:00 pm; the nights still to come are Friday, December 11, Friday and Saturday, December 18 and 19, and Saturday, December 26, after Santa has gone back to the North Pole. Tickets are $25 a person and free for 2 and under.",
     "sections": [
@@ -34133,11 +34137,7 @@
     "Gulfport",
     3,
     0
-   ],
-   "cp_addr": "615 Pass Road, Gulfport, MS 39501",
-   "cp_rec": {
-    "text": "Stroll through more than 2 million twinkling lights at TrainTastic. Kids 2 and under get in free, and the lights glow from 5:30 to 8:30 pm, so arrive early for family photos."
-   }
+   ]
   },
   {
    "about": [
@@ -34743,6 +34743,10 @@
    "status_note": "Ticket prices read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
    "status_checked": "2026-12-14",
+   "cp_addr": "Monett Soccer Fields, Monett, MO",
+   "cp_rec": {
+    "text": "Book Silver Feather Dome seats for the best view of the Ozarks. Hot cocoa and cookies come with the one-hour round trip from Monett to Exeter."
+   },
    "story": {
     "lede": "For one day only, Sunday, December 20, 2026, the Arkansas and Missouri Railroad brings its Holiday Express north to Monett, Missouri, for one-hour round trips to Exeter with hot cocoa and cookies. Trains leave at noon, 2:00 and 4:00 pm from the Monett Soccer Fields. When we checked the booking calendar on December 14, all three trains still had seats, with 79 left on the 2:00 pm and 35 on the 4:00 pm, so we would not wait on the late train.",
     "sections": [
@@ -34952,11 +34956,7 @@
     "Neosho",
     1,
     25
-   ],
-   "cp_rec": {
-    "text": "Book Silver Feather Dome seats for the best view of the Ozarks. Hot cocoa and cookies come with the one-hour round trip from Monett to Exeter."
-   },
-   "cp_addr": "Monett Soccer Fields, Monett, MO"
+   ]
   },
   {
    "about": [
@@ -35009,10 +35009,18 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/st-louis-union-station-missouri",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
+   "museum_address": {
+    "name": "St. Louis Union Station",
+    "streetAddress": "1820 Market Street",
+    "addressLocality": "St. Louis",
+    "addressRegion": "MO",
+    "postalCode": "63103",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -35652,6 +35660,10 @@
     "addressCountry": "US"
    },
    "station_address_src": "https://vtrailway.com/train-excursions/polar-express/",
+   "cp_addr": "4650 Eastgate Siding Road, Carson City, NV 89701",
+   "cp_rec": {
+    "text": "Book a Table Car table for four so your family has its own table on THE POLAR EXPRESS. Bigger groups can book a private car for 12 or a private lounge for 15."
+   },
    "story": {
     "lede": "The V&T Railway runs Nevada's Polar Express from its Carson City depot at 4650 Eastgate Siding Road, on the revived Virginia & Truckee, the Queen of the Short Lines that carried Comstock silver from 1869 until its last original train in 1950. The diesel-hauled round trip takes an hour, always after dark, to a North Pole the railway redecorates with new lights every year.",
     "sections": [
@@ -35721,11 +35733,7 @@
     "Carson City",
     2,
     0
-   ],
-   "cp_addr": "4650 Eastgate Siding Road, Carson City, NV 89701",
-   "cp_rec": {
-    "text": "Book a Table Car table for four so your family has its own table on THE POLAR EXPRESS. Bigger groups can book a private car for 12 or a private lounge for 15."
-   }
+   ]
   },
   {
    "about": [
@@ -37104,6 +37112,11 @@
    "status_note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
    "status_source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
    "status_checked": "2026-12-14",
+   "cp_addr": "38 Norcross Circle, North Conway, NH 03860",
+   "cp_rec": {
+    "name": "dome seats",
+    "why": "You ride up top under the glass dome for the best view of the White Mountains."
+   },
    "story": {
     "lede": "Santa's Holiday Special is the Conway Scenic Railroad's daytime holiday train from North Conway Station, 38 Norcross Circle: 60 to 80 minutes down the Conway Branch in decorated heritage cars, with Santa and his elves making guest appearances on board. Five days are left: Thursday December 17 (11:30 am and 1:30 pm), Saturday December 19 and Sunday December 20 (9:30 am, 11:30 am and 1:30 pm), and Tuesday December 22 and Wednesday December 23 (11:30 am and 1:30 pm). When we checked the booking calendar on December 14, coach had seats on every one of those trains.",
     "sections": [
@@ -37302,12 +37315,7 @@
     "Conway",
     0,
     3
-   ],
-   "cp_rec": {
-    "name": "dome seats",
-    "why": "You ride up top under the glass dome for the best view of the White Mountains."
-   },
-   "cp_addr": "38 Norcross Circle, North Conway, NH 03860"
+   ]
   },
   {
    "about": [
@@ -37478,6 +37486,10 @@
    "status_note": "Read from the ride's FareHarbor calendar and the four class listings (Coach 672306, First Class 672311, Crown 761816, Premier 672314) on December 13, 2026; one coach adult checkout came to $29.79, fees included.",
    "status_source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "64 Railroad Street, Lincoln, NH 03251",
+   "cp_rec": {
+    "text": "Every child gets a candy cane, writes a letter to Santa when he visits each car, and takes home a holiday sleigh bell to ring. Coach Class keeps the whole family together for one festive hour."
+   },
    "story": {
     "lede": "The Granite State Railway's Santa Express is a one-hour train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Five days are left: Friday, December 18 at 2:00 pm, Saturday and Sunday, December 19 and 20 at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23 at 2:00 pm. Coach is $29.79 for adults and $26.96 for children 3 to 12, fees included, and coach was down to its last seats or a waitlist on four of those days when this page was checked on December 13.",
     "sections": [
@@ -37743,11 +37755,7 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "cp_addr": "64 Railroad Street, Lincoln, NH 03251",
-   "cp_rec": {
-    "text": "Every child gets a candy cane, writes a letter to Santa when he visits each car, and takes home a holiday sleigh bell to ring. Coach Class keeps the whole family together for one festive hour."
-   }
+   ]
   },
   {
    "about": [
@@ -37909,6 +37917,10 @@
    "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
    "status_checked": "2026-12-09",
+   "cp_addr": "Conway Scenic Railroad, 38 Norcross Circle, North Conway, NH 03860",
+   "cp_rec": {
+    "text": "Book Upper Dome seats for the best views on the way to the North Pole. Santa's chefs serve exclusive treats, and his helpers walk you up to Santa's Workshop."
+   },
    "story": {
     "lede": "This evening Santa production borrows the Conway Scenic Railroad's train at North Conway Station, the railroad's 1874 Victorian depot in the heart of North Conway Village, for a roughly 150 minute outing that includes time inside Santa's Workshop. The Believe in Books Literacy Foundation runs it as a fundraiser for children's literacy. Shows leave at 4:30 pm (boarding 4:15 pm) and 7:10 pm (boarding 6:55 pm) on November 27 to 29 and December 4 to 6, 10 to 13, 18 to 20, 22 and 23.",
     "sections": [
@@ -38224,11 +38236,7 @@
     "Conway",
     0,
     3
-   ],
-   "cp_rec": {
-    "text": "Book Upper Dome seats for the best views on the way to the North Pole. Santa's chefs serve exclusive treats, and his helpers walk you up to Santa's Workshop."
-   },
-   "cp_addr": "Conway Scenic Railroad, 38 Norcross Circle, North Conway, NH 03860"
+   ]
   },
   {
    "about": [
@@ -38384,6 +38392,10 @@
    "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
    "status_checked": "2026-12-09",
+   "cp_addr": "64 Railroad Street, Lincoln, NH 03251",
+   "cp_rec": {
+    "text": "Book Premier seats for the 2.5-hour trip to Santa's Workshop on the hill at the North Pole. Leave your letters at the North Pole Post Office on the way."
+   },
    "story": {
     "lede": "In Lincoln, Journey to the North Pole boards at Lincoln Station on the Granite State Railway and runs as an evening outing of about two and a half hours, with a stop at Santa's Workshop before the ride back. It is put on by the Believe in Books Literacy Foundation, so ticket money goes to a children's literacy charity. Lincoln shows run on November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23, at 4:30 pm (boarding from 4:15 pm) and 7:10 pm.",
     "sections": [
@@ -38688,11 +38700,7 @@
      ]
     }
    },
-   "notes": [],
-   "cp_addr": "64 Railroad Street, Lincoln, NH 03251",
-   "cp_rec": {
-    "text": "Book Premier seats for the 2.5-hour trip to Santa's Workshop on the hill at the North Pole. Leave your letters at the North Pole Post Office on the way."
-   }
+   "notes": []
   },
   {
    "about": [
@@ -39426,6 +39434,10 @@
    "status_note": null,
    "status_source": null,
    "status_checked": "2026-12-09",
+   "cp_addr": "80 Stangl Road, Flemington, NJ 08822",
+   "cp_rec": {
+    "text": "Book a Premium Coach table for four so your family sits together. Each child gets a souvenir golden ticket, Santa and Mrs. Claus ride along, and the stop at Ringoes Station has cookies, hot cocoa and model trains."
+   },
    "story": {
     "lede": "The Black River and Western Santa Express from Flemington is almost sold out: when this page was checked, the booking calendar showed seats only on Friday, December 18, 2026, at 11:45 am, 2:00, 4:15 and 6:30 pm, and the two later trains were down to their last few spots. Every other remaining date was full. If December 18 works, book now.",
     "sections": [
@@ -39492,11 +39504,7 @@
     "New Hope",
     5,
     11
-   ],
-   "cp_addr": "80 Stangl Road, Flemington, NJ 08822",
-   "cp_rec": {
-    "text": "Book a Premium Coach table for four so your family sits together. Each child gets a souvenir golden ticket, Santa and Mrs. Claus ride along, and the stop at Ringoes Station has cookies, hot cocoa and model trains."
-   }
+   ]
   },
   {
    "about": [
@@ -39828,6 +39836,10 @@
    "status_note": "Read from all three FareHarbor listings: Starlight Richland (564841), Tuckahoe (171112) and Richland (171108).",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)",
+   "cp_rec": {
+    "text": "Each day boards from its own station, Tuckahoe or Richland, so check yours before you go. Santa rides along on the 85-minute round trip, and the Starlight Express runs after dark."
+   },
    "story": {
     "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. Four days are left: a 6:30 pm evening train from Richland on Friday, December 18; Tuckahoe on Saturday, December 19 at 10:45 am, 1:30, 4:10 and 6:30 pm; Richland on Sunday, December 20 at 10:45 am, 1:30 and 4:10 pm; and Tuckahoe on Wednesday, December 23 at 4:00 and 6:30 pm. When we checked the booking calendar on December 14, every one of those departures was still on sale.",
     "sections": [
@@ -40031,11 +40043,7 @@
     "Vineland",
     2,
     6
-   ],
-   "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)",
-   "cp_rec": {
-    "text": "Each day boards from its own station, Tuckahoe or Richland, so check yours before you go. Santa rides along on the 85-minute round trip, and the Starlight Express runs after dark."
-   }
+   ]
   },
   {
    "about": [
@@ -40196,6 +40204,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "650 Alloway-Woodstown Rd, Woodstown, NJ 08098",
+   "cp_rec": {
+    "text": "Coach Class has flip-over seats, so your family can face each other in a heated vintage coach. Santa visits every family, and each child receives a special gift on the 60-minute ride."
+   },
    "story": {
     "lede": "Woodstown Central's Santa Claus Special is a 60-minute, 14-mile round trip from South Woodstown Station, 650 Alloway-Woodstown Road, in heated vintage cars, with Santa visiting each family and a gift for every child. Coach seats are $45 for adults, $35 for children 4 to 12 and $5 for toddlers. When this page was checked on December 7, 2026, coach was still on sale for December 11 and 18 to 23.",
     "sections": [
@@ -40353,11 +40365,7 @@
     "Swedesboro",
     0,
     7
-   ],
-   "cp_addr": "650 Alloway-Woodstown Rd, Woodstown, NJ 08098",
-   "cp_rec": {
-    "text": "Coach Class has flip-over seats, so your family can face each other in a heated vintage coach. Santa visits every family, and each child receives a special gift on the 60-minute ride."
-   }
+   ]
   },
   {
    "about": [
@@ -40794,6 +40802,10 @@
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/skyrailway/items/300218/calendar/2026/12/",
    "status_checked": "2026-12-13",
+   "cp_addr": "152 Old Lamy Trail, Lamy, NM 87540",
+   "cp_rec": {
+    "text": "New Mexico residents save with local rates, so bring a photo ID to check in. Kids under 2 can ride on a lap with an adult ticket on this one-hour holiday ride from Lamy."
+   },
    "story": {
     "lede": "Pablo's Holiday Express is Sky Railway's hour-long holiday train from the Lamy Depot, 152 Old Lamy Trail, Lamy. It starts with hot cocoa and story time with Mrs. Claus, who tells how Santa and Pablito the dragon saved Christmas in New Mexico and gives each child a bell, then a ride across the desert with live music and sing-alongs, and photos with Santa back at the depot. Adults are $64 and children 3 to 12 are $34 through December 19, then $74 and $44. It runs December 12, 13 and every day from December 17 to 24; on December 9 the December 12 trains were full except 10:15 am, December 13 was sold out, and every day from December 17 to Christmas Eve had seats.",
     "sections": [
@@ -40889,11 +40901,7 @@
     "Santa Fe",
     7,
     13
-   ],
-   "cp_addr": "152 Old Lamy Trail, Lamy, NM 87540",
-   "cp_rec": {
-    "text": "New Mexico residents save with local rates, so bring a photo ID to check in. Kids under 2 can ride on a lap with an adult ticket on this one-hour holiday ride from Lamy."
-   }
+   ]
   },
   {
    "about": [
@@ -41474,6 +41482,10 @@
    "status_note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501",
+   "cp_rec": {
+    "text": "Book a First Class table for four so your family sits together, and wear your pajamas for hot chocolate and cookies on the way to the North Pole. Santa gives every passenger a silver bell, just like in the book."
+   },
    "story": {
     "lede": "The Adirondack Railroad starts its Polar Express with an opening scene in the lobby of Utica's Union Station at 321 Main Street, then boards for a trip north on the old New York Central Adirondack Division. Shows begin at 4:30 and 7:00 pm, with 1:30 pm shows on select December weekends, and the whole evening runs about two hours. The last shows are December 17 to 21, 2026. When we checked the booking calendar on December 14, December 18 was already full and the other four days were down to a few seats in one or two classes, so we would book soon.",
     "sections": [
@@ -41742,11 +41754,7 @@
     "Utica",
     4,
     0
-   ],
-   "cp_rec": {
-    "text": "Book a First Class table for four so your family sits together, and wear your pajamas for hot chocolate and cookies on the way to the North Pole. Santa gives every passenger a silver bell, just like in the book."
-   },
-   "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501"
+   ]
   },
   {
    "about": [
@@ -42382,6 +42390,11 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026. Dec 13 2026: FareHarbor calendar lists a December 23 evening (5:00 and 7:00 pm).",
    "status_source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
    "status_checked": "2026-12-15",
+   "cp_addr": "9 Railroad Place, Corinth, NY 12822",
+   "cp_rec": {
+    "name": "Private Lounge Adirondack Lodge",
+    "why": "It is your own cozy lounge at the back of the train for up to 15 guests, so the whole family can share the Christmas ride together."
+   },
    "story": {
     "lede": "The Saratoga Corinth and Hudson Railway's Candy Cane Express is a 60-minute Christmas ride from the Corinth station at 9 Railroad Place, south through the Southern Adirondacks and back, with Santa on board and candy canes, cookies and hot chocolate for the children. The railroad sells seats car by car, and the car you pick changes the price and the feel of the trip more than anything else.",
     "sections": [
@@ -42611,12 +42624,7 @@
     "Queensbury",
     1,
     12
-   ],
-   "cp_rec": {
-    "name": "Private Lounge Adirondack Lodge",
-    "why": "It is your own cozy lounge at the back of the train for up to 15 guests, so the whole family can share the Christmas ride together."
-   },
-   "cp_addr": "9 Railroad Place, Corinth, NY 12822"
+   ]
   },
   {
    "about": [
@@ -42816,6 +42824,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 8, 2026: all 32 remaining departures from December 10 to 20 are sold out. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
    "status_checked": "2026-12-08",
+   "cp_addr": "278 Main Street, Arcade, NY 14009",
+   "cp_rec": {
+    "text": "This 2 hour 20 minute trip takes your family to a festive North Pole to visit Santa, his reindeer and the elves, and to see Santa's Workshop."
+   },
    "story": {
     "lede": "The Arcade and Attica Railroad's Santa's Wonderland Express is a two hour and 20 minute trip from the depot at 278 Main Street in Arcade to a North Pole at Curriers, where children visit Santa, see the reindeer, mail their wish lists and explore the Elf House. Nearly every 2026 train is sold out: when this was checked on December 7, the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13.",
     "sections": [
@@ -42984,11 +42996,7 @@
      "restroom_no",
      "No restroom on the train"
     ]
-   ],
-   "cp_addr": "278 Main Street, Arcade, NY 14009",
-   "cp_rec": {
-    "text": "This 2 hour 20 minute trip takes your family to a festive North Pole to visit Santa, his reindeer and the elves, and to see Santa's Workshop."
-   }
+   ]
   },
   {
    "about": [
@@ -43119,6 +43127,10 @@
    "status_note": "Read from the ride's FareHarbor calendar (all five car items). Ticket prices read from the FareHarbor booking pages on December 9, 2026, unchanged from December 7.",
    "status_source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "136 New York 166, Milford, NY 13807",
+   "cp_rec": {
+    "text": "Ride with Santa, Mrs. Claus and their helpers on a train strung with lights outside and garland and ornaments inside. Holiday music, goodies and refreshments come along on the 2.5-hour trip, so dress warm."
+   },
    "story": {
     "lede": "The Cooperstown and Charlotte Valley Railroad's Santa Claus Express is a two and a half hour daytime ride from the restored 1869 depot at 136 East Main Street in Milford, 10 miles round trip along the upper Susquehanna, with Santa, Mrs. Claus and their helpers entertaining the children in a train lit and decorated inside and out. One detail to plan for: you can bring your own small gift for Santa to hand your child on board.",
     "sections": [
@@ -43255,11 +43267,7 @@
      "lead": "A 2.5-hour daytime Santa train from the Milford depot, south of Cooperstown, along the upper Susquehanna."
     }
    },
-   "notes": [],
-   "cp_addr": "136 New York 166, Milford, NY 13807",
-   "cp_rec": {
-    "text": "Ride with Santa, Mrs. Claus and their helpers on a train strung with lights outside and garland and ornaments inside. Holiday music, goodies and refreshments come along on the 2.5-hour trip, so dress warm."
-   }
+   "notes": []
   },
   {
    "about": [
@@ -46103,6 +46111,10 @@
    "status_note": "The railroad's FareHarbor listings give the Star boarding address, the times, the $60 fare and the 50 minute length; the railroad is named for Aberdeen, but this ride boards in Star. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/acwr/items/459939/calendar/",
    "status_checked": "2026-12-07",
+   "cp_addr": "107 Saunders Avenue, Aberdeen, NC 28315",
+   "cp_rec": {
+    "text": "Book Summit View Upper seats for the best views on this 50-minute holiday ride. Every seat costs the same, and kids under 2 ride free on a lap."
+   },
    "story": {
     "lede": "The Aberdeen Carolina & Western Railway's Carolina Christmas Train leaves from 100 Russell Drive in Star, a small Montgomery County town about 70 miles east of Charlotte, for a ride of about 50 minutes past strings of lights, with carols in the cars and Santa stopping to visit every family. Each ticket includes a holiday treat with hot cocoa, every child gets a keepsake from Santa, and every seat is $60.",
     "sections": [
@@ -46313,11 +46325,7 @@
     "Asheboro",
     0,
     22
-   ],
-   "cp_addr": "107 Saunders Avenue, Aberdeen, NC 28315",
-   "cp_rec": {
-    "text": "Book Summit View Upper seats for the best views on this 50-minute holiday ride. Every seat costs the same, and kids under 2 ride free on a lap."
-   }
+   ]
   },
   {
    "about": [
@@ -47999,6 +48007,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking pages on December 9, 2026: December 10 to 21 trains, and December 22 and 23 trains, which cost $10 more.",
    "status_source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "16 E South St, Lebanon, OH 45036",
+   "cp_rec": {
+    "text": "Book Deluxe Class for a climate-controlled car with your own comfortable seat and extra leg room, a cozy way for the whole family to ride to the North Pole."
+   },
    "story": {
     "lede": "The Lebanon Mason Monroe Railroad's North Pole Express is a 75-minute ride from the station at 16 East South Street in historic downtown Lebanon, in Warren County. Santa and his elves spend time with passengers in cars decorated with holiday lights, and every child gets a souvenir bell and a holiday cookie. It runs through December 23, 2026.",
     "sections": [
@@ -48200,11 +48212,7 @@
     "Lebanon",
     1,
     0
-   ],
-   "cp_rec": {
-    "text": "Book Deluxe Class for a climate-controlled car with your own comfortable seat and extra leg room, a cozy way for the whole family to ride to the North Pole."
-   },
-   "cp_addr": "16 E South St, Lebanon, OH 45036"
+   ]
   },
   {
    "about": [
@@ -48394,6 +48402,9 @@
    "status_note": "Hocking Valley's FareHarbor calendar lists every other Santa Train as call to book. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
    "status_checked": "2026-12-08",
+   "cp_rec": {
+    "text": "Santa visits every child on this 2-hour ride through the Hocking River Valley in heated, decorated coaches. Bring the kids' wish lists, and each child gets a candy cane treat at the end."
+   },
    "story": {
     "lede": "The Hocking Valley Scenic Railway's Santa Train is the railroad's longest-running event, more than 40 years old: a two-hour round trip from the Nelsonville Depot, 33 West Canal Street, to East Logan and back through the Hocking River Valley. Santa comes aboard and visits every child, Christmas music plays through the heated, decorated coaches, and each child gets a candy cane after Santa's visit. Bring a wish list. When the booking calendar was checked on December 7, every remaining train, December 10 to 20, was unavailable online.",
     "sections": [
@@ -48552,10 +48563,7 @@
      "lead": "A two-hour Santa train from Nelsonville Depot to East Logan and back in heated coaches."
     }
    },
-   "notes": [],
-   "cp_rec": {
-    "text": "Santa visits every child on this 2-hour ride through the Hocking River Valley in heated, decorated coaches. Bring the kids' wish lists, and each child gets a candy cane treat at the end."
-   }
+   "notes": []
   },
   {
    "about": [
@@ -48720,6 +48728,9 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing (December 7) and the railroad's Santa Train page (December 9, 2026).",
    "status_source": "https://fareharbor.com/embeds/book/zwsr/items/539852/calendar/",
    "status_checked": "2026-12-09",
+   "cp_rec": {
+    "text": "Pick indoor or open-air seats for this 40-minute ride with Santa, who hands out treats and gifts. Bring a new toy or food donation for a discount, and dress warmly."
+   },
    "story": {
     "lede": "The Zanesville and Western Scenic Railroad's Santa Train is a 40-minute out-and-back ride from 5700 State Route 204 in Mount Perry, with Santa on board and treats and gifts for the children. It is inexpensive, with all proceeds going to charity, and cheaper still if you bring a new toy or a food donation. It runs on three December weekends, 1 to 6 pm; the days still to come are December 12 and 13 and 19 and 20, 2026.",
     "sections": [
@@ -48921,10 +48932,7 @@
     "Granville",
     1,
     20
-   ],
-   "cp_rec": {
-    "text": "Pick indoor or open-air seats for this 40-minute ride with Santa, who hands out treats and gifts. Bring a new toy or food donation for a discount, and dress warmly."
-   }
+   ]
   },
   {
    "about": [
@@ -50030,6 +50038,10 @@
    "status_note": null,
    "status_source": "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
    "status_checked": "2026-12-13",
+   "cp_addr": "110 Railroad Avenue, Hood River, OR 97031",
+   "cp_rec": {
+    "text": "Tickets are sold by the seat, so buy four to get your family a whole table on this 1.5-hour trip to the North Pole."
+   },
    "story": {
     "lede": "Mount Hood Railroad runs Oregon's Polar Express from its depot in Hood River, a century-old short line through the Hood River Valley's orchards and forests, on select days from November 20 to January 2. The round trip takes about 90 minutes, with a festive welcome in the depot before boarding and a layover at Pine Grove, and the drive from Portland on I-84 is the part to plan.",
     "sections": [
@@ -50142,11 +50154,7 @@
      "restroom_yes",
      "Restroom on board"
     ]
-   ],
-   "cp_addr": "110 Railroad Avenue, Hood River, OR 97031",
-   "cp_rec": {
-    "text": "Tickets are sold by the seat, so buy four to get your family a whole table on this 1.5-hour trip to the North Pole."
-   }
+   ]
   },
   {
    "about": [
@@ -50418,6 +50426,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9.",
    "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "2250 SE Water Ave, Portland, OR 97214",
+   "cp_rec": {
+    "text": "Ride behind a real steam locomotive, the Polson #2, decked out in holiday lights. Santa and his elves join you for a 45-minute round trip beside the wintry Willamette River, with free parking at the Oregon Rail Heritage Center."
+   },
    "story": {
     "lede": "The Holiday Express is Portland's Santa train, run since 2005 by the Oregon Rail Heritage Foundation: a historic steam locomotive pulls heated, decorated vintage cars along the Willamette River from the Oregon Rail Heritage Center, 2250 SE Water Ave., while Santa and his elves walk through every car. The trains still to come run December 11 to 13, 18 to 23 and 26 and 27, 2026.",
     "sections": [
@@ -50599,11 +50611,7 @@
     "Portland",
     23,
     2
-   ],
-   "cp_rec": {
-    "text": "Ride behind a real steam locomotive, the Polson #2, decked out in holiday lights. Santa and his elves join you for a 45-minute round trip beside the wintry Willamette River, with free parking at the Oregon Rail Heritage Center."
-   },
-   "cp_addr": "2250 SE Water Ave, Portland, OR 97214"
+   ]
   },
   {
    "about": [
@@ -50781,6 +50789,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "306 American Ave, Garibaldi, OR 97118",
+   "cp_rec": {
+    "text": "Hot cocoa and locally baked cookies come right to your seat on this steam train along the Oregon coast. Kids write letters to Santa before he visits, and a live musician leads Christmas carols."
+   },
    "story": {
     "lede": "The Candy Cane Express is the Oregon Coast Scenic Railroad's one-hour steam train from Garibaldi to Rockaway Beach and back, with cocoa and locally baked cookies brought to your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician leading carols. The days still to come are December 11 to 13 and 18 to 23, 2026.",
     "sections": [
@@ -51055,11 +51067,7 @@
      "lead": "A one-hour steam Christmas train from Garibaldi to Rockaway Beach and back on the coast."
     }
    },
-   "notes": [],
-   "cp_rec": {
-    "text": "Hot cocoa and locally baked cookies come right to your seat on this steam train along the Oregon coast. Kids write letters to Santa before he visits, and a live musician leads Christmas carols."
-   },
-   "cp_addr": "306 American Ave, Garibaldi, OR 97118"
+   "notes": []
   },
   {
    "about": [
@@ -52694,6 +52702,10 @@
    "status_note": "Read from the ride's FareHarbor calendar.",
    "status_source": "https://fareharbor.com/embeds/book/wcrailroad/items/665235/calendar/",
    "status_checked": "2026-12-07",
+   "cp_addr": "230 E Market Street, West Chester, PA 19382",
+   "cp_rec": {
+    "text": "Book the Table Car so your family sits together at a table. Santa greets everyone at Market Street Station, then visits every passenger on the heated, decorated train, so bring the wish lists."
+   },
    "story": {
     "lede": "Santa's Express runs on one of the oldest railroad corridors in the country: West Chester's first railroad was chartered in 1831, and this line, the old Pennsylvania Railroad Media branch, opened in 1858. Santa greets everyone on the platform at Market Street, then rides the whole 75 minutes down the Chester Creek Valley to Glen Mills and back, stopping at every seat. On December 7, 2026 the railroad's website showed every Santa's Express train sold out, with a day-of waiting list at the ticket window.",
     "sections": [
@@ -52869,11 +52881,7 @@
     "West Chester",
     12,
     0
-   ],
-   "cp_addr": "230 E Market Street, West Chester, PA 19382",
-   "cp_rec": {
-    "text": "Book the Table Car so your family sits together at a table. Santa greets everyone at Market Street Station, then visits every passenger on the heated, decorated train, so bring the wish lists."
-   }
+   ]
   },
   {
    "about": [
@@ -53063,6 +53071,10 @@
    "status_note": "Read from the ride's FareHarbor booking page on December 13, 2026; prices are for the first train each day and change by date.",
    "status_source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "64 S Washington Street, Boyertown, PA 19512",
+   "cp_rec": {
+    "text": "Book First Class for a complimentary drink and a Christmas dessert. Santa visits every car with a gift for each child, and kids can hand him their Christmas letter and take home a Colebrookdale Railroad coloring book."
+   },
    "story": {
     "lede": "The Colebrookdale Railroad runs restored Edwardian-era coaches out of Boyertown into what it calls the Secret Valley, a wooded stretch of Berks County where Pennsylvania's iron industry was born. On Santa's Polar Bear Express, a one-hour round trip, Santa visits every car with a gift for each child and takes their Christmas letters.",
     "sections": [
@@ -53284,11 +53296,7 @@
     "Reading",
     0,
     15
-   ],
-   "cp_rec": {
-    "text": "Book First Class for a complimentary drink and a Christmas dessert. Santa visits every car with a gift for each child, and kids can hand him their Christmas letter and take home a Colebrookdale Railroad coloring book."
-   },
-   "cp_addr": "64 S Washington Street, Boyertown, PA 19512"
+   ]
   },
   {
    "about": [
@@ -53409,6 +53417,10 @@
    "status_note": "Read from the ride's FareHarbor booking page on December 13, 2026; only Friday, December 18 is left.",
    "status_source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519379/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "64 S Washington Street, Boyertown, PA 19512",
+   "cp_rec": {
+    "text": "Wear your pajamas while Santa reads 'Twas the Night Before Christmas, and every child gets a gift. Arrive early for free hot cocoa and Christmas cookies in the decorated train yard."
+   },
    "story": {
     "lede": "'Twas the Night Before Christmas is the Colebrookdale's quiet train: 90 minutes in the dark out of Boyertown, kids in pajamas, and Santa reading the old poem aloud in a heated Edwardian coach. Only one night is left this year: Friday, December 18, with trains at 5:00 and 8:00 pm.",
     "sections": [
@@ -53614,11 +53626,7 @@
     "Reading",
     0,
     15
-   ],
-   "cp_rec": {
-    "text": "Wear your pajamas while Santa reads 'Twas the Night Before Christmas, and every child gets a gift. Arrive early for free hot cocoa and Christmas cookies in the decorated train yard."
-   },
-   "cp_addr": "64 S Washington Street, Boyertown, PA 19512"
+   ]
   },
   {
    "about": [
@@ -54839,6 +54847,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026 (adults $20, children 3 to 12 $15, infants free).",
    "status_source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "1258 Muddy Creek Forks Road, Airville, PA 17302",
+   "cp_rec": {
+    "text": "Hunt for the pickle ornament, make holiday crafts and hear a Christmas story in the mill before your train ride. Every child gets a keepsake ornament, and Santa waits at the station for photos when you return."
+   },
    "story": {
     "lede": "The Christmas City Express is a two-hour Christmas evening or afternoon at the Ma and Pa Railroad Heritage Village, 1258 Muddy Creek Forks Road near Airville, in the hollow where the old Maryland and Pennsylvania Railroad followed Muddy Creek. It is a story first and a train ride second: crafts in the general store, a dramatic reading in the mill, a short motorcar train ride, then Santa, cookies and hot chocolate.",
     "sections": [
@@ -54963,11 +54975,7 @@
     "Lancaster",
     22,
     17
-   ],
-   "cp_addr": "1258 Muddy Creek Forks Road, Airville, PA 17302",
-   "cp_rec": {
-    "text": "Hunt for the pickle ornament, make holiday crafts and hear a Christmas story in the mill before your train ride. Every child gets a keepsake ornament, and Santa waits at the station for photos when you return."
-   }
+   ]
   },
   {
    "about": [
@@ -55136,6 +55144,10 @@
    "status_note": "Read from the ride's FareHarbor calendar (item 407206) on December 9, 2026: 30 departures December 11 to 23, all bookable; 28 behind steam engine No. 17 (Saturdays, Sundays, December 22 and 23), the two Friday 6:00 pm trains behind a diesel. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "Historic New Freedom Station, 117 N Front St, New Freedom, PA 17349",
+   "cp_rec": {
+    "text": "Board at the Historic New Freedom Station and ride with Kris Kringle in 1800s coach cars decked out for the season. Children under two ride free on a lap for this one-hour holiday trip."
+   },
    "story": {
     "lede": "The Northern Central Railway's Santa Express boards at the Historic New Freedom Train Station, 117 North Front Street, for a one-hour, 10-mile round trip to Glen Rock and back with Santa walking the train. It runs on the same line that carried Abraham Lincoln to the Gettysburg Address, in replica 1860s and 1880s coaches heated by coal stoves, and ends with free hot chocolate and a cookie at the engine house.",
     "sections": [
@@ -55387,11 +55399,7 @@
     "York",
     3,
     16
-   ],
-   "cp_addr": "Historic New Freedom Station, 117 N Front St, New Freedom, PA 17349",
-   "cp_rec": {
-    "text": "Board at the Historic New Freedom Station and ride with Kris Kringle in 1800s coach cars decked out for the season. Children under two ride free on a lap for this one-hour holiday trip."
-   }
+   ]
   },
   {
    "about": [
@@ -55515,6 +55523,10 @@
    "status_note": null,
    "status_source": null,
    "status_checked": "2026-12-08",
+   "cp_addr": "136 Brown Street, Middletown, PA 17057",
+   "cp_rec": {
+    "text": "Every child 11 and under gets a gift from Santa on this 1.5-hour ride. Lap infants need a ticket too, so count them when you book."
+   },
    "story": {
     "lede": "The Middletown and Hummelstown Railroad runs two Santa trains in December from its station at 136 Brown Street in Middletown, south of Harrisburg. Santa's Surprise Train is a 90-minute afternoon ride with Santa walking through with gifts; the Polar Bear Express is a two-hour evening ride to the North Pole with a conductor's Christmas story. Both cost the same, so pick by time of day and your child's bedtime.",
     "sections": [
@@ -55586,11 +55598,7 @@
     "New Cumberland",
     1,
     8
-   ],
-   "cp_addr": "136 Brown Street, Middletown, PA 17057",
-   "cp_rec": {
-    "text": "Every child 11 and under gets a gift from Santa on this 1.5-hour ride. Lap infants need a ticket too, so count them when you book."
-   }
+   ]
   },
   {
    "about": [
@@ -56582,6 +56590,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/ironhorsesociety/items/725236/calendar/",
    "status_checked": "2026-12-04",
+   "cp_addr": "350 Cliff Street, Scranton, PA 18503",
+   "cp_rec": {
+    "text": "Santa walks the train and stops at every seat, and Mrs. Claus has a small gift for every child, all behind Baldwin No. 26, a steam locomotive nearly 100 years old. Come early for activities in the museum."
+   },
    "story": {
     "lede": "The North Pole Limited is a two-hour Santa visit at Steamtown National Historic Site, 350 Cliff Street in Scranton, built around a one-hour ride behind Baldwin No. 26, a steam locomotive nearly 100 years old. Santa stops at every family's seat, Mrs. Claus gives each child a small gift, musicians play carols in the aisles, and the museum before and after has a Santa letter station, a gingerbread village and hot cocoa.",
     "sections": [
@@ -56754,11 +56766,7 @@
     "Scranton",
     1,
     0
-   ],
-   "cp_addr": "350 Cliff Street, Scranton, PA 18503",
-   "cp_rec": {
-    "text": "Santa walks the train and stops at every seat, and Mrs. Claus has a small gift for every child, all behind Baldwin No. 26, a steam locomotive nearly 100 years old. Come early for activities in the museum."
-   }
+   ]
   },
   {
    "about": [
@@ -57311,6 +57319,10 @@
    "status_note": "Fares read from the Stourbridge Line's FareHarbor listings (Honesdale and Hawley); the Hawley trains board at Hawley Station, 4 Columbus Ave, Hawley.",
    "status_source": "https://fareharbor.com/embeds/book/thestourbridgeline/items/209087/calendar/",
    "status_checked": "2026-12-08",
+   "cp_addr": "812 Main Street, Honesdale, PA 18431",
+   "cp_rec": {
+    "text": "Ride heated coaches to a private Christmas Wonderland with Santa, free hot chocolate and activities, with about an hour to explore. You can buy your Christmas tree there, and food vendors take cash only."
+   },
    "story": {
     "lede": "The Stourbridge Line's Santa Christmas Tree Express is a two-hour round trip with a stop in the middle: a heated vintage train from Honesdale to a private Christmas venue, about an hour there to see Santa and friends with free hot chocolate, then the ride back. You can also buy a real Christmas tree at the venue and watch the crew load it onto the train for you.",
     "sections": [
@@ -57372,11 +57384,7 @@
     "checked": "2026-12-02",
     "lightframe": true
    },
-   "notes": [],
-   "cp_addr": "812 Main Street, Honesdale, PA 18431",
-   "cp_rec": {
-    "text": "Ride heated coaches to a private Christmas Wonderland with Santa, free hot chocolate and activities, with about an hour to explore. You can buy your Christmas tree there, and food vendors take cash only."
-   }
+   "notes": []
   },
   {
    "about": [
@@ -57572,6 +57580,9 @@
    "status_note": "Ticket prices and seats read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
    "status_checked": "2026-12-14",
+   "cp_rec": {
+    "text": "Ride behind a 107-year-old steam locomotive in cars warmed by real coal stoves. Santa gives each child a coal-themed gift, and everyone gets a cookie and hot chocolate. Write a letter to Santa at the station."
+   },
    "story": {
     "lede": "Christmas in Coal Country is the East Broad Top Railroad's hour-long Santa train from the decorated Orbisonia Station, 421 Meadow Street in Rockhill Furnace. You ride a three-foot narrow gauge line in historic cars warmed by coal stoves, Santa visits every family and gives each child a gift, and every passenger gets hot chocolate and a cookie. The last weekend is December 18 to 20, with three trains on Friday, six on Saturday and four on Sunday, December 20.",
     "sections": [
@@ -57743,10 +57754,7 @@
     "Shippensburg",
     0,
     24
-   ],
-   "cp_rec": {
-    "text": "Ride behind a 107-year-old steam locomotive in cars warmed by real coal stoves. Santa gives each child a coal-themed gift, and everyone gets a cookie and hot chocolate. Write a letter to Santa at the station."
-   }
+   ]
   },
   {
    "about": [
@@ -58144,6 +58152,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "244 Pullman Drive, Hollidaysburg, PA 16648",
+   "cp_rec": {
+    "text": "Upgrade to First Class seats for this one-hour steam train ride. Cocoa, cookies and a gift for every child are included, and Santa visits guests on board."
+   },
    "story": {
     "lede": "The Everett Railroad's Santa Express is a one-hour round trip from its station at 244 Pullman Drive in Hollidaysburg, normally pulled by a steam locomotive. Santa walks the train and stops for photos with your own phone, every child gets a small gift, and everyone gets hot cocoa and fresh cookies. Pajamas are welcome.",
     "sections": [
@@ -58375,11 +58387,7 @@
     "Altoona",
     1,
     5
-   ],
-   "cp_addr": "244 Pullman Drive, Hollidaysburg, PA 16648",
-   "cp_rec": {
-    "text": "Upgrade to First Class seats for this one-hour steam train ride. Cocoa, cookies and a gift for every child are included, and Santa visits guests on board."
-   }
+   ]
   },
   {
    "about": [
@@ -58502,6 +58510,10 @@
    "status_note": "The Bellefonte Historical Railroad Society's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
    "status_checked": "2026-12-07",
+   "cp_addr": "320 West High Street, Bellefonte, PA 16823",
+   "cp_rec": {
+    "text": "Santa and his friends parade through the cars, and cookies and candy canes are handed out on this hour-long ride. Kids under 3 can ride on a lap for free."
+   },
    "story": {
     "lede": "The Candy Cane Express is the Bellefonte Historical Railroad Society's hour-long Christmas ride from the Bellefonte station at 320 West High Street, run by volunteers on the Nittany and Bald Eagle line. Santa and his friends parade through the cars, and cookies and candy canes are handed out on the way. It runs on three December days, with an evening train on Saturday December 19. It is nearly sold out: on December 7 the booking calendar had one seat left at 4 pm on December 13 and one at noon on December 20, and everything else, including all of December 19, was waitlist only.",
     "sections": [
@@ -58658,11 +58670,7 @@
     "Lock Haven",
     2,
     23
-   ],
-   "cp_addr": "320 West High Street, Bellefonte, PA 16823",
-   "cp_rec": {
-    "text": "Santa and his friends parade through the cars, and cookies and candy canes are handed out on this hour-long ride. Kids under 3 can ride on a lap for free."
-   }
+   ]
   },
   {
    "about": [
@@ -58987,6 +58995,10 @@
    "status_note": "FareHarbor lists open Santa Trolley times on December 12, 13, 19 and 20 only, most with a seat or two left; fares from the booking page and the museum's event page.",
    "status_source": "https://fareharbor.com/embeds/book/pa-trolley/items/668658/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "1 Electric Way, Washington, PA 15301",
+   "cp_rec": {
+    "text": "Meet Santa aboard a restored antique streetcar and take a picture with him before the ride ends. Afterward, explore the train display and LEGO table with hot chocolate and cookies."
+   },
    "story": {
     "lede": "Santa Trolley at the Pennsylvania Trolley Museum, 1 Electric Way in Washington, puts Santa on an antique streetcar: you ride with him, sing carols and take a family photo before the ride ends. The ticket also covers the Festival of Trees, a holiday toy train layout, a LEGO display, hot chocolate and cookies, a keepsake ornament and extra rides on the Tinsel Trolley, so it fills a morning.",
     "sections": [
@@ -59054,11 +59066,7 @@
     "Washington",
     3,
     0
-   ],
-   "cp_addr": "1 Electric Way, Washington, PA 15301",
-   "cp_rec": {
-    "text": "Meet Santa aboard a restored antique streetcar and take a picture with him before the ride ends. Afterward, explore the train display and LEGO table with hot chocolate and cookies."
-   }
+   ]
   },
   {
    "about": [
@@ -59399,6 +59407,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026 (Coach $25, Dining Car $30).",
    "status_source": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180",
+   "cp_rec": {
+    "text": "Book Dining Car seats for a cozy table ride. Santa walks through the train to visit every child with no lines, and pajamas are welcome, so bring your letters to Santa."
+   },
    "story": {
     "lede": "Santa's North Pole Express at the South Carolina Railroad Museum, 110 Industrial Park Road, Winnsboro, is a train ride of about 90 minutes on which Santa walks through the train and talks to every child, so there is no line. The Saturdays still to come are December 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm. When this page was checked on December 9, both Saturdays still had trains with seats.",
     "sections": [
@@ -59634,11 +59646,7 @@
     "Columbia",
     9,
     25
-   ],
-   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180",
-   "cp_rec": {
-    "text": "Book Dining Car seats for a cozy table ride. Santa walks through the train to visit every child with no lines, and pajamas are welcome, so bring your letters to Santa."
-   }
+   ]
   },
   {
    "about": [
@@ -59753,6 +59761,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026 ($32 for either seating).",
    "status_source": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180",
+   "cp_rec": {
+    "text": "You get both: hot chocolate, chocolate chip cookies and stories in the historic dining car, then carols and a visit with Santa in a coach. Book your party together, since dining tables seat four."
+   },
    "story": {
     "lede": "Santa's Twilight Express at the South Carolina Railroad Museum in Winnsboro is almost sold out. When this page was checked on December 9, only Friday, December 18 at 6:00 pm had a ticket left, a single seat. December 11, 12 and 19 were sold out. Tickets are $32 for every rider, babies included.",
     "sections": [
@@ -59943,11 +59955,7 @@
     "Columbia",
     9,
     25
-   ],
-   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180",
-   "cp_rec": {
-    "text": "You get both: hot chocolate, chocolate chip cookies and stories in the historic dining car, then carols and a visit with Santa in a coach. Book your party together, since dining tables seat four."
-   }
+   ]
   },
   {
    "about": [
@@ -60470,7 +60478,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-v2-1-1280.jpg",
@@ -60479,7 +60487,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60735,6 +60743,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "4119 Cromwell Rd, Chattanooga, TN 37421",
+   "cp_rec": {
+    "text": "Santa boards at the North Pole on this 60-minute holiday train. Hot chocolate, a cookie and keepsakes are included, with festive lights, music and storytelling the whole way."
+   },
    "story": {
     "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 60-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When we checked the booking calendar on December 14, 2026, the last seats were on Tuesday, December 22 (2:30 pm, 2 spots left) and Wednesday, December 23 (12:30, 1:30 and 2:30 pm, 1 spot left on each); December 18 to 21 and every other train were waitlist only. If those go, the museum's other Santa train, Santa's Hiwassee Holiday from Delano, still had seats on every train December 19 to 22.",
     "sections": [
@@ -60984,11 +60996,7 @@
     "Chattanooga",
     8,
     0
-   ],
-   "cp_addr": "4119 Cromwell Rd, Chattanooga, TN 37421",
-   "cp_rec": {
-    "text": "Santa boards at the North Pole on this 60-minute holiday train. Hot chocolate, a cookie and keepsakes are included, with festive lights, music and storytelling the whole way."
-   }
+   ]
   },
   {
    "about": [
@@ -61049,12 +61057,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-v2-1-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -61145,6 +61153,9 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026. Ticket prices from the FareHarbor listing, December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
    "status_checked": "2026-12-14",
+   "cp_rec": {
+    "text": "Reserve the B&O Private Car, or a Dining Car or Pullman table, for a four-course holiday dinner on the 2.5-hour ride. Arrive 30 minutes early for parking and check-in."
+   },
    "story": {
     "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When we checked the booking calendar on December 14, 2026, every remaining evening, December 18 to January 3, was waitlist only.",
     "sections": [
@@ -61375,10 +61386,7 @@
     "Chattanooga",
     8,
     0
-   ],
-   "cp_rec": {
-    "text": "Reserve the B&O Private Car, or a Dining Car or Pullman table, for a four-course holiday dinner on the 2.5-hour ride. Arrive 30 minutes early for parking and check-in."
-   }
+   ]
   },
   {
    "about": [
@@ -61442,12 +61450,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-2-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -61548,6 +61556,9 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
    "status_checked": "2026-12-14",
+   "cp_rec": {
+    "text": "Enjoy a 60-minute, 6-mile ride past seasonal light displays, with holiday music and storytelling inside vintage heated coaches. Ask the conductors about the historic bridges along the way."
+   },
    "story": {
     "lede": "The Holiday Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027. When we checked on December 14, every night still had seats, though December 26 to 28 were down to a spot or two on several trains.",
     "sections": [
@@ -61732,10 +61743,7 @@
     "Chattanooga",
     8,
     0
-   ],
-   "cp_rec": {
-    "text": "Enjoy a 60-minute, 6-mile ride past seasonal light displays, with holiday music and storytelling inside vintage heated coaches. Ask the conductors about the historic bridges along the way."
-   }
+   ]
   },
   {
    "about": [
@@ -61796,12 +61804,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-v2-1-1093.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -61896,6 +61904,10 @@
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "Delano Station, 9406 Highway 411, Delano, TN 37325",
+   "cp_rec": {
+    "text": "Book a Dome seat to see the Hiwassee River Gorge from above. Every child gets a chocolate chip cookie, chocolate milk, a holiday bell, a boarding pass and a letter kit, plus a visit from Santa."
+   },
    "story": {
     "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's other Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is about an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. The last four days are Saturday, December 19 to Tuesday, December 22, 2026, and when we checked the booking calendar on December 14, 2026, every train on all four days still had seats.",
     "sections": [
@@ -62127,11 +62139,7 @@
      "lead": "An hour-long Santa train from Delano Depot through the Hiwassee River Gorge."
     }
    },
-   "notes": [],
-   "cp_rec": {
-    "text": "Book a Dome seat to see the Hiwassee River Gorge from above. Every child gets a chocolate chip cookie, chocolate milk, a holiday bell, a boarding pass and a letter kit, plus a visit from Santa."
-   },
-   "cp_addr": "Delano Station, 9406 Highway 411, Delano, TN 37325"
+   "notes": []
   },
   {
    "about": [
@@ -62280,6 +62288,10 @@
    "status_note": "Read from the ride's FareHarbor calendar.",
    "status_source": "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/calendar/",
    "status_checked": "2026-12-08",
+   "cp_addr": "2560 University Commons Way, Knoxville, TN 37919",
+   "cp_rec": {
+    "text": "Sip free hot chocolate with gingerbread men while local celebrities read The Christmas Lantern on this two-hour ride. Dress in layers for the covered open-air car, and watch for a surprise visitor in red."
+   },
    "story": {
     "lede": "The Christmas Lantern Express in Knoxville is sold out for 2026. When the Three Rivers Rambler's booking calendar was checked on December 7, every remaining departure, December 12, 13 and 18 to 23, was unavailable. The railroad's tickets are non-refundable and cannot be exchanged. For a Santa train in East Tennessee this month, look at Santa's Hiwassee Holiday from Delano, which had seats on every remaining date on December 7.",
     "sections": [
@@ -62457,11 +62469,7 @@
     "Knoxville",
     16,
     0
-   ],
-   "cp_addr": "2560 University Commons Way, Knoxville, TN 37919",
-   "cp_rec": {
-    "text": "Sip free hot chocolate with gingerbread men while local celebrities read The Christmas Lantern on this two-hour ride. Dress in layers for the covered open-air car, and watch for a surprise visitor in red."
-   }
+   ]
   },
   {
    "about": [
@@ -65713,6 +65721,11 @@
    "status_note": "Every other remaining Staunton Santa Express train is sold out or past its 48-hour booking cutoff on the FareHarbor calendar; the Holiday Spirits ride for adults 21 and up is a separate FareHarbor item.",
    "status_source": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/",
    "status_checked": "2026-12-13",
+   "cp_addr": "415 Bridge Street, Staunton, VA 24401",
+   "cp_rec": {
+    "name": "Table seating",
+    "why": "Your group sits together at a table for the whole Santa Express ride."
+   },
    "story": {
     "lede": "The Virginia Scenic Railway's Santa Express from 415 Bridge Street, Staunton, is nearly sold out: on December 9, 2026, the booking calendar still offered seats only on Tuesday, December 15, at 12:45 and 6:30 pm and on Wednesday, December 23, at 6:30 pm, and full trains take a waitlist. It is a one-hour ride with cookies, cocoa and a personal visit from Santa.",
     "sections": [
@@ -65857,12 +65870,7 @@
     "Waynesboro",
     0,
     11
-   ],
-   "cp_rec": {
-    "name": "Table seating",
-    "why": "Your group sits together at a table for the whole Santa Express ride."
-   },
-   "cp_addr": "415 Bridge Street, Staunton, VA 24401"
+   ]
   },
   {
    "about": [
@@ -66156,6 +66164,11 @@
    "status_note": "Louisa sells only Table seating for the Santa Express; coach and Upper Dome seats are Staunton only.",
    "status_source": "https://fareharbor.com/embeds/book/buckinghambranch/items/643103/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "105 Church Avenue, Louisa, VA 23093",
+   "cp_rec": {
+    "name": "Table seating",
+    "why": "Your group sits together at a table for the whole Santa Express ride."
+   },
    "story": {
     "lede": "The Virginia Scenic Railway's Santa Express from Louisa is sold out for 2026: when this page was checked, every date in its booking calendar, December 5 to 23, was full. Louisa runs the table version of the ride, an hour at a reserved table with plated cookies, cocoa or coffee and a personal visit from Santa, from a restored 1899 depot platform in the middle of town. On December 9 the Staunton version of the ride, in the Shenandoah Valley, still had seats on three trains, December 15 and 23.",
     "sections": [
@@ -66290,12 +66303,7 @@
     "checked": "2026-12-09",
     "lightframe": true
    },
-   "notes": [],
-   "cp_rec": {
-    "name": "Table seating",
-    "why": "Your group sits together at a table for the whole Santa Express ride."
-   },
-   "cp_addr": "105 Church Avenue, Louisa, VA 23093"
+   "notes": []
   },
   {
    "about": [
@@ -66976,6 +66984,10 @@
    "status_note": "Single seats reappear on the FareHarbor calendar as other riders cancel.",
    "status_source": "https://fareharbor.com/embeds/book/steamtrainride/items/665169/calendar/",
    "status_checked": "2026-12-08",
+   "cp_addr": "1101 SW Sylvenus St, Chehalis, WA 98532",
+   "cp_rec": {
+    "text": "Book a First Class Parlor for six or the Dining Room for eight so your family has its own space. Hot chocolate, live performances, the story and a gift from Santa are all part of the 75-minute trip."
+   },
    "story": {
     "lede": "The Chehalis-Centralia Railroad & Museum runs Washington's Polar Express from its depot at 1101 SW Sylvenus Street in Chehalis, on former Milwaukee Road track, in 1920s coaches and a 1920s business car. Every 2026 departure is sold out, and tickets for 2027 go on sale September 1, 2027, online only, so mark the date.",
     "sections": [
@@ -67091,11 +67103,7 @@
      "santa_seat",
      "Santa visits each family"
     ]
-   ],
-   "cp_rec": {
-    "text": "Book a First Class Parlor for six or the Dining Room for eight so your family has its own space. Hot chocolate, live performances, the story and a gift from Santa are all part of the 75-minute trip."
-   },
-   "cp_addr": "1101 SW Sylvenus St, Chehalis, WA 98532"
+   ]
   },
   {
    "about": [
@@ -68421,6 +68429,10 @@
    "status_note": "Read from the ride's FareHarbor calendars (Standard Coach 368992 and First Class 369003) on December 9, 2026. Ticket prices read from both FareHarbor booking pages (December 21, 1:00 pm) on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/",
    "status_checked": "2026-12-09",
+   "cp_addr": "149 Eagle Dr, Romney, WV 26757",
+   "cp_rec": {
+    "text": "Santa boards at the North Pole, and every child receives a gift from him. Milk and Mrs. Claus' famous cookies, caroling and storytelling are on board, and the event barn has letters to Santa and photo spots."
+   },
    "story": {
     "lede": "The Potomac Eagle Scenic Railroad's North Pole Express in Romney is a 75-minute train ride to the North Pole with storytelling, carols, milk and Mrs. Claus' cookies, and Santa boarding the train to give every child a gift. Trains still to come run daily December 11 to 23 and December 27 to 30, 2026, between 1:00 and 7:00 pm, and every one of those days had seats on the booking calendar on December 7. Standard coach is $77 for adults 17 and up and $67 for children 2 to 16.",
     "sections": [
@@ -68649,11 +68661,7 @@
     "Bel Air",
     3,
     17
-   ],
-   "cp_addr": "149 Eagle Dr, Romney, WV 26757",
-   "cp_rec": {
-    "text": "Santa boards at the North Pole, and every child receives a gift from him. Milk and Mrs. Claus' famous cookies, caroling and storytelling are on board, and the event barn has letters to Santa and photo spots."
-   }
+   ]
   },
   {
    "about": [
@@ -68806,6 +68814,10 @@
    "sched_src": "https://mountainrailwv.com/train-rides/christmas-at-cass/",
    "sched_checked": "2026-12-02",
    "departures": 27,
+   "cp_addr": "12363 Cass Road, Cass, WV 24927",
+   "cp_rec": {
+    "text": "Book a 4-top table in Coach Car 3607 or 202 so your family sits together, or try the historic C&O caboose. Each child gets a surprise gift on this 1-hour steam train ride along the Greenbrier River."
+   },
    "story": {
     "lede": "Christmas at Cass is a one-hour steam train ride from the Cass Scenic Railroad State Park depot, 12363 Cass Road, Cass, along the Greenbrier River in decorated, heated coaches, with a surprise gift for every child. It runs Friday to Sunday, December 4 to 20, 2026, after a single Thursday train on December 3, mostly at 1:00 and 3:00 pm, with 11:00 am trains on Saturdays. Coach is $55 for adults and $45 for children 4 to 11. Saturday afternoons on December 12 and 19 were on a waitlist when this page was checked.",
     "sections": [
@@ -68873,11 +68885,7 @@
      "restroom_yes",
      "Restroom on board"
     ]
-   ],
-   "cp_addr": "12363 Cass Road, Cass, WV 24927",
-   "cp_rec": {
-    "text": "Book a 4-top table in Coach Car 3607 or 202 so your family sits together, or try the historic C&O caboose. Each child gets a surprise gift on this 1-hour steam train ride along the Greenbrier River."
-   }
+   ]
   },
   {
    "about": [
@@ -69766,6 +69774,10 @@
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/",
    "status_checked": "2026-12-08",
+   "cp_addr": "N6639 Dilly Lake Road, Trego, WI 54888",
+   "cp_rec": {
+    "text": "Pizza is cooked fresh on board and brought hot to your table, with your first soda included. Kids visit Santa in his private car, then enjoy a holiday cookie and hot chocolate on the way back."
+   },
    "story": {
     "lede": "The Wisconsin Great Northern Railroad's Santa Pizza Train is a 2-hour ride from N6639 Dilly Lake Road, Trego, with a personal pizza cooked on board, a first drink, a visit with Santa in his private car for photos, and a cookie and hot chocolate on the way back. Adults are $50 and children 2 to 12 are $40. Every remaining 2026 train, December 12 to 20, was sold out when this page was checked on December 8.",
     "sections": [
@@ -69828,11 +69840,7 @@
     "book": "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com",
     "lightframe": true
    },
-   "notes": [],
-   "cp_addr": "N6639 Dilly Lake Road, Trego, WI 54888",
-   "cp_rec": {
-    "text": "Pizza is cooked fresh on board and brought hot to your table, with your first soda included. Kids visit Santa in his private car, then enjoy a holiday cookie and hot chocolate on the way back."
-   }
+   "notes": []
   },
   {
    "about": [
@@ -69882,10 +69890,19 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
-   "lat": null,
-   "lng": null,
+   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
+   "lat": 41.78513,
+   "lng": -107.22465,
    "image": null,
+   "museum_address": {
+    "name": "Historic Rawlins Union Pacific Depot",
+    "streetAddress": "400 W. Front Street",
+    "addressLocality": "Rawlins",
+    "addressRegion": "WY",
+    "postalCode": "82301",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -70249,6 +70266,10 @@
    "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "4400 Crystal Springs Dr, Los Angeles, CA 90027",
+   "cp_rec": {
+    "text": "Ride past thousands of holiday lights, then stop at the open-air photo area for your family’s Christmas picture. It’s the photo you’ll keep coming back to."
+   },
    "story": {
     "lede": "The Griffith Park and Southern Railroad's Holiday Lights Train Ride is a short evening loop, about 10 minutes, around the railroad's one-mile track in Griffith Park, past festive scenes made of thousands of lights. It runs nightly from November 21, 2026 to January 3, 2027 at 4400 Crystal Springs Drive, and the railroad says general entry starts at $10 before online fees; on the booking page, Monday, December 7 was $17.17 a person with fees. Santa is not part of it.",
     "sections": [
@@ -70424,11 +70445,7 @@
     "Glendale",
     3,
     4
-   ],
-   "cp_rec": {
-    "text": "Ride past thousands of holiday lights, then stop at the open-air photo area for your family’s Christmas picture. It’s the photo you’ll keep coming back to."
-   },
-   "cp_addr": "4400 Crystal Springs Dr, Los Angeles, CA 90027"
+   ]
   },
   {
    "id": "ca-travel-town-north-pole-railway",
@@ -70927,6 +70944,10 @@
    "status_note": "Read from the Santa Express (FareHarbor item 613692) and 5:00 Christmas Light Train (item 681778) listings on December 13, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
    "status_checked": "2026-12-14",
+   "cp_addr": "Brittany’s Hope, 1160 N Market Street, Elizabethtown, PA 17022",
+   "cp_rec": {
+    "text": "Ride behind a replica 1868 steam locomotive across a 400-foot wooden trestle through Stone Gables Estate. Sing along to Christmas tunes, and St. Nick hands each child a gift, so have the camera ready."
+   },
    "story": {
     "lede": "Stone Gables Estate's Santa Express is a 45 minute narrated ride on the Harrisburg, Lincoln & Lancaster Railroad, the estate's own line through its 285 acres in Elizabethtown. A replica of an 1868 steam locomotive pulls replica coaches over a new 400 foot wooden trestle while Christmas songs play, and St. Nick comes aboard with a gift for every child.",
     "sections": [
@@ -71095,11 +71116,7 @@
     "York",
     3,
     16
-   ],
-   "cp_addr": "Brittany’s Hope, 1160 N Market Street, Elizabethtown, PA 17022",
-   "cp_rec": {
-    "text": "Ride behind a replica 1868 steam locomotive across a 400-foot wooden trestle through Stone Gables Estate. Sing along to Christmas tunes, and St. Nick hands each child a gift, so have the camera ready."
-   }
+   ]
   },
   {
    "licensed": false,
@@ -71218,6 +71235,10 @@
    "status_note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
    "status_checked": "2026-12-07",
+   "cp_addr": "Williamsport Lumber Yards, 2 Rose Street, Williamsport, PA 17701",
+   "cp_rec": {
+    "text": "Santa and his friends ride along on this one-hour trip from the Williamsport Lumber Yards. Arrive 15 to 20 minutes early and check in as a family with your QR code ready."
+   },
    "story": {
     "lede": "The Williamsport/Lycoming Chamber of Commerce brings Santa to town by train: a six-car holiday train from the Williamsport Lumber Yards on Rose Street, about an hour out and back, with Santa and his friends visiting every family, holiday music and the story of The Polar Express. Tickets are $14, and children 2 and under ride free on a lap.",
     "sections": [
@@ -71347,11 +71368,7 @@
     "Lock Haven",
     2,
     24
-   ],
-   "cp_addr": "Williamsport Lumber Yards, 2 Rose Street, Williamsport, PA 17701",
-   "cp_rec": {
-    "text": "Santa and his friends ride along on this one-hour trip from the Williamsport Lumber Yards. Arrive 15 to 20 minutes early and check in as a family with your QR code ready."
-   }
+   ]
   },
   {
    "licensed": false,
@@ -71865,6 +71882,10 @@
    "status_note": "Gettysburg Scenic Railway's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
    "status_checked": "2026-12-07",
+   "cp_addr": "106 North Washington Street, Gettysburg, PA 17325",
+   "cp_rec": {
+    "text": "Santa strolls through the decorated train greeting families, chatting with kids and posing for photos. Park at the station, or use the lot at 260 Constitution Avenue, a short walk away."
+   },
    "story": {
     "lede": "Gettysburg Scenic Railway's Santa Express leaves the town's 1884 depot at 106 North Washington Street for a one hour round trip in renovated 1950s passenger cars. Santa walks the decorated train to greet every family and pose for photos, each child gets a gift bag and a wish list, and The Night Before Christmas is read along the way.",
     "sections": [
@@ -72023,11 +72044,7 @@
     "Hanover",
     1,
     13
-   ],
-   "cp_addr": "106 North Washington Street, Gettysburg, PA 17325",
-   "cp_rec": {
-    "text": "Santa strolls through the decorated train greeting families, chatting with kids and posing for photos. Park at the station, or use the lot at 260 Constitution Avenue, a short walk away."
-   }
+   ]
   },
   {
    "licensed": false,
@@ -72191,6 +72208,10 @@
    "status_note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
    "status_source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
    "status_checked": "2026-12-11",
+   "cp_addr": "1875 Mabery Ranch Rd, Cottonwood, AZ 86326",
+   "cp_rec": {
+    "text": "Book the VIP Family 4-Pack for dinner, the live holiday musical comedy, the North Pole Christmas train and a visit with Santa for the whole family."
+   },
    "story": {
     "lede": "Blazin' M Ranch in Cottonwood turns its dinner show into a Christmas night: doors open at 5:00 pm, families ride the ranch's Christmas Train past holiday lights, stop to hand-feed the Highland cows and petting zoo animals, then visit Santa before a hearty Western BBQ dinner and a holiday musical comedy show. It all comes on one ticket.",
     "sections": [
@@ -72385,11 +72406,7 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "cp_rec": {
-    "text": "Book the VIP Family 4-Pack for dinner, the live holiday musical comedy, the North Pole Christmas train and a visit with Santa for the whole family."
-   },
-   "cp_addr": "1875 Mabery Ranch Rd, Cottonwood, AZ 86326"
+   ]
   },
   {
    "id": "ny-utica-return-santa",
@@ -72502,6 +72519,10 @@
    "status_note": "Adirondack Railroad's FareHarbor calendar for Return Santa to the North Pole. Prices from the railroad's page and FareHarbor listing on December 8, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/",
    "status_checked": "2026-12-08",
+   "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501",
+   "cp_rec": {
+    "text": "Kids get a special contract to fill out and give to Santa to help him get ready for next Christmas. Santa visits every family on this one-hour ride."
+   },
    "story": {
     "lede": "The day after Christmas, the Adirondack Railroad gives Santa a ride home. Return Santa to the North Pole leaves Utica's Union Station at 321 Main Street on December 26 and 27, 2026, at 11:00 am and 1:30 pm, for a round trip of about an hour. Santa visits with each family on board, and every child gets a contract to fill in and hand him, a promise to help get ready for next Christmas.",
     "sections": [
@@ -72584,11 +72605,7 @@
     "Utica",
     4,
     0
-   ],
-   "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501",
-   "cp_rec": {
-    "text": "Kids get a special contract to fill out and give to Santa to help him get ready for next Christmas. Santa visits every family on this one-hour ride."
-   }
+   ]
   },
   {
    "image": null,
@@ -72776,6 +72793,10 @@
    "extra_checked": "2026-12-09",
    "geo_src": "town",
    "page": "/christmas-train-rides/california/new-years-holiday-lights-train-santa-cruz",
+   "cp_addr": "400 Beach St, Santa Cruz, CA 95060",
+   "cp_rec": {
+    "text": "Book the 1st Class Coach Cars, fully enclosed with plush seats and Victorian decor. Party favors and music ring in the new year on this one-hour lights train."
+   },
    "story": {
     "lede": "For six nights after Christmas, Roaring Camp's light-strung train becomes a New Year's party that leaves the Santa Cruz Beach Boardwalk at 6:30 pm, right outside Neptune's Kingdom. A DJ spins music, hula hoopers in glowing hoops perform, and riders get party favors to wave on the way through town. The run is December 26 to 31, 2026, one departure each evening, and on our December 14 calendar check every one of those six trains still had room in both classes.",
     "sections": [
@@ -73039,11 +73060,7 @@
     "Santa Cruz",
     6,
     0
-   ],
-   "cp_addr": "400 Beach St, Santa Cruz, CA 95060",
-   "cp_rec": {
-    "text": "Book the 1st Class Coach Cars, fully enclosed with plush seats and Victorian decor. Party favors and music ring in the new year on this one-hour lights train."
-   }
+   ]
   },
   {
    "image": null,
@@ -75372,6 +75389,12 @@
    [
     "az-scottsdale",
     54
+   ]
+  ],
+  "/christmas-events/casper-wy": [
+   [
+    "wy-cheyenne",
+    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -80806,11 +80829,11 @@
     87
    ],
    [
-    "co-golden",
-    110
+    "wy-cheyenne",
+    90
    ],
    [
-    "co-georgetown-day",
+    "co-golden",
     110
    ]
   ],
@@ -85490,6 +85513,12 @@
    [
     "nc-spencer",
     63
+   ]
+  ],
+  "/christmas-events/rock-springs-wy": [
+   [
+    "wy-cheyenne",
+    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -95394,7 +95423,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+     "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ],
     [
@@ -95935,11 +95964,6 @@
      13
     ],
     [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
-    ],
-    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -95948,12 +95972,17 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
+    ],
+    [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/historic-rawlins-union-pacific-depot-wyoming",
      "Union Pacific Railroad"
     ]
    ],
