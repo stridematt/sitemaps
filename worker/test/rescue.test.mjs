@@ -61,4 +61,15 @@ await t('junk stays 404: /null, quotes, unknown places', async () => {
   assert.equal(await rescue404('/christmas-events/c2FudGEtcG', env, null, moves), null);
   assert.equal(await rescue404('/christmas-events/atlantis-zz', env, null, moves), null);
 });
+await t('Google Alerts links with "&" where "?" belongs go to the page before the tags (Dec 15 2026)', async () => {
+  assert.equal(await rescue404('/christmas-events/rochester-hills-mi/this-weekend&source=alertsmail&hl=en&gl=US&msgid=MzC0NTk0N' + 'x'.repeat(300), env, null, moves), '/christmas-events/rochester-hills-mi/this-weekend');
+  assert.equal(await rescue404('/michigan-events/oakland-macomb/best-christmas-activities/&source=alertsmail', env, null, moves), '/michigan-events/oakland-macomb/best-christmas-activities');
+  assert.equal(await rescue404('/christmas-events/rock-n-roll', env, null, moves), null);
+});
+await t('a new-style weekend address for a city whose weekend page has not moved yet goes to the old one (Dec 15 2026)', async () => {
+  const mv = { to: new Map([['/christmas-events/greensboro-nc', '/north-carolina-events/greensboro/best-christmas-activities']]),
+    from: new Map([['/north-carolina-events/greensboro/best-christmas-activities', '/christmas-events/greensboro-nc']]) };
+  assert.equal(await rescue404('/north-carolina-events/greensboro/best-christmas-activities/this-weekend', env, null, mv), '/christmas-events/greensboro-nc/this-weekend');
+  assert.equal(await rescue404('/north-carolina-events/nowhere/best-christmas-activities/this-weekend', env, null, mv), null);
+});
 console.log(`${n} passed`);

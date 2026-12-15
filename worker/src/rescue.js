@@ -45,9 +45,27 @@ async function eventsTarget(p, db) {
   }
   return null;
 }
+// Dec 15 2026 (Matt: "404 errors on these pages", GA4 missing_path): Google Alerts emails link pages with their tags
+// joined by "&" where a "?" belongs (/christmas-events/rochester-hills-mi/this-weekend&source=alertsmail&hl=en...), so
+// the tags read as part of the address. The address before the first "&" is the page that was meant.
+function mangledQuery(p) {
+  const m = /^(\/[^&?=]+?)\/?&[a-z0-9_.-]+=/i.exec(p);
+  return m ? m[1] : null;
+}
+// Dec 15 2026: a city's guide has moved to /<state>-events/<city>/best-christmas-activities, but its weekend page moves
+// one city at a time (WK_MOVED in index.js). Until it does, the new-style weekend address is a 404 (Greensboro, seen in
+// GA4): send it to the weekend page at the city's old address, which is live.
+function unmovedWeekend(p, moves) {
+  const m = /^(\/[a-z0-9-]+-events(?:\/[a-z0-9-]+)?\/best-christmas-activities)\/this-weekend$/.exec(p);
+  if (!m || !moves || !moves.from) return null;
+  const old = moves.from.get(m[1]);
+  return old ? old + "/this-weekend" : null;
+}
 async function rescue404(path, env, ctx, moves) {
   const p = String(path || "").replace(/\/+$/, "");
+  { const q = mangledQuery(p); if (q) return q; }
   if (!p || p.length > 300 || /\/null$|'/.test(p)) return null;
+  { const w = unmovedWeekend(p, moves); if (w) return w; }
   const hit = memo.get(p); if (hit && Date.now() - hit.at < 6e5) return hit.to || null;
   let to = null;
   try {
