@@ -83,6 +83,21 @@
     "p": "Wired ribbon holds loops on the branches. Velvet is the look of the year.",
     "best": "Bows on branches and gifts",
     "line": "Soft red velvet by the spool, for tying bows on branches or around wrapped gifts."
+   },
+   "tree-stands": {
+    "p": "The piece nobody notices until the tree leans. A steady, well watered base is the first safety step under the tree.",
+    "best": "Putting up a real tree straight the first time",
+    "line": "A foot pedal clamps the trunk from every side in under a minute."
+   },
+   "tree-storage": {
+    "p": "The tree’s box never closes again. A bag that fits keeps out dust, damp and mice until next December.",
+    "best": "Packing the tree in ten minutes",
+    "line": "A zippered duffel with strong handles that fits most standard 7.5 foot trees."
+   },
+   "ornament-storage": {
+    "p": "A slot for every ornament and a reel for every strand, so everything comes out whole and untangled next year.",
+    "best": "A whole tree of ornaments in one box",
+    "line": "Stacked trays with one slot per ornament, 128 in all."
    }
   }
  },
@@ -151,6 +166,21 @@
     "p": "Choose one focal point near the walk and let pathway lights lead to it.",
     "best": "A classic focal point for the lawn",
     "line": "Three lighted deer that stake into the grass and fold flat in January."
+   },
+   "projectors": {
+    "p": "A stake, a plug and five minutes: projectors cover the front of the house with snow, stars or slides, no ladder needed.",
+    "best": "Lighting the house without a ladder",
+    "line": "Nineteen holiday slides that move across the wall, chosen nightly by whoever gets to the remote first."
+   },
+   "door-mats": {
+    "p": "The first thing every guest steps on: a mat that scrapes off the snow and still looks festive by New Year.",
+    "best": "A front door that sees snow and slush",
+    "line": "Thick coir with a winter forest design that can stay down until spring."
+   },
+   "inflatables": {
+    "p": "One lit figure in the middle of the lawn does more than a dozen small pieces. Pick the shape that fits your yard, then stake it well.",
+    "best": "The first piece in an empty yard",
+    "line": "A striped post with built in lights that goes with any Santa or snowman you add later."
    }
   }
  },
@@ -233,6 +263,26 @@
     "p": "Twelve inches suits a shelf. Fourteen and up holds its own on a mantel.",
     "best": "A classic first nutcracker",
     "line": "A painted wooden soldier that comes gift boxed."
+   },
+   "led-candles": {
+    "p": "Candlelight that is safe beside greenery, kids and pets, and that lights itself every evening on a timer.",
+    "best": "Candlesticks that stay lit through dinner",
+    "line": "Real looking LED tapers with a remote and a six hour timer."
+   },
+   "lanterns": {
+    "p": "Warm light for the corners the tree does not reach: the porch, the stairs and the ends of the mantel.",
+    "best": "A glow on the kids’ shelf",
+    "line": "A snowman, a penguin and a reindeer that light up side by side."
+   },
+   "snow-globes": {
+    "p": "A swirling globe with a train going round is the quiet time decoration children come back to all month.",
+    "best": "A shelf children gather around",
+    "line": "Santa’s train circles a lit tree while the glitter swirls and the music plays."
+   },
+   "music-boxes": {
+    "p": "Carolers circling a church, horses rising on a carousel, a train around a tree: a small piece of theater for the shelf.",
+    "best": "A scene guests stop to watch",
+    "line": "Carolers rotate around a lit church while the carols play."
    }
   }
  },
@@ -301,6 +351,21 @@
     "p": "Decide first whether the set is for display or for children to hold.",
     "best": "A keepsake set that grows over the years",
     "line": "Simple sculpted figures that many families add to one piece at a time."
+   },
+   "centerpieces": {
+    "p": "Low, safe and sized to the table: a centerpiece that leaves room for the food and for elbows.",
+    "best": "A glowing table with kids at it",
+    "line": "Three cardinal glass candles that light on a timer and never tip into a flame."
+   },
+   "tablecloths": {
+    "p": "A cloth for the big dinner, a runner for the wooden table and placemats for every night in between.",
+    "best": "Dressing the table on a small budget",
+    "line": "A textured holiday cloth that sits among Amazon’s best selling table linens this month."
+   },
+   "kitchen": {
+    "p": "The room where December happens: towels, a cookie jar and a cocoa corner, all easy to wipe after baking day.",
+    "best": "Decorating the kitchen in five minutes",
+    "line": "Two waffle weave Christmas towels that dry hands as well as they look."
    }
   }
  },
@@ -369,6 +434,21 @@
     "p": "Decorations kids can touch keep the fragile ones safe and keep small hands happy.",
     "best": "Toddlers who want their own tree",
     "line": "A felt tree for the wall with plenty of ornaments to stick on, peel off and rearrange."
+   },
+   "gingerbread": {
+    "p": "A house, a train or a whole village: the night you build it is as much a tradition as the house itself.",
+    "best": "A family baking night",
+    "line": "Bake the walls, build the house and decorate it, with steps written for kids to follow."
+   },
+   "elf": {
+    "p": "Out of ideas by mid December? A kit with the scenes already planned turns a late night job into two minutes.",
+    "best": "Planning every elf night at once",
+    "line": "Twenty four numbered scenes and more than 80 props, so tonight’s idea is already in the box."
+   },
+   "eve-box": {
+    "p": "Pajamas, a book and cocoa in one box for the night before: the slowest, coziest tradition of the month.",
+    "best": "Holding the whole night before Christmas",
+    "line": "A printed box with a satin ribbon, sized for a picture book and a mug of cocoa."
    }
   }
  },

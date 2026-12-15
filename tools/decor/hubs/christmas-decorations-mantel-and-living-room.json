@@ -42,6 +42,7 @@
    "plural": "garlands",
    "count": 15,
    "p": "Look for 180 or more tips on 9 feet. Anything less looks thin across a mantel.",
+   "h3": null,
    "card": {
     "asin": "B00EJ2E1HI",
     "name": "National Tree Company 9 Foot Prelit Flocked Wintry Pine Garland",
@@ -73,6 +74,7 @@
    "plural": "stockings",
    "count": 15,
    "p": "Names embroidered on the cuff last the longest. Order custom ones two weeks ahead.",
+   "h3": null,
    "card": {
     "asin": "B0CNCVYMR4",
     "name": "Personalized Embroidered Christmas Stocking with Name, 18.5 Inch",
@@ -104,6 +106,7 @@
    "plural": "pillows and blankets",
    "count": 14,
    "p": "Covers over your own inserts are the cheapest seasonal swap in the house.",
+   "h3": null,
    "card": {
     "asin": "B07XW83ZG4",
     "name": "PAVILIA Reversible Sherpa Throw, Red and White Snowflake Reindeer",
@@ -135,6 +138,7 @@
    "plural": "window candles",
    "count": 15,
    "p": "Sensor candles switch on at dusk and off at dawn, so nobody has to remember.",
+   "h3": null,
    "card": {
     "asin": "B07G5L1L8V",
     "name": "Xodus Innovations Battery LED Window Candle with Dusk to Dawn Sensor",
@@ -166,6 +170,7 @@
    "plural": "nutcrackers",
    "count": 15,
    "p": "Twelve inches suits a shelf. Fourteen and up holds its own on a mantel.",
+   "h3": null,
    "card": {
     "asin": "B08MFMCR7G",
     "name": "THE TWIDDLERS 12 Inch Wooden Nutcracker Soldier",
@@ -188,6 +193,134 @@
     {
      "asin": "B0195A2Y9K",
      "short": "Clever Creations 14 in."
+    }
+   ]
+  },
+  "led-candles": {
+   "slug": "best-led-christmas-candles",
+   "label": "Flameless candles",
+   "plural": "flameless candles",
+   "count": 13,
+   "p": "Candlelight that is safe beside greenery, kids and pets, and that lights itself every evening on a timer.",
+   "h3": "Flameless Christmas candles",
+   "card": {
+    "asin": "B0DDSVGJ4W",
+    "name": "GenSwin Christmas Tree Flameless Taper Candles with Remote and Timer",
+    "bestFor": "Candlesticks that stay lit through dinner",
+    "line": "Real looking LED tapers with a remote and a six hour timer."
+   },
+   "shop": [
+    {
+     "asin": "B0CB7JN3TY",
+     "short": "MUMCHASI 24 Flameless Tapers"
+    },
+    {
+     "asin": "B09J3V1MN1",
+     "short": "Luminara Moving Flame Pillar"
+    },
+    {
+     "asin": "B0C6LH3WKR",
+     "short": "TECHLONG 3D Flame Candles"
+    },
+    {
+     "asin": "B0CJBY1Z3S",
+     "short": "VIEWELLD Flameless Pillars"
+    }
+   ]
+  },
+  "lanterns": {
+   "slug": "best-christmas-lanterns",
+   "label": "Lanterns",
+   "plural": "lanterns",
+   "count": 13,
+   "p": "Warm light for the corners the tree does not reach: the porch, the stairs and the ends of the mantel.",
+   "h3": "Christmas lanterns",
+   "card": {
+    "asin": "B0GTM1WF8G",
+    "name": "EverBrite Christmas Lanterns, 3 Pack, Snowman, Penguin and Reindeer Lights",
+    "bestFor": "A glow on the kids’ shelf",
+    "line": "A snowman, a penguin and a reindeer that light up side by side."
+   },
+   "shop": [
+    {
+     "asin": "B08RDV1679",
+     "short": "14 in. Black Metal Christmas Lantern"
+    },
+    {
+     "asin": "B08RJJXP2V",
+     "short": "YuQi 14 in. Vintage Christmas Lantern"
+    },
+    {
+     "asin": "B0H26QT6H5",
+     "short": "14 in. Red Holiday Lantern"
+    },
+    {
+     "asin": "B0GTYN7MB1",
+     "short": "White Flameless Lanterns, 2 pack"
+    }
+   ]
+  },
+  "snow-globes": {
+   "slug": "best-christmas-snow-globes",
+   "label": "Snow globes",
+   "plural": "snow globes",
+   "count": 13,
+   "p": "A swirling globe with a train going round is the quiet time decoration children come back to all month.",
+   "h3": "Christmas snow globes",
+   "card": {
+    "asin": "B09CKQ2BGX",
+    "name": "VISFLAIR 12.8 Inch Christmas Snow Globe, Santa Train Rotates Around the Tree",
+    "bestFor": "A shelf children gather around",
+    "line": "Santa’s train circles a lit tree while the glitter swirls and the music plays."
+   },
+   "shop": [
+    {
+     "asin": "B09YCLVDZT",
+     "short": "12.6 in. Rotating Train Lantern"
+    },
+    {
+     "asin": "B09FH9Z2BV",
+     "short": "10.24 in. Santa Train Globe"
+    },
+    {
+     "asin": "B0F8PWMBLJ",
+     "short": "SUNFACE Santa and Reindeer Lantern"
+    },
+    {
+     "asin": "B0FFMYJ6RN",
+     "short": "Clara and the Nutcracker Globe"
+    }
+   ]
+  },
+  "music-boxes": {
+   "slug": "best-christmas-music-boxes",
+   "label": "Music boxes",
+   "plural": "music boxes",
+   "count": 14,
+   "p": "Carolers circling a church, horses rising on a carousel, a train around a tree: a small piece of theater for the shelf.",
+   "h3": "Christmas music boxes",
+   "card": {
+    "asin": "B0FFN1BSSS",
+    "name": "Candieslife Animated Musical Christmas Carolers and Church Decoration, Rotating",
+    "bestFor": "A scene guests stop to watch",
+    "line": "Carolers rotate around a lit church while the carols play."
+   },
+   "shop": [
+    {
+     "asin": "B0H9VSD97R",
+     "short": "Santa Reading to Children"
+    },
+    {
+     "asin": "B0HG9CDZ2W",
+     "short": "Musical Village House with Train"
+    },
+    {
+     "asin": "B09HSYNJFR",
+     "short": "Moments in Time Retro TV"
+    },
+    {
+     "asin": "B0F5N8TH33",
+     "short": "Lightahead Tree with Train"
     }
    ]
   }
@@ -214,5 +347,5 @@
    "short": "Window candles pick"
   }
  ],
- "count": 25
+ "count": 45
 }

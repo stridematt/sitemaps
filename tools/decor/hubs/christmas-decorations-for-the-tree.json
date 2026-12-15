@@ -42,6 +42,7 @@
    "plural": "artificial trees",
    "count": 15,
    "p": "Start with height: about a foot shorter than the ceiling. Then pick prelit for speed or unlit for choice.",
+   "h3": null,
    "card": {
     "asin": "B00486GE48",
     "name": "National Tree Company 7.5 Foot Unlit Dunhill Fir Tree",
@@ -73,6 +74,7 @@
    "plural": "tree lights",
    "count": 15,
    "p": "Warm white glows gold and calm. Multicolor feels playful. Two color sets switch between them.",
+   "h3": null,
    "card": {
     "asin": "B0H2HFYD23",
     "name": "Minetom 100 LED Warm White Mini String Lights, 33 Feet",
@@ -104,6 +106,7 @@
    "plural": "ornaments",
    "count": 15,
    "p": "Fill the tree with one shatterproof set, then hang the special pieces where little hands cannot reach.",
+   "h3": null,
    "card": {
     "asin": "B0GH6VJST2",
     "name": "MoonXmas 30 Piece Red, Green and Gold Shatterproof Ball Ornaments",
@@ -135,6 +138,7 @@
    "plural": "tree toppers",
    "count": 15,
    "p": "Size the topper to the tree: about 8 inches for 6 feet, 10 to 12 for anything taller.",
+   "h3": null,
    "card": {
     "asin": "B0HQ168DXP",
     "name": "Stargo 8 Inch Gold Glitter 3D Star Tree Topper",
@@ -166,6 +170,7 @@
    "plural": "skirts and collars",
    "count": 15,
    "p": "A 48 inch skirt fits most 7 foot trees. Collars sit tight around the stand instead.",
+   "h3": null,
    "card": {
     "asin": "B07G43KS2G",
     "name": "AOGU 48 Inch White Faux Fur Tree Skirt",
@@ -197,6 +202,7 @@
    "plural": "ribbons and bows",
    "count": 15,
    "p": "Wired ribbon holds loops on the branches. Velvet is the look of the year.",
+   "h3": null,
    "card": {
     "asin": "B07T4XSKB9",
     "name": "Red Velvet Ribbon Spool, 1 Inch x 10 Yards",
@@ -219,6 +225,102 @@
     {
      "asin": "B0CHG1QKRK",
      "short": "Ribbli Green Burlap Wired"
+    }
+   ]
+  },
+  "tree-stands": {
+   "slug": "best-christmas-tree-stands",
+   "label": "Tree stands",
+   "plural": "tree stands",
+   "count": 14,
+   "p": "The piece nobody notices until the tree leans. A steady, well watered base is the first safety step under the tree.",
+   "h3": "Christmas tree stands",
+   "card": {
+    "asin": "B07JKXPKJY",
+    "name": "Krinner Tree Genie Large Tree Stand for Real Trees up to 8 ft., Green",
+    "bestFor": "Putting up a real tree straight the first time",
+    "line": "A foot pedal clamps the trunk from every side in under a minute."
+   },
+   "shop": [
+    {
+     "asin": "B0DK43STX8",
+     "short": "Krinner Tree Genie XL"
+    },
+    {
+     "asin": "B0HMSLG624",
+     "short": "Garden Elements Quicklock"
+    },
+    {
+     "asin": "B0987VXMR1",
+     "short": "Blissun Real Tree Stand, 8 ft."
+    },
+    {
+     "asin": "B0084HVV5O",
+     "short": "Cinco C 144E Large Stand"
+    }
+   ]
+  },
+  "tree-storage": {
+   "slug": "best-christmas-tree-storage",
+   "label": "Tree storage",
+   "plural": "tree storage bags",
+   "count": 13,
+   "p": "The tree’s box never closes again. A bag that fits keeps out dust, damp and mice until next December.",
+   "h3": "Christmas tree storage bags",
+   "card": {
+    "asin": "B01KKNFTPC",
+    "name": "ZOBER Christmas Tree Storage Bag for Artificial Trees up to 7.5 Feet, Red",
+    "bestFor": "Packing the tree in ten minutes",
+    "line": "A zippered duffel with strong handles that fits most standard 7.5 foot trees."
+   },
+   "shop": [
+    {
+     "asin": "B0D1LMBG68",
+     "short": "Holiday Cheer Waterproof Bag"
+    },
+    {
+     "asin": "B0D1LGD4ZM",
+     "short": "Holiday Cheer 9 ft. Bag"
+    },
+    {
+     "asin": "B0CDBSTYP5",
+     "short": "10 to 12 ft. Storage Bag"
+    },
+    {
+     "asin": "B0CL4GD91P",
+     "short": "RoomHacks 7.5 ft. Bag"
+    }
+   ]
+  },
+  "ornament-storage": {
+   "slug": "best-ornament-storage",
+   "label": "Ornament storage",
+   "plural": "ornament and light storage picks",
+   "count": 13,
+   "p": "A slot for every ornament and a reel for every strand, so everything comes out whole and untangled next year.",
+   "h3": "Ornament and light storage",
+   "card": {
+    "asin": "B07R6XLKYW",
+    "name": "ZOBER Large Christmas Ornament Storage Box, Stores 128 3 Inch Ornaments",
+    "bestFor": "A whole tree of ornaments in one box",
+    "line": "Stacked trays with one slot per ornament, 128 in all."
+   },
+   "shop": [
+    {
+     "asin": "B09FHCKPPZ",
+     "short": "Sattiyrch 128 Box with Trays"
+    },
+    {
+     "asin": "B0C4DXDRRL",
+     "short": "SONGMICS 8 Tray Box"
+    },
+    {
+     "asin": "B0B5GDV891",
+     "short": "Mrrihand 128 Ornament Box"
+    },
+    {
+     "asin": "B016YVXKP0",
+     "short": "ZOBER 64 Ornament Box"
     }
    ]
   }
@@ -245,5 +347,5 @@
    "short": "Toppers pick"
   }
  ],
- "count": 30
+ "count": 45
 }

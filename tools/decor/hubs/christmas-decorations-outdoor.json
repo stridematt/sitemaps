@@ -42,6 +42,7 @@
    "plural": "outdoor lights",
    "count": 15,
    "p": "Icicles hide the gutter and need no clips at every bulb. Projectors are the no ladder option.",
+   "h3": null,
    "card": {
     "asin": "B0BY7YJCCQ",
     "name": "Icicle Christmas Lights, 66 Feet, 640 LED",
@@ -73,6 +74,7 @@
    "plural": "wreaths and hangers",
    "count": 15,
    "p": "A wreath should cover about two thirds of the door’s width. That is 24 inches on most doors.",
+   "h3": null,
    "card": {
     "asin": "B00EJ2DAX4",
     "name": "National Tree Company 24 Inch Prelit Flocked Wintry Pine Wreath",
@@ -104,6 +106,7 @@
    "plural": "outdoor decorations",
    "count": 15,
    "p": "Choose one focal point near the walk and let pathway lights lead to it.",
+   "h3": null,
    "card": {
     "asin": "B0DG59YPDB",
     "name": "HOYECHI 3 Piece Lighted 2D Deer Family",
@@ -128,6 +131,102 @@
      "short": "Gingerbread Family"
     }
    ]
+  },
+  "projectors": {
+   "slug": "best-christmas-light-projectors",
+   "label": "Light projectors",
+   "plural": "light projectors",
+   "count": 13,
+   "p": "A stake, a plug and five minutes: projectors cover the front of the house with snow, stars or slides, no ladder needed.",
+   "h3": "Christmas light projectors",
+   "card": {
+    "asin": "B0CBM63K77",
+    "name": "Brighter Christmas Projector Lights with 19 HD Slides, Ocean Wave and Patterns",
+    "bestFor": "Lighting the house without a ladder",
+    "line": "Nineteen holiday slides that move across the wall, chosen nightly by whoever gets to the remote first."
+   },
+   "shop": [
+    {
+     "asin": "B0D97TPYW7",
+     "short": "8 Pattern Ocean Wave Projector"
+    },
+    {
+     "asin": "B0CGXCJPXL",
+     "short": "AIRIVO 5 Color Laser"
+    },
+    {
+     "asin": "B0DB5VY6RV",
+     "short": "AIRIVO White Laser"
+    },
+    {
+     "asin": "B06XYX63KZ",
+     "short": "LEDMall Firefly Laser"
+    }
+   ]
+  },
+  "door-mats": {
+   "slug": "best-christmas-door-mats",
+   "label": "Door mats",
+   "plural": "door mats",
+   "count": 14,
+   "p": "The first thing every guest steps on: a mat that scrapes off the snow and still looks festive by New Year.",
+   "h3": "Christmas door mats",
+   "card": {
+    "asin": "B0D7X6Q3TR",
+    "name": "Barnyard Designs Coir Christmas Door Mat, Winter Doormat, 17 x 30, Forest",
+    "bestFor": "A front door that sees snow and slush",
+    "line": "Thick coir with a winter forest design that can stay down until spring."
+   },
+   "shop": [
+    {
+     "asin": "B0F4YZY2FP",
+     "short": "Barnyard Designs Coir Mat, 24 x 36"
+    },
+    {
+     "asin": "B08JQPNQFK",
+     "short": "Premium Coir Christmas Mat"
+    },
+    {
+     "asin": "B09TBM4T1H",
+     "short": "Wide 17 x 36 Coir Mat"
+    },
+    {
+     "asin": "B0FQMZNYP8",
+     "short": "Tinideya Tis the Season Set"
+    }
+   ]
+  },
+  "inflatables": {
+   "slug": "best-christmas-inflatables",
+   "label": "Inflatables",
+   "plural": "inflatables",
+   "count": 13,
+   "p": "One lit figure in the middle of the lawn does more than a dozen small pieces. Pick the shape that fits your yard, then stake it well.",
+   "h3": "Christmas inflatables",
+   "card": {
+    "asin": "B08HCVH772",
+    "name": "Joiedomi 6 Foot Christmas Inflatable North Pole with Built In LEDs",
+    "bestFor": "The first piece in an empty yard",
+    "line": "A striped post with built in lights that goes with any Santa or snowman you add later."
+   },
+   "shop": [
+    {
+     "asin": "B0H2HK8BGN",
+     "short": "7.2 ft. Santa Train"
+    },
+    {
+     "asin": "B0D9H738KS",
+     "short": "12 ft. Santa Sleigh and Reindeer"
+    },
+    {
+     "asin": "B08HCGWLDH",
+     "short": "Joiedomi Polar Bear Fishing"
+    },
+    {
+     "asin": "B0HG1MZRZ8",
+     "short": "8 ft. Penguins and Polar Bear"
+    }
+   ]
   }
  },
  "quick": [
@@ -147,5 +246,5 @@
    "short": "HOYECHI 3 Piece Lighted 2D Deer Family"
   }
  ],
- "count": 15
+ "count": 30
 }

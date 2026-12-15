@@ -3,7 +3,7 @@ feels like a huge [hub], like christmas gifts for kids").
 
 Builds one code block in the gifts hub's style: a hero card with stats, chip navigation, Rally's Decoration Finder
 (filled in by the gift widget from the catalog embedded below; without the widget it is a set of room links), the
-five rooms, the #1 pick in every category, all 20 guides, tips, the book and the FAQ, with one JSON-LD graph.
+five rooms, the #1 pick in every category, every guide, tips, the book and the FAQ, with one JSON-LD graph.
 Photos in the hero, the rooms and the top picks are Amazon images from the Creators API (gift_api_cache), so the
 page looks finished before the widget runs; the widget adds today's prices and the gift list.
 
@@ -18,7 +18,7 @@ E = lambda s: html.escape(str(s), quote=True)
 SITE = 'https://www.rallytakesthetrain.com'
 IMG = lambda i: f'https://m.media-amazon.com/images/I/{i}._SL200_.jpg'
 SRC = lambda i, sizes: f'src="https://m.media-amazon.com/images/I/{i}._SL200_.jpg" srcset="https://m.media-amazon.com/images/I/{i}._SL200_.jpg 200w, https://m.media-amazon.com/images/I/{i}._SL400_.jpg 400w" sizes="{sizes}"'
-UPDATED = 'December 14, 2026'
+UPDATED = 'December 15, 2026'
 
 # Amazon image ids from the Creators API cache (gift_api_cache, Dec 14 2026)
 IMGS = {
@@ -27,6 +27,23 @@ IMGS = {
     'B0DG59YPDB': '41W3VQDUqvL', 'B00EJ2E1HI': '41omsDd4AEL', 'B0CNCVYMR4': '41iPYzPHC6L', 'B07XW83ZG4': '61H-+XdG4GL',
     'B07G5L1L8V': '31dpyjZFTOL', 'B08MFMCR7G': '510knQ6EnqL', 'B00164M9XA': '313-tmS7C0L', 'B01N3ZCC5I': '51FczRVZXuL',
     'B0FG7MYRYT': '51as-uxolTL', 'B087TQC21Y': '51Pb9XGa0TL', 'B0GJ9V42V9': '51ehS5KI3PL', 'B07XQDBDLP': '516m1bfi1jL',
+    # Dec 15 2026: first choices of the 16 new guides
+    'B01KKNFTPC': '41D8TW3i+iL',
+    'B07JKXPKJY': '31gLT-U8j-L',
+    'B07Q21ZRMQ': '31XWxOYJxTL',
+    'B07R6XLKYW': '41FDRvsecWL',
+    'B08HCVH772': '51UuiXm6reL',
+    'B09CKQ2BGX': '51ehD94niVL',
+    'B0CBM63K77': '51hRliqtNwL',
+    'B0CSHNRB37': '51eYy+eGyLL',
+    'B0D7X6Q3TR': '51N68d1wQaL',
+    'B0DDSVGJ4W': '51Ca1sTChKL',
+    'B0DHCBKJ73': '61qaH-FX6jL',
+    'B0FFN1BSSS': '51BMmiBg+2L',
+    'B0GTM1WF8G': '51NFQ1zh3hL',
+    'B0H33LJW89': '41IMnvUUPNL',
+    'B0HF8PMMXB': '51eOGx5Wk8L',
+    'B0HK61TM8S': '51ng893e+LL',
 }
 
 CAT = {  # section id -> (guide slug, label)
@@ -40,17 +57,26 @@ CAT = {  # section id -> (guide slug, label)
     'table': ('best-christmas-table-decorations', 'Table decorations'), 'villages': ('best-christmas-village-sets', 'Christmas villages'),
     'nativity': ('best-nativity-sets', 'Nativity sets'), 'trains': ('best-christmas-train-sets', 'Train sets'),
     'advent': ('best-advent-calendars', 'Advent calendars'), 'kids': ('best-christmas-decorations-for-kids', 'Decorations for kids'),
+    # Dec 15 2026: 16 new guides
+    'tree-stands': ('best-christmas-tree-stands', 'Tree stands'), 'tree-storage': ('best-christmas-tree-storage', 'Tree storage bags'),
+    'ornament-storage': ('best-ornament-storage', 'Ornament storage'), 'inflatables': ('best-christmas-inflatables', 'Inflatables'),
+    'projectors': ('best-christmas-light-projectors', 'Light projectors'), 'door-mats': ('best-christmas-door-mats', 'Door mats'),
+    'led-candles': ('best-led-christmas-candles', 'Flameless candles'), 'lanterns': ('best-christmas-lanterns', 'Lanterns'),
+    'snow-globes': ('best-christmas-snow-globes', 'Snow globes'), 'music-boxes': ('best-christmas-music-boxes', 'Music boxes'),
+    'centerpieces': ('best-christmas-centerpieces', 'Centerpieces'), 'tablecloths': ('best-christmas-tablecloths', 'Tablecloths and runners'),
+    'kitchen': ('best-christmas-kitchen-decor', 'Kitchen decor'), 'gingerbread': ('best-gingerbread-house-kits', 'Gingerbread house kits'),
+    'elf': ('best-elf-on-the-shelf-accessories', 'Elf on the Shelf'), 'eve-box': ('best-christmas-eve-box-ideas', 'Christmas Eve boxes'),
 }
 ROOMS = [
-    ('tree', 'The tree', 'christmas-decorations-for-the-tree', ['trees', 'lights', 'ornaments', 'tree-toppers', 'tree-skirts', 'ribbon'],
+    ('tree', 'The tree', 'christmas-decorations-for-the-tree', ['trees', 'tree-stands', 'lights', 'ornaments', 'tree-toppers', 'tree-skirts', 'ribbon', 'tree-storage', 'ornament-storage'],
      'From the tree itself to the last bow: lights, ornaments, a topper and a skirt, in the order you hang them.', 'B00486GE48'),
-    ('outside', 'Outside and the front door', 'christmas-decorations-outdoor', ['outdoor-lights', 'wreaths', 'outdoor'],
+    ('outside', 'Outside and the front door', 'christmas-decorations-outdoor', ['outdoor-lights', 'projectors', 'wreaths', 'door-mats', 'outdoor', 'inflatables'],
      'The roofline, the door and one standout in the yard: the three things that make a house look ready from the street.', 'B0BY7YJCCQ'),
-    ('living', 'Mantel and living room', 'christmas-decorations-mantel-and-living-room', ['garlands', 'stockings', 'pillows', 'candles', 'nutcrackers'],
+    ('living', 'Mantel and living room', 'christmas-decorations-mantel-and-living-room', ['garlands', 'stockings', 'pillows', 'candles', 'led-candles', 'lanterns', 'nutcrackers', 'snow-globes', 'music-boxes'],
      'Garland and stockings on the fireplace, a cozy throw on the couch and a candle glowing in every front window.', 'B00EJ2E1HI'),
-    ('display', 'Tables and displays', 'christmas-decorations-table-and-displays', ['table', 'villages', 'nativity'],
+    ('display', 'Tables and displays', 'christmas-decorations-table-and-displays', ['table', 'centerpieces', 'tablecloths', 'kitchen', 'villages', 'nativity'],
      'A dinner table that survives the cookie decorating, a village that grows each year and a nativity for the shelf.', 'B01N3ZCC5I'),
-    ('kids', 'Kids and traditions', 'christmas-decorations-kids-and-traditions', ['trains', 'advent', 'kids'],
+    ('kids', 'Kids and traditions', 'christmas-decorations-kids-and-traditions', ['trains', 'advent', 'kids', 'gingerbread', 'elf', 'eve-box'],
      'A train circling the tree, a countdown to open each morning and decorations small hands are allowed to touch.', 'B087TQC21Y'),
 ]
 
@@ -83,12 +109,12 @@ def build():
 <p class="rdx-by"><span class="rdx-dot" aria-hidden="true">K</span><span><b>Kelsey Lizee Cecil</b>, mom and author of Rally Takes the Train<br>Updated {UPDATED}</span></p>
 <p class="rdx-disc">As an Amazon Associate we earn from qualifying purchases.</p>
 </div><figure class="rdx-mos">{mosaic}<figcaption>First choices from the tree, door, mantel and stocking guides</figcaption></figure>
-<ul class="rdx-stats"><li><b>{len(CAT)}</b><span>decorating guides</span></li><li><b>{total}</b><span>rated picks</span></li><li><b>{len(ROOMS)}</b><span>rooms covered</span></li><li><b>Dec 14</b><span>last updated, 2026</span></li></ul>
+<ul class="rdx-stats"><li><b>{len(CAT)}</b><span>decorating guides</span></li><li><b>{total}</b><span>rated picks</span></li><li><b>{len(ROOMS)}</b><span>rooms covered</span></li><li><b>Dec 15</b><span>last updated, 2026</span></li></ul>
 </div></section>''')
 
     # chips
     o.append('<nav class="rdx-chips" aria-label="On this page"><a class="on" aria-current="true" href="#rdx-find">Decoration finder</a><a href="#rooms">By room</a>'
-             '<a href="#top-picks">#1 in every category</a><a href="#guides">All 20 guides</a><a href="#how">How to decorate</a>'
+             '<a href="#top-picks">#1 in every category</a><a href="#guides">All ' + str(len(CAT)) + ' guides</a><a href="#how">How to decorate</a>'
              '<a href="#faq">Questions</a><a class="rdx-ml" href="#rdx-find" data-rdx="list" role="button">My gift list</a></nav>')
 
     # finder (the widget replaces the inside of .rdx-fbox; the links are the no-script version)
@@ -171,7 +197,7 @@ def build():
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'CollectionPage', '@id': page + '#page', 'url': page, 'name': 'The Best Christmas Decorations for 2026',
          'description': f'{total} highly rated Christmas decorations in {len(CAT)} guides for every room: the tree, outside, the mantel and living room, tables and displays, and kids.',
-         'dateModified': '2026-12-14', 'inLanguage': 'en-US', 'mainEntity': {'@id': page + '#guides'}},
+         'dateModified': '2026-12-15', 'inLanguage': 'en-US', 'mainEntity': {'@id': page + '#guides'}},
         {'@type': 'ItemList', '@id': page + '#guides', 'name': 'Christmas decoration guides', 'numberOfItems': len(CAT),
          'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': CAT[c][1], 'url': SITE + '/gift-guides/' + CAT[c][0]}
                              for k, c in enumerate([c for r in ROOMS for c in r[3]])]},
