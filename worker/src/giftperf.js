@@ -308,11 +308,13 @@ export function decorSeo(html, now = Date.now()) {
   let top = "";
   for (const m of s.matchAll(/<span class="gg2-q__l">([^<]*)<\/span><span class="gg2-q__n">([^<]*)<\/span>/g)) { top = plain(m[2]); break; }
   if (top.length > 48) top = "";
-  const kwl = kw.split(" ").map((w, i) => (/^(Christmas|Advent|Nativity)$/.test(w) ? w : w.toLowerCase())).join(" ");
+  // Dec 15 2026: names keep their capitals (Christmas Eve, Elf on the Shelf, LED)
+  const kwl = kw.split(" ").map((w, i, a) => (/^(Christmas|Advent|Nativity|Hanukkah|Elf|Shelf|LED)$/.test(w) || (w === "Eve" && a[i - 1] === "Christmas") ? w : w.toLowerCase())).join(" ");
   const phase = guidePhase(now), best = /^Best\b/i.test(own) ? "Best " : "";
   let title = own, desc;
   if (phase === "ship") {
-    title = fit([`${best}${kw} 2026: ${n} Picks to Get Before Christmas`, `${kw} 2026: ${n} Picks to Get Before Christmas`, `${best}${kw}: Get Them Before Christmas`, `${kw}: Get Them Before Christmas`, `${kw} Before Christmas`], 64);
+    // Dec 15 2026: the year stays in the title when the long forms do not fit (longer category names)
+    title = fit([`${best}${kw} 2026: ${n} Picks to Get Before Christmas`, `${kw} 2026: ${n} Picks to Get Before Christmas`, `${best}${kw} 2026: ${n} Picks Before Christmas`, `${kw} 2026: ${n} Picks Before Christmas`, `${kw} 2026: Get Them Before Christmas`, `${kw} 2026 Before Christmas`, `${best}${kw}: Get Them Before Christmas`, `${kw}: Get Them Before Christmas`, `${kw} Before Christmas`], 64);
     const lead = `Get it before Christmas: ${n} ${kwl}, picked by a mom and children's author.`;
     desc = fit([`${lead} ${top ? `Top pick: ${top}. ` : ""}Today's Amazon prices on every pick.`, `${lead} ${top ? `Top pick: ${top}.` : "Today's Amazon prices on every pick."}`, lead], 158);
   } else if (phase === "last") {
@@ -340,12 +342,18 @@ export function widgetFresh(html, now = Date.now()) {
   return String(html).replace(/ld\('gift-hub-widget\.js(?:\?v=[a-z0-9]+)?'\)/g, `ld('gift-hub-widget.js?v=${v}')`);
 }
 
+/* Dec 15 2026 (Matt: "remove this squarespace nav"): the blog's previous and next post links at the foot of every gift
+   guide pointed at old posts (the retired Black Friday pages). They go from every /gift-guides/ page. */
+export function noItemNav(html) {
+  return String(html).replace(/<section id="itemPagination"[^>]*>(?:(?!<section\b)[\s\S])*?<\/section>/g, "");
+}
+
 export function giftPerf(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   const hub = p === GIFT_HUB_PATH;
   if (!hub && !GIFT_GUIDE_RE.test(p)) return html;
-  let out = widgetFresh(cookieLangOnce(String(html)));
+  let out = noItemNav(widgetFresh(cookieLangOnce(String(html))));
   if (!hub) return GUIDE_RE.test(p) ? guideSeo(guideLayout(out, p), p) : DECOR_RE.test(p) ? decorPage(out, p) : out;
   out = heroPriority(out);
   if (!out.includes('id="rtt-gift-perf"') && out.includes('class="rhub"')) {

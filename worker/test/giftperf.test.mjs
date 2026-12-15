@@ -1,7 +1,7 @@
 // Phone speed of the gift hub (src/giftperf.js): hero photo priority, off-screen bands, the cookie language read once.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { widgetFresh, giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout, guideSeo, guideFacts, guideSeoText, guidePhase, DECOR_RE, decorPage } from "../src/giftperf.js";
+import { noItemNav, widgetFresh, giftPerf, heroPriority, cookieLangOnce, GIFT_PERF_CSS, GIFT_HUB_PATH, GUIDE_RE, guideLayout, guideSeo, guideFacts, guideSeoText, guidePhase, DECOR_RE, decorPage } from "../src/giftperf.js";
 
 const IMG = '<img src="https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg" srcset="https://www.rallytakesthetrain.com/img/events/gift-hub-family-560.jpg 560w, https://www.rallytakesthetrain.com/img/events/gift-hub-family-960.jpg 960w" sizes="(max-width:820px) 92vw, 400px" width="960" height="1265" fetchpriority="high" decoding="async" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree">';
 const COOKIE = "<script id=\"rtt-cookie-l10n\">function lang(){ return 'en'; }\nfunction run(){\n  var L=lang(); if(!L) return; var tr=T[L];\n}</script>";
@@ -152,6 +152,15 @@ assert.ok(decorPage(DEC, dp, PT(12, 23)).includes("<title>Last-Minute Christmas 
 const after = decorPage(DEC, dp, PT(12, 27));
 assert.ok(after.includes("<title>Best Christmas Wreaths 2026: 9 Top-Rated Picks</title>") && after.includes('<meta name="description" content="9 Christmas wreaths, picked by'), "after Christmas: own title, no urgency, no Black Friday");
 assert.equal(decorPage(dec, dp, PT(12, 14)), dec, "idempotent");
+// Dec 15 2026: longer names keep the year, and Christmas Eve and Elf on the Shelf keep their capitals
+const projT = decorPage(DEC.replace(/<h1([^>]*)>[^<]*<\/h1>/, "<h1$1>The Best Christmas Light Projectors for 2026</h1>"), dp, PT(12, 14));
+assert.ok(/<title>[^<]*Christmas Light Projectors 2026: /.test(projT), /<title>[^<]*/.exec(projT)[0]);
+const eve = decorPage(DEC.replace(/<h1([^>]*)>[^<]*<\/h1>/, "<h1$1>Christmas Eve Box Ideas for 2026</h1>"), dp, PT(12, 14));
+const tc = decorPage(DEC.replace(/<h1([^>]*)>[^<]*<\/h1>/, "<h1$1>The Best Christmas Tablecloths and Table Runners for 2026</h1>").replace("9 Top-Rated", "14 Top-Rated"), dp, PT(12, 14));
+assert.ok(/<title>[^<]*2026[^<]*<\/title>/.test(tc) && /<title>([^<]*)/.exec(tc)[1].length <= 64, /<title>[^<]*/.exec(tc)[0]);
+assert.ok(eve.includes("9 Christmas Eve box ideas, picked by"), /<meta name="description"[^>]*/.exec(eve)[0]);
+const elf = decorPage(DEC.replace(/<h1([^>]*)>[^<]*<\/h1>/, "<h1$1>The Best Elf on the Shelf Accessories for 2026</h1>"), dp, PT(12, 14));
+assert.ok(elf.includes("9 Elf on the Shelf accessories, picked by") && /<title>[^<]{0,5}Elf on the Shelf Accessories 2026: 9 Picks[^<]*<\/title>/.test(elf), /<title>[^<]*/.exec(elf)[0]);
 assert.equal(decorPage("<html><head></head><body><p>x</p></body></html>", dp, PT(12, 14)), "<html><head></head><body><p>x</p></body></html>", "not a guide page");
 // the room hubs: their deals section is #cyber-monday and the intro and quick answer name Black Friday too
 const HUB = DEC.replace("Of the 9 Christmas wreaths we compared, our top pick is the National Tree Company 24 Inch Wreath at $36.86.", "This guide covers 6 kinds of decoration and 51 picks. Our first choices are the Dunhill Fir ($138.62), the PREXTEX Lights ($12.74).")
@@ -185,4 +194,11 @@ console.log("ok giftperf wired");
   assert.ok(b.includes("ld('gift-hub-widget.js?v=12')") && !b.includes("v=11"), "replaced, not stacked");
   assert.ok(/gift-hub-widget\.js\?v=[a-z0-9]+'/.test(giftPerf(`<html><head></head><body>${L}</body></html>`, "/gift-guides/best-christmas-wreaths")), "applied on gift pages");
   console.log("ok widget fresh");
+}
+
+{
+  const pg = '<div class="content"><article>x</article><section id="itemPagination" class="item-pagination item-pagination--prev-next" data-collection-id="1"><a href="/gift-guides/best-black-friday-x"><div><h2>The Best Black Friday Deals</h2></div></a></section></div>';
+  assert.equal(noItemNav(pg), '<div class="content"><article>x</article></div>');
+  assert.ok(!giftPerf('<html><head></head><body>' + pg + '</body></html>', "/gift-guides/best-christmas-wreaths").includes("itemPagination"), "no prev and next links on gift guides");
+  console.log("ok no item nav");
 }
