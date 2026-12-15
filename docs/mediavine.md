@@ -156,3 +156,14 @@ Squarespace settings (`sqWords` in cookiebar.js); the settings themselves are un
    `rttAdGate`, which never runs for `html.rtt-adfree` (the pass check) or `html.rtt-kids-mode`. `MV_AF` also mirrors
    either class to `body.mv-ad-free` on every page, the homepage included, as Jacob asked, and takes it away if the
    class goes.
+5. **Privacy policy language** (Mediavine's launch checklist). Their text ("Mediavine Programmatic Advertising (Ver 1.1)",
+   from help.mediavine.com/privacy-policy-language, copied exactly, in `worker/src/mediavine-privacy.js`) is placed on
+   /privacy by `mvPrivacy`, under "Third-party sites and services", with "Advertising (Mediavine)" in the page's contents.
+   The dashboard already links to https://www.rallytakesthetrain.com/privacy, GA4 is connected (property 557888753), MCM
+   is approved and a Tipalti payment profile exists.
+6. **Cookie banner words, Dec 15.** The banner text was edited in Squarespace on Dec 15, which stopped the one-line swap
+   (the long sentence showed, cut off). `sqWords` now has a pair for that wording too, and any other wording keeps its own
+   words on wide screens with the short line on phones. The banner's translations (`rtt-cookie-l10n`, footer code) only
+   knew the exact old words, so the served copy gets aliases (`l10nAliases`): the one-line words, Accept and Decline, and
+   the Dec 15 sentence take the translations of the lines they replace. On /privacy the French version
+   (`section.rtt-lg__fr`) no longer switches the banner to French for English readers.

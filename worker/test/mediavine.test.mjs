@@ -1,7 +1,9 @@
 // Mediavine targeting (mediavine.js, Dec 13 2026): homepage script, mv-ad-slot, new slots, mv-dual-edge
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { mvInject, mvOrganizer, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW } from "../src/mediavine.js";
+import { createHash } from "node:crypto";
+import { MV_PRIVACY } from "../src/mediavine-privacy.js";
+import { mvInject, mvPrivacy, mvOrganizer, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -199,4 +201,16 @@ await t("the chat bubble: a style inside its shadow root lifts it to 300px, only
   d.documentElement.classList.add("rtt-adfree"); await new Promise((r) => setTimeout(r, 20));
   assert.ok(!c.hasAttribute("data-rtt-mv"));
   dom.window.close();
+});
+await t("privacy page: Mediavine's policy language, exactly as published, under third-party sites, once; listed in the contents", () => {
+  assert.equal(createHash("sha256").update(MV_PRIVACY).digest("hex").slice(0, 16), "0072c400a53035c6");
+  assert.ok(MV_PRIVACY.startsWith("<h3>Mediavine Programmatic Advertising (Ver 1.1)</h3>"));
+  const pp = page('<ul><li><a href="#third">Third</a></li><li><a href="#email">Email</a></li></ul><h2 id="third">Third</h2><p>x</p>\n\n    <h2 id="email">Email</h2><p>y</p>');
+  const o = mvPrivacy(pp, "/privacy");
+  assert.ok(o.indexOf('<div id="mediavine" class="rtt-mv-pp">' + MV_PRIVACY + "</div>") > o.indexOf('<h2 id="third">'));
+  assert.ok(o.indexOf(MV_PRIVACY) < o.indexOf('<h2 id="email">'));
+  assert.ok(o.includes('<li><a href="#mediavine">Advertising (Mediavine)</a></li><li><a href="#email">'));
+  assert.equal(mvPrivacy(o, "/privacy"), o);
+  assert.equal(mvPrivacy(pp, "/our-story"), pp);
+  assert.equal(mvInject(pp, "/privacy").split("Mediavine Programmatic Advertising (Ver 1.1)").length, 2);
 });

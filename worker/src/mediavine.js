@@ -1,3 +1,4 @@
+import { MV_PRIVACY } from "./mediavine-privacy.js";
 /* Mediavine ad targeting (Dec 13 2026). docs/mediavine.md
 
    Jacob DiBiase (Mediavine launch team), Dec 11: before launch Mediavine needs
@@ -142,6 +143,20 @@ export function mvOrganizer(html, p) {
   const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + ORG_CSS + out.slice(h);
   return out;
 }
+/* 5. Mediavine's privacy policy language (launch checklist), placed on /privacy under "Third-party sites and services",
+      before "Our email list", with a line in the page's contents list. */
+export const PP_BEFORE = '<h2 id="email">';
+export const PP_TOC = '<li><a href="#email">';
+export function mvPrivacy(html, p) {
+  let out = String(html);
+  if (p !== "/privacy" || out.includes('id="mediavine"')) return out;
+  const i = out.indexOf(PP_BEFORE);
+  if (i < 0 || out.indexOf(PP_BEFORE, i + 1) > -1) return out;
+  out = out.slice(0, i) + '<div id="mediavine" class="rtt-mv-pp">' + MV_PRIVACY + "</div>\n\n    " + out.slice(i);
+  const t = out.indexOf(PP_TOC);
+  if (t > -1) out = out.slice(0, t) + '<li><a href="#mediavine">Advertising (Mediavine)</a></li>' + out.slice(t);
+  return out;
+}
 export const MV_AF = `<script id="rtt-mv-af">(function(w,d){var H=d.documentElement;
 function no(){return H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")}
 function chat(){var c=d.querySelector("chat-widget"),r=c&&c.shadowRoot;if(!r)return;if(no())c.removeAttribute("data-rtt-mv");else c.setAttribute("data-rtt-mv","");if(!r.getElementById("rtt-mv-chat")){var s=d.createElement("style");s.id="rtt-mv-chat";s.textContent=":host([data-rtt-mv]) .lc_text-widget,:host([data-rtt-mv]) .lc_text-widget--bubble{bottom:300px!important}";r.appendChild(s)}}
@@ -155,7 +170,7 @@ export function mvInject(html, p) {
   let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
   if (!out.includes('id="rtt-mv-af"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_AF + out.slice(h); }
-  out = mvOrganizer(out, p);
+  out = mvPrivacy(mvOrganizer(out, p), p);
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);
     if (i > -1 && out.slice(i, i + 600).includes(MV_TAG)) out = out.slice(0, i) + MV_HOME_ON + out.slice(i + MV_HOME_SKIP.length);

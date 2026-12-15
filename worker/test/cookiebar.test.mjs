@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cookieSlim, CC_OLD, CC_NEW, CC_CSS, SQ_CSS, SQ_TEXT_OLD, SQ_TEXT_NEW } from '../src/cookiebar.js';
+import { cookieSlim, sqWords, l10nAliases, L10N_OLD, L10N_NEW, L10N_SEL_OLD, L10N_SEL_NEW, CC_OLD, CC_NEW, CC_CSS, SQ_CSS, SQ_TEXT_OLD, SQ_TEXT_NEW, SQ_TEXT_DEC15, SQ_TEXT_DEC15_NEW } from '../src/cookiebar.js';
 
 // the banner's script as Squarespace injects it (shortened around the parts the Worker touches)
 const script = "<script type=\"text/javascript\">\n(function(w,d){\nvar CSS='#rtt-cc{position:fixed;left:16px}#rtt-cc p{margin:0 0 12px}';\nfunction show(){var b=d.createElement('div');b.id='rtt-cc';\n  b.innerHTML='" + CC_OLD + "';\n  d.body.appendChild(b)}\nshow();\n})(window,document);</script>";
@@ -69,6 +69,28 @@ test("Squarespace's banner on one line (Dec 14): short words under 1,100px, the 
   assert.equal(cfg.cookieBannerCtaText, "Accept"); assert.equal(cfg.cookieBannerOptOutCtaText, "Decline");
   assert.equal(cookieSlim(o), o);
   for (const rule of ["white-space:nowrap", "button.manage{display:none", "@media (min-width:1100px)"]) assert.ok(SQ_CSS.includes(rule), rule);
-  const edited = on.replace("We use essential cookies", "We use cookies");
-  assert.ok(cookieSlim(edited).includes("We use cookies to run"));
+  // Dec 15: any other wording keeps its own words on wide screens and still gets the short line
+  const edited = cookieSlim(on.replace("We use essential cookies", "We use cookies"));
+  const cfg2 = JSON.parse(edited.match(/var Static=(\{.*?\}\})/)[1]).cookieSettings;
+  assert.match(cfg2.cookieBannerText, /^<p><span class="rtt-sq-l">We use cookies to run this site\. With your OK, we\u2019d also like.*<\/span><span class="rtt-sq-s">Cookies for stats and ads\?<\/span><\/p>$/);
+  assert.equal(cookieSlim(edited), edited);
+});
+
+test("the Dec 15 wording in Squarespace gets its own one-line pair", () => {
+  const o = sqWords('{"cookieBannerText":"x",' + SQ_TEXT_DEC15 + '}');
+  assert.ok(o.includes(SQ_TEXT_DEC15_NEW) && !o.includes(SQ_TEXT_DEC15));
+  assert.match(JSON.parse(SQ_TEXT_DEC15_NEW.replace(/^"cookieBannerText":/, "")), /<span class="rtt-sq-l">We use cookies to improve the site and personalize your experience, only if you say yes\. Essential cookies are always on\.<\/span>/);
+});
+
+test("the banner translations know the new words, and a legal page's French version does not switch the banner", () => {
+  const src = '<script id="rtt-cookie-l10n">' + L10N_OLD + "var cs;" + L10N_SEL_OLD + ";</script>";
+  const o = l10nAliases(src);
+  assert.ok(o.includes(L10N_NEW) && o.includes(L10N_SEL_NEW));
+  assert.equal(l10nAliases(o), o);
+  for (const [w, i] of [["Accept", 1], ["Decline", 2], ["Cookies for stats and ads?", 0]]) assert.ok(L10N_NEW.includes(`IDX[norm(${JSON.stringify(w)})]=${i};`), w);
+  const norm = (x) => (x || "").replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim();
+  const IDX = new Function("norm", "EN", L10N_NEW + "return IDX;")(norm, ["We use", "Accept all", "Decline all"]);
+  assert.equal(IDX[norm("We use cookies to improve the site and personalize your experience, only if you say yes. Essential cookies are always on.")], 0);
+  assert.equal(IDX["Accept"], 1);
+  assert.ok(cookieSlim(src + '<style>#rtt-cc{}</style>').includes(L10N_NEW));
 });

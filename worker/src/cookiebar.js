@@ -63,9 +63,27 @@ const js = (v) => JSON.stringify(v).slice(1, -1);
 export const SQ_TEXT_OLD = '"cookieBannerText":"<p data-rte-preserve-empty=\\"true\\" style=\\"white-space:pre-wrap;\\">We use essential cookies to run this site. With your OK, we\\u2019d also like to use cookies to count visits and measure our ads. You can change your mind at any time from Cookie preferences at the bottom of every page.</p>"';
 export const SQ_TEXT_NEW = '"cookieBannerText":"' + js('<p><span class="rtt-sq-l">We use cookies for site stats and to measure our ads, only if you say yes. Essential cookies are always on.</span><span class="rtt-sq-s">Cookies for stats and ads?</span></p>') + '"';
 export const SQ_LABELS = [['"cookieBannerCtaText":"Accept all"', '"cookieBannerCtaText":"Accept"'], ['"cookieBannerOptOutCtaText":"Decline all"', '"cookieBannerOptOutCtaText":"Decline"']];
+// Dec 15 2026: the banner's words were changed in Squarespace ("to improve the platform and personalize your experience"),
+// so the exact swap above stopped and the long sentence showed, cut off. Each known wording has its own one-line pair;
+// any other wording keeps its own words for wide screens (cut off at the end of the line if it is long) and gets the short
+// line under 1,100px, so an edit in Squarespace never breaks the one-line banner.
+export const SQ_TEXT_DEC15 = '"cookieBannerText":"<p data-rte-preserve-empty=\\"true\\" style=\\"white-space:pre-wrap;\\">We use essential cookies to run this site. With your OK, we\\u2019d also like to use cookies to improve the platform and personalize your experience. You can change your mind anytime from Cookie preferences at the bottom of every page.</p>"';
+export const SQ_TEXT_DEC15_NEW = '"cookieBannerText":"' + js('<p><span class="rtt-sq-l">We use cookies to improve the site and personalize your experience, only if you say yes. Essential cookies are always on.</span><span class="rtt-sq-s">Cookies for stats and ads?</span></p>') + '"';
+const SQ_ANY = /"cookieBannerText":"((?:[^"\\]|\\.)*)"/;
 export function sqWords(html) {
   let out = String(html);
   if (out.includes(SQ_TEXT_OLD)) out = out.split(SQ_TEXT_OLD).join(SQ_TEXT_NEW);
+  else if (out.includes(SQ_TEXT_DEC15)) out = out.split(SQ_TEXT_DEC15).join(SQ_TEXT_DEC15_NEW);
+  else {
+    const m = out.match(SQ_ANY);
+    if (m && !m[1].includes("rtt-sq-s")) {
+      let words = ""; try { words = JSON.parse('"' + m[1] + '"').replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); } catch (e) {}
+      if (words) {
+        const esc = words.replace(/&(?!(?:[a-z]+|#\d+);)/gi, "&amp;").replace(/</g, "&lt;");
+        out = out.replace(m[0], '"cookieBannerText":"' + js('<p><span class="rtt-sq-l">' + esc + '</span><span class="rtt-sq-s">Cookies for stats and ads?</span></p>') + '"');
+      }
+    }
+  }
   for (const [a, b] of SQ_LABELS) if (out.includes(a)) out = out.split(a).join(b);
   return out;
 }
@@ -73,6 +91,7 @@ export function sqWords(html) {
 // pages that carry the banner's script get the new words and the style block (once)
 export function cookieSlim(html) {
   let out = String(html);
+  out = l10nAliases(out);
   if (out.includes('"isCookieBannerEnabled":true') && !out.includes('id="rtt-sq-cc"')) {
     out = sqWords(out);
     const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + SQ_CSS + out.slice(h);
@@ -80,5 +99,31 @@ export function cookieSlim(html) {
   if (!out.includes("#rtt-cc{")) return out;
   if (out.includes(CC_OLD)) out = out.split(CC_OLD).join(CC_NEW);
   if (!out.includes('id="rtt-cc-slim"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + CC_CSS + out.slice(h); }
+  return out;
+}
+
+/* Dec 15 2026: the banner's translations ("rtt-cookie-l10n" in the footer code injection) match its English words
+   exactly. The one-line words above, the shorter buttons and the wording changed in Squarespace on Dec 15 were not in
+   its list, so visitors whose language it covers saw English. The served copy now also knows them: each is an alias of
+   the English line it replaces (the sentence, Accept all, Decline all), so it gets that line's translation. */
+export const L10N_OLD = "var IDX = {}; EN.forEach(function(s,i){ IDX[norm(s)] = i; });";
+const L10N_ALIASES = [
+  ["We use cookies for site stats and to measure our ads, only if you say yes. Essential cookies are always on.", 0],
+  ["We use cookies to improve the site and personalize your experience, only if you say yes. Essential cookies are always on.", 0],
+  ["We use essential cookies to run this site. With your OK, we'd also like to use cookies to improve the platform and personalize your experience. You can change your mind anytime from Cookie preferences at the bottom of every page.", 0],
+  ["Cookies for stats and ads?", 0],
+  ["Accept", 1],
+  ["Decline", 2],
+];
+export const L10N_NEW = L10N_OLD + L10N_ALIASES.map(([a, i]) => `IDX[norm(${JSON.stringify(a)})]=${i};`).join("");
+/* And the French version at the foot of a legal page (section.rtt-lg__fr on /privacy) is a translation, not the page's
+   language: it held enough text to switch the banner to French for everyone on /privacy. It is skipped; Quebec and other
+   French readers still get French from their browser language. */
+export const L10N_SEL_OLD = `cs=document.querySelectorAll('main [lang]:not([lang^="en"]), .page-section [lang]:not([lang^="en"])')`;
+export const L10N_SEL_NEW = `cs=document.querySelectorAll('main [lang]:not([lang^="en"]):not(.rtt-lg__fr), .page-section [lang]:not([lang^="en"]):not(.rtt-lg__fr)')`;
+export function l10nAliases(html) {
+  let out = String(html);
+  if (out.includes(L10N_OLD) && !out.includes(L10N_NEW)) out = out.replace(L10N_OLD, L10N_NEW);
+  if (out.includes(L10N_SEL_OLD)) out = out.replace(L10N_SEL_OLD, L10N_SEL_NEW);
   return out;
 }
