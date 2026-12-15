@@ -148,6 +148,11 @@ carry `data-ke-skip` and `data-no-rbo` so the email gate and the Boarding pass p
   per IP per day, and sent to the lead hook (Zapier, the same as the planner's) so it lands in the CRM.
 - Tables: `worker/offers/search.sql` (run once on rally-offers; Matt runs D1 SQL).
 
+- **`search_live`** (since Dec 14 2026, `worker/offers/search_live.sql`, run once): every logged event with its time
+  (`at`, `ev`, `q`, `country`, `place`, `kind`, `results`, and `url`/`type` for an opened result), about 3 days kept.
+  It feeds the live feed on Matt's search dashboard (a Claude Data artifact reading rally-offers live). Written as its
+  own statement, so the daily log never depends on it.
+
 **GA4 events.** `site_search_open`, `search` (key event since Dec 7: `search_term`, `source: site_search`, `results`),
 `site_search_select` (type, position, link_url), `site_search_no_results`, `site_search_filter`, `site_search_quick`,
 `site_search_locate`, `site_search_near_me` (the bar's Near me button, since Dec 14), `site_search_request_open`, `live_header_click` (Christmas Live row), and since Dec 9
