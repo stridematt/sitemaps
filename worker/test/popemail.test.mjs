@@ -52,6 +52,7 @@ async function run(search, act) {
   assert.ok(dn.indexOf("rtt-cp__tiles") < dn.indexOf("class=\"rtt-cp__urg") && dn.indexOf("class=\"rtt-cp__urg") < dn.indexOf("class=\"rtt-cp__go\""), "tiles, urgency, then the button");
   assert.ok(!/Live prices and seat-by-seat availability/.test(h), "no repeat line");
   assert.ok(TR.trCheckPop({ ...ride, cp_rec: { name: "Table Car", why: "It seats four." } }, day).includes("We recommend the <b>Table Car</b> for this train. It seats four."), "picks.json pick (cp_rec on the ride)");
+  assert.ok(TR.trCheckPop({ ...ride, cp_rec: { text: "Stop by the open-air photo area." } }, day).includes('<p class="rtt-cp__pkt">Stop by the open-air photo area.</p>'), "a pick in Matt's own words");
   ok("check pop: per-ride recommendation after the checks"); }
 // Dec 15 2026: Text a friend opens the messages app with the train's name, the line Matt wrote and the address
 { assert.ok(TR.trCheckPop(ride, day).includes(`class="rtt-cp__txt"`), "on by default"); assert.ok(!TR.trCheckPop({ ...ride, story: { cp_text: false } }, day).includes(`class="rtt-cp__txt"`), "a story can turn it off");
