@@ -1080,15 +1080,15 @@
      Left: back to Rally's Gift Matcher. Right: the gift list (start one, or open it with its count). While it shows,
      the corner list button steps aside, so the screen carries one bar, not two. GA: gift_sticky_view, gift_sticky_click. */
   var stkSync=function(){};
-  function stickyMatcher(box){
-    if(document.getElementById('rgs-stk'))return;
+  function stickyMatcher(box,cfg){
+    if(document.getElementById('rgs-stk'))return;cfg=cfg||{};
     var st=document.createElement('div');st.id='rgs-stk';st.setAttribute('role','region');st.setAttribute('aria-label','Gift shortcuts');st.hidden=true;
-    var who='a'+(AGE===8?'n ':' ')+AGE+' year old';
-    st.innerHTML='<button type="button" class="sm">'+ic('gift')+'<span class="tx"><b>Rally’s Gift Matcher</b><small>The perfect gift for '+who+' in 3 taps</small></span><span class="ar" aria-hidden="true">→</span></button>'
+    var who='a'+(AGE===8?'n ':' ')+AGE+' year old',NM=cfg.name||'Rally’s Gift Matcher',SUB=cfg.sub||'The perfect gift for '+who+' in 3 taps';
+    st.innerHTML='<button type="button" class="sm">'+ic('gift')+'<span class="tx"><b>'+NM+'</b><small>'+SUB+'</small></span><span class="ar" aria-hidden="true">→</span></button>'
       +'<button type="button" class="sl">'+ic('heart')+'<span class="tx"><b class="slb">Start a gift list</b><small class="sls">Save gifts, share them</small></span><span class="sn" hidden></span></button>';
     document.body.appendChild(st);
     var hdr=document.querySelector('header#header')||document.querySelector('header'),shown=false,viewed=false,raf=0;
-    function place(){raf=0;var hb=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom)):0,r=box.getBoundingClientRect(),list=document.querySelector('.gg2-list'),lb=list?list.getBoundingClientRect().bottom:1e9;
+    function place(){raf=0;var hb=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom)):0,r=box.getBoundingClientRect(),list=document.querySelector(cfg.end||'.gg2-list'),lb=list?list.getBoundingClientRect().bottom:1e9;
       var on=r.bottom<hb+8&&lb>hb+120;
       st.style.top=hb+'px';
       /* computers: over the guide's main column, so the sticky "On this page" sidebar stays clear */
@@ -1102,12 +1102,12 @@
     stkSync=function(){var n=LIST.length,sl=st.querySelector('.sl');st.querySelector('.slb').textContent=n?'My gift list':'Start a gift list';
       st.querySelector('.sls').textContent=n?'Open it, share it, or add all to Amazon':'Save gifts, share them';var sn=st.querySelector('.sn');sn.hidden=!n;sn.textContent=n;
       sl.querySelector('svg').outerHTML=ic('heart',!!n);sl.classList.toggle('has',!!n);sl.setAttribute('aria-label',n?'Open my gift list, '+n+(n===1?' gift':' gifts'):'Start a gift list');
-      var res=box.querySelector('.res');st.querySelector('.sm small').textContent=res&&res.children.length?'Back to your matches':'The perfect gift for '+who+' in 3 taps'};
+      var res=box.querySelector(cfg.res||'.res');st.querySelector('.sm small').textContent=res&&res.children.length?'Back to your matches':SUB};
     stkSync();
     st.addEventListener('click',function(e){
       if(e.target.closest('.sm')){ga('gift_sticky_click',{side:'matcher',list_count:LIST.length});
         var hb=hdr?Math.max(0,hdr.getBoundingClientRect().bottom):0;window.scrollTo({top:window.scrollY+box.getBoundingClientRect().top-hb-12,behavior:'smooth'});
-        var b=box.querySelector('.wiz .wb:not(.on)')||box.querySelector('input');if(b)setTimeout(function(){try{b.focus({preventScroll:true})}catch(x){}},500);return}
+        var b=box.querySelector('.wiz .wb:not(.on), .rdx-ob:not(.on)')||box.querySelector('input');if(b)setTimeout(function(){try{b.focus({preventScroll:true})}catch(x){}},500);return}
       if(e.target.closest('.sl')){ga('gift_sticky_click',{side:'list',list_count:LIST.length});var bar=document.getElementById('rgs-bar');if(bar)bar.click()}
     });
   }
@@ -1127,7 +1127,75 @@
     var miss=function(){[].forEach.call(document.querySelectorAll('.gg2-shop .lv-shp:not(.on)'),function(n){if(n.getAttribute('data-la') in LIVE){n.textContent='See price on Amazon';n.classList.add('on')}})};
     paintLive(document.querySelector('.gg2-main')||document);setTimeout(miss,4000);setTimeout(miss,9000);
   }
+  /* Decorations hub (Dec 14 2026, /gift-guides/best-christmas-decorations): Rally's Decoration Finder, list buttons and
+     today's prices on the #1 pick tiles, the sticky Finder and list bar. The page carries its own catalog
+     (#rdx-data: rooms, categories, [ASIN, name]) and its own CSS; without this code the finder is a set of room links. */
+  function decorHub(){
+    var root=document.getElementById('rdx');if(!root||root.getAttribute('data-on'))return;root.setAttribute('data-on','1');
+    var data;try{data=JSON.parse(document.getElementById('rdx-data').textContent)}catch(e){return}
+    var box=document.getElementById('rdx-fbox'),hdr=document.querySelector('header#header')||document.querySelector('header');
+    function top(){var hb=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom)):0;root.style.setProperty('--rdx-top',hb+'px')}top();window.addEventListener('resize',top);
+    cardsCss();
+    /* #1 pick tiles: a list button each, and today's price */
+    [].forEach.call(root.querySelectorAll('.rdx-tile'),function(t){var a=t.getAttribute('data-asin'),h=t.querySelector('h3');if(!a||!h)return;
+      var b=document.createElement('button');b.type='button';b.className='rgc-save rdx-save';b.setAttribute('data-heart','');b.setAttribute('data-lbl','1');b.setAttribute('data-p','/go/'+a);b.setAttribute('data-t',h.getAttribute('data-t')||h.textContent);b.setAttribute('aria-pressed','false');t.appendChild(b);
+      var buy=t.querySelector('.rdx-tile__buy');if(buy)buy.textContent=GETIT});
+    paintLive(root.querySelector('.rdx-tiles')||root);
+    var miss=function(){[].forEach.call(root.querySelectorAll('.rdx-tile .lv-shp:not(.on)'),function(n){if(n.getAttribute('data-la') in LIVE){n.textContent='See price on Amazon';n.classList.add('on')}})};setTimeout(miss,5000);
+    root.addEventListener('click',function(e){
+      var h=e.target.closest('[data-heart]');if(h){e.preventDefault();toggle(h.getAttribute('data-t'),h.getAttribute('data-p'),'decor_hub');return}
+      if(e.target.closest('[data-rdx="list"]')){e.preventDefault();var bar=document.getElementById('rgs-bar');if(bar)bar.click();return}
+      var c=e.target.closest('.rdx-chips a');if(c){[].forEach.call(root.querySelectorAll('.rdx-chips a'),function(x){x.classList.toggle('on',x===c)})}
+    });
+    /* the finder */
+    var BUD=[['25','Under $25',0,25],['50','$25 to $50',25,50],['100','$50 to $100',50,100],['any','Any budget',0,1e9]];
+    var room=null,bud=null,cat='',shown=12,started=false,doneKey='';
+    function rm(){return data.rooms.filter(function(r){return r.id===room})[0]||null}
+    function count(r){return r.cats.reduce(function(u,c){return u+c.items.length},0)}
+    function pool(){var rs=room==='all'?data.rooms:[rm()],cats=[];rs.forEach(function(r){if(r)r.cats.forEach(function(c){if(!cat||c.id===cat)cats.push(c)})});
+      /* round robin across categories so the first screen shows variety */
+      var out=[],i=0,more=true;while(more){more=false;cats.forEach(function(c){var it=c.items[i];if(it){more=true;out.push({a:it[0],n:it[1],c:c.name,s:c.slug})}});i++}return out}
+    function opt(k,v,lab,on){return '<button type="button" class="rdx-ob'+(on?' on':'')+'" data-'+k+'="'+v+'" aria-pressed="'+(on?'true':'false')+'">'+lab+'</button>'}
+    function render(){
+      var h='<p class="rdx-q">Which part of the house?</p><div class="rdx-opts">'+data.rooms.map(function(r){return opt('room',r.id,esc(r.name)+' <small>'+count(r)+'</small>',room===r.id)}).join('')+opt('room','all','Everything <small>'+data.rooms.reduce(function(t,r){return t+count(r)},0)+'</small>',room==='all')+'</div>';
+      if(room){h+='<p class="rdx-q">Budget per decoration?</p><div class="rdx-opts rdx-opts--b">'+BUD.map(function(b){return opt('bud',b[0],b[1],bud===b[0])}).join('')+'</div>'}
+      if(room&&bud){var r=rm();
+        h+='<div class="rdx-rh"><p class="rdx-rt" aria-live="polite">Finding the best rated picks…</p>'+(r?'<div class="rdx-cf"><button type="button" class="rdx-cb'+(cat?'':' on')+'" data-cat="">All</button>'+r.cats.map(function(c){return '<button type="button" class="rdx-cb'+(cat===c.id?' on':'')+'" data-cat="'+c.id+'">'+esc(c.name)+'</button>'}).join('')+'</div>':'')+'</div><ol class="rdx-res" role="list"></ol><div class="rdx-more"></div>';
+      }
+      box.innerHTML=h;
+      if(room&&bud)results();
+    }
+    function results(){
+      var items=pool(),b=BUD.filter(function(x){return x[0]===bud})[0];
+      liveGet(items.map(function(x){return x.a}),function(){
+        var keep=items.filter(function(x){var d=LIVE[x.a];if(!d||!d.livePrice||typeof d.amount!=='number')return bud==='any';return d.amount>=b[2]&&d.amount<b[3]});
+        var list=box.querySelector('.rdx-res'),rt=box.querySelector('.rdx-rt'),mo=box.querySelector('.rdx-more');if(!list)return;
+        var r=rm(),where=room==='all'?'the whole house':(r?r.name.toLowerCase():'');
+        rt.innerHTML=keep.length?'<b>'+keep.length+'</b> '+(keep.length===1?'pick':'picks')+' for '+esc(where)+(bud==='any'?'':', '+esc(b[1].toLowerCase()))+'. All rated above 4 stars on Amazon.':'Nothing in that budget here yet. Try a higher budget or another room.';
+        list.innerHTML=keep.slice(0,shown).map(function(x){var go='/go/'+x.a+'?src=hub';
+          return '<li class="rdx-rc"><a class="rdx-rc__ph" href="'+go+'" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><span class="lv-img" data-la="'+x.a+'" data-alt="'+esc(x.n)+'"></span></a>'
+            +'<p class="rdx-rc__k"><a href="/gift-guides/'+x.s+'">'+esc(x.c)+'</a></p><b data-t="'+esc(x.n)+'">'+esc(x.n)+'</b><span class="lv-pr" data-la="'+x.a+'"></span>'
+            +'<div class="rdx-rc__a"><a class="rdx-rc__buy" href="'+go+'" target="_blank" rel="sponsored nofollow noopener">'+GETIT+'</a><button type="button" class="rgc-save" data-heart data-lbl="1" data-p="/go/'+x.a+'" data-t="'+esc(x.n)+'" aria-pressed="false"></button></div></li>'}).join('');
+        mo.innerHTML=(keep.length>shown?'<button type="button" class="rdx-ob rdx-sm" data-more="1">Show '+Math.min(12,keep.length-shown)+' more</button>':'')+(r?'<a class="rdx-hub" href="/gift-guides/'+r.hub+'">See the full '+esc(r.name.toLowerCase())+' guide →</a>':'');
+        syncHearts();paintLive(list);stkSync();
+        var k=room+'|'+bud+'|'+cat;if(k!==doneKey){doneKey=k;ga('gift_wizard_done',{surface:'decor_hub',room:room,budget:bud,category:cat||'all',result_count:keep.length})}
+      });
+    }
+    box.addEventListener('click',function(e){
+      var t=e.target.closest('[data-room],[data-bud],[data-cat],[data-more]');if(!t)return;
+      if(t.hasAttribute('data-room')){room=t.getAttribute('data-room');cat='';shown=12;if(!started){started=true;ga('gift_wizard_start',{surface:'decor_hub',room:room})}}
+      else if(t.hasAttribute('data-bud'))bud=t.getAttribute('data-bud');
+      else if(t.hasAttribute('data-cat')){cat=t.getAttribute('data-cat');shown=12}
+      else if(t.hasAttribute('data-more')){shown+=12;results();return}
+      render();
+      var r=box.querySelector(bud&&room?'.rdx-rh':'.rdx-opts--b');if(r&&window.innerWidth<820)setTimeout(function(){var hb=hdr?Math.max(0,hdr.getBoundingClientRect().bottom):0;window.scrollTo({top:window.scrollY+r.getBoundingClientRect().top-hb-70,behavior:'smooth'})},60);
+    });
+    render();
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();ga('gift_finder_view',{surface:'decor_hub'})}},{threshold:.35});io.observe(box)}
+    stickyMatcher(box,{name:'Rally’s Decoration Finder',sub:'Ideas for every room in 2 taps',end:'#faq',res:'.rdx-res'});
+  }
   function mount(){
+    if(isDecor&&document.getElementById('rdx')){css();liveCss();initList();decorHub();return true}
     if(isDecor){
       var dl=document.querySelector('.gg2-list');if(!dl)return false;if(dl.getAttribute('data-rgc'))return true;
       css();liveCss();initList();enhanceCards();enhanceShops();paintLive(document.querySelector('.gg2-quick')||document.createElement('div'));return true;
