@@ -433,6 +433,14 @@ The 26 decoration guides under /gift-guides/ (wreaths, trees, lights, the room h
 - Widget (gifts/public/inject.js): `isDecor` mounts list, card upgrades (photo, live price, stars, Get it before Christmas, + Add to list), quick-pick prices and `enhanceShops` (thumbnail and live price on each `.gg2-shop` tile, "See price on Amazon" when there is none). GA page_type is `decor_guide`, guide_category the slug.
 - Live prices: the 166 decoration ASINs are in `gift_watch` (gifts/sql/watch-decor.sql), which the hourly refresh reads next to gift_items.
 
+## Decoration guide rebuild (Dec 14 2026)
+
+All 26 decoration guides were rebuilt: 12 to 15 picks on each single topic guide (299 products in all), new copy that
+is at least 90% unique across the 26 pages, budget tables, new FAQs matching the FAQ schema, and room hubs with one
+first choice and four tiles per category. Picks come from Creators API searches with Amazon's above 4 star filter and
+a good sales rank (the API gives no star numbers). Everything, and how to rerun or undo it, is in tools/decor/README.md.
+The widget now enhances every card list on a page, since the hubs have one list per section.
+
 ## Changing or testing it
 
 - **New curated gift:** add it to `gift_items` with tags and a row in `gift_fts` (see `seed.sql` in the gift hub folder on the owner's computer, not in this repo,
