@@ -2247,10 +2247,10 @@
  },
  "pa-elizabethtown-santa-express": {
   "status": "update",
-  "tickets": "On December 13 the daytime Santa Express had 2 spots left on December 14 at 4:00 pm and seats at 4:00 pm December 15 to 17 and on every December 21 to 23 train from 9:00 am; December 18 and 19 were on a waitlist. The 5:00 pm Christmas Light Train ($35) had seats on December 14, 28, 29 and 30 and January 2, and was sold out December 15 to 26 (checked December 13, 2026)",
+  "tickets": "Next open day is Wednesday, December 16 (4:00 pm Santa Express). Tuesday, December 15 was down to its last 4 spots at 4:00 pm, so it is shown as full here; the booking page has the last word. Seats also at 4:00 pm December 17 and on every December 21 to 23 train from 9:00 am; December 18 and 19 are on a waitlist. The 5:00 pm Christmas Light Train ($35) is sold out December 15 to 26 and has seats December 28, 29 and 30 and January 2 (checked December 14, 2026)",
   "note": "Read from the Santa Express (FareHarbor item 613692) and 5:00 Christmas Light Train (item 681778) listings on December 13, 2026.",
   "source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "tiers": [
    [
     "Adult (12+)",
@@ -2275,6 +2275,8 @@
    "2026-12-04",
    "2026-12-11",
    "2026-12-12",
+   "2026-12-14",
+   "2026-12-15",
    "2026-12-18",
    "2026-12-19",
    "2026-12-26"

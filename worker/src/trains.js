@@ -315,6 +315,9 @@ function trDayState(t, day) {
 // Dec 14 2026 (Matt, Williams): once a day's last train has left, by the ride's own clock, that day is not the next
 // train any more ("Next train Mon, Dec 14" at 9 pm in Williams, after the 7:30 had gone)
 function trLeft(t, d, day) { return d > day || (d === day && !trDayOver(t, d)); }
+// Dec 14 2026 (Matt, Elizabethtown): the next train a family can book skips days marked sold out, falling back to the
+// next run when every day left is sold out
+function trNextOpenDep(t, day) { const ds = trDeps(t).map(([d]) => d), so = t.sold_dates || []; return ds.find((d) => d >= day && !so.includes(d) && trLeft(t, d, day)) || ds.find((d) => d >= day && trLeft(t, d, day)); }
 function trNextRun(t, day) { if (t.exact && t.dates) return t.dates.find((d) => d >= day && trLeft(t, d, day)) || null; if (t.start && day < t.start) return t.start; if (t.end && day <= t.end) return day; return null; }
 // the weekend to show: today's if it is Saturday or Sunday, else the coming one
 function trWeekend(day) { const w = trWd(day); if (w === 6) return [day, trAddDays(day, 1)]; if (w === 0) return [day]; return [trAddDays(day, 6 - w), trAddDays(day, 7 - w)]; }
@@ -5124,7 +5127,7 @@ function trHistGo(t) {
 // Dec 7 2026: price, next train and the ticket button right under the title, on the first screen of a phone
 function trHeroGo(t, day, st) {
   if (!t.book) return "";
-  const fp = trFromPrice(t), next = trDeps(t).map(([d]) => d).find((d) => d >= day && trLeft(t, d, day)), cs = trCmpState(t, day)[2], sold = st && st.k === "sold";
+  const fp = trFromPrice(t), next = trNextOpenDep(t, day), cs = trCmpState(t, day)[2], sold = st && st.k === "sold";
   const bits = [fp ? `<b>From ${trMoney(fp)}</b>` : t.free ? "<b>Free</b>" : "", next ? `Next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : "", cs === "few" ? `<span class="rtt-hgo__few">Few seats left</span>` : cs === "sold" ? `<span class="rtt-hgo__few">Sold out</span>` : ""].filter(Boolean);
   return `<div class="rtt-hgo">${bits.length ? `<p class="rtt-hgo__k">${bits.join('<span aria-hidden="true"> · </span><span class="rtt-tr-sr">. </span>')}</p>` : ""}<a class="rtt-hgo__btn" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-tix-go>${sold ? "Check for returned seats" : "See live price &amp; availability"}<span aria-hidden="true">→</span><span class="rtt-tr-sr"> from ${trEsc(trClip(t.railroad || "the railroad", 40))} (opens in a new tab)</span></a></div>`;
 }
@@ -5563,7 +5566,7 @@ var TR_RTAP_CSS = `<style id="rtt-rtap-css">@media (hover:none) and (pointer:coa
 }</style>`;
 function trStickyBar(t, day, st) {
   if (!t.book) return "";
-  const fp = trFromPrice(t), next = trDeps(t).map(([d]) => d).find((d) => d >= day && trLeft(t, d, day));
+  const fp = trFromPrice(t), next = trNextOpenDep(t, day);
   const cs = trCmpState(t, day)[2], sold = st && st.k === "sold";
   const top = fp ? `From ${trMoney(fp)}` : t.free ? "Free" : trShortName(t);
   const sub = [next ? `Next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : "", cs === "few" ? "few seats left" : ""].filter(Boolean).join(", ");
@@ -5833,7 +5836,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   let title = titles.find((x) => x.length <= 65) || titles[titles.length - 1];
   // Dec 3 2026: lead with the town search pattern, then what a searcher needs today (next train, seats, price)
   const dTown = String(t.town || "").split(" to ")[0], dLead = t.licensed && dTown ? `The Polar Express in ${dTown}, ${t.st}` : dTown && nm.toLowerCase().includes(dTown.toLowerCase()) ? `${nm}, ${t.st}` : `${nm} in ${t.town}, ${t.st}`;
-  const dNext = trDeps(t).map(([d]) => d).find((d) => d >= day && trLeft(t, d, day)), dCs = trCmpState(t, day);
+  const dNext = trNextOpenDep(t, day), dCs = trCmpState(t, day);
   const dNow = dCs[2] === "ended" ? `Over for ${TR_YEAR}` : [dNext && t.exact && new Set(trDeps(t).map(([d]) => d)).size > 1 ? `next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(dNext)]} ${trMonDay(dNext).replace(/^(\w{3})\w+/, "$1")}` : "", dCs[2] === "sold" ? "sold out" : dCs[2] === "few" ? "few seats left" : ""].filter(Boolean).join(", ");
   const dPrice = trPrice(t) ? trPrice(t).replace(/^(\w)/, (m) => m.toLowerCase()) : "";
   const descs = off && t.status_note ? [`${dLead}: ${t.status_note} What it is like, and other Christmas trains near ${t.town}.`, `${dLead}: ${t.status_note} Other Christmas trains near ${dTown || t.town}.`, `${dLead}: ${t.status_note}`] : [

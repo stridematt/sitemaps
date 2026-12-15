@@ -70382,7 +70382,7 @@
    "price": "$25 for everyone 3 and up; 2 and under free on a parent's lap",
    "price_low": 25,
    "price_high": 25,
-   "tickets": "On December 13 the daytime Santa Express had 2 spots left on December 14 at 4:00 pm and seats at 4:00 pm December 15 to 17 and on every December 21 to 23 train from 9:00 am; December 18 and 19 were on a waitlist. The 5:00 pm Christmas Light Train ($35) had seats on December 14, 28, 29 and 30 and January 2, and was sold out December 15 to 26 (checked December 13, 2026)",
+   "tickets": "Next open day is Wednesday, December 16 (4:00 pm Santa Express). Tuesday, December 15 was down to its last 4 spots at 4:00 pm, so it is shown as full here; the booking page has the last word. Seats also at 4:00 pm December 17 and on every December 21 to 23 train from 9:00 am; December 18 and 19 are on a waitlist. The 5:00 pm Christmas Light Train ($35) is sold out December 15 to 26 and has seats December 28, 29 and 30 and January 2 (checked December 14, 2026)",
    "best_ages": "All ages; 2 and under ride free on a lap",
    "book": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
    "santa": true,
@@ -70536,6 +70536,8 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-12",
+    "2026-12-14",
+    "2026-12-15",
     "2026-12-18",
     "2026-12-19",
     "2026-12-26"
@@ -70578,11 +70580,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-   "sched_checked": "2026-12-13",
+   "sched_checked": "2026-12-14",
    "departures": 80,
    "status_note": "Read from the Santa Express (FareHarbor item 613692) and 5:00 Christmas Light Train (item 681778) listings on December 13, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "Stone Gables Estate's Santa Express is a 45 minute narrated ride on the Harrisburg, Lincoln & Lancaster Railroad, the estate's own line through its 285 acres in Elizabethtown. A replica of an 1868 steam locomotive pulls replica coaches over a new 400 foot wooden trestle while Christmas songs play, and St. Nick comes aboard with a gift for every child.",
     "sections": [
