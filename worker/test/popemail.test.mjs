@@ -158,7 +158,7 @@ const names = (evs) => evs.map((e) => e[0]);
   assert.ok(!ins({ ...ride, story: { cp_insight: true }, fh_open: 9 }), "off while seats are plentiful");
   const h = TR.trCheckPop({ ...ride, story: { cp_insight: true }, few_left: true }, day);
   assert.ok(h.includes("Seats on this train are going fast. Book your whole family in one reservation now, so you get your spots and can all sit together on the ride."));
-  assert.ok(h.indexOf("rtt-cp__ins\"") > h.indexOf("rtt-cp__tiles") && h.indexOf("rtt-cp__ins\"") < h.indexOf("rtt-cp__go"), "after the checks, before the button");
+  assert.ok(h.lastIndexOf("rtt-cp__ins\"") > h.indexOf("rtt-cp__tiles") && h.lastIndexOf("rtt-cp__ins\"") < h.indexOf("rtt-cp__go"), "after the checks, before the button");
   const w = h.slice(h.indexOf("data-cp-wait"), h.indexOf("data-cp-done"));
   assert.ok(w.indexOf("rtt-cp__ins") > -1 && w.indexOf("rtt-cp__ins") < w.indexOf("rtt-cp__steps"), "also shown during the checks, above the step list");
   ok("check pop insight: opt-in per ride, only when seats are short, after the checks"); }
