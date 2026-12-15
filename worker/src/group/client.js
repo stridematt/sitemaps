@@ -6,6 +6,10 @@ if (window.__rgi) return; window.__rgi = 1;
 var d = document, w = window, html = d.documentElement, L = null;
 try { L = w.localStorage; L.setItem("rgi-t", "1"); L.removeItem("rgi-t"); } catch (e) { L = null; }
 var API = "/rtt/group/", PATH = location.pathname.replace(/\/+$/, "") || "/";
+/* what kind of page this is: event, guide, train, exp (the experiences page) or gift (no group, see giftCard) */
+var KIND = (function () { var s = d.getElementById("rtt-grp0"), k = s && s.getAttribute("data-kind"); if (k) return k;
+  return /^\/gift-guides\//.test(PATH) ? "gift" : /^\/christmas-train-rides\//.test(PATH) ? "train" : PATH === "/experiences" ? "exp" : /^\/christmas-events\//.test(PATH) ? "event" : "guide"; })();
+var GROUPS = KIND !== "gift";
 function phone() { try { return w.matchMedia("(max-width:759px)").matches; } catch (e) { return false; } }
 function get(k, def) { try { var v = L && L.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function put(k, v) { try { L && L.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -24,19 +28,24 @@ function names(list) { return list.length < 2 ? (list[0] || "") : list.slice(0, 
 
 /* ---------- what the page says about itself ---------- */
 function pageTitle() {
-  var h = $("h1"), t = h ? h.textContent : (d.title || "");
-  return t.replace(/\s+/g, " ").replace(/\s*\b20\d\d\b\s*$/, "").trim().slice(0, 120);
+  if (KIND === "exp") return "a Christmas experience";
+  var ev = KIND === "train" ? ldEvent() : null;
+  var h = $("main h1") || $("article h1") || $("h1"), t = ev && ev.name ? ev.name : h ? h.textContent : (d.title || "");
+  return t.replace(/\s+/g, " ").replace(/\s*\(\s*20\d\d\s*\)\s*$/, "").replace(/\s+(?:for|in)\s+20\d\d\s*$/i, "").replace(/\s*\b20\d\d\b\s*$/, "").replace(/[:,\s]+$/, "").trim().slice(0, 120);
 }
-function pageEvent() {
-  var out = null;
-  if (!/^\/christmas-events\/[a-z0-9-]+$/.test(PATH)) return null;   /* a guide lists many events: no single date */
+function ldEvent() {
   try {
     var ss = d.querySelectorAll('script[type="application/ld+json"]');
-    for (var i = 0; i < ss.length && !out; i++) {
+    for (var i = 0; i < ss.length; i++) {
       var j = JSON.parse(ss[i].textContent), list = [].concat(j && j["@graph"] ? j["@graph"] : j);
-      for (var k = 0; k < list.length; k++) { var x = list[k]; if (x && /Event$/.test([].concat(x["@type"] || "").join(" ")) && x.startDate) { out = x; break; } }
+      for (var k = 0; k < list.length; k++) { var x = list[k]; if (x && /Event$/.test([].concat(x["@type"] || "").join(" ")) && x.startDate) return x; }
     }
   } catch (e) {}
+  return null;
+}
+function pageEvent() {
+  if (KIND !== "event" && KIND !== "train") return null;   /* a guide lists many events: no single date */
+  var out = ldEvent();
   if (!out) return null;
   var loc = out.location || {}, place = (Array.isArray(loc) ? loc[0] : loc) || {};
   return { start: String(out.startDate || ""), end: String(out.endDate || ""), place: place.name || "", addr: place.address && (place.address.streetAddress ? [place.address.streetAddress, place.address.addressLocality, place.address.addressRegion].filter(Boolean).join(", ") : typeof place.address === "string" ? place.address : "") || "" };
@@ -125,15 +134,35 @@ var CSS = ".rgi{position:fixed;inset:0;z-index:2147483200;display:flex;align-ite
  + "@keyframes rgi-fall{to{transform:translateY(420px) rotate(320deg);opacity:0}}"
  + ".rgi-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147483100;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:12px 14px 12px 16px;border-radius:16px;background:#0b1530;color:#fff;border:1px solid #f2c14e;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);font:700 15px/1.3 Nunito,system-ui,sans-serif;animation:rgi-up .35s ease}"
  + ".rgi-toast a{color:#f2c14e;font-weight:800;white-space:nowrap}.rgi-toast button{width:36px;height:36px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}"
- + "html.rgi-open{overflow:hidden}"
+ + "html.rgi-open,html.rgh-open{overflow:hidden}"
+ + ".rgh-q{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:2px 0 0;padding:0 2px;border:0;background:none;color:#8b1a2b;font:800 14px/1.2 Nunito,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}"
+ + ".rgh-q i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#8b1a2b;color:#fff;font:900 13px/1 Nunito,system-ui,sans-serif;font-style:normal;text-decoration:none}"
+ + ".rgh-q:focus-visible{outline:3px solid #c8102e;outline-offset:2px;border-radius:6px}"
+ + ".rgh{position:fixed;inset:0;z-index:2147483400;display:flex;align-items:center;justify-content:center;font-family:Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}"
+ + ".rgh__bg{position:absolute;inset:0;background:rgba(11,21,48,.6);animation:rgi-fade .2s ease}"
+ + ".rgh__c{position:relative;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;background:#fffaf1;color:#24301f;border-radius:24px;border:2px solid #f2c14e;box-shadow:0 30px 70px -20px rgba(11,21,48,.6);padding:22px 20px 18px;animation:rgi-up .3s cubic-bezier(.2,.9,.25,1.1);transition:transform .2s ease}"
+ + "@media (max-width:759px){.rgh{align-items:flex-end}.rgh__c{width:100%;max-height:90dvh;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}.rgh__c:before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#e3d6bd;margin:0 auto 12px}}"
+ + ".rgh__x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#5b4636;font-size:26px;line-height:44px;cursor:pointer}"
+ + ".rgh button:focus-visible{outline:3px solid #c8102e;outline-offset:2px}"
+ + ".rgh__demo{display:flex;align-items:center;gap:12px;margin:12px 0 16px;padding:12px;border-radius:16px;background:#fff;border:1px dashed #d9c7a3}"
+ + ".rgh__demo .rgi__gt{font-size:14.5px}.rgh__demo .gift{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:12px;background:#c8102e;color:#fff}.rgh__demo .gift svg{width:24px;height:24px}"
+ + ".rgh__ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:rgh}"
+ + ".rgh__ol li{position:relative;margin:0 0 12px;padding:0 0 0 46px;min-height:34px;counter-increment:rgh}"
+ + ".rgh__ol li:before{content:counter(rgh);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#0b1530;color:#f2c14e;font:900 17px/34px Nunito,system-ui,sans-serif;text-align:center}"
+ + ".rgh__ol li:not(:last-child):after{content:'';position:absolute;left:16px;top:38px;bottom:-10px;width:2px;background:#efe3cc}"
+ + ".rgh__ol b{display:block;font:800 16.5px/1.25 Nunito,system-ui,sans-serif;color:#0b1530}.rgh__ol span{display:block;margin-top:2px;font:600 14.5px/1.4 Nunito,system-ui,sans-serif;color:#5b4636}"
+ + ".rgh__pv{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:#f6ecd8;font:700 13.5px/1.4 Nunito,system-ui,sans-serif;color:#4a3d2c}.rgh__pv svg{flex:none;width:18px;height:18px;margin-top:1px}"
  + "@media (prefers-reduced-motion:reduce){.rgi__c,.rgi__bg,.rgi__chips li.new,.rgi__live i,.rgi-toast,.rgi__fx{animation:none!important}.rgi__fx{display:none}}";
 var COLORS = ["#c8102e", "#0b1530", "#2b7a4b", "#8a5a00", "#6a3fa0", "#0a66c2", "#b3261e", "#1f5a3a"];
 function color(n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0; return COLORS[h % COLORS.length]; }
 var ICON = {
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-  msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>'
+  msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>'
 };
+var HOWBTN = '<button type="button" class="rgh-q" data-a="how"><i aria-hidden="true">?</i>How this works</button>';
 function addCss() { if ($("#rgi-css")) return; var s = d.createElement("style"); s.id = "rgi-css"; s.textContent = CSS; d.head.appendChild(s); }
 
 var S = { g: "", from: "", title: "", ev: null, people: [], mine: null, open: false, poll: 0, pollEnd: 0, view: "join", last: null, joinedNow: false };
@@ -159,33 +188,45 @@ function chips(fresh) {
 }
 function link(g, myName) {
   var who = cleanName(myName) || S.mine || S.from || "";
-  return location.origin + PATH + "?utm_source=native&utm_medium=share&utm_campaign=invite_group&utm_content=" + (S.ev ? "event" : "guide") + "#inv=" + encodeURIComponent(who) + "&g=" + g;
+  return location.origin + PATH + "?utm_source=native&utm_medium=share&utm_campaign=invite_group&utm_content=" + KIND + "#inv=" + encodeURIComponent(who) + "&g=" + g;
 }
 function shareText() {
   var o = others(), t = S.title || "this";
   var w2 = when(S.ev);
-  return (o.length ? names(o.slice(0, 3)) + (o.length > 3 ? " and " + (o.length - 3) + " more" : "") + " and I are going to " : "I'm going to ") + t + (w2 ? " (" + w2 + ")" : "") + ". Want to come with us? Tap I'm in here:";
+  var who = o.length ? names(o.slice(0, 3)) + (o.length > 3 ? " and " + (o.length - 3) + " more" : "") + " and I" : "I";
+  if (KIND === "exp") return who + " want to book a Christmas experience together. Want to come? Tap I'm in here and help us pick:";
+  var verb = o.length ? (KIND === "train" ? " are riding " : " are going to ") : (KIND === "train" ? "'m riding " : "'m going to ");
+  return who + verb + the(t) + (w2 ? " (" + w2 + ")" : "") + ". Want to come with us? Tap I'm in here:";
+}
+function the(t) { return KIND === "train" && !/^the\b/i.test(t) ? "the " + t : t; }
+function heading() {
+  var f = S.from ? esc(S.from) : "";
+  if (KIND === "exp") return f ? f + " wants to book a Christmas experience with you" : "Book a Christmas experience together";
+  if (KIND === "train") return f ? f + " invited you to ride " + esc(the(S.title || "a Christmas train")) : "Ride " + esc(the(S.title || "a Christmas train")) + " together";
+  return (f ? f + " invited you to " : "Join us at ") + esc(S.title || "this Christmas event");
 }
 function render(fresh) {
   var c = $(".rgi__c"); if (!c) return;
+  if (!GROUPS) return renderGift(c);
   var joined = !!S.mine || S.view === "joined";
   var w2 = when(S.ev), meta = [w2, S.ev && S.ev.place].filter(Boolean).join(" \u00b7 ");
   var h = '<button type="button" class="rgi__x" aria-label="Close">\u00d7</button>';
   if (!joined) {
     h += '<p class="rgi__eb">You\u2019re invited</p>'
-      + '<h2 class="rgi__h" id="rgi-h">' + (S.from ? esc(S.from) + " invited you to " : "Join us at ") + esc(S.title || "this Christmas event") + "</h2>"
+      + '<h2 class="rgi__h" id="rgi-h">' + heading() + "</h2>"
+      + (KIND === "exp" ? '<p class="rgi__m">Say you are in, then pick one together from the list.</p>' : "")
       + (meta ? '<p class="rgi__m">' + esc(meta) + "</p>" : "")
       + '<div class="rgi__g">' + avatars() + '<div class="rgi__gt">' + groupLine() + '<br><span class="rgi__live"><i></i>Updates as people say yes</span></div></div>'
       + (S.people.length > 1 ? chips(fresh) : "")
       + '<form class="rgi__f" novalidate><label for="rgi-name">Your first name</label><input class="rgi__in" id="rgi-name" name="n" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Your first name" enterkeyhint="go"><button class="rgi__b" type="submit">I\u2019m in</button></form>'
       + '<p class="rgi__err" role="alert" hidden></p>'
-      + '<p class="rgi__note">Only first names are shown, to people who have this link.</p>'
-      + '<button type="button" class="rgi__sk" data-a="details">See the details first</button>';
+      + '<p class="rgi__note">Only first names are shown, to people who have this link. ' + HOWBTN + "</p>"
+      + '<button type="button" class="rgi__sk" data-a="details">' + (KIND === "exp" ? "See the experiences first" : "See the details first") + "</button>";
   } else {
     var nm = S.mine || "";
     h += '<p class="rgi__eb">' + (S.joinedNow ? "See you there" : "Your group") + "</p>"
       + '<h2 class="rgi__h" id="rgi-h">' + (S.joinedNow ? "You\u2019re in" + (nm ? ", " + esc(nm) : "") : esc(S.title || "Your Christmas plan")) + "</h2>"
-      + '<p class="rgi__m">' + (S.joinedNow ? esc(S.title) + (w2 ? " \u00b7 " + esc(w2) : "") : esc(meta || "")) + "</p>"
+      + '<p class="rgi__m">' + (S.joinedNow ? (KIND === "exp" ? "Now pick one together from the list." : esc(S.title) + (w2 ? " \u00b7 " + esc(w2) : "")) : esc(meta || "")) + "</p>"
       + '<div class="rgi__g">' + avatars() + '<div class="rgi__gt">' + groupLine() + '<br><span class="rgi__live"><i></i>Updates as people say yes</span></div></div>'
       + chips(fresh)
       + '<button type="button" class="rgi__b wide" data-a="invite">' + ICON.share + "<span>Invite someone else</span></button>"
@@ -194,7 +235,8 @@ function render(fresh) {
       + (S.ev ? '<button type="button" class="rgi__b gold" data-a="cal" aria-expanded="false" aria-controls="rgi-cal">' + ICON.cal + "<span>Add to calendar</span></button>" : "")
       + "</div>"
       + (S.ev ? '<div class="rgi__cal" id="rgi-cal" hidden><a class="rgi__b line" data-a="gcal" target="_blank" rel="noopener" href="' + esc(gcal()) + '">Google</a><button type="button" class="rgi__b line" data-a="ics">Apple, Outlook</button></div>' : "")
-      + '<button type="button" class="rgi__sk" data-a="details">See the details</button>';
+      + '<p class="rgi__note">' + HOWBTN + "</p>"
+      + '<button type="button" class="rgi__sk" data-a="details">' + (KIND === "exp" ? "Pick an experience" : "See the details") + "</button>";
   }
   h += '<p class="rgi__sr" aria-live="polite" id="rgi-live"></p><div class="rgi__fx" aria-hidden="true"></div>';
   c.innerHTML = h;
@@ -203,10 +245,34 @@ function render(fresh) {
   var f = $(".rgi__f", c); if (f) f.onsubmit = function (e) { e.preventDefault(); join($("#rgi-name").value); };
   [].forEach.call(c.querySelectorAll("[data-a]"), function (b) { b.addEventListener("click", act); });
 }
+/* gift guides: no group, a card that says who sent it and makes the next step easy */
+function renderGift(c) {
+  var list = !!$("#rgs-bar");
+  c.innerHTML = '<button type="button" class="rgi__x" aria-label="Close">\u00d7</button>'
+    + '<p class="rgi__eb">Sent to you</p>'
+    + '<h2 class="rgi__h" id="rgi-h">' + (S.from ? esc(S.from) + " sent you a gift guide" : "A gift guide for you") + "</h2>"
+    + '<p class="rgi__m"><b>' + esc(S.title || "Christmas gifts for kids") + "</b></p>"
+    + '<div class="rgi__g"><span class="rgh__demo" style="margin:0;padding:0;border:0;background:none"><span class="gift">' + ICON.gift + '</span></span><div class="rgi__gt">Picked by parents for families with little ones, with prices and where to buy. Have a look, then send it on to anyone else shopping this year.</div></div>'
+    + '<button type="button" class="rgi__b wide" data-a="details">Open the gift guide</button>'
+    + '<div class="rgi__row"><button type="button" class="rgi__b line" data-a="gsend">' + ICON.share + "<span>Send to a friend</span></button>"
+    + (list ? '<button type="button" class="rgi__b gold" data-a="glist">' + ICON.gift + "<span>Start a gift list</span></button>" : "") + "</div>"
+    + '<p class="rgi__note">' + HOWBTN + "</p>";
+  c.setAttribute("aria-labelledby", "rgi-h");
+  $(".rgi__x", c).onclick = close;
+  [].forEach.call(c.querySelectorAll("[data-a]"), function (b) { b.addEventListener("click", act); });
+}
+function openSheet(name) {
+  var go = $(".rib__go");
+  if (go) { go.click(); if (name) setTimeout(function () { var inp = $(".ris input"); if (inp) { inp.value = name; inp.dispatchEvent(new Event("input", { bubbles: true })); } }, 250); return true; }
+  return false;
+}
 function act(e) {
   var a = e.currentTarget.getAttribute("data-a");
+  if (a === "how") { help("card"); return; }
   if (a === "details") { ga("invite_details", { joined: S.mine ? 1 : 0 }); close(); }
   else if (a === "invite") reinvite();
+  else if (a === "gsend") { ga("invite_gift_send", {}); close(); if (!openSheet()) { var u = location.origin + PATH + "?utm_source=copy&utm_medium=share&utm_campaign=invite_gift"; (w.navigator.share && phone() ? w.navigator.share({ title: S.title, url: u }) : w.navigator.clipboard.writeText(u).then(function () { toast("Link copied. Paste it to a friend."); })).catch(function () {}); } }
+  else if (a === "glist") { ga("invite_gift_list", {}); close(); var gb = $("#rgs-bar"); gb && setTimeout(function () { (gb.matches("button,a") ? gb : ($("button,a", gb) || gb)).click(); }, 150); }
   else if (a === "tell") tell();
   else if (a === "cal") { var p = $("#rgi-cal"), b = e.currentTarget, o = p.hidden; p.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o) { var f = $("a,button", p); f && f.focus(); } }
   else if (a === "gcal") ga("invite_calendar", { type: "google" });
@@ -239,17 +305,12 @@ function reinvite() {
     w.navigator.share({ title: S.title, text: text, url: url }).catch(function () {});
     return;
   }
-  var go = $(".rib__go");
-  if (go) {
-    close(); go.click();
-    setTimeout(function () { var inp = $(".ris input"); if (inp && S.mine) { inp.value = S.mine; inp.dispatchEvent(new Event("input", { bubbles: true })); } }, 250);
-    return;
-  }
+  if ($(".rib__go")) { close(); openSheet(S.mine); return; }
   var full = text + " " + url;
   (w.navigator.clipboard ? w.navigator.clipboard.writeText(full) : Promise.reject()).then(function () { toast("Link copied. Paste it to a friend."); }, function () { w.prompt("Copy this and send it to a friend", full); });
 }
 function tell() {
-  var t = "I\u2019m in. Let\u2019s go to " + S.title + " together." + (others().length > 1 ? " " + names(others().filter(function (n) { return n !== S.from; })) + " " + (others().length > 2 ? "are" : "is") + " coming too." : "");
+  var t = (KIND === "exp" ? "I\u2019m in. Let\u2019s pick a Christmas experience together." : "I\u2019m in. Let\u2019s " + (KIND === "train" ? "ride " + the(S.title) : "go to " + S.title) + " together.") + (others().length > 1 ? " " + names(others().filter(function (n) { return n !== S.from; })) + " " + (others().length > 2 ? "are" : "is") + " coming too." : "");
   ga("invite_tell", {});
   var url = link(S.g);
   if (w.navigator.share && phone()) { w.navigator.share({ text: t, url: url }).catch(function () {}); return; }
@@ -315,9 +376,8 @@ function open() {
     if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
   render();
-  setTimeout(function () { var t = $("#rgi-name") || $(".rgi__b") || $(".rgi__x"); if (t && !phone()) t.focus(); else { var c = $(".rgi__c"); c.setAttribute("tabindex", "-1"); c.focus({ preventScroll: true }); } }, 60);
-  startPoll();
-  d.addEventListener("visibilitychange", refresh);
+  setTimeout(function () { var t = $("#rgi-name") || $(".rgi__b") || $(".rgi__x"); if (t && !phone()) t.focus(); else { var c = $(".rgi__c"); if (c) { c.setAttribute("tabindex", "-1"); c.focus({ preventScroll: true }); } } }, 60);
+  if (GROUPS) { startPoll(); d.addEventListener("visibilitychange", refresh); }
 }
 function close() {
   var b = $(".rgi"); if (!b) return;
@@ -332,6 +392,75 @@ function toast(msg, href, cta) {
   setTimeout(function () { t && t.parentNode && t.remove(); }, 9000);
 }
 
+/* ---------- "How this works" (Dec 15 2026, Matt: "i want users to understand how this feature works ... mobile friendly,
+   most importantly"): a button in the share sheet and on the card opens a short sheet, three steps and a privacy line ---------- */
+function helpHtml() {
+  var tap = /^(gift|train|exp)$/.test(KIND) ? "Send" : "Invite";
+  var send = "Tap " + tap + ", pick a friend and send it any way you like: a text, WhatsApp, email. Your first name goes with it, so they know it is from you.";
+  var steps, demo, title, pv;
+  if (!GROUPS) {
+    title = "Pick gifts together";
+    demo = '<span class="gift">' + ICON.gift + '</span><div class="rgi__gt"><b>Matt</b> sent you a gift guide<br><span class="rgi__live" style="color:#8b1a2b">What your friend sees</span></div>';
+    steps = [["Send the guide", send], ["They see it is from you", "The guide opens with a note that you sent it, ready to browse."], ["Shop together", "They can start a gift list for the kids, or send the guide on to anyone else shopping this year."]];
+    pv = "No sign up and no email. Only your first name goes with the link.";
+  } else {
+    title = KIND === "train" ? "Ride together" : KIND === "exp" ? "Book it together" : "Plan it together";
+    var ppl = ["Matt", "Jess", "Priya"], av = "";
+    for (var i = 0; i < ppl.length; i++) av += '<span style="background:' + color(ppl[i]) + '">' + ppl[i].charAt(0) + "</span>";
+    demo = '<div class="rgi__av" aria-hidden="true">' + av + '</div><div class="rgi__gt"><b>Matt, Jess and Priya</b> are in.<br><span class="rgi__live"><i></i>Updates as people say yes</span></div>';
+    steps = [["Send the link", send], ["They tap I\u2019m in", "Everyone who says yes shows up on the page, so the whole group can see who is coming. The list updates live."],
+      ["Pass it on", "Anyone in the group can invite someone else with one tap, and you get a note in the bell when a friend joins." + (KIND === "event" || KIND === "train" ? " Add the date to your calendar from the same card." : "")]];
+    pv = "Only first names are shown, and only to people who have the link. No sign up, no email, nothing to download.";
+  }
+  return '<button type="button" class="rgh__x" aria-label="Close">\u00d7</button>'
+    + '<p class="rgi__eb">How it works</p><h2 class="rgi__h" id="rgh-h">' + title + "</h2>"
+    + '<div class="rgh__demo" role="img" aria-label="Example: what your friend sees">' + demo + "</div>"
+    + '<ol class="rgh__ol">' + steps.map(function (s) { return "<li><b>" + s[0] + "</b><span>" + s[1] + "</span></li>"; }).join("") + "</ol>"
+    + '<p class="rgh__pv">' + ICON.lock + "<span>" + pv + "</span></p>"
+    + '<button type="button" class="rgi__b wide" data-h="ok">Got it</button>';
+}
+var helpFrom = null;
+function help(from) {
+  addCss(); if ($(".rgh")) return;
+  helpFrom = d.activeElement;
+  var box = d.createElement("div"); box.className = "rgh";
+  box.innerHTML = '<div class="rgh__bg"></div><div class="rgh__c" role="dialog" aria-modal="true" aria-labelledby="rgh-h" tabindex="-1">' + helpHtml() + "</div>";
+  d.body.appendChild(box); html.classList.add("rgh-open");
+  ga("invite_help_open", { from: from || "sheet", kind: KIND });
+  var c = $(".rgh__c", box), shut = function () { helpClose(); };
+  $(".rgh__bg", box).onclick = shut; $(".rgh__x", box).onclick = shut; $('[data-h="ok"]', box).onclick = shut;
+  /* keep the share sheet underneath from reacting to taps and keys meant for this one */
+  ["click", "pointerdown", "mousedown", "touchstart", "touchend"].forEach(function (ev) { box.addEventListener(ev, function (e) { e.stopPropagation(); }, false); });
+  box.addEventListener("keydown", function (e) {
+    e.stopPropagation();
+    if (e.key === "Escape") { e.preventDefault(); shut(); return; }
+    if (e.key !== "Tab") return;
+    var f = [].filter.call(box.querySelectorAll("button"), function (x) { return x.offsetParent !== null; }); if (!f.length) return;
+    if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  /* swipe down to close on phones */
+  var y0 = null, dy = 0;
+  c.addEventListener("touchstart", function (e) { y0 = c.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+  c.addEventListener("touchmove", function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); c.style.transform = dy ? "translateY(" + dy + "px)" : ""; }, { passive: true });
+  c.addEventListener("touchend", function () { if (y0 === null) return; if (dy > 90) shut(); else c.style.transform = ""; y0 = null; });
+  setTimeout(function () { if (phone()) c.focus({ preventScroll: true }); else { var ok = $('[data-h="ok"]', box); ok && ok.focus(); } }, 60);
+}
+function helpClose() {
+  var b = $(".rgh"); if (!b) return;
+  b.remove(); html.classList.remove("rgh-open");
+  try { if (helpFrom && helpFrom.focus && d.contains(helpFrom)) helpFrom.focus(); } catch (e) {}
+}
+/* the share sheet from the bar: add "How this works" under its heading whenever it is built */
+function sheetHelp() {
+  var p = $(".ris .ris__p") || $(".ris .ris__h"); if (!p || $(".ris .rgh-q")) return;
+  addCss();
+  var b = d.createElement("button"); b.type = "button"; b.className = "rgh-q"; b.innerHTML = '<i aria-hidden="true">?</i>How this works';
+  b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); help("sheet"); });
+  p.parentNode.insertBefore(b, p.nextSibling);
+}
+function watchSheet() { sheetHelp(); try { new MutationObserver(sheetHelp).observe(d.body, { childList: true, subtree: true }); } catch (e) {} }
+w.rttInviteHelp = help;
+
 /* ---------- landing: #inv=Name&g=id, or #grp=id (from an alert) ---------- */
 function landing() {
   var h = location.hash.replace(/^#/, ""), q = {};
@@ -341,7 +470,8 @@ function landing() {
   S.from = cleanName(q.inv || ""); S.g = g; S.title = pageTitle(); S.ev = pageEvent();
   var mine = g && myGroups()[g];
   if (mine && mine.name) { S.mine = mine.name; S.view = "joined"; }
-  ga("invite_land", { has_group: g ? 1 : 0, view: q.grp ? "alert" : "link" });
+  ga("invite_land", { has_group: g ? 1 : 0, view: q.grp ? "alert" : "link", kind: KIND });
+  if (!GROUPS) { open(); return true; }
   api("g", { path: PATH, g: g, from: S.from, title: S.title, dev: DEV }).then(function (r) {
     /* no group service (not set up yet, or down): give the page back its old "Matt invited you" card */
     if (!r || !r.ok) { html.classList.remove("rgi-land"); ga("invite_land_fallback", {}); return; }
@@ -372,7 +502,8 @@ function alerts() {
   });
 }
 
-wrapShare();
+if (GROUPS) wrapShare();
+watchSheet();
 if (!landing()) setTimeout(alerts, 400);
 w.addEventListener("hashchange", function () { if (!S.open) landing(); });
 })();`;

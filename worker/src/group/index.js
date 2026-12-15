@@ -31,17 +31,42 @@ export const GROUP_API = "/rtt/group/";
 export const GROUP_JS_PREFIX = "/rtt/group.";
 export const GROUP_JS_PATH = GROUP_JS_PREFIX + fnv(GROUP_JS) + ".js";
 
-/* ---------- the page side: a tiny loader in <head> on event pages and guides ---------- */
-// The pages the "Invite a friend" bar shares: event pages and city, region and state guides.
-const PAGE_RE = /^\/(?:christmas-events\/[a-z0-9-]+|[a-z]+(?:-[a-z]+)*-events\/(?:[a-z0-9-]+\/)?best-christmas-activities)$/;
+/* ---------- the page side: a tiny loader in <head> on every page the bar shares ---------- */
+// Pages with groups ("I'm in", who is coming): event pages, city, region and state guides, Christmas train ride pages
+// (Dec 15 2026) and the experiences page.
+const PAGE_RE = /^\/(?:christmas-events\/[a-z0-9-]+|[a-z]+(?:-[a-z]+)*-events\/(?:[a-z0-9-]+\/)?best-christmas-activities|christmas-train-rides\/[a-z0-9-]+\/[a-z0-9-]+|experiences)$/;
 export const isGroupPage = (p) => PAGE_RE.test(String(p || "").replace(/\/+$/, ""));
+// Gift guides get the script too, for the bar's words, "How this works" and their own landing card, but no group.
+const GIFT_RE = /^\/gift-guides\/[a-z0-9-]+$/;
+export function kindOf(p) {
+  const s = String(p || "").replace(/\/+$/, "");
+  if (GIFT_RE.test(s)) return "gift";
+  if (!isGroupPage(s)) return "";
+  if (/^\/christmas-train-rides\//.test(s)) return "train";
+  if (s === "/experiences") return "exp";
+  return /^\/christmas-events\//.test(s) ? "event" : "guide";
+}
+// Dec 15 2026 (Matt: "customize it for the gift guides so it says send this gift guide to a friend. and for experiences
+// send experience to friend and for train send train to friend"). The bar comes from Squarespace's footer; the loader
+// relabels it (and the sheet it opens, and the phone's in-page invite card) as soon as it appears, so there is no flash.
+export const KIND_WORDS = {
+  gift: { bar: "Send this gift guide to a friend", go: "Send", h: "Send this gift guide to a friend", p: "Know someone shopping for little ones this year? Send them this guide and pick gifts together." },
+  train: { bar: "Send this train to a friend", go: "Send", h: "Send this train to a friend", p: "Christmas trains sell out. Send this ride to someone you would love to bring along, and see who is in." },
+  exp: { bar: "Send this experience to a friend", go: "Send", h: "Send this experience to a friend", p: "Send this to someone you would love to book a Christmas outing with, and see who is in." },
+};
+const RELABEL = `var fix=function(){var r=d.querySelector(".rib"),t,g,s,h,pp,v;if(r){t=r.querySelector(".rib__t");if(t&&t.textContent!==K.bar){t.textContent=K.bar;r.setAttribute("aria-label",K.bar)}g=r.querySelector(".rib__go");if(g&&g.getAttribute("aria-label")!==K.bar){g.setAttribute("aria-label",K.bar);s=g.querySelector("span");if(s)s.textContent=K.go}}h=d.querySelector(".ris__h");if(h&&h.textContent!==K.h){h.textContent=K.h;pp=h.parentNode&&h.parentNode.querySelector(".ris__p");if(pp)pp.textContent=K.p}v=d.querySelector(".rhub-inv");if(v&&v.getAttribute("aria-label")!==K.bar){v.setAttribute("aria-label",K.bar);t=v.querySelector(".t");if(t)t.textContent=K.bar;s=v.querySelector("button span");if(s)s.textContent=K.go}};var st=function(){fix();try{new MutationObserver(fix).observe(d.body,{childList:true,subtree:true,characterData:true})}catch(e){}};d.body?st():d.addEventListener("DOMContentLoaded",st);`;
 // A landing (#inv= in the address) loads the script at once and hides the old card from the first paint; any other visit
-// loads it after the page has finished, for the share sheet and for alerts.
-export const GROUP_LOADER = `<script id="rtt-grp0" data-rtt-inline>(function(){try{var d=document,w=window,h=location.hash||"";if(w.top!==w)return;var land=/(^|[#&])(inv|grp)=/.test(h);if(land){d.documentElement.classList.add("rgi-land");var c=d.createElement("style");c.textContent=".rgi-land .riw{display:none!important}";d.head.appendChild(c)}var go=function(){if(w.__rgi0)return;w.__rgi0=1;var s=d.createElement("script");s.src="${GROUP_JS_PATH}";s.async=!0;d.head.appendChild(s)};if(land)d.readyState!="loading"?go():d.addEventListener("DOMContentLoaded",go);else{var l=function(){setTimeout(go,1200)};d.readyState=="complete"?l():w.addEventListener("load",l)}}catch(e){}})();</script>`;
+// loads it after the page has finished, for the share sheet, "How this works" and alerts.
+export function groupLoader(kind) {
+  const k = KIND_WORDS[kind];
+  return `<script id="rtt-grp0" data-rtt-inline data-kind="${kind || "event"}">(function(){try{var d=document,w=window,h=location.hash||"";if(w.top!==w)return;${k ? "var K=" + JSON.stringify(k) + ";" + RELABEL : ""}var land=/(^|[#&])(inv|grp)=/.test(h);if(land){d.documentElement.classList.add("rgi-land");var c=d.createElement("style");c.textContent=".rgi-land .riw{display:none!important}";d.head.appendChild(c)}var go=function(){if(w.__rgi0)return;w.__rgi0=1;var s=d.createElement("script");s.src="${GROUP_JS_PATH}";s.async=!0;d.head.appendChild(s)};if(land)d.readyState!="loading"?go():d.addEventListener("DOMContentLoaded",go);else{var l=function(){setTimeout(go,1200)};d.readyState=="complete"?l():w.addEventListener("load",l)}}catch(e){}})();</script>`;
+}
+export const GROUP_LOADER = groupLoader("event");
 export function groupInject(html, path) {
-  if (!html || html.includes('id="rtt-grp0"') || !isGroupPage(path)) return html;
+  const kind = kindOf(path);
+  if (!html || !kind || html.includes('id="rtt-grp0"')) return html;
   const h = html.indexOf("</head>");
-  return h < 0 ? html : html.slice(0, h) + GROUP_LOADER + html.slice(h);
+  return h < 0 ? html : html.slice(0, h) + groupLoader(kind) + html.slice(h);
 }
 export function groupAsset(pathname, method) {
   return new Response(method === "HEAD" ? null : GROUP_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": pathname === GROUP_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });

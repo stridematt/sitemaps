@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { JSDOM, VirtualConsole } from "jsdom";
 const quiet = () => { const v = new VirtualConsole(); v.on("jsdomError", (e) => { if (!/Not implemented/.test(e.message)) console.error(e); }); return v; };
-import { GROUP_JS, GROUP_JS_PATH, GROUP_LOADER, groupInject, groupApi, groupAsset, cleanName, isGroupPage, view, GROUP_MAX, JOIN_MAX_HOUR } from "../src/group/index.js";
+import { GROUP_JS, GROUP_JS_PATH, GROUP_LOADER, groupInject, kindOf, groupLoader, groupApi, groupAsset, cleanName, isGroupPage, view, GROUP_MAX, JOIN_MAX_HOUR } from "../src/group/index.js";
 
 const SITE = "https://www.rallytakesthetrain.com";
 const EV = "/christmas-events/jungle-bells-at-the-san-diego-zoo-ca";
@@ -30,7 +30,13 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
 // pages
 {
   assert.ok(isGroupPage(EV) && isGroupPage(GUIDE) && isGroupPage("/texas-events/best-christmas-activities"), "event pages and guides");
-  for (const p of ["/", "/our-story", "/christmas-events-for-kids", "/christmas-events/jungle-bells/x", "/experiences", "/gift-guides/best-christmas-gifts-for-5-year-olds"]) assert.ok(!isGroupPage(p), "not " + p);
+  for (const p of ["/", "/our-story", "/christmas-events-for-kids", "/christmas-events/jungle-bells/x", "/gift-guides/best-christmas-gifts-for-5-year-olds", "/christmas-train-rides", "/christmas-train-rides/california"]) assert.ok(!isGroupPage(p), "not " + p);
+  assert.ok(isGroupPage("/experiences") && isGroupPage("/christmas-train-rides/california/holiday-lights-train-ride-los-angeles"), "experiences and train rides have groups");
+  assert.deepEqual(["/gift-guides/best-christmas-decorations", "/experiences", "/christmas-train-rides/california/holiday-lights-train-ride-los-angeles", EV, GUIDE, "/gift-guides", "/our-story"].map(kindOf), ["gift", "exp", "train", "event", "guide", "", ""]);
+  const gp = groupInject(`<html><head></head><body></body></html>`, "/gift-guides/best-christmas-decorations");
+  assert.ok(gp.includes('data-kind="gift"') && gp.includes("Send this gift guide to a friend"), "gift guides get the loader with their words");
+  assert.ok(groupLoader("train").includes("Send this train to a friend") && groupLoader("exp").includes("Send this experience to a friend"));
+  assert.ok(!GROUP_LOADER.includes("var K="), "event pages keep the bar as it is");
   const page = `<html><head><title>x</title></head><body>x</body></html>`;
   const a = groupInject(page, EV);
   assert.ok(a.includes('id="rtt-grp0"') && a.indexOf('id="rtt-grp0"') < a.indexOf("</head>"), "loader in head");
@@ -43,7 +49,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(groupAsset("/rtt/group.old.js", "GET").headers.get("cache-control"), "public, max-age=600", "an older name gets today's script briefly");
   new Function(GROUP_JS);
   assert.ok(!/[–—]|magical/i.test(GROUP_JS), "voice: no dashes, never magical");
-  assert.ok(GROUP_JS.length < 40000, "small: " + GROUP_JS.length);
+  assert.ok(GROUP_JS.length < 50000, "small: " + GROUP_JS.length);
   console.log("ok pages and script", GROUP_JS.length);
 }
 
@@ -211,5 +217,95 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.ok(claim && claim[1].g === g[1] && claim[1].name === "Kel" && claim[1].path === EV, "the sender's browser claims the group once");
   assert.equal(posts.filter(([u]) => u === "/rtt/group/claim").length, 1);
   console.log("ok share helper");
+}
+
+// the loader relabels the bar, the sheet and the in-page card on gift guides, trains and experiences, with no wait
+{
+  for (const [kind, bar] of [["gift", "Send this gift guide to a friend"], ["train", "Send this train to a friend"], ["exp", "Send this experience to a friend"]]) {
+    const loader = groupLoader(kind).replace(/^<script[^>]*>|<\/script>$/g, "");
+    const dom = new JSDOM(`<!doctype html><html><head></head><body><div class="rib" aria-label="Invite a friend"><span class="rib__t">Invite a friend to join you this Christmas</span><button class="rib__go"><span>Invite</span></button></div></body></html>`,
+      { url: SITE + "/x", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+    const W = dom.window; W.eval(loader);
+    const D = W.document;
+    assert.equal(D.querySelector(".rib__t").textContent, bar, kind + " bar");
+    assert.equal(D.querySelector(".rib__go span").textContent, "Send");
+    assert.equal(D.querySelector(".rib__go").getAttribute("aria-label"), bar);
+    D.body.insertAdjacentHTML("beforeend", `<div class="ris"><div><p class="ris__h">Invite a friend</p><p class="ris__p">Christmas is better together.</p></div></div>`);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(D.querySelector(".ris__h").textContent, bar, kind + " sheet heading");
+    assert.ok(!/Christmas is better together/.test(D.querySelector(".ris__p").textContent));
+    D.querySelector(".rib__t").textContent = "Invite a friend to join you this Christmas";
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(D.querySelector(".rib__t").textContent, bar, "puts it back if the bar's own script rewrites it");
+  }
+  console.log("ok kinds");
+}
+
+// "How this works": a button in the share sheet opens three steps; Escape closes it and leaves the sheet open
+{
+  const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Lights</h1><div class="ris"><div><p class="ris__h">Invite a friend</p><p class="ris__p">x</p></div></div></body></html>`,
+    { url: SITE + EV, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window, ga = [];
+  W.fetch = async () => ({ json: async () => ({ ok: 1, joins: [], now: "x" }) });
+  W.gtag = (...a) => ga.push(a[1]);
+  let sheetKeys = 0; W.document.addEventListener("keydown", () => sheetKeys++);
+  W.eval(GROUP_JS);
+  const q = W.document.querySelector(".ris .rgh-q");
+  assert.ok(q && /How this works/.test(q.textContent), "the sheet gets the button");
+  q.click();
+  const h = W.document.querySelector(".rgh__c");
+  assert.ok(h && h.getAttribute("role") === "dialog" && h.getAttribute("aria-modal") === "true");
+  assert.equal(h.querySelector("h2").textContent, "Plan it together");
+  assert.equal(h.querySelectorAll(".rgh__ol li").length, 3);
+  assert.match(h.textContent, /Tap Invite/); assert.match(h.textContent, /Only first names are shown/);
+  assert.ok(ga.includes("invite_help_open"));
+  assert.ok(!/[–—!]/.test(h.textContent), "voice");
+  h.dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.equal(W.document.querySelector(".rgh"), null, "Escape closes it");
+  assert.equal(sheetKeys, 0, "the key does not reach the share sheet");
+  assert.ok(W.document.querySelector(".ris"), "the share sheet is still open");
+  console.log("ok help");
+}
+
+// a train ride landing: "Matt invited you to ride the ..." with the dates; the reshare says riding
+{
+  const TR = "/christmas-train-rides/california/holiday-lights-train-ride-los-angeles";
+  const dom = new JSDOM(`<!doctype html><html><head><script id="rtt-grp0" data-kind="train"></script><script type="application/ld+json">${JSON.stringify({ "@type": "Event", name: "Holiday Lights Train Ride at Griffith Park", startDate: "2026-12-03T17:00:00-08:00", endDate: "2027-01-03" })}</script></head><body><h1>Notes from the end of the line</h1></body></html>`,
+    { url: SITE + TR + "#inv=Matt&g=traingroup1", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window;
+  W.fetch = async (u) => ({ json: async () => (u.startsWith("/rtt/group/g") ? { ok: 1, g: "traingroup1", from: "Matt", people: [{ n: "Matt", host: 1 }, { n: "Sarah", me: 1 }], mine: "Sarah" } : { ok: 1, joins: [] }) });
+  W.eval(GROUP_JS);
+  await new Promise((r) => setTimeout(r, 50));
+  const c = W.document.querySelector(".rgi__c");
+  assert.equal(c.querySelector(".rgi__h").textContent, "Holiday Lights Train Ride at Griffith Park");
+  let shared = null; W.navigator.share = async (o) => { shared = o; }; W.matchMedia = () => ({ matches: true });
+  c.querySelector('[data-a="invite"]').click();
+  await new Promise((r) => setTimeout(r, 10));
+  assert.match(shared.text, /^Matt and I are riding the Holiday Lights Train Ride at Griffith Park \(Dec 3 to Jan 3\)\./);
+  assert.match(shared.url, /utm_content=train#inv=Sarah&g=traingroup1$/);
+  W.document.querySelector(".rgi").dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  console.log("ok train");
+}
+
+// a gift guide landing: no group, "Matt sent you a gift guide", open it, send it on, start a gift list
+{
+  const GG = "/gift-guides/best-christmas-decorations";
+  const dom = new JSDOM(`<!doctype html><html class="rgi-land"><head><script id="rtt-grp0" data-kind="gift"></script></head><body><h1>The Best Christmas Decorations for 2026</h1><button id="rgs-bar">Start a gift list</button><div class="rib"><button class="rib__go">Send</button></div></body></html>`,
+    { url: SITE + GG + "#inv=Matt", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window, urls = [];
+  W.fetch = async (u) => { urls.push(u); return { json: async () => ({ ok: 1, joins: [] }) }; };
+  W.eval(GROUP_JS);
+  await new Promise((r) => setTimeout(r, 20));
+  const c = W.document.querySelector(".rgi__c");
+  assert.equal(c.querySelector(".rgi__h").textContent, "Matt sent you a gift guide");
+  assert.equal(c.querySelector(".rgi__m").textContent, "The Best Christmas Decorations");
+  assert.ok(!urls.some((u) => /\/rtt\/group\/(g|claim|join)/.test(u)), "no group calls on gift guides");
+  assert.ok(c.querySelector('[data-a="gsend"]') && c.querySelector('[data-a="glist"]') && c.querySelector(".rgh-q"));
+  let listClicked = 0; W.document.getElementById("rgs-bar").addEventListener("click", () => listClicked++);
+  c.querySelector('[data-a="glist"]').click();
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(listClicked, 1, "Start a gift list opens the site's own gift list");
+  assert.equal(W.document.querySelector(".rgi"), null);
+  console.log("ok gift");
 }
 console.log("group tests passed");
