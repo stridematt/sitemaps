@@ -1035,9 +1035,9 @@
  "oh-lebanon": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking pages on December 9, 2026: December 10 to 21 trains, and December 22 and 23 trains, which cost $10 more.",
-  "tickets": "Only December 16, 17, 21, 22 and 23 still show seats on the FareHarbor calendar; December 14, 15 and 18 to 20 are sold out (checked December 13, 2026)",
+  "tickets": "Seats left on December 15 (6 pm), 16 (6 and 8 pm), 17 (8 pm), 21 (noon and 2 pm), 22 (noon, 2, 4 and 8 pm) and 23 (3 pm); December 18 to 20 are sold out (checked December 14, 2026)",
   "price": "Coach Class $45 adults, $40 children 2 to 17 and seniors; Deluxe Class $55 adults, $50 children and seniors (December 22 and 23: $10 more in each class); infants under 2 without a seat $10",
   "price_low": 40,
   "price_high": 65,
@@ -1910,7 +1910,7 @@
  "ny-utica": {
   "status": "update",
   "season": "December 4 to 21, 2026; opening shows in Union Station at 4:30 and 7:00 pm, and 1:30 pm on select weekends, with the train leaving half an hour later",
-  "tickets": "Nearly sold out: seats on 4 of the 5 remaining days; December 18 was full and some single departures were full on December 17 and December 19 (checked December 14, 2026)",
+  "tickets": "Last day Monday, December 21: Coach is sold out on both shows and First Class still has seats at 4:30 and 7:00 pm (32 left at 4:30); December 18 was full (checked December 14, 2026)",
   "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
   "checked": "2026-12-14",

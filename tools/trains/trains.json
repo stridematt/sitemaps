@@ -41136,7 +41136,7 @@
    "price_low": 39,
    "price_high": 72,
    "free": false,
-   "tickets": "Nearly sold out: seats on 4 of the 5 remaining days; December 18 was full and some single departures were full on December 17 and December 19 (checked December 14, 2026)",
+   "tickets": "Last day Monday, December 21: Coach is sold out on both shows and First Class still has seats at 4:30 and 7:00 pm (32 left at 4:30); December 18 was full (checked December 14, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 9",
@@ -47604,7 +47604,7 @@
    "price_low": 40,
    "price_high": 65,
    "free": false,
-   "tickets": "Only December 16, 17, 21, 22 and 23 still show seats on the FareHarbor calendar; December 14, 15 and 18 to 20 are sold out (checked December 13, 2026)",
+   "tickets": "Seats left on December 15 (6 pm), 16 (6 and 8 pm), 17 (8 pm), 21 (noon and 2 pm), 22 (noon, 2, 4 and 8 pm) and 23 (3 pm); December 18 to 20 are sold out (checked December 14, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages",
@@ -47759,11 +47759,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
-   "sched_checked": "2026-12-13",
+   "sched_checked": "2026-12-14",
    "departures": 40,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking pages on December 9, 2026: December 10 to 21 trains, and December 22 and 23 trains, which cost $10 more.",
    "status_source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "The Lebanon Mason Monroe Railroad's North Pole Express is a 75-minute ride from the station at 16 East South Street in historic downtown Lebanon, in Warren County. Santa and his elves spend time with passengers in cars decorated with holiday lights, and every child gets a souvenir bell and a holiday cookie. It runs through December 23, 2026.",
     "sections": [
@@ -47965,7 +47965,26 @@
     "Lebanon",
     1,
     0
-   ]
+   ],
+   "sold_times": {
+    "2026-12-15": [
+     "20:00"
+    ],
+    "2026-12-17": [
+     "18:00"
+    ],
+    "2026-12-21": [
+     "16:00",
+     "18:00"
+    ],
+    "2026-12-22": [
+     "18:00"
+    ],
+    "2026-12-23": [
+     "17:00",
+     "19:00"
+    ]
+   }
   },
   {
    "about": [
