@@ -52,7 +52,7 @@ export const SQ_CSS = `<style id="rtt-sq-cc">`
   + `${T} .button-group{flex:none!important;flex-wrap:nowrap!important;gap:8px!important;margin:0!important;width:auto!important}`
   + `${T} .button-group button{flex:none!important;min-width:0!important;min-height:38px!important;padding:0 16px!important;font-size:14px!important;line-height:1!important;white-space:nowrap!important}`
   + `@media (max-width:599px){${T}{gap:8px!important;padding:6px 8px 6px 12px!important}${T} button.manage{display:none!important}${T} .button-group{gap:6px!important}${T} .button-group button{padding:0 12px!important;font-size:13px!important}${T} .disclaimer-text,${T} .disclaimer-text p{font-size:13px!important}}`
-  + `@media (max-width:359px){${T}{gap:6px!important;padding:6px 6px 6px 10px!important}${T} .button-group{gap:4px!important}${T} .button-group button{padding:0 8px!important;font-size:12px!important}${T} .disclaimer-text,${T} .disclaimer-text p{font-size:12px!important}}`
+  + `@media (max-width:374px){${T}{gap:6px!important;padding:6px 6px 6px 10px!important}${T} .button-group{gap:4px!important}${T} .button-group button{padding:0 8px!important;font-size:12px!important}${T} .disclaimer-text,${T} .disclaimer-text p{font-size:12px!important}}`
   + `@media (min-width:1100px){${Q} .rtt-sq-l{display:inline}${Q} .rtt-sq-s{display:none}}`
   + `</style>`;
 
