@@ -57,6 +57,13 @@ on it (the links stay `rel="sponsored"`). On phones the two buttons sit side by 
 "Plan your holidays" tile row is gone. The search answer cache key is `v3`: answers saved before the hotel card had no
 `geo`, so "san diego" showed no hotels while "san dieg" did; bump the key whenever the answer's fields change.
 
+**More results hint (Dec 14 2026).** Matt: "if they are looking or dont click/tap after 2 seconds i want to hint to keep
+scrolling so they can see all of the results, mobile first". Two seconds after a list of results, if the reader has
+not scrolled, tapped or pressed a key and results lie below what they can see (on a phone, above the keyboard too), a
+navy button says "8 more results below" with a bobbing arrow and the bottom of the list fades. Any scroll, tap, key or
+new search puts it away; a tap on it closes the keyboard and scrolls the list down by three quarters of its height.
+No motion with reduced motion. GA4: `site_search_more_click` (`n`). (`moreArm`, `moreShow`, `moreHide`.)
+
 **Phones, round two (Dec 14 2026).** Matt: "make the mobile experience better". With the decorations banner the three
 cards took about 260 px before any result: on an iPhone SE the first event started below the screen. The cards now sit
 in one box (`.s-prw`). On a computer nothing changes (gift, hotel, decorations, stacked). On a phone gift and
