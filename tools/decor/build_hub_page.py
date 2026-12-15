@@ -101,7 +101,7 @@ def build():
     # rooms
     cards = []
     for rid, name, hub, cats, blurb, img in ROOMS:
-        n = hubspec(hub)['count']
+        n = sum(len(guides[c]['items']) for c in cats)
         links = ''.join(f'<a href="/gift-guides/{CAT[c][0]}">{E(CAT[c][1])}</a>' for c in cats)
         cards.append(f'''<li class="rdx-room"><a class="rdx-room__img" href="/gift-guides/{hub}" tabindex="-1" aria-hidden="true"><img src="{IMG(IMGS[img])}" alt="" width="200" height="200" loading="lazy" decoding="async"></a>
 <div class="rdx-room__b"><h3><a href="/gift-guides/{hub}">{E(name)}</a></h3><p>{E(blurb)}</p><p class="rdx-room__c">{links}</p>
