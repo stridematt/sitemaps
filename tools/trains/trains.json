@@ -17957,7 +17957,7 @@
    "price_low": 19.0,
    "price_high": 39.0,
    "free": false,
-   "tickets": "On sale: Friday, December 18 at 5:00, 6:30 and 8:00 pm and Saturday, December 19 at 8:00 pm had open seats, with coach and deluxe seating on sale (checked December 15, 2026)",
+   "tickets": "On sale: on December 15, 2026 the booking calendar had trains on Friday, December 18 at 5:00, 6:30 and 8:00 pm and Saturday, December 19 at 5:00 and 8:00 pm; the other Saturday trains were gone",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -17974,7 +17974,7 @@
    "museum": "/museums/sam-shortline-excursion-train-cordele-georgia",
    "lat": 31.95609,
    "lng": -83.77008,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-cordele-v2-1-640.jpg",
    "museum_address": {
     "name": "SAM Shortline Excursion Train",
     "streetAddress": "105 9th Ave E",
@@ -18123,9 +18123,100 @@
      "https://www.samshortline.com/seating",
      "https://www.samshortline.com/history-of-our-railroad-cars"
     ],
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "tip": "Collect tickets at will call as soon as you reach the depot. They are not emailed, and on a night with four trains the window is busiest in the half hour before each departure.",
-    "lightframe": true
+    "lightframe": true,
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Seat types and prices on the SAM Shortline's FareHarbor booking page, checked December 15, 2026. Prices here are before tax and handling; with fees added, FareHarbor shows $33.06 for an adult coach seat, $21.66 for a child and $44.46 for Deluxe.",
+     "lap": "Children under 2 ride free on a lap; add them as a free lap rider when you book.",
+     "cards": [
+      {
+       "name": "Deluxe",
+       "short": "Deluxe",
+       "each": 39,
+       "each_label": "per person",
+       "badge": "Same price for every age",
+       "top": true,
+       "who": "Deluxe table seats, open to all ages on the Holiday Train, at one price for adults and children.",
+       "facts": [
+        "Table seating",
+        "One price for every age",
+        "Seats assigned when you book"
+       ]
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "adult": 29,
+       "child": 19,
+       "child_ages": "2 to 12",
+       "badge": "Lowest price",
+       "who": "Assigned coach seats, with the same Santa visit, gift, holiday music, hot chocolate and cookies.",
+       "facts": [
+        "Seats assigned when you book",
+        "The coach section is accessible; call the depot to arrange it",
+        "Under 2 free on a lap"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Holiday Train evening from start to finish, from the SAM Shortline's ride and ticket pages.",
+     "source": "https://www.samshortline.com/ticket-info",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Pick your train",
+       "p": "Tickets are non-refundable. A call to the depot before your date can move you to another train if seats allow, at $20 a ticket. No outside food, drinks or coolers, and no pets except ADA service animals."
+      },
+      {
+       "when": "When you arrive",
+       "h": "Collect tickets at will call",
+       "p": "Tickets are not emailed. Pick them up at will call inside the Cordele depot, 105 9th Avenue East, as soon as you arrive."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Boarding starts",
+       "p": "Boarding generally begins half an hour before departure. Seats are assigned, so find the car and seats on your tickets."
+      },
+      {
+       "when": "One hour on board",
+       "h": "Santa, music and cocoa",
+       "p": "Santa comes through the train with a gift for every passenger, while holiday music plays and riders have hot chocolate and cookies."
+      },
+      {
+       "when": "Back downtown",
+       "h": "You finish at the depot",
+       "p": "The train returns to the Cordele depot about an hour after it leaves, a few minutes from I-75."
+      }
+     ]
+    },
+    "share_pitch": "The SAM Shortline's one-hour Holiday Train from downtown Cordele: Santa gives every passenger a gift, with holiday music, hot chocolate and cookies.",
+    "media": {
+     "credit": "SAM Shortline",
+     "credit_url": "https://www.samshortline.com/",
+     "social": "ga-cordele-v2-social",
+     "photos": [
+      {
+       "file": "ga-cordele-v2-1",
+       "w": 612,
+       "h": 322,
+       "max": 640,
+       "alt": "Orange and yellow SAM Shortline locomotive pulling silver and blue passenger cars past pine trees",
+       "cap": "The SAM Shortline excursion train."
+      },
+      {
+       "file": "ga-cordele-v2-2",
+       "w": 622,
+       "h": 327,
+       "max": 640,
+       "alt": "The orange SAM Shortline locomotive and passenger cars passing a farm irrigation rig in a grassy field",
+       "cap": "The SAM Shortline in the fields of southwest Georgia."
+      }
+     ]
+    }
    },
    "notes": [
     [
@@ -39376,11 +39467,11 @@
    "length": "Just under 2 hours with the Ringoes layover",
    "minutes": 120,
    "included": "A golden ticket and sleigh bell for each child, Santa and Mrs. Claus on board, cookies and cocoa at Ringoes, model trains and a digital family photo with Santa",
-   "price": "2026 fares: Coach $36.99 adults, $33.99 ages 3 to 11; Premium Coach table for 2 $85.98, table for 4 $171.96; private caboose for up to 14 $599.99; Club Car $1,699.99; under 3 free on a lap",
-   "price_low": 33.99,
-   "price_high": 599.99,
+   "price": "Coach $45.99 ages 12 and up, $42.99 ages 3 to 11 on December 18; Premium Coach table for 2 $103.98, table for 4 $207.96 (sold out); caboose $649.99 to $675 (sold out); under 3 free on a lap",
+   "price_low": 42.99,
+   "price_high": 207.96,
    "free": false,
-   "tickets": "Nearly sold out online: on December 15, 2026 only Friday, December 18 had seats online, 6 spots on the 11:45 am train and 8 on the 2:00 pm train, coach seats only (the Premium Coach tables and the caboose were sold out); December 19 and 20 had none online",
+   "tickets": "Nearly sold out online: on December 15, 2026 only Friday, December 18 had seats online, coach only, on the 11:45 am and 2:00 pm trains (12 spots in all); Premium Coach tables and the caboose were sold out",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 3 free with an adult ticket",
@@ -39397,7 +39488,7 @@
    "museum": "/museums/black-river-and-western-railroad-flemington-new-jersey",
    "lat": 40.50864,
    "lng": -74.85987,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nj-flemington-v2-1-1280.jpg",
    "museum_address": {
     "name": "Black River & Western Railroad, Ringoes Station",
     "streetAddress": "101 John Ringo Rd",
@@ -39432,7 +39523,7 @@
    "sched_checked": "2026-12-08",
    "departures": 12,
    "status_note": null,
-   "status_source": null,
+   "status_source": "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/",
    "status_checked": "2026-12-15",
    "cp_addr": "80 Stangl Road, Flemington, NJ 08822",
    "cp_rec": {
@@ -39491,12 +39582,119 @@
     ],
     "teaser": "Flemington's two-hour Santa train with cocoa and cookies at Ringoes. Only December 18 still had seats.",
     "sources": [
-     "https://www.blackriverrailroad.com/train-rides/santa-express-train/",
-     "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
+     "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/?full-items=yes&flow=no",
+     "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/",
+     "https://www.blackriverrailroad.com/train-rides/santa-express-train/"
     ],
     "checked": "2026-12-02",
     "book": "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/",
-    "lightframe": true
+    "lightframe": true,
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Ticket types and prices on the railroad's FareHarbor booking page for Friday, December 18, 2026, checked December 15. On both trains still on sale that day, Premium Coach tables and the caboose were sold out, so only coach seats were left.",
+     "lap": "Children under 3 ride free on an adult's lap, without a seat.",
+     "cards": [
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "adult": 45.99,
+       "child": 42.99,
+       "child_ages": "3 to 11",
+       "badge": "Still on sale",
+       "top": true,
+       "who": "Assigned coach seats in Coach 297, 1009 or 605, picked when you book. Santa and Mrs. Claus visit every coach.",
+       "facts": [
+        "Seats flip to face forward or back",
+        "Adult fare is for ages 12 and up",
+        "Cookie and hot cocoa at Ringoes Station"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Express trip from start to finish, from the railroad's own Santa Express page.",
+     "source": "https://www.blackriverrailroad.com/train-rides/santa-express-train/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Plan for no restrooms at the start",
+       "p": "There are no restrooms in or near Flemington Station, and the train's restrooms are for emergencies only. Leave large bags, strollers and infant car seats in the car, since space on board is limited."
+      },
+      {
+       "when": "When you arrive",
+       "h": "Park free at Flemington Station",
+       "p": "Every train leaves from Flemington Station, 80 Stangl Road, with free parking in the station lot. Trains cannot wait for guests who went to the wrong station."
+      },
+      {
+       "when": "On the way out",
+       "h": "Your assigned seat, then Santa",
+       "p": "Sit in the seats on your tickets. Santa and Mrs. Claus come through the train, with stories and sing-alongs, and each child gets a golden souvenir ticket and a sleigh bell."
+      },
+      {
+       "when": "At Ringoes Station",
+       "h": "Cookies, cocoa and the photo booth",
+       "p": "Everyone gets a cookie and hot cocoa. There are model trains, a small museum, Santa's mailbox for letters and a family photo with Santa in the photo booth, sent digitally. The restrooms, with changing tables, are downstairs."
+      },
+      {
+       "when": "About two hours in all",
+       "h": "Back to Flemington",
+       "p": "The train rides back to Flemington Station. The coaches are heated but the stations are outdoors, so dress for the cold."
+      }
+     ]
+    },
+    "share_pitch": "The Black River and Western Santa Express from Flemington: Santa and Mrs. Claus on board, then cookies, cocoa and a photo with Santa at Ringoes Station.",
+    "media": {
+     "credit": "Black River & Western Railroad",
+     "credit_url": "https://www.blackriverrailroad.com/",
+     "social": "nj-flemington-v2-social",
+     "photos": [
+      {
+       "file": "nj-flemington-v2-1",
+       "w": 1440,
+       "h": 1440,
+       "alt": "Santa in a red suit smiling beside the headlight of a black locomotive",
+       "cap": "Santa at the Black River and Western."
+      },
+      {
+       "file": "nj-flemington-v2-2",
+       "w": 2048,
+       "h": 1077,
+       "alt": "A red station with a North Pole sign and a sleigh beside a green locomotive and coaches at night",
+       "cap": "The station dressed as the North Pole."
+      },
+      {
+       "file": "nj-flemington-v2-3",
+       "w": 1954,
+       "h": 2048,
+       "alt": "Inside a coach lit with colored lights, rows of blue seats under garland",
+       "cap": "A coach lit for the season."
+      },
+      {
+       "file": "nj-flemington-v2-4",
+       "w": 969,
+       "h": 727,
+       "max": 969,
+       "alt": "Flemington Station, a small white depot with a wreath, beside a green Black River locomotive in light snow",
+       "cap": "Flemington Station, where every trip starts."
+      },
+      {
+       "file": "nj-flemington-v2-5",
+       "w": 960,
+       "h": 719,
+       "max": 960,
+       "alt": "A black locomotive with yellow stripes leading a train along a snowy platform",
+       "cap": "The train on a snowy day."
+      },
+      {
+       "file": "nj-flemington-v2-6",
+       "w": 2048,
+       "h": 1535,
+       "alt": "Santa sitting with a young boy in a vintage coach seat",
+       "cap": "Santa visits families in their seats."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -39504,6 +39702,28 @@
     "New Hope",
     5,
     11
+   ],
+   "tiers": [
+    [
+     "Coach, children (3 to 11)",
+     42.99,
+     ""
+    ],
+    [
+     "Coach, adults (12+)",
+     45.99,
+     ""
+    ],
+    [
+     "Premium Coach table for 2",
+     103.98,
+     "sold out December 18"
+    ],
+    [
+     "Premium Coach table for 4",
+     207.96,
+     "sold out December 18"
+    ]
    ]
   },
   {
@@ -71169,7 +71389,7 @@
    "price": "$14 a person, ages 3 and up; children 2 and under free on a lap with a lap ticket",
    "price_low": 14,
    "price_high": 14,
-   "tickets": "On sale: Saturday, December 19 and Sunday, December 20 at 10:00 am, 11:45 am and 1:30 pm, every train with open seats (checked December 15, 2026)",
+   "tickets": "On sale: on December 15, 2026 the 10:00 am, 11:45 am and 1:30 pm trains on December 19 and 20 had seats; the 3:15 pm trains were gone",
    "best_ages": "All ages",
    "book": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
    "santa": true,
@@ -71360,6 +71580,27 @@
       "Williamsport Christmas Train Ride {year}: Santa Express"
      ],
      "lead": "An hour-long Santa train from the Williamsport Lumber Yards, with Santa and his friends."
+    },
+    "seats": {
+     "title": "Which tickets to book",
+     "note": "Ticket types and prices on the Chamber's FareHarbor booking page, checked December 15, 2026.",
+     "lap": "Each adult can bring one lap rider 2 or under for free, but every lap rider needs a free lap ticket.",
+     "cards": [
+      {
+       "name": "Santa Express seat",
+       "short": "seats",
+       "each": 14,
+       "each_label": "per person",
+       "badge": "One price for ages 3 and up",
+       "top": true,
+       "who": "Every rider 3 and up pays the same, and children 3 to 10 get a free goodie bag.",
+       "facts": [
+        "About an hour out and back",
+        "Santa and his friends visit every family",
+        "Non-refundable, runs rain or shine"
+       ]
+      }
+     ]
     }
    },
    "notes": [],
@@ -71560,7 +71801,7 @@
     },
     "media": {
      "credit": "Freighthouse Market & Cafe",
-     "credit_url": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+     "credit_url": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd&full-items=yes&flow=no",
      "social": "vt-lyndonville-north-pole-express-v2-social",
      "photos": [
       {

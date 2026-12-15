@@ -315,9 +315,100 @@
    "https://www.samshortline.com/seating",
    "https://www.samshortline.com/history-of-our-railroad-cars"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-15",
   "tip": "Collect tickets at will call as soon as you reach the depot. They are not emailed, and on a night with four trains the window is busiest in the half hour before each departure.",
-  "lightframe": true
+  "lightframe": true,
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Seat types and prices on the SAM Shortline's FareHarbor booking page, checked December 15, 2026. Prices here are before tax and handling; with fees added, FareHarbor shows $33.06 for an adult coach seat, $21.66 for a child and $44.46 for Deluxe.",
+   "lap": "Children under 2 ride free on a lap; add them as a free lap rider when you book.",
+   "cards": [
+    {
+     "name": "Deluxe",
+     "short": "Deluxe",
+     "each": 39,
+     "each_label": "per person",
+     "badge": "Same price for every age",
+     "top": true,
+     "who": "Deluxe table seats, open to all ages on the Holiday Train, at one price for adults and children.",
+     "facts": [
+      "Table seating",
+      "One price for every age",
+      "Seats assigned when you book"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 29,
+     "child": 19,
+     "child_ages": "2 to 12",
+     "badge": "Lowest price",
+     "who": "Assigned coach seats, with the same Santa visit, gift, holiday music, hot chocolate and cookies.",
+     "facts": [
+      "Seats assigned when you book",
+      "The coach section is accessible; call the depot to arrange it",
+      "Under 2 free on a lap"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Holiday Train evening from start to finish, from the SAM Shortline's ride and ticket pages.",
+   "source": "https://www.samshortline.com/ticket-info",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Pick your train",
+     "p": "Tickets are non-refundable. A call to the depot before your date can move you to another train if seats allow, at $20 a ticket. No outside food, drinks or coolers, and no pets except ADA service animals."
+    },
+    {
+     "when": "When you arrive",
+     "h": "Collect tickets at will call",
+     "p": "Tickets are not emailed. Pick them up at will call inside the Cordele depot, 105 9th Avenue East, as soon as you arrive."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Boarding starts",
+     "p": "Boarding generally begins half an hour before departure. Seats are assigned, so find the car and seats on your tickets."
+    },
+    {
+     "when": "One hour on board",
+     "h": "Santa, music and cocoa",
+     "p": "Santa comes through the train with a gift for every passenger, while holiday music plays and riders have hot chocolate and cookies."
+    },
+    {
+     "when": "Back downtown",
+     "h": "You finish at the depot",
+     "p": "The train returns to the Cordele depot about an hour after it leaves, a few minutes from I-75."
+    }
+   ]
+  },
+  "share_pitch": "The SAM Shortline's one-hour Holiday Train from downtown Cordele: Santa gives every passenger a gift, with holiday music, hot chocolate and cookies.",
+  "media": {
+   "credit": "SAM Shortline",
+   "credit_url": "https://www.samshortline.com/",
+   "social": "ga-cordele-v2-social",
+   "photos": [
+    {
+     "file": "ga-cordele-v2-1",
+     "w": 612,
+     "h": 322,
+     "max": 640,
+     "alt": "Orange and yellow SAM Shortline locomotive pulling silver and blue passenger cars past pine trees",
+     "cap": "The SAM Shortline excursion train."
+    },
+    {
+     "file": "ga-cordele-v2-2",
+     "w": 622,
+     "h": 327,
+     "max": 640,
+     "alt": "The orange SAM Shortline locomotive and passenger cars passing a farm irrigation rig in a grassy field",
+     "cap": "The SAM Shortline in the fields of southwest Georgia."
+    }
+   ]
+  }
  },
  "ga-duluth-santa-arrives-by-train": {
   "lede": "Santa and Mrs. Claus arrived by train at the Southeastern Railway Museum in Duluth, in Atlanta's northeast suburbs, on Saturday November 21, 2026, so that event is over for this year. The museum's Festival of Trees, with a planned 100 or more decorated trees, is still open through January 3, 2027, and every regular admission includes a train ride, so a December visit still means trains and Christmas decorations.",

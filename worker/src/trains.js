@@ -5262,7 +5262,7 @@ function trSeatsHtml(t, sc, st) {
 <p class="rtt-st__who">${trEsc(c.who || "")}</p>${(c.facts || []).length ? `<ul class="rtt-st__f">${c.facts.map((f) => `<li>${trEsc(f)}</li>`).join("")}</ul>` : ""}
 <a class="rtt-st__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-seat-go data-seat="${trEsc(c.name)}">${sold ? "Check for returned seats" : `Book ${trEsc(c.short || c.name)}`}<span aria-hidden="true" class="rtt-st__ar">→</span><span class="rtt-tr-sr"> (opens in a new tab)</span></a></div></li>`;
   };
-  return `<section class="rtt-st" aria-labelledby="tr-seats"><h2 class="rtt-st__h" id="tr-seats">${trEsc(sc.title || "Which seats to book")}</h2>${sc.note ? `<p class="rtt-st__note">${trEsc(sc.note)}</p>` : ""}<p class="rtt-st__swipe" aria-hidden="true">Swipe to compare ${sc.cards.length} seat types →</p><ul class="rtt-st__l" role="list">${sc.cards.map(card).join("")}</ul>${sc.lap ? `<p class="rtt-st__note">${trEsc(sc.lap)}</p>` : ""}</section>`;
+  return `<section class="rtt-st" aria-labelledby="tr-seats"><h2 class="rtt-st__h" id="tr-seats">${trEsc(sc.title || "Which seats to book")}</h2>${sc.note ? `<p class="rtt-st__note">${trEsc(sc.note)}</p>` : ""}${sc.cards.length > 1 ? `<p class="rtt-st__swipe" aria-hidden="true">Swipe to compare ${sc.cards.length} seat types →</p>` : ""}<ul class="rtt-st__l" role="list">${sc.cards.map(card).join("")}</ul>${sc.lap ? `<p class="rtt-st__note">${trEsc(sc.lap)}</p>` : ""}</section>`;
 }
 // Dec 13 2026 (Matt: "something pops up and says checking ticket prices and availability, and the CTA is see updated
 // availability and pricing, then take them to our FareHarbor referral link"; FareHarbor still opens in a new tab). For

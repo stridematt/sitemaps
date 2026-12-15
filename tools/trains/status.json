@@ -2287,7 +2287,7 @@
  },
  "pa-williamsport-santa-express": {
   "status": "update",
-  "tickets": "On sale: Saturday, December 19 and Sunday, December 20 at 10:00 am, 11:45 am and 1:30 pm, every train with open seats (checked December 15, 2026)",
+  "tickets": "On sale: on December 15, 2026 the 10:00 am, 11:45 am and 1:30 pm trains on December 19 and 20 had seats; the 3:15 pm trains were gone",
   "note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
   "checked": "2026-12-15",
@@ -3527,7 +3527,7 @@
  },
  "ga-cordele": {
   "status": "update",
-  "tickets": "On sale: Friday, December 18 at 5:00, 6:30 and 8:00 pm and Saturday, December 19 at 8:00 pm had open seats, with coach and deluxe seating on sale (checked December 15, 2026)",
+  "tickets": "On sale: on December 15, 2026 the booking calendar had trains on Friday, December 18 at 5:00, 6:30 and 8:00 pm and Saturday, December 19 at 5:00 and 8:00 pm; the other Saturday trains were gone",
   "source": "https://fareharbor.com/embeds/book/samshortline/items/664226/calendar/",
   "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar and booking page on December 9, 2026: Fridays have no 3:30 pm train (5:00, 6:30 and 8:00 pm, as samshortline.com lists them); coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap, Deluxe $39 any age, plus tax and handling.",
@@ -3695,9 +3695,35 @@
    "2026-12-19",
    "2026-12-20"
   ],
-  "tickets": "Nearly sold out online: on December 15, 2026 only Friday, December 18 had seats online, 6 spots on the 11:45 am train and 8 on the 2:00 pm train, coach seats only (the Premium Coach tables and the caboose were sold out); December 19 and 20 had none online",
+  "tickets": "Nearly sold out online: on December 15, 2026 only Friday, December 18 had seats online, coach only, on the 11:45 am and 2:00 pm trains (12 spots in all); Premium Coach tables and the caboose were sold out",
   "season": "November 21 and 22, 27 to 29; December 5 and 6, 12 and 13, and 18 to 20, 2026; departures between 9:30 am and 6:30 pm, including 11:45 am and 2:00 pm trains, with evening trains on some Fridays and Saturdays",
-  "checked": "2026-12-15"
+  "checked": "2026-12-15",
+  "source": "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/",
+  "price": "Coach $45.99 ages 12 and up, $42.99 ages 3 to 11 on December 18; Premium Coach table for 2 $103.98, table for 4 $207.96 (sold out); caboose $649.99 to $675 (sold out); under 3 free on a lap",
+  "price_low": 42.99,
+  "price_high": 207.96,
+  "tiers": [
+   [
+    "Coach, children (3 to 11)",
+    42.99,
+    ""
+   ],
+   [
+    "Coach, adults (12+)",
+    45.99,
+    ""
+   ],
+   [
+    "Premium Coach table for 2",
+    103.98,
+    "sold out December 18"
+   ],
+   [
+    "Premium Coach table for 4",
+    207.96,
+    "sold out December 18"
+   ]
+  ]
  },
  "wi-trego": {
   "status": "soldout",
