@@ -106,3 +106,9 @@ Native scroll snapping for the swipe, dots (44px tap targets), Next, arrow keys,
 it now" on gift guides) closes the sheet and opens the share sheet when opened from the bar; "Back to sending" from the
 share sheet; "Got it" from a landing card. GA4: `invite_help_open`, `invite_help_done` (reached the last step),
 `invite_help_cta`.
+
+**Inside the bar** (Dec 15 2026, Matt: "i want the how it works to be in the actual sticky tab so they can click or tap
+there too"): the "? How it works" line now sits inside the bar, under its words (the words and the line share a column,
+`.rgh-col`, in the words' place between the picture and the button). The words still open the share sheet; the line opens
+the walkthrough. The bar grows by one short line (about 65px tall on a 390px phone); the mobile hub measures it, so the
+lift for the gift list button still clears it.
