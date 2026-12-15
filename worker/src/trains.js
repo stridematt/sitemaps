@@ -5405,12 +5405,13 @@ function trCheckPop(t, day) {
   const txt = !(t.story && t.story.cp_text === false) ? `<a class="rtt-cp__txt" href="${trEsc("sms:?&body=" + encodeURIComponent(smsBody))}" data-cp-text><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Text a friend about this train<span class="rtt-tr-sr"> (opens your messages app)</span></a>` : "";
   // Dec 15 2026 (Matt: "show the button sooner"): the result reads check mark, tiles, urgency line, then the booking
   // button; the family tip and the pick follow it, and the "Live prices and seat-by-seat availability" line is gone
-  // (it repeated the button). The whole check now runs in about 1.5 seconds (it took about 4)
+  // (it repeated the button). The whole check now runs in about 1.5 seconds (it took about 4); Matt, Dec 15 2026: three
+  // quarters of a second longer, about 1.95 seconds of checks
   // Dec 15 2026 (Matt: "its a little glitchy"): the popup moves to the end of <body> when it opens, so no site bar
   // (cookie banner, remove ads bar, invite bar) can sit on top of it, those bars hide while it is open, and the box
   // grows smoothly from the checks to the result instead of jumping
   // Dec 15 2026 (Matt: "all get urgency"): every ride's popup gets the family tip, "Seats open for now" and an urgent
-  // line; the sell-out line is kept for rides whose seats are short, the others say Christmas trains are selling fast
+  // line; Matt (Dec 15 2026: "i want it on every ride"): the trending and will sell out line on every ride
   // Dec 15 2026 (Matt: "push like for corinth"): the family tip (still only while seats are short), Santa's pick (picks.json)
   // and Text a friend now show on every ride's popup; a story can turn the tip or the text off with cp_insight or cp_text false
   const tn = /^(the\s|[^\s]+['’]s\s)/i.test(nm) ? nm : `the ${nm}`;
@@ -5432,7 +5433,7 @@ function trCheckPop(t, day) {
 ${insight}<ol class="rtt-cp__steps">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
 <div class="rtt-cp__done" data-cp-done hidden><i class="rtt-cp__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><h2 class="rtt-cp__h rtt-cp__h--ok" id="rtt-cp-h2"><span class="rtt-cp__ok" aria-hidden="true">✓</span>${insight ? "Seats open for now" : "Seats are open"}</h2>
 <div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>
-<p class="rtt-cp__urg${few || insight ? " is-few" : ""}${insight ? " is-long" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${insight ? (few ? "This train experience is trending and will sell out. Book now." : "Christmas trains are selling fast. Book now to get your spots.") : few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
+<p class="rtt-cp__urg${few || insight ? " is-few" : ""}${insight ? " is-long" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${insight ? "This train experience is trending and will sell out. Book now." : few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
 <a class="rtt-cp__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}${town ? ` (${trEsc(town)})` : ""}"><span class="rtt-cp__shine" aria-hidden="true"></span>See current price and availability<span class="rtt-tr-sr"> for ${trEsc(nm)} (opens FareHarbor in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 ${insight}${pick}${dayBtns}${em}${txt}</div></div></div>${TR_CP}`;
 }
@@ -5452,8 +5453,8 @@ var TR_CP = `<style id="rtt-cp-css">.rtt-cp[hidden],.rtt-cp [hidden]{display:non
 .rtt-cp__track::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:5px;background:repeating-linear-gradient(90deg,rgba(251,245,234,.3) 0 4px,transparent 4px 14px)}
 .rtt-cp__fill{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:linear-gradient(90deg,#f2c14e,#c8102e);box-shadow:0 0 12px #f2c14e}
 .rtt-cp__tr{position:absolute;bottom:2px;left:0;width:64px;height:32px;transform:translateX(-10%)}
-.rtt-cp.is-run .rtt-cp__fill{width:100%;transition:width 1.1s cubic-bezier(.4,0,.3,1)}
-.rtt-cp.is-run .rtt-cp__tr{left:calc(100% - 64px);transition:left 1.1s cubic-bezier(.4,0,.3,1)}
+.rtt-cp.is-run .rtt-cp__fill{width:100%;transition:width 1.85s cubic-bezier(.4,0,.3,1)}
+.rtt-cp.is-run .rtt-cp__tr{left:calc(100% - 64px);transition:left 1.85s cubic-bezier(.4,0,.3,1)}
 .rtt-cp__steps{position:relative;list-style:none!important;margin:0 auto!important;padding:0!important;max-width:300px;text-align:left}
 .rtt-cp__steps li{position:relative;margin:0 0 8px!important;padding:0 0 0 30px!important;color:rgba(251,245,234,.68);font:700 15px/1.4 "Nunito",sans-serif;transition:color .25s}
 .rtt-cp__steps li::before{content:""!important;position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(251,245,234,.3);box-sizing:border-box}
@@ -5548,7 +5549,7 @@ var RT="https://rally-social.billowing-wave-c5de.workers.dev/rally-train.js?v=2"
 if(CV&&!window.RallyTrain&&!document.querySelector("script[data-rtt-rt]")){var rs=document.createElement("script");rs.src=RT;rs.async=true;rs.setAttribute("data-rtt-rt","");document.head.appendChild(rs)}
 function rtTry(n){if(!CV||rtOn)return;if(window.RallyTrain&&RallyTrain.ready&&RallyTrain.ready()){rtOn=true;P.classList.add("has-rally");requestAnimationFrame(rtFrame);return}if(n<80)setTimeout(function(){rtTry(n+1)},100)}
 function rtFrame(){if(P.hidden){rtOn=false;return}var r=CV.getBoundingClientRect();if(!r.width){requestAnimationFrame(rtFrame);return}var d=Math.min(2,window.devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);if(CV.width!==W||CV.height!==H){CV.width=W;CV.height=H}
-var c=CV.getContext("2d"),h=r.height,w=r.width,k=Math.max(.5,Math.min(1.25,(h-4)/44)),lo=24*k+2,hi=w-28*k-2,p=rtRM?1:Math.min(1,(Date.now()-rt0)/1100),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+var c=CV.getContext("2d"),h=r.height,w=r.width,k=Math.max(.5,Math.min(1.25,(h-4)/44)),lo=24*k+2,hi=w-28*k-2,p=rtRM?1:Math.min(1,(Date.now()-rt0)/1850),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
 c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);try{RallyTrain.draw(lo+(hi-lo)*e,h-2-11*k,0,k,0,c)}catch(x){P.classList.remove("has-rally");rtOn=false;return}requestAnimationFrame(rtFrame)}
 var box=P.querySelector(".rtt-cp__box"),last=null,T=[],asked=0,sent=0,trg="link",HOOK="https://hooks.zapier.com/hooks/catch/29219243/49kh13v/";
 var EM=P.querySelector("[data-cp-em]"),F=P.querySelector("[data-cp-form]"),LB=P.querySelector("[data-cp-later]");if(EM&&F&&ab==="email")EM.hidden=false;else F=null;
@@ -5576,7 +5577,7 @@ var TX=P.querySelector("[data-cp-text]");if(TX)TX.addEventListener("click",funct
 P.querySelector(".rtt-cp__go").addEventListener("click",function(){pe("check_pop_click");setTimeout(function(){close("cta")},300)});
 T.push(setTimeout(function(){if(document.querySelector("#fareharbor-lightframe.fareharbor-is-showing"))return;s("rtt-cp-"+P.getAttribute("data-ride"),"1");last=document.activeElement;if(P.parentNode!==document.body)document.body.appendChild(P);P.hidden=false;document.documentElement.classList.add("rtt-cp-on");box.focus();document.addEventListener("keydown",key);
 t0=Date.now();window.__rttCpSeen=1;pe("check_pop_view");
-var L=P.querySelectorAll(".rtt-cp__steps li"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,d=rm?200:270;
+var L=P.querySelectorAll(".rtt-cp__steps li"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,d=rm?200:458;
 requestAnimationFrame(function(){requestAnimationFrame(function(){P.classList.add("is-run")})});rt0=Date.now();rtTry(0);
 var LV=P.querySelector("[data-cp-live]");function say(x){if(LV)LV.textContent=x}say((P.querySelector("#rtt-cp-h")||{}).textContent||"");
 [].forEach.call(L,function(li,i){T.push(setTimeout(function(){li.className="is-on"},i*d));T.push(setTimeout(function(){li.className="is-ok";li.setAttribute("aria-label",li.textContent+", done")},i*d+d-40))});
