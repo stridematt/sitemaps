@@ -10409,7 +10409,7 @@
    "price_low": 71.6,
    "price_high": 98.1,
    "free": false,
-   "tickets": "On sale through January 11; December 22, 23 and 26 are sold out on the FareHarbor calendar and every other remaining date still has seats (checked December 13, 2026)",
+   "tickets": "On sale through January 11, 2027; on December 14 December 23 and 26 were sold out, several afternoon trains from December 19 to 27 were full, and a 7:15 pm train was added on December 20, 21, 22 and 27 (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "Seats for ages 4 and up; 3 and under on a lap",
@@ -10512,17 +10512,20 @@
     "2026-12-20": [
      "10:30",
      "13:30",
-     "16:30"
+     "16:30",
+     "19:15"
     ],
     "2026-12-21": [
      "10:30",
      "13:30",
-     "16:30"
+     "16:30",
+     "19:15"
     ],
     "2026-12-22": [
      "10:30",
      "13:30",
-     "16:30"
+     "16:30",
+     "19:15"
     ],
     "2026-12-23": [
      "10:30",
@@ -10539,7 +10542,8 @@
     "2026-12-27": [
      "10:30",
      "13:30",
-     "16:30"
+     "16:30",
+     "19:15"
     ],
     "2026-12-28": [
      "10:30",
@@ -10602,12 +10606,27 @@
     ]
    },
    "sold_dates": [
-    "2026-12-22",
     "2026-12-23",
     "2026-12-26"
    ],
    "sold_times": {
+    "2026-12-19": [
+     "16:30"
+    ],
+    "2026-12-20": [
+     "13:30",
+     "16:30"
+    ],
     "2026-12-21": [
+     "13:30",
+     "16:30"
+    ],
+    "2026-12-22": [
+     "10:30",
+     "16:30"
+    ],
+    "2026-12-27": [
+     "13:30",
      "16:30"
     ]
    },
@@ -10634,11 +10653,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
-   "sched_checked": "2026-12-13",
-   "departures": 88,
-   "status_note": "Read from the ride's FareHarbor calendar and booking pages on December 9, 2026.",
+   "sched_checked": "2026-12-14",
+   "departures": 92,
+   "status_note": "Read from the Leadville Railroad's FareHarbor calendar on December 14, 2026. Holiday Coach $71.60, 1007 Coach $87.50 and Lounge Car $98.10 confirmed on the December 19 booking page.",
    "status_source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "The Leadville Railroad's Holiday Express is a two-hour round trip from the depot at 326 E. 7th St. in Leadville, up through the San Isabel National Forest at 10,152 feet, with a stop at Santa's Mountain Outpost where Santa comes aboard to greet riders, or sends Mrs. Claus or an elf when he cannot make it. It runs most days into January, and when this page was checked almost every December date still had seats.",
     "sections": [
@@ -15458,7 +15477,7 @@
    "price_low": 30.5,
    "price_high": 779.0,
    "free": false,
-   "tickets": "On sale: on December 9, 2026, every evening through December 22 still had seats in at least one class (Coach on 15 of the 23 departures, First Class on 18); the 5:15 pm trains on December 20, 21 and 22 were full in every class, and Excursion Class and the private cabooses were sold out",
+   "tickets": "On sale: on December 14, 2026 Coach was down to its last seats (the 7:15 pm train on Wednesday, December 16 had the most left; one seat each on December 16 at 5:15, December 17 and 20 at 7:15) and First Class still had seats on every remaining evening except 5:15 pm on December 20",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 10; it is a long night for toddlers",
@@ -15553,17 +15572,11 @@
    "sold_times": {
     "2026-12-20": [
      "17:15"
-    ],
-    "2026-12-21": [
-     "17:15"
-    ],
-    "2026-12-22": [
-     "17:15"
     ]
    },
    "fee_note": "Booking fees are added at checkout on FareHarbor.",
    "sched_src": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
-   "sched_checked": "2026-12-09",
+   "sched_checked": "2026-12-14",
    "departures": 29,
    "tiers": [
     [
@@ -15593,9 +15606,9 @@
     ]
    ],
    "sold_dates": [],
-   "status_note": "Read from the ride's FareHarbor calendars (Coach 400247, Excursion 400246, First Class 400245, Private Caboose 400248) on December 9, 2026. Fares read at FareHarbor checkout on December 9, 2026: they change by date and departure (Coach $37 and $30.50 on the Thursday December 10 and 17 late trains, $51 and $43 on December 16 and 22, $57 and $48 on Saturday December 19; First Class $79.50 and $70 on December 10, $96.50 and $85 on December 12, $109 and $96 on December 18; tables $165 to $259, booths for 4 $459 to $519, booths for 6 $689 to $779).",
+   "status_note": "Read from the Florida Railroad Museum's FareHarbor calendars for Coach Class and First Class on December 14, 2026. A departure counts as full only when every class was full.",
    "status_source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
-   "status_checked": "2026-12-09",
+   "status_checked": "2026-12-14",
    "story": {
     "lede": "The Florida Railroad Museum's North Pole Express is an evening, not just a ride: a 45-minute train trip from Parrish to the museum's North Pole, about two and a half hours there with campfires, unlimited cookies and hot chocolate, activities and Santa in his private office, then the train back. Allow about 3 hours 45 minutes. The evenings still to come run from December 9 to 22, 2026, most with trains at 5:15 and 7:15 pm; on the December 4 check every evening but December 19 still had seats, and the private cabooses had sold out.",
     "sections": [
@@ -34489,7 +34502,7 @@
    "price_low": 19.6,
    "price_high": 45,
    "free": false,
-   "tickets": "On sale: every remaining day had seats on the booking calendar (checked December 14, 2026)",
+   "tickets": "On sale for the last day of the season, Sunday, December 20: on December 14 the noon train had seats, the 2:00 pm 70 spots left and the 4:00 pm 30 (checked December 14, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -34658,7 +34671,7 @@
       "Monett Christmas Train {year}: Holiday Express",
       "Monett Holiday Express Train {year}"
      ],
-     "lead": "Monett's Christmas train: an hour to Exeter and back with cocoa, cookies, Christmas stories and Santa."
+     "lead": "Monett's last Christmas train of 2026 is Sunday, Dec 20: an hour to Exeter with cocoa, cookies and Santa."
     },
     "share_pitch": "An hour from Monett to Exeter and back on a decorated vintage train, with cocoa, cookies, Christmas stories and Santa.",
     "seats": {
