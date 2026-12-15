@@ -533,13 +533,13 @@
    ]
   },
   "seo": {
-   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use 'Griffith Park Holiday Lights Train' and 'Los Angeles Christmas Train' with the ride's name, the Springdale pattern.",
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use 'Griffith Park Holiday Lights Train' and 'Los Angeles Christmas Train' with the ride's name, the Springdale pattern. Dec 14 2026 (Matt): Google Ads search terms for this ride, 30 days: 'griffith park train christmas 2026', 'griffith park lights', 'north pole railway griffith park' and 'christmas train los angeles' (99 impressions); the title leads with Griffith Park Christmas Lights Train.",
    "titles": [
+    "Griffith Park Christmas Lights Train {year}: {from}",
     "Griffith Park Holiday Lights Train {year}: {from}",
-    "Griffith Park Holiday Lights Train Ride {year}",
     "Los Angeles Christmas Train {year}: Griffith Park Lights"
    ],
-   "lead": "A 10-minute evening loop on Griffith Park's one-mile track, past thousands of lights."
+   "lead": "Griffith Park's Christmas lights train in LA: a 10-minute night loop past thousands of lights."
   }
  },
  "ca-irvine": {
