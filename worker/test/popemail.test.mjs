@@ -36,7 +36,7 @@ async function run(search, act) {
 { const { w, P } = await run("?gclid=x&rtt_ab=control", async () => {});
   const box = P.querySelector(".rtt-cp__box"), live = P.querySelector("[data-cp-live]");
   assert.equal(live.getAttribute("role"), "status"); assert.equal(live.getAttribute("aria-live"), "polite");
-  assert.ok(/Seats are open/.test(live.textContent) && /Days with open seats/.test(live.textContent) && /Book now/.test(live.textContent), "result read out: " + live.textContent);
+  assert.ok(/Seats (are open|open for now)/.test(live.textContent) && /Days with open seats/.test(live.textContent) && /Book now/.test(live.textContent), "result read out: " + live.textContent);
   assert.equal(box.getAttribute("aria-labelledby"), "rtt-cp-h2", "dialog named by the result heading");
   assert.equal(P.parentNode, w.document.body, "opens at the end of body, above every site bar");
   assert.equal(w.document.activeElement, P.querySelector(".rtt-cp__go"), "focus on the booking button");
@@ -51,9 +51,10 @@ async function run(search, act) {
   const dn = h.slice(h.indexOf("data-cp-done"));
   assert.ok(dn.indexOf("rtt-cp__tiles") < dn.indexOf("class=\"rtt-cp__urg") && dn.indexOf("class=\"rtt-cp__urg") < dn.indexOf("class=\"rtt-cp__go\""), "tiles, urgency, then the button");
   assert.ok(!/Live prices and seat-by-seat availability/.test(h), "no repeat line");
+  assert.ok(TR.trCheckPop({ ...ride, cp_rec: { name: "Table Car", why: "It seats four." } }, day).includes("We recommend the <b>Table Car</b> for this train. It seats four."), "picks.json pick (cp_rec on the ride)");
   ok("check pop: per-ride recommendation after the checks"); }
 // Dec 15 2026: Text a friend opens the messages app with the train's name, the line Matt wrote and the address
-{ assert.ok(!TR.trCheckPop(ride, day).includes(`class="rtt-cp__txt"`), "off by default");
+{ assert.ok(TR.trCheckPop(ride, day).includes(`class="rtt-cp__txt"`), "on by default"); assert.ok(!TR.trCheckPop({ ...ride, story: { cp_text: false } }, day).includes(`class="rtt-cp__txt"`), "a story can turn it off");
   const h = TR.trCheckPop({ ...ride, story: { cp_text: true }, museum_address: { streetAddress: "9 Railroad Place", addressLocality: "Corinth", addressRegion: "NY", postalCode: "12822" } }, day);
   const href = ((h.match(/class="rtt-cp__txt" href="([^"]+)"/) || [])[1] || "").replace(/&amp;/g, "&");
   assert.ok(href.startsWith("sms:?&body="), href);
@@ -189,7 +190,7 @@ const names = (evs) => evs.map((e) => e[0]);
 // Dec 15 2026 (Corinth demo): the group insight shows after the checks only on rides that turn it on, and only while
 // seats are short
 { const ins = (r) => TR.trCheckPop(r, day).includes(`class="rtt-cp__ins"`);
-  assert.ok(!ins(ride), "off by default");
+  assert.ok(ins(ride), "on by default while seats are short"); assert.ok(!ins({ ...ride, story: { cp_insight: false } }), "a story can turn it off");
   assert.ok(!ins({ ...ride, story: { cp_insight: true }, fh_open: 9 }), "off while seats are plentiful");
   const h = TR.trCheckPop({ ...ride, story: { cp_insight: true }, few_left: true }, day);
   const tip = (h.match(/<p class="rtt-cp__inst">([^<]*)<\/p>/) || [])[1] || "", nm = (h.match(/data-name="([^"]*)"/) || [])[1] || "";
@@ -199,7 +200,7 @@ const names = (evs) => evs.map((e) => e[0]);
   const w = h.slice(h.indexOf("data-cp-wait"), h.indexOf("data-cp-done"));
   assert.ok(w.indexOf("rtt-cp__ins") > -1 && w.indexOf("rtt-cp__ins") < w.indexOf("rtt-cp__steps"), "also shown during the checks, above the step list");
   assert.ok(h.includes("Seats open for now</h2>") && h.includes("This train experience is trending and will sell out. Book now."), "result and urgency lines");
-  assert.ok(TR.trCheckPop(ride, day).includes("Seats are open</h2>"), "other rides keep their result line");
+  assert.ok(TR.trCheckPop({ ...ride, fh_open: 9 }, day).includes("Seats are open</h2>"), "plenty of seats keeps the plain result line");
   ok("check pop insight: opt-in per ride, only when seats are short, after the checks"); }
 
 console.log(`popemail: ${n} checks passed`);

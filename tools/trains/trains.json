@@ -950,7 +950,11 @@
     "Alabaster",
     1,
     9
-   ]
+   ],
+   "cp_rec": {
+    "name": "Premium Table Car",
+    "why": "Your group gets its own table for the North Pole Express, so everyone sits together."
+   }
   },
   {
    "about": [
@@ -3830,7 +3834,11 @@
     "Springdale",
     8,
     0
-   ]
+   ],
+   "cp_rec": {
+    "name": "Silver Feather dome seats",
+    "why": "You ride up top under the glass dome, the best view on the whole train."
+   }
   },
   {
    "about": [
@@ -5753,7 +5761,11 @@
     "Milpitas",
     0,
     5
-   ]
+   ],
+   "cp_rec": {
+    "name": "First Class dome seats",
+    "why": "You ride up top in the glass dome for the best view of the canyon."
+   }
   },
   {
    "about": [
@@ -6146,7 +6158,11 @@
     "Santa Cruz",
     6,
     0
-   ]
+   ],
+   "cp_rec": {
+    "name": "First Class coach car",
+    "why": "It is a cozy enclosed coach car, so your family stays warm while you watch the holiday lights."
+   }
   },
   {
    "about": [
@@ -8592,7 +8608,11 @@
     "Oakhurst",
     4,
     10
-   ]
+   ],
+   "cp_rec": {
+    "name": "First Class cupola seats",
+    "why": "You sit up high in the caboose cupola for the best view of the forest."
+   }
   },
   {
    "about": [
@@ -9166,7 +9186,11 @@
     "Golden",
     5,
     0
-   ]
+   ],
+   "cp_rec": {
+    "name": "First Class table of four",
+    "why": "Your family of four gets its own table for the whole Christmas ride."
+   }
   },
   {
    "about": [
@@ -10887,7 +10911,11 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "cp_rec": {
+    "name": "Lounge Car booth seats",
+    "why": "Your family gets a booth together in the Lounge Car for the whole ride."
+   }
   },
   {
    "about": [
@@ -12848,7 +12876,11 @@
     "Woodbury",
     1,
     10
-   ]
+   ],
+   "cp_rec": {
+    "name": "Sky Lounge seats for a group of 4",
+    "why": "Your family of four sits together up in the Sky Lounge for the whole Christmas ride."
+   }
   },
   {
    "about": [
@@ -13371,7 +13403,11 @@
     "Woodbury",
     1,
     10
-   ]
+   ],
+   "cp_rec": {
+    "name": "Sky Lounge seats for a group of 4",
+    "why": "Your family of four sits together up in the Sky Lounge for the whole Christmas ride."
+   }
   },
   {
    "about": [
@@ -16204,7 +16240,11 @@
      "lead": "A two-hour Santa train from Clewiston through Florida's sugarcane fields, with no stops."
     }
    },
-   "notes": []
+   "notes": [],
+   "cp_rec": {
+    "name": "First Class Palmdale Family Package",
+    "why": "It is a First Class table for four, so your family shares the Christmas ride at its own table."
+   }
   },
   {
    "about": [
@@ -16634,7 +16674,11 @@
      "lead": "A two-hour Sugar Express round trip from Sebring, with carols, cookies and Santa on board."
     }
    },
-   "notes": []
+   "notes": [],
+   "cp_rec": {
+    "name": "First Class Palmdale Family Package",
+    "why": "It is a First Class table for four, so your family shares the Christmas ride at its own table."
+   }
   },
   {
    "about": [
@@ -21520,7 +21564,11 @@
     "Noblesville",
     4,
     0
-   ]
+   ],
+   "cp_rec": {
+    "name": "Platinum Class private table for 4",
+    "why": "Your family of four gets its own private table for the Christmas ride."
+   }
   },
   {
    "about": [
@@ -28193,7 +28241,11 @@
     "Cumberland",
     3,
     0
-   ]
+   ],
+   "cp_rec": {
+    "name": "Table Class 4-top",
+    "why": "Your family of four sits together at its own table for the Polar Express ride."
+   }
   },
   {
    "about": [
@@ -28624,7 +28676,11 @@
     "Frederick",
     6,
     4
-   ]
+   ],
+   "cp_rec": {
+    "name": "Table Car",
+    "why": "It seats four at your own table, so the whole family rides together to see Santa."
+   }
   },
   {
    "about": [
@@ -28996,7 +29052,11 @@
     "Frederick",
     6,
     4
-   ]
+   ],
+   "cp_rec": {
+    "name": "Table Car",
+    "why": "It seats four at your own table, so the whole family enjoys the Christmas lights together."
+   }
   },
   {
    "about": [
@@ -30074,7 +30134,11 @@
     "Pittsfield",
     1,
     14
-   ]
+   ],
+   "cp_rec": {
+    "name": "Table for Four",
+    "why": "Your family sits together at its own table for the whole Christmas ride."
+   }
   },
   {
    "about": [
@@ -31774,7 +31838,11 @@
     "Duluth",
     4,
     0
-   ]
+   ],
+   "cp_rec": {
+    "name": "dome car seats",
+    "why": "You ride up top under the glass dome for the best view of the ride."
+   }
   },
   {
    "about": [
@@ -33200,7 +33268,11 @@
     "Saint Paul",
     15,
     0
-   ]
+   ],
+   "cp_rec": {
+    "name": "Family of 4 Bundle",
+    "why": "Four tickets in one bundle, so the whole family books together."
+   }
   },
   {
    "about": [
@@ -34792,7 +34864,11 @@
     "Neosho",
     1,
     25
-   ]
+   ],
+   "cp_rec": {
+    "name": "Silver Feather dome seats",
+    "why": "You ride up top under the glass dome, the best view on the whole train."
+   }
   },
   {
    "about": [
@@ -37134,7 +37210,11 @@
     "Conway",
     0,
     3
-   ]
+   ],
+   "cp_rec": {
+    "name": "dome seats",
+    "why": "You ride up top under the glass dome for the best view of the White Mountains."
+   }
   },
   {
    "about": [
@@ -38047,7 +38127,11 @@
     "Conway",
     0,
     3
-   ]
+   ],
+   "cp_rec": {
+    "name": "Upper Dome seats",
+    "why": "You ride up top under the glass dome for the best view of the night ride to the North Pole."
+   }
   },
   {
    "about": [
@@ -41541,7 +41625,11 @@
     "Utica",
     4,
     0
-   ]
+   ],
+   "cp_rec": {
+    "name": "First Class seats",
+    "why": "Your family sits together at a First Class table for the whole Polar Express ride."
+   }
   },
   {
    "about": [
@@ -42389,10 +42477,6 @@
      "lead": "A 60-minute Santa train from Corinth through the Southern Adirondacks and back."
     },
     "cp_insight": true,
-    "cp_rec": {
-     "name": "Private Lounge Adirondack Lodge",
-     "why": "It is your own cozy lounge at the back of the train for up to 15 guests, so the whole family can share the Christmas ride together."
-    },
     "cp_text": true
    },
    "notes": [
@@ -42410,7 +42494,11 @@
     "Queensbury",
     1,
     12
-   ]
+   ],
+   "cp_rec": {
+    "name": "Private Lounge Adirondack Lodge",
+    "why": "It is your own cozy lounge at the back of the train for up to 15 guests, so the whole family can share the Christmas ride together."
+   }
   },
   {
    "about": [
@@ -50367,7 +50455,11 @@
     "Portland",
     23,
     2
-   ]
+   ],
+   "cp_rec": {
+    "name": "Family Pass",
+    "why": "Two adults and two children ride on one ticket, so the whole family books together."
+   }
   },
   {
    "about": [
@@ -50819,7 +50911,11 @@
      "lead": "A one-hour steam Christmas train from Garibaldi to Rockaway Beach and back on the coast."
     }
    },
-   "notes": []
+   "notes": [],
+   "cp_rec": {
+    "name": "caboose rental",
+    "why": "Up to 10 people get the whole caboose, so your family and friends ride together."
+   }
   },
   {
    "about": [
@@ -53032,7 +53128,11 @@
     "Reading",
     0,
     15
-   ]
+   ],
+   "cp_rec": {
+    "name": "Family class",
+    "why": "Your family gets table service in the Dining Car or Beaver Car on the ride to see Santa."
+   }
   },
   {
    "about": [
@@ -53358,7 +53458,11 @@
     "Reading",
     0,
     15
-   ]
+   ],
+   "cp_rec": {
+    "name": "Family class",
+    "why": "Your family gets table service in the Dining Car or Beaver Car on the night ride."
+   }
   },
   {
    "about": [
@@ -57463,7 +57567,11 @@
     "Shippensburg",
     0,
     24
-   ]
+   ],
+   "cp_rec": {
+    "name": "caboose seats",
+    "why": "Riding in the caboose is a Christmas treat kids remember long after the ride."
+   }
   },
   {
    "about": [
@@ -61814,7 +61922,11 @@
      "lead": "An hour-long Santa train from Delano Depot through the Hiwassee River Gorge."
     }
    },
-   "notes": []
+   "notes": [],
+   "cp_rec": {
+    "name": "Holly Class dome seats",
+    "why": "You ride up top in the glass dome for the best view of the ride."
+   }
   },
   {
    "about": [
@@ -65536,7 +65648,11 @@
     "Waynesboro",
     0,
     11
-   ]
+   ],
+   "cp_rec": {
+    "name": "Table seating",
+    "why": "Your group sits together at a table for the whole Santa Express ride."
+   }
   },
   {
    "about": [
@@ -65964,7 +66080,11 @@
     "checked": "2026-12-09",
     "lightframe": true
    },
-   "notes": []
+   "notes": [],
+   "cp_rec": {
+    "name": "Table seating",
+    "why": "Your group sits together at a table for the whole Santa Express ride."
+   }
   },
   {
    "about": [
@@ -66760,7 +66880,11 @@
      "santa_seat",
      "Santa visits each family"
     ]
-   ]
+   ],
+   "cp_rec": {
+    "name": "two staterooms for up to 4",
+    "why": "Your family gets its own stateroom space for the Christmas ride."
+   }
   },
   {
    "about": [
@@ -72022,7 +72146,11 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "cp_rec": {
+    "name": "VIP Family 4-Pack",
+    "why": "Four VIP tickets together, so your whole family shares the best seats for the Christmas show."
+   }
   },
   {
    "id": "ny-utica-return-santa",
