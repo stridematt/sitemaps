@@ -12,7 +12,7 @@
   "why": "You ride up top under the glass dome, the best view on the whole train."
  },
  "co-leadville": {
-  "text": "Book the Lounge Car seats for a festive 2-hour journey through Colorado's breathtaking winter landscapes. This enchanting ride offers families and friends a unique opportunity to immerse themselves in holiday cheer while traversing the snow-covered peaks of the Rocky Mountains."
+  "text": "Book the Lounge Car seats. Your family settles into its own booth for a 2-hour ride through Colorado’s snow-covered Rocky Mountains, with holiday cheer the whole way."
  },
  "ct-thomaston-santa": {
   "name": "Sky Lounge seats for a group of 4",
@@ -47,7 +47,7 @@
   "why": "Your family sits together at its own table for the whole Christmas ride."
  },
  "or-portland": {
-  "text": "Capture the holiday magic of a live steam locomotive. Ride along with Santa and his elves in vintage rail cars pulled by the powerful logging steam locomotive, the Polson #2. Enjoy a 45-minute round trip ride from the Oregon Rail Heritage Center on Oregon Pacific Railroad tracks beside the wintry Willamette River. Feel the raw power of the steam locomotive and train, both decked out in holiday lights. There is free parking, train-themed gifts and, of course, Santa."
+  "text": "Ride behind a real steam locomotive, the Polson #2, decked out in holiday lights. Santa and his elves join you for a 45-minute round trip beside the wintry Willamette River, with free parking at the Oregon Rail Heritage Center."
  },
  "or-garibaldi": {
   "name": "caboose rental",
@@ -62,7 +62,7 @@
   "why": "Your family sits together at a First Class table for the whole Polar Express ride."
  },
  "ca-santacruz": {
-  "text": "Get tickets for the whole family. Enjoy the brightly decorated Standard Class canopy-covered cars of the Holiday Lights Train as you roll through the streets of Santa Cruz."
+  "text": "Book the whole family together in the Standard Class canopy cars. They glow with holiday decorations as the train rolls through the streets of Santa Cruz."
  },
  "az-cottonwood-holiday-hoedown": {
   "name": "VIP Family 4-Pack",
@@ -129,9 +129,12 @@
   "why": "Your family gets its own stateroom space for the Christmas ride."
  },
  "ca-griffith-park-holiday-lights": {
-  "text": "The lights and train ride are magical. Make sure to stop by the open-air photo area for the perfect opportunity to create treasured memories."
+  "text": "Ride past thousands of holiday lights, then stop at the open-air photo area for your family’s Christmas picture. It’s the photo you’ll keep coming back to."
  },
  "az-williams": {
-  "text": "For the last 25 years, every winter, the Grand Canyon Railway’s Polar Express comes to life on a journey from the nighttime wilderness of Williams, Arizona, to the enchanted beauty of “the North Pole,” where Santa Claus and his reindeer are waiting for every good boy and girl. You’ll be smiling from ear to ear as you watch children’s faces light up when the train arrives and enjoy hot chocolate and chocolate chip cookies while listening to this timeless story."
+  "text": "Grand Canyon Railway has run The Polar Express from Williams for 25 years. The train rolls through the dark wilderness to the North Pole, where Santa and his reindeer wait for every child. Sip hot chocolate, share cookies and watch their faces light up."
+ },
+ "oh-lebanon": {
+  "text": "Book Deluxe Class for a climate-controlled car with your own comfortable seat and extra leg room, a cozy way for the whole family to ride to the North Pole."
  }
 }
