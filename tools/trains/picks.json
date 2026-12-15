@@ -104,8 +104,7 @@
   "why": "You ride up top under the glass dome for the best view of the night ride to the North Pole."
  },
  "pa-colebrookdale": {
-  "name": "Family class",
-  "why": "Your family gets table service in the Dining Car or Beaver Car on the ride to see Santa."
+  "text": "Book First Class for a complimentary drink and a Christmas dessert. Santa visits every car with a gift for each child, and kids can hand him their Christmas letter and take home a Colebrookdale Railroad coloring book."
  },
  "pa-colebrookdale-night": {
   "name": "Family class",
