@@ -811,7 +811,17 @@ def apply_stories(rides, states=None):
         PK = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
     except Exception:
         PK = {}
+    # Dec 15 2026 (Matt: "make sure they are 100% accurate and match the fareharbor page"): the address in the popup's
+    # Text a friend message, read from each ride's FareHarbor meeting point (tools/trains/addresses.json)
+    try:
+        AD = json.load(open(os.path.join(HERE, 'addresses.json'), encoding='utf-8'))
+    except Exception:
+        AD = {}
     for r in rides:
+        if AD.get(r['id']):
+            r['cp_addr'] = AD[r['id']]
+        else:
+            r.pop('cp_addr', None)
         if PK.get(r['id']):
             r['cp_rec'] = PK[r['id']]
         else:
