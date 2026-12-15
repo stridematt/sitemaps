@@ -49,7 +49,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(groupAsset("/rtt/group.old.js", "GET").headers.get("cache-control"), "public, max-age=600", "an older name gets today's script briefly");
   new Function(GROUP_JS);
   assert.ok(!/[–—]|magical/i.test(GROUP_JS), "voice: no dashes, never magical");
-  assert.ok(GROUP_JS.length < 50000, "small: " + GROUP_JS.length);
+  assert.ok(GROUP_JS.length < 60000, "small: " + GROUP_JS.length);
   console.log("ok pages and script", GROUP_JS.length);
 }
 
@@ -256,7 +256,15 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   const h = W.document.querySelector(".rgh__c");
   assert.ok(h && h.getAttribute("role") === "dialog" && h.getAttribute("aria-modal") === "true");
   assert.equal(h.querySelector("h2").textContent, "Plan it together");
-  assert.equal(h.querySelectorAll(".rgh__ol li").length, 3);
+  assert.equal(h.querySelectorAll(".rgh-s").length, 3, "three steps");
+  assert.equal(h.querySelectorAll(".rgh-dots button").length, 3);
+  const nx = h.querySelector(".rgh-next");
+  assert.equal(nx.textContent, "Next");
+  nx.click(); nx.click();
+  assert.equal(nx.textContent, "Back to sending", "the last step, opened from the share sheet");
+  assert.equal(h.querySelectorAll('.rgh-dots [aria-current="step"]').length, 1);
+  assert.match(W.document.getElementById("rgh-live").textContent, /^Step 3 of 3\. Everyone sees who is coming/);
+  assert.ok(ga.includes("invite_help_done"));
   assert.match(h.textContent, /Tap Invite/); assert.match(h.textContent, /Only first names are shown/);
   assert.ok(ga.includes("invite_help_open"));
   assert.ok(!/[–—!]/.test(h.textContent), "voice");
@@ -328,5 +336,27 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
     assert.equal(D.querySelectorAll(".rgh-tab").length, 1, "once");
   }
   console.log("ok bar tab");
+}
+
+// opened from the bar: the last step is "Invite a friend now", which closes the walkthrough and opens the share sheet
+{
+  const dom = new JSDOM(`<!doctype html><html><head><script id="rtt-grp0" data-kind="gift"></script></head><body><h1>The Best Christmas Decorations for 2026</h1><div class="rib"><button class="rib__go">Send</button></div></body></html>`,
+    { url: SITE + "/gift-guides/best-christmas-decorations", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window;
+  W.fetch = async () => ({ json: async () => ({ ok: 1, joins: [] }) });
+  let sheet = 0; W.document.querySelector(".rib__go").addEventListener("click", () => sheet++);
+  W.eval(GROUP_JS);
+  W.rttInviteHelp("bar");
+  const h = W.document.querySelector(".rgh__c");
+  assert.equal(h.querySelector(".rgh__t").textContent, "Pick gifts together");
+  assert.match(h.querySelector(".rgh-bub").textContent, /Found this gift guide/);
+  assert.match(h.querySelector(".rgh-lkt b").textContent, /^The Best Christmas Decorations$/);
+  const nx = h.querySelector(".rgh-next"); nx.click(); nx.click();
+  assert.equal(nx.textContent, "Send it now");
+  nx.click();
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(W.document.querySelector(".rgh"), null, "closes");
+  assert.equal(sheet, 1, "and opens the share sheet");
+  console.log("ok walkthrough cta");
 }
 console.log("group tests passed");

@@ -144,14 +144,33 @@ var CSS = ".rgi{position:fixed;inset:0;z-index:2147483200;display:flex;align-ite
  + "@media (max-width:759px){.rgh{align-items:flex-end}.rgh__c{width:100%;max-height:90dvh;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}.rgh__c:before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#e3d6bd;margin:0 auto 12px}}"
  + ".rgh__x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#5b4636;font-size:26px;line-height:44px;cursor:pointer}"
  + ".rgh button:focus-visible{outline:3px solid #c8102e;outline-offset:2px}"
- + ".rgh__demo{display:flex;align-items:center;gap:12px;margin:12px 0 16px;padding:12px;border-radius:16px;background:#fff;border:1px dashed #d9c7a3}"
- + ".rgh__demo .rgi__gt{font-size:14.5px}.rgh__demo .gift{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:12px;background:#c8102e;color:#fff}.rgh__demo .gift svg{width:24px;height:24px}"
- + ".rgh__ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:rgh}"
- + ".rgh__ol li{position:relative;margin:0 0 12px;padding:0 0 0 46px;min-height:34px;counter-increment:rgh}"
- + ".rgh__ol li:before{content:counter(rgh);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#0b1530;color:#f2c14e;font:900 17px/34px Nunito,system-ui,sans-serif;text-align:center}"
- + ".rgh__ol li:not(:last-child):after{content:'';position:absolute;left:16px;top:38px;bottom:-10px;width:2px;background:#efe3cc}"
- + ".rgh__ol b{display:block;font:800 16.5px/1.25 Nunito,system-ui,sans-serif;color:#0b1530}.rgh__ol span{display:block;margin-top:2px;font:600 14.5px/1.4 Nunito,system-ui,sans-serif;color:#5b4636}"
- + ".rgh__pv{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:#f6ecd8;font:700 13.5px/1.4 Nunito,system-ui,sans-serif;color:#4a3d2c}.rgh__pv svg{flex:none;width:18px;height:18px;margin-top:1px}"
+ + ".rgh__t{margin:0 44px 10px 0;font:800 22px/1.2 Fraunces,Georgia,serif;color:#0b1530}"
+ + ".rgh-sl{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -20px;outline:0}.rgh-sl::-webkit-scrollbar{display:none}"
+ + ".rgh-s{flex:0 0 100%;box-sizing:border-box;padding:0 20px;scroll-snap-align:center;scroll-snap-stop:always}"
+ + ".rgh-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:clamp(170px,30dvh,230px);border-radius:20px;background:radial-gradient(120% 90% at 50% 0,#1d3470,#0b1530 70%);overflow:hidden;padding:14px;box-sizing:border-box}"
+ + ".rgh-art:after{content:'';position:absolute;inset:0;background:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 70% 20%,#fff6,transparent),radial-gradient(1.5px 1.5px at 85% 70%,#fff7,transparent),radial-gradient(1.5px 1.5px at 35% 80%,#fff5,transparent);pointer-events:none}"
+ + ".rgh-no{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:#f2c14e;color:#0b1530;font:900 15px/28px Nunito,system-ui,sans-serif;text-align:center}"
+ + ".rgh-sh{margin:14px 0 4px;font:800 19px/1.25 Nunito,system-ui,sans-serif;color:#0b1530}.rgh-sp{margin:0;min-height:2.8em;font:600 15px/1.4 Nunito,system-ui,sans-serif;color:#5b4636}"
+ + ".rgh-phone{width:min(270px,88%)}.rgh-from{margin:0 0 4px 10px;font:800 11px/1 Nunito,system-ui,sans-serif;color:#cdd6ea}"
+ + ".rgh-bub{position:relative;padding:10px 12px;border-radius:18px 18px 18px 6px;background:#34c759;color:#fff;font:700 13.5px/1.35 Nunito,system-ui,sans-serif;text-align:left}"
+ + ".rgh-lk{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px;border-radius:12px;background:#fff;color:#0b1530}.rgh-lki{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:9px;background:#c8102e;color:#fff}.rgh-lki svg{width:18px;height:18px}"
+ + ".rgh-lkt{min-width:0;display:flex;flex-direction:column}.rgh-lkt b{font:800 12.5px/1.25 Nunito,system-ui,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.rgh-lkt small{font:600 11px/1.3 Nunito,system-ui,sans-serif;color:#7a6a52}"
+ + ".rgh-mini{position:relative;z-index:1;width:min(260px,86%);padding:12px 14px;border-radius:16px;background:#fffaf1;border:2px solid #f2c14e;text-align:left;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}"
+ + ".rgh-eb{margin:0 0 2px;font:800 10px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c8102e}.rgh-mh{display:flex;align-items:center;gap:6px;margin:0 0 9px;font:800 15px/1.25 Fraunces,Georgia,serif;color:#0b1530}.rgh-mh svg{width:18px;height:18px;color:#c8102e}"
+ + ".rgh-row{display:flex;gap:6px}.rgh-in{flex:1;padding:9px 10px;border-radius:10px;border:2px solid #d9c7a3;background:#fff;font:700 13px/1 Nunito,system-ui,sans-serif;color:#0b1530}"
+ + ".rgh-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:10px;background:#c8102e;color:#fff;font:800 13px/1 Nunito,system-ui,sans-serif}"
+ + ".rgh-s.on .rgh-tapme{animation:rgh-tap 1.6s ease-in-out .5s 2}@keyframes rgh-tap{0%,100%{transform:scale(1)}40%{transform:scale(.9);box-shadow:0 0 0 0 rgba(242,193,78,.9)}70%{transform:scale(1.04);box-shadow:0 0 0 10px rgba(242,193,78,0)}}"
+ + ".rgh-ln{display:flex;align-items:center;gap:8px;margin:6px 0 0}.rgh-ln i{width:14px;height:14px;border-radius:4px;border:2px solid #d9c7a3;flex:none}.rgh-ln i.on{background:#2b7a4b;border-color:#2b7a4b}.rgh-ln b{display:block;height:9px;width:78%;border-radius:5px;background:#efe3cc}"
+ + ".rgh-grp{display:flex;align-items:center;gap:10px}.rgh-grp .rgi__av span{width:32px;height:32px;font-size:14px}.rgh-gl{margin:0;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:#24301f}.rgh-gl b{color:#0b1530}"
+ + ".rgh-toast{position:relative;z-index:1;display:flex;align-items:center;gap:9px;width:min(250px,82%);padding:8px 10px;border-radius:14px;background:#fff;box-shadow:0 10px 22px -10px rgba(0,0,0,.6);text-align:left}"
+ + ".rgh-s.on .rgh-toast{animation:rgh-in .6s cubic-bezier(.2,1.4,.4,1) .4s both}@keyframes rgh-in{from{transform:translateY(16px);opacity:0}}"
+ + ".rgh-toast span{display:flex;flex-direction:column;min-width:0}.rgh-toast b{font:800 13px/1.2 Nunito,system-ui,sans-serif;color:#0b1530}.rgh-toast small{font:600 11px/1.25 Nunito,system-ui,sans-serif;color:#7a6a52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+ + ".rgh-bell{flex:none;width:30px;height:30px;border-radius:50%;background:#0b1530 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2c14e'%3E%3Cpath d='M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z'/%3E%3C/svg%3E\") center/18px no-repeat}"
+ + ".rgh-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 12px}"
+ + ".rgh-dots{display:flex;gap:2px}.rgh-dots button{display:flex;align-items:center;justify-content:center;width:28px;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer}.rgh-dots i{display:block;width:9px;height:9px;border-radius:5px;background:#d9c7a3;transition:width .25s,background .25s}.rgh-dots [aria-current] i{width:24px;background:#c8102e}"
+ + ".rgh-next{flex:1;max-width:240px;min-height:52px}.rgh-next.rgh-go{max-width:none;background:#c8102e}"
+ + "@media (prefers-reduced-motion:reduce){.rgh-s.on .rgh-tapme,.rgh-s.on .rgh-toast{animation:none}.rgh-dots i{transition:none}}"
+ + ".rgh__pv{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:14px;background:#f6ecd8;font:700 13.5px/1.4 Nunito,system-ui,sans-serif;color:#4a3d2c}.rgh__pv svg{flex:none;width:18px;height:18px;margin-top:1px}"
  + "@media (prefers-reduced-motion:reduce){.rgi__c,.rgi__bg,.rgi__chips li.new,.rgi__live i,.rgi-toast,.rgi__fx{animation:none!important}.rgi__fx{display:none}}";
 var COLORS = ["#c8102e", "#0b1530", "#2b7a4b", "#8a5a00", "#6a3fa0", "#0a66c2", "#b3261e", "#1f5a3a"];
 function color(n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0; return COLORS[h % COLORS.length]; }
@@ -394,57 +413,93 @@ function toast(msg, href, cta) {
 
 /* ---------- "How this works" (Dec 15 2026, Matt: "i want users to understand how this feature works ... mobile friendly,
    most importantly"): a button in the share sheet and on the card opens a short sheet, three steps and a privacy line ---------- */
-function helpHtml() {
+/* Dec 15 2026 (Matt: "make this 10x better on mobile"): a three card walkthrough you swipe through, each card a picture of
+   what actually happens (the message your friend gets, the I'm in card, the group and the bell), one short line each, and
+   it ends on "Send it now" so learning how it works turns straight into a share. Native scroll snapping, so swiping feels
+   like the phone's own; dots, Next and arrow keys too. Fits one phone screen with no scrolling. */
+function short(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "\u2026" : s; }
+function helpSlides() {
   var tap = /^(gift|train|exp)$/.test(KIND) ? "Send" : "Invite";
-  var send = "Tap " + tap + ", pick a friend and send it any way you like: a text, WhatsApp, email. Your first name goes with it, so they know it is from you.";
-  var steps, demo, title, pv;
-  if (!GROUPS) {
-    title = "Pick gifts together";
-    demo = '<span class="gift">' + ICON.gift + '</span><div class="rgi__gt"><b>Matt</b> sent you a gift guide<br><span class="rgi__live" style="color:#8b1a2b">What your friend sees</span></div>';
-    steps = [["Send the guide", send], ["They see it is from you", "The guide opens with a note that you sent it, ready to browse."], ["Shop together", "They can start a gift list for the kids, or send the guide on to anyone else shopping this year."]];
-    pv = "No sign up and no email. Only your first name goes with the link.";
-  } else {
-    title = KIND === "train" ? "Ride together" : KIND === "exp" ? "Book it together" : "Plan it together";
-    var ppl = ["Matt", "Jess", "Priya"], av = "";
-    for (var i = 0; i < ppl.length; i++) av += '<span style="background:' + color(ppl[i]) + '">' + ppl[i].charAt(0) + "</span>";
-    demo = '<div class="rgi__av" aria-hidden="true">' + av + '</div><div class="rgi__gt"><b>Matt, Jess and Priya</b> are in.<br><span class="rgi__live"><i></i>Updates as people say yes</span></div>';
-    steps = [["Send the link", send], ["They tap I\u2019m in", "Everyone who says yes shows up on the page, so the whole group can see who is coming. The list updates live."],
-      ["Pass it on", "Anyone in the group can invite someone else with one tap, and you get a note in the bell when a friend joins." + (KIND === "event" || KIND === "train" ? " Add the date to your calendar from the same card." : "")]];
-    pv = "Only first names are shown, and only to people who have the link. No sign up, no email, nothing to download.";
-  }
-  return '<button type="button" class="rgh__x" aria-label="Close">\u00d7</button>'
-    + '<p class="rgi__eb">How it works</p><h2 class="rgi__h" id="rgh-h">' + title + "</h2>"
-    + '<div class="rgh__demo" role="img" aria-label="Example: what your friend sees">' + demo + "</div>"
-    + '<ol class="rgh__ol">' + steps.map(function (s) { return "<li><b>" + s[0] + "</b><span>" + s[1] + "</span></li>"; }).join("") + "</ol>"
-    + '<p class="rgh__pv">' + ICON.lock + "<span>" + pv + "</span></p>"
-    + '<button type="button" class="rgi__b wide" data-h="ok">Got it</button>';
+  var title = esc(short(KIND === "exp" ? "Christmas Experiences to Book Near You" : pageTitle() || "Christmas near you", 46));
+  var me = esc(S.mine || "Matt");
+  var bubble = !GROUPS ? "Found this gift guide for the kids. Thought you would like it:" : KIND === "exp" ? "Want to book a Christmas experience together? Tap I\u2019m in:" : KIND === "train" ? "Want to ride this Christmas train with us? Tap I\u2019m in:" : "Want to come with us? Tap I\u2019m in:";
+  var art1 = '<div class="rgh-phone"><div class="rgh-from">' + me + '</div><div class="rgh-bub">' + esc(bubble) + '<span class="rgh-lk"><span class="rgh-lki">' + (GROUPS ? ICON.share : ICON.gift) + '</span><span class="rgh-lkt"><b>' + title + "</b><small>rallytakesthetrain.com</small></span></span></div></div>";
+  var av = function (list) { var h = ""; for (var i = 0; i < list.length; i++) h += '<span style="background:' + color(list[i]) + '">' + list[i].charAt(0) + "</span>"; return '<div class="rgi__av" aria-hidden="true">' + h + "</div>"; };
+  if (!GROUPS) return [
+    { h: "Send the guide", p: "Tap " + tap + " and pick a friend. A text, WhatsApp or email, whatever you use.", art: art1 },
+    { h: "They see it is from you", p: "The guide opens with your name on it, ready to browse.", art: '<div class="rgh-mini"><p class="rgh-eb">Sent to you</p><p class="rgh-mh">' + me + ' sent you a gift guide</p><span class="rgh-btn">Open the gift guide</span></div>' },
+    { h: "Shop together", p: "They can start a gift list for the kids, or send the guide on.", art: '<div class="rgh-mini"><p class="rgh-mh">' + ICON.gift + ' Gift list</p><span class="rgh-ln"><i></i><b></b></span><span class="rgh-ln"><i class="on"></i><b style="width:62%"></b></span><span class="rgh-ln"><i></i><b style="width:48%"></b></span></div>' }
+  ];
+  return [
+    { h: "Send it to a friend", p: "Tap " + tap + " and pick anyone. Your first name goes with it, so they know it is you.", art: art1 },
+    { h: "They tap I\u2019m in", p: "No app and no sign up. Just their first name and one tap.", art: '<div class="rgh-mini"><p class="rgh-eb">You\u2019re invited</p><p class="rgh-mh">' + me + " invited you</p>" + '<span class="rgh-row"><span class="rgh-in">Sarah</span><span class="rgh-btn rgh-tapme">I\u2019m in</span></span></div>' },
+    { h: "Everyone sees who is coming", p: "The list fills in live, and you get a note in the bell each time a friend says yes.", art: '<div class="rgh-mini rgh-grp">' + av([S.mine || "Matt", "Jess", "Sarah"]) + '<p class="rgh-gl"><b>' + me + ", Jess and Sarah</b> are in.</p></div>" + '<div class="rgh-toast"><span class="rgh-bell" aria-hidden="true"></span><span><b>Sarah is in</b><small>' + title + "</small></span></div>" }
+  ];
 }
-var helpFrom = null;
+function helpHtml(from) {
+  var sl = helpSlides(), n = sl.length;
+  var cta = from === "sheet" ? "Back to sending" : from === "card" ? "Got it" : (GROUPS ? "Invite a friend now" : "Send it now");
+  return '<button type="button" class="rgh__x" aria-label="Close">\u00d7</button>'
+    + '<p class="rgi__eb" style="margin-right:44px">How it works</p>'
+    + '<h2 class="rgh__t" id="rgh-h">' + (!GROUPS ? "Pick gifts together" : KIND === "train" ? "Ride together" : KIND === "exp" ? "Book it together" : "Plan it together") + "</h2>"
+    + '<div class="rgh-sl" tabindex="0" aria-label="How it works, ' + n + ' steps">'
+    + sl.map(function (s, i) { return '<section class="rgh-s" role="group" aria-roledescription="step" aria-label="Step ' + (i + 1) + " of " + n + '"><div class="rgh-art" aria-hidden="true"><span class="rgh-no">' + (i + 1) + "</span>" + s.art + '</div><h3 class="rgh-sh">' + s.h + '</h3><p class="rgh-sp">' + s.p + "</p></section>"; }).join("")
+    + "</div>"
+    + '<div class="rgh-nav"><div class="rgh-dots">' + sl.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + '"' + (i ? "" : ' aria-current="step"') + "><i></i></button>"; }).join("") + "</div>"
+    + '<button type="button" class="rgi__b rgh-next" data-h="next">Next</button></div>'
+    + '<p class="rgh__pv">' + ICON.lock + "<span>" + (GROUPS ? "Only first names are shown, and only to people with the link." : "No sign up. Only your first name goes with the link.") + "</span></p>"
+    + '<p class="rgi__sr" aria-live="polite" id="rgh-live"></p>'
+    + '<template id="rgh-cta">' + cta + "</template>";
+}
+var helpFrom = null, helpCtx = "";
 function help(from) {
   addCss(); if ($(".rgh")) return;
-  helpFrom = d.activeElement;
+  helpFrom = d.activeElement; helpCtx = from || "sheet";
   var box = d.createElement("div"); box.className = "rgh";
-  box.innerHTML = '<div class="rgh__bg"></div><div class="rgh__c" role="dialog" aria-modal="true" aria-labelledby="rgh-h" tabindex="-1">' + helpHtml() + "</div>";
+  box.innerHTML = '<div class="rgh__bg"></div><div class="rgh__c" role="dialog" aria-modal="true" aria-labelledby="rgh-h" tabindex="-1">' + helpHtml(helpCtx) + "</div>";
   d.body.appendChild(box); html.classList.add("rgh-open");
-  ga("invite_help_open", { from: from || "sheet", kind: KIND });
-  var c = $(".rgh__c", box), shut = function () { helpClose(); };
-  $(".rgh__bg", box).onclick = shut; $(".rgh__x", box).onclick = shut; $('[data-h="ok"]', box).onclick = shut;
+  ga("invite_help_open", { from: helpCtx, kind: KIND });
+  var c = $(".rgh__c", box), sl = $(".rgh-sl", box), dots = [].slice.call(box.querySelectorAll(".rgh-dots button")), next = $(".rgh-next", box), n = dots.length, cur = 0, seenAll = false;
+  var ctaText = ($("#rgh-cta", box) || {}).innerHTML || "Got it";
+  var shut = function () { helpClose(); };
+  function go(i, instant) { i = Math.max(0, Math.min(n - 1, i)); var x = i * sl.clientWidth; if (sl.scrollTo) sl.scrollTo({ left: x, behavior: instant || reduced() ? "auto" : "smooth" }); else sl.scrollLeft = x; mark(i); }
+  function mark(i) {
+    if (i === cur && next.getAttribute("data-i") === String(i)) return;
+    cur = i; next.setAttribute("data-i", String(i));
+    dots.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    var last = i === n - 1; next.textContent = last ? ctaText : "Next"; next.classList.toggle("rgh-go", last);
+    if (last && !seenAll) { seenAll = true; ga("invite_help_done", { from: helpCtx, kind: KIND }); }
+    var lv = $("#rgh-live", box); if (lv) lv.textContent = "Step " + (i + 1) + " of " + n + ". " + ($(".rgh-sh", sl.children[i]) || {}).textContent;
+    [].forEach.call(sl.children, function (s, k) { s.classList.toggle("on", k === i); });
+  }
+  var st = 0; sl.addEventListener("scroll", function () { clearTimeout(st); st = setTimeout(function () { mark(Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth))); }, 60); }, { passive: true });
+  dots.forEach(function (b) { b.addEventListener("click", function () { go(+b.getAttribute("data-i")); }); });
+  next.addEventListener("click", function () {
+    if (cur < n - 1) { go(cur + 1); return; }
+    ga("invite_help_cta", { from: helpCtx, kind: KIND });
+    shut();
+    if (helpCtx === "bar") setTimeout(function () { if (!openSheet()) { var t = $(".rib__tx") || $(".rib__go"); t && t.click(); } }, 120);
+  });
+  mark(0); sl.children[0].classList.add("on");
+  $(".rgh__bg", box).onclick = shut; $(".rgh__x", box).onclick = shut;
   /* keep the share sheet underneath from reacting to taps and keys meant for this one */
   ["click", "pointerdown", "mousedown", "touchstart", "touchend"].forEach(function (ev) { box.addEventListener(ev, function (e) { e.stopPropagation(); }, false); });
   box.addEventListener("keydown", function (e) {
     e.stopPropagation();
     if (e.key === "Escape") { e.preventDefault(); shut(); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { if (e.target && e.target.tagName === "INPUT") return; e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); return; }
     if (e.key !== "Tab") return;
-    var f = [].filter.call(box.querySelectorAll("button"), function (x) { return x.offsetParent !== null; }); if (!f.length) return;
+    var f = [].filter.call(box.querySelectorAll("button,[tabindex='0']"), function (x) { return x.offsetParent !== null; }); if (!f.length) return;
     if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
-  /* swipe down to close on phones */
-  var y0 = null, dy = 0;
-  c.addEventListener("touchstart", function (e) { y0 = c.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
-  c.addEventListener("touchmove", function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); c.style.transform = dy ? "translateY(" + dy + "px)" : ""; }, { passive: true });
+  /* drag down to close on phones (only a mostly downward drag, so sideways swipes stay with the steps) */
+  var y0 = null, x0 = 0, dy = 0, down = false;
+  c.addEventListener("touchstart", function (e) { y0 = c.scrollTop <= 0 ? e.touches[0].clientY : null; x0 = e.touches[0].clientX; dy = 0; down = false; }, { passive: true });
+  c.addEventListener("touchmove", function (e) { if (y0 === null) return; var my = e.touches[0].clientY - y0, mx = Math.abs(e.touches[0].clientX - x0); if (!down && (my < 8 || mx > my)) { if (mx > 10) y0 = null; return; } down = true; dy = Math.max(0, my); c.style.transform = "translateY(" + dy + "px)"; }, { passive: true });
   c.addEventListener("touchend", function () { if (y0 === null) return; if (dy > 90) shut(); else c.style.transform = ""; y0 = null; });
-  setTimeout(function () { if (phone()) c.focus({ preventScroll: true }); else { var ok = $('[data-h="ok"]', box); ok && ok.focus(); } }, 60);
+  setTimeout(function () { if (phone()) c.focus({ preventScroll: true }); else next.focus(); }, 60);
 }
+function reduced() { try { return w.matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) { return false; } }
 function helpClose() {
   var b = $(".rgh"); if (!b) return;
   b.remove(); html.classList.remove("rgh-open");

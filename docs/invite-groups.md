@@ -97,3 +97,12 @@ is from you, shop together). GA4: `invite_help_open` (from sheet or card, kind),
 small "? How it works" tab on the top edge of the sticky bar on every page that has it (`.rgh-tab`, absolutely placed on
 `.rib`, so the bar does not change size; its tap area is 42px tall). A tap before the script has loaded loads it and opens
 the sheet (`__rghWant`). It hides with the bar (closed, typing, the bell card open). GA4: `invite_help_open` with `from: bar`.
+
+**Walkthrough** (Dec 15 2026, Matt: "make this 10x better on mobile"): the How it works sheet is three swipeable steps, each
+a picture of what really happens on a navy card (the text your friend gets with the link preview and this page's title;
+the I'm in card with a tap pulse; the group with the "Sarah is in" bell note sliding in), one heading and one line each.
+Native scroll snapping for the swipe, dots (44px tap targets), Next, arrow keys, a drag down to close, and it fits a
+360 x 640 phone without scrolling. The last step's button turns the lesson into a share: "Invite a friend now" (or "Send
+it now" on gift guides) closes the sheet and opens the share sheet when opened from the bar; "Back to sending" from the
+share sheet; "Got it" from a landing card. GA4: `invite_help_open`, `invite_help_done` (reached the last step),
+`invite_help_cta`.
