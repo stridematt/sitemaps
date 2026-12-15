@@ -495,6 +495,7 @@ assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/
   const P = async (q) => { const r = await S(q); return r.place ? r.place.nm : ""; };
   assert.equal(await P("salem ma"), "Salem, MA", "a state named after the town is that town, not Salem, OR");
   assert.equal(await P("winnemucca"), "Winnemucca, NV", "a town without a guide is found in the U.S. place list");
+  { const sm = await S("salem ma"); assert.equal(sm.geo.nm, "Salem, MA"); assert.ok(Math.abs(sm.geo.lat - 42.58) < 0.01, "where the results are, for the hotel row (Dec 14 2026)"); }
   assert.ok((await S("winnemucca")).g.length > 0, "and answered with the closest guides");
   assert.equal(await P("elkin"), "Elkin, NC", "a real town before a near spelling (it used to answer Elgin, IL)");
   assert.equal(await P("seneca sc christmas"), "Seneca, SC");
@@ -519,4 +520,5 @@ assert.ok(/G\.pg=group\('pg','On Rally'/.test(SS_JS) && /'This weekend in '/.tes
   assert.deepEqual(H.map((x) => x.nm), ["San Diego", "New York City", "Santa", "San Marcos", "Tacoma"], "the place found, not the words typed; no ZIP codes, test words, phone numbers or the same place twice");
   assert.equal((await trending({}, 1e12 + 1000)).length, 5, "kept for an hour"); }
 assert.ok(/function preload\(\)/.test(SS_JS) && /'This weekend near '/.test(SS_JS) && /'Families are searching'/.test(SS_JS) && /function phStart\(\)/.test(SS_JS), "the empty sheet previews this weekend, families' searches and types examples");
+assert.ok(/stay22\.com\/allez\/roam\?'\+\['aid=rallytakesthetrain'/.test(SS_JS) && /track\('stay22_click',\{placement:'site_search'/.test(SS_JS) && /Need a hotel for Christmas or New Year/.test(SS_JS), "the Stay22 hotel row under the gift banner, counted as stay22_click");
 console.log("sitesearch ok");

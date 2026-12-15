@@ -424,7 +424,9 @@ export async function siteSearchJson(request, env, ctx, deps) {
   }
   const pg = pagesFor(toks);
   const hot = !toks.length && near ? await within(trending(env), 400, []) : undefined;
-  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, hot };
+  // Dec 14 2026: where the results are, for the Stay22 hotel row (two decimals is about a kilometer)
+  const geo = pt ? { lat: Math.round(pt.lat * 100) / 100, lng: Math.round(pt.lng * 100) / 100, nm: placeOut ? String(placeOut.nm).replace(/^ZIP \d+$/, "") : where !== "you" ? where : "" } : null;
+  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, geo, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, hot };
   const T2 = Date.now();
   try { await addLive(out, ctx, Object.assign({}, deps, globeP ? { getGlobe: () => globeP } : {}, { liveWait: 250 })); } catch (e) { console.log("ss live", e && e.message); }
   tm.live = Date.now() - T2;
@@ -534,6 +536,7 @@ const SVG = {
   clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
   arrow: '<path d="m9.5 6 6 6-6 6"/>',
   x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  bed: '<path d="M3.5 18.5v-10M3.5 14.5h17v4M20.5 14.5v-2a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11.5" r="1.8"/>',
   locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7"/>'
 };
 const ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SVG.search}</svg>`;
@@ -593,6 +596,7 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-tg{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;vertical-align:2px;font-family:inherit}'+
 '.s-tg--free{background:#e6f5ea;color:var(--ss-grn)}.s-tg--days{background:#fde8e7;color:#b3261e}'+
 '.s-o.s-gpo{margin:8px 12px 4px;border:1px solid #f1d9a8;border-radius:14px;background:linear-gradient(90deg,#fff7e6,#fff 70%)}.s-gpo .s-ib{background:#fde8e7;color:#b3261e}.s-gpo .s-on{font-weight:700}'+
+'.s-o.s-hto{border-color:#cfe0f2;background:linear-gradient(90deg,#eef5fc,#fff 70%)}.s-hto .s-ib{background:#e3eefa;color:#1f4f8a}'+
 '.s-tg--ad{background:var(--ss-soft);color:var(--ss-sub)}'+
 '.s-ar{flex:none;width:18px;height:18px;color:#a3abbb}'+
 '.s-top{margin:4px 12px 2px;padding:14px;border:1px solid var(--ss-line);border-radius:16px;background:linear-gradient(180deg,#fff,#f7f9fc)}'+
@@ -645,6 +649,13 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ymd(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
 function today(){return ymd(new Date())}
+/* Dec 14 2026 (Matt: "add a need a hotel during christmas or new years? to search under gifts and integrate with stay
+   22"): Stay22's Allez link (aid rallytakesthetrain) opens hotel results for the place searched, on the partner site
+   Stay22 picks, with Rally's affiliate tag. Christmas nights (Dec 24 to 26) until Christmas, then New Year's (Dec 31 to
+   Jan 2); gone after Jan 1. The click is stay22_click (already a GA4 key event), placement site_search. */
+function stay(j){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate();if(m!==11&&!(m===0&&dd<=1))return null;var g=j&&j.geo;if(!g||g.lat==null)return null;
+ var xm=m===11&&dd<=25,yy=m===0?y-1:y,ci=xm?yy+'-12-24':yy+'-12-31',co=xm?yy+'-12-26':(yy+1)+'-01-02';
+ return{u:'https://www.stay22.com/allez/roam?'+['aid=rallytakesthetrain','lat='+g.lat,'lng='+g.lng,'checkin='+ci,'checkout='+co,'adults=2','campaign=site_search'].join('&'),xm:xm,nm:g.nm||''}}
 function dleft(){var n=new Date(),c=new Date(n.getFullYear(),11,25);return Math.ceil((c-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
 function md(s){var t=new Date(s+'T12:00:00');return MON[t.getMonth()]+' '+t.getDate()}
 function tm(t){var m=/^(\d\d):(\d\d)/.exec(t||'');if(!m)return'';var h=+m[1],ap=h>=12?'pm':'am';h=h%12||12;return h+(m[2]==='00'?'':':'+m[2])+' '+ap}
@@ -713,6 +724,8 @@ function pick(o,e){var href=o.getAttribute('data-h')||o.getAttribute('href'),q=i
  if(tt==='book'&&/\/__rtt\/book\/viator%3A/i.test(href)){var vi=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]),von=o.querySelector('.s-on');track('site_search_book_sheet',{link_url:href,item_name:von?von.textContent:'',offer_id:vi,search_term:String(q||'').slice(0,80)});try{w.rttBk.open({surface:'search',lightframe:'new_tab',placement:'site_search',id:vi,name:von?von.textContent:'',partner:'viator',price:+(o.getAttribute('data-lo')||0),cur:o.getAttribute('data-cur')||'USD',pos:+(o.getAttribute('data-i')||0),city:'',page_type:'search',kind:'christmas_experience'});w.rttBk.newTab()}catch(x){}
   if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href+(href.indexOf('?')<0?'?':'&')+'from=site_search','_blank','noopener')}return}
  if(tt==='book'){bookTab(href,o,q,e);return}
+ if(tt==='hotel'){track('stay22_click',{placement:'site_search',stay:o.getAttribute('data-stay')||'',city:LJ&&LJ.geo?LJ.geo.nm:'',search_term:q.slice(0,80),link_url:href});
+  if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href,'_blank','noopener')}return}
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
 /* Dec 9 2026 (Matt: "for all fareharbor links in search change to open in new tab v.s. use lightframe", "track and
    search fareharbor paid"): the booking sheet over the search is gone. A FareHarbor partner row opens FareHarbor in a new
@@ -835,6 +848,8 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
  if(gf)h+=group('gifts','Gift ideas',gf);else h+=gp;
+ var hs=j.kind!=='eve'&&(g||ev||tr||ex)?stay(j):null;
+ if(hs){var hn=hs.nm?String(hs.nm).split(',')[0]:'';h+='<div role="presentation">'+opt('hotel',i++,hs.u,box('bed'),'Need a hotel for Christmas or New Year\u2019s?',(hn?'Family hotels near '+hn:'Family hotels nearby')+' \u00b7 '+(hs.xm?'Dec 24 to 26':'Dec 31 to Jan 2'),'<span class="s-tg s-tg--ad">Stay22</span><span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo data-stay="'+(hs.xm?'christmas':'new_year')+'"','s-gpo s-hto')+'</div>'}
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
@@ -842,7 +857,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  list.innerHTML=h;index();
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
- if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
+ if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo|hotel)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
