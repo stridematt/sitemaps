@@ -24,8 +24,27 @@
      POST /rtt/group/claim {g,path,name,title,dev}   the sender's browser, when they share
      POST /rtt/group/join  {g,path,from,name,title,dev}   "I'm in"
      GET  /rtt/group/mine?dev=&since=          who joined my groups since I last looked (for the bell) */
-import { GROUP_JS } from "./client.js";
-export { GROUP_JS };
+import { GROUP_JS as CLIENT } from "./client.js";
+import { TR_NIGHT_SCENE } from "../trains-night.js";
+// Dec 15 2026 (Matt: "make the train rally on the train from christmas eve express so the design matches"): the engine in
+// the How it works walkthrough is the same drawing as the night scene at the top of the pages (Rally in his Santa hat at
+// the window of the red engine). It is cut out of TR_NIGHT_SCENE here, so the two can never drift apart: the first car,
+// without its smoke, lamp beam and glow, with the wheel picture carried along.
+export function rallyEngineSvg(scene = TR_NIGHT_SCENE) {
+  const i = scene.indexOf('<g class="xn-car"'); if (i < 0) return "";
+  let depth = 0, j = -1; const re = /<g\b|<\/g>/g; re.lastIndex = i;
+  for (let m; (m = re.exec(scene));) { depth += m[0] === "<g" ? 1 : -1; if (!depth) { j = m.index + m[0].length; break; } }
+  if (j < 0) return "";
+  const car = scene.slice(i, j), inner = car.slice(car.indexOf(">") + 1, -4)
+    .replace(/<circle class="xn-puff[^>]*\/>/g, "").replace(/<[a-z]+ [^>]*url\(#xn-(?:beam|halo)\)[^>]*\/>/g, "")
+    .replace(/href="#xn-wheel" class="xn-wheel"/g, 'href="#rgh-wheel"');
+  const wheel = (/<image id="xn-wheel"[^>]*\/>/.exec(scene) || [""])[0].replace('id="xn-wheel"', 'id="rgh-wheel"');
+  if (!wheel || /url\(#/.test(inner)) return "";
+  return `<svg class="rgh-train" viewBox="-29 -61 66 62" aria-hidden="true" focusable="false"><defs>${wheel}</defs>${inner}</svg>`;
+}
+const ENGINE = rallyEngineSvg();
+// the simple engine drawn for the first version stays as the fallback if the scene ever changes shape
+export const GROUP_JS = ENGINE ? CLIENT.replace(/var TRAIN = '[^']*';/, () => "var TRAIN = " + JSON.stringify(ENGINE).replace(/<\//g, "<\\/") + ";") : CLIENT;
 function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 export const GROUP_API = "/rtt/group/";
 export const GROUP_JS_PREFIX = "/rtt/group.";
