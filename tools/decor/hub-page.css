@@ -79,13 +79,13 @@ html:has(#rdx),body:has(#rdx){overflow-x:clip}
 .rdx-tile{display:flex;flex-direction:column;padding:10px;background:#fff;border:1px solid var(--ln);border-radius:16px}
 .rdx-tile__img img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px}
 .rdx-tile__k{margin:8px 0 0;font:800 .72rem Poppins,Nunito,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--r)}
-.rdx-tile__k a{display:inline-block;padding:6px 0;text-decoration:none}
+.rdx-tile__k a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .rdx-tile h3{margin:0 0 6px;font:700 .92rem/1.3 Nunito,Poppins,system-ui,sans-serif;color:var(--ink);letter-spacing:0}
 .rdx-tile__p{display:block;min-height:1.4em;margin:0 0 10px;font-weight:800;color:var(--n)}.rdx-tile__p b{color:var(--r)}
 .rdx a.rdx-tile__buy{margin-top:auto}
 /* guides, tips, story, faq */
 .rdx-gcols{display:grid;gap:22px}
-.rdx-gcol h3{margin:0 0 6px;font-size:1.12rem;font-weight:600}.rdx-gcol h3 a{display:inline-block;padding:6px 0;text-decoration:none}
+.rdx-gcol h3{margin:0 0 6px;font-size:1.12rem;font-weight:600}.rdx-gcol h3 a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .rdx-gcol ul{list-style:none;margin:0;padding:0}
 .rdx-gcol li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--ln);font-size:.98rem}
 .rdx-gcol li a{flex:1;display:flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none}.rdx-gcol li span{color:var(--mut);font-size:.85rem;white-space:nowrap}
