@@ -98,6 +98,15 @@
     // the cards
     if (!hub) {
     const ol = q('ol.gg2-list', main), tpl = first.cloneNode(true);
+    // Dec 15 2026: a page that was rebuilt before may have lost Kelsey's take or the note from its first card, and
+    // some first cards carried a second plain paragraph that then repeated on every card. The template card gets
+    // one description paragraph, then the take and the note, borrowed from any card that still has them.
+    {
+      const body = q('.gg2-item__b', tpl), btns = q('.gg2-btns', body);
+      [...body.children].filter((n) => n.tagName === 'P' && !n.className).slice(1).forEach((n) => n.remove());
+      if (!q('.gg2-take', body)) { const t = q('ol.gg2-list .gg2-take', main); if (t) body.insertBefore(t.cloneNode(true), btns); }
+      if (!q('.gg2-note', body)) { const t = q('ol.gg2-list .gg2-note', main); if (t) body.insertBefore(t.cloneNode(true), btns); }
+    }
     ol.innerHTML = '';
     spec.items.forEach((it, i) => {
       const li = tpl.cloneNode(true);
@@ -109,9 +118,9 @@
       const desc = [...q('.gg2-item__b', li).children].find((n) => n.tagName === 'P' && !n.className);
       desc.innerHTML = rich(it.desc);
       const take = q('.gg2-take', li);
-      if (it.take) q('blockquote p', take).innerHTML = rich(it.take); else take.remove();
+      if (take) { if (it.take) q('blockquote p', take).innerHTML = rich(it.take); else take.remove(); }
       const note = q('.gg2-note', li);
-      if (it.worth) note.innerHTML = '<b>Worth knowing:</b> ' + rich(it.worth); else note.remove();
+      if (note) { if (it.worth) note.innerHTML = '<b>Worth knowing:</b> ' + rich(it.worth); else note.remove(); }
       const a = q('.gg2-btns a', li);
       a.setAttribute('href', linkFor(it.asin));
       a.setAttribute('data-asin', it.asin);
