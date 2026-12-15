@@ -192,7 +192,7 @@ const names = (evs) => evs.map((e) => e[0]);
 // seats are short
 { const ins = (r) => TR.trCheckPop(r, day).includes(`class="rtt-cp__ins"`);
   assert.ok(ins(ride), "on by default while seats are short"); assert.ok(!ins({ ...ride, story: { cp_insight: false } }), "a story can turn it off");
-  assert.ok(ins({ ...ride, fh_open: 9 }) && TR.trCheckPop({ ...ride, fh_open: 9 }, day).includes("Christmas trains are selling fast. Book now to get your spots."), "every ride gets urgency; plenty of seats says selling fast, not sell out");
+  assert.ok(ins({ ...ride, fh_open: 9 }) && TR.trCheckPop({ ...ride, fh_open: 9 }, day).includes("This train experience is trending and will sell out. Book now."), "every ride gets the trending line");
   const h = TR.trCheckPop({ ...ride, story: { cp_insight: true }, few_left: true }, day);
   const tip = (h.match(/<p class="rtt-cp__inst">([^<]*)<\/p>/) || [])[1] || "", nm = (h.match(/data-name="([^"]*)"/) || [])[1] || "";
   assert.equal(tip, `Seats on the ${nm} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of the ${nm}.`, tip);
