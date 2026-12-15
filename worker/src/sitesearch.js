@@ -325,11 +325,18 @@ export async function trending(env, now = Date.now()) {
   HOT = { at: now, list }; return list;
 }
 
+/* Dec 14 2026 (Matt: "if someone searches sitemap xml or a bot does it say this search is blocked"): searches for site
+   files and probes ("sitemap xml", "robots txt", "wp-admin", ".env", SQL or script bits, runs of brackets) and searches
+   from crawlers and scripts get "This search is blocked." and are left out of the search log and the dashboard. */
+const SS_BLOCK = /\b(?:site\s*map|sitemap|robots(?:\s*|\.)txt|wp[\s_-]*(?:admin|login|content|includes|json)|xmlrpc|phpmyadmin|cgi[\s_-]*bin|etc\s*passwd|union\s+select|select\s+\S+\s+from|drop\s+table|javascript\s*:)\b|\.env\b|\.(?:php|asp|aspx|jsp|xml)\b|<\s*script|[{}<>|\\$;`]{3,}|(.)\1{7,}/i;
+const SS_BOT = /bot\b|bot\/|crawl|spider|slurp|headless|python-requests|python-urllib|curl\/|wget|scrapy|go-http-client|httpclient|java\/|okhttp|axios\/|node-fetch|libwww|facebookexternalhit|preview/i;
+export function ssBlocked(raw, request) { const ua = (request && request.headers && request.headers.get("user-agent")) || ""; return SS_BLOCK.test(String(raw || "")) || (!!ua && SS_BOT.test(ua)); }
 export async function siteSearchJson(request, env, ctx, deps) {
   const u = new URL(request.url), cf = request.cf || {};
   const raw = (u.searchParams.get("q") || "").slice(0, 80).replace(/([a-z]{3,})[\s,]+me\s*$/i, (m, w) => (/^(near|around|to|for|with|by|help|tell|show)$/i.test(w) ? m : w + " maine"));
   const toks = nfTokens(raw).filter((w) => !/^(nearby|around|closest|close|today|tonight|weekend|this|free|whats|things|do|fun|best|top|ideas)$/.test(w)).map(fixKind);
   const when = /\bweekend\b/i.test(raw) ? "wk" : /\b(today|tonight)\b/i.test(raw) ? "today" : "";
+  if (ssBlocked(u.searchParams.get("q") || "", request)) return { ok: 1, blocked: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [], pg: [] };
   // "near me" typed, or only a kind of event ("santa", "christmas lights", "polar express"): around the reader
   const near = u.searchParams.get("near") === "1" || /\b(near me|nearby|around me|close to me|closest)\b/i.test(raw) || (toks.length > 0 && toks.every((w) => KIND_OF[norm(w)]));
   let lat = parseFloat(u.searchParams.get("lat")), lng = parseFloat(u.searchParams.get("lng"));
@@ -472,7 +479,7 @@ export async function searchLog(request, env, ctx) {
   const j = await bodyJson(request, 1500), db = env && env.OFFERS_DB;
   if (!j || !db) return reply(204);
   const q = cleanQ(j.q), ev = String(j.ev || "");
-  if (q.length < 2 || personal(q) || !/^(view|zero|pick|enter|left)$/.test(ev)) return reply(204);
+  if (q.length < 2 || personal(q) || ssBlocked(q, request) || !/^(view|zero|pick|enter|left)$/.test(ev)) return reply(204);
   const day = new Date().toISOString().slice(0, 10), cc = String((request.cf && request.cf.country) || "").slice(0, 2);
   const col = { view: "n", zero: "zero", pick: "picks", enter: "enters", left: "left_" }[ev];
   const st = [db.prepare(`INSERT INTO search_log (day, q, country, ${col}, place, kind, results) VALUES (?1, ?2, ?3, 1, ?4, ?5, ?6)
@@ -841,7 +848,8 @@ function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)ret
   track('site_search_request',{search_term:String(body.q).slice(0,80),newsletter:body.nl});track('generate_lead',{lead_source:'search_request',value:1,currency:'USD'})
  }).catch(function(){bt.disabled=false;bt.textContent='Send request';er.textContent='That didn\u2019t send. Please check your connection and try again.';er.hidden=false})}
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
-function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;if(!refilter&&j.when&&F==='all')setF(j.when);if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
+function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;
+ if(j&&j.blocked){list.innerHTML='<p class="s-nt" role="status">This search is blocked.</p>';fbar.hidden=true;index();if(ask)ask.innerHTML='';logged[qlabel||q]=1;sentQ=qlabel||q;say('This search is blocked.');return}if(!refilter&&j.when&&F==='all')setF(j.when);if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
  var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl?' near '+esc(pl):'';
  var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&x.u===j.place.u;var row=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+'\u00a0mi':''),'','',top?'s-top':'');
  if(x.lv){var cn=String(x.nm).split(',')[0];if(top)row+=lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<b><span class="s-lvd"></span>LIVE</b><span class="s-lvt">Watch live in '+esc(cn)+'</span>'+(x.lvn?'<span class="s-lvn">'+plural(x.lvn,'video','videos')+'</span>':''),' s-lvrow');else row='<div class="s-lw" role="presentation">'+row+lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<span class="s-lvd"></span>LIVE')+'</div>'}
