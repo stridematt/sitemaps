@@ -46,7 +46,10 @@ async function run(search, act) {
 { assert.ok(!TR.trCheckPop(ride, day).includes(`class="rtt-cp__pick"`), "none by default");
   const h = TR.trCheckPop({ ...ride, story: { cp_rec: { name: "Private Lounge Adirondack Lodge", why: "It is your own cozy lounge at the back of the train." } } }, day);
   assert.ok(h.includes("We recommend the <b>Private Lounge Adirondack Lodge</b> for this train. It is your own cozy lounge at the back of the train.") && !/for this train:/.test(h) && h.includes("Santa&rsquo;s pick"));
-  assert.ok(h.indexOf("rtt-cp__pick") > h.indexOf("rtt-cp__tiles") && h.indexOf("rtt-cp__pick") < h.indexOf("rtt-cp__go"), "after the checks, before the button");
+  assert.ok(h.indexOf("class=\"rtt-cp__pick\"") > h.indexOf("class=\"rtt-cp__go\""), "under the booking button");
+  const dn = h.slice(h.indexOf("data-cp-done"));
+  assert.ok(dn.indexOf("rtt-cp__tiles") < dn.indexOf("class=\"rtt-cp__urg") && dn.indexOf("class=\"rtt-cp__urg") < dn.indexOf("class=\"rtt-cp__go\""), "tiles, urgency, then the button");
+  assert.ok(!/Live prices and seat-by-seat availability/.test(h), "no repeat line");
   ok("check pop: per-ride recommendation after the checks"); }
 // Dec 15 2026: Text a friend opens the messages app with the train's name, the line Matt wrote and the address
 { assert.ok(!TR.trCheckPop(ride, day).includes(`class="rtt-cp__txt"`), "off by default");
@@ -186,7 +189,7 @@ const names = (evs) => evs.map((e) => e[0]);
   const tip = (h.match(/<p class="rtt-cp__inst">([^<]*)<\/p>/) || [])[1] || "", nm = (h.match(/data-name="([^"]*)"/) || [])[1] || "";
   assert.equal(tip, `Seats on the ${nm} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of the ${nm}.`, tip);
   assert.ok(!/Blue Ridge\b/.test(tip) || /Blue Ridge/.test(nm), "train name, not the town");
-  assert.ok(h.lastIndexOf("rtt-cp__ins\"") > h.indexOf("rtt-cp__tiles") && h.lastIndexOf("rtt-cp__ins\"") < h.indexOf("rtt-cp__go"), "after the checks, before the button");
+  assert.ok(h.lastIndexOf("rtt-cp__ins\"") > h.indexOf("class=\"rtt-cp__go\""), "after the checks, under the booking button");
   const w = h.slice(h.indexOf("data-cp-wait"), h.indexOf("data-cp-done"));
   assert.ok(w.indexOf("rtt-cp__ins") > -1 && w.indexOf("rtt-cp__ins") < w.indexOf("rtt-cp__steps"), "also shown during the checks, above the step list");
   assert.ok(h.includes("Seats open for now</h2>") && h.includes("This train experience is trending and will sell out. Book now."), "result and urgency lines");
