@@ -3632,6 +3632,17 @@ body:has(#fareharbor-lightframe.fareharbor-is-showing) .rtt-mxs{display:none!imp
 @media (max-width:560px){.rtt-mxs{padding:8px 8px max(8px,env(safe-area-inset-bottom))}.rtt-mxs__in{border-radius:18px;padding:10px 6px 10px 14px;gap:8px}.rtt-mxs__t b{font-size:14.5px}.rtt-mxs a.rtt-mxs__go{padding:0 14px!important;font-size:14px!important}}
 @media (prefers-reduced-motion:no-preference){.rtt-mxs:not([hidden]) .rtt-mxs__in{animation:rtt-mxs-in .25s ease-out}@keyframes rtt-mxs-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}}
 </style>`;
+// Dec 15 2026 (Matt: "i want this on the page the second they click from the ad"): the checking popup, its styles and
+// its script move to the very top of <body>, so the browser builds and shows it before it reads the rest of the page
+// (the site header, photos and ride content), instead of after all of it
+export function trCpFirst(o) {
+  const a = o.indexOf('<div class="rtt-cp" id="rtt-cp"'), js = o.indexOf('<script id="rtt-cp-js">');
+  if (a < 0 || js < a) return o;
+  const b = o.indexOf("</script>", js); if (b < 0) return o;
+  const m = /<body[^>]*>/i.exec(o); if (!m || m.index > a) return o;
+  const blk = o.slice(a, b + 9), at = m.index + m[0].length;
+  return o.slice(0, at) + blk + o.slice(at, a) + o.slice(b + 9);
+}
 // the ticket row's styles, click count and FareHarbor overlay, once, on any page that has a ticket row
 function trBuyAssets(html) {
   if (!html || !(html.includes("data-buy-go") || html.includes("data-tr-alert"))) return html;
@@ -3644,7 +3655,7 @@ function trBuyAssets(html) {
   if (!o.includes('id="rtt-buy-js"')) o = o.replace(/<\/body>/, () => TR_BUY_JS + "</body>");
   if (!o.includes('id="rtt-lf-js"')) o = o.replace(/<\/body>/, () => TR_LF + "</body>");
   if (!o.includes('id="rtt-adpop-js"')) o = o.replace(/<\/body>/, () => TR_ADPOP_JS + "</body>");
-  return o;
+  return trCpFirst(o);
 }
 // the loader for TR_HUB/adpop/<ride>.json: on a page that is not the ride's own page, a visitor whose ad click carried
 // rtt_ride (kept for the session) gets that ride's checking popup; its own script decides whether to show it (ad
@@ -5556,7 +5567,7 @@ if(!P.hidden&&m!=="cta")pe("check_pop_close",{method:m||"other"});T.forEach(clea
 function key(e){if(e.key==="Escape")close("escape");else if(e.key==="Tab"){var f=[].filter.call(box.querySelectorAll("a[href],button,input:not([name=website])"),function(x){return x.offsetParent});if(!f.length)return;var a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}}
 P.querySelector(".rtt-cp__bg").addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});var tsY=0;box.addEventListener("touchstart",function(e){tsY=e.touches[0].clientY},{passive:true});box.addEventListener("touchmove",function(e){var dy=e.touches[0].clientY-tsY;if(box.scrollHeight<=box.clientHeight+1||(box.scrollTop<=0&&dy>0)||(box.scrollTop+box.clientHeight>=box.scrollHeight-1&&dy<0))e.preventDefault()},{passive:false});
 [].forEach.call(P.querySelectorAll("[data-cp-x]"),function(x){x.addEventListener("click",function(){close(x.classList.contains("rtt-cp__x")?"close_button":"outside")})});
-var t0=0,stage="checking",V=P.getAttribute("data-variant")||"";function pe(n,x){x=x||{};x.ride=P.getAttribute("data-ride");x.popup_variant=V;x.popup_test=ab;x.phase=stage;if(t0)x.seconds_open=Math.round((Date.now()-t0)/1e3);if(window.__rttEv)window.__rttEv(n,x);else try{window.gtag&&gtag("event",n,x)}catch(e){}}
+var t0=0,stage="checking",V=P.getAttribute("data-variant")||"";function pe(n,x){x=x||{};x.ride=P.getAttribute("data-ride");x.popup_variant=V;x.popup_test=ab;x.phase=stage;if(t0)x.seconds_open=Math.round((Date.now()-t0)/1e3);if(!window.__rttEv&&document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){pe2(n,x)});return}pe2(n,x)}function pe2(n,x){if(window.__rttEv)window.__rttEv(n,x);else try{window.gtag&&gtag("event",n,x)}catch(e){}}
 var TX=P.querySelector("[data-cp-text]");if(TX)TX.addEventListener("click",function(){pe("check_pop_text_friend")});
 P.querySelector(".rtt-cp__go").addEventListener("click",function(){pe("check_pop_click");setTimeout(function(){close("cta")},300)});
 T.push(setTimeout(function(){if(document.querySelector("#fareharbor-lightframe.fareharbor-is-showing"))return;s("rtt-cp-"+P.getAttribute("data-ride"),"1");last=document.activeElement;if(P.parentNode!==document.body)document.body.appendChild(P);P.hidden=false;document.documentElement.classList.add("rtt-cp-on");box.focus();document.addEventListener("keydown",key);
@@ -5567,7 +5578,7 @@ var LV=P.querySelector("[data-cp-live]");function say(x){if(LV)LV.textContent=x}
 [].forEach.call(L,function(li,i){T.push(setTimeout(function(){li.className="is-on"},i*d));T.push(setTimeout(function(){li.className="is-ok";li.setAttribute("aria-label",li.textContent+", done")},i*d+d-40))});
 T.push(setTimeout(function(){stage="result";pe("check_pop_result");var h0=box.offsetHeight;P.querySelector("[data-cp-wait]").hidden=true;var dn=P.querySelector("[data-cp-done]");dn.hidden=false;if(!rm&&box.animate){var h1=box.offsetHeight;if(Math.abs(h1-h0)>2)try{box.animate([{height:h0+"px"},{height:h1+"px"}],{duration:280,easing:"cubic-bezier(.2,.8,.3,1)"})}catch(x){}}if(P.querySelector("#rtt-cp-h2"))box.setAttribute("aria-labelledby","rtt-cp-h2");
 var tx=function(sel){return [].map.call(dn.querySelectorAll(sel),function(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll("[aria-hidden=true]"),function(h){h.remove()});return (c.textContent||"").replace(/\\s+/g," ").trim().replace(/[.]+$/,"")}).filter(Boolean)};say(tx(".rtt-cp__h--ok").concat([].map.call(dn.querySelectorAll(".rtt-cp__tile"),function(x){return [].map.call(x.children,function(c){return c.textContent}).join(" ")}),tx(".rtt-cp__ins .rtt-cp__inst"),tx(".rtt-cp__pick .rtt-cp__pkt"),tx(".rtt-cp__urg")).join(". ")+".");
-var go=P.querySelector(".rtt-cp__go");T.push(setTimeout(function(){go&&go.focus({preventScroll:true})},rm?0:400))},L.length*d+(rm?80:120)))},400))})();</script>`;
+var go=P.querySelector(".rtt-cp__go");T.push(setTimeout(function(){go&&go.focus({preventScroll:true})},rm?0:400))},L.length*d+(rm?80:120)))},0))})();</script>`;
 // Dec 13 2026 (Matt: "enhance the google analytics dimensions so we can see everything happening on these pages so
 // that we can optimise"). Every ride page sends one context event and then what the visitor does, each event carrying
 // the same context: which ride, state, railroad, FareHarbor company, whether it earns commission, seat status, days
@@ -8133,7 +8144,7 @@ async function trainsRoute(request, ctx, env, deps) {
     // a ride that had an event page keeps that page's image until it has its own train image
     const img = await trImage(env, isWk ? `trains/${st}/this-weekend` : `trains/ride/${t.id}`) || (!isWk && t.event ? await trImage(env, t.event.split("/").pop()) : null) || (isWk ? null : await trImage(env, `trains/${st}`));
     const dayOut = isWk ? null : await trDayOut(env, t, T);
-    const page = trDiet(isWk ? trBuyAssets(trWeekendPage(guide, st, T, deps, img)) : trRidePage(guide, t, T, trLocal(t.tz).day, deps, img, dayOut));
+    const page = trCpFirst(trDiet(isWk ? trBuyAssets(trWeekendPage(guide, st, T, deps, img)) : trRidePage(guide, t, T, trLocal(t.tz).day, deps, img, dayOut)));
     if (!page) return diag ? trDiagResponse("no page") : null;
     ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
     return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": isWk ? "weekend" : "ride" } });
