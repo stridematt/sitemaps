@@ -141,3 +141,57 @@ story; the phone's back button closes the walkthrough instead of leaving the pag
 /experiences, whose own page listens for history changes); the first time on a phone the steps nudge sideways once to
 show they swipe (`rgh-seen` in localStorage); a short buzz on each step where the phone has one; the page behind cannot
 scroll or zoom on a double tap. GA4: `invite_help_tap` (dir).
+
+## Analytics: the whole share loop (Dec 15 2026)
+
+Matt: "improve google analytics for share. i want to know exactly what is going on with this feature."
+
+**On every event** (register these as event-scoped custom dimensions in GA4 to use them in reports):
+
+| Parameter | Values | Meaning |
+|---|---|---|
+| `inv_kind` | event, guide, train, exp, gift | the kind of page |
+| `inv_role` | sender, friend | friend = arrived by an invite link |
+| `inv_depth` | 0, 1, 2 ... 9 | 0 a sender; 1 their friend; 2 a friend of that friend. Links carry `&d=` from the second share on |
+| `inv_size` | number | people in the group, when known |
+| `inv_joined` | 0, 1 | this visitor has said I'm in |
+
+**The loop, in order**
+
+| Step | Event | Extra parameters |
+|---|---|---|
+| Saw the bar | `invite_bar_view` | |
+| Opened the share sheet | `invite_bar_click` | `target` button, words, inpage |
+| Closed the bar | `invite_bar_close` | |
+| Picked a channel | `invite_share_click` | `method` (share, text, whatsapp, facebook, email, instagram, copy_link ...), `with_name`, `big` |
+| Phone share sheet | `invite_share_start`, `invite_share_done`, `invite_share_cancel` | `method` native, `reason` |
+| (footer script, unchanged) | `share` (key event), `invite_open` | method, placement |
+| Friend arrived | `invite_land` | `view` link or alert, `method` (the utm_source of the link), `has_group`, `returning` |
+| Card shown | `invite_card_view` | `view` join, joined, gift |
+| Old card shown instead | `invite_land_fallback` | |
+| Said I'm in | `invite_join` | `secs` (from arriving), `has_name` |
+| Could not join | `invite_join_error` | `error` name, name_typed, full, slow, network |
+| Left without joining | `invite_dismiss` | `inv_how` x, outside, escape; `secs` |
+| Read the page instead | `invite_details` | `secs` |
+| Passed it on | `invite_reshare` | `method` native, sheet, copy |
+| Told the sender | `invite_tell` | `method` |
+| Calendar | `invite_calendar` | `type` google, ics |
+| A name appeared live | `invite_live_update` | `added` |
+| Alert shown to the group | `invite_alert` | `where` bell, toast |
+| Gift guide card | `invite_gift_send`, `invite_gift_list` | |
+| How it works | `invite_help_open`, `invite_help_step`, `invite_help_tap`, `invite_help_done`, `invite_help_cta`, `invite_help_close` | `inv_from` bar, sheet, card; `inv_step` 1 to 3; `inv_how` x, outside, escape, drag, back, cta; `secs` |
+
+**Questions it answers**
+- How many people who see the bar share: `invite_bar_view` → `invite_bar_click` → `invite_share_click`, by `inv_kind`.
+- Which channel brings friends back: `invite_land` by `method`, then `invite_join`.
+- Is it viral: `invite_join` and `invite_reshare` by `inv_depth`. Joins at depth 2 and up are friends of friends.
+- Where friends drop: `invite_card_view` → `invite_join` or `invite_dismiss` (with `secs`) or `invite_join_error`.
+- Does How it works help: `invite_help_step` by `inv_step`, `invite_help_close` by `inv_how`, `invite_help_cta`.
+
+**The server's own count** (GA misses ad blockers; D1 does not). Matt runs:
+
+```
+cd /Users/matt/sitemaps && npx wrangler d1 execute rally-offers --remote --command "SELECT substr(g.created,1,10) day, COUNT(DISTINCT g.g) groups, COUNT(m.dev) joins, ROUND(1.0*COUNT(m.dev)/COUNT(DISTINCT g.g),2) joins_per_group FROM invite_groups g LEFT JOIN invite_members m ON m.g=g.g GROUP BY day ORDER BY day DESC LIMIT 14"
+```
+
+The script also loads as soon as the bar is on screen (it used to wait 1.2 s after the page), so the first tap is counted.

@@ -7,6 +7,7 @@ var d = document, w = window, html = d.documentElement, L = null;
 try { L = w.localStorage; L.setItem("rgi-t", "1"); L.removeItem("rgi-t"); } catch (e) { L = null; }
 var API = "/rtt/group/", PATH = location.pathname.replace(/\/+$/, "") || "/";
 /* what kind of page this is: event, guide, train, exp (the experiences page) or gift (no group, see giftCard) */
+var S = null;
 var KIND = (function () { var s = d.getElementById("rtt-grp0"), k = s && s.getAttribute("data-kind"); if (k) return k;
   return /^\/gift-guides\//.test(PATH) ? "gift" : /^\/christmas-train-rides\//.test(PATH) ? "train" : PATH === "/experiences" ? "exp" : /^\/christmas-events\//.test(PATH) ? "event" : "guide"; })();
 var GROUPS = KIND !== "gift";
@@ -15,7 +16,21 @@ function get(k, def) { try { var v = L && L.getItem(k); return v ? JSON.parse(v)
 function put(k, v) { try { L && L.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function rnd(n) { var a = "abcdefghijkmnpqrstuvwxyz23456789", s = "", c = w.crypto && w.crypto.getRandomValues ? w.crypto.getRandomValues(new Uint8Array(n)) : null; for (var i = 0; i < n; i++) s += a[(c ? c[i] : Math.floor(Math.random() * 256)) % 32]; return s; }
 var DEV = get("rgi-dev", ""); if (!/^[a-z0-9]{12,32}$/.test(DEV)) { DEV = rnd(20); put("rgi-dev", DEV); }
-function ga(n, p) { try { if (w.gtag) w.gtag("event", n, p || {}); } catch (e) {} }
+/* Dec 15 2026 (Matt: "improve google analytics for share. i want to know exactly what is going on with this feature"):
+   every event carries the same five facts, so any report can be cut the same way: the kind of page (inv_kind), who this
+   visitor is (inv_role: sender, or friend if they arrived by an invite link), how many shares deep the link was
+   (inv_depth: 0 for a sender, 1 for their friend, 2 for a friend of that friend), the group's size when known
+   (inv_size) and whether they have said I'm in (inv_joined). */
+var T0 = Date.now(), ROLE = "sender", DEPTH = 0;
+function secs() { return Math.round((Date.now() - T0) / 1000); }
+function ga(n, p) {
+  try {
+    var o = { inv_kind: KIND, inv_role: ROLE, inv_depth: DEPTH, inv_joined: typeof S === "object" && S && S.mine ? 1 : 0 };
+    if (typeof S === "object" && S && S.people && S.people.length) o.inv_size = S.people.length;
+    for (var k in (p || {})) o[k] = p[k];
+    if (w.gtag) w.gtag("event", n, o);
+  } catch (e) {}
+}
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function $(s, r) { return (r || d).querySelector(s); }
 function api(op, q, body) {
@@ -76,20 +91,24 @@ function claim(g, name) {
   api("claim", null, { g: g, path: PATH, name: name || "", title: pageTitle(), dev: DEV });
 }
 // Add &g=<id> after #inv=<name> in a link or a message, in plain, encoded and double-encoded form.
+function nextDepth(g) { var m = myGroups()[g]; return m && m.d ? Math.min(9, m.d + 1) : 1; }
 function addG(s) {
+  if (!GROUPS) return s;
   if (typeof s !== "string" || !/inv(=|%3D|%253D)/i.test(s) || /[&]g=|%26g%3D|%2526g%253D/i.test(s)) return s;
   var g = gForPage(), name = "";
   var m = /#inv=([^&\s"'<>#]*)/.exec(s) || /%23inv%3D([^&\s"'%]*(?:%(?!26|20|0A|0D)[0-9A-F]{2}[^&\s"'%]*)*)/i.exec(s);
   try { name = m ? decodeURIComponent(decodeURIComponent(m[1])) : ""; } catch (e) { name = ""; }
-  var t = s.replace(/(#inv=[^&\s"'<>#]*)/g, "$1&g=" + g)
-    .replace(/(%23inv%3D(?:(?!%26|%20|%0A|%0D|&|\s|"|')[^])*)/gi, "$1%26g%3D" + g)
-    .replace(/(%2523inv%253D(?:(?!%2526|%2520|%250A|&|\s|"|')[^])*)/gi, "$1%2526g%253D" + g);
+  /* a friend passing the link on adds how deep it now is (&d=2, 3 ...); the first sender's links stay as they were */
+  var nd = nextDepth(g), dp = nd > 1 ? "&d=" + nd : "", de = nd > 1 ? "%26d%3D" + nd : "", dd = nd > 1 ? "%2526d%253D" + nd : "";
+  var t = s.replace(/(#inv=[^&\s"'<>#]*)/g, "$1&g=" + g + dp)
+    .replace(/(%23inv%3D(?:(?!%26|%20|%0A|%0D|&|\s|"|')[^])*)/gi, "$1%26g%3D" + g + de)
+    .replace(/(%2523inv%253D(?:(?!%2526|%2520|%250A|&|\s|"|')[^])*)/gi, "$1%2526g%253D" + g + dd);
   if (t !== s) claim(g, cleanName(name) || cleanName(($(".ris input") || {}).value));
   return t;
 }
 function wrapShare() {
   var n = w.navigator;
-  if (n.share && !n.share.__rgi) { var s0 = n.share.bind(n), s1 = function (o) { try { if (o) { o = Object.assign({}, o); if (o.url) o.url = addG(o.url); if (o.text) o.text = addG(o.text); } } catch (e) {} return s0(o); }; s1.__rgi = 1; try { n.share = s1; } catch (e) {} }
+  if (n.share && !n.share.__rgi) { var s0 = n.share.bind(n), s1 = function (o) { try { if (o) { o = Object.assign({}, o); if (o.url) o.url = addG(o.url); if (o.text) o.text = addG(o.text); } } catch (e) {} ga("invite_share_start", { method: "native" }); return s0(o).then(function (v) { ga("invite_share_done", { method: "native" }); return v; }, function (e) { ga("invite_share_cancel", { method: "native", reason: e && e.name === "AbortError" ? "closed" : "error" }); throw e; }); }; s1.__rgi = 1; try { n.share = s1; } catch (e) {} }
   if (n.clipboard && n.clipboard.writeText && !n.clipboard.writeText.__rgi) { var c0 = n.clipboard.writeText.bind(n.clipboard), c1 = function (t) { return c0(addG(t)); }; c1.__rgi = 1; try { n.clipboard.writeText = c1; } catch (e) {} }
   if (!w.open.__rgi) { var o0 = w.open, o1 = function (u) { var a = [].slice.call(arguments); if (typeof u === "string") a[0] = addG(u); return o0.apply(w, a); }; o1.__rgi = 1; w.open = o1; }
   d.addEventListener("click", function (e) {
@@ -198,7 +217,7 @@ var ICON = {
 var HOWBTN = '<button type="button" class="rgh-q" data-a="how"><i aria-hidden="true">?</i>How this works</button>';
 function addCss() { if ($("#rgi-css")) return; var s = d.createElement("style"); s.id = "rgi-css"; s.textContent = CSS; d.head.appendChild(s); }
 
-var S = { g: "", from: "", title: "", ev: null, people: [], mine: null, open: false, poll: 0, pollEnd: 0, view: "join", last: null, joinedNow: false };
+S = { g: "", from: "", title: "", ev: null, people: [], mine: null, open: false, poll: 0, pollEnd: 0, view: "join", last: null, joinedNow: false };
 function others() { return S.people.filter(function (p) { return !p.me; }).map(function (p) { return p.n || "A friend"; }); }
 function groupLine() {
   var o = S.people.filter(function (p) { return !p.me; }).map(function (p) { return p.n || "A friend"; }), me = S.people.some(function (p) { return p.me; });
@@ -221,7 +240,7 @@ function chips(fresh) {
 }
 function link(g, myName) {
   var who = cleanName(myName) || S.mine || S.from || "";
-  return location.origin + PATH + "?utm_source=native&utm_medium=share&utm_campaign=invite_group&utm_content=" + KIND + "#inv=" + encodeURIComponent(who) + "&g=" + g;
+  return location.origin + PATH + "?utm_source=native&utm_medium=share&utm_campaign=invite_group&utm_content=" + KIND + "#inv=" + encodeURIComponent(who) + "&g=" + g + "&d=" + Math.min(9, DEPTH + 1);
 }
 function shareText() {
   var o = others(), t = S.title || "this";
@@ -274,7 +293,7 @@ function render(fresh) {
   h += '<p class="rgi__sr" aria-live="polite" id="rgi-live"></p><div class="rgi__fx" aria-hidden="true"></div>';
   c.innerHTML = h;
   c.setAttribute("aria-labelledby", "rgi-h");
-  var x = $(".rgi__x", c); x.onclick = close;
+  var x = $(".rgi__x", c); x.onclick = function () { dismiss("x"); };
   var f = $(".rgi__f", c); if (f) f.onsubmit = function (e) { e.preventDefault(); join($("#rgi-name").value); };
   [].forEach.call(c.querySelectorAll("[data-a]"), function (b) { b.addEventListener("click", act); });
 }
@@ -291,7 +310,7 @@ function renderGift(c) {
     + (list ? '<button type="button" class="rgi__b gold" data-a="glist">' + ICON.gift + "<span>Start a gift list</span></button>" : "") + "</div>"
     + '<p class="rgi__note">' + HOWBTN + "</p>";
   c.setAttribute("aria-labelledby", "rgi-h");
-  $(".rgi__x", c).onclick = close;
+  $(".rgi__x", c).onclick = function () { dismiss("x"); };
   [].forEach.call(c.querySelectorAll("[data-a]"), function (b) { b.addEventListener("click", act); });
 }
 function openSheet(name) {
@@ -302,7 +321,7 @@ function openSheet(name) {
 function act(e) {
   var a = e.currentTarget.getAttribute("data-a");
   if (a === "how") { help("card"); return; }
-  if (a === "details") { ga("invite_details", { joined: S.mine ? 1 : 0 }); close(); }
+  if (a === "details") { ga("invite_details", { secs: secs() }); close(); }
   else if (a === "invite") reinvite();
   else if (a === "gsend") { ga("invite_gift_send", {}); close(); if (!openSheet()) { var u = location.origin + PATH + "?utm_source=copy&utm_medium=share&utm_campaign=invite_gift"; (w.navigator.share && phone() ? w.navigator.share({ title: S.title, url: u }) : w.navigator.clipboard.writeText(u).then(function () { toast("Link copied. Paste it to a friend."); })).catch(function () {}); } }
   else if (a === "glist") { ga("invite_gift_list", {}); close(); var gb = $("#rgs-bar"); gb && setTimeout(function () { (gb.matches("button,a") ? gb : ($("button,a", gb) || gb)).click(); }, 150); }
@@ -333,7 +352,7 @@ function ics() {
 function reinvite() {
   var g = S.g, url = link(g), text = shareText();
   saveGroup(g, { t: Date.now(), title: S.title });
-  ga("invite_reshare", { group_size: S.people.length });
+  ga("invite_reshare", { method: w.navigator.share && phone() ? "native" : $(".rib__go") ? "sheet" : "copy" });
   if (w.navigator.share && phone()) {
     w.navigator.share({ title: S.title, text: text, url: url }).catch(function () {});
     return;
@@ -344,7 +363,7 @@ function reinvite() {
 }
 function tell() {
   var t = (KIND === "exp" ? "I\u2019m in. Let\u2019s pick a Christmas experience together." : "I\u2019m in. Let\u2019s " + (KIND === "train" ? "ride " + the(S.title) : "go to " + S.title) + " together.") + (others().length > 1 ? " " + names(others().filter(function (n) { return n !== S.from; })) + " " + (others().length > 2 ? "are" : "is") + " coming too." : "");
-  ga("invite_tell", {});
+  ga("invite_tell", { method: w.navigator.share && phone() ? "native" : /iPhone|iPad|Android/i.test(navigator.userAgent) ? "sms" : "copy" });
   var url = link(S.g);
   if (w.navigator.share && phone()) { w.navigator.share({ text: t, url: url }).catch(function () {}); return; }
   if (/iPhone|iPad|Android/i.test(navigator.userAgent)) { location.href = "sms:?&body=" + encodeURIComponent(t + " " + url); return; }
@@ -370,19 +389,19 @@ function apply(r, announce) {
   render(fresh);
   var ni = $("#rgi-name"); if (ni && typed) ni.value = typed;
   if (focusName !== null && ni) ni.focus(); else if (focusAct) { var fb = $('[data-a="' + focusAct + '"]'); fb && fb.focus(); }
-  if (announce !== "force" && added.length) { var lv = $("#rgi-live"); if (lv) lv.textContent = names(added) + (added.length > 1 ? " are" : " is") + " in."; }
+  if (announce !== "force" && added.length) { ga("invite_live_update", { added: added.length }); var lv = $("#rgi-live"); if (lv) lv.textContent = names(added) + (added.length > 1 ? " are" : " is") + " in."; }
   return true;
 }
 function join(raw) {
   var n = cleanName(raw), err = $(".rgi__err"), btn = $(".rgi__f button");
-  if (String(raw || "").trim() && !n) { err.textContent = "Please use your first name, letters only."; err.hidden = false; return; }
+  if (String(raw || "").trim() && !n) { ga("invite_join_error", { error: "name_typed" }); err.textContent = "Please use your first name, letters only."; err.hidden = false; return; }
   if (btn) btn.disabled = true;
   api("join", null, { g: S.g, path: PATH, from: S.from, name: n, title: S.title, dev: DEV }).then(function (r) {
     if (btn) btn.disabled = false;
-    if (!r || !r.ok) { err.textContent = r && r.error === "name" ? "Please use your first name, letters only." : r && r.error === "full" ? "This group is full. You can still go and invite your own friends." : "That did not go through. Please try again."; err.hidden = false; return; }
+    if (!r || !r.ok) { ga("invite_join_error", { error: (r && r.error) || "network" }); err.textContent = r && r.error === "name" ? "Please use your first name, letters only." : r && r.error === "full" ? "This group is full. You can still go and invite your own friends." : "That did not go through. Please try again."; err.hidden = false; return; }
     S.mine = r.mine || n || "Friend"; S.joinedNow = true; S.view = "joined";
     saveGroup(r.g, { t: Date.now(), title: S.title, name: S.mine, joined: 1 });
-    ga("invite_join", { group_size: (r.people || []).length, has_name: n ? 1 : 0 });
+    ga("invite_join", { has_name: n ? 1 : 0, secs: secs(), inv_size: (r.people || []).length });
     apply(r, "force"); confetti();
     var b = $('[data-a="invite"]'); b && b.focus();
   });
@@ -401,9 +420,9 @@ function open() {
   var box = d.createElement("div"); box.className = "rgi";
   box.innerHTML = '<div class="rgi__bg"></div><div class="rgi__c" role="dialog" aria-modal="true"></div>';
   d.body.appendChild(box); html.classList.add("rgi-open"); S.open = true;
-  $(".rgi__bg", box).onclick = close;
+  $(".rgi__bg", box).onclick = function () { dismiss("outside"); };
   box.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "Escape") { e.preventDefault(); dismiss("escape"); return; }
     if (e.key !== "Tab") return;
     var f = [].filter.call(box.querySelectorAll("button,a[href],input"), function (x) { return !x.disabled && x.offsetParent !== null; }); if (!f.length) return;
     if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
@@ -412,6 +431,7 @@ function open() {
   setTimeout(function () { var t = $("#rgi-name") || $(".rgi__b") || $(".rgi__x"); if (t && !phone()) t.focus(); else { var c = $(".rgi__c"); if (c) { c.setAttribute("tabindex", "-1"); c.focus({ preventScroll: true }); } } }, 60);
   if (GROUPS) { startPoll(); d.addEventListener("visibilitychange", refresh); }
 }
+function dismiss(how) { ga("invite_dismiss", { inv_how: how, secs: secs() }); close(); }
 function close() {
   var b = $(".rgi"); if (!b) return;
   b.remove(); html.classList.remove("rgi-open"); S.open = false; stopPoll();
@@ -465,14 +485,14 @@ function helpHtml(from) {
     + '<p class="rgi__sr" aria-live="polite" id="rgh-live"></p>'
     + '<template id="rgh-cta">' + cta + "</template>";
 }
-var helpFrom = null, helpCtx = "", helpPop = null;
+var helpFrom = null, helpCtx = "", helpPop = null, helpStep = 0, helpSeen = {}, helpHow = "", helpT = 0;
 function help(from) {
   addCss(); if ($(".rgh")) return;
-  helpFrom = d.activeElement; helpCtx = from || "sheet";
+  helpFrom = d.activeElement; helpCtx = from || "sheet"; helpHow = ""; helpT = Date.now();
   var box = d.createElement("div"); box.className = "rgh";
   box.innerHTML = '<div class="rgh__bg"></div><div class="rgh__c" role="dialog" aria-modal="true" aria-labelledby="rgh-h" tabindex="-1">' + helpHtml(helpCtx) + "</div>";
   d.body.appendChild(box); html.classList.add("rgh-open");
-  ga("invite_help_open", { from: helpCtx, kind: KIND });
+  ga("invite_help_open", { inv_from: helpCtx }); helpStep = 0; helpSeen = {};
   var c = $(".rgh__c", box), sl = $(".rgh-sl", box), dots = [].slice.call(box.querySelectorAll(".rgh-dots button")), next = $(".rgh-next", box), n = dots.length, cur = 0, seenAll = false;
   var ctaText = ($("#rgh-cta", box) || {}).innerHTML || "Got it";
   var shut = function () { helpClose(); };
@@ -482,19 +502,20 @@ function help(from) {
   sl.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest(".rgh-art") : null; if (!a) return;
     var r = a.getBoundingClientRect(), back = e.clientX - r.left < r.width * .3;
-    if (back ? cur > 0 : cur < n - 1) { ga("invite_help_tap", { dir: back ? "back" : "next" }); go(cur + (back ? -1 : 1)); }
+    if (back ? cur > 0 : cur < n - 1) { ga("invite_help_tap", { dir: back ? "back" : "next", inv_step: cur + 1 }); go(cur + (back ? -1 : 1)); }
   });
-  try { if (KIND !== "exp" && w.history && history.pushState) { history.pushState({ rgh: 1 }, ""); helpPop = function () { helpPop = null; helpClose(); }; w.addEventListener("popstate", helpPop); } } catch (e) {}
+  try { if (KIND !== "exp" && w.history && history.pushState) { history.pushState({ rgh: 1 }, ""); helpPop = function () { helpPop = null; helpHow = "back"; helpClose(); }; w.addEventListener("popstate", helpPop); } } catch (e) {}
   if (phone() && !reduced() && !get("rgh-seen", 0)) { put("rgh-seen", 1); setTimeout(function () { if ($(".rgh") && cur === 0) { sl.classList.add("rgh-nudge"); setTimeout(function () { sl.classList.remove("rgh-nudge"); }, 900); } }, 900); }
   var buzzed = false;
   function go(i, instant) { i = Math.max(0, Math.min(n - 1, i)); var x = i * sl.clientWidth; if (sl.scrollTo) sl.scrollTo({ left: x, behavior: instant || reduced() ? "auto" : "smooth" }); else sl.scrollLeft = x; mark(i); }
   function mark(i) {
     if (i === cur && next.getAttribute("data-i") === String(i)) return;
     if (buzzed) { try { w.navigator.vibrate && w.navigator.vibrate(8); } catch (e) {} } buzzed = true;
+    helpStep = i; if (!helpSeen[i]) { helpSeen[i] = 1; ga("invite_help_step", { inv_step: i + 1, inv_from: helpCtx }); }
     cur = i; next.setAttribute("data-i", String(i)); dots[0].parentNode.setAttribute("data-at", String(i));
     dots.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     var last = i === n - 1; next.textContent = last ? ctaText : "Next"; next.classList.toggle("rgh-go", last);
-    if (last && !seenAll) { seenAll = true; ga("invite_help_done", { from: helpCtx, kind: KIND }); }
+    if (last && !seenAll) { seenAll = true; ga("invite_help_done", { inv_from: helpCtx, secs: Math.round((Date.now() - helpT) / 1000) }); }
     var lv = $("#rgh-live", box); if (lv) lv.textContent = "Step " + (i + 1) + " of " + n + ". " + ($(".rgh-sh", sl.children[i]) || {}).textContent;
     [].forEach.call(sl.children, function (s, k) { s.classList.toggle("on", k === i); });
   }
@@ -502,17 +523,17 @@ function help(from) {
   dots.forEach(function (b) { b.addEventListener("click", function () { go(+b.getAttribute("data-i")); }); });
   next.addEventListener("click", function () {
     if (cur < n - 1) { go(cur + 1); return; }
-    ga("invite_help_cta", { from: helpCtx, kind: KIND });
+    ga("invite_help_cta", { inv_from: helpCtx }); helpHow = "cta";
     shut();
     if (helpCtx === "bar") setTimeout(function () { if (!openSheet()) { var t = $(".rib__tx") || $(".rib__go"); t && t.click(); } }, 120);
   });
   mark(0); sl.children[0].classList.add("on");
-  $(".rgh__bg", box).onclick = shut; $(".rgh__x", box).onclick = shut;
+  $(".rgh__bg", box).onclick = function () { helpHow = "outside"; shut(); }; $(".rgh__x", box).onclick = function () { helpHow = "x"; shut(); };
   /* keep the share sheet underneath from reacting to taps and keys meant for this one */
   ["click", "pointerdown", "mousedown", "touchstart", "touchend"].forEach(function (ev) { box.addEventListener(ev, function (e) { e.stopPropagation(); }, false); });
   box.addEventListener("keydown", function (e) {
     e.stopPropagation();
-    if (e.key === "Escape") { e.preventDefault(); shut(); return; }
+    if (e.key === "Escape") { e.preventDefault(); helpHow = "escape"; shut(); return; }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { if (e.target && e.target.tagName === "INPUT") return; e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); return; }
     if (e.key !== "Tab") return;
     var f = [].filter.call(box.querySelectorAll("button,[tabindex='0']"), function (x) { return x.offsetParent !== null; }); if (!f.length) return;
@@ -522,13 +543,14 @@ function help(from) {
   var y0 = null, x0 = 0, dy = 0, down = false;
   c.addEventListener("touchstart", function (e) { y0 = c.scrollTop <= 0 ? e.touches[0].clientY : null; x0 = e.touches[0].clientX; dy = 0; down = false; }, { passive: true });
   c.addEventListener("touchmove", function (e) { if (y0 === null) return; var my = e.touches[0].clientY - y0, mx = Math.abs(e.touches[0].clientX - x0); if (!down && (my < 8 || mx > my)) { if (mx > 10) y0 = null; return; } down = true; dy = Math.max(0, my); c.style.transform = "translateY(" + dy + "px)"; }, { passive: true });
-  c.addEventListener("touchend", function () { if (y0 === null) return; if (dy > 90) shut(); else c.style.transform = ""; y0 = null; });
+  c.addEventListener("touchend", function () { if (y0 === null) return; if (dy > 90) { helpHow = "drag"; shut(); } else c.style.transform = ""; y0 = null; });
   setTimeout(function () { if (phone()) c.focus({ preventScroll: true }); else next.focus(); }, 60);
 }
 function reduced() { try { return w.matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) { return false; } }
 function helpClose() {
   var b = $(".rgh"); if (!b) return;
   b.remove(); html.classList.remove("rgh-open");
+  ga("invite_help_close", { inv_how: helpHow || "other", inv_step: helpStep + 1, inv_from: helpCtx, secs: Math.round((Date.now() - helpT) / 1000) });
   /* closed with the X, a swipe or the button: take our entry back out of the phone's history */
   if (helpPop) { w.removeEventListener("popstate", helpPop); helpPop = null; try { if (history.state && history.state.rgh) history.back(); } catch (e) {} }
   try { if (helpFrom && helpFrom.focus && d.contains(helpFrom)) helpFrom.focus(); } catch (e) {}
@@ -554,15 +576,20 @@ function landing() {
   S.from = cleanName(q.inv || ""); S.g = g; S.title = pageTitle(); S.ev = pageEvent();
   var mine = g && myGroups()[g];
   if (mine && mine.name) { S.mine = mine.name; S.view = "joined"; }
-  ga("invite_land", { has_group: g ? 1 : 0, view: q.grp ? "alert" : "link", kind: KIND });
-  if (!GROUPS) { open(); return true; }
+  /* an alert (#grp=) brings back someone already in the group: they keep the role and depth they had */
+  if ("inv" in q) { DEPTH = /^[1-9]$/.test(q.d || "") ? +q.d : 1; ROLE = mine && mine.own ? "sender" : "friend"; if (ROLE === "sender") DEPTH = 0; else if (g) saveGroup(g, { d: DEPTH }); }
+  else if (mine) { ROLE = mine.own ? "sender" : "friend"; DEPTH = mine.own ? 0 : (mine.d || 1); }
+  var src = (/[?&]utm_source=([a-z0-9_-]{1,20})/i.exec(location.search) || [])[1] || "none";
+  ga("invite_land", { has_group: g ? 1 : 0, view: q.grp ? "alert" : "link", method: src, returning: mine ? 1 : 0 });
+  if (!GROUPS) { open(); ga("invite_card_view", { view: "gift" }); return true; }
   api("g", { path: PATH, g: g, from: S.from, title: S.title, dev: DEV }).then(function (r) {
     /* no group service (not set up yet, or down): give the page back its old "Matt invited you" card */
-    if (!r || !r.ok) { html.classList.remove("rgi-land"); ga("invite_land_fallback", {}); return; }
+    if (!r || !r.ok) { html.classList.remove("rgi-land"); ga("invite_land_fallback", { method: src }); return; }
     if (r.mine) { S.mine = r.mine; S.view = "joined"; }
     if (S.g && S.mine) saveGroup(S.g, { t: Date.now(), title: S.title, name: S.mine, joined: 1 });
     open();
     apply(r, "force");
+    ga("invite_card_view", { view: S.mine ? "joined" : "join" });
   });
   return true;
 }
@@ -579,14 +606,39 @@ function alerts() {
     list.forEach(function (x, i) {
       var who = x.n || "A friend", title = x.title || "your Christmas plan", href = x.path + "#grp=" + x.g;
       var msg = who + " is in for " + title;
-      ga("invite_alert", { group: x.g });
+      ga("invite_alert", { where: html.classList.contains("rhub-on") ? "bell" : "toast" });
       try { w.dispatchEvent(new CustomEvent("rhub-note", { detail: { id: "rgi-" + x.g + "-" + i, title: msg, cta: "See group", href: href } })); } catch (e) {}
       if (!html.classList.contains("rhub-on") && i === list.length - 1) toast(list.length > 1 ? names(list.map(function (y) { return y.n || "A friend"; }).slice(0, 3)) + " said yes to your invites" : msg, href, "See who is going");
     });
   });
 }
 
-if (GROUPS) wrapShare();
+/* ---------- the bar and the share sheet (built by the footer script): who sees them, opens them, and which channel they pick ---------- */
+function track() {
+  var seen = false, tries = 0, iv = setInterval(function () {
+    var r = $(".rib"); tries++;
+    if (r && !seen) { var cs = w.getComputedStyle(r); if (cs.display !== "none" && cs.visibility !== "hidden" && +cs.opacity > .5 && r.getBoundingClientRect().height > 0) { seen = true; ga("invite_bar_view", {}); } }
+    if (seen || tries > 90) clearInterval(iv);
+  }, 1000);
+  d.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    if (t.closest(".rgh-tab,.rgh-q,.rgh,.rgi")) return;
+    var b;
+    if (t.closest(".rib")) {
+      if (t.closest(".rib__x")) ga("invite_bar_close", {});
+      else if ((b = t.closest(".rib__go,.rib__tx"))) ga("invite_bar_click", { target: b.className.indexOf("rib__go") >= 0 ? "button" : "words" });
+      return;
+    }
+    if (t.closest(".rhub-inv button")) { ga("invite_bar_click", { target: "inpage" }); return; }
+    if ((b = t.closest(".ris button, .ris a[href]"))) {
+      if (b.className.indexOf("ris__x") >= 0) { ga("invite_sheet_close", {}); return; }
+      var lab = (b.textContent || "").replace(/\s+/g, " ").trim().toLowerCase().slice(0, 24); if (!lab) return;
+      var nm = $(".ris input");
+      ga("invite_share_click", { method: lab.replace(/[^a-z0-9]+/g, "_"), with_name: nm && nm.value.trim() ? 1 : 0, big: b.className.indexOf("ris__big") >= 0 ? 1 : 0 });
+    }
+  }, true);
+}
+wrapShare(); track();
 watchSheet();
 if (!landing()) setTimeout(alerts, 400);
 w.addEventListener("hashchange", function () { if (!S.open) landing(); });

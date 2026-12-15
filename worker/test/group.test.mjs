@@ -148,7 +148,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
     if (u.startsWith("/rtt/group/g")) return { json: async () => ({ ok: 1, g: "cardgroup1", title: "Jungle Bells", from: "Matt", n: people.length, people: people.filter((p) => !p.me).concat(people.filter((p) => p.me)), mine: people.find((p) => p.me) ? people.find((p) => p.me).n : null }) };
     return { json: async () => ({ ok: 1, joins: [], now: "2026-12-15T00:00:00Z" }) };
   };
-  W.gtag = (...a) => calls.push(["ga", a[1]]);
+  const gaP = {}; W.gtag = (...a) => { calls.push(["ga", a[1]]); gaP[a[1]] = a[2]; };
   W.eval(GROUP_JS);
   await new Promise((r) => setTimeout(r, 50));
   const c = W.document.querySelector(".rgi__c");
@@ -168,6 +168,10 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.ok(c2.querySelector('[data-a="invite"]') && c2.querySelector('[data-a="tell"]') && c2.querySelector('[data-a="cal"]'), "invite someone else, tell Matt, add to calendar");
   assert.match(c2.querySelector('[data-a="gcal"]').getAttribute("href"), /dates=20261219\/20261220/);
   assert.ok(calls.some(([n, a]) => n === "ga" && a === "invite_join"));
+  // analytics: every event says the kind of page, who this is, how deep the link is and the group size
+  assert.deepEqual([gaP.invite_land.inv_kind, gaP.invite_land.inv_role, gaP.invite_land.inv_depth, gaP.invite_land.view, gaP.invite_land.method], ["event", "friend", 1, "link", "none"]);
+  assert.equal(gaP.invite_card_view.view, "join");
+  assert.deepEqual([gaP.invite_join.inv_joined, gaP.invite_join.inv_size, gaP.invite_join.has_name, typeof gaP.invite_join.secs], [1, 2, 1, "number"]);
   const joinBody = calls.find(([u]) => u.startsWith("/rtt/group/join"))[1];
   assert.equal(joinBody.name, "Sarah"); assert.equal(joinBody.from, "Matt"); assert.equal(joinBody.path, EV); assert.ok(/^[a-z0-9]{20}$/.test(joinBody.dev));
   // invite someone else on a phone: the phone's share sheet, with the group in the message and the same group in the link
@@ -177,11 +181,13 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   c2.querySelector('[data-a="invite"]').click();
   await new Promise((r) => setTimeout(r, 20));
   assert.ok(shared, "the phone's share sheet opens");
+  assert.equal(gaP.invite_reshare.method, "native");
   assert.match(shared.text, /^Matt and I are going to Jungle Bells at the San Diego Zoo \(Dec 19 to Jan 3\)\. Want to come with us\?/);
-  assert.match(shared.url, /utm_campaign=invite_group&utm_content=event#inv=Sarah&g=cardgroup1$/);
+  assert.match(shared.url, /utm_campaign=invite_group&utm_content=event#inv=Sarah&g=cardgroup1&d=2$/);
   // Escape closes it
   W.document.querySelector(".rgi").dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   assert.equal(W.document.querySelector(".rgi"), null, "Escape closes");
+  assert.equal(gaP.invite_dismiss.inv_how, "escape");
   console.log("ok card");
 }
 
@@ -297,7 +303,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   c.querySelector('[data-a="invite"]').click();
   await new Promise((r) => setTimeout(r, 10));
   assert.match(shared.text, /^Matt and I are riding the Holiday Lights Train Ride at Griffith Park \(Dec 3 to Jan 3\)\./);
-  assert.match(shared.url, /utm_content=train#inv=Sarah&g=traingroup1$/);
+  assert.match(shared.url, /utm_content=train#inv=Sarah&g=traingroup1&d=2$/);
   W.document.querySelector(".rgi").dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   console.log("ok train");
 }
@@ -378,4 +384,40 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(rallyEngineSvg("<svg></svg>"), "", "a changed scene falls back to the simple engine");
   console.log("ok rally engine");
 }
+
+// analytics on the bar and the share sheet: seen, opened, closed, which channel; a sender is depth 0
+{
+  const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Lights</h1><div class="rib"><div class="rib__in"><button class="rib__tx"><span class="rib__t">Invite</span></button><button class="rib__go"><span>Invite</span></button><button class="rib__x">x</button></div></div><div class="ris"><input value="Kel"><button class="ris__x">x</button><button class="ris__big"><span>Share</span></button><button class="ris__n"><span>WhatsApp</span></button><button class="ris__n"><span>Copy link</span></button></div></body></html>`,
+    { url: SITE + EV, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window, ev = [];
+  W.fetch = async () => ({ json: async () => ({ ok: 1, joins: [], now: "x" }) });
+  W.gtag = (...a) => ev.push([a[1], a[2]]);
+  W.eval(GROUP_JS);
+  const click = (s, i = 0) => W.document.querySelectorAll(s)[i].dispatchEvent(new W.MouseEvent("click", { bubbles: true, cancelable: true }));
+  click(".rib__go span"); click(".rib__t"); click(".rib__x"); click(".ris__n span", 0); click(".ris__n", 1); click(".ris__big"); click(".ris__x");
+  const names = ev.map((e) => e[0] + (e[1].target ? ":" + e[1].target : "") + (e[1].method ? ":" + e[1].method : ""));
+  assert.deepEqual(names, ["invite_bar_click:button", "invite_bar_click:words", "invite_bar_close", "invite_share_click:whatsapp", "invite_share_click:copy_link", "invite_share_click:share", "invite_sheet_close"]);
+  assert.deepEqual([ev[3][1].inv_role, ev[3][1].inv_depth, ev[3][1].inv_kind, ev[3][1].with_name, ev[5][1].big], ["sender", 0, "event", 1, 1]);
+  console.log("ok analytics");
+}
+
+// a friend of a friend: the link says how deep it is, and what they share goes one deeper
+{
+  const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Lights</h1></body></html>`,
+    { url: SITE + EV + "?utm_source=whatsapp&utm_medium=share#inv=Sarah&g=deepgroup01&d=2", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window, P = {};
+  W.fetch = async () => ({ json: async () => ({ ok: 1, g: "deepgroup01", from: "Sarah", people: [{ n: "Matt", host: 1 }, { n: "Sarah" }], joins: [] }) });
+  W.gtag = (...a) => { P[a[1]] = a[2]; };
+  let url = null; W.navigator.share = async (o) => { url = o.url; };
+  W.eval(GROUP_JS);
+  await new Promise((r) => setTimeout(r, 30));
+  assert.deepEqual([P.invite_land.inv_depth, P.invite_land.inv_role, P.invite_land.method], [2, "friend", "whatsapp"]);
+  await W.navigator.share({ url: SITE + EV + "?utm_source=native#inv=Tom" });
+  assert.match(url, /#inv=Tom&g=deepgroup01&d=3$/, "the site's own share sheet passes the depth on: " + url);
+  await new Promise((r) => setTimeout(r, 5));
+  assert.ok(P.invite_share_start && P.invite_share_done && P.invite_share_done.method === "native", "the phone's share sheet reports that it was used");
+  W.document.querySelector(".rgi").dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  console.log("ok depth");
+}
 console.log("group tests passed");
+process.exit(0);   // the bar watcher keeps a timer in each test window
