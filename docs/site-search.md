@@ -138,6 +138,13 @@ carry `data-ke-skip` and `data-no-rbo` so the email gate and the Boarding pass p
   the sheet must live inside the search panel (`root`), or `inert` blocks it (the booking sheet does this).
 - English only: guides in other languages (`NOT_EN`) are left out.
 
+**Blocked searches (Dec 14 2026).** Matt: "if someone searches sitemap xml or a bot does it say this search is blocked".
+`ssBlocked` (sitesearch.js): searches for site files and probes (sitemap, robots txt, wp-admin, .env, .php/.xml
+addresses, SQL or script bits, runs of brackets, one character repeated 8 times or more) and searches from crawlers and
+scripts (user agents such as Googlebot, curl, python-requests, headless browsers) get `{blocked: 1}` and the sheet says
+"This search is blocked." They are never written to `search_log`, `search_picks` or `search_live`, so the dashboard
+stays clean. Ordinary words that contain these letters ("map of san diego", "mississippi") are not blocked.
+
 **What gets logged (no personal data).**
 - `POST /rtt/search-log` (`searchLog`): one row per day, query and country in **`search_log`** (rally-offers D1): `n`
   (reached a result list), `zero` (no quick results), `picks`, `enters` (went to the hub finder), `left_` (closed

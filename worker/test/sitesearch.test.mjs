@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive, offersFor, trending } from "../src/sitesearch.js";
+import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive, offersFor, trending, ssBlocked } from "../src/sitesearch.js";
 const require = createRequire(import.meta.url);
 
 // ---- guides index and matching ----
@@ -524,4 +524,18 @@ assert.ok(/G\.pg=group\('pg','On Rally'/.test(SS_JS) && /'This weekend in '/.tes
 assert.ok(/function preload\(\)/.test(SS_JS) && /'This weekend near '/.test(SS_JS) && /'Families are searching'/.test(SS_JS) && /function phStart\(\)/.test(SS_JS), "the empty sheet previews this weekend, families' searches and types examples");
 assert.ok(/stay22\.com\/allez\/roam\?'\+\['aid=rallytakesthetrain'/.test(SS_JS) && /track\('search_hotel_click',\{placement:'site_search'/.test(SS_JS) && !/'stay22_click'/.test(SS_JS) && /Need a hotel for the holidays\?/.test(SS_JS) && /t:'Christmas',dt:'Dec 24 to 26'/.test(SS_JS) && !/Stay22<|\\u00b7 Stay22/.test(SS_JS), "the Stay22 hotel row under the gift banner, counted as its own event, search_hotel_click");
 assert.ok(/l\.rel='prefetch'/.test(SS_LOADER) && /saveData/.test(SS_LOADER) && /__rttPreP/.test(SS_LOADER) && /__rttPreP/.test(SS_JS), "the sheet is fetched ahead on good connections, and the near-you answer starts on the first reach (Dec 14 2026)");
+// Dec 14 2026 (Matt: "if someone searches sitemap xml or a bot does it say this search is blocked")
+{ const R = (ua) => new Request("https://www.rallytakesthetrain.com/rtt/search.json", { headers: ua ? { "user-agent": ua } : {} });
+  for (const q of ["sitemap xml", "robots txt", "wp-admin", "/.env", "}}}}}}}}}}", "select * from users", "site map"]) assert.ok(ssBlocked(q, R()), "blocked: " + q);
+  for (const q of ["santa austin", "map of san diego", "new york", "st. louis", "92078", "mississippi", "killeen", "a&m"]) assert.ok(!ssBlocked(q, R()), "not blocked: " + q);
+  assert.ok(ssBlocked("santa", R("Mozilla/5.0 (compatible; Googlebot/2.1)")), "a crawler is blocked");
+  assert.ok(!ssBlocked("santa", R("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1")), "a phone is not");
+  const c0 = globalThis.caches; globalThis.caches = { default: { match: async () => null, put: async () => {} } };
+  const b = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q=sitemap%20xml"), {}, { waitUntil() {} }, { getLive: async () => ({}), loadMoves: async () => null });
+  assert.equal(b.blocked, 1, "the answer says blocked");
+  globalThis.caches = c0;
+  const ran = [], db = { prepare: (sql) => ({ bind: (...x) => ({ run: async () => { ran.push(sql); return {}; } }) }), batch: async (st) => { ran.push("batch"); return []; } };
+  await searchLog(new Request("https://www.rallytakesthetrain.com/rtt/search-log", { method: "POST", headers: { origin: "https://www.rallytakesthetrain.com" }, body: JSON.stringify({ q: "sitemap xml", ev: "zero" }) }), { OFFERS_DB: db }, null);
+  assert.equal(ran.length, 0, "and it never reaches the search log"); }
+assert.ok(/This search is blocked\./.test(SS_JS), "the sheet says so");
 console.log("sitesearch ok");
