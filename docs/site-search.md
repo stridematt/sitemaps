@@ -44,9 +44,11 @@ link, `https://www.stay22.com/allez/roam?aid=rallytakesthetrain&lat=&lng=&checki
 which sends the visitor to hotel results on the partner site Stay22 picks (Hotels.com for San Diego when checked), with
 Rally's affiliate tag and the dates filled in. The place is the answer's `geo` (the place searched, a ZIP's middle, or
 the reader's approximate city; two decimals). Shown only with guides, events, trains or things to book, not on a
-Christmas Eve service search. New tab, `rel="sponsored nofollow noopener"`. GA4: **`stay22_click`** (already a key
-event) with `placement: site_search`, `stay` (`christmas` or `new_year`), `city`, `search_term`, `link_url`; also
-`site_search_select` type `hotel`. Enter still opens the first guide or event.
+Christmas Eve service search. New tab, `rel="sponsored nofollow noopener"`. GA4: its own event, **`search_hotel_click`**
+(Matt: "make this click from search a unique event"), with `placement: site_search`, `partner: stay22`, `stay`
+(`christmas` or `new_year`), `city`, `search_term`, `link_url`; also `site_search_select` type `hotel`. It is not
+`stay22_click`, so search hotel clicks never mix with the hotel maps' clicks. To count it as a key event, the property
+needs a free slot (it is at GA4's limit of 30). Enter still opens the first guide or event.
 
 **Typing line (Dec 14 2026).** Matt: "animated text auto type words until they click? Ready for some christmas
 magic? one letter at a time so it draws their attention. then when they click in have that disappear and make the

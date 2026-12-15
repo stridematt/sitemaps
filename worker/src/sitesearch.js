@@ -652,7 +652,8 @@ function today(){return ymd(new Date())}
 /* Dec 14 2026 (Matt: "add a need a hotel during christmas or new years? to search under gifts and integrate with stay
    22"): Stay22's Allez link (aid rallytakesthetrain) opens hotel results for the place searched, on the partner site
    Stay22 picks, with Rally's affiliate tag. Christmas nights (Dec 24 to 26) until Christmas, then New Year's (Dec 31 to
-   Jan 2); gone after Jan 1. The click is stay22_click (already a GA4 key event), placement site_search. */
+   Jan 2); gone after Jan 1. The click is its own GA4 event, search_hotel_click (Matt: "make this click from search a
+   unique event"). */
 function stay(j){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate();if(m!==11&&!(m===0&&dd<=1))return null;var g=j&&j.geo;if(!g||g.lat==null)return null;
  var xm=m===11&&dd<=25,yy=m===0?y-1:y,ci=xm?yy+'-12-24':yy+'-12-31',co=xm?yy+'-12-26':(yy+1)+'-01-02';
  return{u:'https://www.stay22.com/allez/roam?'+['aid=rallytakesthetrain','lat='+g.lat,'lng='+g.lng,'checkin='+ci,'checkout='+co,'adults=2','campaign=site_search'].join('&'),xm:xm,nm:g.nm||''}}
@@ -724,7 +725,7 @@ function pick(o,e){var href=o.getAttribute('data-h')||o.getAttribute('href'),q=i
  if(tt==='book'&&/\/__rtt\/book\/viator%3A/i.test(href)){var vi=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]),von=o.querySelector('.s-on');track('site_search_book_sheet',{link_url:href,item_name:von?von.textContent:'',offer_id:vi,search_term:String(q||'').slice(0,80)});try{w.rttBk.open({surface:'search',lightframe:'new_tab',placement:'site_search',id:vi,name:von?von.textContent:'',partner:'viator',price:+(o.getAttribute('data-lo')||0),cur:o.getAttribute('data-cur')||'USD',pos:+(o.getAttribute('data-i')||0),city:'',page_type:'search',kind:'christmas_experience'});w.rttBk.newTab()}catch(x){}
   if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href+(href.indexOf('?')<0?'?':'&')+'from=site_search','_blank','noopener')}return}
  if(tt==='book'){bookTab(href,o,q,e);return}
- if(tt==='hotel'){track('stay22_click',{placement:'site_search',stay:o.getAttribute('data-stay')||'',city:LJ&&LJ.geo?LJ.geo.nm:'',search_term:q.slice(0,80),link_url:href});
+ if(tt==='hotel'){track('search_hotel_click',{placement:'site_search',partner:'stay22',stay:o.getAttribute('data-stay')||'',city:LJ&&LJ.geo?LJ.geo.nm:'',search_term:q.slice(0,80),link_url:href});
   if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href,'_blank','noopener')}return}
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
 /* Dec 9 2026 (Matt: "for all fareharbor links in search change to open in new tab v.s. use lightframe", "track and
