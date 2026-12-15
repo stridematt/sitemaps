@@ -94,3 +94,10 @@ test("the banner translations know the new words, and a legal page's French vers
   assert.equal(IDX["Accept"], 1);
   assert.ok(cookieSlim(src + '<style>#rtt-cc{}</style>').includes(L10N_NEW));
 });
+
+test("weekend pages and Worker-built event pages: cookieSlim runs before the scripts move to files (Dec 15)", () => {
+  const src = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+  assert.match(src, /try \{ page = cookieSlim\(page\); \} catch \(e\) \{ console\.log\("weekend cookie"[^\n]*\n    try \{ const sp = await spriteIcons\(page\)/);
+  assert.match(src, /try \{ page = cookieSlim\(page\); \} catch \(e\) \{ \} try \{ page = \(await spriteIcons\(page\)\)\.html; \} catch \(e\) \{ \} try \{ page = \(await externalize\(page, env\.RTT_ASSETS\)\)\.html/);
+  assert.ok(SQ_CSS.includes("@media (max-width:374px)"), "the tight phone layout covers 360px phones");
+});

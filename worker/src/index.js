@@ -5555,6 +5555,9 @@ async function buildWeekend(base, path, request, ctx, env, key, last, bg) {
   // Dec 7 2026: the shared scripts, styles and icons in cached files, as on the city guides (the HTML goes from about
   // 1 MB to well under half of that; Google reads the first 2 MB of HTML)
   if (env && env.RTT_ASSETS && wkNewBase(base)) {
+    // Dec 15 2026: the cookie banner's one-line words, styles and translations go in before its scripts move to files
+    // (afterwards cookieSlim cannot see them: weekend pages kept the old banner, 187 to 255px tall)
+    try { page = cookieSlim(page); } catch (e) { console.log("weekend cookie", e && e.message); }
     try { const sp = await spriteIcons(page); page = sp.html; } catch (e) { console.log("weekend sprite", e && e.message); }
     try { const x = await externalize(page, env.RTT_ASSETS); page = x.html; } catch (e) { console.log("weekend externalize", e && e.message); }
   }
@@ -13813,7 +13816,7 @@ async function extraEventPage(E, request, env, ctx) {
   try { page = evMoveLinks(rewriteMoves(page)); } catch (e) { }
   // a new page stays out of Google until Matt has reviewed it (AGENTS.md rule 8); E.index switches it on
   if (!E.index) page = /<meta name="robots"[^>]*>/.test(page) ? page.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow">') : page.replace("</head>", '<meta name="robots" content="noindex, follow"></head>');
-  if (env && env.RTT_ASSETS) { try { page = (await spriteIcons(page)).html; } catch (e) { } try { page = (await externalize(page, env.RTT_ASSETS)).html; } catch (e) { } }
+  if (env && env.RTT_ASSETS) { try { page = cookieSlim(page); } catch (e) { } try { page = (await spriteIcons(page)).html; } catch (e) { } try { page = (await externalize(page, env.RTT_ASSETS)).html; } catch (e) { } }   // cookieSlim first: Dec 15 2026, as on the weekend pages
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
   return new Response(request.method === "HEAD" ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-xev": "built", ...(E.index ? {} : { "x-robots-tag": "noindex, follow" }) } });
 }

@@ -167,3 +167,16 @@ Squarespace settings (`sqWords` in cookiebar.js); the settings themselves are un
    knew the exact old words, so the served copy gets aliases (`l10nAliases`): the one-line words, Accept and Decline, and
    the Dec 15 sentence take the translations of the lines they replace. On /privacy the French version
    (`section.rtt-lg__fr`) no longer switches the banner to French for English readers.
+
+## QA after the final pass (Dec 15 2026)
+
+Checked live as a fresh US visitor with `?test=placeholders` at 1366, 390 and 360px on the homepage, organizer page, Our
+Story, /privacy, train hub and state pages, a city guide, a weekend page, the events hub, an event page, Christmas Eve
+services, Christmas Live, Whistle Stop, museums and /blog; as a pass holder; and as fr-CA, Paris and London visitors.
+Two faults found and fixed:
+- **Weekend pages (and Worker-built event pages) kept the old cookie banner**, 187 to 255px tall. Their builders move the
+  page's scripts to `/rtt/s/` files before `siteDietOnly` runs, so `cookieSlim` never saw the banner's settings or its
+  translations. `cookieSlim` now runs before `externalize` in both builders.
+- **At 360px the short banner line was cut off**: the tight phone layout stopped at 359px. Now 374px.
+Not changed: weekend pages (events and trains) have no in-content Mediavine slots, only the adhesion ad. They have no
+display ad containers and their cards are not `section.rtt-pe-ride`.
