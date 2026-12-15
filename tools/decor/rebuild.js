@@ -110,6 +110,21 @@
     spec.tips.forEach((t) => { const p = d.createElement('p'); p.innerHTML = rich(t); tips.parentNode.insertBefore(p, n); });
     if (spec.nextP) { const nh = q('#gg-next', main); if (nh && nh.nextElementSibling && nh.nextElementSibling.tagName === 'P') nh.nextElementSibling.innerHTML = rich(spec.nextP); }
 
+    // "On this page": one link per section that is still there
+    const toc = q('.gg2-toc');
+    if (toc) {
+      const lbl = { 'gg-list': spec.tocList || 'The picks', 'gg-price': 'By budget', 'gg-tips': 'How to choose', 'gg-faq': 'Questions parents ask', 'gg-decor': 'All decorating guides' };
+      const li0 = q('li', toc).cloneNode(true); toc.innerHTML = '';
+      Object.keys(lbl).filter((id) => d.getElementById(id)).forEach((id) => { const li = li0.cloneNode(true); const a = q('a', li); a.setAttribute('href', '#' + id); a.textContent = lbl[id]; toc.appendChild(li); });
+    }
+    // links to the retired Black Friday and Cyber pages (they 301 now): the list item, or the link and its separator
+    [...d.querySelectorAll('a[href*="/gift-guides/best-black-friday"], a[href*="/gift-guides/best-cyber"]')].forEach((a) => {
+      const li = a.closest('li'); if (li && li.querySelectorAll('a').length === 1) { li.remove(); return; }
+      const prev = a.previousSibling; if (prev && prev.nodeType === 3 && /[·•]\s*$/.test(prev.textContent)) prev.textContent = prev.textContent.replace(/\s*[·•]\s*$/, ' ');
+      else { const next = a.nextSibling; if (next && next.nodeType === 3 && /^\s*[·•]/.test(next.textContent)) next.textContent = next.textContent.replace(/^\s*[·•]\s*/, ''); }
+      a.remove();
+    });
+
     // FAQ, page and schema alike
     const faq = q('.gg2-faq');
     if (faq) {
