@@ -17974,7 +17974,7 @@
    "museum": "/museums/sam-shortline-excursion-train-cordele-georgia",
    "lat": 31.95609,
    "lng": -83.77008,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-cordele-v2-1-640.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-cordele-v3-1-1280.jpg",
    "museum_address": {
     "name": "SAM Shortline Excursion Train",
     "streetAddress": "105 9th Ave E",
@@ -18197,13 +18197,12 @@
     "media": {
      "credit": "SAM Shortline",
      "credit_url": "https://www.samshortline.com/",
-     "social": "ga-cordele-v2-social",
+     "social": "ga-cordele-v3-social",
      "photos": [
       {
-       "file": "ga-cordele-v2-1",
-       "w": 612,
-       "h": 322,
-       "max": 640,
+       "file": "ga-cordele-v3-1",
+       "w": 2560,
+       "h": 1347,
        "alt": "Orange and yellow SAM Shortline locomotive pulling silver and blue passenger cars past pine trees",
        "cap": "The SAM Shortline excursion train."
       },
@@ -18214,6 +18213,28 @@
        "max": 640,
        "alt": "The orange SAM Shortline locomotive and passenger cars passing a farm irrigation rig in a grassy field",
        "cap": "The SAM Shortline in the fields of southwest Georgia."
+      },
+      {
+       "file": "ga-cordele-v3-3",
+       "w": 1846,
+       "h": 971,
+       "alt": "The SAM Shortline train crossing a trestle over a lake lined with autumn trees",
+       "cap": "Crossing the lake on the SAM Shortline."
+      },
+      {
+       "file": "ga-cordele-v3-4",
+       "w": 2560,
+       "h": 1440,
+       "alt": "Aerial view of the orange SAM Shortline locomotive and coaches on the tracks through a small Georgia downtown",
+       "cap": "The train in town."
+      },
+      {
+       "file": "ga-cordele-v3-5",
+       "w": 612,
+       "h": 322,
+       "max": 640,
+       "alt": "A dark green vintage passenger car with a round tail sign at the end of the SAM Shortline train",
+       "cap": "A vintage car at the back of the train."
       }
      ]
     }
