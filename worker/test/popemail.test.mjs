@@ -62,6 +62,8 @@ async function run(search, act) {
   const body = decodeURIComponent(href.slice("sms:?&body=".length));
   assert.ok(/^Should we book the .+\? It looks like a magical way to celebrate Christmas\./.test(body) && body.includes("Here is the address of where the train is: 9 Railroad Place, Corinth, NY 12822"), body);
   assert.ok(h.indexOf(`class="rtt-cp__txt"`) > h.indexOf("data-cp-em"), "below Not ready yet");
+  const h2 = TR.trCheckPop({ ...ride, cp_addr: "242 East Main Street, Thomaston, CT 06787", museum_address: { streetAddress: "1 Wrong St", addressLocality: "X", addressRegion: "NY" } }, day);
+  assert.ok(decodeURIComponent(((h2.match(/class="rtt-cp__txt" href="([^"]+)"/) || [])[1] || "").replace(/&amp;/g, "&")).includes("where the train is: 242 East Main Street, Thomaston, CT 06787"), "the FareHarbor meeting point wins");
   ok("check pop: text a friend link with the train, the line and the address"); }
 // Dec 15 2026: the popup, its styles and script move to the top of <body> so it shows before the rest of the page
 { const pg = `<html><head></head><body class="b"><header>H</header><main><p>x</p>${html}<footer>F</footer></main></body></html>`, o = TR.trCpFirst(pg);

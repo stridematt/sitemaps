@@ -1313,7 +1313,8 @@
     "Alabaster",
     1,
     9
-   ]
+   ],
+   "cp_addr": "1919 9th St, Calera, AL 35040"
   },
   {
    "about": [
@@ -2631,7 +2632,8 @@
    ],
    "cp_rec": {
     "text": "Grand Canyon Railway has run The Polar Express from Williams for 25 years. The train rolls through the dark wilderness to the North Pole, where Santa and his reindeer wait for every child. Sip hot chocolate, share cookies and watch their faces light up."
-   }
+   },
+   "cp_addr": "235 North Grand Canyon Boulevard, Williams, AZ 86046"
   },
   {
    "about": [
@@ -3839,9 +3841,9 @@
     0
    ],
    "cp_rec": {
-    "name": "Silver Feather dome seats",
-    "why": "You ride up top under the glass dome, the best view on the whole train."
-   }
+    "text": "Book the Silver Feather Dome seats for the most magical ride. Sip hot cocoa and enjoy holiday treats while you listen to classic Christmas stories, then watch Santa make his rounds, greeting every passenger and posing for photos."
+   },
+   "cp_addr": "Springdale Depot, 306 East Emma Ave, Springdale, AR 72764"
   },
   {
    "about": [
@@ -5768,7 +5770,8 @@
    "cp_rec": {
     "name": "First Class dome seats",
     "why": "You ride up top in the glass dome for the best view of the canyon."
-   }
+   },
+   "cp_addr": "37029 Mission Boulevard, Fremont, CA 94536"
   },
   {
    "about": [
@@ -6164,7 +6167,8 @@
    ],
    "cp_rec": {
     "text": "Book the whole family together in the Standard Class canopy cars. They glow with holiday decorations as the train rolls through the streets of Santa Cruz."
-   }
+   },
+   "cp_addr": "400 Beach St, Santa Cruz, CA 95060"
   },
   {
    "about": [
@@ -7067,7 +7071,8 @@
     "Ukiah",
     1,
     19
-   ]
+   ],
+   "cp_addr": "299 E Commercial St, Willits, CA 95490"
   },
   {
    "about": [
@@ -7774,7 +7779,8 @@
     "Woodland",
     2,
     7
-   ]
+   ],
+   "cp_addr": "18095 County Road 117, West Sacramento, CA 95691"
   },
   {
    "about": [
@@ -9192,7 +9198,8 @@
    "cp_rec": {
     "name": "First Class table of four",
     "why": "Your family of four gets its own table for the whole Christmas ride."
-   }
+   },
+   "cp_addr": "17155 W 44th Ave, Golden, CO 80403"
   },
   {
    "about": [
@@ -9971,7 +9978,8 @@
     "Georgetown",
     2,
     0
-   ]
+   ],
+   "cp_addr": "646 Loop Drive, Georgetown, CO 80444"
   },
   {
    "about": [
@@ -10358,7 +10366,8 @@
     "Georgetown",
     2,
     0
-   ]
+   ],
+   "cp_addr": "646 Loop Drive, Georgetown, CO 80444"
   },
   {
    "about": [
@@ -10916,7 +10925,8 @@
    ],
    "cp_rec": {
     "text": "Book the Lounge Car seats. Your family settles into its own booth for a 2-hour ride through Colorado’s snow-covered Rocky Mountains, with holiday cheer the whole way."
-   }
+   },
+   "cp_addr": "326 E 7th St, Leadville, CO 80461"
   },
   {
    "about": [
@@ -12881,7 +12891,8 @@
    "cp_rec": {
     "name": "Sky Lounge seats for a group of 4",
     "why": "Your family of four sits together up in the Sky Lounge for the whole Christmas ride."
-   }
+   },
+   "cp_addr": "242 East Main Street, Thomaston, CT 06787"
   },
   {
    "about": [
@@ -13408,7 +13419,8 @@
    "cp_rec": {
     "name": "Sky Lounge seats for a group of 4",
     "why": "Your family of four sits together up in the Sky Lounge for the whole Christmas ride."
-   }
+   },
+   "cp_addr": "242 East Main Street, Thomaston, CT 06787"
   },
   {
    "about": [
@@ -13888,7 +13900,8 @@
     "Danbury",
     4,
     0
-   ]
+   ],
+   "cp_addr": "120 White Street, Danbury, CT 06810"
   },
   {
    "about": [
@@ -14788,7 +14801,8 @@
     "Wilmington",
     11,
     0
-   ]
+   ],
+   "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808"
   },
   {
    "about": [
@@ -15290,7 +15304,8 @@
     "Wilmington",
     11,
     0
-   ]
+   ],
+   "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808"
   },
   {
    "about": [
@@ -16245,7 +16260,8 @@
    "cp_rec": {
     "name": "First Class Palmdale Family Package",
     "why": "It is a First Class table for four, so your family shares the Christmas ride at its own table."
-   }
+   },
+   "cp_addr": "165 Basilan Crescent, Clewiston, FL 33440"
   },
   {
    "about": [
@@ -16679,7 +16695,8 @@
    "cp_rec": {
     "name": "First Class Palmdale Family Package",
     "why": "It is a First Class table for four, so your family shares the Christmas ride at its own table."
-   }
+   },
+   "cp_addr": "100 Blue Streak Boulevard, Sebring, FL 33870"
   },
   {
    "about": [
@@ -17371,7 +17388,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "cp_addr": "241 Depot Street, Blue Ridge, GA 30513"
   },
   {
    "about": [
@@ -18088,7 +18106,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "cp_addr": "105 9th Ave E, Cordele, GA 31015"
   },
   {
    "about": [
@@ -18795,7 +18814,8 @@
     "Valdosta",
     5,
     25
-   ]
+   ],
+   "cp_addr": "503 E Marion Ave, Nashville, GA 31639"
   },
   {
    "about": [
@@ -19111,7 +19131,8 @@
      "restroom_no",
      "No restroom on the train"
     ]
-   ]
+   ],
+   "cp_addr": "91-1001 Renton Road, Ewa Beach, HI 96706"
   },
   {
    "about": [
@@ -21569,7 +21590,8 @@
    "cp_rec": {
     "name": "Platinum Class private table for 4",
     "why": "Your family of four gets its own private table for the Christmas ride."
-   }
+   },
+   "cp_addr": "825 Forest Park Drive, Noblesville, IN 46060"
   },
   {
    "about": [
@@ -21931,7 +21953,8 @@
     "Valparaiso",
     3,
     23
-   ]
+   ],
+   "cp_addr": "507 Mulberry Street, North Judson, IN 46366"
   },
   {
    "about": [
@@ -25480,7 +25503,8 @@
     "Bardstown",
     2,
     0
-   ]
+   ],
+   "cp_addr": "My Old Kentucky Dinner Train Depot, 602 North 3rd Street, Bardstown, KY 40004"
   },
   {
    "about": [
@@ -28254,7 +28278,8 @@
    "cp_rec": {
     "name": "Table Class 4-top",
     "why": "Your family of four sits together at its own table for the Polar Express ride."
-   }
+   },
+   "cp_addr": "Western Maryland Scenic Railroad, 13 Canal Street, Cumberland, MD 21502"
   },
   {
    "about": [
@@ -28689,7 +28714,8 @@
    "cp_rec": {
     "name": "Table Car",
     "why": "It seats four at your own table, so the whole family rides together to see Santa."
-   }
+   },
+   "cp_addr": "34 West Pennsylvania Avenue, Walkersville, MD 21793"
   },
   {
    "about": [
@@ -29065,7 +29091,8 @@
    "cp_rec": {
     "name": "Table Car",
     "why": "It seats four at your own table, so the whole family enjoys the Christmas lights together."
-   }
+   },
+   "cp_addr": "34 West Pennsylvania Avenue, Walkersville, MD 21793"
   },
   {
    "about": [
@@ -30147,7 +30174,8 @@
    "cp_rec": {
     "name": "Table for Four",
     "why": "Your family sits together at its own table for the whole Christmas ride."
-   }
+   },
+   "cp_addr": "55 Depot Street, Adams, MA 01220"
   },
   {
    "about": [
@@ -30762,7 +30790,8 @@
     "Allendale",
     2,
     6
-   ]
+   ],
+   "cp_addr": "306 Main Street, Coopersville, MI 49404"
   },
   {
    "about": [
@@ -31851,7 +31880,8 @@
    "cp_rec": {
     "name": "dome car seats",
     "why": "You ride up top under the glass dome for the best view of the ride."
-   }
+   },
+   "cp_addr": "506 West Michigan Street, Duluth, MN 55802"
   },
   {
    "about": [
@@ -33281,7 +33311,8 @@
    "cp_rec": {
     "name": "Family of 4 Bundle",
     "why": "Four tickets in one bundle, so the whole family books together."
-   }
+   },
+   "cp_addr": "193 Pennsylvania Avenue East, Saint Paul, MN 55130"
   },
   {
    "about": [
@@ -33772,7 +33803,8 @@
     "Gulfport",
     3,
     0
-   ]
+   ],
+   "cp_addr": "615 Pass Road, Gulfport, MS 39501"
   },
   {
    "about": [
@@ -34058,7 +34090,8 @@
     "Gulfport",
     3,
     0
-   ]
+   ],
+   "cp_addr": "615 Pass Road, Gulfport, MS 39501"
   },
   {
    "about": [
@@ -34877,7 +34910,8 @@
    "cp_rec": {
     "name": "Silver Feather dome seats",
     "why": "You ride up top under the glass dome, the best view on the whole train."
-   }
+   },
+   "cp_addr": "Monett Soccer Fields, Monett, MO"
   },
   {
    "about": [
@@ -35642,7 +35676,8 @@
     "Carson City",
     2,
     0
-   ]
+   ],
+   "cp_addr": "4650 Eastgate Siding Road, Carson City, NV 89701"
   },
   {
    "about": [
@@ -37223,7 +37258,8 @@
    "cp_rec": {
     "name": "dome seats",
     "why": "You ride up top under the glass dome for the best view of the White Mountains."
-   }
+   },
+   "cp_addr": "38 Norcross Circle, North Conway, NH 03860"
   },
   {
    "about": [
@@ -37659,7 +37695,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "cp_addr": "64 Railroad Street, Lincoln, NH 03251"
   },
   {
    "about": [
@@ -38140,7 +38177,8 @@
    "cp_rec": {
     "name": "Upper Dome seats",
     "why": "You ride up top under the glass dome for the best view of the night ride to the North Pole."
-   }
+   },
+   "cp_addr": "Conway Scenic Railroad, 38 Norcross Circle, North Conway, NH 03860"
   },
   {
    "about": [
@@ -38600,7 +38638,8 @@
      ]
     }
    },
-   "notes": []
+   "notes": [],
+   "cp_addr": "64 Railroad Street, Lincoln, NH 03251"
   },
   {
    "about": [
@@ -39400,7 +39439,8 @@
     "New Hope",
     5,
     11
-   ]
+   ],
+   "cp_addr": "80 Stangl Road, Flemington, NJ 08822"
   },
   {
    "about": [
@@ -39935,7 +39975,8 @@
     "Vineland",
     2,
     6
-   ]
+   ],
+   "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)"
   },
   {
    "about": [
@@ -40253,7 +40294,8 @@
     "Swedesboro",
     0,
     7
-   ]
+   ],
+   "cp_addr": "650 Alloway-Woodstown Rd, Woodstown, NJ 08098"
   },
   {
    "about": [
@@ -40785,7 +40827,8 @@
     "Santa Fe",
     7,
     13
-   ]
+   ],
+   "cp_addr": "152 Old Lamy Trail, Lamy, NM 87540"
   },
   {
    "about": [
@@ -41638,7 +41681,8 @@
    "cp_rec": {
     "name": "First Class seats",
     "why": "Your family sits together at a First Class table for the whole Polar Express ride."
-   }
+   },
+   "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501"
   },
   {
    "about": [
@@ -42507,7 +42551,8 @@
    "cp_rec": {
     "name": "Private Lounge Adirondack Lodge",
     "why": "It is your own cozy lounge at the back of the train for up to 15 guests, so the whole family can share the Christmas ride together."
-   }
+   },
+   "cp_addr": "9 Railroad Place, Corinth, NY 12822"
   },
   {
    "about": [
@@ -42875,7 +42920,8 @@
      "restroom_no",
      "No restroom on the train"
     ]
-   ]
+   ],
+   "cp_addr": "278 Main Street, Arcade, NY 14009"
   },
   {
    "about": [
@@ -43142,7 +43188,8 @@
      "lead": "A 2.5-hour daytime Santa train from the Milford depot, south of Cooperstown, along the upper Susquehanna."
     }
    },
-   "notes": []
+   "notes": [],
+   "cp_addr": "136 New York 166, Milford, NY 13807"
   },
   {
    "about": [
@@ -46196,7 +46243,8 @@
     "Asheboro",
     0,
     22
-   ]
+   ],
+   "cp_addr": "107 Saunders Avenue, Aberdeen, NC 28315"
   },
   {
    "about": [
@@ -48082,7 +48130,8 @@
    ],
    "cp_rec": {
     "text": "Book Deluxe Class for a climate-controlled car with your own comfortable seat and extra leg room, a cozy way for the whole family to ride to the North Pole."
-   }
+   },
+   "cp_addr": "16 E South St, Lebanon, OH 45036"
   },
   {
    "about": [
@@ -50014,7 +50063,8 @@
      "restroom_yes",
      "Restroom on board"
     ]
-   ]
+   ],
+   "cp_addr": "110 Railroad Avenue, Hood River, OR 97031"
   },
   {
    "about": [
@@ -50470,7 +50520,8 @@
    ],
    "cp_rec": {
     "text": "Ride behind a real steam locomotive, the Polson #2, decked out in holiday lights. Santa and his elves join you for a 45-minute round trip beside the wintry Willamette River, with free parking at the Oregon Rail Heritage Center."
-   }
+   },
+   "cp_addr": "2250 SE Water Ave, Portland, OR 97214"
   },
   {
    "about": [
@@ -50926,7 +50977,8 @@
    "cp_rec": {
     "name": "caboose rental",
     "why": "Up to 10 people get the whole caboose, so your family and friends ride together."
-   }
+   },
+   "cp_addr": "306 American Ave, Garibaldi, OR 97118"
   },
   {
    "about": [
@@ -52736,7 +52788,8 @@
     "West Chester",
     12,
     0
-   ]
+   ],
+   "cp_addr": "230 E Market Street, West Chester, PA 19382"
   },
   {
    "about": [
@@ -53151,7 +53204,8 @@
    "cp_rec": {
     "name": "Family class",
     "why": "Your family gets table service in the Dining Car or Beaver Car on the ride to see Santa."
-   }
+   },
+   "cp_addr": "64 S Washington Street, Boyertown, PA 19512"
   },
   {
    "about": [
@@ -53481,7 +53535,8 @@
    "cp_rec": {
     "name": "Family class",
     "why": "Your family gets table service in the Dining Car or Beaver Car on the night ride."
-   }
+   },
+   "cp_addr": "64 S Washington Street, Boyertown, PA 19512"
   },
   {
    "about": [
@@ -54826,7 +54881,8 @@
     "Lancaster",
     22,
     17
-   ]
+   ],
+   "cp_addr": "1258 Muddy Creek Forks Road, Airville, PA 17302"
   },
   {
    "about": [
@@ -55246,7 +55302,8 @@
     "York",
     3,
     16
-   ]
+   ],
+   "cp_addr": "Historic New Freedom Station, 117 N Front St, New Freedom, PA 17349"
   },
   {
    "about": [
@@ -55441,7 +55498,8 @@
     "New Cumberland",
     1,
     8
-   ]
+   ],
+   "cp_addr": "136 Brown Street, Middletown, PA 17057"
   },
   {
    "about": [
@@ -56605,7 +56663,8 @@
     "Scranton",
     1,
     0
-   ]
+   ],
+   "cp_addr": "350 Cliff Street, Scranton, PA 18503"
   },
   {
    "about": [
@@ -57219,7 +57278,8 @@
     "checked": "2026-12-02",
     "lightframe": true
    },
-   "notes": []
+   "notes": [],
+   "cp_addr": "812 Main Street, Honesdale, PA 18431"
   },
   {
    "about": [
@@ -58219,7 +58279,8 @@
     "Altoona",
     1,
     5
-   ]
+   ],
+   "cp_addr": "244 Pullman Drive, Hollidaysburg, PA 16648"
   },
   {
    "about": [
@@ -58498,7 +58559,8 @@
     "Lock Haven",
     2,
     23
-   ]
+   ],
+   "cp_addr": "320 West High Street, Bellefonte, PA 16823"
   },
   {
    "about": [
@@ -58890,7 +58952,8 @@
     "Washington",
     3,
     0
-   ]
+   ],
+   "cp_addr": "1 Electric Way, Washington, PA 15301"
   },
   {
    "about": [
@@ -59466,7 +59529,8 @@
     "Columbia",
     9,
     25
-   ]
+   ],
+   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180"
   },
   {
    "about": [
@@ -59771,7 +59835,8 @@
     "Columbia",
     9,
     25
-   ]
+   ],
+   "cp_addr": "110 Industrial Park Road, Winnsboro, SC 29180"
   },
   {
    "about": [
@@ -60808,7 +60873,8 @@
     "Chattanooga",
     8,
     0
-   ]
+   ],
+   "cp_addr": "4119 Cromwell Rd, Chattanooga, TN 37421"
   },
   {
    "about": [
@@ -61948,7 +62014,8 @@
    "cp_rec": {
     "name": "Holly Class dome seats",
     "why": "You ride up top in the glass dome for the best view of the ride."
-   }
+   },
+   "cp_addr": "Delano Station, 9406 Highway 411, Delano, TN 37325"
   },
   {
    "about": [
@@ -62274,7 +62341,8 @@
     "Knoxville",
     16,
     0
-   ]
+   ],
+   "cp_addr": "2560 University Commons Way, Knoxville, TN 37919"
   },
   {
    "about": [
@@ -65674,7 +65742,8 @@
    "cp_rec": {
     "name": "Table seating",
     "why": "Your group sits together at a table for the whole Santa Express ride."
-   }
+   },
+   "cp_addr": "415 Bridge Street, Staunton, VA 24401"
   },
   {
    "about": [
@@ -66106,7 +66175,8 @@
    "cp_rec": {
     "name": "Table seating",
     "why": "Your group sits together at a table for the whole Santa Express ride."
-   }
+   },
+   "cp_addr": "105 Church Avenue, Louisa, VA 23093"
   },
   {
    "about": [
@@ -66906,7 +66976,8 @@
    "cp_rec": {
     "name": "two staterooms for up to 4",
     "why": "Your family gets its own stateroom space for the Christmas ride."
-   }
+   },
+   "cp_addr": "1101 SW Sylvenus St, Chehalis, WA 98532"
   },
   {
    "about": [
@@ -68460,7 +68531,8 @@
     "Bel Air",
     3,
     17
-   ]
+   ],
+   "cp_addr": "149 Eagle Dr, Romney, WV 26757"
   },
   {
    "about": [
@@ -68680,7 +68752,8 @@
      "restroom_yes",
      "Restroom on board"
     ]
-   ]
+   ],
+   "cp_addr": "12363 Cass Road, Cass, WV 24927"
   },
   {
    "about": [
@@ -69631,7 +69704,8 @@
     "book": "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com",
     "lightframe": true
    },
-   "notes": []
+   "notes": [],
+   "cp_addr": "N6639 Dilly Lake Road, Trego, WI 54888"
   },
   {
    "about": [
@@ -70226,7 +70300,8 @@
    ],
    "cp_rec": {
     "text": "Ride past thousands of holiday lights, then stop at the open-air photo area for your family’s Christmas picture. It’s the photo you’ll keep coming back to."
-   }
+   },
+   "cp_addr": "4400 Crystal Springs Dr, Los Angeles, CA 90027"
   },
   {
    "id": "ca-travel-town-north-pole-railway",
@@ -70893,7 +70968,8 @@
     "York",
     3,
     16
-   ]
+   ],
+   "cp_addr": "Brittany’s Hope, 1160 N Market Street, Elizabethtown, PA 17022"
   },
   {
    "licensed": false,
@@ -71141,7 +71217,8 @@
     "Lock Haven",
     2,
     24
-   ]
+   ],
+   "cp_addr": "Williamsport Lumber Yards, 2 Rose Street, Williamsport, PA 17701"
   },
   {
    "licensed": false,
@@ -71813,7 +71890,8 @@
     "Hanover",
     1,
     13
-   ]
+   ],
+   "cp_addr": "106 North Washington Street, Gettysburg, PA 17325"
   },
   {
    "licensed": false,
@@ -72175,7 +72253,8 @@
    "cp_rec": {
     "name": "VIP Family 4-Pack",
     "why": "Four VIP tickets together, so your whole family shares the best seats for the Christmas show."
-   }
+   },
+   "cp_addr": "1875 Mabery Ranch Rd, Cottonwood, AZ 86326"
   },
   {
    "id": "ny-utica-return-santa",
@@ -72370,7 +72449,8 @@
     "Utica",
     4,
     0
-   ]
+   ],
+   "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501"
   },
   {
    "image": null,
@@ -72821,7 +72901,8 @@
     "Santa Cruz",
     6,
     0
-   ]
+   ],
+   "cp_addr": "400 Beach St, Santa Cruz, CA 95060"
   },
   {
    "image": null,

@@ -5399,7 +5399,7 @@ function trCheckPop(t, day) {
   // Dec 15 2026 (Matt): under "Not ready yet?", a link that opens the phone's messages app with a ready text to a friend:
   // the train's name, why, and where it leaves from (the railroad's street address when we have it). Opt-in per ride
   // (story cp_text)
-  const ma = t.museum_address || null, addr = ma && ma.streetAddress ? `${ma.streetAddress}, ${ma.addressLocality}, ${ma.addressRegion} ${ma.postalCode || ""}`.trim() : [t.station, trStateName(t)].filter(Boolean).join(", ");
+  const ma = t.museum_address || null, addr = t.cp_addr ? String(t.cp_addr) : ma && ma.streetAddress ? `${ma.streetAddress}, ${ma.addressLocality}, ${ma.addressRegion} ${ma.postalCode || ""}`.trim() : [t.station, trStateName(t)].filter(Boolean).join(", ");
   const tn0 = /^(the\s|[^\s]+['’]s\s)/i.test(nm) ? nm : `the ${nm}`;
   const smsBody = `Should we book ${tn0}? It looks like a magical way to celebrate Christmas.${addr ? `\n\nHere is the address of where the train is: ${addr}` : ""}${t.page ? `\n\nhttps://www.rallytakesthetrain.com${t.page}?utm_source=sms&utm_medium=share&utm_campaign=check_pop_text` : ""}`;
   const txt = !(t.story && t.story.cp_text === false) ? `<a class="rtt-cp__txt" href="${trEsc("sms:?&body=" + encodeURIComponent(smsBody))}" data-cp-text><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Text a friend about this train<span class="rtt-tr-sr"> (opens your messages app)</span></a>` : "";
