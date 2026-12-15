@@ -193,7 +193,9 @@ search, about 3 ms repeated):
   wien, praha and others) find the English guide.
 - **Typos:** a wrong first letter in longer names ("oasadena"), kind words ("nurcracker"), page words ("museam").
 - **Rally's own pages** ("contact", "about", "registration", "wholesale", "teachers", "coloring") in an "On Rally"
-  group (`PAGES`, `pagesFor`); first when no place is named. "contact" and "about" go to Our Story (it has the email).
+  group (`PAGES`, `pagesFor`); first when no place is named. "about" goes to Our Story. Since Dec 14 (Matt: "if someone searches contact. say we would love to connect, please
+  email us at hello@rallytakesthetrain.com"), "contact", "email", "reach", "help" and "question" get "We would love to
+  connect", "Please email us at hello@rallytakesthetrain.com", a `mailto:` row with an envelope icon, first in the list.
 - **"this weekend" / "today"** turn on the sheet's matching filter, and a city with a weekend page gets a "This
   weekend in <City>" row under its guide.
 - **Trains and events by name** (`findJson`, shared with the hub finder): trains matching most of the words win

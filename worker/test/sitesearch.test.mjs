@@ -509,7 +509,8 @@ assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/
   assert.equal(await P("things to do in boston"), "Boston, MA");
   assert.equal((await S("nurcracker")).kind, "show", "a kind word typed wrong");
   const dw = await S("texas dallas this weekend"); assert.equal(dw.when, "wk"); assert.match(dw.place.wk || "", /\/this-weekend$/, "the city's weekend page");
-  assert.equal((await S("contact")).pg[0].u, "/our-story", "Rally's own pages");
+  { const c = (await S("contact")).pg[0]; assert.ok(/^mailto:hello@rallytakesthetrain\.com$/.test(c.u) && c.nm === "We would love to connect" && /Please email us at hello@/.test(c.m), "contact: the email (Dec 14 2026)"); }
+  assert.equal((await S("about")).pg[0].u, "/our-story", "Rally's own pages");
   assert.equal((await S("registration")).pg[0].u, "/verified-event-badge");
   assert.ok((await S("austin")).t && typeof (await S("austin")).t.all === "number", "timings in the answer");
   globalThis.caches = c0; }
