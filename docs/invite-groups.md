@@ -66,3 +66,29 @@ the property is at its 30 key event limit, so one has to come off first.
 fallback by name, limits), the card in jsdom (landing, I'm in, invite someone else with the group in the message,
 calendar link, Escape), the fallback to the old card, and the share helper adding the id in plain, encoded and
 double-encoded links.
+
+## Page kinds and "How this works" (Dec 15 2026, second PR)
+
+Matt: "i want users to understand how this feature works ... mobile friendly, most importantly" and "customize it for the
+gift guides so it says send this gift guide to a friend. and for experiences send experience to friend and for train send
+train to friend."
+
+| Kind | Pages | Bar and sheet | Landing card |
+|---|---|---|---|
+| `event` | `/christmas-events/<slug>` | unchanged ("Invite a friend to join you this Christmas") | group, with dates and calendar |
+| `guide` | `/<place>-events/.../best-christmas-activities` | unchanged | group |
+| `train` | `/christmas-train-rides/<state>/<ride>` | "Send this train to a friend", button "Send" | group: "Matt invited you to ride the <Event schema name>", dates, calendar; reshare "Matt and I are riding the ..." |
+| `exp` | `/experiences` | "Send this experience to a friend" | group: "Matt wants to book a Christmas experience with you", then pick one from the list |
+| `gift` | `/gift-guides/<slug>` | "Send this gift guide to a friend" | no group and no server calls: "Matt sent you a gift guide", Open the gift guide, Send to a friend, Start a gift list (clicks `#rgs-bar`) |
+
+`kindOf(path)` in `worker/src/group/index.js` decides; the loader carries the kind (`data-kind`) and, for train, exp and
+gift, relabels the Squarespace bar (`.rib__t`, `.rib__go`), its sheet (`.ris__h`, `.ris__p`) and the phone's in-page card
+(`.rhub-inv`) as soon as they appear (a MutationObserver that also puts the words back if the bar's own script rewrites
+them). Words live in `KIND_WORDS`.
+
+**How this works**: a "? How this works" button under the share sheet's heading (added whenever the sheet is built) and on
+every landing card opens a bottom sheet on phones (a dialog on computers): a live looking example of what the friend sees,
+three numbered steps, a privacy line and "Got it". Swipe down, the X, the backdrop or Escape close it; Escape and taps do
+not reach the share sheet under it, and focus goes back to the button. Gift guides get their own steps (send, they see it
+is from you, shop together). GA4: `invite_help_open` (from sheet or card, kind), plus `invite_gift_send`,
+`invite_gift_list`, and `kind` on `invite_land`. `window.rttInviteHelp()` opens it from anywhere.
