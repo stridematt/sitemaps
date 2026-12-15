@@ -37,12 +37,13 @@ gifts row) and not on a Christmas Eve service search. Enter still opens the firs
 button a key event in GA") as **`search_gift_click`**, a GA4 key event: `placement` `banner` (this card) or
 `gift_search` (the gifts row on a gift search), `search_term`, `days_left`, `link_url`.
 
-**Plan your holidays row (Dec 14 2026).** Matt: "make it better ux". The gift banner and the hotel card are now one
-compact row of tiles above the results, "Plan your holidays in <place>": "Still need a gift?" (days left in red),
-"Christmas hotels" (Dec 24 to 26, until the 25th) and "New Year's hotels" (Dec 31 to Jan 2), each "· Stay22". The
-reader picks the dates in one tap. Desktop: three tiles across; phones: a sideways scroll, a little over one and a
-half tiles visible (about 60 px tall instead of about 230 for the two cards). Without a place, only the gift tile.
-What follows describes the links and events, which are unchanged.
+**Gift banner and hotel card (Dec 14 2026, final).** Matt: "i liked the previous design when it was just christmas
+gifts. that was nice and on brand" and "i dont like that it says stay 22". The gold gift banner is back as it was. Under
+it, a matching gold card: "Need a hotel for the holidays?", "Family hotels near <place>, dates filled in", with two
+white date buttons, **Christmas** (Dec 24 to 26, until the 25th) and **New Year's** (Dec 31 to Jan 2). No Stay22 name
+on it (the links stay `rel="sponsored"`). On phones the two buttons sit side by side under the text. The short-lived
+"Plan your holidays" tile row is gone. The search answer cache key is `v3`: answers saved before the hotel card had no
+`geo`, so "san diego" showed no hotels while "san dieg" did; bump the key whenever the answer's fields change.
 
 **Hotel row (Dec 14 2026).** Matt: "add a need a hotel during christmas or new years? to search under gifts and
 integrate with stay 22". Right under the gift banner: "Need a hotel for Christmas or New Year's?", "Family hotels near
