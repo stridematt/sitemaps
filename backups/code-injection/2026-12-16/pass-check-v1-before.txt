@@ -1,0 +1,39 @@
+<!-- RTT Ad-Free Season Pass check (Nov 24, 2026). Pass holders (Squarespace member site "Ad-Free Season Pass", member page /ad-free) get no AdSense or Mediavine. Only visitors who look signed in, or who opened /ad-free before, get a quick check: GET /ad-free returns the member page (with the marker below) only for pass holders; everyone else gets Squarespace's 401 paywall. Verdict is kept for the browser session. Everyone else gets ads straight away. Also adds "Go ad-free" links (footer + ad labels). w.rttAdGate(fn) runs fn only for non-members and only outside the museum kids view. Keep AFTER the kids-view ad guard and BEFORE the Mediavine wrapper. -->
+<script type="text/javascript">
+(function(w,d){
+  var MARK='RTT Ad-Free Season Pass member page', K='rtt-adfree', S='rtt-af-v', waits=[], state=null;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+  function done(isMember){ state=isMember?'member':'ads'; ss(S,isMember?'1':'0:'+Date.now()); if(isMember){ls(K,String(Date.now()));d.documentElement.classList.add('rtt-adfree');strip()}else if(ls(K))ls(K,null); var q=waits;waits=[]; if(!isMember)q.forEach(function(f){try{f()}catch(e){}}); }
+  var path=location.pathname.replace(/\/+$/,'');
+  if(w.rttAdFreeMember||path==='/ad-free'&&d.querySelector('meta[name="robots"][content*="noindex"]')){ /* on the member page itself */ }
+  var cached=ss(S), hint=/(?:^|;\s*)(?:SiteUserInfo|siteUserCrumb)=/.test(d.cookie)||!!ls(K);
+  if(cached&&cached.charAt(0)==='0'){var age=Date.now()-(+cached.slice(2)||0); cached=(!hint||age<120000)?'0':null} /* a signed-in non-member is re-checked every 2 minutes, so a new buyer goes ad-free right after checkout */
+  if(path==='/ad-free'){state=w.rttAdFreeMember?'member':'sales'; d.addEventListener('DOMContentLoaded',function(){if(w.rttAdFreeMember||d.getElementById('rtt-af')){state='member';ss(S,'1');ls(K,String(Date.now()))}})} /* no ads on the pass page itself; the member page marks this session ad-free */
+  /* Nov 24: Christmas Eve services and church pages carry their own built-in ad slot (aside.c2q-ad) with a loader that ignores the pass. For pass holders, remove that slot before its loader runs, so no ad script loads and no sticky ad appears. */
+  function strip(){try{[].forEach.call(d.querySelectorAll('aside.c2q-ad'),function(a){if(a.parentNode)a.parentNode.removeChild(a)})}catch(e){}}
+  if(cached==='1'||ls(K)){strip();if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',strip)}
+  if(path==='/ad-free'){ /* Nov 27, 2026 fix: state was set above. A stray "else" used to sit in front of strip(), so this chain also ran on the pass page: ads loaded there, and pass holders hit an error that let ads through. */ }
+  else if(cached==='1'){state='member';d.documentElement.classList.add('rtt-adfree')}
+  else if(cached==='0'||!hint){state='ads'}
+  else{
+    var t=setTimeout(function(){if(!state)done(false)},3000);
+    try{fetch('/ad-free',{credentials:'include',cache:'no-store'}).then(function(r){return r.status===200?r.text():''}).then(function(x){clearTimeout(t);if(!state)done(x.indexOf(MARK)>-1)}).catch(function(){clearTimeout(t);if(!state)done(false)})}catch(e){clearTimeout(t);done(false)}
+  }
+  w.rttAdFree={isMember:function(){return state==='member'},whenAds:function(f){if(state==='ads')f();else if(!state)waits.push(f)}};
+  w.rttAdGate=function(f){if(path==='/ad-free')return; /* Nov 27, 2026: no ads on the pass page itself, so nothing interrupts sign-up */ w.rttAdFree.whenAds(function(){(w.rttKidsMode?w.rttKidsMode.whenGrown:function(g){g()})(f)})};
+  /* "Go ad-free" links */
+  var st=d.createElement('style');
+  st.textContent='.rtt-af-link{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700}.rtt-ad__label .rtt-af-link{display:inline-block;margin-left:10px;padding:5px 11px;border-radius:999px;background:#e8766a;color:#fff!important;text-decoration:none;text-transform:none;letter-spacing:0;font-size:12px}html.rtt-kids-mode #rtt-af-foot{display:none}html.rtt-adfree .rtt-ad{display:none!important}';
+  d.head.appendChild(st);
+  function links(){
+    if(d.getElementById('rtt-af-foot'))return;
+    var ref=d.getElementById('rtt-ypc')||(function(){var a=d.querySelectorAll('footer a[href="/privacy"]');return a[a.length-1]})();
+    if(ref){var node=ref,par=ref.parentElement; if(par&&par.children.length===1&&par.textContent.trim()===ref.textContent.trim())node=par; var cl=node.cloneNode(true); var l=cl.tagName==='A'?cl:cl.querySelector('a'); if(l){l.id='rtt-af-foot';l.setAttribute('href','/ad-free');l.textContent=state==='member'?'Ad-free pass ✓':'Go ad-free';node.parentNode.insertBefore(cl,node.nextSibling)}}
+    if(state!=='member'){[].forEach.call(d.querySelectorAll('.rtt-ad__label'),function(p){if(!p.querySelector('.rtt-af-link')){var a=d.createElement('a');a.className='rtt-af-link';a.href='/ad-free';a.textContent='Hide ads for $1 →';p.appendChild(a)}})}
+  }
+  function arm(){links(); if(w.MutationObserver){var n=0;var mo=new MutationObserver(function(){links();if(++n>40)mo.disconnect()});mo.observe(d.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},15000)}}
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',arm);else arm();
+})(window,document);
+</script>
+<!-- /RTT Ad-Free Season Pass check -->
