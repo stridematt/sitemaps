@@ -18,7 +18,11 @@ const card = new JSDOM(PASSPOP_CARD).window.document;
 assert.equal(card.querySelector(".rpp-e").textContent, "Love this Christmas guide?");
 assert.equal(card.querySelector("h2").textContent, "Take every ad off, for life.");
 assert.deepEqual([...card.querySelectorAll("li")].map((l) => l.textContent), PASSPOP_PERKS); assert.equal(PASSPOP_PERKS.length, 4);
-assert.equal(card.querySelector(".rpp-pr").textContent, "$19.99 $9.99 one time, with code DEC16");
+assert.equal(card.querySelector(".rpp-tk__s").textContent, "$19.99$9.99one time"); assert.equal(card.querySelector(".rpp-off").textContent, "50% off");
+assert.equal(card.querySelector(".rpp-tk .n").textContent, "Lifetime Christmas Event Pass");
+assert.equal(card.querySelector("#rpp-p").textContent, "We are Matt and Kelsey, two parents who build this guide for families like ours. The pass is how we keep it free for everyone.");
+assert.equal(card.querySelector(".rpp-code").textContent, "50% off with code DEC16Tap to copy");
+assert.equal(card.querySelector(".rpp-s").textContent, "One payment. No subscription. Nothing renews.");
 assert.equal(card.querySelector("a.rpp-go").getAttribute("href"), "/ad-free?buy=site_popup"); assert.equal(PASSPOP_HREF, "/ad-free?buy=site_popup");
 assert.match(card.querySelector("a.rpp-go").textContent, /^Remove the ads · \$9\.99/);
 assert.ok(!/unlimited|[–—!]|magical/i.test(card.body.textContent));
@@ -52,7 +56,15 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300 } =
 { const { card, w } = await run({ before: (w) => w.localStorage.setItem("rpp-until", String(Date.now() + 5000)) }); assert.equal(card, null, "snoozed"); w.close(); }
 { const { card, w } = await run({ before: (w, d) => { const g = d.createElement("div"); g.setAttribute("aria-modal", "true"); g.getBoundingClientRect = () => ({ width: 300, height: 300 }); d.body.appendChild(g); } }); assert.equal(card, null, "waits while another dialog (the gift pop-up) is open"); w.close(); }
 { // the button: 30 days, and the click is counted
-  const { w, card } = await run(); card.querySelector(".rpp-go").addEventListener("click", (e) => e.preventDefault()); card.querySelector(".rpp-go").click();
-  assert.ok(+w.localStorage.getItem("rpp-until") - Date.now() > 29 * 864e5); assert.ok(w.__ev.some((e) => e[1] === "passpop_click")); w.close();
+  const { w, card } = await run(); const copied = []; Object.defineProperty(w.navigator, "clipboard", { value: { writeText: (v) => copied.push(v) }, configurable: true });
+  card.querySelector(".rpp-code").click(); assert.deepEqual(copied, ["DEC16"]); assert.equal(card.querySelector(".rpp-code i").textContent, "Copied"); assert.ok(card.classList.contains("on"), "copying does not close it");
+  card.querySelector(".rpp-go").addEventListener("click", (e) => e.preventDefault()); card.querySelector(".rpp-go").click();
+  assert.ok(+w.localStorage.getItem("rpp-until") - Date.now() > 29 * 864e5); assert.ok(w.__ev.some((e) => e[1] === "passpop_click")); assert.deepEqual(copied, ["DEC16", "DEC16"], "the button copies the code too"); w.close();
 }
 console.log("passpop ok");
+{ // the bell's slim strip stays until closed: it must not hold the card back for ever; a hidden dialog must not either
+  const { card, w } = await run({ before: (w, d) => { const b = d.createElement("div"); b.className = "rtb open"; b.innerHTML = '<div class="rtn"></div>'; b.querySelector(".rtn").getBoundingClientRect = () => ({ width: 360, height: 64 }); d.body.appendChild(b);
+    const h = d.createElement("div"); h.setAttribute("aria-modal", "true"); h.style.display = "none"; h.getBoundingClientRect = () => ({ width: 300, height: 300 }); d.body.appendChild(h); } });
+  assert.ok(card && card.classList.contains("on"), "opens beside the bell strip"); w.close();
+}
+console.log("passpop busy ok");

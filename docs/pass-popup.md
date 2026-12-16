@@ -40,3 +40,17 @@ It does not say "unlimited access": everything on the site is free and unlimited
 
 Checked on a live guide at 1366, 390 and 320px: the card opens above the invite bar, the bell and the cookie banner, the
 button is in view, Escape closes it and focus returns.
+
+## Version 2 (Dec 16 2026, Matt: "make it better")
+
+- The card opens with the pass itself: the ticket from the pass page (Rally's wreath, "Lifetime Christmas Event Pass",
+  the price on the coral stub) and a "50% off" tag.
+- A line from the two of us in place of the generic paragraph: "We are Matt and Kelsey, two parents who build this guide
+  for families like ours. The pass is how we keep it free for everyone."
+- The code is a tap-to-copy chip, and pressing the button copies it too, so it is on the clipboard at checkout
+  (GA4 `passpop_copy`).
+- "One payment. No subscription. Nothing renews." under the button.
+- **Fixed:** version 1 treated the Christmas Live bell (always on the page, class `rtb open`) as an open dialog, so on
+  most pages it would never have opened. The test is now the gift pop-up's own: only the bell's full card counts, and
+  hidden sheets do not.
+- Short screens drop the paragraph, then the small print, so the button stays in view (checked at 667 and 600px tall).
