@@ -54,3 +54,24 @@ console.log("passprice 19.99 ok");
   assert.equal(passPerks("<p>no list here $1</p>"), "<p>no list here $1</p>");
   console.log("pass perks ok");
 }
+
+// Dec 16 2026: the DEC16 promo on /ad-free (passPromo) and the header's "50% off" tags (headnav.js)
+{
+  const { passPromo, PROMO, PROMO_SWAPS } = await import("../src/pass-price.js");
+  assert.deepEqual([PROMO.code, PROMO.was, PROMO.now, PROMO.off], ["DEC16", "$19.99", "$9.99", "50% off"]);
+  const pg = '<div id="rtt-sell-bar"></div>' + PROMO_SWAPS.map(([a]) => a).join("\n");
+  const o = passPromo(pg);
+  for (const [a] of PROMO_SWAPS) assert.ok(!o.includes(a), a);
+  assert.match(o, /<b class="amt"><s style="display:block[^"]*">\$19\.99<\/s>\$9\.99<\/b>/);
+  assert.match(o, /50% off with code <b[^>]*>DEC16<\/b> at checkout/);
+  assert.ok(o.includes("<b>Pay $9.99 with code DEC16</b>") && o.includes("Ad-free for life · <s"));
+  assert.ok(!o.includes("'"), "no apostrophe: these sit inside single-quoted strings in the page's script");
+  assert.equal(passPromo(o), o, "once");
+  assert.equal(passPromo(PROMO_SWAPS[0][0]), PROMO_SWAPS[0][0], "only on the pass page");
+  const { HN_HTML } = await import("../src/headnav.js");
+  assert.ok(HN_HTML.includes('#header .header-display-desktop .rtt-hn-af>a:after{content:"50% off"'));
+  assert.ok(HN_HTML.includes('.rtt-hn-af .header-menu-nav-item-content:after{content:"50% off"'));
+  assert.ok(HN_HTML.includes('.rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0 50% off"'));
+  assert.ok(HN_HTML.includes("html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{display:none!important}"), "never for a pass holder");
+  console.log("pass promo ok");
+}

@@ -62,7 +62,7 @@ export function passPrice(html) {
     out = r + out.slice(last);
   }
   if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$19.99</b>");
-  return passPerks(out);
+  return passPromo(passPerks(out));
 }
 
 /* Dec 16 2026 (Matt: "lets improve this pass to make the offering more compelling. include unlimited access to christmas
@@ -90,5 +90,29 @@ export function passPerks(html) {
   if (out.includes(PERK_H_OLD)) out = out.split(PERK_H_OLD).join(PERK_H_NEW);
   const f = out.indexOf(PERK_FAQ_AFTER);
   if (f > -1) out = out.slice(0, f + PERK_FAQ_AFTER.length) + PERK_FAQ_NEW + out.slice(f + PERK_FAQ_AFTER.length);
+  return out;
+}
+
+/* Dec 16 2026 (Matt: "create a promo code for 50% off ... on page make the promo code DEC16, unlimited uses show
+   strikethrough"). The code DEC16 is a Squarespace discount: 50% off the Lifetime Christmas Event Pass, no use limit, no
+   end date. The /ad-free page shows the old price struck through, the price with the code, and the code itself where a
+   buyer decides (the price card, the trust line under the first button, step 2 and the sticky bar). The pass still costs
+   $19.99 without the code, so buttons and the FAQ keep $19.99. To end the promo: empty PROMO (code: "") and switch the
+   discount off in Squarespace. The header's "50% off" tags are in headnav.js (HN_PROMO). */
+export const PROMO = { code: "DEC16", was: "$19.99", now: "$9.99", off: "50% off" };
+// the old price on its own line above the new one: side by side they were wider than the price card on a computer
+const WAS = `<s style="display:block;font-size:.36em;line-height:1.1;font-weight:600;opacity:.55;margin-bottom:.12em">${PROMO.was}</s>`;
+export const PROMO_SWAPS = PROMO.code ? [
+  ['<b class="amt">$19.99</b><span class="o">one time, never renews</span>',
+   `<b class="amt">${WAS}${PROMO.now}</b><span class="o">one time, never renews</span><span class="o" style="display:block;margin-top:8px;font-style:normal;font-weight:700">${PROMO.off} with code <b style="letter-spacing:.06em">${PROMO.code}</b> at checkout</span>`],
+  ['<li><b>$19.99</b> one time</li>', `<li><b><s style="font-weight:600;opacity:.6">${PROMO.was}</s> ${PROMO.now}</b> with code ${PROMO.code}</li>`],
+  ['<b>Pay $19.99, one time</b><span>Secure checkout. Nothing renews.</span>', `<b>Pay ${PROMO.now} with code ${PROMO.code}</b><span>Enter ${PROMO.code} at checkout for ${PROMO.off} the ${PROMO.was} pass. Nothing renews.</span>`],
+  ["<b>Ad-free for life · $19.99</b>", `<b>Ad-free for life · <s style="font-weight:600;opacity:.65">${PROMO.was}</s> ${PROMO.now}</b>`],
+  ["<span>Lifetime Christmas Event Pass</span></div>", `<span>${PROMO.off} with code ${PROMO.code}</span></div>`],
+] : [];
+export function passPromo(html) {
+  let out = String(html);
+  if (!PROMO_SWAPS.length || !out.includes("rtt-sell-bar") || out.includes(`with code <b style="letter-spacing:.06em">${PROMO.code}</b>`)) return out;
+  for (const [a, b] of PROMO_SWAPS) { const i = out.indexOf(a); if (i > -1 && out.indexOf(a, i + 1) < 0) out = out.slice(0, i) + b + out.slice(i + a.length); }
   return out;
 }

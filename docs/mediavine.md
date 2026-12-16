@@ -190,3 +190,7 @@ display ad containers and their cards are not `section.rtt-pe-ride`.
   the pass does not say "unlimited" (Matt chose "Ad-free Christmas Live").
 - **Mediavine's test access**: discount code MVTEST7K2X, 100% off the pass, 3 uses, ends Dec 23 2026.
 - Error pages (404s and the 401 pass page) now get the one-line cookie banner (`cookieSlim` in `discover`).
+- **Promo DEC16** (Dec 16 2026): Squarespace discount, 50% off the pass, no use limit, no end date. The /ad-free page
+  shows $19.99 struck through, $9.99 and the code (`passPromo`, `PROMO` in pass-price.js); the header's Remove Ads links
+  and the phone strip carry a "50% off" tag (four CSS rules in headnav.js). To end it: empty `PROMO.code`, delete those
+  rules, and switch the discount off in Squarespace.
