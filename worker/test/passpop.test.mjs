@@ -71,7 +71,9 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300 } =
 }
 { const { w } = await run({ path: "/california-events/los-angeles/best-christmas-activities" }); assert.equal(w.__ev.find((e) => e[1] === "passpop_view")[2].page_type, "guide"); w.close(); }
 { const { w } = await run({ path: "/christmas-events/l-a-zoo-lights-los-angeles-ca" }); assert.equal(w.__ev.find((e) => e[1] === "passpop_view")[2].page_type, "event"); w.close(); }
-{ const { card, w } = await run({ scroll: false }); assert.equal(card, null, "not before they have read a third of the page"); w.close(); }
+// Dec 16 2026: 15 seconds, no scroll needed (was 35 seconds and a third of the page)
+assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0); assert.ok(PASSPOP_CFG.quietSeconds < PASSPOP_CFG.afterSeconds, "quiet time counts from page load too");
+{ const { card, w } = await run({ scroll: false }); assert.ok(card && card.classList.contains("on"), "opens without scrolling"); assert.equal(w.__ev.find((e) => e[1] === "passpop_view")[2].scroll_pct, 0); w.close(); }
 { const { card, w } = await run({ path: "/christmas-train-rides/ohio" }); assert.equal(card, null, "never on a train page, even if the script were there"); w.close(); }
 { const { card, w } = await run({ before: (w, d) => d.documentElement.classList.add("rtt-adfree") }); assert.equal(card, null, "never for a pass holder"); w.close(); }
 { const { card, w } = await run({ before: (w) => w.localStorage.setItem("rpp-until", String(Date.now() + 5000)) }); assert.equal(card, null, "snoozed"); w.close(); }

@@ -155,3 +155,10 @@ Three faults found on the way from the page to the payment, fixed in `worker/src
 - Other doors to the pass page (the prompt after an email sign-up, the label on ad boxes) said $19.99.
 
 Still true and not fixed here: the buyer has to type DEC16 at Squarespace's checkout. Forget it and the total is $19.99.
+
+## Dec 16 2026: opens after 15 seconds
+
+Matt: "show it after 15 seconds". `PASSPOP_CFG` is now `afterSeconds: 15, scroll: 0, quietSeconds: 8` (was 35 seconds,
+a third of the way down the page, 20 quiet seconds). Everything else is unchanged: once a visit, never on train pages,
+never for pass holders or the kids view, the 3 and 14 day snoozes. The book gift pop-up opens at 10 seconds; if it is
+on screen at 15, this one waits until 8 seconds after it closes, so a visitor can still get both in one visit.
