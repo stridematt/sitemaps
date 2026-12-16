@@ -71,11 +71,11 @@ console.log("passpop busy ok");
 
 // v3: share an event page, get the pass free
 assert.equal(PASSPOP_SHARE, true);
-assert.equal(card.querySelector(".rpp-sh").textContent, "Share an event page and get the Lifetime Christmas Event Pass for free.");
+assert.equal(card.querySelector(".rpp-sh").textContent, "Share an event page and get the Lifetime Christmas Event Pass for free. Your code appears as soon as you share.");
 assert.equal(card.querySelector("a.rpp-share").textContent, "Share an event page"); assert.equal(card.querySelector("a.rpp-share").getAttribute("href"), "/christmas-events-for-kids");
 { // on a page with the Invite a friend bar, the button opens its share sheet; the card closes without counting as a "no"
   let opened = 0;
-  const { w, d, card: c } = await run({ before: (w, d) => { const b = d.createElement("button"); b.className = "rib__go"; b.addEventListener("click", () => opened++); d.body.appendChild(b); } });
+  const { w, d, card: c } = await run({ before: (w, d) => { const s = d.createElement("script"); s.id = "rtt-grp0"; s.type = "text/plain"; d.head.appendChild(s); const b = d.createElement("button"); b.className = "rib__go"; b.addEventListener("click", () => opened++); d.body.appendChild(b); } });
   c.querySelector(".rpp-share").click(); await new Promise((r) => setTimeout(r, 400));
   assert.equal(opened, 1); assert.ok(!c.classList.contains("on")); assert.equal(w.localStorage.getItem("rpp-closes"), null);
   assert.ok(w.__ev.some((e) => e[1] === "passpop_share" && e[2].where === "sheet")); w.close();
@@ -83,5 +83,12 @@ assert.equal(card.querySelector("a.rpp-share").textContent, "Share an event page
 { // anywhere else it is a plain link to the events hub
   const { w, card: c } = await run(); let nav = true; c.querySelector(".rpp-share").addEventListener("click", (e) => { nav = !e.defaultPrevented; e.preventDefault(); });
   c.querySelector(".rpp-share").click(); assert.equal(nav, true); assert.ok(w.__ev.some((e) => e[1] === "passpop_share" && e[2].where === "hub")); w.close();
+}
+{ // a page with the bar but without the invite script (the homepage): no reward there, so it goes to the hub instead
+  let opened2 = 0;
+  const { w, card: c } = await run({ before: (w, d) => { const b = d.createElement("button"); b.className = "rib__go"; b.addEventListener("click", () => opened2++); d.body.appendChild(b); } });
+  let nav = true; c.querySelector(".rpp-share").addEventListener("click", (e) => { nav = !e.defaultPrevented; e.preventDefault(); });
+  c.querySelector(".rpp-share").click(); await new Promise((r) => setTimeout(r, 400));
+  assert.equal(nav, true); assert.equal(opened2, 0); assert.ok(w.__ev.some((e) => e[1] === "passpop_share" && e[2].where === "hub")); w.close();
 }
 console.log("passpop share ok");

@@ -68,3 +68,8 @@ part integrating)".
   with `where` sheet or hub.
 - **The reward is not in this file.** How a sharer is given the pass is built separately. `PASSPOP_SHARE` switches this
   offer off; it must only be on while that part is live, or the card promises something the site does not do.
+
+**Lined up with the reward (Dec 16 2026).** The reward is live: after a share the page shows the code RALLYFREE4LIFE,
+which makes the pass free at `/ad-free` (`docs/invite-groups.md`, "Reward for sharing"). The pop-up's line now ends "Your
+code appears as soon as you share." The share sheet is opened only on pages that carry the invite script (`#rtt-grp0`),
+because the reward runs there; on a page that has the bar without it (the homepage) the button goes to the events hub.
