@@ -327,9 +327,9 @@
  "ar-springdale": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026. Dec 9 2026: the calendar no longer lists December 22 (it did on Dec 4), so that date is dropped. Dec 13 2026: read the calendar and one checkout on the public booking page; $25 coach adult came to $32.91 with cocoa line, tax and fees. Dec 15 2026: the calendar lists December 22 again, with seats.",
-  "tickets": "On sale December 19 and 22: on December 15 the 3:00 pm train on December 19 was down to 1 spot and the 11:00 am train was on a waitlist; December 22 had seats at 10:00 am (29 left) and 12:30 pm; every December 16 and 18 train was on a waitlist (checked December 15, 2026)",
+  "tickets": "On sale December 19 and 22: on December 16 the 3:00 pm train on December 19 had 2 spots left and the 11:00 am train was on a waitlist; December 22 had 12 spots left at 10:00 am and open seats at 12:30 pm; both December 18 trains were on a waitlist (checked December 16, 2026)",
   "season": "November 28 to December 1, December 12 to 16, and December 18, 19 and 22, 2026; two to four departures a day between 9:00 am and 6:00 pm",
   "tiers": [
    [
@@ -1188,9 +1188,9 @@
  "tn-chattanooga-holiday-lights-train": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "Limited this weekend: on Saturday, December 26 and Sunday, December 27 only the 6:30 pm train had a seat (1 spot each), with 5:00 and 8:00 pm on a waitlist; December 28 was down to 2 spots at 5:00 pm and 1 at 6:30, and December 29 to 5 at 5:00 pm. Every train December 30 and 31 and into January had seats (checked December 15, 2026)",
+  "tickets": "On sale December 28 to January 10: on December 16 every train on Saturday, December 26 and Sunday, December 27 was on a waitlist; December 28 had seats at 8:00 pm only, December 29 at 6:30 and 8:00 pm, and every train on December 30 and 31 and in January had seats (checked December 16, 2026)",
   "price": "Coach: adults 13 and up $26; children 2 to 12 $17; under 2 free on a lap",
   "price_low": 17,
   "price_high": 26,
@@ -1213,7 +1213,10 @@
   ],
   "tz": "-05:00",
   "few_left": true,
-  "sold_dates": []
+  "sold_dates": [
+   "2026-12-26",
+   "2026-12-27"
+  ]
  },
  "tn-delano-hiwassee-holiday": {
   "status": "update",
@@ -1402,9 +1405,9 @@
  "tn-chattanooga": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
-  "tickets": "Nearly sold out: on December 15 the last seats were December 23 at 12:30 and 1:30 pm (1 spot each); every other train was waitlist only (checked December 15, 2026)",
+  "tickets": "Nearly sold out: on December 16 the last seats were December 23 at 12:30 and 1:30 pm (1 spot each); every other train from December 18 to 23 was waitlist only (checked December 16, 2026)",
   "price": "Traditional $38 a person by day, $45 in the evening (ages 1 and up); Elves & Bells private table $100 to $175 per party (day only); Santa's Private Car $190 to $240 by day, $230 to $280 in the evening per party; babies under 1 free on a lap",
   "price_low": 38,
   "price_high": 280,
@@ -3927,22 +3930,22 @@
   "checked": "2026-12-09"
  },
  "va-staunton": {
-  "status": "update",
-  "few_left": true,
-  "tickets": "Nearly full: on December 15 seats were left only on the 3:00 pm train December 16 and the 11:00 am train December 17; every train December 18 to 23 was on a waitlist (checked December 15, 2026)",
+  "status": "soldout",
+  "tickets": "Sold out: on December 16 every train left on the booking calendar, December 17 to 23, was waitlist only (checked December 16, 2026)",
   "season": "Tuesdays to Sundays, November 28 to December 23, 2026: 11:00 am, 12:45, 3:00, 4:45 and 6:30 pm Tuesday to Friday; 10:00 am, 11:45, 2:00, 3:45, 5:30 and 7:00 pm on weekends",
   "price": "Coach $50, Upper Dome $60 and Table seating $65 per person, plus Virginia sales tax and fees; 2 and under free on a lap",
   "price_low": 50.0,
   "price_high": 65.0,
   "note": "Every other remaining Staunton Santa Express train is sold out or past its 48-hour booking cutoff on the FareHarbor calendar; the Holiday Spirits ride for adults 21 and up is a separate FareHarbor item.",
   "source": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "sold_dates": [
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
    "2026-12-12",
    "2026-12-13",
+   "2026-12-17",
    "2026-12-18",
    "2026-12-19",
    "2026-12-20",

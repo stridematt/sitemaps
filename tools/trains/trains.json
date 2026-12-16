@@ -3394,7 +3394,7 @@
    "price_low": 17.5,
    "price_high": 38,
    "free": false,
-   "tickets": "On sale December 19 and 22: on December 15 the 3:00 pm train on December 19 was down to 1 spot and the 11:00 am train was on a waitlist; December 22 had seats at 10:00 am (29 left) and 12:30 pm; every December 16 and 18 train was on a waitlist (checked December 15, 2026)",
+   "tickets": "On sale December 19 and 22: on December 16 the 3:00 pm train on December 19 had 2 spots left and the 11:00 am train was on a waitlist; December 22 had 12 spots left at 10:00 am and open seats at 12:30 pm; both December 18 trains were on a waitlist (checked December 16, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 3 on a lap with a lap ticket",
@@ -3527,18 +3527,18 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026. Dec 9 2026: the calendar no longer lists December 22 (it did on Dec 4), so that date is dropped. Dec 13 2026: read the calendar and one checkout on the public booking page; $25 coach adult came to $32.91 with cocoa line, tax and fees. Dec 15 2026: the calendar lists December 22 again, with seats.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
-   "status_checked": "2026-12-15",
+   "status_checked": "2026-12-16",
    "cp_addr": "Springdale Depot, 306 East Emma Ave, Springdale, AR 72764",
    "cp_rec": {
     "text": "Book the Silver Feather Dome seats for the most magical ride. Sip hot cocoa and enjoy holiday treats while you listen to classic Christmas stories, then watch Santa make his rounds, greeting every passenger and posing for photos."
    },
    "story": {
-    "lede": "From the brick depot at 306 East Emma Avenue in downtown Springdale, the Arkansas & Missouri Railroad runs its Holiday Express Pajama Train an hour up the line to Johnson and back, with cocoa, cookies, music, stories and Santa. The last Springdale trains run December 19 and 22, 2026, and coach is $25 for adults and $17.50 for children 3 to 12 before tax and fees. On December 15 only one seat was left on December 19, and December 22 had the most room.",
+    "lede": "From the brick depot at 306 East Emma Avenue in downtown Springdale, the Arkansas & Missouri Railroad runs its Holiday Express Pajama Train an hour up the line to Johnson and back, with cocoa, cookies, music, stories and Santa. The last Springdale trains run December 19 and 22, 2026, and coach is $25 for adults and $17.50 for children 3 to 12 before tax and fees. On December 16 only 2 seats were left on December 19, and December 22 had the most room.",
     "sections": [
      {
       "h": "Times and seats left",
       "p": [
-       "On FareHarbor on December 15, 2026, the Springdale trains left with seats were Saturday, December 19 at 3:00 pm (1 seat left) and Tuesday, December 22 at 10:00 am (29 left) and 12:30 pm. Every December 16 and 18 train and the 11:00 am train on December 19 were on a waitlist. The roomiest trains are on Tuesday, December 22."
+       "On FareHarbor on December 16, 2026, the Springdale trains left with seats were Saturday, December 19 at 3:00 pm (2 seats left) and Tuesday, December 22 at 10:00 am (12 left) and 12:30 pm. Both December 18 trains and the 11:00 am train on December 19 were on a waitlist. The roomiest train is Tuesday, December 22 at 12:30 pm."
       ]
      },
      {
@@ -3606,7 +3606,7 @@
     "qa": [
      [
       "When does the Holiday Express run from Springdale in 2026?",
-      "The last trains are Saturday, December 19 and Tuesday, December 22, 2026, from the depot at 306 East Emma Avenue. December 16 and 18 are waitlisted."
+      "The last trains are Saturday, December 19 and Tuesday, December 22, 2026, from the depot at 306 East Emma Avenue. December 18 is waitlisted."
      ],
      [
       "How much is the Arkansas & Missouri Holiday Express from Springdale?",
@@ -3614,7 +3614,7 @@
      ],
      [
       "Which Springdale trains still have seats?",
-      "On December 15, Tuesday, December 22 at 10:00 am (29 seats) and 12:30 pm had the most room. December 19 was down to 1 seat at 3:00 pm."
+      "On December 16, Tuesday, December 22 at 12:30 pm had the most room, with 12 seats left at 10:00 am. December 19 was down to 2 seats at 3:00 pm."
      ],
      [
       "How long is the Holiday Express?",
@@ -3677,7 +3677,7 @@
       "Yes, for 15 or more people in one party, booked by phone with the railroad."
      ]
     ],
-    "teaser": "An hour-long pajama train from Springdale with cocoa, cookies and Santa. Last trains December 19 and 22, and December 19 is down to its last seat.",
+    "teaser": "An hour-long pajama train from Springdale with cocoa, cookies and Santa. Last trains December 19 and 22, and December 19 is down to its last 2 seats.",
     "sources": [
      "https://www.amrailroad.com/excursions/holiday-specialty-rides",
      "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
@@ -3686,7 +3686,7 @@
     ],
     "checked": "2026-12-13",
     "book": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
-    "tip": "If the train you want shows a waitlist, look at the same day's other departures before switching dates. Tuesday, December 22 at 10:00 am and 12:30 pm had the most open seats on December 15.",
+    "tip": "If the train you want shows a waitlist, look at the same day's other departures before switching dates. Tuesday, December 22 at 12:30 pm had the most open seats on December 16.",
     "media": {
      "credit": "Arkansas & Missouri Railroad",
      "credit_url": "https://www.amrailroad.com",
@@ -60704,7 +60704,7 @@
    "price_low": 38,
    "price_high": 280,
    "free": false,
-   "tickets": "Nearly sold out: on December 15 the last seats were December 23 at 12:30 and 1:30 pm (1 spot each); every other train was waitlist only (checked December 15, 2026)",
+   "tickets": "Nearly sold out: on December 16 the last seats were December 23 at 12:30 and 1:30 pm (1 spot each); every other train from December 18 to 23 was waitlist only (checked December 16, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 1 free on a lap",
@@ -60983,13 +60983,13 @@
    "departures": 111,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-   "status_checked": "2026-12-15",
+   "status_checked": "2026-12-16",
    "cp_addr": "4119 Cromwell Rd, Chattanooga, TN 37421",
    "cp_rec": {
     "text": "Santa boards at the North Pole on this 60-minute holiday train. Hot chocolate, a cookie and keepsakes are included, with festive lights, music and storytelling the whole way."
    },
    "story": {
-    "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 60-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When we checked the booking calendar on December 15, 2026, the last seats were on Wednesday, December 23 at 12:30 and 1:30 pm (1 spot left on each); every other train was waitlist only. If those go, the museum's other Santa train, Santa's Hiwassee Holiday from Delano, still had seats on every train December 19 to 22.",
+    "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 60-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When we checked the booking calendar on December 16, 2026, the last seats were on Wednesday, December 23 at 12:30 and 1:30 pm (1 spot left on each); every other train was waitlist only. If those go, the museum's other Santa train, Santa's Hiwassee Holiday from Delano, still had seats on every train December 19 to 22.",
     "sections": [
      {
       "h": "What happens on board",
@@ -61013,14 +61013,14 @@
       "h": "If your date is full",
       "p": [
        "We would look at the museum's two other family trains. Santa's Hiwassee Holiday is the museum's other Santa train, about an hour through the Hiwassee River Gorge from Delano, roughly an hour's drive from Chattanooga. It runs December 19, 20, 21 and 22 from $30 a seat, and on December 14 every one of its trains still had seats.",
-       "After Christmas, the Holiday Lights Train leaves this same depot nightly from December 26 to January 3 and again January 8 to 10, for $26 an adult and $17 a child. It has no Santa, but it has the lights, the Missionary Ridge Tunnel and a turntable demonstration, and most nights had plenty of seats on December 14."
+       "After Christmas, the Holiday Lights Train leaves this same depot nightly from December 26 to January 3 and again January 8 to 10, for $26 an adult and $17 a child. It has no Santa, but it has the lights, the Missionary Ridge Tunnel and a turntable demonstration, and on December 16 it had open trains from December 28 to 31 and on every January night."
       ]
      }
     ],
     "qa": [
      [
       "When is the North Pole Limited in 2026?",
-      "Select dates through Wednesday, December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 15, seats were left only on December 23 at 12:30 and 1:30 pm."
+      "Select dates through Wednesday, December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 16, seats were left only on December 23 at 12:30 and 1:30 pm."
      ],
      [
       "How much is the North Pole Limited?",
@@ -61028,7 +61028,7 @@
      ],
      [
       "Is the North Pole Limited sold out?",
-      "Nearly. On December 15, only two departures still took bookings (December 23 at 12:30 and 1:30 pm), with one spot each; full trains keep a waitlist."
+      "Nearly. On December 16, only two departures still took bookings (December 23 at 12:30 and 1:30 pm), with one spot each; full trains keep a waitlist."
      ],
      [
       "How long is the North Pole Limited?",
@@ -61047,7 +61047,7 @@
       "Santa's Hiwassee Holiday from Delano (December 19 to 22, from $30, seats on every train on December 14) and, after Christmas, the Holiday Lights Train from the same Chattanooga depot (December 26 to January 10, $17 to $26, no Santa)."
      ]
     ],
-    "teaser": "Chattanooga's 60-minute Santa train, with cocoa, a cookie and Santa at your seat. On December 15 the last two seats were on December 23.",
+    "teaser": "Chattanooga's 60-minute Santa train, with cocoa, a cookie and Santa at your seat. On December 16 the last two seats were on December 23.",
     "sources": [
      "https://www.tvrail.com/train-rides/north-pole-limited/",
      "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
@@ -61677,7 +61677,7 @@
    "price_low": 17,
    "price_high": 26,
    "free": false,
-   "tickets": "Limited this weekend: on Saturday, December 26 and Sunday, December 27 only the 6:30 pm train had a seat (1 spot each), with 5:00 and 8:00 pm on a waitlist; December 28 was down to 2 spots at 5:00 pm and 1 at 6:30, and December 29 to 5 at 5:00 pm. Every train December 30 and 31 and into January had seats (checked December 15, 2026)",
+   "tickets": "On sale December 28 to January 10: on December 16 every train on Saturday, December 26 and Sunday, December 27 was on a waitlist; December 28 had seats at 8:00 pm only, December 29 at 6:30 and 8:00 pm, and every train on December 30 and 31 and in January had seats (checked December 16, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages",
@@ -61793,15 +61793,18 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
    "sched_checked": "2026-12-14",
    "departures": 32,
-   "sold_dates": [],
+   "sold_dates": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-   "status_checked": "2026-12-15",
+   "status_checked": "2026-12-16",
    "cp_rec": {
     "text": "Enjoy a 60-minute, 6-mile ride past seasonal light displays, with holiday music and storytelling inside vintage heated coaches. Ask the conductors about the historic bridges along the way."
    },
    "story": {
-    "lede": "The Holiday Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027. When we checked on December 14, every night still had seats, though December 26 to 28 were down to a spot or two on several trains.",
+    "lede": "The Holiday Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027. When we checked on December 16, December 26 and 27 were on a waitlist, December 28 had seats at 8:00 pm only, and every night from December 29 to January 10 still had seats.",
     "sections": [
      {
       "h": "Dates and prices",
@@ -61833,7 +61836,7 @@
     "qa": [
      [
       "When is the Holiday Christmas Lights Train in 2026?",
-      "December 26, 2026 to January 10, 2027, from 4119 Cromwell Road, Chattanooga. On December 14 every night had seats; December 26 to 28 were nearly full."
+      "December 26, 2026 to January 10, 2027, from 4119 Cromwell Road, Chattanooga. On December 16, December 26 and 27 were on a waitlist and every night from December 28 on had seats."
      ],
      [
       "How much is the TVRM Christmas lights train?",
@@ -65719,9 +65722,9 @@
    "price_low": 50.0,
    "price_high": 65.0,
    "free": false,
-   "tickets": "Nearly full: on December 15 seats were left only on the 3:00 pm train December 16 and the 11:00 am train December 17; every train December 18 to 23 was on a waitlist (checked December 15, 2026)",
-   "sold_out": false,
-   "few_left": true,
+   "tickets": "Sold out: on December 16 every train left on the booking calendar, December 17 to 23, was waitlist only (checked December 16, 2026)",
+   "sold_out": true,
+   "few_left": false,
    "best_ages": "All ages; 2 and under free on a lap",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/?flow=1488125&full-items=yes",
@@ -65903,11 +65906,23 @@
     ]
    },
    "sold_dates": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
     "2026-12-18",
     "2026-12-19",
     "2026-12-20",
@@ -65962,14 +65977,14 @@
    "departures": 109,
    "status_note": "Every other remaining Staunton Santa Express train is sold out or past its 48-hour booking cutoff on the FareHarbor calendar; the Holiday Spirits ride for adults 21 and up is a separate FareHarbor item.",
    "status_source": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/",
-   "status_checked": "2026-12-15",
+   "status_checked": "2026-12-16",
    "cp_addr": "415 Bridge Street, Staunton, VA 24401",
    "cp_rec": {
     "name": "Table seating",
     "why": "Your group sits together at a table for the whole Santa Express ride."
    },
    "story": {
-    "lede": "The Virginia Scenic Railway's Santa Express from 415 Bridge Street, Staunton, is nearly sold out: on December 15, 2026, the booking calendar still offered seats only on Wednesday, December 16 at 3:00 pm and Thursday, December 17 at 11:00 am, and every train from December 18 to 23 takes a waitlist. It is a one-hour ride with cookies, cocoa and a personal visit from Santa.",
+    "lede": "The Virginia Scenic Railway's Santa Express from 415 Bridge Street, Staunton, is sold out for 2026: on December 16, every train left on the booking calendar, December 17 to 23, was waitlist only. It is a one-hour ride with cookies, cocoa and a personal visit from Santa.",
     "sections": [
      {
       "h": "Which seat",
@@ -66017,7 +66032,7 @@
      {
       "h": "A weekday or a weekend",
       "p": [
-       "Tuesday to Friday trains run at 11:00 am, 12:45, 3:00, 4:45 and 6:30 pm; weekend trains at 10:00 and 11:45 am, 2:00, 3:45, 5:30 and 7:00 pm. With the hour-long ride, the 11:00 am weekday or 10:00 am weekend train is done before lunch, and the 4:45 pm weekday train ends in the early dark, with the decorations at their best. On December 9 the only trains still on sale were December 15 at 12:45 and 6:30 pm and December 23 at 6:30 pm."
+       "Tuesday to Friday trains run at 11:00 am, 12:45, 3:00, 4:45 and 6:30 pm; weekend trains at 10:00 and 11:45 am, 2:00, 3:45, 5:30 and 7:00 pm. With the hour-long ride, the 11:00 am weekday or 10:00 am weekend train is done before lunch, and the 4:45 pm weekday train ends in the early dark, with the decorations at their best. On December 16 every remaining train, December 17 to 23, was on a waitlist."
       ]
      },
      {
@@ -66030,7 +66045,7 @@
     "qa": [
      [
       "When is the Staunton Santa Express in 2026?",
-      "November 28 to December 23, 2026, Tuesday to Sunday. On December 9, seats remained only on December 15 at 12:45 and 6:30 pm and December 23 at 6:30 pm."
+      "November 28 to December 23, 2026, Tuesday to Sunday. On December 16 every remaining train was sold out, with a waitlist."
      ],
      [
       "How much is the Virginia Scenic Railway Santa Express?",
@@ -66089,7 +66104,7 @@
       "For part of the trip, yes. Coach seats are airline-style and face backward on one leg."
      ]
     ],
-    "teaser": "A one-hour Santa train in Staunton with cookies, cocoa and a Santa coin, from $50. Only December 15 and 23 still had seats.",
+    "teaser": "A one-hour Santa train in Staunton with cookies, cocoa and a Santa coin, from $50. Sold out for 2026, with a waitlist.",
     "sources": [
      "https://www.virginiascenicrailway.com/experiences/santa-express/",
      "https://fareharbor.com/embeds/book/buckinghambranch/?full-items=yes&flow=1488125",
@@ -66466,7 +66481,7 @@
     "why": "Your group sits together at a table for the whole Santa Express ride."
    },
    "story": {
-    "lede": "The Virginia Scenic Railway's Santa Express from Louisa is sold out for 2026: when this page was checked, every date in its booking calendar, December 5 to 23, was full. Louisa runs the table version of the ride, an hour at a reserved table with plated cookies, cocoa or coffee and a personal visit from Santa, from a restored 1899 depot platform in the middle of town. On December 9 the Staunton version of the ride, in the Shenandoah Valley, still had seats on three trains, December 15 and 23.",
+    "lede": "The Virginia Scenic Railway's Santa Express from Louisa is sold out for 2026: when this page was checked, every date in its booking calendar, December 5 to 23, was full. Louisa runs the table version of the ride, an hour at a reserved table with plated cookies, cocoa or coffee and a personal visit from Santa, from a restored 1899 depot platform in the middle of town. On December 16 the Staunton version of the ride, in the Shenandoah Valley, was sold out too, with a waitlist on every remaining train.",
     "sections": [
      {
       "h": "Tables only in Louisa",
@@ -66590,7 +66605,7 @@
       "The Piedmont Explorer, a two-hour round trip through farm country from $26, runs from the same station."
      ]
     ],
-    "teaser": "Louisa's one-hour Santa Express is sold out for 2026. Staunton still had seats on December 15 and 23.",
+    "teaser": "Louisa's one-hour Santa Express is sold out for 2026. Staunton was sold out too on December 16.",
     "sources": [
      "https://www.virginiascenicrailway.com/experiences/santa-express/",
      "https://fareharbor.com/embeds/book/buckinghambranch/items/643103/?full-items=yes",
@@ -67036,7 +67051,7 @@
      {
       "h": "Other choices",
       "p": [
-       "VRE's Saturday Santa Trains on December 12 sold out. The Virginia Scenic Railway's Santa Express in Staunton still had seats on December 8 to 11 and 19 when this page was checked, from $50 a person.",
+       "VRE's Saturday Santa Trains on December 12 sold out. The Virginia Scenic Railway's Santa Express in Staunton, from $50 a person, was sold out on December 16, with a waitlist on every remaining train.",
        "If you are deciding between the two Northern Virginia options next year, the Alexandria train goes on sale in early October and sells in person, while VRE's goes on sale online around the end of November."
       ]
      }
