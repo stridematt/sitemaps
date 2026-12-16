@@ -101,3 +101,8 @@ test("weekend pages and Worker-built event pages: cookieSlim runs before the scr
   assert.match(src, /try \{ page = cookieSlim\(page\); \} catch \(e\) \{ \} try \{ page = \(await spriteIcons\(page\)\)\.html; \} catch \(e\) \{ \} try \{ page = \(await externalize\(page, env\.RTT_ASSETS\)\)\.html/);
   assert.ok(SQ_CSS.includes("@media (max-width:374px)"), "the tight phone layout covers 360px phones");
 });
+
+test("error pages (404, and /ad-free's 401) get the one-line cookie banner too (Dec 16)", () => {
+  const src = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+  assert.match(src, /try \{ eo = noAdTips\(eo\); \} catch \(e\) \{ \}\n[^\n]*\n[^\n]*\n\s*try \{ eo = cookieSlim\(eo\); \} catch \(e\) \{ \}/);
+});

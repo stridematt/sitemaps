@@ -180,3 +180,13 @@ Two faults found and fixed:
 - **At 360px the short banner line was cut off**: the tight phone layout stopped at 359px. Now 374px.
 Not changed: weekend pages (events and trains) have no in-content Mediavine slots, only the adhesion ad. They have no
 display ad containers and their cards are not `section.rtt-pe-ride`.
+
+## The pass, Dec 16 2026
+
+- **Price $19.99** (Squarespace pricing plan "Lifetime Christmas Event Pass", and every phrase in `worker/src/pass-price.js`).
+- **Perks** (`passPerks`, same file): the /ad-free list gained "Ad-free Christmas Live", "Ad-free Rally's Christmas Eve
+  Express" and "Ad-free planning for the big night" (the planner and the Christmas Eve services finder), the heading counts
+  eight, and a FAQ says the pass does not change ads on YouTube. Christmas Live stays free and unlimited for everyone, so
+  the pass does not say "unlimited" (Matt chose "Ad-free Christmas Live").
+- **Mediavine's test access**: discount code MVTEST7K2X, 100% off the pass, 3 uses, ends Dec 23 2026.
+- Error pages (404s and the 401 pass page) now get the one-line cookie banner (`cookieSlim` in `discover`).

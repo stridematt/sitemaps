@@ -62,5 +62,33 @@ export function passPrice(html) {
     out = r + out.slice(last);
   }
   if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$19.99</b>");
+  return passPerks(out);
+}
+
+/* Dec 16 2026 (Matt: "lets improve this pass to make the offering more compelling. include unlimited access to christmas
+   live. ad free rallys christmas eve express"; then chose "Ad-free Christmas Live", and to add the planner and the
+   Christmas Eve services finder). Christmas Live is free and unlimited for everyone, so the pass cannot sell "unlimited":
+   what a pass holder really gets on those pages is no ads, and that is what the list says. Checked live as a pass holder
+   on /christmas-live-around-the-world, /christmas-eve-tracker, /christmas-eve-services-near-me and the events hub: no ad
+   script, no ad request. The YouTube stream is YouTube's, so the list says "on this website" and a new FAQ answers it.
+   The /ad-free page's script (Squarespace header, "Ad-Free sales page v2") holds the list; three perks go in after the
+   first one, the heading counts eight, and one FAQ is added. If that script is edited, these simply stop matching. */
+export const PERK_AFTER = "['Every ad gone, on every page','Event guides, train rides, museum pages and the blog. All of it, clean.'],";
+export const PERK_NEW = `
+      ['Ad-free Christmas Live','Watch Christmas around the world, city by city, with no ads around the videos.'],
+      ['Ad-free Rally\u2019s Christmas Eve Express','Follow Rally around the world on Christmas Eve on this website, with no ads on the tracker or the advent calendar.'],
+      ['Ad-free planning for the big night','Build your family\u2019s Christmas plan and find a Christmas Eve service near you, without an ad in the way.'],`;
+export const PERK_H_OLD = "<em>Five good things.</em>", PERK_H_NEW = "<em>Eight good things.</em>";
+export const PERK_FAQ_AFTER = "['Are there ads on the kids pages?','The kids view on our train museum pages never shows ads, with or without a pass.'],";
+export const PERK_FAQ_NEW = `
+      ['Does the pass cover Christmas Live and Rally\u2019s Christmas Eve Express?','Yes, on this website. Christmas Live and the Christmas Eve tracker stay free for everyone, and with the pass you watch and follow along with no ads. The pass does not change ads on YouTube, which YouTube runs.'],`;
+export function passPerks(html) {
+  let out = String(html);
+  const i = out.indexOf(PERK_AFTER);
+  if (i < 0 || out.includes("'Ad-free Christmas Live'")) return out;
+  out = out.slice(0, i + PERK_AFTER.length) + PERK_NEW + out.slice(i + PERK_AFTER.length);
+  if (out.includes(PERK_H_OLD)) out = out.split(PERK_H_OLD).join(PERK_H_NEW);
+  const f = out.indexOf(PERK_FAQ_AFTER);
+  if (f > -1) out = out.slice(0, f + PERK_FAQ_AFTER.length) + PERK_FAQ_NEW + out.slice(f + PERK_FAQ_AFTER.length);
   return out;
 }

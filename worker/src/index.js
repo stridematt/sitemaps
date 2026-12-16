@@ -14017,6 +14017,9 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             try { eo = mdCyberOff(mdTopBar(eh)); } catch (e) { eo = eh; }
             // Dec 9 2026: no $1 ad-free tip beside Google ads on error pages either (noAdTips)
             try { eo = noAdTips(eo); } catch (e) { }
+            // Dec 16 2026: the one-line cookie banner here too. The pass page (/ad-free answers 401 to everyone without a
+            // pass) and every 404 kept Squarespace's tall banner, 187px on a computer.
+            try { eo = cookieSlim(eo); } catch (e) { }
             // Dec 7 2026: dead ends lead to search: the broken address as a search, the header search and layout (src/notfound.js)
             if (res.status === 404) { try { const np = new URL(req.url).pathname; eo = bellInject(hnInject(ssInject(nfInject(eo, np), np), np), np); } catch (e) { console.log("404 search", e && e.message); } }
             const er = textRes(eo, res);
