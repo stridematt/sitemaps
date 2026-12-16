@@ -34,7 +34,7 @@ It does not say "unlimited access": everything on the site is free and unlimited
 |---|---|
 | Code | `worker/src/passpop.js` (card, styles, script, `passpopInject`), wired in `siteDiet` in `index.js` |
 | Off switch | `PASSPOP_ON = false` |
-| Analytics | GA4 `passpop_view`, `passpop_click`, `passpop_close` (`method`); the button also sends `nav_remove_ads_click` with `where: "popup"` |
+| Analytics | see Version 4 below for every event and field |
 | Browser storage | `rpp-shown` (this visit), `rpp-until`, `rpp-closes` (this browser) |
 | Tests | `worker/test/passpop.test.mjs` (in CI) |
 
@@ -73,3 +73,61 @@ part integrating)".
 which makes the pass free at `/ad-free` (`docs/invite-groups.md`, "Reward for sharing"). The pop-up's line now ends "Your
 code appears as soon as you share." The share sheet is opened only on pages that carry the invite script (`#rtt-grp0`),
 because the reward runs there; on a page that has the bar without it (the homepage) the button goes to the events hub.
+
+## Version 4: less on the card, phones, accessibility, analytics (Dec 16 2026)
+
+Matt: "improve analytics and pop up. make people want to click it. make it more mobile friendly and ada compliant. seems
+like a lot". Versions 2 and 3 had grown to a ticket, a paragraph, four benefits, a code chip, small print, a second
+paragraph and three buttons. Version 4 is one offer, under 80 words with the ticket.
+
+**The card**
+- The ticket (the price), **Love this guide? Lose the ads for life.**, three benefits, **Remove the ads · $9.99**, one
+  line ("50% off with code DEC16. We copy it for you. No subscription."), a text link "Or share an event page and get it
+  free", and "Not now".
+- Gone: the paragraph from the two of us, the fourth benefit, the tap-to-copy chip (the button copies the code; GA4
+  `passpop_copy` is no longer sent), the "or get it free" block with its own button.
+
+**Phones**
+- A bottom sheet about 60% of the screen (was close to full height), with a grab handle. Pull it down to put it away
+  (`passpop_close` with `method: "swipe"`). The page behind does not scroll. The sheet clears the home bar.
+- Every target is at least 44px tall, the button 52px.
+- Screens under 620px tall (small phones, a phone on its side, a computer at 200% zoom) drop the ticket; under 430px
+  the list too. Nothing scrolls inside the card at 1366x850, 390x780, 375x667, 320x568, 844x390 or 683x425.
+
+**Accessibility (WCAG 2.2 AA)**
+- A dialog with a name (the headline) and a description (the code line). The page behind is `inert` while it is open
+  and restored on close; anything already inert is left alone.
+- Focus moves to the card, stays inside it (Tab and Shift+Tab wrap), and returns to where it was. Escape closes.
+- The ticket is decoration (`aria-hidden`), so the code line says "Regular price $19.99, now $9.99" for screen readers.
+- Text contrast is AA throughout; visible focus rings; no motion with "reduce motion"; borders in forced colors mode.
+- axe-core 4 (WCAG 2 A and AA, 2.1, 2.2, best practice) reports no violations at all six sizes above. Not tested with a
+  real screen reader (VoiceOver, TalkBack).
+
+**Analytics.** Every event carries the same four fields, so any report can be cut by them:
+
+| Field | Values |
+|---|---|
+| `popup_variant` | `v4` (change `PASSPOP_VARIANT` with any change to the card, to compare versions) |
+| `page_type` | home, guide, event, weekend, hub, services, live, museum, tracker, blog, other |
+| `device` | phone, computer |
+| `promo` | the code on the card (DEC16), or none |
+
+| Event | When | Extra fields |
+|---|---|---|
+| `passpop_view` | the card opens | `time_on_page_s`, `scroll_pct` |
+| `passpop_click` | the main button | `link_url`, `time_open_s` |
+| `passpop_share` | the share link | `where` (sheet, hub), `time_open_s` |
+| `passpop_close` | any way out without a click | `method` (not_now, x, outside, escape, swipe), `time_open_s` |
+| `view_promotion`, `select_promotion` | with the view and the click | GA4's own promotion events: `promotion_id` pass_popup, `creative_name` the variant, `creative_slot` the page type |
+| `nav_remove_ads_click` | the main button, as before | `where: "popup"` |
+
+Each one is also pushed to the dataLayer as `rpp_<event>`.
+
+**To do once in GA4** (property 557888753; nothing here needs code):
+1. Admin, Custom definitions, Create custom dimension, event scope, one each for `popup_variant`, `page_type`,
+   `device`, `method`, `where`; custom metric `time_open_s` (seconds). Without these the fields are collected but
+   cannot be picked in reports.
+2. Admin, Events: mark `passpop_click` as a key event.
+3. Explore, Funnel exploration: `passpop_view`, then `passpop_click`, then `page_view` where page path is `/ad-free`
+   (the pass page; its own buttons send `nav_remove_ads_click`). Break down by `page_type` or `device`. Click rate is
+   step 2 over step 1. Squarespace's checkout is not tracked by this file; sales are counted in Squarespace (code DEC16).
