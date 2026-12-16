@@ -131,3 +131,27 @@ Each one is also pushed to the dataLayer as `rpp_<event>`.
 3. Explore, Funnel exploration: `passpop_view`, then `passpop_click`, then `page_view` where page path is `/ad-free`
    (the pass page; its own buttons send `nav_remove_ads_click`). Break down by `page_type` or `device`. Click rate is
    step 2 over step 1. Squarespace's checkout is not tracked by this file; sales are counted in Squarespace (code DEC16).
+
+## Dec 16 2026: pass page views but no sales (Matt: "no transactions yet check it")
+
+What GA4 showed for Dec 15 and 16 (property 557888753, Events report):
+
+| Event | Count | What it is |
+|---|---|---|
+| `nav_remove_ads_click` | 52 | the Remove Ads link in the header |
+| `adfree_sales_view` | 52 | the pass page shown |
+| `adfree_cta_click` | 53 | **any link to the pass page anywhere**, the header link included; it is not "pressed buy" |
+| `adfree_signup_form_view` | 1 | the sign-up window opened (this is the real "pressed buy") |
+| `adfree_signup_submit` | 0 | account created |
+
+In Squarespace, DEC16 had 0 uses. Checkout itself works: Mediavine went through it with MVTEST7K2X that morning.
+
+Three faults found on the way from the page to the payment, fixed in `worker/src/pass-price.js`:
+- The old weekly email pop-up (off everywhere else since Dec 13) still opened on the pass page, full screen on phones,
+  about half way down, over the buy button. The pass page answers 401, so it never got the file that tells the old
+  pop-up to stand down. `passQuiet` does it on the paywall page.
+- The sign-up window said "one secure $19.99 payment" after a $9.99 button, and never said the code must be typed at
+  checkout. It now says "Next, enter code DEC16 at checkout and pay $9.99 (regular $19.99)."
+- Other doors to the pass page (the prompt after an email sign-up, the label on ad boxes) said $19.99.
+
+Still true and not fixed here: the buyer has to type DEC16 at Squarespace's checkout. Forget it and the total is $19.99.

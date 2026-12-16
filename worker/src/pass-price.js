@@ -16,6 +16,7 @@
 
    Not here, change it in its own tool: the AdSense ad-blocking recovery message ("Make it magical for $1", AdSense,
    Privacy & messaging). */
+import { popupGuard } from "./popup/index.js";
 export const PASS_PRICE = [
   ["Next is one secure $1 payment", "Next is one secure $19.99 payment"],
   ["Pay $1, one time", "Pay $19.99, one time"],
@@ -62,7 +63,7 @@ export function passPrice(html) {
     out = r + out.slice(last);
   }
   if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$19.99</b>");
-  return passPromo(passPerks(out));
+  return passQuiet(passPromo(passPerks(out)));
 }
 
 /* Dec 16 2026 (Matt: "lets improve this pass to make the offering more compelling. include unlimited access to christmas
@@ -136,7 +137,29 @@ export const PROMO_SWAPS = PROMO.code ? [
   ['<b>Pay $19.99, one time</b><span>Secure checkout. Nothing renews.</span>', `<b>Pay ${PROMO.now} with code ${PROMO.code}</b><span>Enter ${PROMO.code} at checkout for ${PROMO.off} the ${PROMO.was} pass. Nothing renews.</span>`],
   ["<b>Ad-free for life · $19.99</b>", `<b>Ad-free for life · ${S_WAS} ${PROMO.now}</b>`],
   ["<span>Lifetime Christmas Event Pass</span></div>", `<span>${PROMO.off} with code ${PROMO.code}</span></div>`],
+  // Dec 16 2026 (Matt: pass page views in GA4 "but no transactions yet check it"). The sign-up window, the step between
+  // the button and the payment, still said "one secure $19.99 payment" to someone who had just pressed a $9.99 button,
+  // and nothing there told them the code has to be typed at checkout. It is a CSS content string: no double quotes.
+  ["Next is one secure $19.99 payment, then you are ad-free for life.", `Next, enter code ${PROMO.code} at checkout and pay ${PROMO.now} (regular ${PROMO.was}). Then you are ad-free for life.`],
+  // the other doors to the pass page said the full price while the page said the sale price
+  ['href="/ad-free?buy=post_signup">Remove the ads for $19.99 ', `href="/ad-free?buy=post_signup">Remove the ads for ${PROMO.now} `],
+  ['data-cta="post_signup">Go ad-free · $19.99</a>', `data-cta="post_signup">Go ad-free · ${PROMO.now}</a>`],
+  ["<b>Go ad-free for $19.99</b>", `<b>Go ad-free for ${PROMO.now}</b>`],
+  ["'Hide every ad for $19.99'", `'Hide every ad for ${PROMO.now}'`],
+  ['<h2 id="rtt-af-ask-h">Now lose the ads for $19.99</h2>', `<h2 id="rtt-af-ask-h">Now lose the ads for ${PROMO.now}</h2>`],
 ] : [];
+/* Dec 16 2026: the weekly email pop-up has been off since Dec 13 (Matt: "can you turn off this sitewide pop up"), because
+   every page loads a small file that tells the old pop-up in Squarespace's footer to stand down. The pass page answers
+   401 for anyone without a pass, so it goes down the Worker's error path and never got that file: the one page where the
+   old pop-up still opened was the page where people buy, full screen on phones, over the buy button, about half way
+   down. On the paywall page (and only there) the old script gets its guard and the flag is set in the page itself. */
+export function passQuiet(html) {
+  let out = String(html);
+  if (!out.includes('id="sqs-paywall-page-root"') || out.includes('id="rtt-pass-quiet"')) return out;
+  out = popupGuard(out);
+  const h = out.indexOf("</head>");
+  return h < 0 ? out : out.slice(0, h) + '<script id="rtt-pass-quiet" data-cfasync="false">window.__rxp10=1</script>' + out.slice(h);
+}
 export function passPromo(html) {
   let out = String(html);
   if (!PROMO_SWAPS.length || !out.includes("rtt-sell-bar") || out.includes('<button type="button" class="code"')) return out;

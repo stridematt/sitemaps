@@ -1,6 +1,6 @@
 // The ad-free pass is $19.99 again (src/pass-price.js, Dec 11 2026). Run: node test/passprice.test.mjs
 import assert from "node:assert/strict";
-import { passPrice, PASS_PRICE } from "../src/pass-price.js";
+import { passQuiet, passPrice, PASS_PRICE } from "../src/pass-price.js";
 import * as M from "../src/index.js";
 
 // phrases as the live site served them on Dec 11 2026
@@ -72,7 +72,8 @@ console.log("passprice 19.99 ok");
       '<div class="stub"><b class="amt">$19.99</b><span class="o">one time, never renews</span></div>'+
       '<ol><li><b>Pay $19.99, one time</b><span>Secure checkout. Nothing renews.</span></li></ol>'+
       '<div class="end"><p>One payment, one time. Every ad gone, for life.</p>'+CTA('footer','Get my lifetime pass \u00b7 $19.99')+'</div>'+bar;
-    d.body.appendChild(el)})(document)</script>`.replace(/\\u00b7/g, "\u00b7");
+    d.body.appendChild(el)})(document)</script><style>h3:after{content:"Step 1 of 2. Create the login that keeps your ads off. Next is one secure $19.99 payment, then you are ad-free for life."}</style>
+    <a class="go" href="/ad-free?buy=post_signup">Remove the ads for $19.99 <i></i></a><a href="/ad-free" data-cta="post_signup">Go ad-free \u00b7 $19.99</a><b>Go ad-free for $19.99</b><script>var T={h:'Hide every ad for $19.99'}</script><h2 id="rtt-af-ask-h">Now lose the ads for $19.99</h2>`.replace(/\\u00b7/g, "\u00b7");
   for (const [a] of PROMO_SWAPS) assert.equal(SRC.split(a).length, 2, a);
   const o = passPromo(SRC);
   for (const [, b2] of PROMO_SWAPS) assert.ok(o.includes(b2), b2.slice(0, 60));
@@ -101,3 +102,21 @@ console.log("passprice 19.99 ok");
   assert.ok(HN_HTML.includes("html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{display:none!important}"), "never for a pass holder");
   console.log("pass promo ok");
 }
+
+// Dec 16 2026: the sign-up window says the sale price and the code; the other doors to the pass page say the sale price;
+// the old email pop-up stands down on the paywall page (and only there)
+{ const page = '<html><head></head><body><div id="rtt-sell-bar"></div><div id="sqs-paywall-page-root"></div>'
+    + "<style>h3:after{content:\"Step 1 of 2. Create the login that keeps your ads off. Next is one secure $19.99 payment, then you are ad-free for life.\"}</style>"
+    + '<a class="go" href="/ad-free?buy=post_signup">Remove the ads for $19.99 <span>x</span></a><h2 id="rtt-af-ask-h">Now lose the ads for $19.99</h2>'
+    + "<script>(function (run) { run(); })(function () {\n  'use strict';\n\n  /* ============================== SETTINGS ============================== */\n  var CFG = {\n    hook: 'x', popup_name: 'christmas_weekly_alerts' };});</script></body></html>";
+  const o = passPrice(page);
+  assert.ok(o.includes("Next, enter code DEC16 at checkout and pay $9.99 (regular $19.99). Then you are ad-free for life."));
+  assert.ok(o.includes("Remove the ads for $9.99 ") && o.includes("Now lose the ads for $9.99"));
+  assert.ok(o.includes('<script id="rtt-pass-quiet" data-cfasync="false">window.__rxp10=1</script></head>'));
+  assert.ok(o.includes("'use strict'; if (window.__rxp10) return;"), "the old pop-up gets its guard");
+  assert.equal(passPrice(o), o, "once");
+  const other = page.replace('<div id="sqs-paywall-page-root"></div>', "");
+  assert.ok(!passPrice(other).includes("rtt-pass-quiet"), "only on the paywall page");
+  assert.equal(passQuiet("<html><head></head><body>hi</body></html>"), "<html><head></head><body>hi</body></html>");
+}
+console.log("passprice sign-up and quiet ok");
