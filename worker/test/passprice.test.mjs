@@ -38,3 +38,19 @@ assert.equal(passPrice('<b class="amt">$1</b><span class="o">one time, never ren
 assert.equal(passPrice("<div><b>Ad-free for life · $1</b><span>Lifetime Christmas Event Pass</span></div>"), "<div><b>Ad-free for life · $19.99</b><span>Lifetime Christmas Event Pass</span></div>");
 assert.ok(!/\$4\.99/.test(passPrice(LIVE)), "no $4.99 is written any more");
 console.log("passprice 19.99 ok");
+
+// Dec 16 2026: the pass's new perks on /ad-free (passPerks)
+{
+  const { passPerks, PERK_AFTER, PERK_FAQ_AFTER } = await import("../src/pass-price.js");
+  const src = "var perks=[\n      " + PERK_AFTER + "\n      ['An author-signed copy for $10','x'],\n    ].map(function(p){return p});var faq=[\n      " + PERK_FAQ_AFTER + "\n      ['What if I still see an ad?','y']\n    ];var h='<h2>One dollar. <em>Five good things.</em></h2>';";
+  const o = passPrice(src);
+  const perks = new Function(o.replace(".map(function(p){return p})", "") + ";return {perks:perks,faq:faq,h:h}")();
+  assert.deepEqual(perks.perks.map((p) => p[0]), ["Every ad gone, on every page", "Ad-free Christmas Live", "Ad-free Rally\u2019s Christmas Eve Express", "Ad-free planning for the big night", "An author-signed copy for $10"]);
+  assert.equal(perks.h, "<h2>One pass. <em>Eight good things.</em></h2>");
+  assert.equal(perks.faq.length, 3); assert.match(perks.faq[1][1], /does not change ads on YouTube/);
+  assert.ok(!/unlimited/i.test(o), "Christmas Live is free for everyone: the pass does not sell unlimited access");
+  for (const [, body] of perks.perks.concat(perks.faq)) assert.ok(!/[\u2013\u2014!]|magical|\bmagic\b/.test(body), body);
+  assert.equal(passPerks(o), o, "once");
+  assert.equal(passPerks("<p>no list here $1</p>"), "<p>no list here $1</p>");
+  console.log("pass perks ok");
+}
