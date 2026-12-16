@@ -12961,9 +12961,9 @@
    "price_low": 74.2,
    "price_high": 1696,
    "free": false,
-   "tickets": "On sale: seats on every one of the 13 days listed, December 4 to December 23 (checked December 4, 2026)",
+   "tickets": "On sale December 17 to 23: on December 16 both trains on December 17, 21 and 22 had seats; December 18 had 1 spot left at 5:00 pm, December 20 had 1 spot left at 7:15 pm, and December 23 had 3 spots left at 7:15 pm (checked December 16, 2026)",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://www.rmne.org/excursions/northern-lights-limited",
@@ -13093,13 +13093,13 @@
    "departures": 22,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-16",
    "cp_addr": "242 East Main Street, Thomaston, CT 06787",
    "cp_rec": {
     "text": "Book the Premium Coach seats for the most magical Christmas ride. The train is lit and decorated for the season inside and out. Kids sing along to Christmas carols, get a special toy and a bell from Santa, and visit Santa's Workshop."
    },
    "story": {
-    "lede": "The Northern Lights Limited is the Railroad Museum of New England's after-dark Christmas train from Thomaston Station. It leaves at nightfall with every car lit in a soft glow, runs straight to Santa's Workshop to collect Santa and Mrs. Claus, and then carries them back through the dark while they take turns visiting each passenger. Departures are at 5:00 and 7:15 pm; the nights still to come are December 10 to 13 and 17 to 23, 2026.",
+    "lede": "The Northern Lights Limited is the Railroad Museum of New England's after-dark Christmas train from Thomaston Station. It leaves at nightfall with every car lit in a soft glow, runs straight to Santa's Workshop to collect Santa and Mrs. Claus, and then carries them back through the dark while they take turns visiting each passenger. Departures are at 5:00 and 7:15 pm; the nights still to come are December 17, 18 and 20 to 23, 2026.",
     "sections": [
      {
       "h": "How the evening unfolds",
@@ -13179,7 +13179,7 @@
     "qa": [
      [
       "When is the Northern Lights Limited in 2026?",
-      "Still to come: December 10 to 13 and 17 to 23, 2026, at 5:00 and 7:15 pm (some nights have one train), from Thomaston Station, 242 East Main Street."
+      "Still to come: December 17, 18 and 20 to 23, 2026, at 5:00 and 7:15 pm (some nights have one train), from Thomaston Station, 242 East Main Street."
      ],
      [
       "Where does the Northern Lights Limited pick up Santa?",
@@ -13215,7 +13215,7 @@
      ],
      [
       "Does the Northern Lights Limited run on weeknights?",
-      "Yes. Thursdays, December 10 and 17, and Monday to Wednesday, December 21 to 23, as well as Fridays to Sundays."
+      "Yes. Thursday, December 17, and Monday to Wednesday, December 21 to 23, as well as Friday, December 18 and Sunday, December 20."
      ],
      [
       "Is there an early bird price?",

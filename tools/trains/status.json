@@ -632,9 +632,9 @@
  "ct-thomaston-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-16",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 13 days listed, December 4 to December 23 (checked December 4, 2026)",
+  "tickets": "On sale December 17 to 23: on December 16 both trains on December 17, 21 and 22 had seats; December 18 had 1 spot left at 5:00 pm, December 20 had 1 spot left at 7:15 pm, and December 23 had 3 spots left at 7:15 pm (checked December 16, 2026)",
   "price": "Coach bench for 2 $74.20; Santa's Lounge or Naugatuck Lounge seat $84.80; Sky Lounge seat $111.30 (group of 4 $445.20); Premium or High Level Coach $148.40 for 2, $296.80 for 4; Lower Lounge whole car $1,696; under 2 on a lap free",
   "price_low": 74.2,
   "price_high": 1696,
@@ -694,7 +694,8 @@
     0.0,
     "on an adult's lap"
    ]
-  ]
+  ],
+  "few_left": true
  },
  "de-santa": {
   "status": "update",
