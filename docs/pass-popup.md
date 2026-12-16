@@ -78,7 +78,7 @@ because the reward runs there; on a page that has the bar without it (the homepa
 
 Matt: "improve analytics and pop up. make people want to click it. make it more mobile friendly and ada compliant. seems
 like a lot". Versions 2 and 3 had grown to a ticket, a paragraph, four benefits, a code chip, small print, a second
-paragraph and three buttons (about 110 words). Version 4 is about 60.
+paragraph and three buttons. Version 4 is one offer, under 80 words with the ticket.
 
 **The card**
 - The ticket (the price), **Love this guide? Lose the ads for life.**, three benefits, **Remove the ads · $9.99**, one
