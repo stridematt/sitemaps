@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T11:50Z",
+ "generated": "2026-12-16T15:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -13993,16 +13993,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -14299,16 +14299,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -19018,16 +19018,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
     "addressRegion": "GA",
-    "postalCode": "31401",
+    "postalCode": "31548",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -25866,7 +25866,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-streetcars-louisiana",
+   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -35124,18 +35124,10 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/st-louis-union-station-missouri",
+   "museum": null,
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": {
-    "name": "St. Louis Union Station",
-    "streetAddress": "1820 Market Street",
-    "addressLocality": "St. Louis",
-    "addressRegion": "MO",
-    "postalCode": "63103",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -93053,6 +93045,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -93289,10 +93285,6 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
-    ],
-    [
-     "/museums/georgia-state-railroad-museum-savannah",
-     "Coastal Heritage Society"
     ],
     [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
@@ -93874,7 +93866,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/new-orleans-streetcars-louisiana",
+     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
      "New Orleans City Park"
     ]
    ],
