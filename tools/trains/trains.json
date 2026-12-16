@@ -65736,7 +65736,7 @@
    "museum": "/museums/buckingham-branch-railroad-dillwyn-virginia",
    "lat": 38.15798,
    "lng": -79.06188,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/va-staunton-1-1280.jpg",
    "museum_address": {
     "name": "Virginia Scenic Railway",
     "streetAddress": "415 Bridge Street",
@@ -66099,7 +66099,61 @@
     ],
     "checked": "2026-12-09",
     "book": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/?flow=1488125&full-items=yes",
-    "lightframe": true
+    "lightframe": true,
+    "media": {
+     "credit": "Virginia Scenic Railway",
+     "credit_url": "https://www.virginiascenicrailway.com/experiences/santa-express/",
+     "social": "va-staunton-social",
+     "photos": [
+      {
+       "file": "va-staunton-1",
+       "w": 3000,
+       "h": 2000,
+       "alt": "Santa waving from the side of a red and white locomotive at a snowy platform",
+       "cap": "Santa rides the engine into the station."
+      },
+      {
+       "file": "va-staunton-2",
+       "w": 1024,
+       "h": 686,
+       "alt": "A train outlined in red and green Christmas lights in a dark station",
+       "cap": "The train lit for the season.",
+       "max": 1024
+      },
+      {
+       "file": "va-staunton-3",
+       "w": 1024,
+       "h": 683,
+       "alt": "Santa leaning out of the cab window of red locomotive number 16",
+       "cap": "Santa in the engineer's seat.",
+       "max": 1024
+      },
+      {
+       "file": "va-staunton-4",
+       "w": 1024,
+       "h": 683,
+       "alt": "Santa, Mrs. Claus, elves and conductors smiling together in a decorated depot",
+       "cap": "Santa, Mrs. Claus and the train crew.",
+       "max": 1024
+      },
+      {
+       "file": "va-staunton-5",
+       "w": 1018,
+       "h": 683,
+       "alt": "A boy in a plaid shirt waving to an elf beside a train lit with green lights",
+       "cap": "An elf greets families on the platform.",
+       "max": 1018
+      },
+      {
+       "file": "va-staunton-6",
+       "w": 1024,
+       "h": 683,
+       "alt": "A red caboose trimmed with Christmas lights coupled to a silver dome car",
+       "cap": "The caboose and dome car dressed for Christmas.",
+       "max": 1024
+      }
+     ]
+    }
    },
    "notes": [
     [
