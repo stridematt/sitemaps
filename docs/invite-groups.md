@@ -218,3 +218,15 @@ it epic and make them want to click on the sticky cta."
   can pass it on. To change or end it, change `CODE` there and the coupon in the store.
 - GA4: `invite_reward_click` (pill before sharing), `invite_reward_unlock` (`method`), `invite_reward_view`,
   `invite_reward_copy`, `invite_reward_go`.
+
+## Social networks on the share sheet (Dec 16 2026)
+
+Matt: "put next door first and the other social media networks on invite so we get social sharing."
+
+The footer script builds the sheet with most networks behind "More". `sheetSocial()` in the client adds **Nextdoor**
+(first) and brings the networks onto the sheet itself. Order (`NET_ORDER`): Nextdoor, Facebook, Instagram, TikTok, then
+Share, WhatsApp, Text, Email, then Pinterest, X, Threads, Reddit, LinkedIn, Bluesky, Copy link, Copy message, More
+(Telegram, LINE, KakaoTalk stay under More). Moved buttons keep the footer script's own behaviour.
+Nextdoor opens its share page (`nextdoor.com/sharekit/?source=rallytakesthetrain&body=`) with the message and a link
+tagged `utm_source=nextdoor`; it sends the `share` key event (method nextdoor) and `invite_share_click`, and counts for the
+reward. Its icon is a plain house, not Nextdoor's logo. Only on pages with the invite script.

@@ -459,5 +459,26 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   for (const n of ["invite_reward_click", "invite_reward_unlock", "invite_reward_view", "invite_reward_copy"]) assert.ok(ev.includes(n), n);
   console.log("ok reward");
 }
+
+// social networks on the share sheet: Nextdoor is added first, the networks come out from behind More
+{
+  const btn = (n, l) => `<button class="ris__n" data-net="${n}"><span class="ris__i"></span><span>${l}</span></button>`;
+  const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Lights</h1><div class="ris"><div><p class="ris__h">Invite a friend</p><p class="ris__p">x</p></div><input value="Kel"><textarea>Want to come? https://x.test/a</textarea><div class="ris__g">${btn("share", "Share")}${btn("whatsapp", "WhatsApp")}${btn("sms", "Text")}${btn("facebook", "Facebook")}${btn("email", "Email")}${btn("instagram", "Instagram")}${btn("copy", "Copy link")}<button class="ris__n"><span>More</span></button></div><div class="ris__g ris__g--more">${btn("tiktok", "TikTok")}${btn("x", "X")}${btn("reddit", "Reddit")}${btn("telegram", "Telegram")}</div></div></body></html>`,
+    { url: SITE + EV, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window, D = W.document, ev = [];
+  W.fetch = async () => ({ json: async () => ({ ok: 1, joins: [], now: "x" }) });
+  W.gtag = (...a) => ev.push([a[1], a[2]]);
+  let opened = null; W.open = (u) => { opened = u; return null; };
+  W.eval(GROUP_JS);
+  const order = [...D.querySelectorAll(".ris__g:not(.ris__g--more) > .ris__n")].map((b) => b.getAttribute("data-net") || "more");
+  assert.deepEqual(order, ["nextdoor", "facebook", "instagram", "tiktok", "share", "whatsapp", "sms", "email", "x", "reddit", "copy", "more"]);
+  assert.deepEqual([...D.querySelectorAll(".ris__g--more > .ris__n")].map((b) => b.getAttribute("data-net")), ["telegram"], "the rest stay under More");
+  D.querySelector('[data-net="nextdoor"] span + span').dispatchEvent(new W.MouseEvent("click", { bubbles: true, cancelable: true }));
+  assert.ok(opened.startsWith("https://nextdoor.com/sharekit/?source=rallytakesthetrain&body="));
+  const body = decodeURIComponent(opened.split("body=")[1]);
+  assert.match(body, /^Want to come\? https:\/\/www\.rallytakesthetrain\.com\/christmas-events\/[a-z0-9-]+\?utm_source=nextdoor&utm_medium=share&utm_campaign=invite_bar&utm_content=event#inv=Kel&g=[a-z0-9]{10}$/, body);
+  assert.ok(ev.some((e) => e[0] === "share" && e[1].method === "nextdoor") && ev.some((e) => e[0] === "invite_share_click" && e[1].method === "nextdoor"));
+  console.log("ok social");
+}
 console.log("group tests passed");
 process.exit(0);   // the bar watcher keeps a timer in each test window
