@@ -25,7 +25,8 @@ assert.ok(OUT.includes("<b>$1</b>"), "a bare <b>$1</b> is changed only on the /a
 assert.ok(passPrice(LIVE + '<div id="rtt-sell-bar"></div>').includes("<b>$19.99</b>"));
 assert.equal(passPrice(OUT), OUT, "running it twice changes nothing");
 assert.equal(passPrice(""), "");
-assert.ok(OUT.includes("<h2>One pass. <em>Five good things.</em></h2>") && OUT.includes("'Where does my $19.99 go?'") && !/dollar/i.test(OUT), "no dollar wording is left");
+assert.ok(OUT.includes("<h2>One pass. <em>Five good things.</em></h2>") && OUT.includes("'Where does my money go?'") && !/dollar/i.test(OUT), "no dollar wording is left");
+assert.ok(OUT.includes("your pass simply keeps the servers running"), "Dec 16: wording written for a dollar reads right at any price");
 assert.equal(passPrice("<h2>One dollar. <em>Five good things.</em></h2>"), "<h2>One pass. <em>Five good things.</em></h2>", "also on a page with no $1 in it");
 for (const [a] of PASS_PRICE) assert.ok(LIVE.includes(a), a);
 // every page goes through it (mdTopBar), also one without the phone strip
@@ -55,19 +56,44 @@ console.log("passprice 19.99 ok");
   console.log("pass perks ok");
 }
 
-// Dec 16 2026: the DEC16 promo on /ad-free (passPromo) and the header's "50% off" tags (headnav.js)
+// Dec 16 2026: the DEC16 promo and the better sales page on /ad-free (passPromo) and the header's "50% off" tags (headnav.js)
 {
-  const { passPromo, PROMO, PROMO_SWAPS } = await import("../src/pass-price.js");
+  const { passPromo, PROMO, PROMO_SWAPS, PAGE_CSS } = await import("../src/pass-price.js");
   assert.deepEqual([PROMO.code, PROMO.was, PROMO.now, PROMO.off], ["DEC16", "$19.99", "$9.99", "50% off"]);
-  const pg = '<div id="rtt-sell-bar"></div>' + PROMO_SWAPS.map(([a]) => a).join("\n");
-  const o = passPromo(pg);
-  for (const [a] of PROMO_SWAPS) assert.ok(!o.includes(a), a);
-  assert.match(o, /<b class="amt"><s style="display:block[^"]*">\$19\.99<\/s>\$9\.99<\/b>/);
-  assert.match(o, /50% off with code <b[^>]*>DEC16<\/b> at checkout/);
-  assert.ok(o.includes("<b>Pay $9.99 with code DEC16</b>") && o.includes("Ad-free for life · <s"));
-  assert.ok(!o.includes("'"), "no apostrophe: these sit inside single-quoted strings in the page's script");
+  // a cut-down copy of the page's script, as it is after passPrice and passPerks
+  const SRC = `<script>(function(d){function CTA(k,t){return '<a class="cta" data-k="'+k+'">'+t+'</a>'}var bar='<div id="rtt-sell-bar"><div><b>Ad-free for life \u00b7 $19.99</b><span>Lifetime Christmas Event Pass</span></div></div>';var el=d.createElement('div');el.id='rtt-sell';el.innerHTML=
+    '<div class="hero"><div class="w">'+
+      '<div class="h-a"><h1>This website is dedicated to my late mom and dad, <em>and our corgi Rally.</em></h1></div>'+
+      '<div class="h-b"><div class="tk"><div class="tk__s"><b>$19.99</b><span>one time</span></div></div>'+
+      '</div>'+CTA('hero','Go ad-free for life \u00b7 $19.99')+
+      '<ul class="trust"><li><b>$19.99</b> one time</li><li>No subscription</li></ul>'+
+      '<p class="have">Already have a pass? <button type="button">Sign in</button></p></div>'+
+      '<div class="btns">'+CTA('story','Get my lifetime pass \u00b7 $19.99')+'</div></div></div>'+
+      '<div class="stub"><b class="amt">$19.99</b><span class="o">one time, never renews</span></div>'+
+      '<ol><li><b>Pay $19.99, one time</b><span>Secure checkout. Nothing renews.</span></li></ol>'+
+      '<div class="end"><p>One payment, one time. Every ad gone, for life.</p>'+CTA('footer','Get my lifetime pass \u00b7 $19.99')+'</div>'+bar;
+    d.body.appendChild(el)})(document)</script>`.replace(/\\u00b7/g, "\u00b7");
+  for (const [a] of PROMO_SWAPS) assert.equal(SRC.split(a).length, 2, a);
+  const o = passPromo(SRC);
+  for (const [, b2] of PROMO_SWAPS) assert.ok(o.includes(b2), b2.slice(0, 60));
   assert.equal(passPromo(o), o, "once");
   assert.equal(passPromo(PROMO_SWAPS[0][0]), PROMO_SWAPS[0][0], "only on the pass page");
+  const { JSDOM } = await import("jsdom");
+  const dom = new JSDOM("<html><head></head><body>" + o + "</body></html>", { runScripts: "dangerously" });
+  const doc = dom.window.document, el = doc.querySelector("#rtt-sell");
+  assert.ok(el, "the edited script still runs");
+  assert.equal(el.querySelector(".lede").textContent, "One small pass takes every ad off your screen for life, and helps us keep this Christmas guide free for every family.");
+  assert.deepEqual([...el.querySelectorAll(".cta")].map((a) => a.textContent), ["Go ad-free for life \u00b7 $9.99", "Get my lifetime pass \u00b7 $9.99", "Get my lifetime pass \u00b7 $9.99"]);
+  assert.equal(el.querySelector(".tk__s b").textContent, "$19.99$9.99"); assert.equal(el.querySelector(".tk__s s").textContent, "$19.99");
+  assert.deepEqual([...el.querySelectorAll(".got li")].map((l) => l.textContent), ["Every ad gone, on every page", "Ad-free Christmas Live and Rally\u2019s Christmas Eve Express", "An author-signed copy of the book for $10", "One payment. Yours and your family\u2019s for life"]);
+  const chips = [...el.querySelectorAll("button.code")]; assert.equal(chips.length, 2);
+  assert.equal(chips[0].textContent, "50% off with code DEC16Tap to copy"); chips[0].click(); assert.equal(chips[0].textContent, "50% off with code DEC16Copied");
+  assert.equal(el.querySelector(".amt").textContent, "$19.99$9.99");
+  assert.match(el.querySelector(".end p").textContent, /Use code DEC16 at checkout for 50% off\.$/);
+  assert.equal(el.querySelector("style").textContent.includes("grid-template-columns:minmax(0,1fr)"), true, "phones: the grid cannot be stretched by its content");
+  assert.ok(el.querySelector("style").textContent.includes('content:"\u2713"'));
+  assert.ok(!/[\u2013\u2014!]|magical/.test(el.textContent));
+  dom.window.close();
   const { HN_HTML } = await import("../src/headnav.js");
   assert.ok(HN_HTML.includes('#header .header-display-desktop .rtt-hn-af>a:after{content:"50% off"'));
   assert.ok(HN_HTML.includes('.rtt-hn-af .header-menu-nav-item-content:after{content:"50% off"'));

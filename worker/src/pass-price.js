@@ -27,13 +27,13 @@ export const PASS_PRICE = [
   ["Now lose the ads for $1", "Now lose the ads for $19.99"],
   ["Remove the ads for $1", "Remove the ads for $19.99"],
   ["Get my lifetime pass · $1", "Get my lifetime pass · $19.99"],
-  ["your $1 simply keeps", "your $19.99 simply keeps"],
+  ["your $1 simply keeps", "your pass simply keeps"],
   ["One $1 pass", "One $19.99 pass"],
   ["Ad-Free for $1", "Ad-Free for $19.99"],
   ["One dollar, one time.", "One payment, one time."],
   // Dec 12 2026 (Matt: "some of the copy on the page still says it is a dollar"): the two left on /ad-free
   ["One dollar. <em>Five good things.</em>", "One pass. <em>Five good things.</em>"],
-  ["Where does my dollar go?", "Where does my $19.99 go?"],
+  ["Where does my dollar go?", "Where does my money go?"],
   // Dec 16 2026: two the list missed on /ad-free (Matt's screenshot: the price card still said $1)
   ['<b class="amt">$1</b>', '<b class="amt">$19.99</b>'],
   ["Ad-free for life · $1", "Ad-free for life · $19.99"],
@@ -102,17 +102,44 @@ export function passPerks(html) {
 export const PROMO = { code: "DEC16", was: "$19.99", now: "$9.99", off: "50% off" };
 // the old price on its own line above the new one: side by side they were wider than the price card on a computer
 const WAS = `<s style="display:block;font-size:.36em;line-height:1.1;font-weight:600;opacity:.55;margin-bottom:.12em">${PROMO.was}</s>`;
+/* Dec 16 2026, later (Matt: "can you make the sales page better and make people want to sign up"). What was wrong, from
+   the live page: (1) on phones the top was cut off on the right, because the promo line added that morning could not wrap
+   and stretched the one-column grid to 460px; (2) the top never said what the pass gives, the list started 1,550px down
+   (2,150px on a phone); (3) the ticket and every button said $19.99 beside "$9.99 with code". Kelsey's story is untouched.
+   Now: a one-line reason under the headline, the promo price on the ticket and the buttons, the code as a tap-to-copy
+   chip under the first button and in the price card, four things you get right there, a smaller photo on phones so the
+   button is on the first screen, and the grid can no longer be stretched. All of it rides on PROMO: with no code the
+   swaps are skipped and the page is the Squarespace script's own. */
+const S_WAS = `<s style="font-weight:600;opacity:.6">${PROMO.was}</s>`;
+const CHIP = `<button type="button" class="code" data-c="${PROMO.code}" onclick="try{navigator.clipboard.writeText(this.getAttribute(&quot;data-c&quot;))}catch(e){}this.lastChild.textContent=&quot;Copied&quot;">${PROMO.off} with code <b>${PROMO.code}</b><i>Tap to copy</i></button>`;
+export const PAGE_CSS = `<style>#rtt-sell .lede{margin:16px 0 0;max-width:33em;font:500 clamp(17px,1.9vw,20px)/1.5 Nunito,sans-serif;color:var(--ink)}`
+  + `#rtt-sell .code{display:block;width:100%;margin:12px 0 0;padding:10px 12px;border:2px dashed var(--red);border-radius:12px;background:var(--paper);font:700 14.5px/1.3 Nunito,sans-serif;color:var(--ink);text-align:center;cursor:pointer}`
+  + `#rtt-sell .code b{margin:0 2px;letter-spacing:.08em;color:var(--red);font-weight:800}#rtt-sell .code i{margin-left:8px;font-style:normal;font-weight:800;text-decoration:underline;text-underline-offset:3px}`
+  + `#rtt-sell .got{list-style:none;margin:16px 0 0;padding:0;text-align:left;font:600 14.5px/1.35 Nunito,sans-serif;color:var(--ink)}#rtt-sell .got li{position:relative;padding:4px 0 4px 26px}#rtt-sell .got li:before{content:"\u2713";position:absolute;left:3px;top:4px;color:var(--red);font-weight:800}`
+  + `#rtt-sell .tk__s b s{display:block;margin-bottom:2px;font-size:.42em;font-weight:600;opacity:.6}`
+  + `@media(min-width:901px){#rtt-sell .h-b .art{width:min(100%,330px)}#rtt-sell .h-b .win{aspect-ratio:5/4}#rtt-sell .h-b{top:92px}}`
+  + `@media(max-width:900px){#rtt-sell .hero .w{grid-template-columns:minmax(0,1fr)}#rtt-sell .h-b{width:min(100%,340px)}#rtt-sell .h-b .trust{flex-wrap:wrap;gap:6px 0}#rtt-sell .h-b .trust li{white-space:normal}#rtt-sell .h-b .win{aspect-ratio:5/4}#rtt-sell .h-b .art{width:min(92%,340px)}}</style>`;
 export const PROMO_SWAPS = PROMO.code ? [
-  ['<b class="amt">$19.99</b><span class="o">one time, never renews</span>',
-   `<b class="amt">${WAS}${PROMO.now}</b><span class="o">one time, never renews</span><span class="o" style="display:block;margin-top:8px;font-style:normal;font-weight:700">${PROMO.off} with code <b style="letter-spacing:.06em">${PROMO.code}</b> at checkout</span>`],
-  ['<li><b>$19.99</b> one time</li>', `<li><b><s style="font-weight:600;opacity:.6">${PROMO.was}</s> ${PROMO.now}</b> with code ${PROMO.code}</li>`],
+  // the price card
+  ['<b class="amt">$19.99</b><span class="o">one time, never renews</span>', `<b class="amt">${WAS}${PROMO.now}</b><span class="o">one time, never renews</span>${CHIP}`],
+  // the top: styles, the reason, the ticket, the first button with the code, what you get
+  [`'<div class="hero"><div class="w">'+`, `'${PAGE_CSS}<div class="hero"><div class="w">'+`],
+  ["<em>and our corgi Rally.</em></h1></div>'+", `<em>and our corgi Rally.</em></h1><p class="lede">One small pass takes every ad off your screen for life, and helps us keep this Christmas guide free for every family.</p></div>'+`],
+  ['<div class="tk__s"><b>$19.99</b><span>one time</span></div>', `<div class="tk__s"><b><s>${PROMO.was}</s>${PROMO.now}</b><span>one time</span></div>`],
+  ["CTA('hero','Go ad-free for life · $19.99')+", `CTA('hero','Go ad-free for life · ${PROMO.now}')+'${CHIP}'+`],
+  ['<li><b>$19.99</b> one time</li>', `<li><b>${S_WAS} ${PROMO.now}</b> one time</li>`],
+  [`'<p class="have">Already have a pass?`, `'<ul class="got"><li>Every ad gone, on every page</li><li>Ad-free Christmas Live and Rally\u2019s Christmas Eve Express</li><li>An author-signed copy of the book for $10</li><li>One payment. Yours and your family\u2019s for life</li></ul>'+\n      '<p class="have">Already have a pass?`],
+  // the other buttons, step 2, the last line and the sticky bar
+  ["CTA('story','Get my lifetime pass · $19.99')", `CTA('story','Get my lifetime pass · ${PROMO.now}')`],
+  ["CTA('footer','Get my lifetime pass · $19.99')", `CTA('footer','Get my lifetime pass · ${PROMO.now}')`],
+  ["<p>One payment, one time. Every ad gone, for life.</p>", `<p>One payment, one time. Every ad gone, for life. Use code ${PROMO.code} at checkout for ${PROMO.off}.</p>`],
   ['<b>Pay $19.99, one time</b><span>Secure checkout. Nothing renews.</span>', `<b>Pay ${PROMO.now} with code ${PROMO.code}</b><span>Enter ${PROMO.code} at checkout for ${PROMO.off} the ${PROMO.was} pass. Nothing renews.</span>`],
-  ["<b>Ad-free for life · $19.99</b>", `<b>Ad-free for life · <s style="font-weight:600;opacity:.65">${PROMO.was}</s> ${PROMO.now}</b>`],
+  ["<b>Ad-free for life · $19.99</b>", `<b>Ad-free for life · ${S_WAS} ${PROMO.now}</b>`],
   ["<span>Lifetime Christmas Event Pass</span></div>", `<span>${PROMO.off} with code ${PROMO.code}</span></div>`],
 ] : [];
 export function passPromo(html) {
   let out = String(html);
-  if (!PROMO_SWAPS.length || !out.includes("rtt-sell-bar") || out.includes(`with code <b style="letter-spacing:.06em">${PROMO.code}</b>`)) return out;
+  if (!PROMO_SWAPS.length || !out.includes("rtt-sell-bar") || out.includes('<button type="button" class="code"')) return out;
   for (const [a, b] of PROMO_SWAPS) { const i = out.indexOf(a); if (i > -1 && out.indexOf(a, i + 1) < 0) out = out.slice(0, i) + b + out.slice(i + a.length); }
   return out;
 }
