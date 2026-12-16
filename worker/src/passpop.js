@@ -112,7 +112,10 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `html.rtt-adfree .rpp,html.rtt-kids-mode .rpp{display:none!important}`
   + `</style>`;
 
-export const PASSPOP_CFG = { afterSeconds: 35, scroll: 0.33, quietSeconds: 20, snoozeDays: [3, 14], clickDays: 30 };
+// Dec 16 2026 (Matt: "show it after 15 seconds"): was 35 seconds and a third of the way down the page, which most
+// visitors never reached (about 34 seconds of engaged time on average). No scroll needed now. The quiet time after
+// another pop-up closes is 8 seconds (was 20; it also counts from page load, so it has to be under afterSeconds).
+export const PASSPOP_CFG = { afterSeconds: 15, scroll: 0, quietSeconds: 8, snoozeDays: [3, 14], clickDays: 30 };
 
 export const PASSPOP_JS = `<script id="rtt-passpop" data-cfasync="false">(function(W,D){if(W.__rpp)return;W.__rpp=1;
 var CFG=${JSON.stringify(PASSPOP_CFG)},TR=${GIFTPOP_TRAINS.toString()},SK=${PASSPOP_SKIP.toString()},E=D.documentElement,P=(location.pathname.replace(/\\/+$/,"")||"/");
