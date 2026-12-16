@@ -1187,9 +1187,9 @@
  "tn-chattanooga-holiday-lights-train": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "Limited this weekend: on Saturday, December 26 and Sunday, December 27 only the 6:30 pm train had a seat (1 spot each), with 5:00 and 8:00 pm on a waitlist; December 28 was down to its last few spots at 5:00 and 6:30 pm. Every train December 29 to January 10 had seats (checked December 14, 2026)",
+  "tickets": "Limited this weekend: on Saturday, December 26 and Sunday, December 27 only the 6:30 pm train had a seat (1 spot each), with 5:00 and 8:00 pm on a waitlist; December 28 was down to 2 spots at 5:00 pm and 1 at 6:30, and December 29 to 5 at 5:00 pm. Every train December 30 and 31 and into January had seats (checked December 15, 2026)",
   "price": "Coach: adults 13 and up $26; children 2 to 12 $17; under 2 free on a lap",
   "price_low": 17,
   "price_high": 26,
@@ -1329,9 +1329,9 @@
  "nj-cape-may-county": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "note": "Read from all three FareHarbor listings: Starlight Richland (564841), Tuckahoe (171112) and Richland (171108).",
-  "tickets": "On sale: Fri Dec 18 (6:30 pm Santa Starlight Express from Richland), Sat Dec 19 (10:45, 1:30, 4:10 and 6:30 from Tuckahoe), Sun Dec 20 (10:45, 1:30 and 4:10 from Richland) and Wed Dec 23 (4:00 and 6:30 from Tuckahoe), all with seats on the booking calendar (checked December 14, 2026)",
+  "tickets": "On sale: Fri Dec 18 (6:30 pm Santa Starlight Express from Richland), Sat Dec 19 (10:45, 1:30, 4:10 and 6:30 from Tuckahoe), Sun Dec 20 (10:45, 1:30 and 4:10 from Richland) and Wed Dec 23 (4:00 and 6:30 from Tuckahoe), all with seats on the booking calendar (checked December 15, 2026)",
   "price": "Coach $40.95 adults (13 and up) and $36.95 children 2 to 12 from December 18 (it was $38.95 and $34.95 through December 13); under 2 free",
   "price_low": 36.95,
   "price_high": 40.95,
@@ -1353,9 +1353,9 @@
  "or-garibaldi": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
-  "tickets": "On sale December 18 to 23; on December 13 every remaining train still had seats (checked December 13, 2026)",
+  "tickets": "On sale December 18 to 23; every remaining train still had seats (checked December 15, 2026)",
   "price": "Indoor cars: adults $42, children 3 to 12 $32 ($48 and $38 at peak times). Covered outdoor car: adults $33, children $23 ($37 and $27 at peak). Infants on a lap free. Whole caboose for up to 10: $500 ($600 at peak).",
   "price_low": 23,
   "price_high": 48,
@@ -1979,10 +1979,10 @@
  },
  "ca-santacruz": {
   "status": "update",
-  "tickets": "On sale: on December 14, 2026 seats were left on December 15 to 23 in canopy or coach cars, but several 5:00 pm trains (December 15, 16, 17, 19 and 23) and the 6:30 pm trains on December 22 and 23 were full; an 8:00 pm train runs December 19, 20 and 23",
+  "tickets": "On sale December 16 to 23; on December 15 the Standard Class calendar was down to one or two trains a night (6:30 pm December 16 and 17, 5:00 pm December 18, 8:00 pm December 19 and 23), with the 6:30 pm trains on December 20 and 21 down to 2 and 1 spots (checked December 15, 2026)",
   "note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
   "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "tiers": [
    [
     "Standard Class canopy car, Adult (13+)",
@@ -2179,10 +2179,10 @@
   "price": "Adults 16 and up $84.99; children 2 to 15 $69.99; taxes and booking fees are added at checkout",
   "price_low": 69.99,
   "price_high": 84.99,
-  "tickets": "On sale: every remaining day, December 14 to January 3, had seats on the booking calendar (checked December 14, 2026)",
+  "tickets": "On sale: every remaining day, December 16 to January 3, had seats on both evening trains on the booking calendar (checked December 15, 2026)",
   "note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
   "source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "tiers": [
    [
     "Adults (16+)",
@@ -2262,10 +2262,10 @@
  },
  "pa-elizabethtown-santa-express": {
   "status": "update",
-  "tickets": "Next open day is Wednesday, December 16 (4:00 pm Santa Express). Tuesday, December 15 was down to its last 4 spots at 4:00 pm, so it is shown as full here; the booking page has the last word. Seats also at 4:00 pm December 17 and on every December 21 to 23 train from 9:00 am; December 18 and 19 are on a waitlist. The 5:00 pm Christmas Light Train ($35) is sold out December 15 to 26 and has seats December 28, 29 and 30 and January 2 (checked December 14, 2026)",
+  "tickets": "Seats at 4:00 pm on Wednesday, December 16 and Thursday, December 17, and on every December 21 to 23 train from 9:00 am; December 18 and 19 are on a waitlist. On December 14 the 5:00 pm Christmas Light Train ($35) was sold out December 15 to 26 and had seats December 28, 29 and 30 and January 2 (checked December 15, 2026)",
   "note": "Read from the Santa Express (FareHarbor item 613692) and 5:00 Christmas Light Train (item 681778) listings on December 13, 2026.",
   "source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "tiers": [
    [
     "Adult (12+)",
@@ -2382,10 +2382,10 @@
  },
  "az-cottonwood-holiday-hoedown": {
   "status": "update",
-  "tickets": "On sale: 13 nights left, December 12 to 30, 2026, on Blazin' M Ranch's FareHarbor booking calendar",
+  "tickets": "On sale: 12 nights left, December 17 to 23 and 26 to 30, all with seats on Blazin' M Ranch's FareHarbor booking calendar (checked December 15, 2026)",
   "note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
   "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-  "checked": "2026-12-11",
+  "checked": "2026-12-15",
   "tiers": [
    [
     "General Admission (13 to 64)",
@@ -3055,7 +3055,7 @@
  "mo-monett": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "price": "Coach $25 adults, $19.60 children 3 to 12; Premium and Silver Feather downstairs $35 and $24.50; Silver Feather dome $45 and $31.50; toddlers under 3 on a lap $2",
   "price_low": 19.6,
   "price_high": 45,
@@ -3108,7 +3108,7 @@
   ],
   "note": "Ticket prices read from the FareHarbor listing on December 14, 2026.",
   "sold_dates": [],
-  "tickets": "On sale for the last day of the season, Sunday, December 20: on December 14 the noon train had seats, the 2:00 pm 70 spots left and the 4:00 pm 30 (checked December 14, 2026)",
+  "tickets": "On sale for the last day of the season, Sunday, December 20: the noon train had seats, the 2:00 pm 66 spots left and the 4:00 pm 27 (checked December 15, 2026)",
   "few_left": null
  },
  "nh-lincoln-evening": {
