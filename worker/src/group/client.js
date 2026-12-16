@@ -108,7 +108,7 @@ function addG(s) {
 }
 function wrapShare() {
   var n = w.navigator;
-  if (n.share && !n.share.__rgi) { var s0 = n.share.bind(n), s1 = function (o) { try { if (o) { o = Object.assign({}, o); if (o.url) o.url = addG(o.url); if (o.text) o.text = addG(o.text); } } catch (e) {} ga("invite_share_start", { method: "native" }); return s0(o).then(function (v) { ga("invite_share_done", { method: "native" }); return v; }, function (e) { ga("invite_share_cancel", { method: "native", reason: e && e.name === "AbortError" ? "closed" : "error" }); throw e; }); }; s1.__rgi = 1; try { n.share = s1; } catch (e) {} }
+  if (n.share && !n.share.__rgi) { var s0 = n.share.bind(n), s1 = function (o) { try { if (o) { o = Object.assign({}, o); if (o.url) o.url = addG(o.url); if (o.text) o.text = addG(o.text); } } catch (e) {} ga("invite_share_start", { method: "native" }); return s0(o).then(function (v) { ga("invite_share_done", { method: "native" }); unlock("native"); return v; }, function (e) { ga("invite_share_cancel", { method: "native", reason: e && e.name === "AbortError" ? "closed" : "error" }); throw e; }); }; s1.__rgi = 1; try { n.share = s1; } catch (e) {} }
   if (n.clipboard && n.clipboard.writeText && !n.clipboard.writeText.__rgi) { var c0 = n.clipboard.writeText.bind(n.clipboard), c1 = function (t) { return c0(addG(t)); }; c1.__rgi = 1; try { n.clipboard.writeText = c1; } catch (e) {} }
   if (!w.open.__rgi) { var o0 = w.open, o1 = function (u) { var a = [].slice.call(arguments); if (typeof u === "string") a[0] = addG(u); return o0.apply(w, a); }; o1.__rgi = 1; w.open = o1; }
   d.addEventListener("click", function (e) {
@@ -197,6 +197,27 @@ var CSS = ".rgi{position:fixed;inset:0;z-index:2147483200;display:flex;align-ite
  + "@media (prefers-reduced-motion:reduce){.rgh-s.on .rgh-toast{animation:none}.rgh-train{transition:none}}"
  + ".rgh{overscroll-behavior:contain;touch-action:manipulation}.rgh__bg{touch-action:none}.rgh button{touch-action:manipulation}.rgh-art{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}"
  + ".rgh-sl.rgh-nudge .rgh-s{animation:rgh-nudge .8s cubic-bezier(.3,0,.3,1)}@keyframes rgh-nudge{0%,100%{transform:none}45%{transform:translateX(-34px)}}"
+ + ".rgr-note{margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:linear-gradient(180deg,#fff3c9,#fde6a2);border:1.5px solid #e3b95a;color:#3d2a00;font:600 13.5px/1.35 Nunito,system-ui,sans-serif;text-align:left}.rgr-note b{font-weight:900;color:#7a0c1e}"
+ + ".rgw{position:fixed;inset:0;z-index:2147483500;display:flex;align-items:center;justify-content:center;font-family:Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:contain}"
+ + ".rgw__bg{position:absolute;inset:0;background:rgba(11,21,48,.72);animation:rgi-fade .2s ease;touch-action:none}"
+ + ".rgw__c{position:relative;box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:#14224d;color:#fff;border-radius:24px;border:2px solid #f2c14e;padding:26px 20px 18px;text-align:center;animation:rgi-up .35s cubic-bezier(.2,.9,.25,1.1)}"
+ + "@media (max-width:759px){.rgw{align-items:flex-end}.rgw__c{width:100%;max-height:92dvh;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:24px 18px calc(16px + env(safe-area-inset-bottom))}}"
+ + ".rgw .rgh__x{color:#cdd6ea}.rgw button:focus-visible,.rgw a:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}"
+ + ".rgw__h{margin:0 40px 6px;font:800 28px/1.1 Fraunces,Georgia,serif;color:#ffe08a;letter-spacing:-.01em}"
+ + ".rgw__p{margin:0 auto 16px;max-width:34ch;font:600 15.5px/1.4 Nunito,system-ui,sans-serif;color:#dfe6f7}"
+ /* the golden ticket: Rally's engine on the stub, the code on the ticket, a punched edge between them */
+ + ".rgw-tk{position:relative;display:flex;align-items:stretch;margin:0 0 16px;border-radius:14px;background:linear-gradient(135deg,#ffe9a3,#f2c14e 55%,#e0a92e);color:#3d2a00;text-align:left;transform:rotate(-1.2deg);animation:rgw-pop .55s cubic-bezier(.2,1.5,.4,1) .15s both}"
+ + "@keyframes rgw-pop{from{transform:rotate(-6deg) scale(.7);opacity:0}}"
+ + ".rgw-tk:before,.rgw-tk:after{content:'';position:absolute;left:76px;width:16px;height:16px;border-radius:50%;background:#14224d}.rgw-tk:before{top:-8px}.rgw-tk:after{bottom:-8px}"
+ + ".rgw-tk__a{flex:none;display:flex;align-items:center;justify-content:center;width:84px;border-right:2px dashed rgba(61,42,0,.45)}"
+ + ".rgw-tk__a .rgh-train{position:static;width:58px;height:54.5px;margin:0;transition:none}"
+ + ".rgw-tk__b{flex:1;min-width:0;padding:12px 12px 12px 16px}.rgw-tk__b span{display:block;font:800 12.5px/1.2 Nunito,system-ui,sans-serif;color:#7a5a00}"
+ + ".rgw-code{display:block;margin:3px 0 4px;font:900 clamp(15px,5.3vw,25px)/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;white-space:nowrap;color:#7a0c1e;cursor:pointer;-webkit-user-select:all;user-select:all;}"
+ + ".rgw-tk__b small{display:block;font:700 12.5px/1.25 Nunito,system-ui,sans-serif;color:#5c4300}"
+ + ".rgw .rgi__b{text-decoration:none;box-sizing:border-box}.rgw-go{display:flex;min-height:56px;font-size:17px}.rgw-cp{margin-top:8px;min-height:48px;background:transparent!important;color:#ffe08a!important;border:2px solid rgba(242,193,78,.7)!important}"
+ + ".rgw__n{margin:12px 0 0;font:600 12.5px/1.4 Nunito,system-ui,sans-serif;color:#aebbe0}"
+ + "@media (max-height:600px){.rgw__h{font-size:23px}.rgw__p{font-size:14.5px;margin-bottom:10px}.rgw-tk{margin-bottom:10px}.rgw-go{min-height:50px}.rgw-cp{min-height:44px}}"
+ + "@media (prefers-reduced-motion:reduce){.rgw-tk{animation:none}}"
  + ".rgh__c{box-sizing:border-box}.rgh .rgi__sr{bottom:0;left:0;margin:0}"
  + "@media (max-width:340px){.rgh-art>*{zoom:.84}.rgh-art>.rgh-phone{zoom:.76}}"
  + "@media (max-width:759px){.rgh-sl{margin:0 -18px}.rgh-s{padding:0 18px}}"
@@ -563,7 +584,7 @@ function sheetHelp() {
   b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); help("sheet"); });
   p.parentNode.insertBefore(b, p.nextSibling);
 }
-function watchSheet() { sheetHelp(); try { new MutationObserver(sheetHelp).observe(d.body, { childList: true, subtree: true }); } catch (e) {} }
+function watchSheet() { var both = function () { sheetHelp(); sheetReward(); }; both(); try { new MutationObserver(both).observe(d.body, { childList: true, subtree: true }); } catch (e) {} }
 w.rttInviteHelp = help;
 if (w.__rghWant) { w.__rghWant = 0; setTimeout(function () { help("bar"); }, 0); }
 
@@ -614,6 +635,83 @@ function alerts() {
 }
 
 /* ---------- the bar and the share sheet (built by the footer script): who sees them, opens them, and which channel they pick ---------- */
+/* ---------- the reward for sharing (Dec 16 2026, Matt: "add a reward if they share ... after they share give them promo
+   code RALLYFREE4LIFE and have link: /ad-free ... make it epic") ----------
+   Premium is the Lifetime Christmas Event Pass (every ad gone, for life). Sharing by any channel unlocks the code; it is
+   kept on this device (rgr-won), and the gold pill on the bar then reads "Your Premium code" and opens this again. */
+var CODE = "RALLYFREE4LIFE", PASS = "/ad-free", rwPend = null;
+function won() { return get("rgr-won", null); }
+function pillWon() { var g = $(".rgr-tab"); if (g) { g.classList.add("is-won"); g.setAttribute("aria-label", "Your Premium code"); var s = $("span", g); if (s) s.textContent = "Your Premium code"; } }
+function unlock(method) {
+  if (won()) return;
+  put("rgr-won", { t: Date.now(), m: method }); pillWon();
+  ga("invite_reward_unlock", { method: method });
+  setTimeout(function () { reward("unlock"); }, 350);
+}
+/* a channel button takes them to another app: give the reward when they come back (or after a moment where the page never left) */
+function pend(method) {
+  if (won() || rwPend) return;
+  var done = false, fire = function () { if (done) return; done = true; rwPend = null; d.removeEventListener("visibilitychange", vis); unlock(method); };
+  var vis = function () { if (!d.hidden) setTimeout(fire, 500); };
+  rwPend = method;
+  if (/copy/.test(method)) { setTimeout(fire, 900); return; }
+  d.addEventListener("visibilitychange", vis);
+  setTimeout(function () { if (!d.hidden) fire(); }, 4500);
+}
+function reward(from) {
+  addCss();
+  if (!won()) {   /* the pill before sharing: straight to the share sheet, which says what they get */
+    ga("invite_reward_click", { inv_from: from });
+    if (!openSheet()) { var u = location.origin + PATH; (w.navigator.share ? w.navigator.share({ title: pageTitle(), url: u }) : w.navigator.clipboard.writeText(u).then(function () { unlock("copy"); })).catch(function () {}); }
+    return;
+  }
+  if ($(".rgw")) return;
+  var back = d.activeElement, first = from === "unlock";
+  var box = d.createElement("div"); box.className = "rgw";
+  box.innerHTML = '<div class="rgw__bg"></div><div class="rgw__c" role="dialog" aria-modal="true" aria-labelledby="rgw-h" tabindex="-1">'
+    + '<div class="rgi__fx" aria-hidden="true"></div><button type="button" class="rgh__x" aria-label="Close">\u00d7</button>'
+    + '<h2 class="rgw__h" id="rgw-h">' + (first ? "You unlocked Premium" : "Your Premium code") + "</h2>"
+    + '<p class="rgw__p">' + (first ? "Thank you for sharing. " : "") + "This code makes the Lifetime Christmas Event Pass free: every ad gone, on every page, for life.</p>"
+    + '<div class="rgw-tk"><div class="rgw-tk__a" aria-hidden="true">' + TRAIN + '</div><div class="rgw-tk__b"><span>Your code</span><b class="rgw-code">' + CODE + '</b><small>Worth $19.99. Yours free.</small></div></div>'
+    + '<a class="rgi__b wide rgw-go" href="' + PASS + '" target="_blank" rel="noopener">Copy code and go ad free</a>'
+    + '<button type="button" class="rgi__b line wide rgw-cp">Copy code</button>'
+    + '<p class="rgw__n">Paste the code at checkout. It is saved here: tap Your Premium code on the bar any time.</p>'
+    + '<p class="rgi__sr" aria-live="polite" id="rgw-live"></p></div>';
+  d.body.appendChild(box); html.classList.add("rgh-open");
+  ga("invite_reward_view", { inv_from: from });
+  var c = $(".rgw__c", box), shut = function () { box.remove(); html.classList.remove("rgh-open"); try { back && back.focus && d.contains(back) && back.focus(); } catch (e) {} };
+  var copy = function (say) { try { w.navigator.clipboard.writeText(CODE).then(function () { var b = $(".rgw-cp", box); if (b) b.textContent = "Copied"; var lv = $("#rgw-live", box); if (lv && say) lv.textContent = "Code copied"; }, function () {}); } catch (e) {} };
+  $(".rgw__bg", box).onclick = shut; $(".rgh__x", box).onclick = shut;
+  $(".rgw-cp", box).onclick = function () { ga("invite_reward_copy", {}); copy(1); };
+  $(".rgw-code", box).onclick = function () { ga("invite_reward_copy", { target: "code" }); copy(1); };
+  $(".rgw-go", box).addEventListener("click", function () { ga("invite_reward_go", {}); copy(0); });
+  ["click", "pointerdown", "mousedown", "touchstart", "touchend"].forEach(function (ev) { box.addEventListener(ev, function (e) { e.stopPropagation(); }, false); });
+  box.addEventListener("keydown", function (e) {
+    e.stopPropagation();
+    if (e.key === "Escape") { e.preventDefault(); shut(); return; }
+    if (e.key !== "Tab") return;
+    var f = [].filter.call(box.querySelectorAll("button,a[href]"), function (x) { return x.offsetParent !== null; }); if (!f.length) return;
+    if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  if (first) confettiIn(box);
+  setTimeout(function () { if (phone()) c.focus({ preventScroll: true }); else $(".rgw-go", box).focus(); }, 60);
+}
+function confettiIn(box) {
+  var fx = $(".rgi__fx", box); if (!fx || reduced()) return;
+  var cs = ["#c8102e", "#f2c14e", "#2fbf71", "#0b1530", "#fff"], h = "";
+  for (var i = 0; i < 36; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;background:" + cs[i % cs.length] + ";animation-delay:" + (Math.random() * .5).toFixed(2) + "s;animation-duration:" + (1.5 + Math.random()).toFixed(2) + 's"></i>';
+  fx.innerHTML = h; setTimeout(function () { fx.innerHTML = ""; }, 3000);
+}
+/* the share sheet says what sharing gets them, right under its heading */
+function sheetReward() {
+  var p = $(".ris .ris__p") || $(".ris .ris__h"); if (!p || $(".ris .rgr-note")) return;
+  addCss();
+  var n = d.createElement("p"); n.className = "rgr-note";
+  n.innerHTML = won() ? "<b>Premium unlocked.</b> Your code is on the bar." : "<b>Share and get Premium free.</b> Every ad gone, for life. Your code appears as soon as you share.";
+  p.parentNode.insertBefore(n, p.nextSibling);
+}
+w.rttInviteReward = reward;
+if (w.__rgrWant) { w.__rgrWant = 0; setTimeout(function () { reward("bar"); }, 0); }
 function track() {
   var seen = false, tries = 0, iv = setInterval(function () {
     var r = $(".rib"); tries++;
@@ -622,7 +720,7 @@ function track() {
   }, 1000);
   d.addEventListener("click", function (e) {
     var t = e.target && e.target.closest ? e.target : null; if (!t) return;
-    if (t.closest(".rgh-tab,.rgh-q,.rgh,.rgi")) return;
+    if (t.closest(".rgh-tab,.rgr-tab,.rgh-q,.rgh,.rgw,.rgi")) return;
     var b;
     if (t.closest(".rib")) {
       if (t.closest(".rib__x")) ga("invite_bar_close", {});
@@ -634,7 +732,9 @@ function track() {
       if (b.className.indexOf("ris__x") >= 0) { ga("invite_sheet_close", {}); return; }
       var lab = (b.textContent || "").replace(/\s+/g, " ").trim().toLowerCase().slice(0, 24); if (!lab) return;
       var nm = $(".ris input");
-      ga("invite_share_click", { method: lab.replace(/[^a-z0-9]+/g, "_"), with_name: nm && nm.value.trim() ? 1 : 0, big: b.className.indexOf("ris__big") >= 0 ? 1 : 0 });
+      var mth = lab.replace(/[^a-z0-9]+/g, "_");
+      if (!/^(share|more)$/.test(mth) || !w.navigator.share) pend(mth);
+      ga("invite_share_click", { method: mth, with_name: nm && nm.value.trim() ? 1 : 0, big: b.className.indexOf("ris__big") >= 0 ? 1 : 0 });
     }
   }, true);
 }

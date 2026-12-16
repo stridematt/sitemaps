@@ -50,7 +50,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(groupAsset("/rtt/group.old.js", "GET").headers.get("cache-control"), "public, max-age=600", "an older name gets today's script briefly");
   new Function(GROUP_JS);
   assert.ok(!/[–—]|magical/i.test(GROUP_JS), "voice: no dashes, never magical");
-  assert.ok(GROUP_JS.length < 95000, "small: " + GROUP_JS.length);
+  assert.ok(GROUP_JS.length < 115000, "small: " + GROUP_JS.length);
   console.log("ok pages and script", GROUP_JS.length);
 }
 
@@ -339,8 +339,8 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
     const W = dom.window, D = W.document, added = [];
     const ap = D.head.appendChild.bind(D.head); D.head.appendChild = (el) => { if (el.tagName === "SCRIPT" && el.src) { added.push(el.src); return el; } return ap(el); };
     W.eval(loader);
-    const b = D.querySelector(".rib__in > .rgh-col > .rgh-tab");
-    assert.ok(D.querySelector(".rib__in > .rgh-col > .rib__tx + .rgh-tab"), kind + ": inside the bar, under its words");
+    const b = D.querySelector(".rib__in > .rgh-col > .rgh-pills > .rgh-tab");
+    assert.ok(D.querySelector(".rib__in > .rgh-col > .rib__tx + .rgh-pills > .rgh-tab"), kind + ": inside the bar, under its words");
     assert.equal(D.querySelector(".rib__in").children[1].className, "rgh-col", "in the words' place, between the picture and the button");
     assert.ok(b && b.tagName === "BUTTON" && /How it works/.test(b.textContent) && b.getAttribute("aria-label") === "How inviting works", kind + " tab");
     assert.ok(D.getElementById("rgh-tab-css"), "its style");
@@ -418,6 +418,46 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.ok(P.invite_share_start && P.invite_share_done && P.invite_share_done.method === "native", "the phone's share sheet reports that it was used");
   W.document.querySelector(".rgi").dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   console.log("ok depth");
+}
+
+// the reward for sharing: a gold pill on the bar, a note in the share sheet, and after a share the code and the link
+{
+  const loader = groupLoader("event").replace(/^<script[^>]*>|<\/script>$/g, "");
+  const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Lights</h1><div class="rib"><div class="rib__in"><button class="rib__tx"><span class="rib__t">Invite</span></button><button class="rib__go"><span>Invite</span></button></div></div><div class="ris"><div><p class="ris__h">Invite a friend</p><p class="ris__p">x</p></div><button class="ris__n"><span>Copy link</span></button></div></body></html>`,
+    { url: SITE + EV, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window, D = W.document, ev = [];
+  const ap = D.head.appendChild.bind(D.head); D.head.appendChild = (el) => (el.tagName === "SCRIPT" && el.src ? el : ap(el));
+  W.fetch = async () => ({ json: async () => ({ ok: 1, joins: [], now: "x" }) });
+  W.gtag = (...a) => ev.push(a[1]);
+  let copied = null; Object.defineProperty(W.navigator, "clipboard", { value: { writeText: async (s) => { copied = s; } }, configurable: true });
+  W.eval(loader);
+  const pill = D.querySelector(".rib .rgh-pills > .rgh-tab + .rgr-tab");
+  assert.ok(pill && pill.textContent === "Share, get Premium free" && pill.getAttribute("aria-label") === "Share this page and get Premium free", "the gold pill sits next to How it works");
+  W.eval(GROUP_JS);
+  assert.match(D.querySelector(".ris .rgr-note").textContent, /^Share and get Premium free\./, "the share sheet says what they get");
+  let sheet = 0; D.querySelector(".rib__go").addEventListener("click", () => sheet++);
+  pill.click();
+  assert.equal(sheet, 1, "before sharing, the pill opens the share sheet");
+  assert.equal(D.querySelector(".rgw"), null, "no code before a share");
+  assert.ok(!D.documentElement.innerHTML.includes("RALLYFREE4LIFE"), "the code is not on the page before a share");
+  D.querySelector(".ris__n span").dispatchEvent(new W.MouseEvent("click", { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 1400));
+  const c = D.querySelector(".rgw__c");
+  assert.ok(c && c.getAttribute("role") === "dialog", "the reward opens after the share");
+  assert.equal(c.querySelector(".rgw__h").textContent, "You unlocked Premium");
+  assert.equal(c.querySelector(".rgw-code").textContent, "RALLYFREE4LIFE");
+  assert.equal(c.querySelector(".rgw-go").getAttribute("href"), "/ad-free");
+  assert.ok(!/[–—!]/.test(c.textContent) && !/magical/i.test(c.textContent), "voice");
+  c.querySelector(".rgw-cp").click(); await new Promise((r) => setTimeout(r, 5));
+  assert.equal(copied, "RALLYFREE4LIFE");
+  assert.equal(pill.textContent, "Your Premium code");
+  assert.ok(JSON.parse(W.localStorage.getItem("rgr-won")).m === "copy_link");
+  c.dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.equal(D.querySelector(".rgw"), null);
+  pill.click();
+  assert.equal(D.querySelector(".rgw__h").textContent, "Your Premium code", "afterwards the pill shows the code again");
+  for (const n of ["invite_reward_click", "invite_reward_unlock", "invite_reward_view", "invite_reward_copy"]) assert.ok(ev.includes(n), n);
+  console.log("ok reward");
 }
 console.log("group tests passed");
 process.exit(0);   // the bar watcher keeps a timer in each test window
