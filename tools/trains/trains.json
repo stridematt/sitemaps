@@ -2235,7 +2235,7 @@
    "price_low": 69.99,
    "price_high": 84.99,
    "free": false,
-   "tickets": "On sale: every remaining day, December 14 to January 3, had seats on the booking calendar (checked December 14, 2026)",
+   "tickets": "On sale: every remaining day, December 16 to January 3, had seats on both evening trains on the booking calendar (checked December 15, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -2396,7 +2396,7 @@
    "sold_dates": [],
    "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "status_checked": "2026-12-14",
+   "status_checked": "2026-12-15",
    "cp_addr": "235 North Grand Canyon Boulevard, Williams, AZ 86046",
    "cp_rec": {
     "text": "Grand Canyon Railway has run The Polar Express from Williams for 25 years. The train rolls through the dark wilderness to the North Pole, where Santa and his reindeer wait for every child. Sip hot chocolate, share cookies and watch their faces light up."
@@ -5833,7 +5833,7 @@
    "price_low": 38.11,
    "price_high": 74.15,
    "free": false,
-   "tickets": "On sale: on December 14, 2026 seats were left on December 15 to 23 in canopy or coach cars, but several 5:00 pm trains (December 15, 16, 17, 19 and 23) and the 6:30 pm trains on December 22 and 23 were full; an 8:00 pm train runs December 19, 20 and 23",
+   "tickets": "On sale December 16 to 23; on December 15 the Standard Class calendar was down to one or two trains a night (6:30 pm December 16 and 17, 5:00 pm December 18, 8:00 pm December 19 and 23), with the 6:30 pm trains on December 20 and 21 down to 2 and 1 spots (checked December 15, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 ride free",
@@ -5979,7 +5979,7 @@
    "departures": 32,
    "status_note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "status_checked": "2026-12-14",
+   "status_checked": "2026-12-15",
    "cp_addr": "400 Beach St, Santa Cruz, CA 95060",
    "cp_rec": {
     "text": "Book the whole family together in the Standard Class canopy cars. They glow with holiday decorations as the train rolls through the streets of Santa Cruz."
@@ -34769,7 +34769,7 @@
    "price_low": 19.6,
    "price_high": 45,
    "free": false,
-   "tickets": "On sale for the last day of the season, Sunday, December 20: on December 14 the noon train had seats, the 2:00 pm 70 spots left and the 4:00 pm 30 (checked December 14, 2026)",
+   "tickets": "On sale for the last day of the season, Sunday, December 20: the noon train had seats, the 2:00 pm 66 spots left and the 4:00 pm 27 (checked December 15, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -34857,7 +34857,7 @@
    "sold_dates": [],
    "status_note": "Ticket prices read from the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
-   "status_checked": "2026-12-14",
+   "status_checked": "2026-12-15",
    "cp_addr": "Monett Soccer Fields, Monett, MO",
    "cp_rec": {
     "text": "Book Silver Feather Dome seats for the best view of the Ozarks. Hot cocoa and cookies come with the one-hour round trip from Monett to Exeter."
@@ -39981,7 +39981,7 @@
    "price_low": 36.95,
    "price_high": 40.95,
    "free": false,
-   "tickets": "On sale: Fri Dec 18 (6:30 pm Santa Starlight Express from Richland), Sat Dec 19 (10:45, 1:30, 4:10 and 6:30 from Tuckahoe), Sun Dec 20 (10:45, 1:30 and 4:10 from Richland) and Wed Dec 23 (4:00 and 6:30 from Tuckahoe), all with seats on the booking calendar (checked December 14, 2026)",
+   "tickets": "On sale: Fri Dec 18 (6:30 pm Santa Starlight Express from Richland), Sat Dec 19 (10:45, 1:30, 4:10 and 6:30 from Tuckahoe), Sun Dec 20 (10:45, 1:30 and 4:10 from Richland) and Wed Dec 23 (4:00 and 6:30 from Tuckahoe), all with seats on the booking calendar (checked December 15, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -40071,7 +40071,7 @@
    "sold_dates": [],
    "status_note": "Read from all three FareHarbor listings: Starlight Richland (564841), Tuckahoe (171112) and Richland (171108).",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-   "status_checked": "2026-12-14",
+   "status_checked": "2026-12-15",
    "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)",
    "cp_rec": {
     "text": "Each day boards from its own station, Tuckahoe or Richland, so check yours before you go. Santa rides along on the 85-minute round trip, and the Starlight Express runs after dark."
@@ -50904,7 +50904,7 @@
    "price_low": 23,
    "price_high": 48,
    "free": false,
-   "tickets": "On sale December 18 to 23; on December 13 every remaining train still had seats (checked December 13, 2026)",
+   "tickets": "On sale December 18 to 23; every remaining train still had seats (checked December 15, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 2 and under free on a lap",
@@ -51028,7 +51028,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
-   "status_checked": "2026-12-13",
+   "status_checked": "2026-12-15",
    "cp_addr": "306 American Ave, Garibaldi, OR 97118",
    "cp_rec": {
     "text": "Hot cocoa and locally baked cookies come right to your seat on this steam train along the Oregon coast. Kids write letters to Santa before he visits, and a live musician leads Christmas carols."
@@ -61669,7 +61669,7 @@
    "price_low": 17,
    "price_high": 26,
    "free": false,
-   "tickets": "Limited this weekend: on Saturday, December 26 and Sunday, December 27 only the 6:30 pm train had a seat (1 spot each), with 5:00 and 8:00 pm on a waitlist; December 28 was down to its last few spots at 5:00 and 6:30 pm. Every train December 29 to January 10 had seats (checked December 14, 2026)",
+   "tickets": "Limited this weekend: on Saturday, December 26 and Sunday, December 27 only the 6:30 pm train had a seat (1 spot each), with 5:00 and 8:00 pm on a waitlist; December 28 was down to 2 spots at 5:00 pm and 1 at 6:30, and December 29 to 5 at 5:00 pm. Every train December 30 and 31 and into January had seats (checked December 15, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages",
@@ -61788,7 +61788,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-   "status_checked": "2026-12-14",
+   "status_checked": "2026-12-15",
    "cp_rec": {
     "text": "Enjoy a 60-minute, 6-mile ride past seasonal light displays, with holiday music and storytelling inside vintage heated coaches. Ask the conductors about the historic bridges along the way."
    },
@@ -70968,7 +70968,7 @@
    "price": "$25 for everyone 3 and up; 2 and under free on a parent's lap",
    "price_low": 25,
    "price_high": 25,
-   "tickets": "Next open day is Wednesday, December 16 (4:00 pm Santa Express). Tuesday, December 15 was down to its last 4 spots at 4:00 pm, so it is shown as full here; the booking page has the last word. Seats also at 4:00 pm December 17 and on every December 21 to 23 train from 9:00 am; December 18 and 19 are on a waitlist. The 5:00 pm Christmas Light Train ($35) is sold out December 15 to 26 and has seats December 28, 29 and 30 and January 2 (checked December 14, 2026)",
+   "tickets": "Seats at 4:00 pm on Wednesday, December 16 and Thursday, December 17, and on every December 21 to 23 train from 9:00 am; December 18 and 19 are on a waitlist. On December 14 the 5:00 pm Christmas Light Train ($35) was sold out December 15 to 26 and had seats December 28, 29 and 30 and January 2 (checked December 15, 2026)",
    "best_ages": "All ages; 2 and under ride free on a lap",
    "book": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
    "santa": true,
@@ -71170,7 +71170,7 @@
    "departures": 80,
    "status_note": "Read from the Santa Express (FareHarbor item 613692) and 5:00 Christmas Light Train (item 681778) listings on December 13, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-   "status_checked": "2026-12-14",
+   "status_checked": "2026-12-15",
    "cp_addr": "Brittany’s Hope, 1160 N Market Street, Elizabethtown, PA 17022",
    "cp_rec": {
     "text": "Ride behind a replica 1868 steam locomotive across a 400-foot wooden trestle through Stone Gables Estate. Sing along to Christmas tunes, and St. Nick hands each child a gift, so have the camera ready."
@@ -72351,7 +72351,7 @@
    "price": "General admission $99 (13 to 64); seniors, military, veterans, teachers and first responders $89; kids 2 to 12 $49; VIP $125; VIP Family 4-Pack $420; under 2 free on a lap. Prices include all taxes and fees.",
    "price_low": 49,
    "price_high": 420,
-   "tickets": "On sale: 13 nights left, December 12 to 30, 2026, on Blazin' M Ranch's FareHarbor booking calendar",
+   "tickets": "On sale: 12 nights left, December 17 to 23 and 26 to 30, all with seats on Blazin' M Ranch's FareHarbor booking calendar (checked December 15, 2026)",
    "best_ages": "All ages; under 2 free on a lap, with no seat or plate of their own",
    "book": "https://fareharbor.com/embeds/book/blazinm/items/767828/",
    "santa": true,
@@ -72455,7 +72455,7 @@
    "departures": 13,
    "status_note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
    "status_source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-   "status_checked": "2026-12-11",
+   "status_checked": "2026-12-15",
    "cp_addr": "1875 Mabery Ranch Rd, Cottonwood, AZ 86326",
    "cp_rec": {
     "text": "Book the VIP Family 4-Pack for dinner, the live holiday musical comedy, the North Pole Christmas train and a visit with Santa for the whole family."
