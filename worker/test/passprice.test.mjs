@@ -1,4 +1,4 @@
-// The ad-free pass is $4.99 again (src/pass-price.js, Dec 11 2026). Run: node test/passprice.test.mjs
+// The ad-free pass is $19.99 again (src/pass-price.js, Dec 11 2026). Run: node test/passprice.test.mjs
 import assert from "node:assert/strict";
 import { passPrice, PASS_PRICE } from "../src/pass-price.js";
 import * as M from "../src/index.js";
@@ -10,24 +10,31 @@ const LIVE = `<style>.x h3:after{content:"Step 1 of 2. Create the login that kee
 ['What is it?','It is a pass for this website. For one payment of $1 it removes every ad'],
 h:'Hide every ad for $1',
 <b>Go ad-free for $1</b> <a href="/ad-free">Go ad-free · $1</a> CTA('hero','Go ad-free for life · $1')
+<b class="amt">$1</b> <b>Ad-free for life · $1</b>
 <h2>Now lose the ads for $1</h2> Remove the ads for $1 <span> CTA('story','Get my lifetime pass · $1')
 your $1 simply keeps the servers running. One $1 pass turns off. Ad-Free for $1 | Rally <p>One dollar, one time. Every ad gone</p>
 <h2>One dollar. <em>Five good things.</em></h2> ['Where does my dollar go?','It keeps the servers running.'],
 <b>An author-signed copy for $10</b> Members take $6.99 off. Paperback $16.99. .replace(/x/,'$1') <b>$1</b>`;
 const OUT = passPrice(LIVE);
 assert.ok(!/\$1(?![0-9]|[.,][0-9])/.test(OUT.replace(".replace(/x/,'$1')", "").replace("<b>$1</b>", "")), "no $1 price is left");
-assert.ok(OUT.includes("Next is one secure $4.99 payment") && OUT.includes("Pay $4.99, one time") && OUT.includes("one payment of $4.99. Nothing"));
-assert.ok(OUT.includes("Go ad-free for life · $4.99") && OUT.includes("Go ad-free · $4.99") && OUT.includes("One payment, one time."));
+assert.ok(OUT.includes("Next is one secure $19.99 payment") && OUT.includes("Pay $19.99, one time") && OUT.includes("one payment of $19.99. Nothing"));
+assert.ok(OUT.includes("Go ad-free for life · $19.99") && OUT.includes("Go ad-free · $19.99") && OUT.includes("One payment, one time."));
 assert.ok(OUT.includes("$10</b>") && OUT.includes("$6.99") && OUT.includes("$16.99"), "other prices untouched");
 assert.ok(OUT.includes(".replace(/x/,'$1')"), "code using $1 as a back-reference is untouched");
 assert.ok(OUT.includes("<b>$1</b>"), "a bare <b>$1</b> is changed only on the /ad-free page");
-assert.ok(passPrice(LIVE + '<div id="rtt-sell-bar"></div>').includes("<b>$4.99</b>"));
+assert.ok(passPrice(LIVE + '<div id="rtt-sell-bar"></div>').includes("<b>$19.99</b>"));
 assert.equal(passPrice(OUT), OUT, "running it twice changes nothing");
 assert.equal(passPrice(""), "");
-assert.ok(OUT.includes("<h2>One pass. <em>Five good things.</em></h2>") && OUT.includes("'Where does my $4.99 go?'") && !/dollar/i.test(OUT), "no dollar wording is left");
+assert.ok(OUT.includes("<h2>One pass. <em>Five good things.</em></h2>") && OUT.includes("'Where does my $19.99 go?'") && !/dollar/i.test(OUT), "no dollar wording is left");
 assert.equal(passPrice("<h2>One dollar. <em>Five good things.</em></h2>"), "<h2>One pass. <em>Five good things.</em></h2>", "also on a page with no $1 in it");
 for (const [a] of PASS_PRICE) assert.ok(LIVE.includes(a), a);
 // every page goes through it (mdTopBar), also one without the phone strip
-assert.ok(M.mdTopBar("<html><head></head><body>Go ad-free for $1</body></html>").includes("Go ad-free for $4.99"));
+assert.ok(M.mdTopBar("<html><head></head><body>Go ad-free for $1</body></html>").includes("Go ad-free for $19.99"));
 assert.equal(passPrice('<a class="rtt-af-link" href="/ad-free">Hide ads for $1 \u2192</a>'), '<a class="rtt-af-link" href="/ad-free">Hide ads for $1 \u2192</a>', "the ad-label pill keeps its words, so noAdTips still removes it");
 console.log("pass-price ok");
+
+// Dec 16 2026: the pass is $19.99; the price card and the sticky bar on /ad-free
+assert.equal(passPrice('<b class="amt">$1</b><span class="o">one time, never renews</span>'), '<b class="amt">$19.99</b><span class="o">one time, never renews</span>');
+assert.equal(passPrice("<div><b>Ad-free for life · $1</b><span>Lifetime Christmas Event Pass</span></div>"), "<div><b>Ad-free for life · $19.99</b><span>Lifetime Christmas Event Pass</span></div>");
+assert.ok(!/\$4\.99/.test(passPrice(LIVE)), "no $4.99 is written any more");
+console.log("passprice 19.99 ok");

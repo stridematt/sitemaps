@@ -1,4 +1,6 @@
-/* The ad-free pass costs $4.99 again (Dec 11 2026, Matt: "update ads free settings to 4.99 in squarespace and the sign up
+/* Dec 16 2026 (Matt: "I want to upgrade the price to $19.99 ... update everything to $19.99"): the pass is $19.99, in the
+   Squarespace pricing plan and in every phrase below. History:
+   The ad-free pass costs $4.99 again (Dec 11 2026, Matt: "update ads free settings to 4.99 in squarespace and the sign up
    flow"). The $1 Christmas sale ended at midnight Pacific on Dec 10, and the Squarespace pricing plan ("Lifetime Christmas
    Event Pass") now charges $4.99. The words that still said $1 are in Squarespace's code (the /ad-free page's own script,
    the sign-up box, the header and footer code: ad-label pills, the post-sign-up dialog, the house promo cards). Nothing
@@ -15,23 +17,26 @@
    Not here, change it in its own tool: the AdSense ad-blocking recovery message ("Make it magical for $1", AdSense,
    Privacy & messaging). */
 export const PASS_PRICE = [
-  ["Next is one secure $1 payment", "Next is one secure $4.99 payment"],
-  ["Pay $1, one time", "Pay $4.99, one time"],
-  ["one payment of $1", "one payment of $4.99"],
-  ["Hide every ad for $1", "Hide every ad for $4.99"],
-  ["Go ad-free for life · $1", "Go ad-free for life · $4.99"],
-  ["Go ad-free for $1", "Go ad-free for $4.99"],
-  ["Go ad-free · $1", "Go ad-free · $4.99"],
-  ["Now lose the ads for $1", "Now lose the ads for $4.99"],
-  ["Remove the ads for $1", "Remove the ads for $4.99"],
-  ["Get my lifetime pass · $1", "Get my lifetime pass · $4.99"],
-  ["your $1 simply keeps", "your $4.99 simply keeps"],
-  ["One $1 pass", "One $4.99 pass"],
-  ["Ad-Free for $1", "Ad-Free for $4.99"],
+  ["Next is one secure $1 payment", "Next is one secure $19.99 payment"],
+  ["Pay $1, one time", "Pay $19.99, one time"],
+  ["one payment of $1", "one payment of $19.99"],
+  ["Hide every ad for $1", "Hide every ad for $19.99"],
+  ["Go ad-free for life · $1", "Go ad-free for life · $19.99"],
+  ["Go ad-free for $1", "Go ad-free for $19.99"],
+  ["Go ad-free · $1", "Go ad-free · $19.99"],
+  ["Now lose the ads for $1", "Now lose the ads for $19.99"],
+  ["Remove the ads for $1", "Remove the ads for $19.99"],
+  ["Get my lifetime pass · $1", "Get my lifetime pass · $19.99"],
+  ["your $1 simply keeps", "your $19.99 simply keeps"],
+  ["One $1 pass", "One $19.99 pass"],
+  ["Ad-Free for $1", "Ad-Free for $19.99"],
   ["One dollar, one time.", "One payment, one time."],
   // Dec 12 2026 (Matt: "some of the copy on the page still says it is a dollar"): the two left on /ad-free
   ["One dollar. <em>Five good things.</em>", "One pass. <em>Five good things.</em>"],
-  ["Where does my dollar go?", "Where does my $4.99 go?"],
+  ["Where does my dollar go?", "Where does my $19.99 go?"],
+  // Dec 16 2026: two the list missed on /ad-free (Matt's screenshot: the price card still said $1)
+  ['<b class="amt">$1</b>', '<b class="amt">$19.99</b>'],
+  ["Ad-free for life · $1", "Ad-free for life · $19.99"],
 ];
 /* Dec 14 2026 (build CPU): the phrases are found in one pass. A guide still holds nearly all of them before its scripts
    move to files, and one replace per phrase copied the whole 3 MB page 15 times (about 80 ms a build). Each phrase
@@ -56,6 +61,6 @@ export function passPrice(html) {
     for (const [st, i] of hits) { if (st < last) continue; r += out.slice(last, st) + PH[i].b; last = st + PH[i].a.length; }
     out = r + out.slice(last);
   }
-  if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$4.99</b>");
+  if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$19.99</b>");
   return out;
 }
