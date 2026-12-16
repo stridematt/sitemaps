@@ -584,7 +584,7 @@ function sheetHelp() {
   b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); help("sheet"); });
   p.parentNode.insertBefore(b, p.nextSibling);
 }
-function watchSheet() { var both = function () { sheetHelp(); sheetReward(); }; both(); try { new MutationObserver(both).observe(d.body, { childList: true, subtree: true }); } catch (e) {} }
+function watchSheet() { var both = function () { sheetHelp(); sheetReward(); sheetSocial(); }; both(); try { new MutationObserver(both).observe(d.body, { childList: true, subtree: true }); } catch (e) {} }
 w.rttInviteHelp = help;
 if (w.__rghWant) { w.__rghWant = 0; setTimeout(function () { help("bar"); }, 0); }
 
@@ -709,6 +709,30 @@ function sheetReward() {
   var n = d.createElement("p"); n.className = "rgr-note";
   n.innerHTML = won() ? "<b>Premium unlocked.</b> Your code is on the bar." : "<b>Share and get Premium free.</b> That is the Lifetime Christmas Event Pass: every ad gone, for life. Your code appears as soon as you share.";
   p.parentNode.insertBefore(n, p.nextSibling);
+}
+/* ---------- social networks on the share sheet (Dec 16 2026, Matt: "put next door first and the other social media
+   networks on invite so we get social sharing") ----------
+   The footer script builds the sheet with the networks behind "More". Here Nextdoor is added and put first, and the
+   networks are brought onto the sheet itself: one row of the biggest, then the ways to send it to one person, then the rest. */
+var NET_ORDER = ["nextdoor", "facebook", "instagram", "tiktok", "share", "whatsapp", "sms", "email", "pinterest", "x", "threads", "reddit", "linkedin", "bluesky", "copy", "copymsg"];
+function sheetSocial() {
+  var g = $(".ris .ris__g:not(.ris__g--more)"); if (!g || g.getAttribute("data-rgn")) return;
+  var tpl = $(".ris__n[data-net]", g); if (!tpl) return;
+  g.setAttribute("data-rgn", "1");
+  var nd = d.createElement("button"); nd.type = "button"; nd.className = "ris__n"; nd.setAttribute("data-net", "nextdoor");
+  nd.innerHTML = '<span class="ris__i" style="background:#1f7a3d"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg></span><span>Nextdoor</span>';
+  nd.addEventListener("click", function (e) {
+    e.preventDefault();
+    var nm = cleanName(($(".ris input") || {}).value), ta = $(".ris textarea"), msg = ((ta && ta.value) || "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
+    var u = location.origin + PATH + "?utm_source=nextdoor&utm_medium=share&utm_campaign=invite_bar&utm_content=" + KIND + "#inv=" + encodeURIComponent(nm || "A neighbor");
+    try { if (w.gtag) w.gtag("event", "share", { method: "nextdoor", content_type: KIND, item_id: PATH, with_name: nm ? 1 : 0, placement: "invite_sheet" }); } catch (x) {}
+    w.open("https://nextdoor.com/sharekit/?source=rallytakesthetrain&body=" + encodeURIComponent((msg ? msg + " " : "") + u), "_blank", "noopener");
+  });
+  var by = {}; [].forEach.call(d.querySelectorAll(".ris .ris__g .ris__n[data-net]"), function (b) { by[b.getAttribute("data-net")] = b; });
+  by.nextdoor = nd;
+  var rest = [].filter.call(g.children, function (b) { return NET_ORDER.indexOf(b.getAttribute && b.getAttribute("data-net")) < 0; });   /* More, and anything new */
+  NET_ORDER.forEach(function (k) { if (by[k]) g.appendChild(by[k]); });
+  rest.forEach(function (b) { g.appendChild(b); });
 }
 w.rttInviteReward = reward;
 if (w.__rgrWant) { w.__rgrWant = 0; setTimeout(function () { reward("bar"); }, 0); }
