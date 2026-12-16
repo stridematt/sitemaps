@@ -1,0 +1,58 @@
+// The pass pop-up (src/passpop.js, Dec 16 2026). Run: node test/passpop.test.mjs
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_HREF, PASSPOP_PERKS } from "../src/passpop.js";
+const page = '<html><head><title>x</title></head><body><main style="height:4000px">hi</main></body></html>';
+
+// where it goes: never on a Christmas train page (Matt: "do not show on any christmas trains pages"), nor on buying pages
+for (const p of ["/christmas-train-rides", "/christmas-train-rides/pennsylvania", "/christmas-train-rides/pennsylvania/strasburg-rail-road", "/christmas-train-rides/pennsylvania/this-weekend", "/blog/christmas-train-ride-ohio", "/christmas-trains-europe", "/christmas-trains-europe/germany", "/santa-trains-uk", "/weihnachtszuege", "/adventzuege/wien", "/trains-de-noel", "/treni-di-natale", "/ad-free", "/cart", "/checkout", "/account", "/shop/x", "/privacy", "/christmas-events/organizer"])
+  assert.equal(passpopInject(page, p), page, p);
+for (const p of ["/", "/california-events/los-angeles/best-christmas-activities", "/christmas-events/l-a-zoo-lights-los-angeles-ca", "/christmas-events-for-kids", "/train-museums", "/christmas-live-around-the-world", "/our-story"]) {
+  const o = passpopInject(page, p);
+  assert.equal(o.split('id="rtt-passpop"').length, 2, p); assert.ok(o.indexOf('id="rtt-passpop-css"') < o.indexOf("</head>"));
+  assert.equal(passpopInject(o, p), o, "once");
+}
+
+// what it says: the real offer, not "unlimited access" (everything is free already); house voice
+const card = new JSDOM(PASSPOP_CARD).window.document;
+assert.equal(card.querySelector(".rpp-e").textContent, "Love this Christmas guide?");
+assert.equal(card.querySelector("h2").textContent, "Take every ad off, for life.");
+assert.deepEqual([...card.querySelectorAll("li")].map((l) => l.textContent), PASSPOP_PERKS); assert.equal(PASSPOP_PERKS.length, 4);
+assert.equal(card.querySelector(".rpp-pr").textContent, "$19.99 $9.99 one time, with code DEC16");
+assert.equal(card.querySelector("a.rpp-go").getAttribute("href"), "/ad-free?buy=site_popup"); assert.equal(PASSPOP_HREF, "/ad-free?buy=site_popup");
+assert.match(card.querySelector("a.rpp-go").textContent, /^Remove the ads · \$9\.99/);
+assert.ok(!/unlimited|[–—!]|magical/i.test(card.body.textContent));
+assert.equal(card.querySelector("[role=dialog]").getAttribute("aria-modal"), "true", "the gift pop-up waits for aria-modal");
+assert.ok(PASSPOP_CSS.includes("html.rtt-adfree .rpp,html.rtt-kids-mode .rpp{display:none!important}"));
+
+// how it behaves, in a browser-like page with a fast clock
+async function run({ path = "/our-story", before, scroll = true, wait = 1300 } = {}) {
+  const fast = PASSPOP_JS.replace(JSON.stringify(PASSPOP_CFG), JSON.stringify({ ...PASSPOP_CFG, afterSeconds: 0.2, quietSeconds: 0.2 })).replace("},1000);", "},100);");
+  assert.notEqual(fast, PASSPOP_JS);
+  const dom = new JSDOM(page.replace("</head>", PASSPOP_CSS + "</head>"), { url: "https://www.rallytakesthetrain.com" + path, runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window, d = w.document; w.__ev = []; w.gtag = (...a) => w.__ev.push(a);
+  Object.defineProperty(d.documentElement, "scrollHeight", { value: 4000, configurable: true }); w.innerHeight = 800; w.pageYOffset = scroll ? 2000 : 0;
+  if (before) before(w, d);
+  w.eval(fast.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, ""));
+  await new Promise((r) => setTimeout(r, wait));
+  return { w, d, card: d.querySelector(".rpp") };
+}
+{ // opens once engaged; Not now snoozes 3 days; a second visit that day does not show it
+  const { w, d, card } = await run();
+  assert.ok(card && card.classList.contains("on"), "opens");
+  assert.equal(w.__ev[0][1], "passpop_view");
+  card.querySelector(".rpp-no").click();
+  const until = +w.localStorage.getItem("rpp-until"); assert.ok(Math.abs(until - Date.now() - 3 * 864e5) < 60000, "3 days");
+  assert.ok(w.__ev.some((e) => e[1] === "passpop_close" && e[2].method === "not_now"));
+  w.close();
+}
+{ const { card, w } = await run({ scroll: false }); assert.equal(card, null, "not before they have read a third of the page"); w.close(); }
+{ const { card, w } = await run({ path: "/christmas-train-rides/ohio" }); assert.equal(card, null, "never on a train page, even if the script were there"); w.close(); }
+{ const { card, w } = await run({ before: (w, d) => d.documentElement.classList.add("rtt-adfree") }); assert.equal(card, null, "never for a pass holder"); w.close(); }
+{ const { card, w } = await run({ before: (w) => w.localStorage.setItem("rpp-until", String(Date.now() + 5000)) }); assert.equal(card, null, "snoozed"); w.close(); }
+{ const { card, w } = await run({ before: (w, d) => { const g = d.createElement("div"); g.setAttribute("aria-modal", "true"); g.getBoundingClientRect = () => ({ width: 300, height: 300 }); d.body.appendChild(g); } }); assert.equal(card, null, "waits while another dialog (the gift pop-up) is open"); w.close(); }
+{ // the button: 30 days, and the click is counted
+  const { w, card } = await run(); card.querySelector(".rpp-go").addEventListener("click", (e) => e.preventDefault()); card.querySelector(".rpp-go").click();
+  assert.ok(+w.localStorage.getItem("rpp-until") - Date.now() > 29 * 864e5); assert.ok(w.__ev.some((e) => e[1] === "passpop_click")); w.close();
+}
+console.log("passpop ok");

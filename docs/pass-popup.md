@@ -1,0 +1,42 @@
+# The pass pop-up (Dec 16 2026)
+
+Matt: "create a site wide pop up that says love this platform and want unlimited access and to remove all ads and have
+benefits and button that links." Then: "do not show on any christmas trains pages".
+
+## What a visitor sees
+
+- "Love this Christmas guide?" then **Take every ad off, for life.**
+- One line on what the pass does, then four benefits (the same four the pass page leads with).
+- The price from `PROMO` in `worker/src/pass-price.js` (today: $19.99 struck through, $9.99, code DEC16).
+- **Remove the ads · $9.99**, which opens `/ad-free?buy=site_popup`, and "Not now".
+- A bottom sheet on phones, a centered card on computers. English everywhere.
+
+It does not say "unlimited access": everything on the site is free and unlimited for everyone, so that would not be true.
+
+## Who never sees it
+
+- Anyone on a **Christmas train page**: `/christmas-train-rides` and everything under it (rides, states, metros, weekend
+  pages), `/blog/christmas-train-ride-*`, the Europe and UK train hubs, and the train pages in other languages. It uses the
+  gift pop-up's own rule (`GIFTPOP_TRAINS`), in the Worker and again in the script.
+- Pass holders and the museum kids view.
+- Cart, checkout, account, shop, `/ad-free`, the organizer page and the legal pages.
+
+## When
+
+- Once a visit at most, after 35 seconds on a page and a third of the way down it (`PASSPOP_CFG`).
+- Never while another dialog is open (the gift pop-up, an email gate, a cart), within 20 seconds of one closing, or while
+  the visitor is typing. The gift pop-up waits for this one in the same way, so they are never on screen together.
+- "Not now", the X, Escape or a tap outside: gone for 3 days, the second time for 14. A click on the button: 30 days.
+
+## Where things are
+
+| Part | Where |
+|---|---|
+| Code | `worker/src/passpop.js` (card, styles, script, `passpopInject`), wired in `siteDiet` in `index.js` |
+| Off switch | `PASSPOP_ON = false` |
+| Analytics | GA4 `passpop_view`, `passpop_click`, `passpop_close` (`method`); the button also sends `nav_remove_ads_click` with `where: "popup"` |
+| Browser storage | `rpp-shown` (this visit), `rpp-until`, `rpp-closes` (this browser) |
+| Tests | `worker/test/passpop.test.mjs` (in CI) |
+
+Checked on a live guide at 1366, 390 and 320px: the card opens above the invite bar, the bell and the cookie banner, the
+button is in view, Escape closes it and focus returns.
