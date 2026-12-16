@@ -49,6 +49,7 @@ import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with 
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
 import { passpopInject } from "./passpop.js";   // Dec 16 2026: the pass pop-up (docs/pass-popup.md)
+import { passCheck, PASS_PATH } from "./passcheck.js";   // Dec 16 2026: the pass check's light answer (docs/pass-check.md)
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
 import { giftPerf } from "./giftperf.js";   // Dec 13 2026: phone speed of the gift hub (hero photo priority, bands off screen)
 import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, popupPlace, afBook, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
@@ -13922,6 +13923,8 @@ var index_default = {
       // the hub search: events, Christmas trains and Christmas Eve services around one place (src/nearall.js)
       // Dec 6 2026: the header search on every page (src/sitesearch.js): one answer per query, and the sheet's script
       // Dec 6 2026: what people search for, and "We'll find it for you" requests (src/sitesearch.js, rally-offers)
+      // Dec 16 2026: is this visitor a pass holder? A 20 byte answer for the header's pass check (src/passcheck.js)
+      if (du.pathname === PASS_PATH) return await passCheck(request);
       // Dec 15 2026: invite groups (src/group/index.js): the API and the card's script
       if (du.pathname.startsWith(GROUP_API)) return await groupApi(request, env, ctx);
       if (du.pathname.startsWith(GROUP_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return groupAsset(du.pathname, request.method);
