@@ -219,7 +219,7 @@
   }
  },
  "tn-chattanooga-holiday-lights-train": {
-  "lede": "The Holiday Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027. When we checked on December 14, every night still had seats, though December 26 to 28 were down to a spot or two on several trains.",
+  "lede": "The Holiday Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027. When we checked on December 16, December 26 and 27 were on a waitlist, December 28 had seats at 8:00 pm only, and every night from December 29 to January 10 still had seats.",
   "sections": [
    {
     "h": "Dates and prices",
@@ -251,7 +251,7 @@
   "qa": [
    [
     "When is the Holiday Christmas Lights Train in 2026?",
-    "December 26, 2026 to January 10, 2027, from 4119 Cromwell Road, Chattanooga. On December 14 every night had seats; December 26 to 28 were nearly full."
+    "December 26, 2026 to January 10, 2027, from 4119 Cromwell Road, Chattanooga. On December 16, December 26 and 27 were on a waitlist and every night from December 28 on had seats."
    ],
    [
     "How much is the TVRM Christmas lights train?",
@@ -397,7 +397,7 @@
   }
  },
  "tn-chattanooga": {
-  "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 60-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When we checked the booking calendar on December 15, 2026, the last seats were on Wednesday, December 23 at 12:30 and 1:30 pm (1 spot left on each); every other train was waitlist only. If those go, the museum's other Santa train, Santa's Hiwassee Holiday from Delano, still had seats on every train December 19 to 22.",
+  "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 60-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When we checked the booking calendar on December 16, 2026, the last seats were on Wednesday, December 23 at 12:30 and 1:30 pm (1 spot left on each); every other train was waitlist only. If those go, the museum's other Santa train, Santa's Hiwassee Holiday from Delano, still had seats on every train December 19 to 22.",
   "sections": [
    {
     "h": "What happens on board",
@@ -421,14 +421,14 @@
     "h": "If your date is full",
     "p": [
      "We would look at the museum's two other family trains. Santa's Hiwassee Holiday is the museum's other Santa train, about an hour through the Hiwassee River Gorge from Delano, roughly an hour's drive from Chattanooga. It runs December 19, 20, 21 and 22 from $30 a seat, and on December 14 every one of its trains still had seats.",
-     "After Christmas, the Holiday Lights Train leaves this same depot nightly from December 26 to January 3 and again January 8 to 10, for $26 an adult and $17 a child. It has no Santa, but it has the lights, the Missionary Ridge Tunnel and a turntable demonstration, and most nights had plenty of seats on December 14."
+     "After Christmas, the Holiday Lights Train leaves this same depot nightly from December 26 to January 3 and again January 8 to 10, for $26 an adult and $17 a child. It has no Santa, but it has the lights, the Missionary Ridge Tunnel and a turntable demonstration, and on December 16 it had open trains from December 28 to 31 and on every January night."
     ]
    }
   ],
   "qa": [
    [
     "When is the North Pole Limited in 2026?",
-    "Select dates through Wednesday, December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 15, seats were left only on December 23 at 12:30 and 1:30 pm."
+    "Select dates through Wednesday, December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 16, seats were left only on December 23 at 12:30 and 1:30 pm."
    ],
    [
     "How much is the North Pole Limited?",
@@ -436,7 +436,7 @@
    ],
    [
     "Is the North Pole Limited sold out?",
-    "Nearly. On December 15, only two departures still took bookings (December 23 at 12:30 and 1:30 pm), with one spot each; full trains keep a waitlist."
+    "Nearly. On December 16, only two departures still took bookings (December 23 at 12:30 and 1:30 pm), with one spot each; full trains keep a waitlist."
    ],
    [
     "How long is the North Pole Limited?",
@@ -455,7 +455,7 @@
     "Santa's Hiwassee Holiday from Delano (December 19 to 22, from $30, seats on every train on December 14) and, after Christmas, the Holiday Lights Train from the same Chattanooga depot (December 26 to January 10, $17 to $26, no Santa)."
    ]
   ],
-  "teaser": "Chattanooga's 60-minute Santa train, with cocoa, a cookie and Santa at your seat. On December 15 the last two seats were on December 23.",
+  "teaser": "Chattanooga's 60-minute Santa train, with cocoa, a cookie and Santa at your seat. On December 16 the last two seats were on December 23.",
   "sources": [
    "https://www.tvrail.com/train-rides/north-pole-limited/",
    "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",

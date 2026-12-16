@@ -67,12 +67,12 @@
   "book": "https://esnarailway.rezdy.com/779504/eureka-christmas-express"
  },
  "ar-springdale": {
-  "lede": "From the brick depot at 306 East Emma Avenue in downtown Springdale, the Arkansas & Missouri Railroad runs its Holiday Express Pajama Train an hour up the line to Johnson and back, with cocoa, cookies, music, stories and Santa. The last Springdale trains run December 19 and 22, 2026, and coach is $25 for adults and $17.50 for children 3 to 12 before tax and fees. On December 15 only one seat was left on December 19, and December 22 had the most room.",
+  "lede": "From the brick depot at 306 East Emma Avenue in downtown Springdale, the Arkansas & Missouri Railroad runs its Holiday Express Pajama Train an hour up the line to Johnson and back, with cocoa, cookies, music, stories and Santa. The last Springdale trains run December 19 and 22, 2026, and coach is $25 for adults and $17.50 for children 3 to 12 before tax and fees. On December 16 only 2 seats were left on December 19, and December 22 had the most room.",
   "sections": [
    {
     "h": "Times and seats left",
     "p": [
-     "On FareHarbor on December 15, 2026, the Springdale trains left with seats were Saturday, December 19 at 3:00 pm (1 seat left) and Tuesday, December 22 at 10:00 am (29 left) and 12:30 pm. Every December 16 and 18 train and the 11:00 am train on December 19 were on a waitlist. The roomiest trains are on Tuesday, December 22."
+     "On FareHarbor on December 16, 2026, the Springdale trains left with seats were Saturday, December 19 at 3:00 pm (2 seats left) and Tuesday, December 22 at 10:00 am (12 left) and 12:30 pm. Both December 18 trains and the 11:00 am train on December 19 were on a waitlist. The roomiest train is Tuesday, December 22 at 12:30 pm."
     ]
    },
    {
@@ -140,7 +140,7 @@
   "qa": [
    [
     "When does the Holiday Express run from Springdale in 2026?",
-    "The last trains are Saturday, December 19 and Tuesday, December 22, 2026, from the depot at 306 East Emma Avenue. December 16 and 18 are waitlisted."
+    "The last trains are Saturday, December 19 and Tuesday, December 22, 2026, from the depot at 306 East Emma Avenue. December 18 is waitlisted."
    ],
    [
     "How much is the Arkansas & Missouri Holiday Express from Springdale?",
@@ -148,7 +148,7 @@
    ],
    [
     "Which Springdale trains still have seats?",
-    "On December 15, Tuesday, December 22 at 10:00 am (29 seats) and 12:30 pm had the most room. December 19 was down to 1 seat at 3:00 pm."
+    "On December 16, Tuesday, December 22 at 12:30 pm had the most room, with 12 seats left at 10:00 am. December 19 was down to 2 seats at 3:00 pm."
    ],
    [
     "How long is the Holiday Express?",
@@ -211,7 +211,7 @@
     "Yes, for 15 or more people in one party, booked by phone with the railroad."
    ]
   ],
-  "teaser": "An hour-long pajama train from Springdale with cocoa, cookies and Santa. Last trains December 19 and 22, and December 19 is down to its last seat.",
+  "teaser": "An hour-long pajama train from Springdale with cocoa, cookies and Santa. Last trains December 19 and 22, and December 19 is down to its last 2 seats.",
   "sources": [
    "https://www.amrailroad.com/excursions/holiday-specialty-rides",
    "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
@@ -220,7 +220,7 @@
   ],
   "checked": "2026-12-13",
   "book": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
-  "tip": "If the train you want shows a waitlist, look at the same day's other departures before switching dates. Tuesday, December 22 at 10:00 am and 12:30 pm had the most open seats on December 15.",
+  "tip": "If the train you want shows a waitlist, look at the same day's other departures before switching dates. Tuesday, December 22 at 12:30 pm had the most open seats on December 16.",
   "media": {
    "credit": "Arkansas & Missouri Railroad",
    "credit_url": "https://www.amrailroad.com",
