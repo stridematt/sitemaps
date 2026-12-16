@@ -195,3 +195,26 @@ cd /Users/matt/sitemaps && npx wrangler d1 execute rally-offers --remote --comma
 ```
 
 The script also loads as soon as the bar is on screen (it used to wait 1.2 s after the page), so the first tap is counted.
+
+## Reward for sharing (Dec 16 2026)
+
+Matt: "i want to add a reward if they share. next to how it works say get the premium version of this site when you share
+and after they share give them promo code RALLYFREE4LIFE and have link: https://www.rallytakesthetrain.com/ad-free. make
+it epic and make them want to click on the sticky cta."
+
+- **On the bar**: a gold pill with a gift and a slow shine beside How it works: "Share, get Premium free" ("Premium free"
+  under 375px). On phones How it works becomes its round "?" so both fit on one line and the bar stays 77px tall; on
+  computers both keep their words. The pill opens the share sheet.
+- **In the share sheet**: a gold note under the heading, "Share and get Premium free. Every ad gone, for life. Your code
+  appears as soon as you share."
+- **After a share**: "You unlocked Premium" on the night sky, confetti, and a golden ticket with Rally's engine on the
+  stub and the code `RALLYFREE4LIFE`; "Copy code and go ad free" (copies, opens `/ad-free` in a new tab) and "Copy code".
+  Premium is the Lifetime Christmas Event Pass.
+- **What counts as a share**: the phone's share sheet finishing; or a tap on a channel in the site's sheet (the reward
+  shows when they come back to the page, or after 4.5 s if the page never left; Copy link after about a second). The
+  site cannot see whether a WhatsApp or text was really sent.
+- **Kept on the device** (`rgr-won` in localStorage): the pill then reads "Your Premium code" and reopens the ticket.
+- The code is in the page's script (`CODE` in `worker/src/group/client.js`), so anyone who looks can read it, and anyone
+  can pass it on. To change or end it, change `CODE` there and the coupon in the store.
+- GA4: `invite_reward_click` (pill before sharing), `invite_reward_unlock` (`method`), `invite_reward_view`,
+  `invite_reward_copy`, `invite_reward_go`.
