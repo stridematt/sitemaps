@@ -194,3 +194,9 @@ display ad containers and their cards are not `section.rtt-pe-ride`.
   shows $19.99 struck through, $9.99 and the code (`passPromo`, `PROMO` in pass-price.js); the header's Remove Ads links
   and the phone strip carry a "50% off" tag (four CSS rules in headnav.js). To end it: empty `PROMO.code`, delete those
   rules, and switch the discount off in Squarespace.
+- **Sales page, Dec 16 2026 (later).** Fixed: on phones the top of /ad-free was cut off on the right (the morning's promo
+  line could not wrap and stretched the grid to 460px). Added, all in `PROMO_SWAPS`/`PAGE_CSS` (pass-price.js): a
+  one-line reason under the headline, the promo price on the ticket and the three price buttons, the code as a
+  tap-to-copy chip under the first button and in the price card, a four-line "what you get" list beside the story, a
+  smaller photo so the offer fits the first screen on a computer. Kelsey's story is unchanged. "your $19.99 simply keeps
+  the servers running" now reads "your pass simply keeps", and the FAQ asks "Where does my money go?".
