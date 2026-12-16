@@ -327,10 +327,10 @@
  "ar-springdale": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
-  "checked": "2026-12-13",
-  "note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026. Dec 9 2026: the calendar no longer lists December 22 (it did on Dec 4), so that date is dropped. Dec 13 2026: read the calendar and one checkout on the public booking page; $25 coach adult came to $32.91 with cocoa line, tax and fees.",
-  "tickets": "On sale: seats on December 14, 15, 18 and 19, most trains down to a few seats; every December 16 train on a waitlist (checked December 13, 2026)",
-  "season": "November 28 to December 1, December 12 to 16, and December 18 and 19, 2026; two to four departures a day between 9:00 am and 6:00 pm",
+  "checked": "2026-12-15",
+  "note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026. Dec 9 2026: the calendar no longer lists December 22 (it did on Dec 4), so that date is dropped. Dec 13 2026: read the calendar and one checkout on the public booking page; $25 coach adult came to $32.91 with cocoa line, tax and fees. Dec 15 2026: the calendar lists December 22 again, with seats.",
+  "tickets": "On sale December 19 and 22: on December 15 the 3:00 pm train on December 19 was down to 1 spot and the 11:00 am train was on a waitlist; December 22 had seats at 10:00 am (29 left) and 12:30 pm; every December 16 and 18 train was on a waitlist (checked December 15, 2026)",
+  "season": "November 28 to December 1, December 12 to 16, and December 18, 19 and 22, 2026; two to four departures a day between 9:00 am and 6:00 pm",
   "tiers": [
    [
     "Coach, adult (13 and up)",
@@ -381,8 +381,10 @@
   "price_low": 17.5,
   "price_high": 38,
   "price": "Coach $25 adult and $17.50 child (3 to 12); Premium and Silver Feather downstairs $33 and $23.10; Silver Feather dome $38 and $26.60; under 3 on a lap $2; checkout adds a $3 cocoa and cookie line, Springdale sales tax and a 6% booking fee",
-  "drop_dates": [
-   "2026-12-22"
+  "few_left": true,
+  "sold_dates": [
+   "2026-12-16",
+   "2026-12-18"
   ]
  },
  "nh-conway-day": {
@@ -455,9 +457,9 @@
  "ca-willits": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/skunktrain/items/133455/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: the ride is built around Mr. Skunk, and the listing promises a visit with Mr. Skunk, not Santa.",
-  "tickets": "On sale: seats on every one of the 19 days listed, December 4 to December 31 (checked December 4, 2026)",
+  "tickets": "On sale: every listed day from December 17 to 31 had seats on the booking calendar, with up to four trains a day (checked December 15, 2026)",
   "price": "Seats $89.45; VIP $117.95; Noyo Presidential Class (21+) $203.50; infants on a lap free; dogs $16.49",
   "price_low": 89.45,
   "price_high": 203.5,
@@ -526,9 +528,9 @@
  "co-leadville": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "note": "Read from the Leadville Railroad's FareHarbor calendar on December 14, 2026. Holiday Coach $71.60, 1007 Coach $87.50 and Lounge Car $98.10 confirmed on the December 19 booking page.",
-  "tickets": "On sale through January 11, 2027; on December 14 December 23 and 26 were sold out, several afternoon trains from December 19 to 27 were full, and a 7:15 pm train was added on December 20, 21, 22 and 27 (checked December 14, 2026)",
+  "tickets": "On sale through January 11, 2027; on December 15 December 23 and 26 were sold out, many trains December 19 to 28 were full, and the last seats on some days were down to a few (December 21 10:30 am, 2 left); December 16 to 18 and 29 to 31 had open trains (checked December 15, 2026)",
   "price": "Lounge Car booths $98.10; 1007 Coach $87.50; Holiday Coach $71.60; children 3 and under free on a lap. Prices include fees.",
   "price_low": 71.6,
   "price_high": 98.1,
@@ -557,14 +559,15 @@
   "sold_dates": [
    "2026-12-23",
    "2026-12-26"
-  ]
+  ],
+  "few_left": true
  },
  "ct-thomaston-santa": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 9 days listed, December 5 to December 23 (checked December 4, 2026)",
+  "tickets": "On sale: noon and 2:15 pm trains on December 18 and 23, and noon on December 19 and 20, had seats on the booking calendar (checked December 15, 2026)",
   "price": "Coach bench for two $74.20; Naugatuck Lounge or Santa's Lounge seat $84.80; Sky Lounge swivel seat $111.30; Premium or High Level Coach pair $148.40, four $296.80; Sky Lounge four $445.20; Lower Lounge (whole car) $1,696; under 2 on a lap free",
   "price_low": 74.2,
   "price_high": 1696,
@@ -728,9 +731,9 @@
  "de-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "On sale through December 31; on December 13 December 19 was on a waitlist, a few single trains were full (December 18 before 8:30 pm, 5:30 pm December 20 and 26), and every other date had seats (checked December 13, 2026)",
+  "tickets": "On sale: on December 15 seats were left on December 16 and 17 (7:00 pm and later), December 26 to 28 (later trains) and every train December 29 to 31; December 18, 19, 20 and 23 were waitlist only (checked December 15, 2026)",
   "price": "Adults $20; seniors $19; children 2 to 12 $18; toddlers on a lap free",
   "price_low": 18,
   "price_high": 20,
@@ -757,7 +760,10 @@
    ]
   ],
   "sold_dates": [
-   "2026-12-19"
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-23"
   ]
  },
  "fl-parrish": {
@@ -929,9 +935,9 @@
  "nj-woodstown": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale December 18 to 23; on December 13 coach seats were down to single spots on a few trains, and table cars and the private caboose still had dates (checked December 13, 2026)",
+  "tickets": "On sale December 18 and 21 to 23; on December 15 a few December 18 and 23 trains were down to 5 to 7 spots and December 19 and 20 had no open trains (checked December 15, 2026)",
   "price": "Coach: adults 13 and up $45; children 4 to 12 $35; toddlers 0 to 3 $5",
   "price_low": 5,
   "price_high": 45,
@@ -952,7 +958,10 @@
     "every passenger needs a ticket"
    ]
   ],
-  "sold_dates": []
+  "sold_dates": [
+   "2026-12-19",
+   "2026-12-20"
+  ]
  },
  "ny-milford": {
   "status": "update",
@@ -1035,9 +1044,9 @@
  "oh-lebanon": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking pages on December 9, 2026: December 10 to 21 trains, and December 22 and 23 trains, which cost $10 more.",
-  "tickets": "Seats left on December 15 (6 pm), 16 (6 and 8 pm), 17 (8 pm), 21 (noon and 2 pm), 22 (noon, 2, 4 and 8 pm) and 23 (3 pm); December 18 to 20 are sold out (checked December 14, 2026)",
+  "tickets": "Seats left on December 16 and 17 (8:00 pm), December 21 (noon and 2:00 pm) and December 22 (noon, 2:00, 4:00 and 8:00 pm); December 18 to 20 and 23 are sold out (checked December 15, 2026)",
   "price": "Coach Class $45 adults, $40 children 2 to 17 and seniors; Deluxe Class $55 adults, $50 children and seniors (December 22 and 23: $10 more in each class); infants under 2 without a seat $10",
   "price_low": 40,
   "price_high": 65,
@@ -1094,7 +1103,8 @@
    "2026-12-15",
    "2026-12-18",
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-23"
   ]
  },
  "oh-mount-perry-santa-train": {
@@ -1254,9 +1264,9 @@
  "wv-romney": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/",
-  "checked": "2026-12-09",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendars (Standard Coach 368992 and First Class 369003) on December 9, 2026. Ticket prices read from both FareHarbor booking pages (December 21, 1:00 pm) on December 9, 2026.",
-  "tickets": "On sale: every remaining day, December 11 to 23 and 27 to 30, had seats; only the 5:00 pm Standard Coach on December 19 was sold out (checked December 9, 2026)",
+  "tickets": "On sale: every remaining day, December 16 to 23 and 27 to 30, had seats on the booking calendar (checked December 15, 2026)",
   "price": "Standard Coach $77 adults, $67 children 2 to 16; First Class $87 adults, $77 children; children under 2 free on a lap; FareHarbor adds a 6% booking fee at checkout (an $87 First Class ticket comes to $92.22)",
   "price_low": 67,
   "price_high": 87,
@@ -1294,9 +1304,9 @@
  "ca-griffith-park-holiday-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on December 14 the 5:00 pm entry was full on December 19 and 20 and down to 1 spot on December 16, and every other entry time had space (checked December 14, 2026)",
+  "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on December 15 every entry on December 16 was full, and the 5:00 pm entry was full on December 17, 19 and 20; every other entry time had space (checked December 15, 2026)",
   "price": "General Entry $17.17 per person including fees (December 7 price); babies 18 months and younger free",
   "price_low": 17.17,
   "price_high": 17.17,
@@ -1312,7 +1322,9 @@
     "no ticket needed with a paying adult"
    ]
   ],
-  "sold_dates": []
+  "sold_dates": [
+   "2026-12-16"
+  ]
  },
  "nj-cape-may-county": {
   "status": "update",
@@ -1389,9 +1401,9 @@
  "tn-chattanooga": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
-  "tickets": "Nearly sold out: on December 14 the last seats were December 22 at 2:30 pm (2 spots) and December 23 at 12:30, 1:30 and 2:30 pm (1 spot each); December 18 to 21 and every other train were waitlist only (checked December 14, 2026)",
+  "tickets": "Nearly sold out: on December 15 the last seats were December 23 at 12:30 and 1:30 pm (1 spot each); every other train was waitlist only (checked December 15, 2026)",
   "price": "Traditional $38 a person by day, $45 in the evening (ages 1 and up); Elves & Bells private table $100 to $175 per party (day only); Santa's Private Car $190 to $240 by day, $230 to $280 in the evening per party; babies under 1 free on a lap",
   "price_low": 38,
   "price_high": 280,
@@ -1465,7 +1477,8 @@
    "2026-12-18",
    "2026-12-19",
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "tz": "-05:00",
   "few_left": true,
@@ -1528,7 +1541,7 @@
   "source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
   "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026. Dec 13 2026: FareHarbor calendar lists a December 23 evening (5:00 and 7:00 pm).",
-  "tickets": "Last 5 days: Wednesday, December 16 and 23 had open seats on both trains (5:00 and 7:00 pm); Friday, December 18 was down to 1 spot at 5:00 and 2 at 7:00; Saturday, December 19 had open seats at 1:00 pm and 1 to 3 spots on later trains; Sunday, December 20 had open seats at 1:00 and 7:00 pm and 1 to 3 spots at 3:00 and 5:00 (checked December 15, 2026)",
+  "tickets": "Last 5 days: December 16 and 23 had open seats at 5:00 and 7:00 pm; December 18 had seats at 5:00 pm and 2 spots at 7:00; December 19 had open seats at 1:00 pm and 1 to 3 spots on later trains; December 20 had open seats at 1:00 and 7:00 pm and 1 to 3 spots at 3:00 and 5:00 (checked December 15, 2026)",
   "price": "Standard coaches Polar Palace and Adirondack Lodge $40 adults 13 and up, $30 children 12 and under; Lounge Car Spier Falls and Deluxe Coach Macoy Hicks $45 and $35; First Class $50 and $40, $200 private table for 4; lap children 1 to 3 $18 in the coaches and the lounge car (no lap fare in First Class); under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200; FareHarbor adds taxes and fees at checkout (a $40 coach ticket comes to $45.60), and its 10% trip protection box is ticked by default",
   "price_low": 18,
   "price_high": 890,
@@ -1631,9 +1644,9 @@
  "or-portland": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9.",
-  "tickets": "On sale December 18 to 27; on December 13 the 4:00 pm train on December 21 and the 4:00 and 5:30 pm trains on December 23 were sold out, and every other train had seats (checked December 13, 2026)",
+  "tickets": "On sale December 18 to 27; on December 15 the 4:00 pm trains on December 21, 22 and 23 and a few others were sold out, and the 10:00 am train on December 19 and the 5:30 pm train on December 21 were down to 1 spot; December 20, 26 and 27 had seats on every train (checked December 15, 2026)",
   "price": "Adults $35; children 3 to 13 $25; seniors and military $32; Family Pass for two adults and two children $105; under 3 free on a lap; service charge added per ticket",
   "price_low": 25,
   "price_high": 105,
@@ -1669,7 +1682,8 @@
   "geo_src": "station",
   "evening": true,
   "included": "A steam train ride along the Willamette River behind Polson No. 2 in 2026, with Santa and his elves, plus admission to the Oregon Rail Heritage Center",
-  "sold_dates": []
+  "sold_dates": [],
+  "few_left": true
  },
  "pa-muddycreekforks": {
   "status": "update",
@@ -1799,9 +1813,9 @@
  "nh-lincoln-day": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar and the four class listings (Coach 672306, First Class 672311, Crown 761816, Premier 672314) on December 13, 2026; one coach adult checkout came to $29.79, fees included.",
-  "tickets": "On sale: 7 departures on 5 days left, December 18 to 23. Coach is on a waitlist on December 20 and down to 1 spot on December 19 and 23; Crown Class has seats on every train and Premier is down to 1 to 3 spots (checked December 13, 2026)",
+  "tickets": "On sale: coach had seats on December 18 and 19 and was down to 1 spot on December 22 and 23; December 20 coach was on a waitlist (checked December 15, 2026)",
   "price": "Coach: adults 13 and up $29.79; children 3 to 12 $26.96; toddlers free. First Class $45.53 and $40.30 (12 and under); Crown $49.73 and $43.24; Premier $54.99 and $50.80. Prices include fees.",
   "price_low": 26.96,
   "price_high": 54.99,
@@ -2626,9 +2640,9 @@
  "md-walkersville": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/",
-  "checked": "2026-12-09",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "On sale: seats on every remaining day, December 12 to 24; on December 12 only the 1:30 pm train still listed (checked December 9, 2026)",
+  "tickets": "On sale: the 1:30 pm train on December 19 and 20, and the 11:00 am and 2:00 pm trains on December 24, had seats on the booking calendar (checked December 15, 2026)",
   "tiers": [
    [
     "Adult - Coach",
@@ -3789,9 +3803,9 @@
    ]
   ],
   "season": "November 28 to December 24, 2026",
-  "tickets": "On sale: on December 8 and 9, 2026 the December 10 10:00 am and December 12 6:00 pm trains were phone only, and the December 9 10:00 am, December 12 4:00 pm and December 19 4:00 and 6:00 pm trains were waitlist only",
+  "tickets": "On sale December 16 to 24, with trains at 10:00 am, noon, 2:00 and 4:00 pm on most days; on December 15 the December 19 4:00 pm train was waitlist only and the December 20 4:00 pm train was phone only (checked December 15, 2026)",
   "source": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
-  "checked": "2026-12-13"
+  "checked": "2026-12-15"
  },
  "nj-allaire": {
   "status": "update",
@@ -3808,8 +3822,8 @@
   "status": "update",
   "price": "$64 adults, $34 children 3 to 12 ($59 and $29 for New Mexico residents with photo ID); December 20 to 24 $74 and $44 ($69 and $39 for residents); 2 and under free on a lap",
   "price_high": 74.0,
-  "tickets": "On sale December 17 to 24; on December 13 the 4:15 pm sunset train was on a waitlist on December 18, 19, 20 and 24, December 19 was full from noon to 4:15 pm, and the other trains had seats (checked December 13, 2026)",
-  "checked": "2026-12-13",
+  "tickets": "On sale December 17 to 24; on December 15 several trains on December 18, 19, 20 and 24 were on a waitlist or down to the last spot, while December 17 and 21 to 23 had open trains (checked December 15, 2026)",
+  "checked": "2026-12-15",
   "tiers": [
    [
     "Lap child (2 and under)",
@@ -3859,7 +3873,8 @@
   ],
   "price_low": 29.0,
   "source": "https://fareharbor.com/embeds/book/skyrailway/items/300218/calendar/2026/12/",
-  "sold_dates": []
+  "sold_dates": [],
+  "few_left": true
  },
  "mi-clinton": {
   "status": "soldout",
@@ -3913,20 +3928,21 @@
  "va-staunton": {
   "status": "update",
   "few_left": true,
-  "tickets": "Nearly full: on December 13 the FareHarbor calendar offered seats only on the 6:30 pm trains December 15 to 18; December 19, 20, 22 and 23 were sold out (checked December 13, 2026)",
+  "tickets": "Nearly full: on December 15 seats were left only on the 3:00 pm train December 16 and the 11:00 am train December 17; every train December 18 to 23 was on a waitlist (checked December 15, 2026)",
   "season": "Tuesdays to Sundays, November 28 to December 23, 2026: 11:00 am, 12:45, 3:00, 4:45 and 6:30 pm Tuesday to Friday; 10:00 am, 11:45, 2:00, 3:45, 5:30 and 7:00 pm on weekends",
   "price": "Coach $50, Upper Dome $60 and Table seating $65 per person, plus Virginia sales tax and fees; 2 and under free on a lap",
   "price_low": 50.0,
   "price_high": 65.0,
   "note": "Every other remaining Staunton Santa Express train is sold out or past its 48-hour booking cutoff on the FareHarbor calendar; the Holiday Spirits ride for adults 21 and up is a separate FareHarbor item.",
   "source": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "sold_dates": [
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
    "2026-12-12",
    "2026-12-13",
+   "2026-12-18",
    "2026-12-19",
    "2026-12-20",
    "2026-12-22",
@@ -3957,9 +3973,9 @@
  "pa-colebrookdale-night": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519379/calendar/",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "note": "Read from the ride's FareHarbor booking page on December 13, 2026; only Friday, December 18 is left.",
-  "tickets": "On sale: both Friday, December 18 trains, at 5:00 and 8:00 pm, were open for booking on FareHarbor (checked December 13, 2026); December 11 has run",
+  "tickets": "On sale: Friday, December 18, the last night, at 5:00 pm (18 seats left) and 8:00 pm (checked December 15, 2026)",
   "price": "Coach (Deluxe Coach, Diplomat, Valhalla, Woodland) $65 adults and seniors, $55 children 2 to 12, $20 toddlers; family class (Dining Car, Beaver Car) $75, $65 and $25; Parlor Car $105, ages 13 and up only; FareHarbor adds a 6% booking fee at checkout",
   "price_low": 20,
   "price_high": 105,
