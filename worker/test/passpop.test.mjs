@@ -1,7 +1,7 @@
 // The pass pop-up (src/passpop.js, Dec 16 2026). Run: node test/passpop.test.mjs
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_HREF, PASSPOP_PERKS } from "../src/passpop.js";
+import { passpopInject, PASSPOP_SHARE, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_HREF, PASSPOP_PERKS } from "../src/passpop.js";
 const page = '<html><head><title>x</title></head><body><main style="height:4000px">hi</main></body></html>';
 
 // where it goes: never on a Christmas train page (Matt: "do not show on any christmas trains pages"), nor on buying pages
@@ -68,3 +68,20 @@ console.log("passpop ok");
   assert.ok(card && card.classList.contains("on"), "opens beside the bell strip"); w.close();
 }
 console.log("passpop busy ok");
+
+// v3: share an event page, get the pass free
+assert.equal(PASSPOP_SHARE, true);
+assert.equal(card.querySelector(".rpp-sh").textContent, "Share an event page and get the Lifetime Christmas Event Pass for free.");
+assert.equal(card.querySelector("a.rpp-share").textContent, "Share an event page"); assert.equal(card.querySelector("a.rpp-share").getAttribute("href"), "/christmas-events-for-kids");
+{ // on a page with the Invite a friend bar, the button opens its share sheet; the card closes without counting as a "no"
+  let opened = 0;
+  const { w, d, card: c } = await run({ before: (w, d) => { const b = d.createElement("button"); b.className = "rib__go"; b.addEventListener("click", () => opened++); d.body.appendChild(b); } });
+  c.querySelector(".rpp-share").click(); await new Promise((r) => setTimeout(r, 400));
+  assert.equal(opened, 1); assert.ok(!c.classList.contains("on")); assert.equal(w.localStorage.getItem("rpp-closes"), null);
+  assert.ok(w.__ev.some((e) => e[1] === "passpop_share" && e[2].where === "sheet")); w.close();
+}
+{ // anywhere else it is a plain link to the events hub
+  const { w, card: c } = await run(); let nav = true; c.querySelector(".rpp-share").addEventListener("click", (e) => { nav = !e.defaultPrevented; e.preventDefault(); });
+  c.querySelector(".rpp-share").click(); assert.equal(nav, true); assert.ok(w.__ev.some((e) => e[1] === "passpop_share" && e[2].where === "hub")); w.close();
+}
+console.log("passpop share ok");

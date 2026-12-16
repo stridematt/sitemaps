@@ -42,6 +42,17 @@ const stub = PROMO.code ? `<s>${PROMO.was}</s><b>${PROMO.now}</b><span>one time<
 const cta = PROMO.code ? `Remove the ads · ${PROMO.now}` : `Remove the ads · ${PROMO.was}`;
 const chip = PROMO.code ? `<button type="button" class="rpp-code" data-c="${PROMO.code}"><span>${PROMO.off} with code <b>${PROMO.code}</b></span><i>Tap to copy</i></button>` : "";
 
+/* v3, the same day (Matt: "add to this pop up, share an event page and get the lifetime christmas event pass for free.
+   (already have that part integrating)"). A second way in, under the button: share an event page, get the pass free.
+   On an event page or guide the button opens the Invite a friend share sheet that is already there (.rib__go); anywhere
+   else it goes to the events hub to pick one. The reward itself (how a sharer is given the pass) is built separately:
+   PASSPOP_SHARE is the switch for this offer, and it must only be on while that part is live. */
+export const PASSPOP_SHARE = true;
+export const PASSPOP_SHARE_HREF = "/christmas-events-for-kids";
+const share = PASSPOP_SHARE ? `<div class="rpp-or"><span>or get it free</span></div>`
+  + `<p class="rpp-sh">Share an event page and get the Lifetime Christmas Event Pass for free.</p>`
+  + `<a class="rpp-share" href="${PASSPOP_SHARE_HREF}">Share an event page</a>` : "";
+
 export const PASSPOP_CARD = `<div class="rpp-c" role="dialog" aria-modal="true" aria-labelledby="rpp-h" aria-describedby="rpp-p" tabindex="-1" lang="en">`
   + `<button type="button" class="rpp-x" aria-label="Close">×</button>`
   + `<div class="rpp-tk" aria-hidden="true">${PROMO.code ? `<i class="rpp-off">${PROMO.off}</i>` : ""}<div class="rpp-tk__m"><img src="${IMG}" width="48" height="48" alt="" loading="lazy" decoding="async"><div><span class="k">Rally Takes the Train</span><span class="n">Lifetime Christmas Event Pass</span><span class="r">Ad-free for life</span></div></div><div class="rpp-tk__s">${stub}</div></div>`
@@ -52,6 +63,7 @@ export const PASSPOP_CARD = `<div class="rpp-c" role="dialog" aria-modal="true" 
   + chip
   + `<a class="rpp-go" href="${PASSPOP_HREF}" data-google-vignette="false">${cta} <span aria-hidden="true">→</span></a>`
   + `<p class="rpp-s">One payment. No subscription. Nothing renews.</p>`
+  + share
   + `<button type="button" class="rpp-no">Not now</button>`
   + `</div>`;
 
@@ -82,9 +94,12 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-go:hover{background:#f08a7b;transform:translateY(-1px)}.rpp-go:active{transform:translateY(1px)}`
   + `.rpp-go:focus-visible,.rpp-x:focus-visible,.rpp-no:focus-visible,.rpp-code:focus-visible{outline:3px solid #2b2622;outline-offset:2px}`
   + `.rpp-s{margin:9px 0 0!important;font-size:13px;font-weight:700;color:#5c544c;text-align:center}`
+  + `.rpp-or{display:flex;align-items:center;gap:10px;margin:12px 0 6px;font:800 11px/1 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6259}.rpp-or:before,.rpp-or:after{content:"";flex:1;height:1px;background:rgba(43,38,34,.2)}`
+  + `.rpp-sh{font-size:14.5px;font-weight:700;line-height:1.4;text-align:center}`
+  + `.rpp-share{display:block;margin:8px 0 0;padding:11px 16px;border:2px solid #2b2622;border-radius:999px;background:transparent;color:#2b2622!important;font:800 15.5px/1.2 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none!important}.rpp-share:hover{background:rgba(43,38,34,.06)}.rpp-share:focus-visible{outline:3px solid #2b2622;outline-offset:2px}`
   + `.rpp-no{display:block;width:100%;min-height:44px;border:0;background:transparent;color:#5c544c;font:700 14px/1 Nunito,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}`
   + `@media (max-width:640px){.rpp{align-items:flex-end;padding:0}.rpp-c{width:100%;max-height:92dvh;border-radius:24px 24px 0 0;padding:20px 18px calc(8px + env(safe-area-inset-bottom));transform:translateY(40px)}}`
-  + `@media (max-height:740px){#rpp-p{display:none}.rpp-c li{padding:3px 0 3px 28px}.rpp-c li:before{top:3px}.rpp-tk{margin-bottom:12px}}`
+  + `@media (max-height:820px){.rpp-s{display:none}}@media (max-height:740px){#rpp-p{display:none}.rpp-c li{padding:3px 0 3px 28px}.rpp-c li:before{top:3px}.rpp-tk{margin-bottom:12px}}`
   + `@media (max-height:620px){.rpp-s{display:none}.rpp-tk .r{display:none}.rpp-c ul{margin-top:8px}.rpp-code{margin-top:10px}}`
   + `@media (prefers-reduced-motion:reduce){.rpp,.rpp-c,.rpp-go{transition:none}}`
   + `html.rtt-adfree .rpp,html.rtt-kids-mode .rpp{display:none!important}`
@@ -112,6 +127,7 @@ function key(e){if(e.key==="Escape"){e.preventDefault();close("escape")}else if(
 function open(){if(done||off())return;done=1;SS("rpp-shown","1");last=D.activeElement;
 root=D.createElement("div");root.className="rpp";root.innerHTML=${JSON.stringify(PASSPOP_CARD)};D.body.appendChild(root);
 root.addEventListener("click",function(e){var t=e.target;if(t===root)return close("outside");if(t.closest(".rpp-x"))return close("x");if(t.closest(".rpp-no"))return close("not_now");
+if(t.closest(".rpp-share")){LS("rpp-until",String(Date.now()+CFG.snoozeDays[0]*864e5));var go=D.querySelector(".rib__go");ev("passpop_share",{where:go?"sheet":"hub"});if(go){e.preventDefault();close("click");setTimeout(function(){go.click()},280)}return}
 var cp=t.closest(".rpp-code");if(cp){copy(cp.getAttribute("data-c"));cp.lastChild.textContent="Copied";ev("passpop_copy");return}
 if(t.closest(".rpp-go")){var cd=root.querySelector(".rpp-code");if(cd)copy(cd.getAttribute("data-c"));LS("rpp-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link_url:${JSON.stringify(PASSPOP_HREF)}});ev("nav_remove_ads_click",{where:"popup"})}});
 D.addEventListener("keydown",key,true);

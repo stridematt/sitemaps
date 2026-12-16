@@ -54,3 +54,17 @@ button is in view, Escape closes it and focus returns.
   most pages it would never have opened. The test is now the gift pop-up's own: only the bell's full card counts, and
   hidden sheets do not.
 - Short screens drop the paragraph, then the small print, so the button stays in view (checked at 667 and 600px tall).
+
+## Version 3: share an event page, get the pass free (Dec 16 2026)
+
+Matt: "add to this pop up, share an event page and get the lifetime christmas event pass for free. (already have that
+part integrating)".
+
+- Under the main button: "or get it free", "Share an event page and get the Lifetime Christmas Event Pass for free."
+  and **Share an event page**.
+- On an event page or guide the button opens the Invite a friend share sheet already on the page (`.rib__go`). Anywhere
+  else it goes to `/christmas-events-for-kids` to pick an event.
+- It does not count as a "no" (the card is hidden for 3 days, the close count does not go up). GA4 `passpop_share`
+  with `where` sheet or hub.
+- **The reward is not in this file.** How a sharer is given the pass is built separately. `PASSPOP_SHARE` switches this
+  offer off; it must only be on while that part is live, or the card promises something the site does not do.
