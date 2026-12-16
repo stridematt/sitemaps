@@ -47,10 +47,14 @@ const chip = PROMO.code ? `<button type="button" class="rpp-code" data-c="${PROM
    On an event page or guide the button opens the Invite a friend share sheet that is already there (.rib__go); anywhere
    else it goes to the events hub to pick one. The reward itself (how a sharer is given the pass) is built separately:
    PASSPOP_SHARE is the switch for this offer, and it must only be on while that part is live. */
+// Dec 16 2026: the reward is live (worker/src/group/, docs/invite-groups.md "Reward for sharing"): after a share the
+// page shows the code that makes the pass free. That part only runs on pages that carry the invite script (#rtt-grp0:
+// events, guides, train rides, experiences, gift guides), so the share sheet is opened only there; on any other page
+// that has the bar (the homepage) the button goes to the events hub instead, where sharing does give the code.
 export const PASSPOP_SHARE = true;
 export const PASSPOP_SHARE_HREF = "/christmas-events-for-kids";
 const share = PASSPOP_SHARE ? `<div class="rpp-or"><span>or get it free</span></div>`
-  + `<p class="rpp-sh">Share an event page and get the Lifetime Christmas Event Pass for free.</p>`
+  + `<p class="rpp-sh">Share an event page and get the Lifetime Christmas Event Pass for free. Your code appears as soon as you share.</p>`
   + `<a class="rpp-share" href="${PASSPOP_SHARE_HREF}">Share an event page</a>` : "";
 
 export const PASSPOP_CARD = `<div class="rpp-c" role="dialog" aria-modal="true" aria-labelledby="rpp-h" aria-describedby="rpp-p" tabindex="-1" lang="en">`
@@ -127,7 +131,7 @@ function key(e){if(e.key==="Escape"){e.preventDefault();close("escape")}else if(
 function open(){if(done||off())return;done=1;SS("rpp-shown","1");last=D.activeElement;
 root=D.createElement("div");root.className="rpp";root.innerHTML=${JSON.stringify(PASSPOP_CARD)};D.body.appendChild(root);
 root.addEventListener("click",function(e){var t=e.target;if(t===root)return close("outside");if(t.closest(".rpp-x"))return close("x");if(t.closest(".rpp-no"))return close("not_now");
-if(t.closest(".rpp-share")){LS("rpp-until",String(Date.now()+CFG.snoozeDays[0]*864e5));var go=D.querySelector(".rib__go");ev("passpop_share",{where:go?"sheet":"hub"});if(go){e.preventDefault();close("click");setTimeout(function(){go.click()},280)}return}
+if(t.closest(".rpp-share")){LS("rpp-until",String(Date.now()+CFG.snoozeDays[0]*864e5));var go=D.getElementById("rtt-grp0")?D.querySelector(".rib__go"):null;ev("passpop_share",{where:go?"sheet":"hub"});if(go){e.preventDefault();close("click");setTimeout(function(){go.click()},280)}return}
 var cp=t.closest(".rpp-code");if(cp){copy(cp.getAttribute("data-c"));cp.lastChild.textContent="Copied";ev("passpop_copy");return}
 if(t.closest(".rpp-go")){var cd=root.querySelector(".rpp-code");if(cd)copy(cd.getAttribute("data-c"));LS("rpp-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link_url:${JSON.stringify(PASSPOP_HREF)}});ev("nav_remove_ads_click",{where:"popup"})}});
 D.addEventListener("keydown",key,true);

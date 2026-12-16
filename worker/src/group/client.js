@@ -707,7 +707,7 @@ function sheetReward() {
   var p = $(".ris .ris__p") || $(".ris .ris__h"); if (!p || $(".ris .rgr-note")) return;
   addCss();
   var n = d.createElement("p"); n.className = "rgr-note";
-  n.innerHTML = won() ? "<b>Premium unlocked.</b> Your code is on the bar." : "<b>Share and get Premium free.</b> Every ad gone, for life. Your code appears as soon as you share.";
+  n.innerHTML = won() ? "<b>Premium unlocked.</b> Your code is on the bar." : "<b>Share and get Premium free.</b> That is the Lifetime Christmas Event Pass: every ad gone, for life. Your code appears as soon as you share.";
   p.parentNode.insertBefore(n, p.nextSibling);
 }
 w.rttInviteReward = reward;
