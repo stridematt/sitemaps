@@ -488,8 +488,8 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(kindOf(LP), "live"); assert.ok(!isGroupPage(LP), "no group there");
   assert.ok(groupInject(`<html><head></head><body></body></html>`, LP).includes('data-kind="live"'));
   const loader = groupLoader("live").replace(/^<script[^>]*>|<\/script>$/g, "");
-  const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Watch Christmas Live Around the World (2026)</h1></body></html>`,
-    { url: SITE + LP + "#inv=Matt", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Watch Christmas Live Around the World (2026)</h1><div class="stats"><b data-k="p" data-v="4167">4,167</b><b data-k="c" data-v="742">742</b></div><button class="ksh">Share</button></body></html>`,
+    { url: SITE + LP + "?utm_source=whatsapp#inv=Matt", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
   const W = dom.window, D = W.document, ev = [], calls = [];
   const ap = D.head.appendChild.bind(D.head); D.head.appendChild = (el) => (el.tagName === "SCRIPT" && el.src ? el : ap(el));
   W.fetch = async (u) => { calls.push(u); return { json: async () => ({ ok: 1, joins: [], now: "x" }) }; };
@@ -501,7 +501,12 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   await new Promise((r) => setTimeout(r, 30));
   assert.equal(D.querySelector(".rgi"), null, "no landing card on Christmas Live");
   const bar = D.querySelector(".rib.rgl");
-  assert.equal(bar.querySelector(".rib__t").textContent, "Share Christmas Live with family");
+  assert.equal(bar.querySelector(".rib__t").textContent, "Matt shared Christmas Live with you", "arrived by a link: the bar says who sent it");
+  assert.equal(bar.querySelector(".rib__s").textContent, "Pass it on to your family");
+  assert.ok(ev.some((e) => e[0] === "invite_land" && e[1].method === "whatsapp" && e[1].inv_role === "friend"));
+  D.querySelector(".ksh").click();
+  assert.ok(D.querySelector(".ris.rgl") && !D.querySelector(".ris.rgl").hidden, "the page's own Share button opens the same sheet");
+  D.querySelector(".ris.rgl .ris__x").click();
   assert.ok(bar.querySelector(".rgh-pills > .rgh-tab + .rgr-tab"), "the loader adds How it works and the gold pill to it");
   assert.equal(bar.querySelector(".rgr-tab").getAttribute("aria-label"), "Share and get 20% off the Christmas Event Lifetime Pass");
   bar.querySelector(".rib__go").click();   // a computer: the site's own sheet
@@ -510,14 +515,17 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(sheet.querySelector(".ris__h").textContent, "Share Christmas Live with family");
   assert.match(sheet.querySelector(".rgr-note").textContent, /^Share and get 20% off/);
   assert.ok(sheet.querySelector(".rgh-q"), "How this works is in the sheet");
-  assert.deepEqual([...sheet.querySelectorAll(".ris__g .ris__n")].map((b) => b.getAttribute("data-net")), ["nextdoor", "facebook", "whatsapp", "sms", "email", "x", "copy"]);
+  assert.deepEqual([...sheet.querySelectorAll(".ris__g .ris__n")].map((b) => b.getAttribute("data-net")), ["nextdoor", "facebook", "whatsapp", "sms", "email", "pinterest", "x", "threads", "reddit", "linkedin", "bluesky", "copy", "telegram"]);
+  sheet.querySelector(".ris__nm").value = "Kelsey";
   sheet.querySelector('[data-net="nextdoor"]').click();
-  assert.match(decodeURIComponent(opened), /body=Watch Christmas live around the world with us\. New videos every day until Christmas: https:\/\/www\.rallytakesthetrain\.com\/christmas-live-around-the-world\?utm_source=nextdoor&utm_medium=share&utm_campaign=invite_bar&utm_content=live$/);
+  assert.match(decodeURIComponent(opened), /body=Watch Christmas live from 742 cities around the world with us\. 4,167 videos, and new ones every day until Christmas: https:\/\/www\.rallytakesthetrain\.com\/christmas-live-around-the-world\?utm_source=nextdoor&utm_medium=share&utm_campaign=invite_bar&utm_content=live#inv=Kelsey$/);
+  sheet.querySelector('[data-net="telegram"]').click();
+  assert.ok(opened.startsWith("https://t.me/share/url?url="));
   sheet.querySelector('[data-net="facebook"]').click();
   assert.ok(opened.startsWith("https://www.facebook.com/sharer/sharer.php?u="));
   sheet.querySelector('[data-net="copy"] span + span').dispatchEvent(new W.MouseEvent("click", { bubbles: true }));
   await new Promise((r) => setTimeout(r, 5000));   // the Nextdoor tap came first: its reward waits for the visitor to come back (4.5 s here)
-  assert.match(copied, /utm_source=copy&utm_medium=share&utm_campaign=invite_bar&utm_content=live$/);
+  assert.match(copied, /utm_source=copy&utm_medium=share&utm_campaign=invite_bar&utm_content=live#inv=Kelsey$/);
   assert.equal(D.querySelector(".rgw-code").textContent, "SHARE20", "a share unlocks the same reward");
   assert.ok(ev.some((e) => e[0] === "share" && e[1].method === "copy" && e[1].content_type === "live") && ev.some((e) => e[0] === "invite_share_click" && e[1].inv_kind === "live"));
   assert.ok(!calls.some((u) => /\/rtt\/group\/(g|claim|join)/.test(u)), "no group calls");
