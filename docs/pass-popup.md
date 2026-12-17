@@ -272,3 +272,15 @@ both the book ($16.99) and its shipping ($5.79 an order plus $2.50 an item) free
 And nothing on the site can tell a $29.99 buyer from an earlier one (the member page is the same for all), so the claim
 has to reach new buyers another way, such as the email a new member gets. Until that exists the page says "we email
 you how to claim your signed copy", and each new order needs that email sent by hand.
+
+**The free book, as built (Dec 16 2026, 9:35 PM Pacific).** Matt: "just do that with the promo code they pay shipping".
+- Squarespace discount **PASSBOOK7Q4K** ("Free signed copy for pass holders"): $16.99 off one "Rally Takes the Train
+  (Signed by the Author)", one order per customer email, never expires. The buyer pays shipping ($5.79 an order plus
+  $2.50 an item; the shop ships within the United States).
+- New buyers get the code in Squarespace's **Welcome** email (Settings, Customer Notifications, Content & Memberships,
+  Welcome: "sent when a customer purchases a pricing plan"), with the link
+  https://www.rallytakesthetrain.com/shop/p/author-signed-copy-rally-takes-the-train. People who bought before tonight
+  were welcomed already, so they never see it; their member page still offers the signed copy for $10 (RALLYFAMILY).
+- Anyone who joins with a free pass code (RALLYFREE4LIFE from the share reward, 25 uses) gets the same Welcome email, so
+  they get the book code too.
+- The page no longer says the shipping is free.
