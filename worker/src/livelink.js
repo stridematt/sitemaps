@@ -1,5 +1,6 @@
 import { adSpot } from "./adspot.js";
 import { joinFlight, flightLive } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
+import { liveAds } from "./liveads.js";   // Dec 16 2026: an AdSense unit between videos in the Christmas Live player
 import { liveRails } from "./liverails.js";   // side banners beside the page on wide screens (Dec 16 2026: the Christmas Lifetime Pass; were Viator)
 /* Dec 4 2026 (Matt, watching Christmas Live in his kitchen: "what if when someone clicked from an Encinitas event or
    city guide it could say Watch Christmas happen live in Encinitas, and took them to their city ... I want to transport
@@ -835,7 +836,7 @@ export function liveBelow(html) {
     if (liveSchema(J)) hit = true;
     return hit ? o + JSON.stringify(J).replace(/<\//g, "<\\/") + c : all;
   });
-  return liveRails(out);
+  return liveAds(liveRails(out));   // Dec 16 2026: an ad between videos in the player (src/liveads.js)
 }
 /* Structured data audit (Dec 12 2026, Matt: "audit the structured data for this page so that it ranks"). What was missing
    or stale in the page's own graph, added here so the markup says what the page now shows:

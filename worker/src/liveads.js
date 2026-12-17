@@ -1,0 +1,119 @@
+/* An ad between videos in the Christmas Live player (Dec 16 2026).
+
+   Matt: "on christmas live can we add an ad between every swipe like how we are already showing the one that go to
+   gift guides? dont break it", with an AdSense in-feed unit (client ca-pub-9969492367151468, slot 8923300643, layout
+   key -hh+z+68-1u-8p).
+
+   The player (the full screen videos you swipe through) belongs to the rally-social Worker's embed.js, which is not in
+   this repo. This file does not change it and does not call into it. It watches it from outside:
+   - the player sets a new aria-label on its window (.rgm) each time it shows a video. That is the signal for "the
+     visitor moved to another video".
+   - on that signal an ad card covers the stage: the word "Advertisement", Google's in-feed unit, and one button,
+     "Next video". The video underneath is paused once it has started (pausing only after "playing" keeps the player's
+     own stall watchdogs quiet; the player already expects pauses, a tap on the video does the same) and muted until
+     then. "Next video", a swipe up on the card, or the down/right arrow puts the card away and plays the video from
+     the start with its sound as it was.
+   - the first video of a visit to the player has no ad in front of it. Every move after that does (LA_EVERY).
+   - the ad is never on top of a playing video: Google does not allow its ads to overlap video content.
+   - no fill within a few seconds, an ad blocker, or Google's script missing: the card goes away by itself and the
+     video plays. The card can never be the thing that stops the videos.
+   - never for pass holders or the kids view (rttAdGate and their page classes).
+   If the player's markup changes (no .rgm, no .stage, no video.mv), nothing here runs.
+   GA4: live_ad_view {ad_number}, live_ad_continue {method: button|swipe|key|no_fill, seconds}.
+   Off switch: LA_ON. When Mediavine launches and AdSense comes off the site, set LA_ON to false. */
+export const LA_ON = true;
+export const LA_EVERY = 1;          // an ad before every Nth video the visitor moves to
+export const LA_CLIENT = "ca-pub-9969492367151468";
+export const LA_SLOT = "8923300643";
+export const LA_LAYOUT_KEY = "-hh+z+68-1u-8p";
+export const LA_NOFILL_MS = 5000;
+
+export const LA_CSS = '<style id="rtt-la-css">' + [
+  ".rgm .rla{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;box-sizing:border-box;padding:74px 14px 22px;background:radial-gradient(circle at 50% 30%,#16305f,#070e22 75%);color:#fff;touch-action:none}",
+  ".rgm .rla[hidden]{display:none}",
+  ".rgm .rla__k{margin:0;font:800 12px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#d5dcf0}",
+  ".rgm .rla__box{box-sizing:border-box;min-height:110px;max-height:calc(100% - 150px);overflow:hidden;border-radius:14px;background:#fff}",
+  ".rgm .rla__go{display:block;box-sizing:border-box;width:100%;min-height:52px;margin:6px 0 0;padding:12px 16px;border:0;border-radius:999px;background:#f2c14e;color:#1b1612;font:800 17px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}",
+  ".rgm .rla__go:focus-visible{outline:3px solid #fff;outline-offset:3px}",
+  ".rgm .rla__h{margin:0;font:700 13px/1.3 Nunito,system-ui,sans-serif;text-align:center;color:#d5dcf0}",
+  // while the card is up, the video's caption, its arrows and the swipe hint step back; the top bar (close, sound) stays
+  ".rgm.rla-on .info,.rgm.rla-on .nav,.rgm.rla-on .swp,.rgm.rla-on .tapsnd,.rgm.rla-on .bars{visibility:hidden}",
+  "html.rtt-adfree .rgm .rla,html.rtt-kids-mode .rgm .rla{display:none!important}",
+].join("") + "</style>";
+
+/* The browser side. Plain ES5. */
+export const LA_JS = [
+  "(function(w,d){",
+  "if(w.__rttLa)return;w.__rttLa=1;",
+  'var H=d.documentElement,EVERY=' + LA_EVERY + ',NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0;',
+  'function noAds(){try{if(w.rttNoAds||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}',
+  'function ga(n,p){try{if(typeof w.gtag==="function")w.gtag("event",n,p)}catch(e){}}',
+  // Google's script must already be on the page (the site loads it for visitors who get ads); this file never loads it
+  'function ready(){return armed&&!noAds()&&!!d.querySelector(\'script[src*="adsbygoogle.js"]\')}',
+  "function cur(m){var vs=m.querySelectorAll(\"video.mv\");for(var i=0;i<vs.length;i++){var t=vs[i].style.transform||\"\";if(t.indexOf(\"calc(\")<0)return vs[i]}return null}",
+  "function watch(m){",
+  'if(m.__rla)return;m.__rla=1;var stage=m.querySelector(".stage");if(!stage||!m.querySelector("video.mv"))return;',
+  "var first=1,card=null,v=null,wasMuted=false,t0=0,poll=0,nf=0,open=0;",
+  "function shut(how){",
+  "if(!open)return;open=0;clearInterval(poll);clearTimeout(nf);m.classList.remove(\"rla-on\");if(card){card.hidden=true;var b=card.querySelector(\".rla__box\");if(b)b.innerHTML=\"\"}",
+  'ga("live_ad_continue",{method:how,seconds:Math.round((Date.now()-t0)/1000)});',
+  "var x=v;v=null;if(x&&m.isConnected&&x===cur(m)){try{x.muted=wasMuted;if(x.currentTime>0)x.currentTime=0;var pr=x.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}",
+  'try{var c=m.querySelector(".x");if(c)c.focus({preventScroll:true})}catch(e){}',
+  "}",
+  "function show(){",
+  "if(open||!ready())return;v=cur(m);if(!v)return;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
+  "if(!card){card=d.createElement(\"div\");card.className=\"rla\";card.setAttribute(\"role\",\"group\");card.setAttribute(\"aria-label\",\"Advertisement\");",
+  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><button type="button" class="rla__go">Next video</button><p class="rla__h">The video starts when you continue</p>\';',
+  "stage.appendChild(card);",
+  'card.querySelector(".rla__go").addEventListener("click",function(e){e.stopPropagation();shut("button")});',
+  // the player listens for swipes and the wheel on its window: keep them on the card, and let a swipe up continue
+  "var ty=null;",
+  'card.addEventListener("touchstart",function(e){e.stopPropagation();ty=e.touches.length===1?e.touches[0].clientY:null},{passive:true});',
+  'card.addEventListener("touchmove",function(e){e.stopPropagation()},{passive:true});',
+  'card.addEventListener("touchend",function(e){e.stopPropagation();if(ty!==null&&e.changedTouches[0]&&e.changedTouches[0].clientY-ty<-70&&!(e.target.closest&&e.target.closest(".rla__box")))shut("swipe");ty=null});',
+  'card.addEventListener("touchcancel",function(e){e.stopPropagation();ty=null});',
+  'card.addEventListener("wheel",function(e){e.stopPropagation()},{passive:true});',
+  'card.addEventListener("click",function(e){e.stopPropagation()});',
+  "}",
+  'var box=card.querySelector(".rla__box");box.innerHTML=\'<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="' + LA_LAYOUT_KEY + '" data-ad-client="' + LA_CLIENT + '" data-ad-slot="' + LA_SLOT + '"></ins>\';',
+  "card.hidden=false;m.classList.add(\"rla-on\");",
+  // Google fills the first empty unit it finds in the page, and this page has units further up still waiting for the
+  // reader to scroll to them. Step those aside for the one call (the same thing the site's own rttAdPush does), so the
+  // request is for this unit and theirs stay untouched.
+  'var mine0=box.querySelector("ins"),others=[].filter.call(d.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])"),function(x){return x!==mine0&&!x.hasAttribute("data-anchor-status")});',
+  'others.forEach(function(x){x.classList.remove("adsbygoogle");x.classList.add("rtt-hold")});',
+  "try{(w.adsbygoogle=w.adsbygoogle||[]).push({})}catch(e){}",
+  'others.forEach(function(x){x.classList.remove("rtt-hold");x.classList.add("adsbygoogle")});',
+  'ga("live_ad_view",{ad_number:shown});',
+  // pause the video underneath once it is really playing (not before: the player treats a video that never starts as broken)
+  "var mine=v;clearInterval(poll);poll=setInterval(function(){if(!open||!m.isConnected||mine!==cur(m)){clearInterval(poll);return}try{if(!mine.paused&&mine.currentTime>0.08){mine.pause();clearInterval(poll)}}catch(e){clearInterval(poll)}},80);",
+  // nothing from Google in time: get out of the way
+  'clearTimeout(nf);nf=setTimeout(function(){if(!open)return;var i=box.querySelector("ins");var st=i&&i.getAttribute("data-ad-status");if(st==="unfilled"||!i||!i.querySelector("iframe"))shut("no_fill")},NOFILL);',
+  'try{card.querySelector(".rla__go").focus({preventScroll:true})}catch(e){}',
+  "}",
+  // the player names its window after the video it is showing: a new name is a new video
+  "new MutationObserver(function(){",
+  "if(first){first=0;return}",
+  "if(open){shut(\"swipe\");}",   // the player moved on by itself (it should not while the card is up): never stack cards
+  "moves++;if(moves%EVERY===0)show();",
+  '}).observe(m,{attributes:true,attributeFilter:["aria-label"]});',
+  'if(!m.getAttribute("aria-label"))first=1;else first=0;',
+  // arrow keys go to the player through the document: while the card is up they continue instead
+  'var key=function(e){if(!m.isConnected){d.removeEventListener("keydown",key,true);return}if(!open)return;if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();e.stopImmediatePropagation();shut("key")}};',
+  'd.addEventListener("keydown",key,true);',
+  "}",
+  // the player is added to <body> when a video is opened
+  'function scan(){var m=d.querySelector(".rgm");if(m)watch(m)}',
+  'new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType===1&&n.classList&&n.classList.contains("rgm"))watch(n)}}).observe(d.body,{childList:true});scan();',
+  "(w.rttAdGate||function(f){f()})(function(){armed=1});",
+  "})(window,document);",
+].join("\n");
+
+/* Added once, just before </body>, on the Christmas Live page only (livelink.js calls this). */
+export function liveAds(html) {
+  const out = String(html);
+  if (!LA_ON || out.includes('id="rtt-la-js"') || !out.includes('class="rally-globe"')) return out;
+  const b = out.lastIndexOf("</body>");
+  if (b < 0) return out;
+  return out.slice(0, b) + LA_CSS + `<script data-cfasync="false" id="rtt-la-js">${LA_JS}</script>` + out.slice(b);
+}

@@ -1,0 +1,38 @@
+# An ad between videos in the Christmas Live player (Dec 16 2026)
+
+Matt: "on christmas live can we add an ad between every swipe like how we are already showing the one that go to gift
+guides? dont break it", with an AdSense in-feed unit: client `ca-pub-9969492367151468`, slot `8923300643`, layout key
+`-hh+z+68-1u-8p`.
+
+- **Code:** `worker/src/liveads.js` (`liveAds`, called from `livelink.js` on
+  https://www.rallytakesthetrain.com/christmas-live-around-the-world only), `worker/test/liveads.test.mjs`.
+- **The player is not ours to edit here.** The full screen videos belong to the rally-social Worker's `embed.js`. This
+  file changes nothing in it and calls nothing in it. It watches from outside: the player gives its window (`.rgm`) a
+  new `aria-label` for each video, and that is the signal.
+- **What the visitor sees:** the first video plays as before. Each time they move to another video, a card covers the
+  stage: "Advertisement", Google's unit, and a gold "Next video" button. The video underneath is paused and silent.
+  "Next video", a swipe up on the card (outside the ad), or an arrow key puts the card away and the video plays from
+  the start. The top bar (close, sound, share) stays usable throughout.
+- **It cannot be what stops the videos:** no ad from Google within 5 seconds, an ad blocker, or Google's script missing,
+  and the card goes away by itself. If the player's markup ever changes, nothing runs.
+- **Who:** never pass holders or the kids view.
+- **How often:** `LA_EVERY = 1` (every move). Set it to 3 for an ad before every third video. `LA_ON = false` turns
+  it off.
+- **GA4:** `live_ad_view` (`ad_number`), `live_ad_continue` (`method`: button, swipe, key, no_fill; `seconds`).
+- **One thing that bit:** `adsbygoogle.push({})` fills the first empty unit in the page, and this page has units
+  further up still waiting to be scrolled to, so the first version's request went to one of those and the card stayed
+  white. The other waiting units are stepped aside for the one call, as the site's own `rttAdPush` does.
+- **Checked** in Chrome on the live page with the real player and this script added by hand: no ad on the first video;
+  on the next, the card with a filled ad, the video paused at 0.1 s and muted; "Next video" plays it; the following
+  video gets its own filled ad; the arrow key continues; closing the player works and the page scrolls again.
+  Not checked: a real phone (the swipe on the card), and many swipes in a row.
+
+## Things to keep in mind
+
+- **Google's rules.** Google does not allow its ads on top of video or in places where taps are likely to be
+  accidental. This card is not over a playing video and its button is apart from the ad, but an ad in a full screen
+  card between every swipe is an aggressive placement, and whether it is acceptable is Google's call, not ours. If the
+  AdSense account gets a policy notice about this page, set `LA_ON = false` first.
+- **Mediavine.** When Mediavine goes live and AdSense comes off the site, turn this off with the rest.
+- **Viewers.** An ad before every video is a lot. Watch `live_video_view` per session and `live_player_close` in GA4
+  for a few days; if people watch fewer videos, raise `LA_EVERY`.
