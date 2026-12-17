@@ -24,26 +24,26 @@ export const PASS_LOGO = "https://res.cloudinary.com/hxoymedx/image/upload/c_fil
 export const PASS_BENEFITS = [
   ["No ads, on every page", "Guides, events, trains, museums, the blog"],
   ["Unlimited search", "Without a pass, 2 free searches"],
-  ["Yours for life, for the whole family", "One payment. Share your login"],
+  ["A free signed copy of the book", "Rally Takes the Train, shipped free in the U.S."],
   ["Christmas Live without ads", "Christmas around the world, city by city"],
   ["Christmas Eve Express without ads", "Rally\u2019s tracker and the advent calendar"],
   ["Your Christmas planner without ads", "And the Christmas Eve service finder"],
-  ["A signed copy of the book for $10", "$6.99 off Rally Takes the Train"],
   ["First to know about new events", "By email, as they are added"],
   ["Early access to event promotions", "Members hear first"],
+  ["Yours for life, for the whole family", "One payment. Share your login"],
 ];
 // "make it even better" (Matt, the same night): the first three are the reasons to buy, so they are drawn as tiles
 export const PASS_TOP = 3;
 const ICON = [
   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500C6.500 4.300 9.500 4.300 12 6c2.500-1.700 5.500-1.700 8-.5V19c-2.500-1.200-5.500-1.200-8 .5-2.500-1.700-5.500-1.700-8-.5z"/><path d="M12 6v13.500"/></svg>',
 ];
 // the three questions people ask before paying; closed until tapped, so the page stays one screen
 export const PASS_FAQ = [
   ["Is this a subscription?", "No. You pay once and nothing renews."],
   ["Can my family use it?", "Yes. Share your login with your family. We are not counting devices."],
-  ["Do I need a pass to use the site?", "No. The guides stay free. The pass takes the ads away, opens unlimited search and adds the member perks. It is a pass for this website, not a ticket to events."],
+  ["How do I get my free book?", "After you join, we email you how to claim your signed copy of Rally Takes the Train. Shipping is free in the United States."],
 ];
 const sale = !!PROMO.code;
 const price = sale ? PROMO.now : PROMO.was;
@@ -51,7 +51,7 @@ const price = sale ? PROMO.now : PROMO.was;
 export const PASS_ONE_HTML = `<section id="rp1" aria-labelledby="rp1-h"><div class="rp1-w">`
   + `<div class="rp1-a">`
   + `<div class="rp1-id"><img src="${PASS_LOGO}" width="96" height="96" alt="Rally the corgi in a Christmas wreath" decoding="async"><div><p class="rp1-k">Rally Takes the Train</p><h1 id="rp1-h">${PASS_NAME}</h1></div></div>`
-  + `<p class="rp1-s">No ads. Unlimited search. Every Christmas, for life.</p>`
+  + `<p class="rp1-s">No ads. Unlimited search. A free signed copy of Rally Takes the Train.</p>`
   + `<div class="rp1-p">${sale ? `<s><span class="rp1-sr">Regular price </span>${PROMO.was}</s>` : ""}<b>${sale ? `<span class="rp1-sr">Now </span>` : ""}${price}</b><span class="rp1-o">one time<span class="rp1-o2"><br>never renews</span></span>${sale ? `<i class="rp1-off">${PROMO.off}</i>` : ""}</div>`
   + (sale ? `<p class="rp1-c">${PROMO.off} with code <button type="button" class="rp1-code" data-code="${PROMO.code}"><b>${PROMO.code}</b><i>Tap to copy</i></button><span class="rp1-live" aria-live="polite"></span></p>` : "")
   + `<button type="button" class="rp1-go" data-rp1="buy">Get my lifetime pass \u00b7 ${price} <span aria-hidden="true">\u2192</span></button>`
@@ -130,7 +130,7 @@ try{D.title=${JSON.stringify(PASS_NAME + " | Rally Takes the Train")}}catch(e){}
 el.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rp1],.rp1-code");if(!t)return;
 if(t.classList.contains("rp1-code")){var c=t.getAttribute("data-code"),live=el.querySelector(".rp1-live");try{navigator.clipboard.writeText(c).then(function(){live.textContent="Copied"},function(){})}catch(x){}ev("pass_code_copy",{page_variant:"one_screen"});return}
 var how=t.getAttribute("data-rp1"),o=how==="signin"?old.querySelector("[data-signin]"):old.querySelector("button.cta");
-if(how==="buy"){try{navigator.clipboard.writeText(${JSON.stringify(PROMO.code || "")})}catch(x){}t.setAttribute("aria-busy","true");setTimeout(function(){t.removeAttribute("aria-busy")},4000);ev("pass_cta_click",{page_variant:"one_screen"})}
+if(how==="buy"){${PROMO.code ? `try{navigator.clipboard.writeText(${JSON.stringify(PROMO.code)})}catch(x){}` : ""}t.setAttribute("aria-busy","true");setTimeout(function(){t.removeAttribute("aria-busy")},4000);ev("pass_cta_click",{page_variant:"one_screen"})}
 if(o)o.click();else fail()});
 ev("pass_page_view",{page_variant:"one_screen"});
 if(/[?&]buy=/.test(location.search)){/* the old page opens the sign-up window by itself for these links */}}
