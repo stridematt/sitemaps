@@ -432,3 +432,18 @@ people are going to search again if they are out of credits".
 - GA4: `search_unlock_offer` (the line was shown), `search_unlock_open` (button tapped), `search_unlock_email` now has
   `where` = `results` or `wall`.
 - Also carries the phone layout of the wall, which missed the #1384 merge.
+
+## Flights and rental cars (Dec 16 2026)
+
+Matt: "add another button below hotels in search that says need a last minute flight for the holidays?" and "also need
+a rental car for the holidays?".
+
+- Two cards in the gold promo box, under the hotel card: "Need a last minute flight for the holidays?" (Kiwi.com,
+  `https://kiwi.tpk.lv/SjZdSmVi`) and "Need a rental car for the holidays?" (GetRentACar,
+  `https://getrentacar.tpk.lv/HtL7PS1C`), both Travelpayouts links. Phones drop "for the holidays" and show each as one
+  slim row.
+- Shown Dec 1 to Jan 1 on any search with results (not the Christmas Eve services kind), like the hotel card.
+- New tab, rel sponsored nofollow; Enter never opens them. GA4: `search_flight_click`, `search_car_click`
+  (placement, partner, city, search_term, link_url).
+- Checked: the Kiwi link lands on kiwi.com with the travelpayouts affilid; the car link on getrentacar.com with the
+  travelpayouts track_id.

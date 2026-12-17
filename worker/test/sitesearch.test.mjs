@@ -246,7 +246,7 @@ assert.ok(opts.every((o) => o.id && o.getAttribute("aria-selected")), "options h
 // Dec 14 2026 (Matt): city guides, then events in those cities, come first to drive guide page views; experiences follow
 // Dec 14 2026 (Matt): until Christmas a gift guide banner sits above the first result, with the days left
 const xmasLeft = (() => { const n = new Date(); return Math.ceil((new Date(n.getFullYear(), 11, 25) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); })();
-const gp0 = opts.findIndex((o) => !/^(gift_promo|hotel|decor)$/.test(o.getAttribute("data-t")));
+const gp0 = opts.findIndex((o) => !/^(gift_promo|hotel|decor|flight|car)$/.test(o.getAttribute("data-t")));
 assert.equal(opts[0].getAttribute("data-t") === "gift_promo" ? 1 : 0, xmasLeft > 0 ? 1 : 0, "the gift banner leads before Christmas, and only then");
 // Dec 14 2026 (Matt: "add a 4th thing under gifts ... still need to decorate?"): the decorations banner follows it
 if (xmasLeft > 0) { const dc = opts.find((o) => o.getAttribute("data-t") === "decor"); assert.ok(dc && dc.getAttribute("href") === "/gift-guides/best-christmas-decorations" && /Still need to decorate\?/.test(dc.textContent) && dc.classList.contains("s-gpo"), "the decorations banner, in the gift banner's style"); assert.ok(opts.indexOf(dc) > 0 && opts.indexOf(dc) < gp0, "under the gift banner, above the results"); }
@@ -259,7 +259,7 @@ assert.match(d.querySelector(".s-gx .s-h").textContent, /The Best Christmas Expe
 assert.ok(bk.classList.contains("s-xp") && /Book/.test(bk.textContent) && /\$25/.test(bk.textContent), "a card with price and a Book button");
 assert.equal(bk.getAttribute("rel"), "sponsored nofollow noopener"); assert.equal(bk.getAttribute("target"), "_blank", "booking rows open a new tab (Dec 9 2026)");
 assert.ok(bk.querySelector(".s-tg--ad"), "still marked as a partner");
-const firstOther = opts.find((o) => !/^(book|hub|gift_promo|hotel|decor)$/.test(o.getAttribute("data-t")));
+const firstOther = opts.find((o) => !/^(book|hub|gift_promo|hotel|decor|flight|car)$/.test(o.getAttribute("data-t")));
 const hubRow = opts.find((o) => o.getAttribute("data-t") === "hub");
 assert.ok(hubRow && /^\/experiences(#santa)?$/.test(hubRow.getAttribute("href")), "the experiences group ends with a link to the /experiences hub, at the Santa section for a Santa search (Dec 10 2026)");
 assert.equal(input.getAttribute("aria-activedescendant"), firstOther.id, "Enter goes to the city guide at the top");
@@ -584,3 +584,10 @@ console.log("sitesearch ok");
   assert.ok(/data-ss-get3/.test(m.SS_JS) && /Get '\+BONUS\+' more free searches/.test(m.SS_JS), "the out-of-searches line has the button");
   assert.ok(/search_unlock_offer/.test(m.SS_JS) && /search_unlock_open/.test(m.SS_JS), "and its GA4 events");
   assert.equal((m.SS_JS.match(/<form class="s-uf"/g) || []).length, 1, "one email form, used in the line and on the wall"); }
+
+// Dec 16 2026 (Matt: "add another button below hotels in search that says need a last minute flight for the holidays?")
+{ const m = await import("../src/sitesearch.js");
+  assert.ok(m.SS_JS.includes("https://kiwi.tpk.lv/SjZdSmVi") && /Need a last minute flight/.test(m.SS_JS), "the flight card and its link");
+  assert.ok(/search_flight_click/.test(m.SS_JS) && /'+ph\+pf\+pd\+'|ph\+pf\+pd/.test(m.SS_JS), "below the hotel card, its own GA4 event");
+  assert.ok(m.SS_JS.includes("decor|flight|car)$"), "Enter never opens it");
+  assert.ok(m.SS_JS.includes("https://getrentacar.tpk.lv/HtL7PS1C") && /Need a rental car/.test(m.SS_JS) && /search_car_click/.test(m.SS_JS), "the rental car card under it"); }

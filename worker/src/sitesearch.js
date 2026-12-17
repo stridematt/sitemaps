@@ -589,6 +589,8 @@ const SVG = {
   x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/>',
   tree: '<path d="M12 3 6.5 10h3L5.5 15.5h4L6 20.5h12l-3.5-5h4L14.5 10h3z"/><path d="M12 20.5V22"/>',
+  plane: '<path d="M10.5 13.5 3 11l1.2-1.6 7.8.9 4.6-5.2c.8-.9 2.1-1 3-.2.8.8.7 2.1-.1 2.9l-5.2 4.6.9 7.8L13.6 21l-2.5-7.5Z"/>',
+  car: '<path d="M4 16.5v-4l2-5h12l2 5v4M4 16.5h16M4 12.5h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
   bed: '<path d="M3.5 18.5v-10M3.5 14.5h17v4M20.5 14.5v-2a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11.5" r="1.8"/>',
   locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7"/>'
 };
@@ -666,7 +668,7 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-tg{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;vertical-align:2px;font-family:inherit}'+
 '.s-tg--free{background:#e6f5ea;color:var(--ss-grn)}.s-tg--days{background:#fde8e7;color:#b3261e}'+
 '.s-prw{display:grid;grid-template-columns:minmax(0,1fr)}.s-pr-g,.s-pr-d{min-width:0}'+
-'@media (max-width:640px){.s-prw{gap:8px;padding:6px 12px 4px}.s-prw .s-o.s-gpo,.s-prw .s-hc{margin:0}.s-pr2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"g d" "h h"}.s-pr2 .s-pr-g{grid-area:g}.s-pr2 .s-pr-d{grid-area:d}.s-pr2 .s-pr-h{grid-area:h}'+
+'@media (max-width:640px){.s-prw{gap:8px;padding:6px 12px 4px}.s-prw .s-o.s-gpo,.s-prw .s-hc{margin:0}.s-pr2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"g d" "h h" "f f" "c c"}.s-pr2 .s-pr-g{grid-area:g}.s-pr2 .s-pr-d{grid-area:d}.s-pr2 .s-pr-h{grid-area:h}.s-pr2 .s-pr-f{grid-area:f}.s-pr2 .s-pr-c{grid-area:c}.s-pr-f{min-width:0}.s-prw .s-pr-f .s-o.s-gpo{margin:0;min-height:48px;padding:7px 10px;gap:8px}.s-prw .s-pr-f .s-ib{width:30px;height:30px;border-radius:9px}.s-prw .s-pr-f .s-on{font-size:14.5px}.s-prw .s-pr-f .s-ar{display:none}'+
 '.s-pr2 .s-o.s-gpo{min-height:52px;padding:8px 10px;gap:8px}.s-pr2 .s-gpo .s-ar{display:none}.s-pr2 .s-gpo .s-ib{width:30px;height:30px;border-radius:9px}.s-pr2 .s-gpo .s-on{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:14px;line-height:1.25}.s-pr2 .s-gpo .s-tg{margin:0}'+
 '.s-prw .s-hc{padding:8px 10px;gap:6px 10px}.s-prw .s-hc>.s-ib{display:none}.s-prw .s-hc>.s-t{flex:0 1 auto}.s-prw .s-hc{flex-wrap:nowrap;justify-content:space-between}.s-prw .s-hp{flex:0 1 auto;margin-left:auto;gap:6px}.s-prw .s-o.s-hpo{flex:0 0 auto;min-height:40px;padding:3px 10px}.s-prw .s-hpo .s-on{font-size:13px}.s-prw .s-hpo .s-om{font-size:11.5px}}'+
 '@media (max-width:380px){.s-prw .s-hc{flex-wrap:wrap;justify-content:flex-start}.s-prw .s-hc>.s-ib{display:flex;width:30px;height:30px}.s-prw .s-hp{flex:1 1 100%}.s-prw .s-o.s-hpo{flex:1 1 0}}'+
@@ -841,6 +843,10 @@ function pick(o,e){var href=o.getAttribute('data-h')||o.getAttribute('href'),q=i
  if(tt==='book'&&/\/__rtt\/book\/viator%3A/i.test(href)){var vi=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]),von=o.querySelector('.s-on');track('site_search_book_sheet',{link_url:href,item_name:von?von.textContent:'',offer_id:vi,search_term:String(q||'').slice(0,80)});try{w.rttBk.open({surface:'search',lightframe:'new_tab',placement:'site_search',id:vi,name:von?von.textContent:'',partner:'viator',price:+(o.getAttribute('data-lo')||0),cur:o.getAttribute('data-cur')||'USD',pos:+(o.getAttribute('data-i')||0),city:'',page_type:'search',kind:'christmas_experience'});w.rttBk.newTab()}catch(x){}
   if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href+(href.indexOf('?')<0?'?':'&')+'from=site_search','_blank','noopener')}return}
  if(tt==='book'){bookTab(href,o,q,e);return}
+ if(tt==='car'){track('search_car_click',{placement:'site_search',partner:'getrentacar',city:LJ&&LJ.geo?LJ.geo.nm:'',search_term:q.slice(0,80),link_url:href});
+  if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href,'_blank','noopener')}return}
+ if(tt==='flight'){track('search_flight_click',{placement:'site_search',partner:'kiwi',city:LJ&&LJ.geo?LJ.geo.nm:'',search_term:q.slice(0,80),link_url:href});
+  if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href,'_blank','noopener')}return}
  if(tt==='hotel'){track('search_hotel_click',{placement:'site_search',partner:'stay22',stay:o.getAttribute('data-stay')||'',city:LJ&&LJ.geo?LJ.geo.nm:'',search_term:q.slice(0,80),link_url:href});
   if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href,'_blank','noopener')}return}
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
@@ -865,7 +871,7 @@ function group(id,label,inner,cls,act,gc){return inner?'<div class="s-g'+(gc||''
 function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '<span class="s-dt s-dt--now" aria-hidden="true"><b>'+(e&&e>td&&!one?'Now':'Today')+'</b></span>';var t=new Date(s+'T12:00:00');return '<span class="s-dt" aria-hidden="true"><b>'+MON[t.getMonth()]+'</b><i>'+t.getDate()+'</i></span>'}
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
-var LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',DECOR='/gift-guides/best-christmas-decorations',DECOR_RX=/\b(decorat\w*|ornaments?|wreaths?|garlands?|tree\s*toppers?|stockings?|tinsel|mantel)\b/i,GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
+var FLY='https://kiwi.tpk.lv/SjZdSmVi',CAR='https://getrentacar.tpk.lv/HtL7PS1C',LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',DECOR='/gift-guides/best-christmas-decorations',DECOR_RX=/\b(decorat\w*|ornaments?|wreaths?|garlands?|tree\s*toppers?|stockings?|tinsel|mantel)\b/i,GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
 var QUICK=[['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
 var HERO='Christmas trains and experiences',PRE=null,PREst=0,phT=0,phN=0;
 // Dec 14 2026 (Matt: "make it even more engaging"): the empty sheet shows what is on near the reader this weekend
@@ -1011,7 +1017,12 @@ function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(
  // Dec 14 2026 (Matt: "add a 4th thing under gifts, same style and have it say still need to decorate?"): the
  // decorations guide, in the gift banner's gold, under the hotel card; a decorations search shows it even with no results
  if(dl>0&&j.kind!=='eve'&&((g||ev||tr||ex)||DECOR_RX.test(q)))pd='<div class="s-pr-d" role="presentation">'+opt('decor',i++,DECOR,box('tree'),'Still need to decorate?<span class="s-gx2"> Our picks for your home</span>','Decorations for the tree, front door, mantel and table','','','s-gpo')+'</div>';
- if(pv||ph||pd)h+='<div class="s-prw'+(pv&&pd?' s-pr2':'')+'" role="presentation">'+pv+ph+pd+'</div>';
+ // Dec 16 2026 (Matt: "add another button below hotels in search that says need a last minute flight for the holidays?"):
+ // Kiwi.com through Travelpayouts (kiwi.tpk.lv), Dec 1 to Jan 1, wherever the hotel card could show
+ var fn=new Date(),pf='';if(j.kind!=='eve'&&(g||ev||tr||ex)&&(fn.getMonth()===11||(fn.getMonth()===0&&fn.getDate()<=1)))pf='<div class="s-pr-f" role="presentation">'+opt('flight',i++,FLY,box('plane'),'Need a last minute flight<span class="s-gx2"> for the holidays</span>?','Compare cheap flights home for Christmas and New Year\u2019s','<span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo','s-gpo')+'</div>';
+ // Dec 16 2026 (Matt: "also need a rental car for the holidays?"): GetRentACar through Travelpayouts, same rule as flights
+ if(pf)pf+='<div class="s-pr-f s-pr-c" role="presentation">'+opt('car',i++,CAR,box('car'),'Need a rental car<span class="s-gx2"> for the holidays</span>?','Compare rental cars for Christmas and New Year\u2019s trips','<span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo','s-gpo')+'</div>';
+ if(pv||ph||pd||pf)h+='<div class="s-prw'+(pv&&pd?' s-pr2':'')+'" role="presentation">'+pv+ph+pf+pd+'</div>';
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.kind==='train'?['tr','g','ev','xt','ex','ch','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
@@ -1019,7 +1030,7 @@ function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(
  list.innerHTML=(total&&!pageOnly(j)?leftLine():'')+h;index();
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;if(total)spend(pk,j);logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
- if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo|hotel|decor)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
+ if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo|hotel|decor|flight|car)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
