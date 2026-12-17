@@ -86,7 +86,17 @@
    or pst"): the red pill before Christmas Live is the Christmas Eve Countdown (cd() below), the tracker's slot in the
    row becomes "Decorating?" (DECOR), and "My Christmas plan" (pn()) moves into the More menu on a computer and stays in
    the phone menu. The plan code itself is unchanged. The tracker page stays published; it is only off the row. */
+/* Dec 16 2026 (Matt: "move /christmas-eve-tracker where remove ads is in the header and make it Christmas Countdown -
+   Watch Live. Change Christmas Countdown button to Get Christmas Lifetime Pass and link to ads free", then "change
+   christmas train to Christmas Trains - Almost Sold Out"): the two swap places. The centre row's last link (and the
+   phone menu's) is the tracker, "Christmas Countdown - Watch Live" (tw() below; it keeps the live timer in the phone
+   menu and for screen readers); the red pill before Christmas Live is "Get Christmas Lifetime Pass" to /ad-free (ps()
+   below, never shown to a pass holder); and the first link reads "Christmas Trains - Almost Sold Out". The labels are
+   Matt's own words, dashes included. */
 const TRACKER = "/christmas-eve-tracker";
+const WATCH = "Christmas Countdown - Watch Live";
+const PASS = { href: "/ad-free", label: "Get Christmas Lifetime Pass" };
+const TRAINS = { href: "/christmas-train-rides", was: "Christmas Train Rides", label: "Christmas Trains - Almost Sold Out", html: 'Christmas Trains<span class="rtt-hn-ts"> - Almost Sold Out</span>' };
 const DECOR = { href: "/gift-guides/best-christmas-decorations", label: "Decorating?" };
 const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/experiences", DECOR.href, "/best-christmas-gifts-for-kids"];
 const XP = { href: "/experiences", label: "Christmas Experiences" };
@@ -205,7 +215,17 @@ ${STEADY_CSS("rtt-hn")}.rtt-hn-ft{display:flex;flex-wrap:wrap;justify-content:ce
 .rtt-hn-ft b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#b8443a;color:#fff;font:800 12px/1 system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.rtt-hn-more>button:after,html.rtt-hn #header .rtt-ss-btn--m{transition:none!important}}
 /* Remove Ads (Dec 9 2026): never for a pass holder */
-html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{display:none!important}
+html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af,html.rtt-adfree [data-pass-nav]{display:none!important}
+/* Dec 16 2026: the tracker link in the centre row is words only (its timer shows in the phone menu and the More menu);
+   the pass pill drops "Christmas" below 1,600px, as the countdown pill dropped a word. */
+html.rtt-hn #header .header-display-desktop .header-nav-list>.rtt-hn-tw .rtt-cd-t{display:none}
+html.rtt-hn #header .header-display-desktop .rtt-hn-tw>a{white-space:nowrap}
+.header-menu .rtt-hn-tw .header-menu-nav-item-content{justify-content:flex-start!important}
+@media (max-width:1599px){html.rtt-hn #header .header-display-desktop .rtt-ps-nav .rtt-ps-w{display:none}}
+/* The row is 1,363px with both new labels (it was 1,197px): the tracker link sits in More below 1,500px (putAf), and
+   "Christmas Trains" drops " - Almost Sold Out" below 1,280px. */
+html.rtt-hn #header .header-display-desktop .header-nav-list a{white-space:nowrap}
+@media (max-width:1279px){html.rtt-hn #header .header-display-desktop .rtt-hn-ts{display:none}}
 /* Ends today (Dec 10 2026, Matt: "update ads free header to include ends today on mobile and desktop"): on the sale's last
    day (SALE_LAST, Pacific time, the same end as the /ad-free sale banner) both Remove Ads links carry "Ends today": a red tag
    after the header link (in the centre row from 1400px, where the row has room for it; it is 1,197px with the tag) and the More/phone menu link, and " · Ends today" in the phone strip. It is drawn with CSS from the
@@ -266,7 +286,7 @@ var CAL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d
 function pn(where){var it=d.createElement("div");it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+(where==="more"?" rtt-plan-more":" rtt-plan-nav");it.setAttribute("data-plan-nav",where);
 it.innerHTML='<a href="/christmas-events-for-kids#christmas-plan" data-google-vignette="false">'+(where==="menu"?'<div class="header-menu-nav-item-content">'+planTxt()+"</div>":where==="more"?planTxt():CAL+"<span>"+planTxt()+"</span>")+"</a>";
 it.firstChild.addEventListener("click",function(e){if(w.RTTPlanStart){e.preventDefault();w.RTTPlanStart(where)}else if(d.getElementById("rtt-plan2")){e.preventDefault();w.__rttPlanWant=1;w.__rttPlanWantWhere=where}});return it}
-var TRK=${JSON.stringify(TRACKER)},DECOR=${JSON.stringify(DECOR)};
+var TRK=${JSON.stringify(TRACKER)},DECOR=${JSON.stringify(DECOR)},WATCH=${JSON.stringify(WATCH)},PASS=${JSON.stringify(PASS)},TRAINS=${JSON.stringify(TRAINS)};
 function here(){return location.pathname.replace(/\\/+$/,"")}
 function p2(x){return (x<10?"0":"")+x}
 function cdEnd(){var n=new Date(),y=n.getFullYear(),tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
@@ -276,39 +296,42 @@ function cdParts(){var ms=cdEnd()-Date.now();if(ms<=0)return {hm:"It's Christmas
 var S=Math.floor(ms/1000),dd=Math.floor(S/86400),hh=Math.floor(S%86400/3600),mm=Math.floor(S%3600/60);
 return {hm:(dd?dd+"d ":"")+p2(hh)+":"+p2(mm),s:":"+p2(S%60),a:dd?dd+(dd===1?" day":" days")+" to go":hh+(hh===1?" hour ":" hours ")+mm+(mm===1?" minute":" minutes")+" to go"}}
 function cdTick(){var x=cdParts();[].forEach.call(d.querySelectorAll(".rtt-cd-t"),function(el){var a=el.firstChild,b=el.lastChild;if(a&&a.textContent!==x.hm)a.textContent=x.hm;if(b&&b.textContent!==x.s)b.textContent=x.s});
-var v="Christmas Eve Countdown: "+x.a;[].forEach.call(d.querySelectorAll("[data-cd-nav]>a"),function(l){if(l.getAttribute("aria-label")!==v)l.setAttribute("aria-label",v)})}
+var v=WATCH+": "+x.a;[].forEach.call(d.querySelectorAll("[data-cd-nav]>a"),function(l){if(l.getAttribute("aria-label")!==v)l.setAttribute("aria-label",v)})}
 var cdTimer=0,cdOn=0;function cdRun(){if(d.hidden){if(cdTimer){clearInterval(cdTimer);cdTimer=0}return}cdTick();if(!cdTimer)cdTimer=setInterval(cdTick,1000)}
 function cdStart(){if(cdOn)return;cdOn=1;d.addEventListener("visibilitychange",cdRun);setTimeout(cdRun,0)}
-function cd(where){var it=d.createElement("div"),x=cdParts(),on=here()===TRK;
-it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-plan-nav rtt-cd-nav"+(on?(where==="menu"?" header-menu-nav-item--active":" header-nav-item--active"):"");it.setAttribute("data-cd-nav",where);
-var lbl='<span>Christmas Eve<span class="rtt-cd-w"> Countdown</span></span><span class="rtt-cd-t" aria-hidden="true"><span class="rtt-cd-hm">'+x.hm+'</span><span class="rtt-cd-s">'+x.s+"</span></span>";
-it.innerHTML='<a href="'+TRK+'" data-google-vignette="false" aria-label="Christmas Eve Countdown: '+x.a+'"'+(on?' aria-current="page"':"")+">"+(where==="menu"?'<div class="header-menu-nav-item-content">'+lbl+"</div>":lbl)+"</a>";
-it.firstChild.addEventListener("click",function(){track("nav_countdown_click",{where:where})});cdStart();return it}
+function ps(where){var it=d.createElement("div"),on=here()===PASS.href;
+it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-plan-nav rtt-ps-nav"+(on?(where==="menu"?" header-menu-nav-item--active":" header-nav-item--active"):"");it.setAttribute("data-pass-nav",where);
+var lbl='<span>Get <span class="rtt-ps-w">Christmas </span>Lifetime Pass</span>';
+it.innerHTML='<a href="'+PASS.href+'" data-google-vignette="false" aria-label="'+PASS.label+'"'+(on?' aria-current="page"':"")+">"+(where==="menu"?'<div class="header-menu-nav-item-content">'+lbl+"</div>":lbl)+"</a>";
+it.firstChild.addEventListener("click",function(){track("nav_pass_click",{where:where})});return it}
+function trains(kids){kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a||path(a)!==TRAINS.href)return;var c=a.querySelector(".header-menu-nav-item-content")||a;if(c.textContent.replace(/\\s+/g," ").trim()===TRAINS.was)c.innerHTML=TRAINS.html})}
 function decor(kids){kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a||path(a)!==TRK||x.getAttribute("data-cd-nav"))return;
 a.setAttribute("href",DECOR.href);var c=a.querySelector(".header-menu-nav-item-content");if(c)c.textContent=DECOR.label;else a.textContent=DECOR.label;
 var on=here()===DECOR.href,cls=x.classList.contains("header-menu-nav-item")?"header-menu-nav-item--active":"header-nav-item--active";x.classList.toggle(cls,on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
 a.addEventListener("click",function(){track("nav_decorating_click")})})}
 var popN=0;
-function af(where){var it=d.createElement("div");it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-hn-af";
-it.innerHTML='<a href="/ad-free" data-google-vignette="false"'+(where==="menu"?'><div class="header-menu-nav-item-content">Remove Ads</div>':' data-animation-role="header-element">Remove Ads')+"</a>";
-it.firstChild.addEventListener("click",function(){track("nav_remove_ads_click",{where:where==="menu"?"menu":it.parentNode&&it.parentNode.classList.contains("rtt-hn-pop")?"more":"row"})});return it}
+function tw(where){var it=d.createElement("div"),x=cdParts(),on=here()===TRK,m=where==="menu";
+it.className=(m?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-hn-tw rtt-cd-nav"+(on?(m?" header-menu-nav-item--active":" header-nav-item--active"):"");it.setAttribute("data-cd-nav",where);
+var chip='<span class="rtt-cd-t" aria-hidden="true"><span class="rtt-cd-hm">'+x.hm+'</span><span class="rtt-cd-s">'+x.s+"</span></span>";
+it.innerHTML='<a href="'+TRK+'" data-google-vignette="false" aria-label="'+WATCH+": "+x.a+'"'+(on?' aria-current="page"':"")+(m?'><div class="header-menu-nav-item-content"><span>'+WATCH+"</span>"+chip+"</div>":' data-animation-role="header-element"><span>'+WATCH+"</span>"+chip)+"</a>";
+it.firstChild.addEventListener("click",function(){track("nav_countdown_click",{where:m?"menu":it.parentNode&&it.parentNode.classList.contains("rtt-hn-pop")?"more":"row"})});cdStart();return it}
 function desktop(){
 [].forEach.call(d.querySelectorAll("#header .header-display-desktop .header-nav-list"),function(list){
 if(list.getAttribute("data-hn"))return;list.setAttribute("data-hn","1");
-decor([].slice.call(list.children));var xpRow=addXp([].slice.call(list.children),"nav");if(xpRow)xpRow.classList.add("rtt-hn-xp-row");
+decor([].slice.call(list.children));trains([].slice.call(list.children));var xpRow=addXp([].slice.call(list.children),"nav");if(xpRow)xpRow.classList.add("rtt-hn-xp-row");
 var items=[].slice.call(list.children).filter(function(x){return x.classList&&x.classList.contains("header-nav-item")}),more=[],live=null;
 items.forEach(function(it){var k=kind(it);if(k==="more")more.push(it);else if(k==="live")live=it});
 items.filter(function(it){return kind(it)==="main"}).sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))}).forEach(function(it){list.appendChild(it)});
-if(live&&R.classList.contains("rtt-ss-on")){var acts=list.closest(".header-display-desktop").querySelector(".header-actions");if(acts){var box=d.createElement("div");box.className="rtt-hn-live";if(EN)box.appendChild(cd("row"));box.appendChild(live);acts.appendChild(box)}}
+if(live&&R.classList.contains("rtt-ss-on")){var acts=list.closest(".header-display-desktop").querySelector(".header-actions");if(acts){var box=d.createElement("div");box.className="rtt-hn-live";if(EN)box.appendChild(ps("row"));box.appendChild(live);acts.appendChild(box)}}
 else if(live)list.insertBefore(live,list.firstChild);
-var afIt=list.querySelector('a[href="/ad-free"]')?null:af("nav");
+var afIt=list.querySelector("[data-cd-nav]")?null:tw("row");
 if(!more.length){if(afIt)list.appendChild(afIt);return}
 var id="rtt-hn-pop"+(++popN),wrap=d.createElement("div"),btn=d.createElement("button"),pop=d.createElement("div");
 wrap.className="rtt-hn-more header-nav-item";btn.type="button";btn.textContent="More";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",id);
 pop.className="rtt-hn-pop";pop.id=id;pop.hidden=true;more.forEach(function(it){pop.appendChild(it)});if(EN)pop.appendChild(pn("more"));
 wrap.appendChild(btn);wrap.appendChild(pop);list.appendChild(wrap);
 if(xpRow){var xm=xpRow.cloneNode(true);xm.classList.remove("rtt-hn-xp-row");xm.classList.add("rtt-hn-xp-more");var xa=xm.querySelector("a");if(xa)xa.textContent=XP.label;pop.insertBefore(xm,pop.firstChild)}
-if(afIt){var mq=w.matchMedia?w.matchMedia("(max-width:1199px)"):null,putAf=function(){if(R.classList.contains("rtt-ss-on")&&!(mq&&mq.matches))list.insertBefore(afIt,wrap);else pop.insertBefore(afIt,pop.firstChild)};putAf();
+if(afIt){var mq=w.matchMedia?w.matchMedia("(max-width:1499px)"):null,putAf=function(){if(R.classList.contains("rtt-ss-on")&&!(mq&&mq.matches))list.insertBefore(afIt,wrap);else pop.insertBefore(afIt,pop.firstChild)};putAf();
 if(mq){if(mq.addEventListener)mq.addEventListener("change",putAf);else if(mq.addListener)mq.addListener(putAf)}}
 var ref=list.querySelector(":scope>.header-nav-item:not(.header-nav-item--active)>a")||list.querySelector(":scope>.header-nav-item>a");if(ref){var cs=w.getComputedStyle(ref);btn.style.fontFamily=cs.fontFamily;btn.style.fontSize=cs.fontSize;btn.style.fontWeight=cs.fontWeight;btn.style.letterSpacing=cs.letterSpacing;btn.style.color=cs.color}
 function set(o,focus){btn.setAttribute("aria-expanded",o?"true":"false");pop.hidden=!o;R.classList.toggle("rtt-hn-popopen",!!o);if(o){track("nav_more_open");if(focus){var f=pop.querySelector("a");f&&f.focus()}}}
@@ -325,7 +348,7 @@ function phone(){
 [].forEach.call(d.querySelectorAll('.header-menu [data-folder="root"] .header-menu-nav-wrapper'),function(fc){
 if(fc.getAttribute("data-hn"))return;
 if(!fc.querySelector(".header-menu-nav-item"))return;
-decor([].slice.call(fc.children));addXp([].slice.call(fc.children),"menu");
+decor([].slice.call(fc.children));trains([].slice.call(fc.children));addXp([].slice.call(fc.children),"menu");
 var items=[].slice.call(fc.children).filter(function(x){return x.classList&&x.classList.contains("header-menu-nav-item")});
 if(!items.length)return;fc.setAttribute("data-hn","1");
 var first=items[0],main=[],more=[],tail=[];
@@ -333,9 +356,9 @@ items.forEach(function(it){var k=kind(it);if(k==="main")main.push(it);else if(k=
 main.sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))});
 var anchor=d.createComment("hn");fc.insertBefore(anchor,first);
 main.forEach(function(it){fc.insertBefore(it,anchor)});
-if(EN&&!fc.querySelector("[data-cd-nav]"))fc.insertBefore(cd("menu"),anchor);
+if(!fc.querySelector("[data-cd-nav]"))fc.insertBefore(tw("menu"),anchor);
 if(EN&&!fc.querySelector("[data-plan-nav]"))fc.insertBefore(pn("menu"),anchor);
-if(!fc.querySelector('a[href="/ad-free"]'))fc.insertBefore(af("menu"),anchor);
+if(EN&&!fc.querySelector("[data-pass-nav]"))fc.insertBefore(ps("menu"),anchor);
 if(more.length){var h=d.createElement("div");h.className="rtt-hn-h";h.setAttribute("role","presentation");h.textContent="More";fc.insertBefore(h,anchor);more.forEach(function(it){fc.insertBefore(it,anchor)})}
 tail.forEach(function(it){fc.appendChild(it)});
 anchor.remove();
@@ -413,6 +436,10 @@ export function hnInject(html, path) {
   // the phone menu's item-content div), never the footer or a page's own links.
   html = html.replace(/<a href="\/christmas-eve-tracker"(\s+data-animation-role="header-element")\s*>\s*Rally(?:'|&#39;|&#x27;|&rsquo;|\u2019)s Christmas Countdown\s*<\/a>/g, '<a href="' + DECOR.href + '"$1>' + DECOR.label + "</a>");
   html = html.replace(/<a href="\/christmas-eve-tracker"\s*>(\s*<div class="header-menu-nav-item-content">)\s*Rally(?:'|&#39;|&#x27;|&rsquo;|\u2019)s Christmas Countdown\s*(<\/div>)/g, '<a href="' + DECOR.href + '">$1' + DECOR.label + "$2");
+  // Dec 16 2026 (Matt): the first header link reads "Christmas Trains - Almost Sold Out", in the served markup so the
+  // first frame shows it (trains() in the script covers any copy this misses). Header markup only.
+  html = html.replace(/(<a href="\/christmas-train-rides"\s+data-animation-role="header-element"\s*>)\s*Christmas Train Rides\s*(<\/a>)/g, "$1" + TRAINS.html + "$2");
+  html = html.replace(/(<a href="\/christmas-train-rides"\s*>\s*<div class="header-menu-nav-item-content">)\s*Christmas Train Rides\s*(<\/div>)/g, "$1" + TRAINS.html + "$2");
   html = html.replace(/<button class="header-burger-btn burger"(?![^>]*aria-label)/g, '<button class="header-burger-btn burger" aria-label="Open the menu"');
   // Dec 8 2026 (voice rule, never "magical"): the email sign-up in the site-wide click gate (Squarespace code injection)
   html = html.replace("Always know what to do with your kids and make it a magical Christmas.", "Always know what to do with your kids this Christmas.");

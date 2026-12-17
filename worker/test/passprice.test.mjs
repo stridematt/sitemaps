@@ -68,7 +68,7 @@ console.log("passprice 19.99 ok");
   assert.ok(!/content:"[^"]*50% off"/.test(HN_CSS), "no 50% off tags in the header");
   const fs = await import("node:fs"); const src = fs.readFileSync(new URL("../src/headnav.js", import.meta.url), "utf8");
   assert.ok(!/content:"[^"]*50% off"/.test(src)); assert.ok(src.includes(".header-menu .rtt-hn-af .header-menu-nav-item-content{justify-content:flex-start!important;gap:0!important}"));
-  const grp = fs.readFileSync(new URL("../src/group/client.js", import.meta.url), "utf8"); assert.ok(grp.includes("Worth $29.99. Yours free.") && !grp.includes("$19.99"));
+  const grp = fs.readFileSync(new URL("../src/group/client.js", import.meta.url), "utf8"); assert.ok(!grp.includes("$19.99") && !grp.includes("Yours free"));   // Dec 16 2026: the share reward is 20% off (SHARE20), no price on the ticket
   console.log("pass promo off ok");
 }
 

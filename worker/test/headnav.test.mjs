@@ -27,7 +27,7 @@ assert.match(HN_HTML, /grid-template-columns:minmax\(0,1fr\) minmax\(320px,clamp
   assert.equal(b - a, 864e5, "one day");
   assert.equal(new Date(b).toISOString(), "2026-12-11T08:00:00.000Z", "ends with the /ad-free sale, midnight Pacific");
   assert.ok(HN_HTML.includes('R.classList.add("rtt-sale-last")') && HN_HTML.includes(JSON.stringify(SALE_LAST)));
-  assert.match(HN_HTML, /html\.rtt-sale-last #header \.header-display-desktop \.rtt-hn-af>a:after\{content:"Ends today"/);
+  // (Dec 16 2026: the Remove Ads link became the tracker link, so nothing carries rtt-hn-af any more; the rule is inert)
   assert.ok(!/rtt-sale-last \.rtt-hn-af a:/.test(HN_HTML), "never styles the phone menu link's own a:after (its arrow)");
   assert.match(HN_HTML, /html\.rtt-sale-last \.rtl-ms>span:first-child:after\{content:"\\00a0\\00b7\\00a0 Ends today"/);
   assert.ok(!/\\00a0E/.test(HN_HTML), "a CSS escape followed by a hex letter (E) reads as one character: end it with a space");
@@ -64,28 +64,30 @@ const dom = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rally
 const { window } = dom, d = window.document;
 const calls = []; window.gtag = (a, b) => calls.push(b);
 await new Promise((r) => setTimeout(r, 50));
-const txt = (els) => [...els].map((e) => e.textContent.trim());
+const txt = (els) => [...els].map((e) => e.textContent.trim().replace(/\s*(?:\d+d )?\d\d:\d\d(?::\d\d)?$/, ""));   // without the tracker link's timer
 
 assert.ok(d.documentElement.classList.contains("rtt-hn"));
 // desktop: four main sections in order, then More; Live beside the search
 const list = d.querySelector(".header-display-desktop .header-nav-list");
 // Dec 9 2026 (Matt): "Remove Ads" closes the centre row, before More, and links to the ad-free pass page
-assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Train Rides", "Christmas Events", "Christmas\u00a0Experiences", "Decorating?", "Christmas Gifts For Kids", "Remove Ads"]);
+assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas\u00a0Experiences", "Decorating?", "Christmas Gifts For Kids", "Christmas Countdown - Watch Live"]);
 // Dec 14 2026 (Matt): the tracker's slot is "Decorating?" to the decorations guide
 assert.equal(list.querySelector('a[href="/gift-guides/best-christmas-decorations"]').textContent, "Decorating?");
-assert.ok(!list.querySelector('a[href="/christmas-eve-tracker"]'), "the tracker is off the row (it is the countdown pill)");
+assert.equal(list.querySelectorAll('a[href="/christmas-eve-tracker"]').length, 1, "the tracker is on the row once, as the last link (Dec 16 2026)");
 // Dec 10 2026 (Matt): Christmas Experiences right after Christmas Events, a copy of its item; short label and a copy in More for narrow widths
 { const xr = list.querySelector(":scope > .rtt-hn-xp-row > a");
   assert.equal(xr.getAttribute("href"), "/experiences");
   assert.ok(xr.querySelector(".rtt-hn-cx"), "'Christmas ' can drop at narrower widths");
   assert.equal(xr.querySelector(".rtt-hn-cx").textContent, "Christmas\u00a0", "a space Squarespace's flex link cannot collapse (Dec 10 2026: it read ChristmasExperiences)");
   assert.match(HN_HTML, /@media \(min-width:800px\) and \(max-width:919px\)\{html\.rtt-hn #header \.rtt-hn-xp-row\{display:none!important\}/); }
-const afA = list.querySelector(":scope > .rtt-hn-af > a");
-assert.ok(afA && afA.getAttribute("href") === "/ad-free" && afA.getAttribute("data-google-vignette") === "false");
-assert.ok(list.querySelector(":scope > .rtt-hn-af").nextElementSibling.classList.contains("rtt-hn-more"), "just before More");
-assert.match(HN_HTML, /html\.rtt-adfree #header \.rtt-hn-pop \.rtt-hn-af,html\.rtt-adfree \.rtt-hn-af\{display:none!important\}/, "pass holders never see it");
+// Dec 16 2026 (Matt): that slot is the tracker, "Christmas Countdown - Watch Live"; the pill before Christmas Live is the pass
+const afA = list.querySelector(":scope > .rtt-hn-tw > a");
+assert.ok(afA && afA.getAttribute("href") === "/christmas-eve-tracker" && afA.getAttribute("data-google-vignette") === "false");
+assert.ok(list.querySelector(":scope > .rtt-hn-tw").nextElementSibling.classList.contains("rtt-hn-more"), "just before More");
+assert.match(HN_HTML, /html\.rtt-adfree \[data-pass-nav\]\{display:none!important\}/, "pass holders never see the pass pill");
+assert.equal(d.querySelector('#header a[href="/christmas-train-rides"]').textContent.trim(), "Christmas Trains - Almost Sold Out");
 afA.addEventListener("click", (e) => e.preventDefault()); afA.click();
-assert.ok(calls.includes("nav_remove_ads_click"));
+assert.ok(calls.includes("nav_countdown_click"));
 assert.ok(d.querySelector(".rtt-hn-live a[href*='christmas-live']"), "Christmas Live sits in row 1");
 const more = d.querySelector(".rtt-hn-more > button"), pop = d.querySelector(".rtt-hn-pop");
 assert.deepEqual(txt(pop.querySelectorAll("a")), ["Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
@@ -105,9 +107,11 @@ d.body.click(); assert.ok(pop.hidden, "a click elsewhere closes it");
 // phone menu: main sections first, then More
 const wrap = d.querySelector(".header-menu-nav-wrapper");
 assert.deepEqual([...wrap.children].map((x) => x.classList.contains("rtt-hn-h") ? "#" + x.textContent : x.hasAttribute("data-cd-nav") ? "COUNTDOWN" : x.textContent.trim()),
-  ["Christmas Train Rides", "Christmas Events", "Christmas Experiences", "Decorating?", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Remove Ads", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas Experiences", "Decorating?", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Get Christmas Lifetime Pass", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
 assert.equal(wrap.querySelector('a[href="/experiences"]').textContent.trim(), "Christmas Experiences", "phone menu: below Christmas Events");
-assert.equal(wrap.querySelector(".rtt-hn-af a").getAttribute("href"), "/ad-free");
+assert.equal(wrap.querySelector("[data-pass-nav] a").getAttribute("href"), "/ad-free");
+assert.equal(wrap.querySelector("[data-cd-nav] a").getAttribute("href"), "/christmas-eve-tracker");
+assert.ok(wrap.querySelector("[data-cd-nav]").textContent.startsWith("Christmas Countdown - Watch Live"));
 
 // Login and cart: hidden in the header and menu by CSS, added to the footer's links row
 assert.match(HN_HTML, /html\.rtt-hn #header \.user-accounts-link/);
@@ -221,17 +225,17 @@ const l2 = dom2.window.document.querySelector(".header-display-desktop .header-n
 assert.ok(l2.firstElementChild.querySelector("a[href*='christmas-live']"), "Live leads the nav when there is no search bar");
 assert.ok(!dom2.window.document.querySelector(".rtt-hn-live"));
 // ... and Remove Ads is the first link in its More menu, where there is room
-assert.ok(!l2.querySelector(":scope > .rtt-hn-af"));
-assert.deepEqual([...dom2.window.document.querySelectorAll(".rtt-hn-pop a")].map((a) => a.textContent.trim()), ["Remove Ads", "Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
+assert.ok(!l2.querySelector(":scope > .rtt-hn-tw"));
+assert.deepEqual([...dom2.window.document.querySelectorAll(".rtt-hn-pop a")].map((a) => a.textContent.trim().replace(/\s*(?:\d+d )?\d\d:\d\d(?::\d\d)?$/, "")), ["Christmas Countdown - Watch Live", "Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
 // a narrower computer with the search layout: the link moves into More, and back when the window widens
 { let narrow = true, onChange = null;
   const dom3 = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true,
-    beforeParse(w) { w.matchMedia = (q) => ({ get matches() { return /max-width:1199px/.test(q) ? narrow : false; }, addEventListener: (n, f) => { if (/1199/.test(q)) onChange = f; } }); } });
+    beforeParse(w) { w.matchMedia = (q) => ({ get matches() { return /max-width:1499px/.test(q) ? narrow : false; }, addEventListener: (n, f) => { if (/1499/.test(q)) onChange = f; } }); } });
   await new Promise((r) => setTimeout(r, 50)); const d3 = dom3.window.document, l3 = d3.querySelector(".header-display-desktop .header-nav-list");
-  assert.ok(!l3.querySelector(":scope > .rtt-hn-af") && d3.querySelector(".rtt-hn-pop").firstElementChild.classList.contains("rtt-hn-af"), "in More below 1200px");
+  assert.ok(!l3.querySelector(":scope > .rtt-hn-tw") && d3.querySelector(".rtt-hn-pop").firstElementChild.classList.contains("rtt-hn-tw"), "in More below 1,500px");
   narrow = false; onChange();
-  assert.ok(l3.querySelector(":scope > .rtt-hn-af") && !d3.querySelector(".rtt-hn-pop .rtt-hn-af"), "back in the row from 1200px");
-  assert.equal(d3.querySelectorAll('#header .header-display-desktop a[href="/ad-free"]').length, 1, "one link, moved"); }
+  assert.ok(l3.querySelector(":scope > .rtt-hn-tw") && !d3.querySelector(".rtt-hn-pop .rtt-hn-tw"), "back in the row from 1,500px");
+  assert.equal(d3.querySelectorAll('#header .header-display-desktop a[href="/christmas-eve-tracker"]').length, 1, "one link, moved"); }
 
 console.log("headnav ok");
 
