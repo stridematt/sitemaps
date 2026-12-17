@@ -49,3 +49,9 @@ On screens up to 640px wide, or any touch screen, the card is laid out for a thu
 Checked in a phone-sized test browser on the live page with the real player at 390x780 and 360x640 (a stand-in box
 where the ad goes, since the test browser gets no ad): button at the bottom, no scrolling, a real swipe up puts the
 card away and the same video stays up. Not checked on a real phone.
+
+**A way out of the ads (10:35 PM Pacific).** Matt: "add remove ads with christmas lifetime pass button to it ... below
+next video". Under "Next video" the card has an outlined button, "Remove ads with the Christmas Lifetime Pass", to
+https://www.rallytakesthetrain.com/ad-free. It opens in a new tab (as the player's gift guide link does), so the videos
+are still there when the visitor comes back. GA4: `live_ad_pass_click` (`ad_number`). 46px tall on computers, 48px on
+phones; "Next video" stays the bigger, brighter button.
