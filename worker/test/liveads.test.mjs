@@ -73,7 +73,7 @@ await t('phones: the button is last and thumb sized, the card says to swipe up, 
   await sleep(30); next(pl, 1); await sleep(200); const card = d.querySelector('.rla');
   assert.equal(card.lastElementChild.previousElementSibling.className, 'rla__go', 'Next video sits at the thumb');
   // Matt: "add remove ads with christmas lifetime pass button to it ... below next video"
-  const pass = card.lastElementChild; assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free');
+  const pass = card.lastElementChild; assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free?from=live');
   assert.equal(pass.getAttribute('target'), null, 'same tab: quicker to appear on a phone than a new tab');
   assert.equal(pass.querySelector('b').textContent, 'Remove ads for life'); assert.equal(pass.querySelector('small').textContent, 'Christmas Lifetime Pass \u00b7 $29.99 once');
   assert.match(pass.querySelector('img').getAttribute('src'), /Rally_Takes_The_Train_Christmas\.png$/); assert.equal(pass.querySelector('img').getAttribute('alt'), '');

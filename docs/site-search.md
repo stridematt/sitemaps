@@ -414,3 +414,36 @@ Matt: "Give an email address to unlock 3 more searches. do this and send through
 - GA4: `search_unlock_email` (the key event to star), `search_unlock_error`, and `search_paywall_view` now carries
   `email_offer`.
 - Zapier: the Code step routes by signup page; check that `lead_source=search-unlock` lands in the Sender group you want.
+- Phones (Dec 16 2026, Matt: "mobile optimize it"): the wreath sits beside the heading, one short line ("Add your email to
+  unlock 3 more, free."), the email label is read out but not shown, input and buttons full width at 46 to 48px, the
+  keyboard shows Go, and the form scrolls into view when the keyboard opens. The whole wall, sign in included, fits on
+  an iPhone SE (568px tall); the pass button stays on one line down to 320px. Computers keep the longer layout.
+
+## Get 3 more, before the wall (Dec 16 2026)
+
+Matt: "after their second search show a button that opens a section to enter email to get 3 more searches. i dont think
+people are going to search again if they are out of credits".
+
+- When the second search counts (1.4 s on screen), the gold line at the top of its results becomes "That was your last
+  free search. Add your email to get 3 more, free.", a red "Get 3 more free searches" button, and a pass link.
+- The button opens the same email form as the wall, in place, cursor in the box. Unlocking says "Unlocked. You have 3
+  more free searches." and leaves the results as they are. Same hook, tags and checks as the wall's unlock.
+- Only for people who have not given an email yet; the wall keeps its own form for anyone who skips the button.
+- GA4: `search_unlock_offer` (the line was shown), `search_unlock_open` (button tapped), `search_unlock_email` now has
+  `where` = `results` or `wall`.
+- Also carries the phone layout of the wall, which missed the #1384 merge.
+
+## Flights and rental cars (Dec 16 2026)
+
+Matt: "add another button below hotels in search that says need a last minute flight for the holidays?" and "also need
+a rental car for the holidays?".
+
+- Two cards in the gold promo box, under the hotel card: "Need a last minute flight for the holidays?" (Kiwi.com,
+  `https://kiwi.tpk.lv/SjZdSmVi`) and "Need a rental car for the holidays?" (GetRentACar,
+  `https://getrentacar.tpk.lv/HtL7PS1C`), both Travelpayouts links. Phones drop "for the holidays" and show each as one
+  slim row.
+- Shown Dec 1 to Jan 1 on any search with results (not the Christmas Eve services kind), like the hotel card.
+- New tab, rel sponsored nofollow; Enter never opens them. GA4: `search_flight_click`, `search_car_click`
+  (placement, partner, city, search_term, link_url).
+- Checked: the Kiwi link lands on kiwi.com with the travelpayouts affilid; the car link on getrentacar.com with the
+  travelpayouts track_id.
