@@ -51,15 +51,20 @@ await t('Next video: the card goes, the video plays from the start with its soun
   assert.equal(w.__ev[1][0], 'live_ad_continue'); assert.equal(w.__ev[1][1].method, 'button');
   next(pl, 2); await sleep(200); assert.ok(!d.querySelector('.rla').hidden, 'and again before the next one'); assert.equal(w.adsbygoogle.length, 2);
 });
-await t('the player\'s own swipe, wheel and arrow keys do not reach it while the card is up', async () => {
-  const { w, d, open, next } = world(); const pl = open(); let reached = 0, keys = 0;
-  ['touchstart', 'touchend', 'wheel', 'click'].forEach((e) => pl.m.addEventListener(e, () => reached++)); d.addEventListener('keydown', () => keys++);
-  await sleep(30); next(pl, 1); await sleep(200); const card = d.querySelector('.rla');
-  card.dispatchEvent(new w.Event('wheel', { bubbles: true })); card.dispatchEvent(new w.Event('click', { bubbles: true }));
-  assert.equal(reached, 0);
-  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
-  assert.equal(keys, 0, 'the arrow continued instead of skipping'); assert.ok(card.hidden);
-  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })); assert.equal(keys, 1, 'with no card the player gets its keys');
+await t('a computer: the arrows stay; an arrow, the wheel or an arrow key continues instead of skipping the video underneath', async () => {
+  assert.ok(!/\.rgm\.rla-on [^{]*\.nav[^{]*\{visibility:hidden/.test(LA_CSS), 'the arrows are not hidden');
+  const mk = async () => { const x = world(); const pl = x.open(); const nav = x.d.createElement('button'); nav.className = 'nav next'; pl.m.appendChild(nav); let skipped = 0, wheels = 0; nav.addEventListener('click', () => skipped++); pl.m.addEventListener('wheel', () => wheels++); await sleep(30); x.next(pl, 1); await sleep(200); return { ...x, pl, nav, card: x.d.querySelector('.rla'), skipped: () => skipped, wheels: () => wheels }; };
+  { const z = await mk(); z.nav.click(); assert.ok(z.card.hidden && !z.pl.vs[1]._paused); assert.equal(z.skipped(), 0, 'the arrow continued; the player did not skip'); assert.equal(z.w.__ev[1][1].method, 'arrow');
+    z.nav.click(); assert.equal(z.skipped(), 1, 'with no card the arrow is the player\'s again'); }
+  { const z = await mk(); const wheel = (dy) => { const e = new z.w.Event('wheel', { bubbles: true, cancelable: true }); e.deltaY = dy; z.card.dispatchEvent(e); };
+    wheel(60); assert.ok(!z.card.hidden, 'the tail of the swipe that brought this video does not dismiss its ad (card up under half a second)');
+    await sleep(520); wheel(60); assert.ok(z.card.hidden, 'a new scroll continues'); assert.equal(z.w.__ev[1][1].method, 'wheel');
+    wheel(60); wheel(60); assert.equal(z.wheels(), 0, 'the rest of that same scroll is swallowed, so the video is not skipped');
+    await sleep(260); wheel(60); assert.equal(z.wheels(), 1, 'the next scroll is the player\'s again'); }
+  { const z = await mk(); let keys = 0; z.d.addEventListener('keydown', () => keys++);
+    z.d.dispatchEvent(new z.w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })); assert.equal(keys, 0); assert.ok(z.card.hidden);
+    z.d.dispatchEvent(new z.w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })); assert.equal(keys, 1, 'with no card the player gets its keys'); }
+  { const z = await mk(); let reached = 0; z.pl.m.addEventListener('click', (e) => { if (!e.target.closest('.nav')) reached++; }); z.card.dispatchEvent(new z.w.Event('click', { bubbles: true })); assert.equal(reached, 0, 'a click on the card does not reach the player (it closes on a click outside the stage)'); }
 });
 await t('phones: the button is last and thumb sized, the card says to swipe up, and a swipe up outside the ad continues', async () => {
   assert.match(LA_CSS, /@media \(max-width:640px\),\(pointer:coarse\)\{[^@]*\.rla__go\{min-height:58px/); assert.ok(LA_CSS.includes('env(safe-area-inset-bottom)'));

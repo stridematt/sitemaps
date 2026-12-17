@@ -61,7 +61,9 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   "@media (prefers-reduced-motion:reduce){.rgm .rla__go:active,.rgm .rla__pass:active{transform:none}.rgm .rla__pass{transition:none}}",
   "@media (forced-colors:active){.rgm .rla__pass{border:2px solid ButtonText}}",
   // while the card is up, the video's caption, its arrows and the swipe hint step back; the top bar (close, sound) stays
-  ".rgm.rla-on .info,.rgm.rla-on .nav,.rgm.rla-on .swp,.rgm.rla-on .tapsnd,.rgm.rla-on .bars{visibility:hidden}",
+  // (Dec 16, 11:10 PM, Matt on a computer: "the arrows removed and i cant swipe past the first ad fix it": the arrows
+  // stay now, and they, the wheel and a trackpad swipe all continue past the card.)
+  ".rgm.rla-on .info,.rgm.rla-on .swp,.rgm.rla-on .tapsnd,.rgm.rla-on .bars{visibility:hidden}",
   "html.rtt-adfree .rgm .rla,html.rtt-kids-mode .rgm .rla{display:none!important}",
 ].join("") + "</style>";
 
@@ -87,7 +89,7 @@ export const LA_JS = [
   "function show(){",
   "if(open||!ready())return;v=cur(m);if(!v)return;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
   "if(!card){card=d.createElement(\"div\");card.className=\"rla\";card.setAttribute(\"role\",\"group\");card.setAttribute(\"aria-label\",\"Advertisement\");",
-  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">The video starts when you continue</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Lifetime Pass \u00b7 ' + LA_PASS_PRICE + ' once</small></span><i aria-hidden="true">\u203a</i></a>\';',
+  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">Scroll, press an arrow or click Next video to keep watching</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Lifetime Pass \u00b7 ' + LA_PASS_PRICE + ' once</small></span><i aria-hidden="true">\u203a</i></a>\';',
   "stage.appendChild(card);",
   'card.querySelector(".rla__go").addEventListener("click",function(e){e.stopPropagation();shut("button")});',
   // Matt: "add remove ads with christmas lifetime pass button to it ... below next video", then "make the remove ads
@@ -101,7 +103,6 @@ export const LA_JS = [
   'card.addEventListener("touchmove",function(e){e.stopPropagation()},{passive:true});',
   'card.addEventListener("touchend",function(e){e.stopPropagation();var dy=ty!==null&&e.changedTouches[0]?e.changedTouches[0].clientY-ty:0;if((dy<-60||dy<-28&&Date.now()-tt<320)&&!(e.target.closest&&e.target.closest(".rla__box")))shut("swipe");ty=null});',
   'card.addEventListener("touchcancel",function(e){e.stopPropagation();ty=null});',
-  'card.addEventListener("wheel",function(e){e.stopPropagation()},{passive:true});',
   'card.addEventListener("click",function(e){e.stopPropagation()});',
   "}",
   'var box=card.querySelector(".rla__box");box.innerHTML=\'<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="' + LA_LAYOUT_KEY + '" data-ad-client="' + LA_CLIENT + '" data-ad-slot="' + LA_SLOT + '"></ins>\';',
@@ -127,6 +128,18 @@ export const LA_JS = [
   "moves++;if(moves%EVERY===0)show();",
   '}).observe(m,{attributes:true,attributeFilter:["aria-label"]});',
   'if(!m.getAttribute("aria-label"))first=1;else first=0;',
+  // On a computer people move on with the side arrows, the wheel or a two finger swipe on the trackpad. While the card
+  // is up each of those continues (puts the card away and plays the video) instead of skipping the video underneath.
+  'm.addEventListener("click",function(e){if(!open)return;var a=e.target.closest&&e.target.closest(".nav");if(!a)return;e.preventDefault();e.stopImmediatePropagation();shut("arrow")},true);',
+  // A trackpad keeps sending wheel events for a second after the fingers lift. The swipe that brought this video (and
+  // this card) must not also dismiss the card, and the swipe that dismisses the card must not also skip the video. So
+  // only a new gesture counts (a pause of 200ms since the last wheel event, and the card up for half a second), and
+  // after it the rest of that gesture is swallowed.
+  "var lastW=0,quiet=0;",
+  'm.addEventListener("wheel",function(e){var now=Date.now(),fresh=now-lastW>200;lastW=now;',
+  "if(open){e.preventDefault();e.stopImmediatePropagation();if(fresh&&now-t0>500&&Math.abs(e.deltaY)>=8&&!(e.target.closest&&e.target.closest(\".rla__box\"))){shut(\"wheel\");quiet=now+1200}return}",
+  "if(now<quiet){if(fresh){quiet=0;return}e.preventDefault();e.stopImmediatePropagation()}",
+  "},{capture:true,passive:false});",
   // arrow keys go to the player through the document: while the card is up they continue instead
   'var key=function(e){if(!m.isConnected){d.removeEventListener("keydown",key,true);return}if(!open)return;if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();e.stopImmediatePropagation();shut("key")}};',
   'd.addEventListener("keydown",key,true);',
