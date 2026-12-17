@@ -1,6 +1,6 @@
 import { adSpot } from "./adspot.js";
 import { joinFlight, flightLive } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
-import { liveRails } from "./liverails.js";   // Dec 12 2026: Viator banners beside the page on wide screens
+import { liveRails } from "./liverails.js";   // side banners beside the page on wide screens (Dec 16 2026: the Christmas Lifetime Pass; were Viator)
 /* Dec 4 2026 (Matt, watching Christmas Live in his kitchen: "what if when someone clicked from an Encinitas event or
    city guide it could say Watch Christmas happen live in Encinitas, and took them to their city ... I want to transport
    people into that experience from city pages, event pages and the hub").
