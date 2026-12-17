@@ -5,4 +5,4 @@
 - Scope: the page someone lands on from an "Invite a friend" link (#inv=Name), on event pages and guides
 - Files I will change: worker/src/group/* (new), worker/src/index.js (routes and one inject call), worker/offers/invite_groups.sql (new), worker/test/group.test.mjs (new), .github/workflows/worker.yml (test list), docs/invite-groups.md (new)
 - Files I will regenerate: none
-- Status: done (PR #1310), kinds and How this works in a second PR
+- Status: done. All PRs merged (#1310 to #1381); handoff in docs/agents/invite-share-handoff.md
