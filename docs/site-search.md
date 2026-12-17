@@ -414,3 +414,7 @@ Matt: "Give an email address to unlock 3 more searches. do this and send through
 - GA4: `search_unlock_email` (the key event to star), `search_unlock_error`, and `search_paywall_view` now carries
   `email_offer`.
 - Zapier: the Code step routes by signup page; check that `lead_source=search-unlock` lands in the Sender group you want.
+- Phones (Dec 16 2026, Matt: "mobile optimize it"): the wreath sits beside the heading, one short line ("Add your email to
+  unlock 3 more, free."), the email label is read out but not shown, input and buttons full width at 46 to 48px, the
+  keyboard shows Go, and the form scrolls into view when the keyboard opens. The whole wall, sign in included, fits on
+  an iPhone SE (568px tall); the pass button stays on one line down to 320px. Computers keep the longer layout.
