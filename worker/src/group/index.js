@@ -57,9 +57,14 @@ const PAGE_RE = /^\/(?:christmas-events\/[a-z0-9-]+|[a-z]+(?:-[a-z]+)*-events\/(
 export const isGroupPage = (p) => PAGE_RE.test(String(p || "").replace(/\/+$/, ""));
 // Gift guides get the script too, for the bar's words, "How this works" and their own landing card, but no group.
 const GIFT_RE = /^\/gift-guides\/[a-z0-9-]+$/;
+// Dec 17 2026 (Matt: "add the share to /christmas-live-around-the-world and have it be the same share and get 20% off
+// and how it works but share christmas live with family"): the footer script does not put its bar on Christmas Live, so
+// the invite script builds the same bar and a share sheet there itself (liveBar() in client.js). No group, like gift guides.
+export const LIVE_PATH = "/christmas-live-around-the-world";
 export function kindOf(p) {
   const s = String(p || "").replace(/\/+$/, "");
   if (GIFT_RE.test(s)) return "gift";
+  if (s === LIVE_PATH) return "live";
   if (!isGroupPage(s)) return "";
   if (/^\/christmas-train-rides\//.test(s)) return "train";
   if (s === "/experiences") return "exp";

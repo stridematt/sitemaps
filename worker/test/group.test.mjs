@@ -50,7 +50,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.equal(groupAsset("/rtt/group.old.js", "GET").headers.get("cache-control"), "public, max-age=600", "an older name gets today's script briefly");
   new Function(GROUP_JS);
   assert.ok(!/[–—]|magical/i.test(GROUP_JS), "voice: no dashes, never magical");
-  assert.ok(GROUP_JS.length < 115000, "small: " + GROUP_JS.length);
+  assert.ok(GROUP_JS.length < 125000, "small: " + GROUP_JS.length);
   console.log("ok pages and script", GROUP_JS.length);
 }
 
@@ -480,6 +480,54 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.match(body, /^Want to come\? https:\/\/www\.rallytakesthetrain\.com\/christmas-events\/[a-z0-9-]+\?utm_source=nextdoor&utm_medium=share&utm_campaign=invite_bar&utm_content=event#inv=Kel&g=[a-z0-9]{10}$/, body);
   assert.ok(ev.some((e) => e[0] === "share" && e[1].method === "nextdoor") && ev.some((e) => e[0] === "invite_share_click" && e[1].method === "nextdoor"));
   console.log("ok social");
+}
+
+// Christmas Live: the script builds the bar and a share sheet itself, with the same reward and How it works
+{
+  const LP = "/christmas-live-around-the-world";
+  assert.equal(kindOf(LP), "live"); assert.ok(!isGroupPage(LP), "no group there");
+  assert.ok(groupInject(`<html><head></head><body></body></html>`, LP).includes('data-kind="live"'));
+  const loader = groupLoader("live").replace(/^<script[^>]*>|<\/script>$/g, "");
+  const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Watch Christmas Live Around the World (2026)</h1></body></html>`,
+    { url: SITE + LP + "#inv=Matt", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+  const W = dom.window, D = W.document, ev = [], calls = [];
+  const ap = D.head.appendChild.bind(D.head); D.head.appendChild = (el) => (el.tagName === "SCRIPT" && el.src ? el : ap(el));
+  W.fetch = async (u) => { calls.push(u); return { json: async () => ({ ok: 1, joins: [], now: "x" }) }; };
+  W.gtag = (...a) => ev.push([a[1], a[2]]);
+  let opened = null; W.open = (u) => { opened = u; return null; };
+  let copied = null; Object.defineProperty(W.navigator, "clipboard", { value: { writeText: async (s) => { copied = s; } }, configurable: true });
+  W.eval(loader.replace("<script id", "<x id")); W.eval('document.head.insertAdjacentHTML("beforeend", \'<script id="rtt-grp0" data-kind="live" type="text/plain"></script>\')');
+  W.eval(GROUP_JS);
+  await new Promise((r) => setTimeout(r, 30));
+  assert.equal(D.querySelector(".rgi"), null, "no landing card on Christmas Live");
+  const bar = D.querySelector(".rib.rgl");
+  assert.equal(bar.querySelector(".rib__t").textContent, "Share Christmas Live with family");
+  assert.ok(bar.querySelector(".rgh-pills > .rgh-tab + .rgr-tab"), "the loader adds How it works and the gold pill to it");
+  assert.equal(bar.querySelector(".rgr-tab").getAttribute("aria-label"), "Share and get 20% off the Christmas Event Lifetime Pass");
+  bar.querySelector(".rib__go").click();   // a computer: the site's own sheet
+  await new Promise((r) => setTimeout(r, 10));
+  const sheet = D.querySelector(".ris.rgl");
+  assert.equal(sheet.querySelector(".ris__h").textContent, "Share Christmas Live with family");
+  assert.match(sheet.querySelector(".rgr-note").textContent, /^Share and get 20% off/);
+  assert.ok(sheet.querySelector(".rgh-q"), "How this works is in the sheet");
+  assert.deepEqual([...sheet.querySelectorAll(".ris__g .ris__n")].map((b) => b.getAttribute("data-net")), ["nextdoor", "facebook", "whatsapp", "sms", "email", "x", "copy"]);
+  sheet.querySelector('[data-net="nextdoor"]').click();
+  assert.match(decodeURIComponent(opened), /body=Watch Christmas live around the world with us\. New videos every day until Christmas: https:\/\/www\.rallytakesthetrain\.com\/christmas-live-around-the-world\?utm_source=nextdoor&utm_medium=share&utm_campaign=invite_bar&utm_content=live$/);
+  sheet.querySelector('[data-net="facebook"]').click();
+  assert.ok(opened.startsWith("https://www.facebook.com/sharer/sharer.php?u="));
+  sheet.querySelector('[data-net="copy"] span + span').dispatchEvent(new W.MouseEvent("click", { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 5000));   // the Nextdoor tap came first: its reward waits for the visitor to come back (4.5 s here)
+  assert.match(copied, /utm_source=copy&utm_medium=share&utm_campaign=invite_bar&utm_content=live$/);
+  assert.equal(D.querySelector(".rgw-code").textContent, "SHARE20", "a share unlocks the same reward");
+  assert.ok(ev.some((e) => e[0] === "share" && e[1].method === "copy" && e[1].content_type === "live") && ev.some((e) => e[0] === "invite_share_click" && e[1].inv_kind === "live"));
+  assert.ok(!calls.some((u) => /\/rtt\/group\/(g|claim|join)/.test(u)), "no group calls");
+  D.querySelector(".rgw__c").dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  W.rttInviteHelp("bar");
+  const h = D.querySelector(".rgh__c");
+  assert.equal(h.querySelector(".rgh__t").textContent, "Watch Christmas together");
+  assert.deepEqual([...h.querySelectorAll(".rgh-sh")].map((x) => x.textContent), ["Share Christmas Live", "They watch with you", "New videos every day"]);
+  assert.ok(!/[\u2013\u2014!]/.test(h.textContent + sheet.textContent) && !/magical/i.test(h.textContent + sheet.textContent), "voice");
+  console.log("ok christmas live");
 }
 console.log("group tests passed");
 process.exit(0);   // the bar watcher keeps a timer in each test window
