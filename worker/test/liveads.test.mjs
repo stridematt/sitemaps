@@ -66,14 +66,19 @@ await t('phones: the button is last and thumb sized, the card says to swipe up, 
   assert.ok(LA_CSS.includes('.rgm .rla__h1{display:none}.rgm .rla__h2{display:inline}'));
   const { w, d, open, next } = world(); const pl = open(); let reached = 0; ['touchstart', 'touchmove', 'touchend'].forEach((e) => pl.m.addEventListener(e, () => reached++));
   await sleep(30); next(pl, 1); await sleep(200); const card = d.querySelector('.rla');
-  assert.equal(card.lastElementChild.className, 'rla__go', 'the button is the last thing on the card'); assert.match(card.querySelector('.rla__h2').textContent, /Swipe up to keep watching/);
+  assert.equal(card.lastElementChild.previousElementSibling.className, 'rla__go', 'Next video sits at the thumb');
+  // Matt: "add remove ads with christmas lifetime pass button to it ... below next video"
+  const pass = card.lastElementChild; assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free'); assert.equal(pass.getAttribute('target'), '_blank');
+  assert.equal(pass.textContent, 'Remove ads with the Christmas Lifetime Pass'); assert.match(LA_CSS, /\.rgm \.rla__pass\{[^}]*min-height:46px/);
+  pass.addEventListener('click', (e) => e.preventDefault()); pass.click();
+  assert.ok(!card.hidden, 'the card stays; the pass opens in a new tab'); assert.equal(w.__ev[w.__ev.length - 1][0], 'live_ad_pass_click'); assert.equal(reached, 0); assert.match(card.querySelector('.rla__h2').textContent, /Swipe up to keep watching/);
   const touch = (el, type, y) => { const e = new w.Event(type, { bubbles: true }); e.touches = type === 'touchend' ? [] : [{ clientY: y }]; e.changedTouches = [{ clientY: y }]; el.dispatchEvent(e); };
   // a swipe that starts on the ad itself does nothing (that is the reader scrolling or tapping the ad)
   const box = card.querySelector('.rla__box'); touch(box, 'touchstart', 600); touch(box, 'touchend', 300); assert.ok(!card.hidden);
   // a swipe down does nothing; a swipe up on the card continues
   touch(card, 'touchstart', 300); touch(card, 'touchend', 600); assert.ok(!card.hidden);
   touch(card, 'touchstart', 600); touch(card, 'touchmove', 500); touch(card, 'touchend', 480);
-  assert.ok(card.hidden && !pl.vs[1]._paused); assert.equal(w.__ev[1][1].method, 'swipe'); assert.equal(reached, 0, 'the player never saw those touches');
+  assert.ok(card.hidden && !pl.vs[1]._paused); assert.equal(w.__ev[w.__ev.length - 1][1].method, 'swipe'); assert.equal(reached, 0, 'the player never saw those touches');
 });
 await t('no fill: the card puts itself away and the video plays', async () => {
   const { w, d, open, next } = world(); const pl = open(); await sleep(30);
