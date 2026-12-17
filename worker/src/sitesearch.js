@@ -26,6 +26,7 @@ import { XN_Z3, geoShard } from "./hubsearch.js";
 import { WK_CITIES } from "./wk-cities/index.js";
 import { BK_TRACK } from "./bktrack.js";
 import { PROMO } from "./pass-price.js";
+import { PASS_LOGO } from "./pass-one.js";
 /* The search paywall (Dec 16 2026, Matt: "paywall search and only allow 2 free searches and make them sign up for the
    christmas lifetime pass to get unlimited search", "2 free searches remaining"). A search counts the way the search
    log's "view" does: results with at least one guide, event, train or service stayed on screen 1.4 seconds. Searching
@@ -594,7 +595,7 @@ function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= 
 export const SS_JS = String.raw`${BK_TRACK}
 (function(){'use strict';
 var d=document,w=window,HUB='/christmas-events-for-kids',API='${SS_PATH}',LOG='/rtt/search-log',REQ='/rtt/search-request';
-var PW=${SS_PAYWALL_ON?1:0},FREE=${SS_FREE},PASS='${SS_PASS_HREF}',PWP='${PW_PRICE}',MEM,memP;
+var PWL='${PASS_LOGO}',PW=${SS_PAYWALL_ON?1:0},FREE=${SS_FREE},PASS='${SS_PASS_HREF}',PWP='${PW_PRICE}',MEM,memP;
 var IC=${JSON.stringify(SVG)};
 function ic(n,c){return '<svg class="'+(c||'s-i')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
 var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4f6fa;--ss-acc:#1f3762;--ss-red:#b4232a;--ss-grn:#146c34}'+
@@ -610,7 +611,7 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-b:hover{background:var(--ss-soft);color:var(--ss-ink)}.s-b .s-i{width:20px;height:20px}.s-b[hidden]{display:none}'+
 '.s-bar,.s-prog,.s-fl,.s-ft{flex:none}'+
 '.s-left{margin:10px 18px 4px;padding:9px 12px;border-radius:12px;background:#fff8e6;border:1px solid #f1dfa6;color:var(--ss-ink);font-size:14px;line-height:1.45}.s-left b{font-weight:800}.s-left a{color:var(--ss-acc);font-weight:700;text-decoration:underline;text-underline-offset:2px}'+
-'.s-pw{margin:18px 16px 8px;padding:24px 20px 20px;border-radius:18px;border:1px solid #f1dfa6;background:linear-gradient(180deg,#fffaf0,#fff);text-align:center}.s-pwi{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--ss-acc);color:#fff}.s-pwi .s-i{width:26px;height:26px;color:#fff}'+
+'.s-pw{margin:18px 16px 8px;padding:24px 20px 20px;border-radius:18px;border:1px solid #f1dfa6;background:linear-gradient(180deg,#fffaf0,#fff);text-align:center}.s-pwi{display:block;width:96px;height:96px;margin:0 auto;object-fit:contain;mix-blend-mode:multiply}@media (max-height:640px){.s-pwi{width:72px;height:72px}}'+
 '.s-pw h3{margin:14px 0 6px!important;font-size:20px!important;line-height:1.25!important;font-weight:800;color:var(--ss-ink)}.s-pw p{margin:0 auto 16px!important;max-width:30em;color:var(--ss-sub);font-size:15px;line-height:1.5}'+
 '.s-pwb{display:flex;align-items:center;justify-content:center;min-height:50px;max-width:360px;margin:0 auto;padding:0 20px;border-radius:999px;background:var(--ss-red);color:#fff!important;font-weight:800;font-size:16px;text-decoration:none!important}.s-pwb:hover{filter:brightness(1.06)}.s-pwb:focus-visible,.s-pwl:focus-visible{outline:3px solid #f0b429;outline-offset:2px}'+
 '.s-pw small{display:block;margin-top:8px;color:var(--ss-sub);font-size:13px}.s-pwl{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--ss-acc)!important;font-size:14px;font-weight:700;text-decoration:underline!important;text-underline-offset:2px}'+
@@ -932,7 +933,7 @@ function walled(k,j){if(!PW||member()||MEM===null||!k||pageOnly(j)||(j&&j.blocke
 function spend(k,j){if(!PW||member()||!k||pageOnly(j))return;var u=used();if(u.indexOf(k)>=0)return;u.push(k);store('rtt_ss_used',u.slice(-50));var left=Math.max(0,FREE-u.length);track('site_search_free_used',{left:left});if(left<=1)memAsk();var n=list.querySelector('.s-left');if(n)n.outerHTML=leftLine()}
 function leftLine(){if(!PW||member())return '';var left=Math.max(0,FREE-used().length);return '<p class="s-left" role="presentation"><b>'+(left===0?'That was your last free search.':(left===1?'1 free search':left+' free searches')+' remaining.')+'</b> <a href="'+PASS+'" data-ss-pw="counter">Get the Christmas Lifetime Pass for unlimited search</a></p>'}
 function paywall(q){busy(0);moreHide();fbar.hidden=true;if(ask)ask.innerHTML='';
- list.innerHTML='<div class="s-pw" role="group" aria-labelledby="rtt-ss-pwh"><span class="s-pwi" aria-hidden="true">'+ic('star')+'</span><h3 id="rtt-ss-pwh">You have used your '+FREE+' free searches</h3><p>Get the Christmas Lifetime Pass for unlimited search, and every ad gone for good.</p><a class="s-pwb" href="'+PASS+'" data-ss-pw="wall">Get the Christmas Lifetime Pass</a><small>'+esc(PWP)+'</small><a class="s-pwl" href="/account" data-ss-pw="signin">Already have the pass? Sign in</a></div>';
+ list.innerHTML='<div class="s-pw" role="group" aria-labelledby="rtt-ss-pwh"><img class="s-pwi" src="'+PWL+'" width="96" height="96" alt="" decoding="async"><h3 id="rtt-ss-pwh">You have used your '+FREE+' free searches</h3><p>Get the Christmas Lifetime Pass for unlimited search, and every ad gone for good.</p><a class="s-pwb" href="'+PASS+'" data-ss-pw="wall">Get the Christmas Lifetime Pass</a><small>'+esc(PWP)+'</small><a class="s-pwl" href="/account" data-ss-pw="signin">Already have the pass? Sign in</a></div>';
  index();say('You have used your '+FREE+' free searches. Get the Christmas Lifetime Pass for unlimited search.');track('search_paywall_view',{search_term:String(q||'').slice(0,80),free:FREE});memAsk()}
 function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(!refilter&&walled(pk,j)){LJ=j;LQ=q;LN=!!near;paywall(qlabel||q);return}busy(0);setTimeout(moreArm,0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;
  if(j&&j.blocked){list.innerHTML='<p class="s-nt" role="status">This search is blocked.</p>';fbar.hidden=true;index();if(ask)ask.innerHTML='';logged[qlabel||q]=1;sentQ=qlabel||q;say('This search is blocked.');return}if(!refilter&&j.when&&F==='all')setF(j.when);if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
