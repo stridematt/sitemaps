@@ -1,4 +1,8 @@
 import { MV_PRIVACY } from "./mediavine-privacy.js";
+/* Dec 17 2026 (Matt: "i want media vine ads on it yes but we ar not launched yet, can it be set up so that they show when we
+   launch?"): the Christmas grief hub (/christmas-grief) joins the grief library on LIST, so it gets slots before headings
+   that stay empty until Mediavine fills them on launch day, like every other slot. A heading inside an element marked
+   data-mv-skip never gets a slot in front of it; the hub marks its crisis support box and its Light a candle band. */
 /* Mediavine ad targeting (Dec 13 2026). docs/mediavine.md
 
    Jacob DiBiase (Mediavine launch team), Dec 11: before launch Mediavine needs
@@ -60,7 +64,7 @@ function mk(){var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-a
 function vis(e){return e.offsetHeight>0||e.getClientRects().length>0}
 function y(e){return e.getBoundingClientRect().top+(w.scrollY||0)}
 function isAd(e){return !!(e&&e.matches&&e.matches("aside.rtt-ad,aside.rtt-vb,.rtt-house-ad"))}
-var LIST=/^\\/(our-story|amtrak-routes-with-kids|dogs-on-trains|halloween-train-rides|thanksgiving-train-rides|merry-christmas-in-different-languages|merry-christmas\\/.+|whistle-stop|losing-a-parent|pain-of-losing-a-parent|dead-parents-club|holidays-without-parents|finding-home-again|parenting-without-parents|new-family-traditions|helping-children-with-grief)$/;
+var LIST=/^\\/(our-story|amtrak-routes-with-kids|dogs-on-trains|halloween-train-rides|thanksgiving-train-rides|merry-christmas-in-different-languages|merry-christmas\\/.+|whistle-stop|losing-a-parent|christmas-grief|pain-of-losing-a-parent|dead-parents-club|holidays-without-parents|finding-home-again|parenting-without-parents|new-family-traditions|helping-children-with-grief)$/;
 function display(){var n=0,l=d.querySelectorAll("aside.rtt-ad");for(var i=0;i<l.length;i++)if(slot(l[i])||l[i].classList.contains("mv-ad-slot"))n++;return n}
 function cards(){var made=0,groups=[],seen=[],l=d.querySelectorAll("section.rtt-pe-ride");
 for(var i=0;i<l.length;i++){var p=l[i].parentElement,k=seen.indexOf(p);if(k<0){seen.push(p);groups.push([])}groups[k<0?groups.length-1:k].push(l[i])}
@@ -80,7 +84,7 @@ return {r:r,h:h.filter(function(x){return r.contains(x)})}}
 function heads(){if(!(LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&!display())))return 0;
 var o=root();if(!o)return 0;var r=o.r,GAP=Math.max(900,Math.round((w.innerHeight||800)*1.1)),top=y(r),last=top,made=0;
 var ads=[].map.call(d.querySelectorAll("aside.rtt-ad,aside.rtt-vb"),y);
-for(var i=0;i<o.h.length&&made<10;i++){var a=o.h[i];
+for(var i=0;i<o.h.length&&made<10;i++){var a=o.h[i];if(a.closest("[data-mv-skip]"))continue;
 while(a.parentElement&&a.parentElement!==r&&a.parentElement.firstElementChild===a&&!a.parentElement.matches("aside,nav,a,button,li,details"))a=a.parentElement;
 var t=y(a);if(t-top<500||t-last<GAP||isAd(a.previousElementSibling))continue;
 var near=false;for(var k=0;k<ads.length;k++)if(Math.abs(ads[k]-t)<GAP/2){near=true;break}
