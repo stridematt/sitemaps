@@ -1,7 +1,7 @@
 // Dec 14 2026 (Matt: "i dont like the star how about a countdown timer to christmas eve instead calculated against the
 // users local time zone or pst"): the header pill counts down to 12:00 AM on Dec 24 in the visitor's time zone (Pacific
 // when the browser gives none), ticks every second, says "It's Christmas Eve!" on the day and rolls to next year after
-// Dec 25. "Rally's Christmas Countdown" in the row is "Decorating?" to the decorations guide.
+// Dec 25. "Rally's Christmas Countdown" in the row is "Christmas Grief" to the grief hub (was "Decorating?" until Dec 17).
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { HN_HTML, hnInject } from "../src/headnav.js";
@@ -75,21 +75,21 @@ const chip = (w, where = "row") => w.document.querySelector(`[data-cd-nav="${whe
   assert.match(chip(w2), /^362d 23:59:5\d$/, "Dec 26 2026 to Dec 24 2027 (363 days, less the moments the page took to load)");
   console.log("ok - the day itself and the roll to next year");
 }
-{ // Decorating? in the row and the phone menu, current page on the guide, never the countdown
-  const w = await page("/gift-guides/best-christmas-decorations", new Date(2026, 11, 14).getTime());
+{ // Christmas Grief in the row and the phone menu, current page on the guide, never the countdown
+  const w = await page("/christmas-grief", new Date(2026, 11, 14).getTime());
   const d = w.document;
-  const row = d.querySelector('.header-nav-list a[href="/gift-guides/best-christmas-decorations"]');
-  assert.equal(row.textContent, "Decorating?");
+  const row = d.querySelector('.header-nav-list a[href="/christmas-grief"]');
+  assert.equal(row.textContent, "Christmas Grief");
   assert.ok(row.parentNode.classList.contains("header-nav-item--active") && row.getAttribute("aria-current") === "page");
-  assert.equal(d.querySelector('.header-menu a[href="/gift-guides/best-christmas-decorations"]').textContent, "Decorating?");
+  assert.equal(d.querySelector('.header-menu a[href="/christmas-grief"]').textContent, "Christmas Grief");
   assert.equal(d.querySelectorAll('.header-nav-list > .header-nav-item > a[href="/christmas-eve-tracker"]').length, 1, "one tracker link in the row, the new one");
   const w2 = await page("/christmas-eve-tracker", new Date(2026, 11, 14).getTime());
   const p2 = w2.document.querySelector('[data-cd-nav="row"]');
   assert.ok(p2.classList.contains("header-nav-item--active") && p2.querySelector("a").getAttribute("aria-current") === "page", "the link is the current page on the tracker");
-  assert.ok(!w2.document.querySelector('a[href="/gift-guides/best-christmas-decorations"]').parentNode.classList.contains("header-nav-item--active"));
-  console.log("ok - Decorating? in the row and the menu");
+  assert.ok(!w2.document.querySelector('a[href="/christmas-grief"]').parentNode.classList.contains("header-nav-item--active"));
+  console.log("ok - Christmas Grief in the row and the menu");
 }
-{ // the served markup already says Decorating? (Squarespace's whitespace inside the tag), footer links untouched
+{ // the served markup already says Christmas Grief (Squarespace's whitespace inside the tag), footer links untouched
   const sq = `<html><head></head><body><header id="header"><div class="header-display-desktop"><div class="header-nav-item"><a href="/christmas-eve-tracker"
         data-animation-role="header-element"
 
@@ -101,7 +101,7 @@ const chip = (w, where = "row") => w.document.querySelector(`[data-cd-nav="${whe
                   Rally's Christmas Countdown
                 </div></a></div></header><footer><a href="/christmas-eve-tracker">Rally’s Christmas Countdown</a></footer></body></html>`;
   const o = hnInject(sq, "/our-story");
-  assert.equal((o.match(/>Decorating\?</g) || []).length, 2, "desktop and phone menu links");
+  assert.equal((o.match(/>Christmas Grief</g) || []).length, 2, "desktop and phone menu links");
   assert.match(o, /<footer><a href="\/christmas-eve-tracker">Rally’s Christmas Countdown<\/a><\/footer>/, "the footer keeps the tracker link");
   console.log("ok - served header markup");
 }

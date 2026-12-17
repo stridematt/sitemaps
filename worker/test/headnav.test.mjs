@@ -70,9 +70,9 @@ assert.ok(d.documentElement.classList.contains("rtt-hn"));
 // desktop: four main sections in order, then More; Live beside the search
 const list = d.querySelector(".header-display-desktop .header-nav-list");
 // Dec 9 2026 (Matt): "Remove Ads" closes the centre row, before More, and links to the ad-free pass page
-assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas\u00a0Experiences", "Decorating?", "Christmas Gifts For Kids", "Christmas Countdown - Watch Live"]);
-// Dec 14 2026 (Matt): the tracker's slot is "Decorating?" to the decorations guide
-assert.equal(list.querySelector('a[href="/gift-guides/best-christmas-decorations"]').textContent, "Decorating?");
+assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas\u00a0Experiences", "Christmas Grief", "Christmas Gifts For Kids", "Christmas Countdown - Watch Live"]);
+// Dec 17 2026 (Matt): the slot that was "Decorating?" is "Christmas Grief" to the grief hub
+assert.equal(list.querySelector('a[href="/christmas-grief"]').textContent, "Christmas Grief");
 assert.equal(list.querySelectorAll('a[href="/christmas-eve-tracker"]').length, 1, "the tracker is on the row once, as the last link (Dec 16 2026)");
 // Dec 10 2026 (Matt): Christmas Experiences right after Christmas Events, a copy of its item; short label and a copy in More for narrow widths
 { const xr = list.querySelector(":scope > .rtt-hn-xp-row > a");
@@ -107,7 +107,7 @@ d.body.click(); assert.ok(pop.hidden, "a click elsewhere closes it");
 // phone menu: main sections first, then More
 const wrap = d.querySelector(".header-menu-nav-wrapper");
 assert.deepEqual([...wrap.children].map((x) => x.classList.contains("rtt-hn-h") ? "#" + x.textContent : x.hasAttribute("data-cd-nav") ? "COUNTDOWN" : x.textContent.trim()),
-  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas Experiences", "Decorating?", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Get Christmas Event Lifetime Pass", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas Experiences", "Christmas Grief", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Get Christmas Event Lifetime Pass", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
 assert.equal(wrap.querySelector('a[href="/experiences"]').textContent.trim(), "Christmas Experiences", "phone menu: below Christmas Events");
 assert.equal(wrap.querySelector("[data-pass-nav] a").getAttribute("href"), "/ad-free");
 assert.equal(wrap.querySelector("[data-cd-nav] a").getAttribute("href"), "/christmas-eve-tracker");

@@ -97,7 +97,10 @@ const TRACKER = "/christmas-eve-tracker";
 const WATCH = "Christmas Countdown - Watch Live";
 const PASS = { href: "/ad-free", label: "Get Christmas Event Lifetime Pass" };
 const TRAINS = { href: "/christmas-train-rides", was: "Christmas Train Rides", label: "Christmas Trains - Almost Sold Out", html: 'Christmas Trains<span class="rtt-hn-ts"> - Almost Sold Out</span>' };
-const DECOR = { href: "/gift-guides/best-christmas-decorations", label: "Decorating?" };
+/* Dec 17 2026 (Matt: "replace christmas Decorating? With Christmas Grief in Hero and link to
+   https://www.rallytakesthetrain.com/christmas-grief"): the same row slot (and phone menu item) now reads "Christmas Grief"
+   and goes to the Christmas grief hub. The name DECOR is kept so the slot's code and docs stay easy to follow. */
+const DECOR = { href: "/christmas-grief", label: "Christmas Grief" };
 const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/experiences", DECOR.href, "/best-christmas-gifts-for-kids"];
 const XP = { href: "/experiences", label: "Christmas Experiences" };
 // The ad-free pass sale's last day, Pacific time (the /ad-free sale banner ends at 2026-12-11T00:00 -08:00)
@@ -308,7 +311,7 @@ function trains(kids){kids.forEach(function(x){var a=x.querySelector&&x.querySel
 function decor(kids){kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a||path(a)!==TRK||x.getAttribute("data-cd-nav"))return;
 a.setAttribute("href",DECOR.href);var c=a.querySelector(".header-menu-nav-item-content");if(c)c.textContent=DECOR.label;else a.textContent=DECOR.label;
 var on=here()===DECOR.href,cls=x.classList.contains("header-menu-nav-item")?"header-menu-nav-item--active":"header-nav-item--active";x.classList.toggle(cls,on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
-a.addEventListener("click",function(){track("nav_decorating_click")})})}
+a.addEventListener("click",function(){track("nav_christmas_grief_click")})})}
 var popN=0;
 function tw(where){var it=d.createElement("div"),x=cdParts(),on=here()===TRK,m=where==="menu";
 it.className=(m?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-hn-tw rtt-cd-nav"+(on?(m?" header-menu-nav-item--active":" header-nav-item--active"):"");it.setAttribute("data-cd-nav",where);
