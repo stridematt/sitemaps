@@ -24,7 +24,7 @@ export const PASS_LOGO = "https://res.cloudinary.com/hxoymedx/image/upload/c_fil
 export const PASS_BENEFITS = [
   ["No ads, on every page", "Guides, events, trains, museums, the blog"],
   ["Unlimited search", "Without a pass, 2 free searches"],
-  ["A free signed copy of the book", "Rally Takes the Train, shipped free in the U.S."],
+  ["A free signed copy of the book", "Rally Takes the Train. You pay only shipping"],
   ["Christmas Live without ads", "Christmas around the world, city by city"],
   ["Christmas Eve Express without ads", "Rally\u2019s tracker and the advent calendar"],
   ["Your Christmas planner without ads", "And the Christmas Eve service finder"],
@@ -43,7 +43,7 @@ const ICON = [
 export const PASS_FAQ = [
   ["Is this a subscription?", "No. You pay once and nothing renews."],
   ["Can my family use it?", "Yes. Share your login with your family. We are not counting devices."],
-  ["How do I get my free book?", "After you join, we email you how to claim your signed copy of Rally Takes the Train. Shipping is free in the United States."],
+  ["How do I get my free book?", "Your welcome email has a code for one signed copy of Rally Takes the Train from our shop. The book is free and you pay only the shipping. We ship within the United States."],
 ];
 const sale = !!PROMO.code;
 const price = sale ? PROMO.now : PROMO.was;

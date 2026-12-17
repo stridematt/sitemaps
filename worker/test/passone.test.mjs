@@ -16,14 +16,14 @@ const d = new JSDOM(PASS_ONE_HTML).window.document;
 assert.equal(PASS_NAME, "Christmas Event Lifetime Pass"); assert.equal(d.querySelector("h1").textContent, PASS_NAME);
 assert.match(PASS_LOGO, /Rally_Takes_The_Train_Christmas\.png$/); assert.equal(d.querySelector("img").getAttribute("src"), PASS_LOGO); assert.ok(d.querySelector("img").getAttribute("alt"));
 assert.equal(PASS_BENEFITS.length, 9); assert.deepEqual([...d.querySelectorAll(".rp1-b li b")].map((b) => b.textContent), PASS_BENEFITS.map((b) => b[0]));
-assert.ok(PASS_BENEFITS.some((b) => b[0] === "Unlimited search")); assert.ok(PASS_BENEFITS.some((b) => /^No ads/.test(b[0]))); assert.ok(PASS_BENEFITS.some((b) => b[0] === "A free signed copy of the book" && /shipped free in the U\.S\./.test(b[1])));
+assert.ok(PASS_BENEFITS.some((b) => b[0] === "Unlimited search")); assert.ok(PASS_BENEFITS.some((b) => /^No ads/.test(b[0]))); assert.ok(PASS_BENEFITS.some((b) => b[0] === "A free signed copy of the book" && /You pay only shipping/.test(b[1])));
 assert.ok(!/ad-free|ad free/i.test(d.body.textContent), "not called ad-free any more");
 assert.ok(!/[–—!]|magical/i.test(d.body.textContent)); assert.ok(d.body.textContent.split(/\s+/).length < 240, "one screen of words");
 // "make it even better": three tiles lead, three steps under the button, three questions closed until tapped
 assert.equal(d.querySelectorAll(".rp1-b li.rp1-big").length, 3); assert.deepEqual([...d.querySelectorAll(".rp1-big b")].map((b) => b.textContent), ["No ads, on every page", "Unlimited search", "A free signed copy of the book"]);
 assert.equal(d.querySelectorAll(".rp1-st li").length, 3); assert.equal(d.querySelectorAll(".rp1-q details").length, 3); assert.equal(d.querySelectorAll(".rp1-q details[open]").length, 0);
 assert.equal(d.querySelector(".rp1-s").textContent, "No ads. Unlimited search. A free signed copy of Rally Takes the Train.");
-assert.ok(PASS_FAQ.some(([q, a]) => q === "How do I get my free book?" && /Shipping is free in the United States/.test(a)));
+assert.ok(PASS_FAQ.some(([q, a]) => q === "How do I get my free book?" && /welcome email has a code/.test(a) && /you pay only the shipping/.test(a) && !/shipping is free|shipped free/i.test(a)));
 assert.equal(d.querySelectorAll(".rp1-f").length, 1, "the story is one line"); assert.equal(d.querySelector(".rp1-f a").getAttribute("href"), "/our-story");
 // the price follows the promo
 // Dec 16 2026, night: $29.99, no sale, a free signed copy (Matt: "make the price $29.99 and include a free copy of Rally takes the train. remove the 50% off")
