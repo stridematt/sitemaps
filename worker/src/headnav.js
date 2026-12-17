@@ -216,15 +216,10 @@ html.rtt-sale-last .rtt-hn-af .header-menu-nav-item-content:after{content:"Ends 
 html.rtt-sale-last .header-menu .rtt-hn-af .header-menu-nav-item-content{justify-content:flex-start!important;gap:0!important}
 @media (max-width:1399px){html.rtt-sale-last #header .header-display-desktop .header-nav-list>.rtt-hn-af>a:after{content:none}}
 html.rtt-sale-last .rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0 Ends today";color:#f2c14e;font-weight:800;white-space:nowrap}
-/* 50% off (Dec 16 2026, Matt: "change button in header to Remove Ads - 50% off"): the pass is half price with the code
-   DEC16 (pass-price.js, PROMO). Both Remove Ads links and the phone strip carry a "50% off" tag, drawn with CSS like
-   "Ends today" above, so the links' own words and their click tracking do not change. In the computer row the tag shows
-   from 1,300px, where the row has room. To end the promo, delete these four rules. */
-#header .header-display-desktop .rtt-hn-af>a:after{content:"50% off";display:inline-block;margin-left:6px;padding:3px 7px;border-radius:999px;background:#b8443a;color:#fff;font:800 11px/1 Nunito,system-ui,sans-serif;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
-.rtt-hn-af .header-menu-nav-item-content:after{content:"50% off";display:inline-block;margin-left:8px;padding:4px 8px;border-radius:999px;background:#b8443a;color:#fff;font:800 12px/1 Nunito,system-ui,sans-serif;vertical-align:3px;white-space:nowrap}
+/* The "50% off" tags on the Remove Ads links (Dec 16 2026) were removed the same night: the pass is $29.99 with a free
+   signed copy of the book and no sale (Matt: "remove the 50% off"). One rule of theirs is kept: it lines the phone menu
+   link up. */
 .header-menu .rtt-hn-af .header-menu-nav-item-content{justify-content:flex-start!important;gap:0!important}
-@media (max-width:1299px){#header .header-display-desktop .header-nav-list>.rtt-hn-af>a:after{content:none}}
-.rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0 50% off";color:#f2c14e;font-weight:800;white-space:nowrap}
 html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
 @media (min-width:800px) and (max-width:919px){html.rtt-hn #header .rtt-hn-xp-row{display:none!important}html.rtt-hn #header .rtt-hn-pop .rtt-hn-xp-more{display:block!important}}
 @media (max-width:1199px){html.rtt-hn #header .header-display-desktop .rtt-hn-cx{display:none}}

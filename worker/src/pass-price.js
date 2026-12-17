@@ -1,4 +1,4 @@
-/* Dec 16 2026 (Matt: "I want to upgrade the price to $19.99 ... update everything to $19.99"): the pass is $19.99, in the
+/* Dec 16 2026 (Matt: "I want to upgrade the price to $29.99 ... update everything to $29.99"): the pass is $29.99, in the
    Squarespace pricing plan and in every phrase below. History:
    The ad-free pass costs $4.99 again (Dec 11 2026, Matt: "update ads free settings to 4.99 in squarespace and the sign up
    flow"). The $1 Christmas sale ended at midnight Pacific on Dec 10, and the Squarespace pricing plan ("Lifetime Christmas
@@ -20,26 +20,26 @@ import { PROMO } from "./pass-promo.js";
 import { passOne } from "./pass-one.js";
 import { popupGuard } from "./popup/index.js";
 export const PASS_PRICE = [
-  ["Next is one secure $1 payment", "Next is one secure $19.99 payment"],
-  ["Pay $1, one time", "Pay $19.99, one time"],
-  ["one payment of $1", "one payment of $19.99"],
-  ["Hide every ad for $1", "Hide every ad for $19.99"],
-  ["Go ad-free for life · $1", "Go ad-free for life · $19.99"],
-  ["Go ad-free for $1", "Go ad-free for $19.99"],
-  ["Go ad-free · $1", "Go ad-free · $19.99"],
-  ["Now lose the ads for $1", "Now lose the ads for $19.99"],
-  ["Remove the ads for $1", "Remove the ads for $19.99"],
-  ["Get my lifetime pass · $1", "Get my lifetime pass · $19.99"],
+  ["Next is one secure $1 payment", "Next is one secure $29.99 payment"],
+  ["Pay $1, one time", "Pay $29.99, one time"],
+  ["one payment of $1", "one payment of $29.99"],
+  ["Hide every ad for $1", "Hide every ad for $29.99"],
+  ["Go ad-free for life · $1", "Go ad-free for life · $29.99"],
+  ["Go ad-free for $1", "Go ad-free for $29.99"],
+  ["Go ad-free · $1", "Go ad-free · $29.99"],
+  ["Now lose the ads for $1", "Now lose the ads for $29.99"],
+  ["Remove the ads for $1", "Remove the ads for $29.99"],
+  ["Get my lifetime pass · $1", "Get my lifetime pass · $29.99"],
   ["your $1 simply keeps", "your pass simply keeps"],
-  ["One $1 pass", "One $19.99 pass"],
-  ["Ad-Free for $1", "Ad-Free for $19.99"],
+  ["One $1 pass", "One $29.99 pass"],
+  ["Ad-Free for $1", "Ad-Free for $29.99"],
   ["One dollar, one time.", "One payment, one time."],
   // Dec 12 2026 (Matt: "some of the copy on the page still says it is a dollar"): the two left on /ad-free
   ["One dollar. <em>Five good things.</em>", "One pass. <em>Five good things.</em>"],
   ["Where does my dollar go?", "Where does my money go?"],
   // Dec 16 2026: two the list missed on /ad-free (Matt's screenshot: the price card still said $1)
-  ['<b class="amt">$1</b>', '<b class="amt">$19.99</b>'],
-  ["Ad-free for life · $1", "Ad-free for life · $19.99"],
+  ['<b class="amt">$1</b>', '<b class="amt">$29.99</b>'],
+  ["Ad-free for life · $1", "Ad-free for life · $29.99"],
 ];
 /* Dec 14 2026 (build CPU): the phrases are found in one pass. A guide still holds nearly all of them before its scripts
    move to files, and one replace per phrase copied the whole 3 MB page 15 times (about 80 ms a build). Each phrase
@@ -64,7 +64,7 @@ export function passPrice(html) {
     for (const [st, i] of hits) { if (st < last) continue; r += out.slice(last, st) + PH[i].b; last = st + PH[i].a.length; }
     out = r + out.slice(last);
   }
-  if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$19.99</b>");
+  if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$29.99</b>");
   return passOne(passQuiet(passPromo(passPerks(out))));   // Dec 16 2026: the one screen page goes in front (pass-one.js)
 }
 
@@ -100,7 +100,7 @@ export function passPerks(html) {
    strikethrough"). The code DEC16 is a Squarespace discount: 50% off the Lifetime Christmas Event Pass, no use limit, no
    end date. The /ad-free page shows the old price struck through, the price with the code, and the code itself where a
    buyer decides (the price card, the trust line under the first button, step 2 and the sticky bar). The pass still costs
-   $19.99 without the code, so buttons and the FAQ keep $19.99. To end the promo: empty PROMO (code: "") and switch the
+   $29.99 without the code, so buttons and the FAQ keep $29.99. To end the promo: empty PROMO (code: "") and switch the
    discount off in Squarespace. The header's "50% off" tags are in headnav.js (HN_PROMO). */
 export { PROMO };   // lives in pass-promo.js so pass-one.js can read it without a circular import
 // the old price on its own line above the new one: side by side they were wider than the price card on a computer
@@ -108,7 +108,7 @@ const WAS = `<s style="display:block;font-size:.36em;line-height:1.1;font-weight
 /* Dec 16 2026, later (Matt: "can you make the sales page better and make people want to sign up"). What was wrong, from
    the live page: (1) on phones the top was cut off on the right, because the promo line added that morning could not wrap
    and stretched the one-column grid to 460px; (2) the top never said what the pass gives, the list started 1,550px down
-   (2,150px on a phone); (3) the ticket and every button said $19.99 beside "$9.99 with code". Kelsey's story is untouched.
+   (2,150px on a phone); (3) the ticket and every button said $29.99 beside "$9.99 with code". Kelsey's story is untouched.
    Now: a one-line reason under the headline, the promo price on the ticket and the buttons, the code as a tap-to-copy
    chip under the first button and in the price card, four things you get right there, a smaller photo on phones so the
    button is on the first screen, and the grid can no longer be stretched. All of it rides on PROMO: with no code the
@@ -124,31 +124,31 @@ export const PAGE_CSS = `<style>#rtt-sell .lede{margin:16px 0 0;max-width:33em;f
   + `@media(max-width:900px){#rtt-sell .hero .w{grid-template-columns:minmax(0,1fr)}#rtt-sell .h-b{width:min(100%,340px)}#rtt-sell .h-b .trust{flex-wrap:wrap;gap:6px 0}#rtt-sell .h-b .trust li{white-space:normal}#rtt-sell .h-b .win{aspect-ratio:5/4}#rtt-sell .h-b .art{width:min(92%,340px)}}</style>`;
 export const PROMO_SWAPS = PROMO.code ? [
   // the price card
-  ['<b class="amt">$19.99</b><span class="o">one time, never renews</span>', `<b class="amt">${WAS}${PROMO.now}</b><span class="o">one time, never renews</span>${CHIP}`],
+  ['<b class="amt">$29.99</b><span class="o">one time, never renews</span>', `<b class="amt">${WAS}${PROMO.now}</b><span class="o">one time, never renews</span>${CHIP}`],
   // the top: styles, the reason, the ticket, the first button with the code, what you get
   [`'<div class="hero"><div class="w">'+`, `'${PAGE_CSS}<div class="hero"><div class="w">'+`],
   ["<em>and our corgi Rally.</em></h1></div>'+", `<em>and our corgi Rally.</em></h1><p class="lede">One small pass takes every ad off your screen for life, and helps us keep this Christmas guide free for every family.</p></div>'+`],
-  ['<div class="tk__s"><b>$19.99</b><span>one time</span></div>', `<div class="tk__s"><b><s>${PROMO.was}</s>${PROMO.now}</b><span>one time</span></div>`],
-  ["CTA('hero','Go ad-free for life · $19.99')+", `CTA('hero','Go ad-free for life · ${PROMO.now}')+'${CHIP}'+`],
-  ['<li><b>$19.99</b> one time</li>', `<li><b>${S_WAS} ${PROMO.now}</b> one time</li>`],
+  ['<div class="tk__s"><b>$29.99</b><span>one time</span></div>', `<div class="tk__s"><b><s>${PROMO.was}</s>${PROMO.now}</b><span>one time</span></div>`],
+  ["CTA('hero','Go ad-free for life · $29.99')+", `CTA('hero','Go ad-free for life · ${PROMO.now}')+'${CHIP}'+`],
+  ['<li><b>$29.99</b> one time</li>', `<li><b>${S_WAS} ${PROMO.now}</b> one time</li>`],
   [`'<p class="have">Already have a pass?`, `'<ul class="got"><li>Every ad gone, on every page</li><li>Ad-free Christmas Live and Rally\u2019s Christmas Eve Express</li><li>An author-signed copy of the book for $10</li><li>One payment. Yours and your family\u2019s for life</li></ul>'+\n      '<p class="have">Already have a pass?`],
   // the other buttons, step 2, the last line and the sticky bar
-  ["CTA('story','Get my lifetime pass · $19.99')", `CTA('story','Get my lifetime pass · ${PROMO.now}')`],
-  ["CTA('footer','Get my lifetime pass · $19.99')", `CTA('footer','Get my lifetime pass · ${PROMO.now}')`],
+  ["CTA('story','Get my lifetime pass · $29.99')", `CTA('story','Get my lifetime pass · ${PROMO.now}')`],
+  ["CTA('footer','Get my lifetime pass · $29.99')", `CTA('footer','Get my lifetime pass · ${PROMO.now}')`],
   ["<p>One payment, one time. Every ad gone, for life.</p>", `<p>One payment, one time. Every ad gone, for life. Use code ${PROMO.code} at checkout for ${PROMO.off}.</p>`],
-  ['<b>Pay $19.99, one time</b><span>Secure checkout. Nothing renews.</span>', `<b>Pay ${PROMO.now} with code ${PROMO.code}</b><span>Enter ${PROMO.code} at checkout for ${PROMO.off} the ${PROMO.was} pass. Nothing renews.</span>`],
-  ["<b>Ad-free for life · $19.99</b>", `<b>Ad-free for life · ${S_WAS} ${PROMO.now}</b>`],
+  ['<b>Pay $29.99, one time</b><span>Secure checkout. Nothing renews.</span>', `<b>Pay ${PROMO.now} with code ${PROMO.code}</b><span>Enter ${PROMO.code} at checkout for ${PROMO.off} the ${PROMO.was} pass. Nothing renews.</span>`],
+  ["<b>Ad-free for life · $29.99</b>", `<b>Ad-free for life · ${S_WAS} ${PROMO.now}</b>`],
   ["<span>Lifetime Christmas Event Pass</span></div>", `<span>${PROMO.off} with code ${PROMO.code}</span></div>`],
   // Dec 16 2026 (Matt: pass page views in GA4 "but no transactions yet check it"). The sign-up window, the step between
-  // the button and the payment, still said "one secure $19.99 payment" to someone who had just pressed a $9.99 button,
+  // the button and the payment, still said "one secure $29.99 payment" to someone who had just pressed a $9.99 button,
   // and nothing there told them the code has to be typed at checkout. It is a CSS content string: no double quotes.
-  ["Next is one secure $19.99 payment, then you are ad-free for life.", `Next, enter code ${PROMO.code} at checkout and pay ${PROMO.now} (regular ${PROMO.was}). Then you are ad-free for life.`],
+  ["Next is one secure $29.99 payment, then you are ad-free for life.", `Next, enter code ${PROMO.code} at checkout and pay ${PROMO.now} (regular ${PROMO.was}). Then you are ad-free for life.`],
   // the other doors to the pass page said the full price while the page said the sale price
-  ['href="/ad-free?buy=post_signup">Remove the ads for $19.99 ', `href="/ad-free?buy=post_signup">Remove the ads for ${PROMO.now} `],
-  ['data-cta="post_signup">Go ad-free · $19.99</a>', `data-cta="post_signup">Go ad-free · ${PROMO.now}</a>`],
-  ["<b>Go ad-free for $19.99</b>", `<b>Go ad-free for ${PROMO.now}</b>`],
-  ["'Hide every ad for $19.99'", `'Hide every ad for ${PROMO.now}'`],
-  ['<h2 id="rtt-af-ask-h">Now lose the ads for $19.99</h2>', `<h2 id="rtt-af-ask-h">Now lose the ads for ${PROMO.now}</h2>`],
+  ['href="/ad-free?buy=post_signup">Remove the ads for $29.99 ', `href="/ad-free?buy=post_signup">Remove the ads for ${PROMO.now} `],
+  ['data-cta="post_signup">Go ad-free · $29.99</a>', `data-cta="post_signup">Go ad-free · ${PROMO.now}</a>`],
+  ["<b>Go ad-free for $29.99</b>", `<b>Go ad-free for ${PROMO.now}</b>`],
+  ["'Hide every ad for $29.99'", `'Hide every ad for ${PROMO.now}'`],
+  ['<h2 id="rtt-af-ask-h">Now lose the ads for $29.99</h2>', `<h2 id="rtt-af-ask-h">Now lose the ads for ${PROMO.now}</h2>`],
 ] : [];
 /* Dec 16 2026: the weekly email pop-up has been off since Dec 13 (Matt: "can you turn off this sitewide pop up"), because
    every page loads a small file that tells the old pop-up in Squarespace's footer to stand down. The pass page answers
