@@ -162,3 +162,24 @@ Matt: "show it after 15 seconds". `PASSPOP_CFG` is now `afterSeconds: 15, scroll
 a third of the way down the page, 20 quiet seconds). Everything else is unchanged: once a visit, never on train pages,
 never for pass holders or the kids view, the 3 and 14 day snoozes. The book gift pop-up opens at 10 seconds; if it is
 on screen at 15, this one waits until 8 seconds after it closes, so a visitor can still get both in one visit.
+
+## Dec 16 2026, evening: the card is the gift guide now
+
+Matt: "i want to switch it up since this isn't converting. Let's do a pop up saying, still need a gift?" The pass
+offer is off the pop-up (52 pass page views, 1 sign-up window opened, 0 sales on Dec 15 and 16). The pass keeps its
+header link and its page.
+
+- **Card:** "Still need a gift?", then "Find the best gifts for kids 1 to 10, picked by mom and author of Rally Takes
+  the Train, Kelsey Cecil. Most can still arrive before Christmas."
+- **Button:** See the gifts for kids, to https://www.rallytakesthetrain.com/best-christmas-gifts-for-kids
+- **Second link:** Browse our Christmas decoration picks, to
+  https://www.rallytakesthetrain.com/gift-guides/best-christmas-decorations
+- **Not shown** on the gift guides themselves (`PASSPOP_OWN`: `/best-christmas-gifts-for-kids`, `/gift-guides/...`).
+  Still never on Christmas train pages, for pass holders or in the kids view.
+- **Timing and manners unchanged:** 15 seconds, once a visit, 3 then 14 days after a dismissal, 30 days after a click.
+- **Analytics:** same event names. `popup_variant` is `gifts1`, `promo` is `none`. `passpop_click` has `link`
+  (`gifts` or `decorations`) and `link_url`. `passpop_share`, `passpop_copy` and the pop-up's `nav_remove_ads_click` are
+  no longer sent. Promotion events use `promotion_id` `gift_guide_popup`.
+- "Most can still arrive before Christmas" is a dated line: take it off or change it by about Dec 21.
+- The version 4 pass card is in git at commit f7dc6854 (`worker/src/passpop.js`).
+- The book gift pop-up (`worker/src/giftpop/`, 10 seconds) is separate and unchanged, so a visitor can see both.
