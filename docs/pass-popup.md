@@ -329,3 +329,17 @@ for in `<head>`, so it is drawn as the document arrives.
   when it does (within 12 seconds, or the page steps aside for Squarespace's paywall).
 - Not changed: the time to the first byte (about 0.7 to 1.4 seconds, Squarespace building the page; it is `no-store`,
   so it cannot be fetched ahead or kept at the edge).
+
+## Pass page: the way back to Christmas Live (Dec 16, 11:12 PM)
+
+Matt: "if they click on remove ads for life and go tot he page i need there io be a button on this page that says no
+thanks take me back to christmas live".
+
+- https://www.rallytakesthetrain.com/ad-free now has an outlined button under the buy button: "No thanks, take me back
+  to Christmas Live". It goes to https://www.rallytakesthetrain.com/christmas-live-around-the-world.
+- It only shows to people who came from Christmas Live: the player's "Remove ads for life" button now links to
+  /ad-free?from=live, and anyone whose last page was Christmas Live (the side banners, the phone card) gets it too.
+  Everyone else sees the page as before.
+- GA4: `pass_back_view` and `pass_back_click` (page_variant one_screen).
+- Checked in the test browser at 1366, 1280, 390, 360 and 320 wide: on the first screen at every size, axe clean, the
+  buy button still opens the sign-up window.

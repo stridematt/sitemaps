@@ -48,6 +48,8 @@ export const PASS_FAQ = [
   ["Can my family use it?", "Yes. Share your login with your family. We are not counting devices."],
   ["How do I get my free book?", "Your welcome email has a code for one signed copy of Rally Takes the Train from our shop. The book is free and you pay only the shipping. We ship within the United States."],
 ];
+export const PASS_BACK_HREF = "/christmas-live-around-the-world";
+export const PASS_BACK_TEXT = "No thanks, take me back to Christmas Live";
 const sale = !!PROMO.code;
 const price = sale ? PROMO.now : PROMO.was;
 
@@ -59,6 +61,9 @@ export const PASS_ONE_HTML = `<section id="rp1" aria-labelledby="rp1-h"><div cla
   + (sale ? `<p class="rp1-c">${PROMO.off} with code <button type="button" class="rp1-code" data-code="${PROMO.code}"><b>${PROMO.code}</b><i>Tap to copy</i></button><span class="rp1-live" aria-live="polite"></span></p>` : "")
   + `<button type="button" class="rp1-go" data-rp1="buy">Get my lifetime pass \u00b7 ${price} <span aria-hidden="true">\u2192</span></button>`
   + `<ol class="rp1-st" aria-label="How it works"><li>Create a login</li><li>Pay ${price} once</li><li>Ads off for life</li></ol>`
+  // (Dec 16, 11:12 PM, Matt: "if they click on remove ads for life and go tot he page i need there io be a button on
+  // this page that says no thanks take me back to christmas live". Hidden unless they came from Christmas Live.)
+  + `<a class="rp1-back" href="${PASS_BACK_HREF}" hidden><span aria-hidden="true">\u2190</span> ${PASS_BACK_TEXT}</a>`
   + `<p class="rp1-in">Already have a pass? <button type="button" data-rp1="signin">Sign in</button></p>`
   + `</div>`
   + `<div class="rp1-b"><h2>Everything your pass includes</h2><ul>${PASS_BENEFITS.map(([a, b], i) => `<li${i < PASS_TOP ? ` class="rp1-big"` : ""}>${i < PASS_TOP ? ICON[i] : ""}<b>${a}</b><span>${b}</span></li>`).join("")}</ul>`
@@ -91,6 +96,7 @@ export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
   + `.rp1-go:hover{background:#c5262f;transform:translateY(-1px)}.rp1-go:active{transform:translateY(1px)}.rp1-go[aria-busy="true"]{opacity:.75;cursor:progress}`
   + `#rp1 button:focus-visible,#rp1 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}`
   + `.rp1-t{margin-top:10px!important;font-size:14.5px;font-weight:700;color:var(--mut)}`
+  + `.rp1-back{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:440px;min-height:46px;margin-top:10px;padding:8px 14px;box-sizing:border-box;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink)!important;font:800 15.5px/1.2 Nunito,sans-serif;text-decoration:none!important}.rp1-back[hidden]{display:none}.rp1-back:hover{background:var(--ink);color:#fff!important}.rp1-back:focus-visible{outline:3px solid #b3261e;outline-offset:2px}`
   + `.rp1-in{margin-top:8px!important;font-size:14.5px;font-weight:700;color:var(--mut)}.rp1-in button{min-height:32px;padding:4px 2px;border:0;background:none;color:var(--ink);font:800 14.5px/1.2 Nunito,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}`
   // right: every benefit
   + `.rp1-b{padding:clamp(18px,2vw,26px);border-radius:22px;background:#fffdf8;box-shadow:0 26px 50px -34px rgba(43,38,34,.6),0 0 0 1px rgba(43,38,34,.08)}`
@@ -118,7 +124,7 @@ export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
   + `@media (max-width:860px){#rp1{align-items:flex-start;padding:calc(var(--rp1-top,96px) + 12px) 0 18px}.rp1-w{width:min(560px,100% - 28px);grid-template-columns:minmax(0,1fr);gap:14px}`
   + `.rp1-id{gap:12px}.rp1-id img{flex-basis:64px;width:64px;height:64px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}.rp1-k{font-size:11.5px}#rp1 h1{font-size:clamp(25px,7.2vw,34px)}`
   + `.rp1-s{display:none}.rp1-p{margin-top:10px;gap:10px}.rp1-p>b{font-size:44px}.rp1-p s{font-size:21px}.rp1-o{font-size:11.5px;white-space:nowrap}.rp1-o2{display:none}.rp1-c{margin-top:6px!important;font-size:15px}.rp1-code i{display:none}`
-  + `.rp1-go{max-width:none;min-height:56px;margin-top:10px;font-size:18px}.rp1-st{max-width:none;justify-content:center;margin-top:9px!important;font-size:12.5px;gap:4px 6px}.rp1-st li+li{padding-left:6px}.rp1-in{display:none}`
+  + `.rp1-go{max-width:none;min-height:56px;margin-top:10px;font-size:18px}.rp1-st{max-width:none;justify-content:center;margin-top:9px!important;font-size:12.5px;gap:4px 6px}.rp1-st li+li{padding-left:6px}.rp1-in{display:none}.rp1-back{max-width:none;min-height:48px;margin-top:9px;padding:6px 10px;gap:6px;font-size:14px;letter-spacing:-.1px}`
   + `.rp1-b{padding:14px 14px 12px;border-radius:18px}.rp1-b h2{margin-bottom:8px!important;font-size:18px}.rp1-b ul{gap:6px}.rp1-b li{grid-column:1/-1;padding-left:27px}.rp1-b li.rp1-big{grid-column:span 2;padding:9px 8px 8px;text-align:center}.rp1-big svg{width:22px;height:22px;margin:0 auto 4px}.rp1-b li.rp1-big b{font-size:13.5px;line-height:1.2}.rp1-q{grid-template-columns:minmax(0,1fr);gap:8px}.rp1-b li:before{width:19px;height:19px;font:800 12px/19px system-ui,sans-serif}.rp1-b li b{font-size:15px}.rp1-b li span{display:none}.rp1-b li:nth-child(4) span{display:block;font-size:13px;line-height:1.3}`
   + `.rp1-f{margin-top:10px!important;padding-top:9px!important;font-size:13px}}`
   + `@media (max-width:380px){.rp1-w{gap:11px}#rp1{padding-top:calc(var(--rp1-top,96px) + 8px)}.rp1-id img{flex-basis:56px;width:56px;height:56px}.rp1-p{margin-top:6px}.rp1-p>b{font-size:40px}.rp1-go{min-height:54px;margin-top:8px}.rp1-st{margin-top:7px!important;font-size:12px}.rp1-b{padding:12px 12px 10px}.rp1-b ul{gap:4px}.rp1-b li b{font-size:14.5px}.rp1-f{margin-top:8px!important;padding-top:8px!important;font-size:12.5px}}`
@@ -139,6 +145,7 @@ export const PASS_ONE_HEAD = `<link rel="preconnect" href="https://fonts.gstatic
    rtt-sell-on off <html>), this page steps aside so the paywall can be used. */
 export const PASS_ONE_JS = `<script id="rtt-pass-one" data-cfasync="false">(function(W,D){var H=D.documentElement,el=D.getElementById("rp1");if(!el)return;
 function ev(name,p){try{if(W.gtag)W.gtag("event",name,p||{})}catch(e){}}
+var bk=el.querySelector(".rp1-back");try{var live=/[?&]from=live(&|$)/.test(W.location.search),rf=D.referrer?new URL(D.referrer):null;if(!live&&rf&&rf.origin===W.location.origin&&rf.pathname.indexOf(${JSON.stringify(PASS_BACK_HREF)})===0)live=1;if(bk&&live){bk.hidden=false;ev("pass_back_view",{page_variant:"one_screen"});bk.addEventListener("click",function(){ev("pass_back_click",{page_variant:"one_screen"})})}}catch(e){}
 var dead=0;function fail(){if(dead)return;dead=1;H.classList.remove("rp1-on");el.hidden=true}
 function top(){var h=D.getElementById("header")||D.querySelector("header");if(!h||W.pageYOffset>4)return;var o=Math.round(h.getBoundingClientRect().bottom-el.getBoundingClientRect().top);el.style.setProperty("--rp1-top",Math.max(0,Math.min(o,260))+"px")}
 top();W.addEventListener("resize",top);D.addEventListener("DOMContentLoaded",top);setTimeout(top,800);setTimeout(top,2500);
