@@ -183,3 +183,5 @@ header link and its page.
 - "Most can still arrive before Christmas" is a dated line: take it off or change it by about Dec 21.
 - The version 4 pass card is in git at commit f7dc6854 (`worker/src/passpop.js`).
 - The book gift pop-up (`worker/src/giftpop/`, 10 seconds) is separate and unchanged, so a visitor can see both.
+
+Later the same evening (Matt: "make it more christmassy not a pink button maybe red"): the button is Christmas red with white words, a candy cane ribbon runs along the top of the card, the headline is deep red, and the delivery line, the second link and the ring round the wreath are evergreen. Contrast is still AA (axe-core, five sizes).
