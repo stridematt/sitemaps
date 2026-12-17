@@ -587,7 +587,7 @@ console.log("sitesearch ok");
 
 // Dec 16 2026 (Matt: "add another button below hotels in search that says need a last minute flight for the holidays?")
 { const m = await import("../src/sitesearch.js");
-  assert.ok(m.SS_JS.includes("https://kiwi.tpk.lv/SjZdSmVi") && /Need a last minute flight/.test(m.SS_JS), "the flight card and its link");
+  assert.ok(m.SS_JS.includes("https://kiwi.tpk.lv/SjZdSmVi") && /last minute <\/span>flight\?/.test(m.SS_JS) && /s-pr-t/.test(m.SS_JS), "the flight card and its link");
   assert.ok(/search_flight_click/.test(m.SS_JS) && /'+ph\+pf\+pd\+'|ph\+pf\+pd/.test(m.SS_JS), "below the hotel card, its own GA4 event");
   assert.ok(m.SS_JS.includes("decor|flight|car)$"), "Enter never opens it");
   assert.ok(m.SS_JS.includes("https://getrentacar.tpk.lv/HtL7PS1C") && /Need a rental car/.test(m.SS_JS) && /search_car_click/.test(m.SS_JS), "the rental car card under it"); }

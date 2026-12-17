@@ -462,3 +462,8 @@ want but we still show our promos".
 - The "more results below" hint does not show while it would cover the first result.
 - Measured (mock answers, San Diego): iPhone SE scrolls 165px (hotel, flight, rental car, first guide in view); iPhone
   13 9px; Pixel 7 none; 1366x900 81px; 1280x720 222px (flight, rental car, decorations, first guide).
+- Later the same night (Matt: "make it better"): flight and rental car share one row (`.s-pr-t`), like gift and
+  decorations. Phones read "Need a flight?" and "Need a rental car?"; computers "Need a last minute flight?" with a short
+  line under each. The promo box is a row shorter, so on every screen measured (iPhone SE, iPhone 13, Pixel 7,
+  1366x900) all five promos and the first result are in view at once; a 1280x720 laptop scrolls 134px and keeps hotel,
+  flight, car and decorations.
