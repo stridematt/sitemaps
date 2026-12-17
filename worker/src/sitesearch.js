@@ -773,11 +773,24 @@ function moreLabel(L){var c={},o=[],k,x;L.forEach(function(e){k=e.getAttribute('
    pressed a key and results lie below what they can see (above the phone keyboard too), a button says "8 more results
    below" with a bobbing arrow and the list's bottom fades. Any scroll, tap, key or new search puts it away; a tap on
    it closes the keyboard and scrolls the list down. */
+/* Dec 16 2026 (Matt: "auto pull to first result so they still get something but see at least 2 of the promotions"):
+   when the first result is below what can be seen, the list scrolls so the last two rows of the promo box (on phones
+   the flight and rental car cards) sit at the top with the first result under them. Not while the out-of-searches
+   offer is showing (it would scroll away), not when the first result is already in view. */
+function pullFirst(){if(!lsEl||!root||root.hidden)return;var pr=list.querySelector('.s-prw');if(!pr||list.querySelector('.s-left--out'))return;
+ var r0=pr.nextElementSibling;while(r0&&!r0.querySelector('[role=option]'))r0=r0.nextElementSibling;var o=r0&&r0.querySelector('[role=option]');if(!o)return;
+ var lb=lsEl.getBoundingClientRect(),vv=w.visualViewport,bot=vv?Math.min(lb.bottom,vv.offsetTop+vv.height):lb.bottom;
+ if(o.getBoundingClientRect().bottom<=bot-8)return;
+ var tops=[];[].forEach.call(pr.children,function(c){if(!c.offsetHeight)return;var t=Math.round(c.getBoundingClientRect().top);if(tops.indexOf(t)<0)tops.push(t)});tops.sort(function(a,b){return a-b});if(tops.length<3)return;
+ var y=lsEl.scrollTop+tops[tops.length-2]-lb.top-10,need=lsEl.scrollTop+o.getBoundingClientRect().bottom-bot+12;
+ lsEl.scrollTop=Math.max(0,Math.min(y,Math.max(need,0)))}
 function moreHide(){clearTimeout(mT);mT=0;if(moreB&&!moreB.hidden){moreB.hidden=true;panel.classList.remove('s-hasmore')}}
 function moreArm(){moreHide();mArm=Date.now();if(moreB)mT=setTimeout(moreShow,2000)}
 function moreScroll(){if(Date.now()-mArm>400)moreHide()}
 function moreShow(){mT=0;if(!root||root.hidden||!lsEl||!moreB)return;if(lsEl.scrollHeight-lsEl.scrollTop-lsEl.clientHeight<60)return;
  var lb=lsEl.getBoundingClientRect(),vv=w.visualViewport,vis=vv?Math.min(lb.bottom,vv.offsetTop+vv.height):lb.bottom,n=0;
+ var f0=null;[].some.call(list.querySelectorAll('[role=option]'),function(o){if(!/^(book|hub|gift_promo|hotel|decor|flight|car|all|page)$/.test(o.getAttribute('data-t'))){f0=o;return true}});
+ if(f0){var fr=f0.getBoundingClientRect();if(fr.top<vis&&fr.bottom>vis-84)return}   // Dec 16 2026: never cover the first result (pullFirst parks it near the bottom)
  var L=[];list.querySelectorAll('[role=option]').forEach(function(o){if(o.getBoundingClientRect().top>vis-24)L.push(o)});n=L.length;
  if(!n)return;moreN=n;moreTo=L[0];moreTx.textContent=moreLabel(L);
  moreB.style.bottom=Math.max(16,Math.round(panel.getBoundingClientRect().bottom-vis+16))+'px';
@@ -1027,7 +1040,7 @@ function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';
- list.innerHTML=(total&&!pageOnly(j)?leftLine():'')+h;index();
+ list.innerHTML=(total&&!pageOnly(j)?leftLine():'')+h;index();if(!refilter&&lsEl)lsEl.scrollTop=0;if(!refilter&&total)setTimeout(pullFirst,0);
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;if(total)spend(pk,j);logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
  if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo|hotel|decor|flight|car)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}

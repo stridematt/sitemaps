@@ -447,3 +447,18 @@ a rental car for the holidays?".
   (placement, partner, city, search_term, link_url).
 - Checked: the Kiwi link lands on kiwi.com with the travelpayouts affilid; the car link on getrentacar.com with the
   travelpayouts track_id.
+
+## Pull to the first result (Dec 16 2026)
+
+Matt: "auto pull to first result so they still get something but see at least 2 of the promotions so they get what they
+want but we still show our promos".
+
+- `pullFirst()` runs after each new results list. If the first result (guide, event, train, service) is below what can
+  be seen, the list scrolls just enough to bring it into view, never further than putting the second-to-last promo row
+  at the top, so at least the last two promo rows (phones: flight and rental car; computers: rental car and
+  decorations) stay on screen.
+- It does nothing when the first result is already in view, when the "Get 3 more free searches" offer is showing (it
+  would scroll away), or on a filter change.
+- The "more results below" hint does not show while it would cover the first result.
+- Measured (mock answers, San Diego): iPhone SE scrolls 165px (hotel, flight, rental car, first guide in view); iPhone
+  13 9px; Pixel 7 none; 1366x900 81px; 1280x720 222px (flight, rental car, decorations, first guide).
