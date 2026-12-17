@@ -496,6 +496,9 @@ assert.ok(/Try a city, ZIP code, Santa or trains/.test(SS_JS) && /class="s-tip"/
   const c0 = globalThis.caches; globalThis.caches = { default: { match: async () => null, put: async () => {} } };
   const S = async (q) => siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q=" + encodeURIComponent(q)), { EVENTS_DB: db }, { waitUntil() {} }, { getLive: async () => liveAll, loadMoves: async () => ({ at: 1, to: new Map([["/christmas-events/dallas-tx", "/texas-events/dallas/best-christmas-activities"]]) }), getServices: async () => null, geo });
   const P = async (q) => { const r = await S(q); return r.place ? r.place.nm : ""; };
+  // Dec 16 2026 (Matt: "when someone searches for ad free take them to this link")
+  for (const q of ["ad free", "adfree", "ad-free", "no ads", "remove ads", "ads"]) { const r = await S(q); assert.equal(r.pg[0] && r.pg[0].u, "/ad-free", q); assert.ok(r.pg[0].top, q + " is the top card"); assert.equal(r.when, "", q + " is not the Free filter"); assert.equal(r.ev.length + r.g.length + r.ex.length, 0, q + " shows only the page"); }
+  assert.notEqual(((await S("free events")).pg[0] || {}).u, "/ad-free", "free events is not ad free");
   assert.equal(await P("salem ma"), "Salem, MA", "a state named after the town is that town, not Salem, OR");
   assert.equal(await P("winnemucca"), "Winnemucca, NV", "a town without a guide is found in the U.S. place list");
   { const sm = await S("salem ma"); assert.equal(sm.geo.nm, "Salem, MA"); assert.ok(Math.abs(sm.geo.lat - 42.58) < 0.01, "where the results are, for the hotel row (Dec 14 2026)"); }
