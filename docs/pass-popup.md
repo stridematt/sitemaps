@@ -307,3 +307,11 @@ rally in wreath. not too much text." `worker/src/liverails.js`, `worker/test/liv
   The Viator rails are in git at commit 4ede54cc if they come back.
 - GA4: `pass_banner_view` and `pass_banner_click`, `placement` `live_rail_left` or `live_rail_right`
   (`viator_banner_view` and `viator_banner_click` stop for these two placements).
+
+**Phones (Matt, 10:10 PM: "add a mobile version where it is right above live").** On screens up to 767px the same offer
+is one flat card right above the live block (the train of videos and the globe): the wreath, "Christmas Lifetime Pass",
+"No ads · Unlimited search · Free signed book", and a red button "Get the pass · $29.99" (48px tall). Same rules as the
+rails; `placement` is `live_mobile_top`. It is put just before the small gift script that precedes the live block, not
+after it: the phone layout hides the ads that follow that script, and a card placed after it pushed one of them out of
+that rule's reach and opened a 600px gap. Checked at 390x780 and 320x568 (14px above the live block, no sidescroll,
+axe-core clean) and 768x1024 (not shown).
