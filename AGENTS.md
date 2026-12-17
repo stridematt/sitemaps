@@ -16,6 +16,7 @@ Christmas.
 | Several agents at once | [docs/agents/parallel-work.md](docs/agents/parallel-work.md) and [docs/agents/claims/](docs/agents/claims/) |
 | What Matt asked for, in order, and why things are the way they are | [docs/agents/christmas-eve-log.md](docs/agents/christmas-eve-log.md) |
 | Gift guides, gift search, the gift list, gifts in the planner and on Christmas Live | [docs/agents/gifts-handoff.md](docs/agents/gifts-handoff.md), then [docs/gift-search.md](docs/gift-search.md) |
+| The Christmas Event Lifetime Pass (price, page, free book), the sitewide pop-up, pass banners and ads in the Christmas Live player, the pass check for Mediavine | [docs/agents/pass-and-ads-handoff.md](docs/agents/pass-and-ads-handoff.md), then [docs/pass-popup.md](docs/pass-popup.md) |
 | International pages, trains, planner | [README.md](README.md) "Start here" |
 
 ## Standing rules (from Matt; they apply to every task)
