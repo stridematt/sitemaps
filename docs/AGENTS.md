@@ -72,7 +72,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
   `rally-house-ad` (dashboard Workers).
 - **Data**: D1 `rally-events` (binding `EVENTS_DB`: events directory, page moves (`pages`), churches `ce_*`, trains
   `rtt_trains`), D1 `rally-offers` (`OFFERS_DB`: FareHarbor `offers`, `offer_avail`, `offer_text`, `offer_clicks`;
-  search `search_log`, `search_picks`, `search_requests`; `plan_counts`), KV `RTT_ASSETS` (externalized page files,
+  search `search_log`, `search_picks`, `search_requests`, `search_live`; `plan_counts`), KV `RTT_ASSETS` (externalized page files,
   caches, offer tiles), KV `SCHEDULER_KV`, R2 `rally-event-images` (`TR_PHOTOS`: train photos, Christmas Live
   thumbnails), the Cloudflare Images binding (`IMAGES`).
 - **GitHub Actions** (`.github/workflows/`): `worker.yml` (bundle and every test on each change), `hreflang.yml`
@@ -97,7 +97,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Region guides and their weekend pages (Roanoke and the Blue Ridge first, Dec 8 2026) | `tools/regions/va/` (`ev_<key>.py`, `reg_<key>.py`, `build_region.py`, `skeleton/`, `mk_region_sql.py`, `mk_fix_region.py`, `dryrun_sql.py`, `mk_evjson.py`), `tools/regions/evp/build_listed.py`, `tools/regions/squarespace-publish.js`, `index.js` (`VA_GUIDES`, `crumbTidy`, `wkPoolMerge`, `wkPoolCountsLoad`), `wk-cities/<key>-va.js` (`say`, `inName`, `placeWord`, `footer`), `region-footer.js`, `viator-fallback.js` | [state-build-guide.md](state-build-guide.md) (complete, with code), [region-guide-playbook.md](region-guide-playbook.md), [virginia-regions.md](virginia-regions.md) | `region-footer`, `wkpool`, `wkpoolseo`, `varedirects`, `wk-cities-in-md`, `wk-city-roanoke-blue-ridge-va`, `wk-city-northern-virginia-va`, `wk-city-hampton-roads-va`, `wk-city-virginia-va`, `wk-city-north-alabama-al`, `wk-city-philadelphia-suburbs-pa`, `wk-city-lehigh-valley-pa`, `paredirects`, `wiredirects`, `wk-city-madison-wi`, `wk-city-green-bay-wi`, `wk-city-janesville-wi`, `wk-city-wisconsin-wi`, `wk-city-illinois-il`, `wk-city-gulf-coast-al`, `wk-city-alabama-al`, `wkcity`, `miredirects`, `wk-city-oakland-macomb-mi`, `wk-city-wayne-county-mi`, `coredirects`, `wk-city-*-co`, `mnredirects`, `wk-city-*-mn`, `garedirects`, `wk-city-*-ga`, `laredirects`, `wk-city-*-la` |
 | Today pages (other cities) | `index.js` (`mdWeekendPage`, `MD_WK`) | [today-pages.md](today-pages.md) | `today`, `todayweekend` |
 | Events hub `/christmas-events-for-kids` | `index.js` (`healHub`), `hubnet.js`, `hubsearch.js`, `nearall.js`, `featured.js`, `hubads.js` | [site-search.md](site-search.md) | `hubguides`, `hubdata`, `hubsearch`, `hubnet`, `hubads`, `featured`, `hubwait` |
-| Site search, 404 search | `sitesearch.js`, `notfound.js`, `rescue.js` | [site-search.md](site-search.md) | `sitesearch`, `notfound`, `rescue` |
+| Site search, 404 search (paywall: 2 free searches, email unlock to the Zapier lead hook, Christmas Lifetime Pass; promo box: gifts, hotels, flights, rental cars, decorations; Dec 16 2026) | `sitesearch.js` (`siteSearchJson`, `SS_JS`, `SS_LOADER`, `searchRequest`), `nearall.js`, `passcheck.js`, `notfound.js`, `rescue.js` | [agents/search-handoff.md](agents/search-handoff.md) (start here), [site-search.md](site-search.md) | `sitesearch`, `notfound`, `rescue` |
 | Christmas trains (ride, state, metro pages; train finder; on-page booking) | `trains.js`, `fhdn.js`, `tools/trains/` | [train-pages.md](train-pages.md), [train-ride-pages-playbook.md](train-ride-pages-playbook.md), [train-ride-conversion-playbook.md](train-ride-conversion-playbook.md), [ride-page-qa.md](ride-page-qa.md) | `trains`, `lightframe` |
 | Museum guides (106 upgraded to the A&M design: opener and hook, panel, folds and quick nav, hotels and Viator, Next stops, lean pages) | `trains.js` (`trMuseum*`), `museum-xmas.js` (`MUSEUM_XMAS`), `museum-lean.js`, `index.js` (`muStayDo`), post bodies in Squarespace; `tools/museum/audit_page.py` | [museum-guide-playbook.md](museum-guide-playbook.md) | `lightframe`, `museumlean` |
 | FareHarbor offers (book ahead, featured, weekend cards, search) | `offers.js`, `bookahead.js`, `featured.js`, `tools/offers/` | weekend playbook section 8, flagship playbook 14.x | `offers`, `bookahead`, `featured` |
@@ -132,7 +132,7 @@ Run every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/
 | Build a state: region guides, the state flagship, weekend pages, redirects and breadcrumbs (Virginia done Dec 9 2026) | [state-build-guide.md](state-build-guide.md) (start here, every step with code), then [region-guide-playbook.md](region-guide-playbook.md) and [virginia-regions.md](virginia-regions.md) |
 | Add FareHarbor experiences for a city | weekend playbook section 0 step 2 and section 8; flagship playbook 14.x; `tools/offers/README` comments in `scan_city.js` |
 | Find new events for a country | the `rally-find-new-events` and `rally-country-builder` skills, [international.md](international.md) |
-| Work on search | [site-search.md](site-search.md) |
+| Work on search | [agents/search-handoff.md](agents/search-handoff.md) (everything from Dec 14 to 16 2026, open items), then [site-search.md](site-search.md) |
 | Train pages | [train-pages.md](train-pages.md) and the ride playbooks |
 | Upgrade or finish a museum guide | [museum-guide-playbook.md](museum-guide-playbook.md) (Colebrookdale is the model page) |
 | Christmas Eve services | [christmas-eve-services-system.md](christmas-eve-services-system.md) |
@@ -218,6 +218,10 @@ The repo is laid out so agents on different cities or features touch different l
   styled by `TR_SHARE` at the end of the page, so on phones it sat under the photo, then jumped into it and moved
   everything below (layout shift 0.21 on the Elizabethtown ride page, Dec 14 2026). Put a block's CSS before its markup,
   and don't show or hide buttons from script after load (use CSS media queries).
+
+- **A commit pushed after Matt merges never ships.** He often merges within minutes of a PR opening. Three search fixes
+  (Dec 14 and 16 2026) were pushed to branches that had just been merged and only reached the site when carried into
+  the next PR. Before pushing to an open PR, check `merged_at`; if it merged, carry the commit into a new PR and say so.
 
 ## 9. Keep this current
 
