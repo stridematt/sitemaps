@@ -52,6 +52,36 @@ export const PASSPOP_CARD = `<div class="rpp-c" role="dialog" aria-modal="true" 
   + `<button type="button" class="rpp-no">Not now</button>`
   + `</div>`;
 
+/* Dec 16 2026, later (Matt: "if they close it can we put want us to email you the gift guide? and put in zap webhook?").
+   Closing the card (Not now, the X, a tap outside, a swipe down) turns it into one more question, once:
+     Want us to email you the gift guide?   [your email]   [Email it to me]   No thanks
+   Escape always closes at once, and so does anything on the second card. The address goes to the site's one Zapier
+   hook (the same one the email pop-up, the planner and search use; the Zap routes by `source` and `list`), with
+   source "gift guide pop-up" and list "gift-guide-email". Asked once per browser: never again after an address is
+   given, and not again for 30 days after a "No thanks". PASSPOP_ASK_ON turns the question off.
+   GA4: passpop_ask_view, passpop_email, passpop_ask_close. NOT generate_lead: a sitewide script in Squarespace's header
+   listens for that event and sends the new subscriber off to Christmas Live, which pulled people away from the
+   "Check your inbox" card and its link to the guide. */
+export const PASSPOP_ASK_ON = true;
+export const PASSPOP_HOOK = "https://hooks.zapier.com/hooks/catch/29219243/49kh13v/";
+export const PASSPOP_CONSENT = "We will email you the gift guide, and a few Christmas ideas before the 25th. Unsubscribe anytime.";
+export const PASSPOP_ASK = `<span class="rpp-grab" aria-hidden="true"></span>`
+  + `<button type="button" class="rpp-x" aria-label="Close">\u00d7</button>`
+  + `<h2 id="rpp-h" class="rpp-h2">Want us to email you the gift guide?</h2>`
+  + `<p class="rpp-n rpp-n2" id="rpp-n">Open it whenever you are ready to shop. Kelsey\u2019s picks for kids 1 to 10, in your inbox.</p>`
+  + `<form class="rpp-f" novalidate><label class="rpp-l" for="rpp-em">Your email</label>`
+  + `<input class="rpp-i" id="rpp-em" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" aria-describedby="rpp-er rpp-sm" required>`
+  + `<input class="rpp-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">`
+  + `<p class="rpp-er" id="rpp-er" role="alert"></p>`
+  + `<button type="submit" class="rpp-go rpp-send">Email it to me</button>`
+  + `<p class="rpp-sm" id="rpp-sm">${PASSPOP_CONSENT} <a href="/privacy">Privacy</a></p></form>`
+  + `<button type="button" class="rpp-no">No thanks</button>`;
+export const PASSPOP_THANKS = `<button type="button" class="rpp-x" aria-label="Close">\u00d7</button>`
+  + `<h2 id="rpp-h" class="rpp-h2">Check your inbox.</h2>`
+  + `<p class="rpp-n" id="rpp-n">The gift guide is on its way to <b class="rpp-to"></b></p>`
+  + `<a class="rpp-go" href="${PASSPOP_GIFTS}" data-google-vignette="false">Open the gift guide now <span aria-hidden="true">\u2192</span></a>`
+  + `<button type="button" class="rpp-no">Close</button>`;
+
 export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(27,22,18,.6);opacity:0;transition:opacity .25s}`
   + `.rpp.on{opacity:1}.rpp[hidden]{display:none!important}html.rpp-lock,html.rpp-lock body{overflow:hidden!important}`
@@ -67,6 +97,15 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-go:focus-visible,.rpp-x:focus-visible,.rpp-no:focus-visible,.rpp-free:focus-visible{outline:3px solid #2b2622;outline-offset:2px}`
   + `.rpp-free{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;margin:10px 0 0;padding:8px 14px;border:2px solid #1f5d3a;background:#fff;box-shadow:none;border-radius:999px;color:#1f5d3a!important;font:800 15.5px/1.25 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none!important;touch-action:manipulation;transition:background .15s}.rpp-free:hover{background:#eef5ef}`
   + `.rpp-no{display:block;width:100%;min-height:44px;border:0;background:transparent;color:#4f4740;font:700 14.5px/1 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}`
+  // the second card: the email question
+  + `.rpp-h2{margin:6px 40px 10px 0!important;font-size:clamp(23px,6.2vw,28px)!important;white-space:normal!important}.rpp-to{display:block!important;margin:2px 0 0!important;color:#2b2622!important;overflow-wrap:anywhere}`
+  + `.rpp-f{margin:0}.rpp-l{display:block;margin:0 0 6px;font:800 14.5px/1.2 Nunito,system-ui,sans-serif;color:#2b2622}`
+  + `.rpp-i{display:block;width:100%;box-sizing:border-box;height:54px;margin:0 0 10px;padding:0 16px;border:2px solid #6b625a;border-radius:14px;background:#fff;color:#2b2622;font:600 17px/1.2 Nunito,system-ui,sans-serif;-webkit-appearance:none;appearance:none}`
+  + `.rpp-i:focus{outline:3px solid #1f5d3a;outline-offset:1px;border-color:#1f5d3a}.rpp-i[aria-invalid="true"]{border-color:#b3202a}`
+  + `.rpp-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}`
+  + `.rpp-er{margin:-4px 0 8px!important;font:800 14.5px/1.3 Nunito,system-ui,sans-serif;color:#8c1c24}.rpp-er:empty{display:none}`
+  + `.rpp-send{width:100%;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}.rpp-send[disabled]{opacity:.7;cursor:default}`
+  + `.rpp-sm{margin:10px 0 0!important;font:600 13.5px/1.45 Nunito,system-ui,sans-serif;color:#4f4740;text-align:left}.rpp-sm a{color:#4f4740!important;text-decoration:underline!important}`
   // phones: a bottom sheet
   + `@media (max-width:640px){.rpp{align-items:flex-end;padding:0}.rpp-c{width:100%;max-height:90dvh;border-radius:24px 24px 0 0;padding:28px 16px calc(6px + env(safe-area-inset-bottom));transform:translateY(60px)}`
   + `.rpp-grab{display:block;position:absolute;z-index:1;top:14px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:999px;background:rgba(43,38,34,.25)}.rpp-x{top:8px;right:4px;width:48px;height:48px}`
@@ -76,7 +115,7 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-go{min-height:56px;font-size:18px}.rpp-free{min-height:52px;font-size:16px}.rpp-no{min-height:48px;font-size:15px}}`
   + `@media (max-width:359px){.rpp-c{padding-left:14px;padding-right:14px}.rpp-top{gap:9px;margin-right:36px}.rpp-top img{flex-basis:40px;width:40px;height:40px;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f5d3a}.rpp-n{font-size:15.5px}.rpp-go{font-size:17px}.rpp-free{font-size:15px}}`
   // short screens (a phone on its side, 200% zoom): the picture goes, the two buttons sit side by side
-  + `@media (max-height:480px){.rpp-top img{display:none}.rpp-top{margin-bottom:6px}.rpp-n{margin-bottom:10px!important;text-align:left}.rpp-n b{display:inline;margin:0}.rpp-go,.rpp-free{min-height:48px}.rpp-free{margin-top:8px}.rpp-no{min-height:44px}}`
+  + `@media (max-height:480px){.rpp-n2{display:none}.rpp-l{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.rpp-h2{margin-bottom:8px!important;font-size:22px!important}.rpp-i{height:48px;margin-bottom:8px}.rpp-sm{margin-top:6px!important;font-size:12.5px}.rpp-top img{display:none}.rpp-top{margin-bottom:6px}.rpp-n{margin-bottom:10px!important;text-align:left}.rpp-n b{display:inline;margin:0}.rpp-go,.rpp-free{min-height:48px}.rpp-free{margin-top:8px}.rpp-no{min-height:44px}}`
   + `@media (prefers-reduced-motion:reduce){.rpp,.rpp-c,.rpp-go{transition:none!important}.rpp-c{transform:none!important}}`
   + `@media (forced-colors:active){.rpp-c:before{display:none}.rpp-c{border:2px solid CanvasText}.rpp-go{border:2px solid ButtonText}}`
   + `html.rtt-adfree .rpp,html.rtt-kids-mode .rpp{display:none!important}`
@@ -98,25 +137,46 @@ var BASE={popup_variant:${JSON.stringify(PASSPOP_VARIANT)},page_type:kind(),devi
 function ev(n,p){var o={},k;for(k in BASE)o[k]=BASE[k];for(k in (p||{}))o[k]=p[k];try{if(W.gtag)W.gtag("event",n,o)}catch(e){}try{var dl={event:"rpp_"+n};for(k in o)dl[k]=o[k];(W.dataLayer=W.dataLayer||[]).push(dl)}catch(e){}}
 function promo(n){try{if(W.gtag)W.gtag("event",n,{promotion_id:"gift_guide_popup",promotion_name:"Still need a gift pop-up",creative_name:BASE.popup_variant,creative_slot:BASE.page_type})}catch(e){}}
 if(off()||SS("rpp-shown")||+(LS("rpp-until")||0)>Date.now())return;
-var t0=Date.now(),lastBusy=Date.now(),root=null,last=null,done=0,tOpen=0,hid=[];
+var t0=Date.now(),lastBusy=Date.now(),root=null,last=null,done=0,tOpen=0,hid=[],stage="offer",ASK=${PASSPOP_ASK_ON?"true":"false"},HOOK=${JSON.stringify(PASSPOP_HOOK)};
 function secs(){return Math.round((Date.now()-tOpen)/1000)}
 function busy(){var f=D.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return true;
 return [].some.call(D.querySelectorAll('#ke-gate,#rtt-af-ask,#rxp.on,.rtb.open,.rgm,.sqs-modal-lightbox-open,.sqs-popup-overlay.visible,.sqs-cart-dropzone.is-open,[aria-modal="true"]'),function(el){if(root&&root.contains(el))return false;if(el.classList.contains("rtb")){var c=el.querySelector(".rtn");return (c?c.getBoundingClientRect().height:0)>140}var q=el.getBoundingClientRect(),st=getComputedStyle(el);return q.width>40&&q.height>40&&st.display!=="none"&&st.visibility!=="hidden"&&(st.opacity===""||+st.opacity>0.1)})}
 function pct(){var h=Math.max(1,E.scrollHeight-W.innerHeight);return Math.max(0,Math.min(1,(W.pageYOffset||E.scrollTop||0)/h))}
 function far(){return pct()>=CFG.scroll||E.scrollHeight<=W.innerHeight*1.5}
 function behind(on){if(on){[].forEach.call(D.body.children,function(el){if(el===root||el.tagName==="SCRIPT"||el.tagName==="STYLE"||el.hasAttribute("inert"))return;el.setAttribute("inert","");hid.push(el)});E.classList.add("rpp-lock")}else{hid.forEach(function(el){el.removeAttribute("inert")});hid=[];E.classList.remove("rpp-lock")}}
-function close(how){if(!root||root.hidden)return;root.classList.remove("on");var r=root;setTimeout(function(){r.hidden=true},260);D.removeEventListener("keydown",key,true);behind(false);
-if(how!=="click"){var n=+(LS("rpp-closes")||0);LS("rpp-closes",String(n+1));LS("rpp-until",String(Date.now()+CFG.snoozeDays[Math.min(n,CFG.snoozeDays.length-1)]*864e5));ev("passpop_close",{method:how,time_open_s:secs()})}
+function note(how){var n=+(LS("rpp-closes")||0);LS("rpp-closes",String(n+1));LS("rpp-until",String(Date.now()+CFG.snoozeDays[Math.min(n,CFG.snoozeDays.length-1)]*864e5));ev("passpop_close",{method:how,time_open_s:secs()})}
+function close(how){if(!root||root.hidden)return;
+if(stage==="offer"&&how!=="click"){note(how);if(ASK&&how!=="escape"&&!LS("rpp-email")&&!(+(LS("rpp-asked")||0)>Date.now()-30*864e5)){ask(how);return}}
+else if(stage==="ask"){LS("rpp-asked",String(Date.now()));ev("passpop_ask_close",{method:how,time_open_s:secs()})}
+root.classList.remove("on");var r=root;setTimeout(function(){r.hidden=true},260);D.removeEventListener("keydown",key,true);behind(false);
 try{if(last&&last.focus&&D.contains(last))last.focus({preventScroll:true})}catch(e){}}
-function key(e){if(e.key==="Escape"){e.preventDefault();close("escape")}else if(e.key==="Tab"&&root){var f=root.querySelectorAll("a[href],button"),a=f[0],z=f[f.length-1],c=root.firstChild;if(e.shiftKey&&(D.activeElement===a||D.activeElement===c)){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}}
-function drag(c){var y0=null,dy=0;c.addEventListener("touchstart",function(e){y0=c.scrollTop<=0&&e.touches.length===1?e.touches[0].clientY:null;dy=0},{passive:true});
+function card(html){var c=root.firstChild;c.style.transform="";c.innerHTML=html;c.scrollTop=0;try{c.focus({preventScroll:true})}catch(e){}return c}
+function ask(how){stage="ask";var c=card(${JSON.stringify(PASSPOP_ASK)});ev("passpop_ask_view",{from:how});c.querySelector(".rpp-f").addEventListener("submit",send)}
+function qp(k){try{return new URLSearchParams(location.search).get(k)||""}catch(e){return ""}}
+function ck(k){var m=D.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?m[1]:""}
+function send(e){e.preventDefault();var f=e.target,em=f.querySelector(".rpp-i"),er=f.querySelector(".rpp-er"),bt=f.querySelector(".rpp-send"),email=(em.value||"").trim().toLowerCase();
+if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){em.setAttribute("aria-invalid","true");er.textContent="Please enter a valid email.";em.focus();ev("passpop_email_error",{});return}
+em.removeAttribute("aria-invalid");er.textContent="";if(bt.disabled)return;bt.disabled=true;bt.textContent="One moment\u2026";
+var fin=0,go=function(){if(fin)return;fin=1;stage="thanks";LS("rpp-email","1");LS("rpp-until",String(Date.now()+CFG.clickDays*864e5));var c=card(${JSON.stringify(PASSPOP_THANKS)});c.querySelector(".rpp-to").textContent=email+"."};
+if(f.querySelector(".rpp-hp").value){go();return}
+var b=new URLSearchParams(),add=function(k,v){if(v!==undefined&&v!==null&&v!=="")b.set(k,v)};
+add("email",email);add("lang","en");add("locale",E.getAttribute("lang")||"en-US");add("page",location.pathname);add("page_url",location.origin+location.pathname);add("page_title",D.title);add("page_type",BASE.page_type);
+add("source","gift guide pop-up");add("list","gift-guide-email");add("subscribe","gift-guide-email");add("wants","gift_guide");add("popup_name","gift_guide_popup");add("popup_variant",BASE.popup_variant);
+add("gift_guide_url",location.origin+${JSON.stringify(PASSPOP_GIFTS)});add("decorations_url",location.origin+${JSON.stringify(PASSPOP_DECOR)});
+add("consent",${JSON.stringify(PASSPOP_CONSENT)});add("privacy_policy",location.origin+"/privacy");add("device",BASE.device==="phone"?"mobile":"desktop");
+add("time_on_page_s",Math.round((Date.now()-t0)/1000));add("lead_id",Date.now().toString(36)+Math.random().toString(36).slice(2,10));add("submitted_at",new Date().toISOString());add("referrer",D.referrer);add("user_agent",navigator.userAgent);
+["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid","fbclid","ttclid"].forEach(function(k){add(k,qp(k))});add("ga_client_id",(ck("_ga").match(/\\d+\\.\\d+$/)||[""])[0]);
+ev("passpop_email",{time_open_s:secs()});
+try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive:true}).then(go,go)}catch(x){try{navigator.sendBeacon(HOOK,b)}catch(y){}go()}setTimeout(go,1800)}
+function key(e){if(e.key==="Escape"){e.preventDefault();close("escape")}else if(e.key==="Tab"&&root){var f=root.querySelectorAll("a[href],button,input:not(.rpp-hp)"),a=f[0],z=f[f.length-1],c=root.firstChild;if(e.shiftKey&&(D.activeElement===a||D.activeElement===c)){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}}
+function drag(c){var y0=null,dy=0;c.addEventListener("touchstart",function(e){y0=c.scrollTop<=0&&e.touches.length===1&&!/^(INPUT|BUTTON|A)$/.test(e.target.tagName)?e.touches[0].clientY:null;dy=0},{passive:true});
 c.addEventListener("touchmove",function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0)c.style.transform="translateY("+dy+"px)"},{passive:true});
 c.addEventListener("touchend",function(){if(y0===null)return;c.style.transform="";if(dy>90)close("swipe");y0=null},{passive:true})}
 function open(){if(done||off())return;done=1;SS("rpp-shown","1");last=D.activeElement;tOpen=Date.now();
 root=D.createElement("div");root.className="rpp";root.innerHTML=${JSON.stringify(PASSPOP_CARD)};D.body.appendChild(root);behind(true);
 if(BASE.device==="phone"&&!(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches))drag(root.firstChild);
 root.addEventListener("click",function(e){var t=e.target;if(t===root)return close("outside");if(t.closest(".rpp-x"))return close("x");if(t.closest(".rpp-no"))return close("not_now");
-var a=t.closest(".rpp-go,.rpp-free");if(a){LS("rpp-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link:a.classList.contains("rpp-go")?"gifts":"decorations",link_url:a.getAttribute("href"),time_open_s:secs()});promo("select_promotion")}});
+var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link:a.classList.contains("rpp-go")?"gifts":"decorations",link_url:a.getAttribute("href"),time_open_s:secs()});promo("select_promotion")}});
 D.addEventListener("keydown",key,true);
 requestAnimationFrame(function(){root.classList.add("on");try{root.firstChild.focus({preventScroll:true})}catch(e){}});
 ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}

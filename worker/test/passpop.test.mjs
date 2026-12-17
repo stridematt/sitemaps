@@ -1,7 +1,7 @@
 // The pass pop-up (src/passpop.js, Dec 16 2026). Run: node test/passpop.test.mjs
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_GIFTS, PASSPOP_DECOR, PASSPOP_VARIANT } from "../src/passpop.js";
+import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_GIFTS, PASSPOP_DECOR, PASSPOP_VARIANT, PASSPOP_ASK, PASSPOP_THANKS, PASSPOP_HOOK, PASSPOP_CONSENT } from "../src/passpop.js";
 const page = '<html><head><title>x</title></head><body><main style="height:4000px">hi</main></body></html>';
 
 // where it goes: never on a Christmas train page (Matt: "do not show on any christmas trains pages"), nor on buying pages
@@ -56,16 +56,22 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300 } =
   card.querySelector(".rpp-no").click();
   const until = +w.localStorage.getItem("rpp-until"); assert.ok(Math.abs(until - Date.now() - 3 * 864e5) < 60000, "3 days");
   const cl = w.__ev.find((e) => e[1] === "passpop_close")[2]; assert.equal(cl.method, "not_now"); assert.ok(cl.time_open_s >= 0); assert.equal(cl.popup_variant, PASSPOP_VARIANT);
+  // Dec 16 2026: closing asks one more thing, once: want it by email?
+  assert.ok(card.classList.contains("on"), "still open"); assert.equal(card.querySelector("h2").textContent, "Want us to email you the gift guide?");
+  assert.ok(w.__ev.some((e) => e[1] === "passpop_ask_view" && e[2].from === "not_now")); assert.ok(d.querySelector("main").hasAttribute("inert"), "page still behind");
+  card.querySelector(".rpp-no").click();   // No thanks: now it really closes, and is not counted as a second dismissal
+  assert.ok(!card.classList.contains("on")); assert.equal(w.localStorage.getItem("rpp-closes"), "1"); assert.ok(w.__ev.some((e) => e[1] === "passpop_ask_close" && e[2].method === "not_now"));
+  assert.ok(+w.localStorage.getItem("rpp-asked") > 0); assert.equal(w.__ev.filter((e) => e[1] === "passpop_close").length, 1);
   assert.ok(!d.querySelector("main").hasAttribute("inert")); assert.ok(!d.documentElement.classList.contains("rpp-lock"));
   w.close();
 }
 { // the keyboard: Escape closes and counts as its own way out
   const { w, d, card } = await run(); d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-  assert.ok(!card.classList.contains("on")); assert.ok(w.__ev.some((e) => e[1] === "passpop_close" && e[2].method === "escape")); assert.ok(!d.querySelector("main").hasAttribute("inert")); w.close();
+  assert.ok(!card.classList.contains("on"), "Escape closes at once, no question"); assert.ok(w.__ev.some((e) => e[1] === "passpop_close" && e[2].method === "escape")); assert.ok(!w.__ev.some((e) => e[1] === "passpop_ask_view")); assert.ok(!d.querySelector("main").hasAttribute("inert")); w.close();
 }
 { // something already inert stays inert afterwards
   const { w, d, card } = await run({ before: (w, d) => { const x = d.createElement("div"); x.id = "was"; x.setAttribute("inert", ""); d.body.appendChild(x); } });
-  card.querySelector(".rpp-x").click(); assert.ok(d.getElementById("was").hasAttribute("inert")); w.close();
+  card.querySelector(".rpp-x").click(); card.querySelector(".rpp-x").click(); assert.ok(!card.classList.contains("on")); assert.ok(d.getElementById("was").hasAttribute("inert")); w.close();
 }
 { const { w } = await run({ path: "/california-events/los-angeles/best-christmas-activities" }); assert.equal(w.__ev.find((e) => e[1] === "passpop_view")[2].page_type, "guide"); w.close(); }
 { const { w } = await run({ path: "/christmas-events/l-a-zoo-lights-los-angeles-ca" }); assert.equal(w.__ev.find((e) => e[1] === "passpop_view")[2].page_type, "event"); w.close(); }
@@ -97,3 +103,37 @@ console.log("passpop ok");
   assert.ok(card && card.classList.contains("on"), "opens beside the bell strip"); w.close();
 }
 console.log("passpop busy ok");
+
+// the email question (Matt: "if they close it can we put want us to email you the gift guide? and put in zap webhook?")
+{ const ask = new JSDOM('<div role="dialog">' + PASSPOP_ASK + "</div>").window.document;
+  assert.equal(ask.querySelector("h2#rpp-h").textContent, "Want us to email you the gift guide?"); assert.ok(ask.getElementById("rpp-n"));
+  const em = ask.querySelector("input.rpp-i"); assert.equal(em.type, "email"); assert.equal(em.getAttribute("autocomplete"), "email"); assert.equal(ask.querySelector("label.rpp-l").getAttribute("for"), em.id);
+  assert.equal(ask.querySelector(".rpp-er").getAttribute("role"), "alert"); assert.equal(ask.querySelector("button.rpp-send").textContent, "Email it to me"); assert.equal(ask.querySelector(".rpp-no").textContent, "No thanks");
+  assert.ok(ask.querySelector(".rpp-sm").textContent.startsWith(PASSPOP_CONSENT)); assert.equal(ask.querySelector(".rpp-sm a").getAttribute("href"), "/privacy");
+  assert.ok(!/[–—!]|magical/i.test(ask.body.textContent + PASSPOP_THANKS.replace(/<[^>]+>/g, " ")));
+  assert.match(PASSPOP_CSS, /\.rpp-i\{[^}]*height:54px[^}]*font:600 17px/, "tall, and 16px or more so iPhones do not zoom");
+  assert.equal(PASSPOP_HOOK, "https://hooks.zapier.com/hooks/catch/29219243/49kh13v/", "the site's one hook"); }
+const asking = async (opts) => { const r = await run(opts); r.sent = []; r.w.fetch = (u, o) => { r.sent.push({ u, body: new r.w.URLSearchParams(String(o.body)) }); return Promise.resolve({}); }; r.card.querySelector(".rpp-x").click(); return r; };
+const submit = (w, form) => form.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
+{ // a bad address: said so, nothing sent
+  const { w, card, sent } = await asking(); const f = card.querySelector(".rpp-f"); f.querySelector(".rpp-i").value = "nope"; submit(w, f);
+  assert.equal(f.querySelector(".rpp-er").textContent, "Please enter a valid email."); assert.equal(f.querySelector(".rpp-i").getAttribute("aria-invalid"), "true"); assert.equal(sent.length, 0); w.close(); }
+{ // a good one: to the hook with what the Zap needs, thanks on the card, never asked again
+  const { w, card, sent } = await asking({ path: "/california-events/los-angeles/best-christmas-activities" }); const f = card.querySelector(".rpp-f"); f.querySelector(".rpp-i").value = " Mom@Example.com "; submit(w, f);
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(sent.length, 1); assert.equal(sent[0].u, PASSPOP_HOOK); const b = sent[0].body;
+  assert.equal(b.get("email"), "mom@example.com"); assert.equal(b.get("source"), "gift guide pop-up"); assert.equal(b.get("list"), "gift-guide-email"); assert.equal(b.get("wants"), "gift_guide");
+  assert.equal(b.get("gift_guide_url"), "https://www.rallytakesthetrain.com/best-christmas-gifts-for-kids"); assert.equal(b.get("decorations_url"), "https://www.rallytakesthetrain.com/gift-guides/best-christmas-decorations");
+  assert.equal(b.get("page"), "/california-events/los-angeles/best-christmas-activities"); assert.equal(b.get("page_type"), "guide"); assert.equal(b.get("lang"), "en"); assert.equal(b.get("consent"), PASSPOP_CONSENT); assert.ok(b.get("lead_id") && b.get("submitted_at"));
+  assert.equal(card.querySelector("h2").textContent, "Check your inbox."); assert.equal(card.querySelector(".rpp-to").textContent, "mom@example.com.");
+  assert.equal(card.querySelector("a.rpp-go").getAttribute("href"), "/best-christmas-gifts-for-kids");
+  assert.equal(w.localStorage.getItem("rpp-email"), "1"); assert.ok(+w.localStorage.getItem("rpp-until") - Date.now() > 29 * 864e5);
+  assert.ok(w.__ev.some((e) => e[1] === "passpop_email")); assert.ok(!w.__ev.some((e) => e[1] === "generate_lead"), "generate_lead makes a header script send them to Christmas Live");
+  assert.ok(!w.__ev.some((e) => e[1] === "passpop_click"), "sending is not a link click");
+  card.querySelector(".rpp-no").click(); assert.ok(!card.classList.contains("on")); w.close(); }
+{ // a robot that fills the hidden field: thanked, nothing sent
+  const { w, card, sent } = await asking(); const f = card.querySelector(".rpp-f"); f.querySelector(".rpp-i").value = "a@b.co"; f.querySelector(".rpp-hp").value = "x"; submit(w, f);
+  assert.equal(sent.length, 0); assert.equal(card.querySelector("h2").textContent, "Check your inbox."); w.close(); }
+{ // already gave an address, or said no thanks this month: closing just closes
+  for (const k of ["rpp-email", "rpp-asked"]) { const { w, card } = await run({ before: (w) => w.localStorage.setItem(k, k === "rpp-email" ? "1" : String(Date.now())) }); card.querySelector(".rpp-no").click(); assert.ok(!card.classList.contains("on"), k); assert.ok(!w.__ev.some((e) => e[1] === "passpop_ask_view")); w.close(); } }
+console.log("passpop email ok");

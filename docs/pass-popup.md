@@ -187,3 +187,28 @@ header link and its page.
 Later the same evening (Matt: "make it more christmassy not a pink button maybe red"): the button is Christmas red with white words, a candy cane ribbon runs along the top of the card, the headline is deep red, and the delivery line, the second link and the ring round the wreath are evergreen. Contrast is still AA (axe-core, five sizes).
 
 Phones (Matt: "make it more mobile friendly"): the headline stays on one line beside a smaller picture, the text reads left to right, the main button is 56px tall, the second link is a full width outlined button (52px, a real thumb target, on computers too at 48px), Not now and the X are 48px. Checked at 430, 390, 360 and 320px wide and a phone on its side: nothing scrolls inside the card, the sheet takes 38 to 51 percent of the screen (68 percent on a 320x568 phone), axe-core has no violations.
+
+## Dec 16 2026, later: closing it asks "Want us to email you the gift guide?"
+
+Matt: "if they close it can we put want us to email you the gift guide? and put in zap webhook?"
+
+- **When:** the visitor closes the gift card with Not now, the X, a tap outside or a swipe down. The card turns into
+  the question; the page stays behind it. Escape closes at once with no question. Asked once: never again after an
+  address is given (`rpp-email`), not again for 30 days after "No thanks" (`rpp-asked`). Off switch: `PASSPOP_ASK_ON`.
+- **The card:** "Want us to email you the gift guide?", one email field (labelled, 54px tall, 17px text so iPhones do
+  not zoom), "Email it to me", the consent line with a Privacy link, "No thanks". A hidden field catches robots.
+- **After sending:** "Check your inbox. The gift guide is on its way to <address>", with "Open the gift guide now".
+- **Where it goes:** `PASSPOP_HOOK`, the site's one Zapier hook (`.../29219243/49kh13v/`, the Global Email Sales zap).
+  Fields the Zap can route on: `source` = `gift guide pop-up`, `list` = `gift-guide-email`, `subscribe` =
+  `gift-guide-email`, `wants` = `gift_guide`, `popup_name` = `gift_guide_popup`. Also `email`, `gift_guide_url`,
+  `decorations_url`, `page`, `page_url`, `page_title`, `page_type`, `lang`, `locale`, `device`, `consent`,
+  `privacy_policy`, `lead_id`, `submitted_at`, `referrer`, `user_agent`, `time_on_page_s`, UTM and click ids,
+  `ga_client_id`.
+- **The Zap has to send the guide.** Nothing in this repo sends email. Until the Zap (or a Sender automation on a
+  "gift guide" group) sends a message with `gift_guide_url`, these sign-ups are routed like any "general" sign-up.
+- **GA4:** `passpop_ask_view` (`from`: how the first card was closed), `passpop_email`, `passpop_email_error`,
+  `passpop_ask_close` (`method`). `generate_lead` is deliberately not sent: a sitewide script in Squarespace's header
+  (the after-signup route) listens for it and sends the new subscriber to Christmas Live, which took people away from
+  the "Check your inbox" card. To count these as leads, mark `passpop_email` as a key event.
+- **Checked** at 1366x850, 390x780, 320x568 and 844x390 on a live guide with the hook intercepted (nothing was sent to
+  Zapier): no scrolling inside either card, axe-core has no violations, the form posts once with the fields above.
