@@ -203,7 +203,7 @@ var CSS = ".rgi{position:fixed;inset:0;z-index:2147483200;display:flex;align-ite
  + ".rgw__c{position:relative;box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:#14224d;color:#fff;border-radius:24px;border:2px solid #f2c14e;padding:26px 20px 18px;text-align:center;animation:rgi-up .35s cubic-bezier(.2,.9,.25,1.1)}"
  + "@media (max-width:759px){.rgw{align-items:flex-end}.rgw__c{width:100%;max-height:92dvh;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:24px 18px calc(16px + env(safe-area-inset-bottom))}}"
  + ".rgw .rgh__x{color:#cdd6ea}.rgw button:focus-visible,.rgw a:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}"
- + ".rgw__h{margin:0 40px 6px;font:800 28px/1.1 Fraunces,Georgia,serif;color:#ffe08a;letter-spacing:-.01em}"
+ + ".rgw__h{margin:0 36px 8px;font:800 25px/1.12 Fraunces,Georgia,serif;color:#ffe08a;letter-spacing:-.01em}"
  + ".rgw__p{margin:0 auto 16px;max-width:34ch;font:600 15.5px/1.4 Nunito,system-ui,sans-serif;color:#dfe6f7}"
  /* the golden ticket: Rally's engine on the stub, the code on the ticket, a punched edge between them */
  + ".rgw-tk{position:relative;display:flex;align-items:stretch;margin:0 0 16px;border-radius:14px;background:linear-gradient(135deg,#ffe9a3,#f2c14e 55%,#e0a92e);color:#3d2a00;text-align:left;transform:rotate(-1.2deg);animation:rgw-pop .55s cubic-bezier(.2,1.5,.4,1) .15s both}"
@@ -637,11 +637,12 @@ function alerts() {
 /* ---------- the bar and the share sheet (built by the footer script): who sees them, opens them, and which channel they pick ---------- */
 /* ---------- the reward for sharing (Dec 16 2026, Matt: "add a reward if they share ... after they share give them promo
    code RALLYFREE4LIFE and have link: /ad-free ... make it epic") ----------
-   Premium is the Lifetime Christmas Event Pass (every ad gone, for life). Sharing by any channel unlocks the code; it is
-   kept on this device (rgr-won), and the gold pill on the bar then reads "Your Premium code" and opens this again. */
+   The reward is the Christmas Event Lifetime Pass (every ad gone, for life; Matt renamed it Dec 16: "share and get
+   christmas event lifetime pass for free"). Sharing by any channel unlocks the code; it is
+   kept on this device (rgr-won), and the gold pill on the bar then reads "Your pass code" and opens this again. */
 var CODE = "RALLYFREE4LIFE", PASS = "/ad-free", rwPend = null;
 function won() { return get("rgr-won", null); }
-function pillWon() { var g = $(".rgr-tab"); if (g) { g.classList.add("is-won"); g.setAttribute("aria-label", "Your Premium code"); var s = $("span", g); if (s) s.textContent = "Your Premium code"; } }
+function pillWon() { var g = $(".rgr-tab"); if (g) { g.classList.add("is-won"); g.setAttribute("aria-label", "Your pass code"); var s = $("span", g); if (s) s.textContent = "Your pass code"; } }
 function unlock(method) {
   if (won()) return;
   put("rgr-won", { t: Date.now(), m: method }); pillWon();
@@ -670,12 +671,12 @@ function reward(from) {
   var box = d.createElement("div"); box.className = "rgw";
   box.innerHTML = '<div class="rgw__bg"></div><div class="rgw__c" role="dialog" aria-modal="true" aria-labelledby="rgw-h" tabindex="-1">'
     + '<div class="rgi__fx" aria-hidden="true"></div><button type="button" class="rgh__x" aria-label="Close">\u00d7</button>'
-    + '<h2 class="rgw__h" id="rgw-h">' + (first ? "You unlocked Premium" : "Your Premium code") + "</h2>"
-    + '<p class="rgw__p">' + (first ? "Thank you for sharing. " : "") + "This code makes the Lifetime Christmas Event Pass free: every ad gone, on every page, for life.</p>"
+    + '<h2 class="rgw__h" id="rgw-h">' + (first ? "You unlocked the Christmas Event Lifetime Pass" : "Your pass code") + "</h2>"
+    + '<p class="rgw__p">' + (first ? "Thank you for sharing. " : "") + "This code makes the Christmas Event Lifetime Pass free: every ad gone, on every page, for life.</p>"
     + '<div class="rgw-tk"><div class="rgw-tk__a" aria-hidden="true">' + TRAIN + '</div><div class="rgw-tk__b"><span>Your code</span><b class="rgw-code">' + CODE + '</b><small>Worth $19.99. Yours free.</small></div></div>'
     + '<a class="rgi__b wide rgw-go" href="' + PASS + '" target="_blank" rel="noopener">Copy code and go ad free</a>'
     + '<button type="button" class="rgi__b line wide rgw-cp">Copy code</button>'
-    + '<p class="rgw__n">Paste the code at checkout. It is saved here: tap Your Premium code on the bar any time.</p>'
+    + '<p class="rgw__n">Paste the code at checkout. It is saved here: tap Your pass code on the bar any time.</p>'
     + '<p class="rgi__sr" aria-live="polite" id="rgw-live"></p></div>';
   d.body.appendChild(box); html.classList.add("rgh-open");
   ga("invite_reward_view", { inv_from: from });
@@ -707,7 +708,7 @@ function sheetReward() {
   var p = $(".ris .ris__p") || $(".ris .ris__h"); if (!p || $(".ris .rgr-note")) return;
   addCss();
   var n = d.createElement("p"); n.className = "rgr-note";
-  n.innerHTML = won() ? "<b>Premium unlocked.</b> Your code is on the bar." : "<b>Share and get Premium free.</b> That is the Lifetime Christmas Event Pass: every ad gone, for life. Your code appears as soon as you share.";
+  n.innerHTML = won() ? "<b>Christmas Event Lifetime Pass unlocked.</b> Your code is on the bar." : "<b>Share and get the Christmas Event Lifetime Pass for free.</b> Every ad gone, for life. Your code appears as soon as you share.";
   p.parentNode.insertBefore(n, p.nextSibling);
 }
 /* ---------- social networks on the share sheet (Dec 16 2026, Matt: "put next door first and the other social media

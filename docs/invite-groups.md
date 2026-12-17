@@ -230,3 +230,9 @@ Share, WhatsApp, Text, Email, then Pinterest, X, Threads, Reddit, LinkedIn, Blue
 Nextdoor opens its share page (`nextdoor.com/sharekit/?source=rallytakesthetrain&body=`) with the message and a link
 tagged `utm_source=nextdoor`; it sends the `share` key event (method nextdoor) and `invite_share_click`, and counts for the
 reward. Its icon is a plain house, not Nextdoor's logo. Only on pages with the invite script.
+
+**Renamed (Dec 16 2026, Matt: "changed name to christmas event lifetime pass. share and get christmas event lifetime pass
+for free").** The reward is no longer called Premium anywhere. Bar pill: "Share, get the Christmas Event Lifetime Pass
+free" on computers, "Lifetime Pass free" on phones (the full sentence is its label for screen readers); after a share,
+"Your pass code". Share sheet note: "Share and get the Christmas Event Lifetime Pass for free. Every ad gone, for life.
+Your code appears as soon as you share." Reward: "You unlocked the Christmas Event Lifetime Pass".
