@@ -26,7 +26,7 @@ export const LA_EVERY = 1;          // an ad before every Nth video the visitor 
 export const LA_CLIENT = "ca-pub-9969492367151468";
 export const LA_SLOT = "8923300643";
 export const LA_LAYOUT_KEY = "-hh+z+68-1u-8p";
-export const LA_NOFILL_MS = 4000;
+export const LA_NOFILL_MS = 5000;
 
 export const LA_CSS = '<style id="rtt-la-css">' + [
   ".rgm .rla{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;box-sizing:border-box;padding:74px 14px 22px;background:radial-gradient(circle at 50% 30%,#16305f,#070e22 75%);color:#fff;touch-action:none}",
@@ -77,7 +77,13 @@ export const LA_JS = [
   "}",
   'var box=card.querySelector(".rla__box");box.innerHTML=\'<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="' + LA_LAYOUT_KEY + '" data-ad-client="' + LA_CLIENT + '" data-ad-slot="' + LA_SLOT + '"></ins>\';',
   "card.hidden=false;m.classList.add(\"rla-on\");",
+  // Google fills the first empty unit it finds in the page, and this page has units further up still waiting for the
+  // reader to scroll to them. Step those aside for the one call (the same thing the site's own rttAdPush does), so the
+  // request is for this unit and theirs stay untouched.
+  'var mine0=box.querySelector("ins"),others=[].filter.call(d.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])"),function(x){return x!==mine0&&!x.hasAttribute("data-anchor-status")});',
+  'others.forEach(function(x){x.classList.remove("adsbygoogle");x.classList.add("rtt-hold")});',
   "try{(w.adsbygoogle=w.adsbygoogle||[]).push({})}catch(e){}",
+  'others.forEach(function(x){x.classList.remove("rtt-hold");x.classList.add("adsbygoogle")});',
   'ga("live_ad_view",{ad_number:shown});',
   // pause the video underneath once it is really playing (not before: the player treats a video that never starts as broken)
   "var mine=v;clearInterval(poll);poll=setInterval(function(){if(!open||!m.isConnected||mine!==cur(m)){clearInterval(poll);return}try{if(!mine.paused&&mine.currentTime>0.08){mine.pause();clearInterval(poll)}}catch(e){clearInterval(poll)}},80);",
