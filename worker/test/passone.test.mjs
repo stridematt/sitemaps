@@ -62,3 +62,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   doc.documentElement.classList.remove("rtt-sell-on"); await sleep(150);
   assert.ok(doc.getElementById("rp1").hidden); assert.ok(!doc.documentElement.classList.contains("rp1-on")); w.close(); }
 console.log("passone ok");
+
+// The way back for people who came from Christmas Live (the player's "Remove ads for life" button).
+{
+  const m = await import('../src/pass-one.js'); const { LA_JS } = await import('../src/liveads.js'); const assert = (await import('node:assert/strict')).default;
+  assert.ok(m.PASS_ONE_HTML.includes(`<a class="rp1-back" href="/christmas-live-around-the-world" hidden>`), 'the back button is in the page, hidden until we know they came from Christmas Live');
+  assert.ok(m.PASS_ONE_HTML.includes('No thanks, take me back to Christmas Live'));
+  assert.ok(m.PASS_ONE_JS.includes('from=live') && m.PASS_ONE_JS.includes('pass_back_click'));
+  assert.ok(LA_JS.includes('/ad-free?from=live'), 'the player button says where they came from');
+  console.log('passone back to Christmas Live ok');
+}
