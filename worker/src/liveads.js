@@ -21,22 +21,29 @@
    If the player's markup changes (no .rgm, no .stage, no video.mv), nothing here runs.
    GA4: live_ad_view {ad_number}, live_ad_continue {method: button|swipe|key|no_fill, seconds}.
    Off switch: LA_ON. When Mediavine launches and AdSense comes off the site, set LA_ON to false. */
+import { PROMO } from "./pass-promo.js";
+
 export const LA_ON = true;
 export const LA_EVERY = 1;          // an ad before every Nth video the visitor moves to
 export const LA_CLIENT = "ca-pub-9969492367151468";
 export const LA_SLOT = "8923300643";
 export const LA_LAYOUT_KEY = "-hh+z+68-1u-8p";
 export const LA_NOFILL_MS = 5000;
+export const LA_PASS_IMG = "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_208,h_208/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";   // the same file the side banners use, so it is already downloaded
+export const LA_PASS_PRICE = PROMO.code ? PROMO.now : PROMO.was;
 
 export const LA_CSS = '<style id="rtt-la-css">' + [
   ".rgm .rla{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;box-sizing:border-box;padding:74px 14px 22px;background:radial-gradient(circle at 50% 30%,#16305f,#070e22 75%);color:#fff;touch-action:none}",
   ".rgm .rla[hidden]{display:none}",
   ".rgm .rla__k{margin:0;font:800 12px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#d5dcf0}",
-  ".rgm .rla__box{box-sizing:border-box;min-height:110px;max-height:calc(100% - 210px);overflow:hidden;border-radius:14px;background:#fff}",
+  ".rgm .rla__box{box-sizing:border-box;min-height:110px;max-height:calc(100% - 222px);overflow:hidden;border-radius:14px;background:#fff}",
   ".rgm .rla__go{display:block;box-sizing:border-box;width:100%;min-height:52px;margin:6px 0 0;padding:12px 16px;border:0;border-radius:999px;background:#f2c14e;color:#1b1612;font:800 17px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}",
   ".rgm .rla__go:focus-visible,.rgm .rla__pass:focus-visible{outline:3px solid #fff;outline-offset:3px}",
-  ".rgm .rla__pass{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;margin:0;padding:8px 14px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff!important;font:800 14.5px/1.2 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none!important;touch-action:manipulation}",
-  ".rgm .rla__pass:hover{background:rgba(255,255,255,.12)}",
+  ".rgm .rla__pass{position:relative;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:56px;margin:0;padding:8px 14px 8px 8px;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#1b5236,#123a26);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),0 12px 22px -14px rgba(0,0,0,.9);color:#fff!important;text-align:left;text-decoration:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s,filter .15s}",
+  ".rgm .rla__pass:hover{filter:brightness(1.12)}.rgm .rla__pass:active{transform:translateY(1px)}",
+  ".rgm .rla__pass img{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #b3202a}",
+  ".rgm .rla__pt{flex:1 1 auto;min-width:0;display:block}.rgm .rla__pt b{display:block;font:800 15.5px/1.15 Nunito,system-ui,sans-serif;color:#fff}.rgm .rla__pt small{display:block;margin-top:2px;font:700 12.5px/1.2 Nunito,system-ui,sans-serif;color:#f2e6c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".rgm .rla__pass i{flex:0 0 auto;font:800 22px/1 system-ui,sans-serif;font-style:normal;color:#f2c14e}",
   ".rgm .rla__h{margin:0;font:700 13px/1.3 Nunito,system-ui,sans-serif;text-align:center;color:#d5dcf0}.rgm .rla__h2{display:none}.rgm .rla__h2 i{display:inline-block;font-style:normal;font-size:16px;line-height:1;vertical-align:-1px}",
   // phones (Matt: "mobile optimize it"): the player fills the screen there. The ad sits in the middle with room to be
   // as tall as Google makes it, the button is the last thing on the card, full width at thumb height and clear of the
@@ -48,10 +55,11 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   ".rgm .rla__h{margin-top:auto;font-size:14px}.rgm .rla__h1{display:none}.rgm .rla__h2{display:inline}",
   ".rgm .rla__go{min-height:58px;margin:0;font-size:18.5px;box-shadow:0 14px 26px -14px rgba(0,0,0,.9),inset 0 -3px 0 rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent}",
   ".rgm .rla__go:active{transform:translateY(1px)}",
-  ".rgm .rla__pass{min-height:48px;font-size:15px}.rgm .rla__box{max-height:calc(100% - 268px)}",
+  ".rgm .rla__pass{min-height:60px}.rgm .rla__pt b{font-size:16.5px}.rgm .rla__pt small{font-size:13px}.rgm .rla__box{max-height:calc(100% - 280px)}",
   "}",
-  "@media (max-height:520px){.rgm .rla{padding-top:58px;gap:6px}.rgm .rla__k{display:none}.rgm .rla__box{min-height:90px;max-height:calc(100% - 176px)}.rgm .rla__go{min-height:46px}.rgm .rla__pass{min-height:44px;font-size:14px}.rgm .rla__h{display:none}}",
-  "@media (prefers-reduced-motion:reduce){.rgm .rla__go:active{transform:none}}",
+  "@media (max-height:520px){.rgm .rla{padding-top:58px;gap:6px}.rgm .rla__k{display:none}.rgm .rla__box{min-height:90px;max-height:calc(100% - 176px)}.rgm .rla__go{min-height:46px}.rgm .rla__pass{min-height:46px;padding:4px 12px 4px 4px}.rgm .rla__pass img{flex-basis:36px;width:36px;height:36px}.rgm .rla__h{display:none}}",
+  "@media (prefers-reduced-motion:reduce){.rgm .rla__go:active,.rgm .rla__pass:active{transform:none}.rgm .rla__pass{transition:none}}",
+  "@media (forced-colors:active){.rgm .rla__pass{border:2px solid ButtonText}}",
   // while the card is up, the video's caption, its arrows and the swipe hint step back; the top bar (close, sound) stays
   ".rgm.rla-on .info,.rgm.rla-on .nav,.rgm.rla-on .swp,.rgm.rla-on .tapsnd,.rgm.rla-on .bars{visibility:hidden}",
   "html.rtt-adfree .rgm .rla,html.rtt-kids-mode .rgm .rla{display:none!important}",
@@ -79,11 +87,13 @@ export const LA_JS = [
   "function show(){",
   "if(open||!ready())return;v=cur(m);if(!v)return;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
   "if(!card){card=d.createElement(\"div\");card.className=\"rla\";card.setAttribute(\"role\",\"group\");card.setAttribute(\"aria-label\",\"Advertisement\");",
-  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">The video starts when you continue</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free" target="_blank" rel="noopener" data-google-vignette="false">Remove ads with the Christmas Lifetime Pass</a>\';',
+  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">The video starts when you continue</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Lifetime Pass \u00b7 ' + LA_PASS_PRICE + ' once</small></span><i aria-hidden="true">\u203a</i></a>\';',
   "stage.appendChild(card);",
   'card.querySelector(".rla__go").addEventListener("click",function(e){e.stopPropagation();shut("button")});',
-  // Matt: "add remove ads with christmas lifetime pass button to it ... below next video". Opens the pass page in a new
-  // tab (as the player's gift guide link does), so the videos are still here when they come back.
+  // Matt: "add remove ads with christmas lifetime pass button to it ... below next video", then "make the remove ads
+  // button better when they click it make it faster to get to that page. make it more mobile optimized": the wreath,
+  // two short lines and the price; it opens in the same tab (a new tab is slower to appear on a phone), and the pass
+  // page itself now draws as its HTML arrives (pass-one.js).
   'card.querySelector(".rla__pass").addEventListener("click",function(e){e.stopPropagation();ga("live_ad_pass_click",{ad_number:shown,link_url:"/ad-free"})});',
   // the player listens for swipes and the wheel on its window: keep them on the card, and let a swipe up continue
   "var ty=null,tt=0;",

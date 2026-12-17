@@ -315,3 +315,17 @@ rails; `placement` is `live_mobile_top`. It is put just before the small gift sc
 after it: the phone layout hides the ads that follow that script, and a card placed after it pushed one of them out of
 that rule's reach and opened a 600px gap. Checked at 390x780 and 320x568 (14px above the live block, no sidescroll,
 axe-core clean) and 768x1024 (not shown).
+
+## Faster first paint for the pass page (Dec 16 2026, 10:55 PM Pacific)
+
+Matt: "when they click it make it faster to get to that page". The one screen page was built by script after the whole
+750 KB document had been read (the long page had to exist first), about 1.5 seconds after the first byte. Now
+`passOne` writes the page into the HTML where Squarespace's paywall sits, with its CSS, the fonts and the wreath asked
+for in `<head>`, so it is drawn as the document arrives.
+- Measured in a phone-sized test browser, two runs each: the page on screen 1,441 and 1,594 ms after the first byte
+  before, 499 and 540 ms after. Layout shift on the page fell from 1.07 to 0.07 (the long page no longer flashes in and
+  out of the layout).
+- The buttons still press the long page's buttons. A press before the long page exists is remembered and goes through
+  when it does (within 12 seconds, or the page steps aside for Squarespace's paywall).
+- Not changed: the time to the first byte (about 0.7 to 1.4 seconds, Squarespace building the page; it is `no-store`,
+  so it cannot be fetched ahead or kept at the edge).

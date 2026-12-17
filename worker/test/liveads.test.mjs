@@ -68,10 +68,13 @@ await t('phones: the button is last and thumb sized, the card says to swipe up, 
   await sleep(30); next(pl, 1); await sleep(200); const card = d.querySelector('.rla');
   assert.equal(card.lastElementChild.previousElementSibling.className, 'rla__go', 'Next video sits at the thumb');
   // Matt: "add remove ads with christmas lifetime pass button to it ... below next video"
-  const pass = card.lastElementChild; assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free'); assert.equal(pass.getAttribute('target'), '_blank');
-  assert.equal(pass.textContent, 'Remove ads with the Christmas Lifetime Pass'); assert.match(LA_CSS, /\.rgm \.rla__pass\{[^}]*min-height:46px/);
+  const pass = card.lastElementChild; assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free');
+  assert.equal(pass.getAttribute('target'), null, 'same tab: quicker to appear on a phone than a new tab');
+  assert.equal(pass.querySelector('b').textContent, 'Remove ads for life'); assert.equal(pass.querySelector('small').textContent, 'Christmas Lifetime Pass \u00b7 $29.99 once');
+  assert.match(pass.querySelector('img').getAttribute('src'), /Rally_Takes_The_Train_Christmas\.png$/); assert.equal(pass.querySelector('img').getAttribute('alt'), '');
+  assert.match(LA_CSS, /\.rgm \.rla__pass\{[^}]*min-height:56px/); assert.match(LA_CSS, /@media \(max-width:640px\),\(pointer:coarse\)\{[^@]*\.rla__pass\{min-height:60px\}/);
   pass.addEventListener('click', (e) => e.preventDefault()); pass.click();
-  assert.ok(!card.hidden, 'the card stays; the pass opens in a new tab'); assert.equal(w.__ev[w.__ev.length - 1][0], 'live_ad_pass_click'); assert.equal(reached, 0); assert.match(card.querySelector('.rla__h2').textContent, /Swipe up to keep watching/);
+  assert.ok(!card.hidden); assert.equal(w.__ev[w.__ev.length - 1][0], 'live_ad_pass_click'); assert.equal(reached, 0); assert.match(card.querySelector('.rla__h2').textContent, /Swipe up to keep watching/);
   const touch = (el, type, y) => { const e = new w.Event(type, { bubbles: true }); e.touches = type === 'touchend' ? [] : [{ clientY: y }]; e.changedTouches = [{ clientY: y }]; el.dispatchEvent(e); };
   // a swipe that starts on the ad itself does nothing (that is the reader scrolling or tapping the ad)
   const box = card.querySelector('.rla__box'); touch(box, 'touchstart', 600); touch(box, 'touchend', 300); assert.ok(!card.hidden);
