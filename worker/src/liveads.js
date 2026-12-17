@@ -32,7 +32,7 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   ".rgm .rla{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;box-sizing:border-box;padding:74px 14px 22px;background:radial-gradient(circle at 50% 30%,#16305f,#070e22 75%);color:#fff;touch-action:none}",
   ".rgm .rla[hidden]{display:none}",
   ".rgm .rla__k{margin:0;font:800 12px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#d5dcf0}",
-  ".rgm .rla__box{box-sizing:border-box;min-height:250px;max-height:calc(100% - 150px);overflow:hidden;border-radius:14px;background:#fff}",
+  ".rgm .rla__box{box-sizing:border-box;min-height:110px;max-height:calc(100% - 150px);overflow:hidden;border-radius:14px;background:#fff}",
   ".rgm .rla__go{display:block;box-sizing:border-box;width:100%;min-height:52px;margin:6px 0 0;padding:12px 16px;border:0;border-radius:999px;background:#f2c14e;color:#1b1612;font:800 17px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}",
   ".rgm .rla__go:focus-visible{outline:3px solid #fff;outline-offset:3px}",
   ".rgm .rla__h{margin:0;font:700 13px/1.3 Nunito,system-ui,sans-serif;text-align:center;color:#d5dcf0}",
