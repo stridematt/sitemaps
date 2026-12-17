@@ -36,3 +36,16 @@ guides? dont break it", with an AdSense in-feed unit: client `ca-pub-99694923671
 - **Mediavine.** When Mediavine goes live and AdSense comes off the site, turn this off with the rest.
 - **Viewers.** An ad before every video is a lot. Watch `live_video_view` per session and `live_player_close` in GA4
   for a few days; if people watch fewer videos, raise `LA_EVERY`.
+
+## Phones (Dec 16 2026, 10:30 PM Pacific; Matt: "mobile optimize it")
+
+On screens up to 640px wide, or any touch screen, the card is laid out for a thumb:
+- the ad sits in the middle with room to be as tall as Google makes it (up to the screen less 210px);
+- "Next video" is the last thing on the card: full width, 58px tall, clear of the home bar;
+- the line above it says "Swipe up to keep watching", and a swipe up anywhere outside the ad continues (60px of
+  travel, or a quick 28px flick). A swipe that starts on the ad does nothing, and so does a swipe down;
+- nothing scrolls inside the card; the player's close, sound and share buttons stay on top and usable;
+- a phone on its side (under 520px tall) drops the "Advertisement" line and shrinks the button to 48px so it all fits.
+Checked in a phone-sized test browser on the live page with the real player at 390x780 and 360x640 (a stand-in box
+where the ad goes, since the test browser gets no ad): button at the bottom, no scrolling, a real swipe up puts the
+card away and the same video stays up. Not checked on a real phone.
