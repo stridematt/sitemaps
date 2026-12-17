@@ -95,7 +95,7 @@
    Matt's own words, dashes included. */
 const TRACKER = "/christmas-eve-tracker";
 const WATCH = "Christmas Countdown - Watch Live";
-const PASS = { href: "/ad-free", label: "Get Christmas Lifetime Pass" };
+const PASS = { href: "/ad-free", label: "Get Christmas Event Lifetime Pass" };
 const TRAINS = { href: "/christmas-train-rides", was: "Christmas Train Rides", label: "Christmas Trains - Almost Sold Out", html: 'Christmas Trains<span class="rtt-hn-ts"> - Almost Sold Out</span>' };
 const DECOR = { href: "/gift-guides/best-christmas-decorations", label: "Decorating?" };
 const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/experiences", DECOR.href, "/best-christmas-gifts-for-kids"];
@@ -301,7 +301,7 @@ var cdTimer=0,cdOn=0;function cdRun(){if(d.hidden){if(cdTimer){clearInterval(cdT
 function cdStart(){if(cdOn)return;cdOn=1;d.addEventListener("visibilitychange",cdRun);setTimeout(cdRun,0)}
 function ps(where){var it=d.createElement("div"),on=here()===PASS.href;
 it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-plan-nav rtt-ps-nav"+(on?(where==="menu"?" header-menu-nav-item--active":" header-nav-item--active"):"");it.setAttribute("data-pass-nav",where);
-var lbl='<span>Get <span class="rtt-ps-w">Christmas </span>Lifetime Pass</span>';
+var lbl='<span>Get <span class="rtt-ps-w">Christmas Event </span>Lifetime Pass</span>';
 it.innerHTML='<a href="'+PASS.href+'" data-google-vignette="false" aria-label="'+PASS.label+'"'+(on?' aria-current="page"':"")+">"+(where==="menu"?'<div class="header-menu-nav-item-content">'+lbl+"</div>":lbl)+"</a>";
 it.firstChild.addEventListener("click",function(){track("nav_pass_click",{where:where})});return it}
 function trains(kids){kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a||path(a)!==TRAINS.href)return;var c=a.querySelector(".header-menu-nav-item-content")||a;if(c.textContent.replace(/\\s+/g," ").trim()===TRAINS.was)c.innerHTML=TRAINS.html})}
