@@ -638,7 +638,8 @@ function alerts() {
 /* ---------- the reward for sharing (Dec 16 2026, Matt: "add a reward if they share ... after they share give them promo
    code RALLYFREE4LIFE and have link: /ad-free ... make it epic") ----------
    The reward is the Christmas Event Lifetime Pass (every ad gone, for life; Matt renamed it Dec 16: "share and get
-   christmas event lifetime pass for free"). Sharing by any channel unlocks the code; it is
+   christmas event lifetime pass for free", then the same day "change it to 20% off lifetime pass when you share not
+   free"). Sharing by any channel unlocks the code; it is
    kept on this device (rgr-won), and the gold pill on the bar then reads "Your pass code" and opens this again. */
 var CODE = "RALLYFREE4LIFE", PASS = "/ad-free", rwPend = null;
 function won() { return get("rgr-won", null); }
@@ -671,10 +672,10 @@ function reward(from) {
   var box = d.createElement("div"); box.className = "rgw";
   box.innerHTML = '<div class="rgw__bg"></div><div class="rgw__c" role="dialog" aria-modal="true" aria-labelledby="rgw-h" tabindex="-1">'
     + '<div class="rgi__fx" aria-hidden="true"></div><button type="button" class="rgh__x" aria-label="Close">\u00d7</button>'
-    + '<h2 class="rgw__h" id="rgw-h">' + (first ? "You unlocked the Christmas Event Lifetime Pass" : "Your pass code") + "</h2>"
-    + '<p class="rgw__p">' + (first ? "Thank you for sharing. " : "") + "This code makes the Christmas Event Lifetime Pass free: every ad gone, on every page, for life.</p>"
-    + '<div class="rgw-tk"><div class="rgw-tk__a" aria-hidden="true">' + TRAIN + '</div><div class="rgw-tk__b"><span>Your code</span><b class="rgw-code">' + CODE + '</b><small>Worth $29.99. Yours free.</small></div></div>'
-    + '<a class="rgi__b wide rgw-go" href="' + PASS + '" target="_blank" rel="noopener">Copy code and go ad free</a>'
+    + '<h2 class="rgw__h" id="rgw-h">' + (first ? "You unlocked 20% off" : "Your pass code") + "</h2>"
+    + '<p class="rgw__p">' + (first ? "Thank you for sharing. " : "") + "This code takes 20% off the Christmas Event Lifetime Pass: every ad gone, on every page, for life.</p>"
+    + '<div class="rgw-tk"><div class="rgw-tk__a" aria-hidden="true">' + TRAIN + '</div><div class="rgw-tk__b"><span>Your code</span><b class="rgw-code">' + CODE + '</b><small>20% off the Christmas Event Lifetime Pass.</small></div></div>'
+    + '<a class="rgi__b wide rgw-go" href="' + PASS + '" target="_blank" rel="noopener">Copy code and get the pass</a>'
     + '<button type="button" class="rgi__b line wide rgw-cp">Copy code</button>'
     + '<p class="rgw__n">Paste the code at checkout. It is saved here: tap Your pass code on the bar any time.</p>'
     + '<p class="rgi__sr" aria-live="polite" id="rgw-live"></p></div>';
@@ -708,7 +709,7 @@ function sheetReward() {
   var p = $(".ris .ris__p") || $(".ris .ris__h"); if (!p || $(".ris .rgr-note")) return;
   addCss();
   var n = d.createElement("p"); n.className = "rgr-note";
-  n.innerHTML = won() ? "<b>Christmas Event Lifetime Pass unlocked.</b> Your code is on the bar." : "<b>Share and get the Christmas Event Lifetime Pass for free.</b> Every ad gone, for life. Your code appears as soon as you share.";
+  n.innerHTML = won() ? "<b>20% off unlocked.</b> Your code is on the bar." : "<b>Share and get 20% off the Christmas Event Lifetime Pass.</b> Every ad gone, for life. Your code appears as soon as you share.";
   p.parentNode.insertBefore(n, p.nextSibling);
 }
 /* ---------- social networks on the share sheet (Dec 16 2026, Matt: "put next door first and the other social media

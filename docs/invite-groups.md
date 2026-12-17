@@ -236,3 +236,10 @@ for free").** The reward is no longer called Premium anywhere. Bar pill: "Share,
 free" on computers, "Lifetime Pass free" on phones (the full sentence is its label for screen readers); after a share,
 "Your pass code". Share sheet note: "Share and get the Christmas Event Lifetime Pass for free. Every ad gone, for life.
 Your code appears as soon as you share." Reward: "You unlocked the Christmas Event Lifetime Pass".
+
+**20% off, not free (Dec 16 2026, Matt: "change it to 20% off lifetime pass when you share not free").** Bar pill:
+"Share, get 20% off the Christmas Event Lifetime Pass" on computers, "Share, get 20% off" on phones; after a share, "Your
+pass code". Share sheet note: "Share and get 20% off the Christmas Event Lifetime Pass. Every ad gone, for life. Your code
+appears as soon as you share." Reward: "You unlocked 20% off", ticket line "20% off the Christmas Event Lifetime Pass.",
+button "Copy code and get the pass". The code is still `RALLYFREE4LIFE` (`CODE`); what it takes off is set in the store,
+not here.

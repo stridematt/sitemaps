@@ -432,9 +432,9 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   let copied = null; Object.defineProperty(W.navigator, "clipboard", { value: { writeText: async (s) => { copied = s; } }, configurable: true });
   W.eval(loader);
   const pill = D.querySelector(".rib .rgh-pills > .rgh-tab + .rgr-tab");
-  assert.ok(pill && pill.textContent === "Share, get the Christmas Event Lifetime Pass free" && pill.getAttribute("aria-label") === "Share and get the Christmas Event Lifetime Pass for free", "the gold pill sits next to How it works");
+  assert.ok(pill && pill.textContent === "Share, get 20% off the Christmas Event Lifetime Pass" && pill.getAttribute("aria-label") === "Share and get 20% off the Christmas Event Lifetime Pass", "the gold pill sits next to How it works");
   W.eval(GROUP_JS);
-  assert.match(D.querySelector(".ris .rgr-note").textContent, /^Share and get the Christmas Event Lifetime Pass for free\./, "the share sheet says what they get");
+  assert.match(D.querySelector(".ris .rgr-note").textContent, /^Share and get 20% off the Christmas Event Lifetime Pass\./, "the share sheet says what they get");
   let sheet = 0; D.querySelector(".rib__go").addEventListener("click", () => sheet++);
   pill.click();
   assert.equal(sheet, 1, "before sharing, the pill opens the share sheet");
@@ -444,7 +444,8 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   await new Promise((r) => setTimeout(r, 1400));
   const c = D.querySelector(".rgw__c");
   assert.ok(c && c.getAttribute("role") === "dialog", "the reward opens after the share");
-  assert.equal(c.querySelector(".rgw__h").textContent, "You unlocked the Christmas Event Lifetime Pass");
+  assert.equal(c.querySelector(".rgw__h").textContent, "You unlocked 20% off");
+  assert.ok(!/\bfree\b/i.test(c.textContent.replace("RALLYFREE4LIFE", "")), "20% off, not free");
   assert.equal(c.querySelector(".rgw-code").textContent, "RALLYFREE4LIFE");
   assert.equal(c.querySelector(".rgw-go").getAttribute("href"), "/ad-free");
   assert.ok(!/[–—!]/.test(c.textContent) && !/magical/i.test(c.textContent), "voice");
