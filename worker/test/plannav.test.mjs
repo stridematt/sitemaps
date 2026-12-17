@@ -24,15 +24,15 @@ const core = (w) => w.document.querySelector('script[src*="rtt-plan-core"]');
   const d = w.document;
   assert.ok(!core(w), "an events page no longer loads the planner by itself");
   // Dec 14 2026 (Matt): the pill before Christmas Live is the Christmas Eve Countdown; the plan moved into More
-  const pill = d.querySelector('#header .rtt-hn-live > [data-cd-nav="row"] a');
-  assert.ok(pill && pill.getAttribute("href") === "/christmas-eve-tracker", "computer header: the countdown sits before Christmas Live");
+  const pill = d.querySelector('#header .rtt-hn-live > [data-pass-nav="row"] a');
+  assert.ok(pill && pill.getAttribute("href") === "/ad-free", "computer header: the pass pill sits before Christmas Live (Dec 16 2026)");
   assert.ok(pill.parentNode.nextElementSibling.querySelector('a[href^="/christmas-live"]'), "then Christmas Live");
   assert.ok(!d.querySelector('[data-plan-nav="row"]'), "no plan pill in the row");
   const row = d.querySelector('#header .rtt-hn-pop > [data-plan-nav="more"] a');
   assert.ok(row, "computer header: the plan is the last link in More");
   assert.equal(row.textContent, "Start my Christmas plan");
   const menu = d.querySelector('.header-menu [data-plan-nav="menu"]');
-  assert.ok(menu && menu.nextElementSibling.classList.contains("rtt-hn-af") && menu.previousElementSibling.hasAttribute("data-cd-nav") && menu.previousElementSibling.previousElementSibling.textContent === "Christmas Experiences", "phone menu: countdown then the plan after the main sections, before Remove Ads");
+  assert.ok(menu && menu.nextElementSibling.hasAttribute("data-pass-nav") && menu.previousElementSibling.hasAttribute("data-cd-nav") && menu.previousElementSibling.previousElementSibling.textContent === "Christmas Experiences", "phone menu: countdown then the plan after the main sections, before Remove Ads");
   assert.equal(menu.textContent, "Start my Christmas plan");
   row.click();
   assert.ok(core(w), "a click loads the planner");

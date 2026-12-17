@@ -37,13 +37,23 @@ const chip = (w, where = "row") => w.document.querySelector(`[data-cd-nav="${whe
 { // the test machine runs in some zone; local midnight Dec 24 minus 9d 2h 3m 4s
   const end = new Date(2026, 11, 24, 0, 0, 0).getTime();
   const w = await page("/our-story", end - ((9 * 24 + 2) * 3600 + 3 * 60 + 4) * 1000 - 500);
-  const d = w.document, pill = d.querySelector('#header .rtt-hn-live > [data-cd-nav="row"]');
-  assert.ok(pill.classList.contains("rtt-plan-nav") && pill.classList.contains("rtt-cd-nav"), "keeps the pill's look");
+  // Dec 16 2026 (Matt): the countdown is the row's last link, "Christmas Countdown - Watch Live"; the pill before
+  // Christmas Live is "Get Christmas Lifetime Pass" to /ad-free
+  const d = w.document, pill = d.querySelector('#header .header-nav-list [data-cd-nav="row"]');
+  assert.ok(pill.classList.contains("rtt-hn-tw") && pill.classList.contains("rtt-cd-nav") && !pill.classList.contains("rtt-plan-nav"), "a link in the row, not a pill");
   const a = pill.querySelector("a");
   assert.equal(a.getAttribute("href"), "/christmas-eve-tracker");
+  assert.equal(a.querySelector("span").textContent, "Christmas Countdown - Watch Live");
+  const pass = d.querySelector('#header .rtt-hn-live > [data-pass-nav="row"]');
+  assert.ok(pass.classList.contains("rtt-plan-nav") && pass.nextElementSibling.querySelector('a[href^="/christmas-live"]'), "the pass pill keeps the pill's look, before Christmas Live");
+  assert.equal(pass.querySelector("a").getAttribute("href"), "/ad-free");
+  assert.equal(pass.textContent, "Get Christmas Lifetime Pass");
+  assert.equal(pass.querySelector(".rtt-ps-w").textContent, "Christmas ", "the word that drops below 1,600px");
+  assert.equal(d.querySelector('.header-menu [data-pass-nav="menu"]').textContent, "Get Christmas Lifetime Pass");
+  pass.querySelector("a").addEventListener("click", (e) => e.preventDefault()); pass.querySelector("a").click();
+  assert.ok(w.__ev.some((e) => e[1] === "nav_pass_click" && e[2].where === "row"), "pass clicks are tracked");
   assert.equal(chip(w), "9d 02:03:04", "days, hours, minutes and seconds");
-  assert.equal(a.querySelector(".rtt-cd-w").textContent, " Countdown", "the word that drops below 1,600px");
-  assert.equal(a.getAttribute("aria-label"), "Christmas Eve Countdown: 9 days to go", "screen readers hear words, not a ticking number");
+  assert.equal(a.getAttribute("aria-label"), "Christmas Countdown - Watch Live: 9 days to go", "screen readers hear words, not a ticking number");
   assert.equal(pill.querySelector(".rtt-cd-t").getAttribute("aria-hidden"), "true");
   assert.ok(chip(w, "menu").startsWith("9d 02:03:0"), "the phone menu has it too");
   await wait(1100);
@@ -55,7 +65,7 @@ const chip = (w, where = "row") => w.document.querySelector(`[data-cd-nav="${whe
 { // no time zone from the browser: Pacific. 1 hour 5 minutes before midnight Pacific on Dec 24
   const w = await page("/our-story", Date.parse("2026-12-24T00:00:00-08:00") - 65 * 60 * 1000 - 500, { tz: false });
   assert.equal(chip(w), "01:05:00", "Pacific midnight, no days part under a day");
-  assert.equal(w.document.querySelector('[data-cd-nav="row"] a').getAttribute("aria-label"), "Christmas Eve Countdown: 1 hour 5 minutes to go");
+  assert.equal(w.document.querySelector('[data-cd-nav="row"] a').getAttribute("aria-label"), "Christmas Countdown - Watch Live: 1 hour 5 minutes to go");
   console.log("ok - Pacific fallback");
 }
 { // on Christmas Eve, then after Christmas it counts to next year
@@ -72,10 +82,10 @@ const chip = (w, where = "row") => w.document.querySelector(`[data-cd-nav="${whe
   assert.equal(row.textContent, "Decorating?");
   assert.ok(row.parentNode.classList.contains("header-nav-item--active") && row.getAttribute("aria-current") === "page");
   assert.equal(d.querySelector('.header-menu a[href="/gift-guides/best-christmas-decorations"]').textContent, "Decorating?");
-  assert.ok(!d.querySelector('.header-nav-list > .header-nav-item > a[href="/christmas-eve-tracker"]'), "no tracker link left in the row");
+  assert.equal(d.querySelectorAll('.header-nav-list > .header-nav-item > a[href="/christmas-eve-tracker"]').length, 1, "one tracker link in the row, the new one");
   const w2 = await page("/christmas-eve-tracker", new Date(2026, 11, 14).getTime());
   const p2 = w2.document.querySelector('[data-cd-nav="row"]');
-  assert.ok(p2.classList.contains("header-nav-item--active") && p2.querySelector("a").getAttribute("aria-current") === "page", "the pill is the current page on the tracker");
+  assert.ok(p2.classList.contains("header-nav-item--active") && p2.querySelector("a").getAttribute("aria-current") === "page", "the link is the current page on the tracker");
   assert.ok(!w2.document.querySelector('a[href="/gift-guides/best-christmas-decorations"]').parentNode.classList.contains("header-nav-item--active"));
   console.log("ok - Decorating? in the row and the menu");
 }

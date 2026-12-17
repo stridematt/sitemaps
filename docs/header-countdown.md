@@ -66,3 +66,22 @@ Before this PR, the same change was put live two other ways, both against the re
    `RTT header countdown v1` (rule 5). It is still there when this PR opens. It only acts when the Worker's header has
    not already done the work (it looks for the old plan pill and the old "Christmas Countdown" link), so it does nothing
    once this PR is deployed. **Remove that block from Squarespace's footer code injection after this PR is live.**
+
+## Dec 16 2026: the tracker and the pass swap places; the trains label
+
+Matt: "move /christmas-eve-tracker where remove ads is in the header and make it Christmas Countdown - Watch Live. Change
+Christmas Countdown button to Get Christmas Lifetime Pass and link to ads free", then "change christmas train to
+Christmas Trains - Almost Sold Out".
+
+- **Centre row, last link (where Remove Ads was)**: "Christmas Countdown - Watch Live" to `/christmas-eve-tracker`
+  (`tw()` in `headnav.js`, class `rtt-hn-tw`, `data-cd-nav`). Words only in the row; the live timer shows beside it in
+  the phone menu and the More menu and in its label for screen readers. Shown to everyone. GA4 `nav_countdown_click`
+  (where row, more, menu), as before.
+- **Red pill before Christmas Live**: "Get Christmas Lifetime Pass" to `/ad-free` (`ps()`, `data-pass-nav`; "Get
+  Lifetime Pass" below 1,600px). Also in the phone menu. Never shown to a pass holder. GA4 `nav_pass_click`.
+  `nav_remove_ads_click` now comes only from the phone strip (`topstrip.js`, still "Remove Ads").
+- **First link**: "Christmas Trains - Almost Sold Out" (was "Christmas Train Rides"), in the served markup and by
+  `trains()`; " - Almost Sold Out" drops below 1,280px.
+- **Widths**: the row is 1,363px with both labels (1,197px before), so the tracker link sits in More below 1,500px
+  (it was 1,200px).
+- The labels are Matt's own words, dashes included (the voice rule's no-dash line would have made them colons).
