@@ -373,3 +373,8 @@ Taken from the dashboard list of searches with results that nobody opened, last 
 - **Pages**: a search that names one of Rally's pages ("about", "contact") shows the page and no events.
 - **Trains**: a train search lists only train events, and trains come before guides.
 - Cache key `v5`.
+
+## Ad free (Dec 16 2026)
+
+"ad free", "adfree", "ad-free", "ads", "no ads", "remove ads" and similar show one highlighted card, "Go ad free", linking to
+`/ad-free`, and nothing else. Enter opens it. "free" in these searches does not turn on the Free events filter. Cache key `v6`.

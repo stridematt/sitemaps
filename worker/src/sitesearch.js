@@ -254,7 +254,7 @@ const PAGES = [
   ["/wholesale", "Wholesale", "Order the book for your store", "wholesale bookstore retailer retail stockist bulk"],
   ["/for-educators", "For teachers", "Classroom ideas and a free book for teachers", "teacher teachers educator educators classroom school library librarian"],
   ["/coloring-pages", "Free coloring pages", "Train coloring pages to print", "coloring colouring printable printables activity sheets"],
-  ["/ad-free", "Remove ads", "Browse Rally ad free", "ads ad free adfree advert"],
+  ["/ad-free", "Go ad free", "Browse Rally with no ads", "ads ad free adfree advert adverts advertising"],
   ["/returns", "Returns", "Returns and refunds", "return returns refund refunds"],
   ["/privacy", "Privacy", "How Rally handles your data", "privacy cookies data"],
   ["/blog", "Blog", "Stories and guides from Rally", "blog articles"],
@@ -335,7 +335,9 @@ export async function siteSearchJson(request, env, ctx, deps) {
   const u = new URL(request.url), cf = request.cf || {};
   const raw = (u.searchParams.get("q") || "").slice(0, 80).replace(/([a-z]{3,})[\s,]+me\s*$/i, (m, w) => (/^(near|around|to|for|with|by|help|tell|show)$/i.test(w) ? m : w + " maine"));
   const toks = nfTokens(raw).filter((w) => !/^(nearby|around|closest|close|today|tonight|weekend|this|free|whats|things|do|fun|best|top|ideas)$/.test(w)).map(fixKind);
-  const when = /\bweekend\b/i.test(raw) ? "wk" : /\b(today|tonight)\b/i.test(raw) ? "today" : /\bfree\b/i.test(raw) ? "free" : "";
+  // Dec 16 2026 (Matt: "when someone searches for ad free take them to this link"): ad free, no ads, remove ads
+  const adFree = /\bad[\s-]*free\b|\b(no|remove|without|block|hide|stop|turn off|get rid of)\s+(the\s+)?ads?\b|^\s*ads?\s*$/i.test(raw);
+  const when = adFree ? "" : /\bweekend\b/i.test(raw) ? "wk" : /\b(today|tonight)\b/i.test(raw) ? "today" : /\bfree\b/i.test(raw) ? "free" : "";
   if (ssBlocked(u.searchParams.get("q") || "", request)) return { ok: 1, blocked: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [], pg: [] };
   // "near me" typed, or only a kind of event ("santa", "christmas lights", "polar express"): around the reader
   const near = u.searchParams.get("near") === "1" || /\b(near me|nearby|around me|close to me|closest)\b/i.test(raw) || (toks.length > 0 && toks.every((w) => KIND_OF[norm(w)])) || (!toks.length && !!when);   // "free events", "this weekend": around the reader
@@ -344,7 +346,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v5/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
+  const key = `https://rtt-ss.internal/v6/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -446,6 +448,8 @@ export async function siteSearchJson(request, env, ctx, deps) {
   }
   const pg = pagesFor(toks);
   if (pg.length && !pt) { ev = []; tr = []; }
+  if (adFree) { const i = pg.findIndex((x) => x.u === "/ad-free"); const a = i >= 0 ? pg.splice(i, 1)[0] : { u: "/ad-free", nm: PAGES.find((x) => x[0] === "/ad-free")[1], m: PAGES.find((x) => x[0] === "/ad-free")[2] };
+    pg.unshift(Object.assign({}, a, { top: 1 })); ev = []; tr = []; ch = []; ex.length = 0; xt.length = 0; g.length = 0; }
   const hot = !toks.length && near ? await within(trending(env), 400, []) : undefined;
   // Dec 14 2026: where the results are, for the Stay22 hotel row (two decimals is about a kilometer)
   const geo = pt ? { lat: Math.round(pt.lat * 100) / 100, lng: Math.round(pt.lng * 100) / 100, nm: placeOut ? String(placeOut.nm).replace(/^ZIP \d+$/, "") : where !== "you" ? where : "" } : null;
@@ -918,7 +922,7 @@ function render(q,j,near,refilter){busy(0);setTimeout(moreArm,0);var i=0,h='',to
  function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">'+(/^viator:/.test(x.id||'')?'Viator':'Partner')+'</span><span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo'+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
  var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});if(ex&&j.kind!=='train'&&j.kind!=='eve')ex+=opt('hub',i++,'/experiences'+(j.kind&&/^(santa|lights|show|market|crafts)$/.test(j.kind)?'#'+({santa:'santa',lights:'lights',show:'show',market:'types',crafts:'workshop'})[j.kind]:''),box('star'),'See every Christmas experience to book','Lights tours, Santa, sleigh rides, cruises and workshops','','','s-hub');
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
- var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box(/^mailto:/.test(x.u)?'mail':'star'),mark(x.nm,q),x.m||'')});
+ var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box(/^mailto:/.test(x.u)?'mail':'star'),mark(x.nm,q),x.m||'','','',x.top?'s-top':'')});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
  var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift?<span class="s-gx2"> Our picks for kids</span>','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
