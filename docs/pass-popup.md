@@ -187,3 +187,29 @@ header link and its page.
 Later the same evening (Matt: "make it more christmassy not a pink button maybe red"): the button is Christmas red with white words, a candy cane ribbon runs along the top of the card, the headline is deep red, and the delivery line, the second link and the ring round the wreath are evergreen. Contrast is still AA (axe-core, five sizes).
 
 Phones (Matt: "make it more mobile friendly"): the headline stays on one line beside a smaller picture, the text reads left to right, the main button is 56px tall, the second link is a full width outlined button (52px, a real thumb target, on computers too at 48px), Not now and the X are 48px. Checked at 430, 390, 360 and 320px wide and a phone on its side: nothing scrolls inside the card, the sheet takes 38 to 51 percent of the screen (68 percent on a 320x568 phone), axe-core has no violations.
+
+## The pass page on one screen (Dec 16 2026, night)
+
+Matt: "i want to update the ads free sales page so that it is just one screen and it has all the benefits less about
+the story and lets call it Christmas Event Lifetime Pass not ads free. use rally with wreath logo." Then: "new benefit
+is unlimited search".
+
+- **Code:** `worker/src/pass-one.js` (`passOne`, called at the end of `passPrice`), `worker/src/pass-promo.js` (the
+  promo, moved out of pass-price.js so both files can read it), `worker/test/passone.test.mjs`. Off switch:
+  `PASS_ONE_ON`.
+- **The page:** the wreath logo, "Christmas Event Lifetime Pass", the price ($19.99 struck, $9.99, code DEC16 with tap
+  to copy), one red button, "Everything your pass includes" (nine benefits, `PASS_BENEFITS`), and one line of story
+  with a link to https://www.rallytakesthetrain.com/our-story. The words "ad-free" are not on it.
+- **How:** the long page (Squarespace header script, `#rtt-sell`) is still built but hidden; the new buttons press its
+  buttons, so the sign-up window, its retry and its styling are unchanged. If that script gives up and shows
+  Squarespace's own paywall, the new page hides too. Only the paywall page is touched, never the member page.
+- **Fits one screen** at 1366x850, 1280x720, 390x780 and 360x740. On a 375x667 phone the last line (the story) is 35px
+  below the fold; on a 320x568 phone the list scrolls. The button is always on the first screen.
+- **GA4:** `pass_page_view`, `pass_cta_click`, `pass_code_copy`, each with `page_variant: "one_screen"`. The old page's
+  events (`adfree_sales_view`, `adfree_signup_form_view`, `adfree_signup_submit`) still fire.
+- **Not renamed here:** the plan in Squarespace is still "Lifetime Christmas Event Pass" (that is what checkout and
+  the receipt say), the sign-up window still says "keeps your ads off", the header link still says Remove Ads, and
+  the member page is still titled "You're Ad-Free!".
+- **Unlimited search:** on Dec 16 site search has no limit for anyone (`worker/src/sitesearch.js`), so this line
+  describes something every visitor has. It becomes a real difference only when search is capped for visitors
+  without a pass.

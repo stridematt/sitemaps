@@ -1,0 +1,122 @@
+/* The pass page on one screen (Dec 16 2026).
+
+   Matt: "i want to update the ads free sales page so that it is just one screen and it has all the benefits less about
+   the story and lets call it Christmas Event Lifetime Pass not ads free. use rally with wreath logo." And, a minute
+   later: "new benefit is unlimited search".
+
+   The long page (story timeline, eight cards, steps, FAQ, closing; about 4,800px) is built in the browser by a script
+   in Squarespace's header ("Ad-Free sales page v2", #rtt-sell), and pass-price.js rewrites its words as the page is
+   served. This file leaves that script alone and puts a one screen page in front of it:
+     the wreath logo, the name, one line, the price with the code, one button, all nine benefits, one line of story.
+   The old page stays in the document, hidden, because its buttons hold the working path to Squarespace's sign-up
+   window (join(), the retry while Squarespace wires its button, the styling of the sign-up window). The new buttons
+   press the old ones. If the old script ever gives up and shows Squarespace's plain paywall (it takes the class
+   rtt-sell-on off <html>), the new page steps aside with it.
+
+   Only on the paywall page (/ad-free for someone without a pass). The member page is not touched.
+   Off switch: PASS_ONE_ON. Tests: test/passone.test.mjs. Notes: docs/pass-popup.md ("The pass page on one screen"). */
+import { PROMO } from "./pass-promo.js";
+
+export const PASS_ONE_ON = true;
+export const PASS_NAME = "Christmas Event Lifetime Pass";
+export const PASS_LOGO = "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_240,h_240/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
+// every benefit, in the order they matter; [what it is, a few words more]
+export const PASS_BENEFITS = [
+  ["No ads, on every page", "Guides, events, trains, museums, the blog"],
+  ["Unlimited search", "Every city, event and train ride"],
+  ["Christmas Live without ads", "Christmas around the world, city by city"],
+  ["Christmas Eve Express without ads", "Rally\u2019s tracker and the advent calendar"],
+  ["Your Christmas planner without ads", "And the Christmas Eve service finder"],
+  ["A signed copy of the book for $10", "$6.99 off Rally Takes the Train"],
+  ["First to know about new events", "By email, as they are added"],
+  ["Early access to event promotions", "Members hear first"],
+  ["Yours for life, for the whole family", "One payment. Share your login"],
+];
+const sale = !!PROMO.code;
+const price = sale ? PROMO.now : PROMO.was;
+
+export const PASS_ONE_HTML = `<section id="rp1" aria-labelledby="rp1-h"><div class="rp1-w">`
+  + `<div class="rp1-a">`
+  + `<div class="rp1-id"><img src="${PASS_LOGO}" width="96" height="96" alt="Rally the corgi in a Christmas wreath" decoding="async"><div><p class="rp1-k">Rally Takes the Train</p><h1 id="rp1-h">${PASS_NAME}</h1></div></div>`
+  + `<p class="rp1-s">One payment. Everything below, for life.</p>`
+  + `<div class="rp1-p">${sale ? `<s><span class="rp1-sr">Regular price </span>${PROMO.was}</s>` : ""}<b>${sale ? `<span class="rp1-sr">Now </span>` : ""}${price}</b><span class="rp1-o">one time<br>never renews</span></div>`
+  + (sale ? `<p class="rp1-c">${PROMO.off} with code <button type="button" class="rp1-code" data-code="${PROMO.code}"><b>${PROMO.code}</b><i>Tap to copy</i></button><span class="rp1-live" aria-live="polite"></span></p>` : "")
+  + `<button type="button" class="rp1-go" data-rp1="buy">Get my lifetime pass \u00b7 ${price} <span aria-hidden="true">\u2192</span></button>`
+  + `<p class="rp1-t">Secure checkout, about a minute. No subscription.</p>`
+  + `<p class="rp1-in">Already have a pass? <button type="button" data-rp1="signin">Sign in</button></p>`
+  + `</div>`
+  + `<div class="rp1-b"><h2>Everything your pass includes</h2><ul>${PASS_BENEFITS.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ul>`
+  + `<p class="rp1-f">A family-run guide, made in memory of Kelsey\u2019s mom and dad and our corgi, Rally. Your pass keeps it running. <a href="/our-story">Read our story</a></p></div>`
+  + `</div></section>`;
+
+export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
+  // the long page steps back as soon as <html> has rp1-on (set in <head>, before anything is drawn)
+  + `html.rp1-on #rtt-sell,html.rp1-on #rtt-sell-bar{display:none!important}html:not(.rtt-sell-on) #rp1{display:none!important}`
+  + `#rp1{--ink:#2b2622;--mut:#4f4740;--red:#b3202a;--red2:#8c1c24;--green:#1f5d3a;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--rp1-top,96px) + 18px) 0 26px;background:#fbf5ea;color:var(--ink);font:600 16px/1.45 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-top:9px solid transparent;border-image:repeating-linear-gradient(135deg,#b3202a 0 12px,#fff 12px 24px) 9}`
+  + `#rp1 *{box-sizing:border-box}#rp1 p,#rp1 h1,#rp1 h2,#rp1 ul{margin:0;padding:0}`
+  + `.rp1-w{width:min(1120px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,4vw,56px);align-items:center}`
+  + `.rp1-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`
+  // left: what it is and what it costs
+  + `.rp1-id{display:flex;align-items:center;gap:16px}.rp1-id img{flex:0 0 96px;width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--green),0 14px 26px -14px rgba(43,38,34,.6)}`
+  + `.rp1-k{font:800 12.5px/1.2 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}`
+  + `#rp1 h1{margin-top:4px;font:600 clamp(30px,3.5vw,44px)/1.04 Fraunces,Georgia,serif;letter-spacing:-.015em;color:var(--red2);text-wrap:balance}`
+  + `.rp1-s{margin-top:14px!important;font-size:clamp(16.5px,1.3vw,18.5px);color:var(--ink)}`
+  + `.rp1-p{display:flex;align-items:center;gap:12px;margin-top:14px;font-family:Fraunces,Georgia,serif;color:var(--ink)}.rp1-p s{font:600 24px/1 Fraunces,Georgia,serif;color:var(--mut)}.rp1-p>b{font:600 clamp(48px,5vw,62px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}`
+  + `.rp1-o{font:800 12px/1.35 Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}`
+  + `.rp1-c{margin-top:10px!important;font-weight:800;font-size:15.5px;color:var(--ink)}`
+  + `.rp1-code{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 2px;padding:6px 12px;border:2px dashed var(--green);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;vertical-align:middle}.rp1-code b{font-weight:800;letter-spacing:.08em;color:var(--red2)}.rp1-code i{font:700 12.5px/1 Nunito,sans-serif;font-style:normal;color:var(--mut)}`
+  + `.rp1-live{margin-left:6px;font-weight:800;color:var(--green)}`
+  + `.rp1-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:440px;min-height:60px;margin-top:16px;padding:12px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 19px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 18px 30px -16px rgba(140,20,30,.95),inset 0 -3px 0 rgba(0,0,0,.14);transition:transform .15s,background .15s;touch-action:manipulation;-webkit-appearance:none;appearance:none}`
+  + `.rp1-go:hover{background:#c5262f;transform:translateY(-1px)}.rp1-go:active{transform:translateY(1px)}.rp1-go[aria-busy="true"]{opacity:.75;cursor:progress}`
+  + `#rp1 button:focus-visible,#rp1 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}`
+  + `.rp1-t{margin-top:10px!important;font-size:14.5px;font-weight:700;color:var(--mut)}`
+  + `.rp1-in{margin-top:8px!important;font-size:14.5px;font-weight:700;color:var(--mut)}.rp1-in button{min-height:32px;padding:4px 2px;border:0;background:none;color:var(--ink);font:800 14.5px/1.2 Nunito,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}`
+  // right: every benefit
+  + `.rp1-b{padding:clamp(18px,2vw,26px);border-radius:22px;background:#fffdf8;box-shadow:0 26px 50px -34px rgba(43,38,34,.6),0 0 0 1px rgba(43,38,34,.08)}`
+  + `.rp1-b h2{margin-bottom:12px!important;font:600 clamp(20px,1.9vw,25px)/1.15 Fraunces,Georgia,serif;color:var(--ink)}`
+  + `.rp1-b ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}`
+  + `.rp1-b li{position:relative;padding-left:30px}.rp1-b li:before{content:"\\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--green);color:#fff;font:800 13px/21px system-ui,sans-serif;text-align:center}`
+  + `.rp1-b li b{display:block;font-weight:800;font-size:15.5px;line-height:1.25;color:var(--ink)}.rp1-b li span{display:block;margin-top:1px;font-size:13.5px;font-weight:600;line-height:1.3;color:var(--mut)}`
+  + `.rp1-b li:last-child{grid-column:1/-1}`
+  + `.rp1-f{margin-top:14px!important;padding-top:12px!important;border-top:1px solid rgba(43,38,34,.14);font-size:13.5px;font-weight:600;line-height:1.45;color:var(--mut)}.rp1-f a{color:var(--ink)!important;font-weight:800;text-decoration:underline!important;text-underline-offset:3px;white-space:nowrap}`
+  // shorter computer screens: tighten rather than scroll
+  + `@media (min-width:861px) and (max-height:760px){#rp1{padding-bottom:16px}.rp1-id img{flex-basis:76px;width:76px;height:76px}.rp1-s{margin-top:10px!important}.rp1-go{min-height:54px;margin-top:12px}.rp1-b ul{gap:7px 20px}.rp1-b li span{font-size:13px}.rp1-f{margin-top:10px!important;padding-top:9px!important}}`
+  // phones and narrow windows: one column, the button before the list, the short lines under each benefit go
+  + `@media (max-width:860px){#rp1{align-items:flex-start;padding:calc(var(--rp1-top,96px) + 12px) 0 18px}.rp1-w{width:min(560px,100% - 28px);grid-template-columns:minmax(0,1fr);gap:14px}`
+  + `.rp1-id{gap:12px}.rp1-id img{flex-basis:64px;width:64px;height:64px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}.rp1-k{font-size:11.5px}#rp1 h1{font-size:clamp(25px,7.2vw,34px)}`
+  + `.rp1-s{display:none}.rp1-p{margin-top:10px;gap:10px}.rp1-p>b{font-size:44px}.rp1-p s{font-size:21px}.rp1-c{margin-top:6px!important;font-size:15px}.rp1-code i{display:none}`
+  + `.rp1-go{max-width:none;min-height:56px;margin-top:10px;font-size:18px}.rp1-t{margin-top:8px!important;font-size:13.5px;text-align:center}.rp1-in{display:none}`
+  + `.rp1-b{padding:14px 14px 12px;border-radius:18px}.rp1-b h2{margin-bottom:8px!important;font-size:18px}.rp1-b ul{grid-template-columns:minmax(0,1fr);gap:6px}.rp1-b li{padding-left:27px}.rp1-b li:before{width:19px;height:19px;font:800 12px/19px system-ui,sans-serif}.rp1-b li b{font-size:15px}.rp1-b li span{display:none}`
+  + `.rp1-f{margin-top:10px!important;padding-top:9px!important;font-size:13px}}`
+  + `@media (max-width:380px){.rp1-w{gap:11px}#rp1{padding-top:calc(var(--rp1-top,96px) + 8px)}.rp1-id img{flex-basis:56px;width:56px;height:56px}.rp1-p{margin-top:6px}.rp1-p>b{font-size:40px}.rp1-go{min-height:54px;margin-top:8px}.rp1-t{margin-top:6px!important}.rp1-b{padding:12px 12px 10px}.rp1-b ul{gap:4px}.rp1-b li b{font-size:14.5px}.rp1-f{margin-top:8px!important;padding-top:8px!important;font-size:12.5px}}`
+  + `@media (prefers-reduced-motion:reduce){.rp1-go{transition:none}}`
+  + `@media (forced-colors:active){#rp1{border-image:none}.rp1-go{border:2px solid ButtonText}.rp1-b{border:1px solid CanvasText}}`
+  + `</style>`;
+
+// in <head>, before anything is drawn: the long page never shows
+export const PASS_ONE_HEAD = `<script id="rtt-pass-one0" data-cfasync="false">document.documentElement.classList.add("rp1-on")</script>`;
+
+export const PASS_ONE_JS = `<script id="rtt-pass-one" data-cfasync="false">(function(W,D){var H=D.documentElement,n=0;
+function ev(name,p){try{if(W.gtag)W.gtag("event",name,p||{})}catch(e){}}
+function fail(){H.classList.remove("rp1-on")}
+function top(el){var h=D.getElementById("header")||D.querySelector("header");if(!h||W.pageYOffset>4)return;var o=Math.round(h.getBoundingClientRect().bottom-el.getBoundingClientRect().top);el.style.setProperty("--rp1-top",Math.max(0,Math.min(o,260))+"px")}
+function build(old){if(D.getElementById("rp1"))return;var box=D.createElement("div");box.innerHTML=${JSON.stringify(PASS_ONE_HTML)};var el=box.firstChild;old.parentNode.insertBefore(el,old);
+top(el);W.addEventListener("resize",function(){top(el)});setTimeout(function(){top(el)},800);setTimeout(function(){top(el)},2500);
+try{D.title=${JSON.stringify(PASS_NAME + " | Rally Takes the Train")}}catch(e){}
+el.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rp1],.rp1-code");if(!t)return;
+if(t.classList.contains("rp1-code")){var c=t.getAttribute("data-code"),live=el.querySelector(".rp1-live");try{navigator.clipboard.writeText(c).then(function(){live.textContent="Copied"},function(){})}catch(x){}ev("pass_code_copy",{page_variant:"one_screen"});return}
+var how=t.getAttribute("data-rp1"),o=how==="signin"?old.querySelector("[data-signin]"):old.querySelector("button.cta");
+if(how==="buy"){try{navigator.clipboard.writeText(${JSON.stringify(PROMO.code || "")})}catch(x){}t.setAttribute("aria-busy","true");setTimeout(function(){t.removeAttribute("aria-busy")},4000);ev("pass_cta_click",{page_variant:"one_screen"})}
+if(o)o.click();else fail()});
+ev("pass_page_view",{page_variant:"one_screen"});
+if(/[?&]buy=/.test(location.search)){/* the old page opens the sign-up window by itself for these links */}}
+(function wait(){var old=D.getElementById("rtt-sell");if(old&&old.querySelector("button.cta")){try{build(old)}catch(e){fail()}return}if(++n>200){fail();return}setTimeout(wait,50)})();
+})(window,document);</script>`;
+
+export function passOne(html) {
+  let out = String(html);
+  if (!PASS_ONE_ON || !out.includes('id="sqs-paywall-page-root"') || !out.includes("rtt-sell-bar") || out.includes('id="rtt-pass-one"')) return out;
+  const h = out.indexOf("</head>");
+  if (h < 0) return out;
+  return out.slice(0, h) + PASS_ONE_CSS + PASS_ONE_HEAD + PASS_ONE_JS + out.slice(h);
+}
