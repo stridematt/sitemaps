@@ -550,3 +550,13 @@ assert.ok(/l\.rel='prefetch'/.test(SS_LOADER) && /saveData/.test(SS_LOADER) && /
 assert.ok(/This search is blocked\./.test(SS_JS), "the sheet says so");
 assert.ok(/data-ss-more/.test(SS_JS) && /mT=setTimeout\(moreShow,2000\)/.test(SS_JS) && /' more results'\)\+' below'/.test(SS_JS) && /\['train','trains'\]/.test(SS_JS) && /function moreLabel/.test(SS_JS) && /site_search_more_click/.test(SS_JS), "a hint to scroll after 2 seconds without a scroll or tap (Dec 14 2026)");
 console.log("sitesearch ok");
+
+// Dec 16 2026 (Matt: "paywall search and only allow 2 free searches ... christmas lifetime pass to get unlimited search")
+{ const m = await import("../src/sitesearch.js");
+  assert.equal(m.SS_FREE, 2, "two free searches");
+  assert.equal(m.SS_PASS_HREF, "/ad-free?buy=search_paywall", "the wall sells the pass");
+  assert.ok(/free searches/.test(m.SS_JS) && / remaining\./.test(m.SS_JS) && /Get the Christmas Lifetime Pass for unlimited search/.test(m.SS_JS), "the counter line");
+  assert.ok(/You have used your/.test(m.SS_JS) && /search_paywall_view/.test(m.SS_JS) && /search_paywall_click/.test(m.SS_LOADER), "the wall and its GA4 events");
+  assert.ok(/rtt-adfree/.test(m.SS_JS) && /\/rtt\/pass/.test(m.SS_JS), "pass holders search without a limit");
+  assert.ok(!/[\u2014\u2013]|!<|magic(al)? search/i.test(m.SS_JS.match(/You have used[^']*'|Get the Christmas Lifetime Pass[^']*'/g).join(" ")), "voice");
+  new Function(m.SS_JS); }
