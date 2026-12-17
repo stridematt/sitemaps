@@ -19,6 +19,7 @@ plan, the hotel bar on /experiences), it rings and shows a count, and it clears 
 | Gift guides | Send this gift guide to a friend |
 | Christmas train ride pages | Send this train to a friend |
 | /experiences | Send this experience to a friend |
+| /christmas-live-around-the-world (bar built by the Worker, Dec 17) | Share Christmas Live with family |
 
 Under its words: **"? How it works"** (a round "?" on phones) and a gold pill, **"Share, get 20% off the Christmas Event
 Lifetime Pass"** ("Share, get 20% off" on phones; "Your pass code" once they have shared).

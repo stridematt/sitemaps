@@ -244,3 +244,22 @@ appears as soon as you share." Reward: "You unlocked 20% off", ticket line "20% 
 button "Copy code and get the pass". The code is still `RALLYFREE4LIFE` (`CODE`); what it takes off is set in the store,
 not here.
 The code is `SHARE20` since Dec 16 2026 (Matt: "make the promo code share20"); `RALLYFREE4LIFE` is no longer shown.
+
+## Christmas Live (Dec 17 2026)
+
+Matt: "we need to add the share to /christmas-live-around-the-world and have it be the same share and get 20% off and
+how it works but share christmas live with family."
+
+The footer script does not put its bar on Christmas Live, so the invite script builds it there (`liveBar()`,
+`liveSheet()`, `liveShare()` in `client.js`; page kind `live`, `LIVE_PATH` in `index.js`). It uses the footer bar's
+class names, so the rest follows by itself: the loader adds "? How it works" and the gold "Share, get 20% off" pill, the
+sheet gets the reward note, "How this works" and Nextdoor first, and a share unlocks SHARE20.
+
+- **Bar**: "Share Christmas Live with family", a Share button, a close X (hidden for the rest of the visit).
+- **Share**: the phone's own share sheet on phones; on a computer a sheet with Nextdoor, Facebook, WhatsApp, Text,
+  Email, X and Copy link. Message: "Watch Christmas live around the world with us. New videos every day until
+  Christmas:". Links carry `utm_campaign=invite_bar&utm_content=live`.
+- **How it works**: "Watch Christmas together": Share Christmas Live, They watch with you, New videos every day.
+- No group and no landing card: the link opens Christmas Live itself.
+- On a computer the bar stays just above the "My Christmas plan" bar while that is showing.
+- GA4: the same events, with `inv_kind` live; `share` with `content_type` live.

@@ -9,8 +9,9 @@ var API = "/rtt/group/", PATH = location.pathname.replace(/\/+$/, "") || "/";
 /* what kind of page this is: event, guide, train, exp (the experiences page) or gift (no group, see giftCard) */
 var S = null;
 var KIND = (function () { var s = d.getElementById("rtt-grp0"), k = s && s.getAttribute("data-kind"); if (k) return k;
-  return /^\/gift-guides\//.test(PATH) ? "gift" : /^\/christmas-train-rides\//.test(PATH) ? "train" : PATH === "/experiences" ? "exp" : /^\/christmas-events\//.test(PATH) ? "event" : "guide"; })();
-var GROUPS = KIND !== "gift";
+  return PATH === "/christmas-live-around-the-world" ? "live" : /^\/gift-guides\//.test(PATH) ? "gift" : /^\/christmas-train-rides\//.test(PATH) ? "train" : PATH === "/experiences" ? "exp" : /^\/christmas-events\//.test(PATH) ? "event" : "guide"; })();
+var LIVE = KIND === "live";
+var GROUPS = KIND !== "gift" && !LIVE;
 function phone() { try { return w.matchMedia("(max-width:759px)").matches; } catch (e) { return false; } }
 function get(k, def) { try { var v = L && L.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function put(k, v) { try { L && L.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -475,11 +476,16 @@ function toast(msg, href, cta) {
 function short(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "\u2026" : s; }
 function helpSlides() {
   var tap = /^(gift|train|exp)$/.test(KIND) ? "Send" : "Invite";
-  var title = esc(short(KIND === "exp" ? "Christmas Experiences to Book Near You" : pageTitle() || "Christmas near you", 46));
+  var title = esc(short(LIVE ? "Christmas Live Around the World" : KIND === "exp" ? "Christmas Experiences to Book Near You" : pageTitle() || "Christmas near you", 46));
   var me = esc(S.mine || "Matt");
-  var bubble = !GROUPS ? "Found this gift guide for the kids. Thought you would like it:" : KIND === "exp" ? "Want to book a Christmas experience together? Tap I\u2019m in:" : KIND === "train" ? "Want to ride this Christmas train with us? Tap I\u2019m in:" : "Want to come with us? Tap I\u2019m in:";
-  var art1 = '<div class="rgh-phone"><div class="rgh-from">' + me + '</div><div class="rgh-bub">' + esc(bubble) + '<span class="rgh-lk"><span class="rgh-lki">' + (GROUPS ? ICON.share : ICON.gift) + '</span><span class="rgh-lkt"><b>' + title + "</b><small>rallytakesthetrain.com</small></span></span></div></div>";
+  var bubble = LIVE ? "Watch Christmas live around the world with us:" : !GROUPS ? "Found this gift guide for the kids. Thought you would like it:" : KIND === "exp" ? "Want to book a Christmas experience together? Tap I\u2019m in:" : KIND === "train" ? "Want to ride this Christmas train with us? Tap I\u2019m in:" : "Want to come with us? Tap I\u2019m in:";
+  var art1 = '<div class="rgh-phone"><div class="rgh-from">' + me + '</div><div class="rgh-bub">' + esc(bubble) + '<span class="rgh-lk"><span class="rgh-lki">' + (GROUPS || LIVE ? ICON.share : ICON.gift) + '</span><span class="rgh-lkt"><b>' + title + "</b><small>rallytakesthetrain.com</small></span></span></div></div>";
   var av = function (list) { var h = ""; for (var i = 0; i < list.length; i++) h += '<span style="background:' + color(list[i]) + '">' + list[i].charAt(0) + "</span>"; return '<div class="rgi__av" aria-hidden="true">' + h + "</div>"; };
+  if (LIVE) return [
+    { k: "Share", h: "Share Christmas Live", p: "Tap Share and send it to grandparents, cousins and friends, any way you like.", art: art1 },
+    { k: "They watch", h: "They watch with you", p: "It opens on Christmas videos from cities all over the world. Free, no sign up.", art: '<div class="rgh-mini"><p class="rgh-eb">Christmas Live</p><p class="rgh-mh">Around the world, right now</p><span class="rgh-btn">Hop on Rally\u2019s train</span></div>' },
+    { k: "Every day", h: "New videos every day", p: "Come back together each day until Christmas. On Christmas Eve Rally rides the whole world, live.", art: '<div class="rgh-mini"><p class="rgh-mh">Until Christmas</p><span class="rgh-ln"><i class="on"></i><b></b></span><span class="rgh-ln"><i class="on"></i><b style="width:62%"></b></span><span class="rgh-ln"><i></i><b style="width:48%"></b></span></div>' }
+  ];
   if (!GROUPS) return [
     { k: "Send", h: "Send the guide", p: "Tap " + tap + " and pick a friend. A text, WhatsApp or email, whatever you use.", art: art1 },
     { k: "It opens", h: "They see it is from you", p: "The guide opens with your name on it, ready to browse.", art: '<div class="rgh-mini"><p class="rgh-eb">Sent to you</p><p class="rgh-mh">' + me + ' sent you a gift guide</p><span class="rgh-btn">Open the gift guide</span></div>' },
@@ -494,15 +500,15 @@ function helpSlides() {
 var TRAIN = '<svg class="rgh-train" viewBox="0 0 46 27" aria-hidden="true" focusable="false"><path d="M30 2h5v9h-5z" fill="#7a0c1e"/><path d="M28 1h9v3h-9z" fill="#0b1530"/><rect x="2" y="3" width="16" height="17" rx="2.5" fill="#c8102e"/><path d="M0 3.5h20" stroke="#7a0c1e" stroke-width="3" stroke-linecap="round"/><rect x="5.5" y="7" width="9" height="7" rx="1.5" fill="#fffaf1"/><rect x="16" y="10" width="23" height="10" rx="4" fill="#c8102e"/><path d="M16 14.5h23" stroke="#f2c14e" stroke-width="2"/><path d="M39 20l6 0-6-7z" fill="#7a0c1e"/><circle cx="10" cy="21" r="5" fill="#0b1530"/><circle cx="10" cy="21" r="1.6" fill="#f2c14e"/><circle cx="24" cy="22" r="4" fill="#0b1530"/><circle cx="34" cy="22" r="4" fill="#0b1530"/></svg>';
 function helpHtml(from) {
   var sl = helpSlides(), n = sl.length;
-  var cta = from === "sheet" ? "Back to sending" : from === "card" ? "Got it" : (GROUPS ? "Invite a friend now" : "Send it now");
+  var cta = from === "sheet" ? "Back to sending" : from === "card" ? "Got it" : (GROUPS ? "Invite a friend now" : LIVE ? "Share it now" : "Send it now");
   return '<button type="button" class="rgh__x" aria-label="Close">\u00d7</button>'
-    + '<h2 class="rgh__t" id="rgh-h">' + (!GROUPS ? "Pick gifts together" : KIND === "train" ? "Ride together" : KIND === "exp" ? "Book it together" : "Plan it together") + "</h2>"
+    + '<h2 class="rgh__t" id="rgh-h">' + (LIVE ? "Watch Christmas together" : !GROUPS ? "Pick gifts together" : KIND === "train" ? "Ride together" : KIND === "exp" ? "Book it together" : "Plan it together") + "</h2>"
     + '<div class="rgh-sl" tabindex="0" aria-label="How it works, ' + n + ' steps">'
     + sl.map(function (s, i) { return '<section class="rgh-s" role="group" aria-roledescription="step" aria-label="Step ' + (i + 1) + " of " + n + '"><div class="rgh-art" aria-hidden="true">' + s.art + '</div><h3 class="rgh-sh">' + s.h + '</h3><p class="rgh-sp">' + s.p + "</p></section>"; }).join("")
     + "</div>"
     + '<div class="rgh-nav"><div class="rgh-dots" data-at="0">' + TRAIN + sl.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ": " + s.h + '"' + (i ? "" : ' aria-current="step"') + "><i></i><span>" + s.k + "</span></button>"; }).join("") + "</div>"
     + '<button type="button" class="rgi__b rgh-next" data-h="next">Next</button></div>'
-    + '<p class="rgh__pv">' + (GROUPS ? "Only first names are shown, to people with the link." : "No sign up. Only your first name goes with the link.") + "</p>"
+    + '<p class="rgh__pv">' + (GROUPS ? "Only first names are shown, to people with the link." : (LIVE ? "No sign up, and nothing about you goes with the link." : "No sign up. Only your first name goes with the link.")) + "</p>"
     + '<p class="rgi__sr" aria-live="polite" id="rgh-live"></p>'
     + '<template id="rgh-cta">' + cta + "</template>";
 }
@@ -592,7 +598,7 @@ if (w.__rghWant) { w.__rghWant = 0; setTimeout(function () { help("bar"); }, 0);
 function landing() {
   var h = location.hash.replace(/^#/, ""), q = {};
   h.split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) { var k = kv.slice(0, i), v = kv.slice(i + 1); try { v = decodeURIComponent(v); } catch (e) {} q[k] = v; } });
-  if (!("inv" in q) && !q.grp) return false;
+  if ((!("inv" in q) && !q.grp) || LIVE) return false;   /* Christmas Live has no landing card: the page is the point */
   var g = /^[a-z0-9]{8,16}$/.test(q.g || q.grp || "") ? (q.g || q.grp) : "";
   S.from = cleanName(q.inv || ""); S.g = g; S.title = pageTitle(); S.ev = pageEvent();
   var mine = g && myGroups()[g];
@@ -727,6 +733,7 @@ function sheetSocial() {
     e.preventDefault();
     var nm = cleanName(($(".ris input") || {}).value), ta = $(".ris textarea"), msg = ((ta && ta.value) || "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
     var u = location.origin + PATH + "?utm_source=nextdoor&utm_medium=share&utm_campaign=invite_bar&utm_content=" + KIND + "#inv=" + encodeURIComponent(nm || "A neighbor");
+    if (LIVE) { u = liveUrl("nextdoor"); msg = LIVE_MSG; }
     try { if (w.gtag) w.gtag("event", "share", { method: "nextdoor", content_type: KIND, item_id: PATH, with_name: nm ? 1 : 0, placement: "invite_sheet" }); } catch (x) {}
     w.open("https://nextdoor.com/sharekit/?source=rallytakesthetrain&body=" + encodeURIComponent((msg ? msg + " " : "") + u), "_blank", "noopener");
   });
@@ -764,6 +771,84 @@ function track() {
     }
   }, true);
 }
+/* ---------- Christmas Live: the bar and its share sheet, built here (Dec 17 2026; see LIVE_PATH in index.js) ----------
+   Same markup and class names as the footer script's bar and sheet, so the loader adds How it works and the gold pill,
+   the phone hub docks the bell in it, and the sheet gets the reward note, "How this works", Nextdoor and the network
+   order from the functions above. On a phone the Share button opens the phone's own share sheet. */
+var LIVE_TXT = "Share Christmas Live with family", LIVE_MSG = "Watch Christmas live around the world with us. New videos every day until Christmas:";
+function liveUrl(src) { return location.origin + PATH + "?utm_source=" + src + "&utm_medium=share&utm_campaign=invite_bar&utm_content=live"; }
+function liveCss() {
+  if ($("#rgl-css")) return; var s = d.createElement("style"); s.id = "rgl-css";
+  s.textContent = ".rib.rgl{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;width:min(600px,calc(100vw - 16px));font-family:Nunito,system-ui,-apple-system,sans-serif}"
+    + ".rib.rgl .rib__in{display:flex;align-items:center;gap:9px;padding:7px 7px 7px 8px;border-radius:26px;background:linear-gradient(#fffdf7,#fff6e6);border:1.5px solid #f2c14e;box-shadow:0 12px 28px -10px rgba(11,21,48,.55)}"
+    + ".rib.rgl .rib__ic{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:#fff;border:1px solid #f2c14e}.rib.rgl .rib__ic img{display:block;width:100%;height:100%;object-fit:cover}"
+    + ".rib.rgl .rib__tx{display:block;margin:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}"
+    + ".rib.rgl .rib__t{display:block;color:#7a0c1e;font:800 14px/1.22 Nunito,system-ui,sans-serif}.rib.rgl .rib__s{display:none}"
+    + ".rib.rgl .rib__go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 16px;border:0;border-radius:999px;background:#c8102e;color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}.rib.rgl .rib__go svg{width:18px;height:18px}"
+    + ".rib.rgl .rib__x{flex:none;width:32px;height:44px;margin:0;padding:0;border:0;background:none;color:#7a6a52;font-size:22px;line-height:1;cursor:pointer}"
+    + ".rib.rgl button:focus-visible{outline:3px solid #c8102e;outline-offset:2px}"
+    + "@media (max-width:759px){.rib.rgl .rib__go{padding:0;width:44px}.rib.rgl .rib__go span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.rib.rgl .rib__t{font-size:13.5px}}"
+    + ".ris.rgl{position:fixed;inset:0;z-index:2147483200;display:flex;align-items:center;justify-content:center;font-family:Nunito,system-ui,-apple-system,sans-serif}"
+    + ".ris.rgl[hidden]{display:none}.ris.rgl .rgl__bg{position:absolute;inset:0;background:rgba(11,21,48,.6)}"
+    + ".ris.rgl .ris__b{position:relative;box-sizing:border-box;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:20px;border-radius:24px;border:2px solid #f2c14e;background:#fffaf1;color:#24301f}"
+    + "@media (max-width:759px){.ris.rgl{align-items:flex-end}.ris.rgl .ris__b{width:100%;max-height:92dvh;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom))}}"
+    + ".ris.rgl .ris__hd{position:relative;padding-right:44px}.ris.rgl .ris__h{margin:0 0 4px;font:800 23px/1.15 Fraunces,Georgia,serif;color:#7a0c1e}.ris.rgl .ris__p{margin:0;font:600 14.5px/1.4 Nunito,system-ui,sans-serif;color:#5b4636}"
+    + ".ris.rgl .ris__x{position:absolute;top:-8px;right:-8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#5b4636;font-size:26px;cursor:pointer}"
+    + ".ris.rgl .ris__g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}"
+    + ".ris.rgl .ris__n{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:72px;margin:0;padding:10px 2px 8px;border:1.5px solid #efe3cc;border-radius:14px;background:#fff;color:#24301f;font:700 12.5px/1.15 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}"
+    + ".ris.rgl .ris__i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;color:#fff}.ris.rgl .ris__i svg{width:20px;height:20px}"
+    + ".ris.rgl button:focus-visible{outline:3px solid #c8102e;outline-offset:2px}";
+  d.head.appendChild(s);
+}
+function liveShare(from) {
+  if (phone() && w.navigator.share) { w.navigator.share({ title: "Christmas Live Around the World", text: LIVE_MSG, url: liveUrl("native") }).catch(function () {}); try { w.gtag && w.gtag("event", "share", { method: "native", content_type: "live", item_id: PATH, placement: from }); } catch (e) {} return; }
+  liveSheet();
+}
+function liveSheet() {
+  var s = $(".ris.rgl"); if (s) { s.hidden = false; var f = $(".ris__n", s); f && f.focus(); return; }
+  var back = d.activeElement, ic = function (bg, path) { return '<span class="ris__i" style="background:' + bg + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + path + "</svg></span>"; };
+  var nets = [["facebook", "Facebook", "#1877f2", '<path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6H14v-6h2.5l.5-3.5h-3V8.6c0-.4.2-.6.6-.6z" fill="currentColor" stroke="none"/>'],
+    ["whatsapp", "WhatsApp", "#25d366", '<path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8 18.4z"/>'], ["sms", "Text", "#34c759", '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>'],
+    ["email", "Email", "#7a0c1e", '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'], ["x", "X", "#111", '<path d="M5 5l14 14M19 5 5 19"/>'],
+    ["copy", "Copy link", "#5b4636", '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>']];
+  s = d.createElement("div"); s.className = "ris rgl"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-labelledby", "rgl-h");
+  s.innerHTML = '<div class="rgl__bg"></div><div class="ris__b"><div class="ris__hd"><div><p class="ris__h" id="rgl-h">' + LIVE_TXT + '</p><p class="ris__p">Send it to grandparents, cousins and friends, so they can watch Christmas around the world with you.</p></div><button type="button" class="ris__x" aria-label="Close">\u00d7</button></div>'
+    + '<div class="ris__g">' + nets.map(function (n) { return '<button type="button" class="ris__n" data-net="' + n[0] + '">' + ic(n[2], n[3]) + "<span>" + n[1] + "</span></button>"; }).join("") + "</div></div>";
+  var shut = function () { s.hidden = true; try { back && back.focus && back.focus(); } catch (e) {} };
+  $(".rgl__bg", s).onclick = shut; $(".ris__x", s).onclick = shut;
+  s.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); shut(); } });
+  var E = encodeURIComponent;
+  [].forEach.call(s.querySelectorAll(".ris__n"), function (b) { b.addEventListener("click", function () {
+    var n = b.getAttribute("data-net"), u = liveUrl(n), t = LIVE_MSG;
+    try { w.gtag && w.gtag("event", "share", { method: n, content_type: "live", item_id: PATH, placement: "invite_sheet" }); } catch (e) {}
+    if (n === "copy") { try { w.navigator.clipboard.writeText(u).then(function () { var sp = $("span:last-child", b); if (sp) sp.textContent = "Copied"; }, function () {}); } catch (e) {} return; }
+    var href = n === "facebook" ? "https://www.facebook.com/sharer/sharer.php?u=" + E(u) : n === "whatsapp" ? "https://wa.me/?text=" + E(t + " " + u) : n === "x" ? "https://twitter.com/intent/tweet?text=" + E(t) + "&url=" + E(u)
+      : n === "sms" ? "sms:?&body=" + E(t + " " + u) : "mailto:?subject=" + E("Christmas Live Around the World") + "&body=" + E(t + "\n\n" + u);
+    if (n === "sms" || n === "email") location.href = href; else w.open(href, "_blank", "noopener");
+  }); });
+  d.body.appendChild(s);
+  var f = $(".ris__n", s); f && f.focus();
+}
+function liveBar() {
+  if (!LIVE || $(".rib")) return;
+  try { if (sessionStorage.getItem("rgl-x")) return; } catch (e) {}
+  liveCss();
+  var b = d.createElement("div"); b.className = "rib rgl"; b.setAttribute("role", "region"); b.setAttribute("aria-label", LIVE_TXT);
+  b.innerHTML = '<div class="rib__in"><span class="rib__ic" aria-hidden="true"><img src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_fill,w_104,h_104/v1791955306/Rally_Takes_The_Train_Christmas.png" alt="" width="52" height="52"></span>'
+    + '<button type="button" class="rib__tx"><span class="rib__t">' + LIVE_TXT + '</span><span class="rib__s"></span></button>'
+    + '<button type="button" class="rib__go" aria-haspopup="dialog" aria-label="' + LIVE_TXT + '">' + ICON.share + "<span>Share</span></button>"
+    + '<button type="button" class="rib__x" aria-label="Close">\u00d7</button></div>';
+  $(".rib__tx", b).addEventListener("click", function () { liveShare("words"); });
+  $(".rib__go", b).addEventListener("click", function () { liveShare("button"); });
+  $(".rib__x", b).addEventListener("click", function () { b.remove(); try { sessionStorage.setItem("rgl-x", "1"); } catch (e) {} });
+  d.body.appendChild(b);
+  /* on a computer the "My Christmas plan" bar sits in the same spot: stay just above it while it is showing */
+  var place = function () { if (!d.contains(b)) return; var r = $(".rpl-bar"), up = 0;
+    if (r && !phone()) { var cs = w.getComputedStyle(r), bx = r.getBoundingClientRect(); if (cs.display !== "none" && cs.visibility !== "hidden" && bx.height > 0 && bx.top < w.innerHeight) up = Math.round(w.innerHeight - bx.top + 10); }
+    var v = up ? up + "px" : ""; if (b.style.bottom !== v) b.style.bottom = v; };
+  place(); setInterval(place, 1500);
+}
+liveBar();
 wrapShare(); track();
 watchSheet();
 if (!landing()) setTimeout(alerts, 400);
