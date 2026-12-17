@@ -63,3 +63,22 @@ make it faster to get to that page. make it more mobile optimized".
   is the file the side banners already downloaded.
 - It opens in the same tab now (a new tab is slower to appear on a phone). Back returns to Christmas Live.
 - The pass page itself draws sooner: see "Faster first paint" in docs/pass-popup.md.
+
+## Computers: arrows, wheel and trackpad (Dec 16, late)
+
+Matt, on a computer: "the arrows removed and i cant swipe past the first ad fix it".
+
+- What was wrong: while the card was up the player's side arrows were hidden, and the mouse wheel and a two finger
+  trackpad swipe did nothing. Only "Next video" or an arrow key got past the ad. Checked on the live page: wheel on the
+  card, card stayed.
+- Now: the side arrows stay on screen. While the card is up, a click on either arrow, a wheel scroll, a trackpad swipe,
+  an arrow key, or "Next video" puts the card away and plays the video. None of them skip the video underneath.
+- Trackpads keep sending wheel events for about a second after the fingers lift. So only a new gesture counts (200ms
+  since the last wheel event and the card up for half a second), and the rest of the gesture that put the card away is
+  swallowed so it does not also skip the video. A scroll over the ad itself does not dismiss.
+- The line under the ad on computers now reads "Scroll, press an arrow or click Next video to keep watching". Phones
+  keep their swipe hint.
+- GA4: `live_ad_continue` has two more `method` values, `arrow` and `wheel`.
+- Checked in Chrome on the live page with the real player and filled ads: arrow on the first ad played the video;
+  wheel on the video moved to the next one and its ad; wheel on that ad played the video without skipping it; the next
+  wheel moved on; the previous arrow on the third ad played that video. Not checked on a real trackpad.
