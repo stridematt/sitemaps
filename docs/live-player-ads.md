@@ -55,3 +55,11 @@ next video". Under "Next video" the card has an outlined button, "Remove ads wit
 https://www.rallytakesthetrain.com/ad-free. It opens in a new tab (as the player's gift guide link does), so the videos
 are still there when the visitor comes back. GA4: `live_ad_pass_click` (`ad_number`). 46px tall on computers, 48px on
 phones; "Next video" stays the bigger, brighter button.
+
+**The pass button, better and faster (10:55 PM Pacific).** Matt: "make the remove ads button better when they click it
+make it faster to get to that page. make it more mobile optimized".
+- The button is a green pill with Rally in the wreath, "Remove ads for life" and "Christmas Lifetime Pass · $29.99
+  once" (the price from pass-promo.js), and a gold arrow. 56px tall on computers, 60px on phones, full width; the wreath
+  is the file the side banners already downloaded.
+- It opens in the same tab now (a new tab is slower to appear on a phone). Back returns to Christmas Live.
+- The pass page itself draws sooner: see "Faster first paint" in docs/pass-popup.md.

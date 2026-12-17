@@ -30,22 +30,35 @@ assert.equal(d.querySelectorAll(".rp1-f").length, 1, "the story is one line"); a
 assert.equal(PROMO.code, ""); assert.equal(PROMO.now, "$29.99"); assert.equal(d.querySelector(".rp1-p > b").textContent, "$29.99"); assert.equal(d.querySelector(".rp1-p s"), null);
 assert.equal(d.querySelector(".rp1-code"), null); assert.equal(d.querySelector(".rp1-off"), null); assert.ok(!/50%|DEC16|\$9\.99|\$19\.99/.test(PASS_ONE_HTML + PASS_ONE_JS));
 assert.match(d.querySelector(".rp1-go").textContent, new RegExp("^Get my lifetime pass · \\" + PROMO.now));
-assert.ok(PASS_ONE_CSS.includes("html.rp1-on #rtt-sell,html.rp1-on #rtt-sell-bar{display:none!important}")); assert.ok(PASS_ONE_CSS.includes("html:not(.rtt-sell-on) #rp1{display:none!important}"), "steps aside with the old page");
+assert.ok(PASS_ONE_CSS.includes("html.rp1-on #rtt-sell,html.rp1-on #rtt-sell-bar{display:none!important}")); assert.ok(PASS_ONE_CSS.includes("#rp1[hidden]{display:none!important}"));
+assert.ok(PASS_ONE_CSS.includes("html.rp1-on #sqs-paywall-page-root{position:absolute!important;left:-9999px!important"), "Squarespace's paywall is off screen from the first paint");
 
-// how it works: built in front of the long page; its buttons press the long page's own buttons
-function page() {
-  const dom = new JSDOM('<html class="rp1-on rtt-sell-on"><head></head><body><header id="header"></header><div id="rtt-sell"><button class="cta" type="button">old buy</button><button type="button" data-signin="1">old sign in</button></div></body></html>', { url: "https://www.rallytakesthetrain.com/ad-free", runScripts: "outside-only", pretendToBeVisual: true });
-  const w = dom.window; w.__ev = []; w.gtag = (...a) => w.__ev.push(a); return w;
+// Dec 16 2026, late ("make it faster to get to that page"): the page is in the HTML, where Squarespace's paywall is,
+// so it is drawn as the document arrives; fonts and the wreath are asked for in <head>
+{ const o = passOne(paywall);
+  assert.ok(o.includes(PASS_ONE_HTML + '<script id="rtt-pass-one"'), "markup, then its wiring"); assert.ok(o.indexOf('<section id="rp1"') < o.indexOf('<div id="sqs-paywall-page-root"'), "before the paywall");
+  assert.ok(o.indexOf('<section id="rp1"') > o.indexOf("</head>")); assert.ok(o.indexOf('rel="preload" as="image" href="' + PASS_LOGO) < o.indexOf("</head>")); assert.ok(o.indexOf("fonts.googleapis.com/css2?family=Fraunces") < o.indexOf("</head>")); }
+
+// how it works: its buttons press the long page's own buttons, also when the long page arrives after the press
+const JS = PASS_ONE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "");
+function page(withOld) {
+  const dom = new JSDOM('<html class="rp1-on"><head></head><body><header id="header"></header><div class="system-page">' + PASS_ONE_HTML + '<div id="sqs-paywall-page-root"></div></div></body></html>', { url: "https://www.rallytakesthetrain.com/ad-free", runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window; w.__ev = []; w.gtag = (...a) => w.__ev.push(a); w.__buy = 0; w.__sign = 0;
+  w.__old = () => { const o = w.document.createElement("div"); o.id = "rtt-sell"; o.innerHTML = '<button class="cta" type="button">old buy</button><button type="button" data-signin="1">old sign in</button>'; o.querySelector(".cta").addEventListener("click", () => w.__buy++); o.querySelector("[data-signin]").addEventListener("click", () => w.__sign++); w.document.body.appendChild(o); w.document.documentElement.classList.add("rtt-sell-on"); };
+  if (withOld) w.__old(); return w;
 }
-{ const w = page(), doc = w.document; let buy = 0, sign = 0; doc.querySelector("#rtt-sell .cta").addEventListener("click", () => buy++); doc.querySelector("[data-signin]").addEventListener("click", () => sign++);
-  w.eval(PASS_ONE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, ""));
-  const el = doc.getElementById("rp1"); assert.ok(el, "built"); assert.equal(el.nextElementSibling.id, "rtt-sell", "in front of the long page"); assert.equal(doc.title, "Christmas Event Lifetime Pass | Rally Takes the Train");
-  assert.ok(w.__ev.some((e) => e[1] === "pass_page_view" && e[2].page_variant === "one_screen"));
-  el.querySelector(".rp1-go").click(); assert.equal(buy, 1); assert.ok(w.__ev.some((e) => e[1] === "pass_cta_click"));
-  el.querySelector('[data-rp1="signin"]').click(); assert.equal(sign, 1); assert.equal(buy, 1); w.close(); }
-{ // the long page never arrives: the class comes off so nothing stays hidden
-  const dom = new JSDOM('<html class="rp1-on"><head></head><body></body></html>', { url: "https://www.rallytakesthetrain.com/ad-free", runScripts: "outside-only" }); const w = dom.window;
-  const real = w.setTimeout; w.setTimeout = (f) => real(f, 0);   // run the 10 seconds of waiting at once
-  w.eval(PASS_ONE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "")); await new Promise((r) => setTimeout(r, 400));
-  assert.ok(!w.document.documentElement.classList.contains("rp1-on")); w.close(); }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+{ const w = page(true), doc = w.document; w.eval(JS); await sleep(120);
+  const el = doc.getElementById("rp1"); assert.ok(el && !el.hidden); assert.equal(doc.title, "Christmas Event Lifetime Pass | Rally Takes the Train");
+  el.querySelector(".rp1-go").click(); await sleep(80); assert.equal(w.__buy, 1); assert.ok(w.__ev.some((e) => e[1] === "pass_cta_click"));
+  el.querySelector(".rp1-go").click(); await sleep(80); assert.equal(w.__buy, 1, "a second press while the first is being handled does nothing");
+  el.querySelector('[data-rp1="signin"]').click(); await sleep(80); assert.equal(w.__sign, 1); w.close(); }
+{ // pressed before the long page exists: remembered, and it goes through when the long page arrives
+  const w = page(false), doc = w.document; w.eval(JS); const go = doc.querySelector("#rp1 .rp1-go");
+  go.click(); await sleep(150); assert.equal(w.__buy, 0); assert.equal(go.getAttribute("aria-busy"), "true"); assert.ok(!doc.getElementById("rp1").hidden);
+  w.__old(); await sleep(150); assert.equal(w.__buy, 1); w.close(); }
+{ // the long page gives up and shows Squarespace's paywall (it takes its class off <html>): this page steps aside
+  const w = page(true), doc = w.document; w.eval(JS); await sleep(120);
+  doc.documentElement.classList.remove("rtt-sell-on"); await sleep(150);
+  assert.ok(doc.getElementById("rp1").hidden); assert.ok(!doc.documentElement.classList.contains("rp1-on")); w.close(); }
 console.log("passone ok");

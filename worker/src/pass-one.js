@@ -68,7 +68,11 @@ export const PASS_ONE_HTML = `<section id="rp1" aria-labelledby="rp1-h"><div cla
 
 export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
   // the long page steps back as soon as <html> has rp1-on (set in <head>, before anything is drawn)
-  + `html.rp1-on #rtt-sell,html.rp1-on #rtt-sell-bar{display:none!important}html:not(.rtt-sell-on) #rp1{display:none!important}`
+  + `html.rp1-on #rtt-sell,html.rp1-on #rtt-sell-bar{display:none!important}#rp1[hidden]{display:none!important}`
+  // Dec 16 2026, late (Matt: "make it faster to get to that page"): the page is in the HTML now, so it shows as soon as
+  // the browser reaches it, not after every script has run. These three rules are the long page's own (it only sets
+  // them once it has run): Squarespace's paywall off screen, and the page column full width.
+  + `html.rp1-on #sqs-paywall-page-root{position:absolute!important;left:-9999px!important;top:0;width:1px;height:1px;overflow:hidden}html.rp1-on .system-page{padding:0!important;max-width:none!important;width:100%!important}html.rp1-on #page{padding-top:0!important}`
   + `#rp1{--ink:#2b2622;--mut:#4f4740;--red:#b3202a;--red2:#8c1c24;--green:#1f5d3a;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--rp1-top,96px) + 18px) 0 26px;background:#fbf5ea;color:var(--ink);font:600 16px/1.45 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-top:9px solid transparent;border-image:repeating-linear-gradient(135deg,#b3202a 0 12px,#fff 12px 24px) 9}`
   + `#rp1 *{box-sizing:border-box}#rp1 p,#rp1 h1,#rp1 h2,#rp1 ul{margin:0;padding:0}`
   + `.rp1-w{width:min(1120px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,4vw,56px);align-items:center}`
@@ -123,29 +127,46 @@ export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
   + `</style>`;
 
 // in <head>, before anything is drawn: the long page never shows
-export const PASS_ONE_HEAD = `<script id="rtt-pass-one0" data-cfasync="false">document.documentElement.classList.add("rp1-on")</script>`;
+// in <head>, before anything is drawn: the long page never shows; the fonts and the wreath start downloading at once
+export const PASS_FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400;1,500&family=Nunito:wght@400;700;800&display=swap";   // the same sheet the long page asks for later
+export const PASS_ONE_HEAD = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${PASS_FONTS}"><link rel="preload" as="image" href="${PASS_LOGO}" fetchpriority="high">`
+  + `<script id="rtt-pass-one0" data-cfasync="false">document.documentElement.classList.add("rp1-on")</script>`;
 
-export const PASS_ONE_JS = `<script id="rtt-pass-one" data-cfasync="false">(function(W,D){var H=D.documentElement,n=0;
+/* The wiring, right after the page's own markup. The page is already on screen; this makes its buttons work.
+   The buttons press the long page's buttons (see the top of this file). That page is built later, when the whole
+   document has been read, so a press before then is remembered and goes through the moment it exists.
+   If the long page never arrives (12 seconds), or it gives up and shows Squarespace's plain paywall (it takes
+   rtt-sell-on off <html>), this page steps aside so the paywall can be used. */
+export const PASS_ONE_JS = `<script id="rtt-pass-one" data-cfasync="false">(function(W,D){var H=D.documentElement,el=D.getElementById("rp1");if(!el)return;
 function ev(name,p){try{if(W.gtag)W.gtag("event",name,p||{})}catch(e){}}
-function fail(){H.classList.remove("rp1-on")}
-function top(el){var h=D.getElementById("header")||D.querySelector("header");if(!h||W.pageYOffset>4)return;var o=Math.round(h.getBoundingClientRect().bottom-el.getBoundingClientRect().top);el.style.setProperty("--rp1-top",Math.max(0,Math.min(o,260))+"px")}
-function build(old){if(D.getElementById("rp1"))return;var box=D.createElement("div");box.innerHTML=${JSON.stringify(PASS_ONE_HTML)};var el=box.firstChild;old.parentNode.insertBefore(el,old);
-top(el);W.addEventListener("resize",function(){top(el)});setTimeout(function(){top(el)},800);setTimeout(function(){top(el)},2500);
-try{D.title=${JSON.stringify(PASS_NAME + " | Rally Takes the Train")}}catch(e){}
+var dead=0;function fail(){if(dead)return;dead=1;H.classList.remove("rp1-on");el.hidden=true}
+function top(){var h=D.getElementById("header")||D.querySelector("header");if(!h||W.pageYOffset>4)return;var o=Math.round(h.getBoundingClientRect().bottom-el.getBoundingClientRect().top);el.style.setProperty("--rp1-top",Math.max(0,Math.min(o,260))+"px")}
+top();W.addEventListener("resize",top);D.addEventListener("DOMContentLoaded",top);setTimeout(top,800);setTimeout(top,2500);
+function old(sel){var o=D.getElementById("rtt-sell");return o?o.querySelector(sel):null}
+function press(sel,btn){var t0=Date.now();btn.setAttribute("aria-busy","true");(function go(){if(dead)return;var o=old(sel);if(o){o.click();setTimeout(function(){btn.removeAttribute("aria-busy")},4000);return}if(Date.now()-t0>12000){btn.removeAttribute("aria-busy");fail();return}setTimeout(go,50)})()}
 el.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rp1],.rp1-code");if(!t)return;
 if(t.classList.contains("rp1-code")){var c=t.getAttribute("data-code"),live=el.querySelector(".rp1-live");try{navigator.clipboard.writeText(c).then(function(){live.textContent="Copied"},function(){})}catch(x){}ev("pass_code_copy",{page_variant:"one_screen"});return}
-var how=t.getAttribute("data-rp1"),o=how==="signin"?old.querySelector("[data-signin]"):old.querySelector("button.cta");
-if(how==="buy"){${PROMO.code ? `try{navigator.clipboard.writeText(${JSON.stringify(PROMO.code)})}catch(x){}` : ""}t.setAttribute("aria-busy","true");setTimeout(function(){t.removeAttribute("aria-busy")},4000);ev("pass_cta_click",{page_variant:"one_screen"})}
-if(o)o.click();else fail()});
-ev("pass_page_view",{page_variant:"one_screen"});
-if(/[?&]buy=/.test(location.search)){/* the old page opens the sign-up window by itself for these links */}}
-(function wait(){var old=D.getElementById("rtt-sell");if(old&&old.querySelector("button.cta")){try{build(old)}catch(e){fail()}return}if(++n>200){fail();return}setTimeout(wait,50)})();
+if(t.getAttribute("aria-busy")==="true")return;
+var how=t.getAttribute("data-rp1");
+if(how==="buy"){${PROMO.code ? `try{navigator.clipboard.writeText(${JSON.stringify(PROMO.code)})}catch(x){}` : ""}ev("pass_cta_click",{page_variant:"one_screen"})}
+press(how==="signin"?"[data-signin]":"button.cta",t)});
+var title=${JSON.stringify(PASS_NAME + " | Rally Takes the Train")},named=0,seen=0,n=0;
+var iv=setInterval(function(){if(dead){clearInterval(iv);return}var o=D.getElementById("rtt-sell");
+if(o&&!named){named=1;try{D.title=title}catch(e){}top()}
+if(H.classList.contains("rtt-sell-on"))seen=1;else if(seen){clearInterval(iv);fail();return}
+if(!o&&++n>240&&D.readyState==="complete"){clearInterval(iv);fail();return}
+if(named&&D.title!==title){try{D.title=title}catch(e){}}
+if(named&&seen&&n++>400)clearInterval(iv)},50);
+function view(){ev("pass_page_view",{page_variant:"one_screen"})}if(D.readyState==="complete")view();else W.addEventListener("load",view);
 })(window,document);</script>`;
+export const PASS_ONE_AT = '<div id="sqs-paywall-page-root"';
 
 export function passOne(html) {
   let out = String(html);
   if (!PASS_ONE_ON || !out.includes('id="sqs-paywall-page-root"') || !out.includes("rtt-sell-bar") || out.includes('id="rtt-pass-one"')) return out;
   const h = out.indexOf("</head>");
   if (h < 0) return out;
-  return out.slice(0, h) + PASS_ONE_CSS + PASS_ONE_HEAD + PASS_ONE_JS + out.slice(h);
+  const at = out.indexOf(PASS_ONE_AT, h);   // the page itself goes where Squarespace's paywall is, so it is drawn as the HTML arrives
+  if (at < 0) return out;
+  return out.slice(0, h) + PASS_ONE_CSS + PASS_ONE_HEAD + out.slice(h, at) + PASS_ONE_HTML + PASS_ONE_JS + out.slice(at);
 }
