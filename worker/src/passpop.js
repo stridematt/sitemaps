@@ -65,14 +65,18 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;box-sizing:border-box;padding:12px 18px;border-radius:999px;background:#b3202a;color:#fff!important;font:800 17.5px/1.2 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 14px 26px -14px rgba(140,20,30,.95),inset 0 -3px 0 rgba(0,0,0,.14);transition:transform .15s,background .15s;touch-action:manipulation}`
   + `.rpp-go:hover{background:#c5262f;transform:translateY(-1px)}.rpp-go:active{transform:translateY(1px)}`
   + `.rpp-go:focus-visible,.rpp-x:focus-visible,.rpp-no:focus-visible,.rpp-free:focus-visible{outline:3px solid #2b2622;outline-offset:2px}`
-  + `.rpp-free{display:flex;align-items:center;justify-content:center;min-height:44px;margin:8px 0 0;padding:0;border:0;background:none;box-shadow:none;border-radius:8px;color:#1f5d3a!important;font:800 15.5px/1.25 Nunito,system-ui,sans-serif;text-align:center;text-decoration:underline!important;text-underline-offset:3px;touch-action:manipulation}`
+  + `.rpp-free{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;margin:10px 0 0;padding:8px 14px;border:2px solid #1f5d3a;background:#fff;box-shadow:none;border-radius:999px;color:#1f5d3a!important;font:800 15.5px/1.25 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none!important;touch-action:manipulation;transition:background .15s}.rpp-free:hover{background:#eef5ef}`
   + `.rpp-no{display:block;width:100%;min-height:44px;border:0;background:transparent;color:#4f4740;font:700 14.5px/1 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}`
   // phones: a bottom sheet
-  + `@media (max-width:640px){.rpp{align-items:flex-end;padding:0}.rpp-c{width:100%;max-height:90dvh;border-radius:24px 24px 0 0;padding:26px 18px calc(4px + env(safe-area-inset-bottom));transform:translateY(60px)}`
-  + `.rpp-grab{display:block;position:absolute;z-index:1;top:14px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:999px;background:rgba(43,38,34,.25)}.rpp-x{top:6px}}`
-  + `@media (max-width:359px){.rpp-c{padding-left:14px;padding-right:14px}.rpp-top{gap:10px}.rpp-top img{flex-basis:52px;width:52px;height:52px}.rpp-n{font-size:15.5px}.rpp-go{font-size:16.5px}.rpp-free{font-size:14.5px}}`
-  // short screens (a phone on its side, 200% zoom): the picture goes
-  + `@media (max-height:480px){.rpp-top img{display:none}.rpp-n{margin-bottom:10px!important}.rpp-n b{display:inline;margin:0}.rpp-free{margin-top:2px}}`
+  + `@media (max-width:640px){.rpp{align-items:flex-end;padding:0}.rpp-c{width:100%;max-height:90dvh;border-radius:24px 24px 0 0;padding:28px 16px calc(6px + env(safe-area-inset-bottom));transform:translateY(60px)}`
+  + `.rpp-grab{display:block;position:absolute;z-index:1;top:14px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:999px;background:rgba(43,38,34,.25)}.rpp-x{top:8px;right:4px;width:48px;height:48px}`
+  // the headline stays on one line beside the picture, the words read left to right like a message, the buttons fill the width at thumb height
+  + `.rpp-top{gap:12px;margin:0 40px 10px 0}.rpp-top img{flex-basis:52px;width:52px;height:52px}.rpp-c h2{font-size:clamp(22px,6.9vw,29px);white-space:nowrap}`
+  + `.rpp-n{text-align:left;font-size:16px;line-height:1.45;margin-bottom:14px!important}.rpp-n b{margin-top:6px}`
+  + `.rpp-go{min-height:56px;font-size:18px}.rpp-free{min-height:52px;font-size:16px}.rpp-no{min-height:48px;font-size:15px}}`
+  + `@media (max-width:359px){.rpp-c{padding-left:14px;padding-right:14px}.rpp-top{gap:9px;margin-right:36px}.rpp-top img{flex-basis:40px;width:40px;height:40px;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f5d3a}.rpp-n{font-size:15.5px}.rpp-go{font-size:17px}.rpp-free{font-size:15px}}`
+  // short screens (a phone on its side, 200% zoom): the picture goes, the two buttons sit side by side
+  + `@media (max-height:480px){.rpp-top img{display:none}.rpp-top{margin-bottom:6px}.rpp-n{margin-bottom:10px!important;text-align:left}.rpp-n b{display:inline;margin:0}.rpp-go,.rpp-free{min-height:48px}.rpp-free{margin-top:8px}.rpp-no{min-height:44px}}`
   + `@media (prefers-reduced-motion:reduce){.rpp,.rpp-c,.rpp-go{transition:none!important}.rpp-c{transform:none!important}}`
   + `@media (forced-colors:active){.rpp-c:before{display:none}.rpp-c{border:2px solid CanvasText}.rpp-go{border:2px solid ButtonText}}`
   + `html.rtt-adfree .rpp,html.rtt-kids-mode .rpp{display:none!important}`
