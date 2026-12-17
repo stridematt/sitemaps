@@ -23,7 +23,7 @@ export const PASS_LOGO = "https://res.cloudinary.com/hxoymedx/image/upload/c_fil
 // every benefit, in the order they matter; [what it is, a few words more]
 export const PASS_BENEFITS = [
   ["No ads, on every page", "Guides, events, trains, museums, the blog"],
-  ["Unlimited search", "Every city, event and train ride"],
+  ["Unlimited search", "Without a pass, 2 free searches"],
   ["Christmas Live without ads", "Christmas around the world, city by city"],
   ["Christmas Eve Express without ads", "Rally\u2019s tracker and the advent calendar"],
   ["Your Christmas planner without ads", "And the Christmas Eve service finder"],

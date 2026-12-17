@@ -235,6 +235,6 @@ is unlimited search".
 - **Not renamed here:** the plan in Squarespace is still "Lifetime Christmas Event Pass" (that is what checkout and
   the receipt say), the sign-up window still says "keeps your ads off", the header link still says Remove Ads, and
   the member page is still titled "You're Ad-Free!".
-- **Unlimited search:** on Dec 16 site search has no limit for anyone (`worker/src/sitesearch.js`), so this line
-  describes something every visitor has. It becomes a real difference only when search is capped for visitors
-  without a pass.
+- **Unlimited search:** real since the search paywall merged the same night (#1372, `worker/src/sitesearch.js`): two
+  free searches, then the pass. That wall calls it the "Christmas Lifetime Pass"; this page says "Christmas Event
+  Lifetime Pass" (Matt's words for this page). One name everywhere is still to do.
