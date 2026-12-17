@@ -28,7 +28,9 @@ await t("other pages: the wrapper is untouched, the style and the script go in o
 });
 await t("Our Story gets slots before headings (Jacob, Dec 14); the organizer page is no longer on that list (Dec 15)", () => {
   const list = new RegExp(MV_JS.match(/var LIST=\/(.+?)\/;/)[1].replace(/\\\\/g, "\\"));
-  for (const p of ["/our-story", "/whistle-stop"]) assert.ok(list.test(p), p);
+  for (const p of ["/our-story", "/whistle-stop", "/christmas-grief"]) assert.ok(list.test(p), p);   // Dec 17: the Christmas grief hub
+  assert.ok(!list.test("/christmas-grief-2"));
+  assert.ok(MV_JS.includes('if(a.closest("[data-mv-skip]"))continue;'), "no slot before a heading inside data-mv-skip");
   for (const p of ["/christmas-events/organizer", "/christmas-events", "/our-story-2"]) assert.ok(!list.test(p), p);   // Dec 15: organizer slots come from mvOrganizer
   assert.ok(!MV_JS.includes('"/our-story")return'));
 });
