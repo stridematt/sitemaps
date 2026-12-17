@@ -378,3 +378,22 @@ Taken from the dashboard list of searches with results that nobody opened, last 
 
 "ad free", "adfree", "ad-free", "ads", "no ads", "remove ads" and similar show one highlighted card, "Go ad free", linking to
 `/ad-free`, and nothing else. Enter opens it. "free" in these searches does not turn on the Free events filter. Cache key `v6`.
+
+## Search paywall (Dec 16 2026)
+
+Two free searches, then the Christmas Lifetime Pass for unlimited search.
+
+- A search counts when its results (a guide, event, train or service) stay on screen 1.4 seconds, the same rule as the
+  search log's "view", or when one of its results is opened. Repeating the same words is free.
+- Each results list starts with a gold line: "2 free searches remaining." (then "1 free search remaining.", then "That
+  was your last free search.") linking to `/ad-free?buy=search_paywall`.
+- The third new search shows the wall instead of results: "You have used your 2 free searches", a button to the pass,
+  the promo price line from `PROMO`, and "Already have the pass? Sign in" (`/account`). Enter to the full search page is
+  walled too.
+- Never walled: page searches ("contact", "ad free", "about"), blocked searches, and pass holders (`html.rtt-adfree`, or
+  `{"member":true}` from `/rtt/pass`, asked once a page when one free search is left). If `/rtt/pass` cannot tell, the
+  search goes through.
+- The count is in localStorage (`rtt_ss_used`), so a private window or another device starts again. A soft wall.
+- GA4: `site_search_free_used` (left), `search_paywall_view` (search_term), `search_paywall_click` (where: counter, wall,
+  signin).
+- Off switch: `SS_PAYWALL_ON`. Number of free searches: `SS_FREE`.
