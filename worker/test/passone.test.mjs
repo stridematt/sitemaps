@@ -1,7 +1,7 @@
 // The pass page on one screen (src/pass-one.js, Dec 16 2026). Run: node test/passone.test.mjs
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { passOne, PASS_ONE_HTML, PASS_ONE_CSS, PASS_ONE_JS, PASS_BENEFITS, PASS_NAME, PASS_LOGO } from "../src/pass-one.js";
+import { passOne, PASS_FAQ, PASS_ONE_HTML, PASS_ONE_CSS, PASS_ONE_JS, PASS_BENEFITS, PASS_NAME, PASS_LOGO } from "../src/pass-one.js";
 import { passPrice, PROMO } from "../src/pass-price.js";
 
 const paywall = '<html><head><title>x</title></head><body><div class="system-page"><div id="sqs-paywall-page-root"></div></div><script>var bar="rtt-sell-bar",old="for $1"</script></body></html>';
@@ -18,7 +18,11 @@ assert.match(PASS_LOGO, /Rally_Takes_The_Train_Christmas\.png$/); assert.equal(d
 assert.equal(PASS_BENEFITS.length, 9); assert.deepEqual([...d.querySelectorAll(".rp1-b li b")].map((b) => b.textContent), PASS_BENEFITS.map((b) => b[0]));
 assert.ok(PASS_BENEFITS.some((b) => b[0] === "Unlimited search")); assert.ok(PASS_BENEFITS.some((b) => /^No ads/.test(b[0]))); assert.ok(PASS_BENEFITS.some((b) => /signed copy of the book for \$10/.test(b[0])));
 assert.ok(!/ad-free|ad free/i.test(d.body.textContent), "not called ad-free any more");
-assert.ok(!/[–—!]|magical/i.test(d.body.textContent)); assert.ok(d.body.textContent.split(/\s+/).length < 170, "one screen of words");
+assert.ok(!/[–—!]|magical/i.test(d.body.textContent)); assert.ok(d.body.textContent.split(/\s+/).length < 240, "one screen of words");
+// "make it even better": three tiles lead, three steps under the button, three questions closed until tapped
+assert.equal(d.querySelectorAll(".rp1-b li.rp1-big").length, 3); assert.deepEqual([...d.querySelectorAll(".rp1-big b")].map((b) => b.textContent), ["No ads, on every page", "Unlimited search", "Yours for life, for the whole family"]);
+assert.equal(d.querySelectorAll(".rp1-st li").length, 3); assert.equal(d.querySelectorAll(".rp1-q details").length, 3); assert.equal(d.querySelectorAll(".rp1-q details[open]").length, 0);
+assert.equal(d.querySelector(".rp1-s").textContent, "No ads. Unlimited search. Every Christmas, for life."); assert.equal(d.querySelector(".rp1-off").textContent, PROMO.off);
 assert.equal(d.querySelectorAll(".rp1-f").length, 1, "the story is one line"); assert.equal(d.querySelector(".rp1-f a").getAttribute("href"), "/our-story");
 // the price follows the promo
 assert.equal(d.querySelector(".rp1-p > b").textContent, "Now " + PROMO.now); assert.equal(d.querySelector(".rp1-p s").textContent, "Regular price " + PROMO.was);
