@@ -924,6 +924,7 @@ function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)ret
  }).catch(function(){bt.disabled=false;bt.textContent='Send request';er.textContent='That didn\u2019t send. Please check your connection and try again.';er.hidden=false})}
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
 function used(){var u=store('rtt_ss_used');return u&&u.length?u:[]}
+d.addEventListener('click',function(e){var pw=e.target&&e.target.closest&&e.target.closest('[data-ss-pw]');if(pw)track('search_paywall_click',{where:pw.getAttribute('data-ss-pw'),used:used().length})},true);
 function member(){return d.documentElement.classList.contains('rtt-adfree')||MEM===true}
 function memAsk(){if(memP||member()||!PW)return;memP=fetch('/rtt/pass',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json()}).then(function(o){MEM=o&&o.member===true?true:o&&o.member===false?false:null;if(MEM!==false)memP=null;if(MEM===true&&root&&!root.hidden&&LJ&&list.querySelector('.s-pw'))render(LQ,LJ,LN)}).catch(function(){MEM=null;memP=null})}
 function pageOnly(j){return !!(j&&j.pg&&j.pg.length&&!(j.g||[]).length&&!(j.ev||[]).length&&!(j.tr||[]).length&&!(j.ch||[]).length)}
@@ -1020,7 +1021,7 @@ export const SS_LOADER = `<style id="rtt-ss-css0">
 </style><script id="rtt-ss0">(function(){var d=document,w=window;if(w.__rttSS)return;w.__rttSS=1;
 var ICON='${ICON}';var st=0,cbs=[];
 function seen(){d.documentElement.classList.add('rtt-ss-seen');try{localStorage.setItem('rtt_ss_seen','1')}catch(e){}}try{if(localStorage.getItem('rtt_ss_seen'))d.documentElement.classList.add('rtt-ss-seen')}catch(e){}
-d.addEventListener('click',function(e){var pw=e.target.closest&&e.target.closest('[data-ss-pw]');if(pw)track('search_paywall_click',{where:pw.getAttribute('data-ss-pw'),used:used().length});if(e.target.closest&&e.target.closest('.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q,[data-rtt-ss-open]')){seen();setTimeout(tyStop,0)}},true);
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.rtt-ss-btn,.hp-pill,.tf-pill,.rtt-find__q,[data-rtt-ss-open]')){seen();setTimeout(tyStop,0)}},true);
 var TY=['Ready for some Christmas magic?','Try \\u201cSanta near me\\u201d','Try your city or ZIP code','Ready for some Christmas magic?','Try \\u201cSanta train\\u201d','Try \\u201cChristmas lights\\u201d'],tyT=null,tyO='',tyX=null,tyH=0;
 function tyStop(){if(!tyT)return;clearTimeout(tyH);tyT.innerHTML=tyO;tyT.classList.remove('rtt-ty');tyT.style.minWidth=tyT.style.maxWidth='';tyT=null}
 function tyGo(){if(tyT||(w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches))return;

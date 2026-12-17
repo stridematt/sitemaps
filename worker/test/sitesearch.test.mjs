@@ -556,7 +556,7 @@ console.log("sitesearch ok");
   assert.equal(m.SS_FREE, 2, "two free searches");
   assert.equal(m.SS_PASS_HREF, "/ad-free?buy=search_paywall", "the wall sells the pass");
   assert.ok(/free searches/.test(m.SS_JS) && / remaining\./.test(m.SS_JS) && /Get the Christmas Lifetime Pass for unlimited search/.test(m.SS_JS), "the counter line");
-  assert.ok(/You have used your/.test(m.SS_JS) && /search_paywall_view/.test(m.SS_JS) && /search_paywall_click/.test(m.SS_LOADER), "the wall and its GA4 events");
+  assert.ok(/You have used your/.test(m.SS_JS) && /search_paywall_view/.test(m.SS_JS) && /search_paywall_click/.test(m.SS_JS) && !/search_paywall_click/.test(m.SS_LOADER), "the wall and its GA4 events");
   assert.ok(/rtt-adfree/.test(m.SS_JS) && /\/rtt\/pass/.test(m.SS_JS), "pass holders search without a limit");
   assert.ok(!/[\u2014\u2013]|!<|magic(al)? search/i.test(m.SS_JS.match(/You have used[^']*'|Get the Christmas Lifetime Pass[^']*'/g).join(" ")), "voice");
   new Function(m.SS_JS); }
