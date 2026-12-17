@@ -418,3 +418,17 @@ Matt: "Give an email address to unlock 3 more searches. do this and send through
   unlock 3 more, free."), the email label is read out but not shown, input and buttons full width at 46 to 48px, the
   keyboard shows Go, and the form scrolls into view when the keyboard opens. The whole wall, sign in included, fits on
   an iPhone SE (568px tall); the pass button stays on one line down to 320px. Computers keep the longer layout.
+
+## Get 3 more, before the wall (Dec 16 2026)
+
+Matt: "after their second search show a button that opens a section to enter email to get 3 more searches. i dont think
+people are going to search again if they are out of credits".
+
+- When the second search counts (1.4 s on screen), the gold line at the top of its results becomes "That was your last
+  free search. Add your email to get 3 more, free.", a red "Get 3 more free searches" button, and a pass link.
+- The button opens the same email form as the wall, in place, cursor in the box. Unlocking says "Unlocked. You have 3
+  more free searches." and leaves the results as they are. Same hook, tags and checks as the wall's unlock.
+- Only for people who have not given an email yet; the wall keeps its own form for anyone who skips the button.
+- GA4: `search_unlock_offer` (the line was shown), `search_unlock_open` (button tapped), `search_unlock_email` now has
+  `where` = `results` or `wall`.
+- Also carries the phone layout of the wall, which missed the #1384 merge.

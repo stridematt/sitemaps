@@ -578,3 +578,9 @@ console.log("sitesearch ok");
 { const m = await import("../src/sitesearch.js");
   assert.equal(m.SS_BONUS, 3, "an email unlocks 3 more searches");
   assert.ok(/search_unlock/.test(m.SS_JS) && /search_unlock_email/.test(m.SS_JS) && /rtt_ss_bonus/.test(m.SS_JS), "the wall's email unlock"); }
+
+// Dec 16 2026 (Matt: "after their second search show a button that opens a section to enter email to get 3 more searches")
+{ const m = await import("../src/sitesearch.js");
+  assert.ok(/data-ss-get3/.test(m.SS_JS) && /Get '\+BONUS\+' more free searches/.test(m.SS_JS), "the out-of-searches line has the button");
+  assert.ok(/search_unlock_offer/.test(m.SS_JS) && /search_unlock_open/.test(m.SS_JS), "and its GA4 events");
+  assert.equal((m.SS_JS.match(/<form class="s-uf"/g) || []).length, 1, "one email form, used in the line and on the wall"); }
