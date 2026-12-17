@@ -175,6 +175,20 @@ assert.ok(SS_LOADER.length < 10000, "loader stays small");   // Dec 14 2026: 100
   r = await searchRequest(post("/rtt/search-request", { ...okReq, src: "made-up" }), env, ctx, "https://hooks.example/x");
   await new Promise((z) => setTimeout(z, 5));
   assert.ok(/lead_source=search_request/.test(hooks[0].body), "an unknown source falls back to search request");
+  // Dec 16 2026: the search wall's email unlock, no "wants", tagged search-unlock, newsletter yes
+  hooks.length = 0;
+  r = await searchRequest(post("/rtt/search-request", { email: "parent@example.com", src: "search_unlock", q: "houston", place: "Houston, TX", page: "/christmas-events-for-kids", nl: 1, hp: "", t: 1200 }), env, ctx, "https://hooks.example/x");
+  assert.equal((await r.json()).ok, 1, "the unlock needs no wants");
+  await new Promise((z) => setTimeout(z, 5));
+  assert.ok(hooks.length === 1 && /lead_source=search-unlock/.test(hooks[0].body) && /tags=search-unlock/.test(hooks[0].body) && /list=search-unlock/.test(hooks[0].body) && /source=search\+unlock/.test(hooks[0].body), "the unlock arrives tagged search-unlock");
+  assert.ok(/newsletter=yes/.test(hooks[0].body) && /consent=search_unlock_form/.test(hooks[0].body) && /search_query=houston/.test(hooks[0].body) && /search_wants=Unlocked\+3\+more\+searches/.test(hooks[0].body), "with consent, the search and what it unlocked");
+  hooks.length = 0;
+  r = await searchRequest(post("/rtt/search-request", { ...okReq, wants: "", src: "search_unlock", t: 300 }), env, ctx, "https://hooks.example/x");
+  await new Promise((z) => setTimeout(z, 5));
+  assert.equal(hooks.length, 0, "an unlock sent faster than a person can type is thanked and dropped");
+  hooks.length = 0;
+  r = await searchRequest(post("/rtt/search-request", { ...okReq, wants: "" }), env, ctx, "https://hooks.example/x");
+  assert.equal(r.status, 400, "a plain request still needs wants");
   r = await searchRequest(post("/rtt/search-request", { ...okReq, email: "nope" }), env, ctx, "");
   assert.equal(r.status, 400);
   ran.length = 0; hooks.length = 0;
@@ -560,3 +574,7 @@ console.log("sitesearch ok");
   assert.ok(/rtt-adfree/.test(m.SS_JS) && /\/rtt\/pass/.test(m.SS_JS), "pass holders search without a limit");
   assert.ok(!/[\u2014\u2013]|!<|magic(al)? search/i.test(m.SS_JS.match(/You have used[^']*'|Get the Christmas Lifetime Pass[^']*'/g).join(" ")), "voice");
   new Function(m.SS_JS); }
+
+{ const m = await import("../src/sitesearch.js");
+  assert.equal(m.SS_BONUS, 3, "an email unlocks 3 more searches");
+  assert.ok(/search_unlock/.test(m.SS_JS) && /search_unlock_email/.test(m.SS_JS) && /rtt_ss_bonus/.test(m.SS_JS), "the wall's email unlock"); }

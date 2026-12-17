@@ -36,6 +36,7 @@ import { PASS_LOGO } from "./pass-one.js";
    starts again at 2. Off switch: SS_PAYWALL_ON. GA4: search_paywall_view, search_paywall_click, site_search_free_used. */
 export const SS_PAYWALL_ON = true;
 export const SS_FREE = 2;
+export const SS_BONUS = 3;   // more searches for an email, once (Dec 16 2026)
 export const SS_PASS_HREF = "/ad-free?buy=search_paywall";
 const PW_PRICE = PROMO.code ? `One time payment, ${PROMO.now} with code ${PROMO.code}` : "One time payment, yours for life";
 
@@ -530,7 +531,10 @@ export async function searchLog(request, env, ctx) {
   return reply(204);
 }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join(""); }
-const SRC_TAGS = { experiences: { tag: "experiences", source: "experiences hub" } };
+const SRC_TAGS = { experiences: { tag: "experiences", source: "experiences hub" },
+  // Dec 16 2026 (Matt: "Give an email address to unlock 3 more searches ... send through zapier webhook"): the search
+  // wall's email unlock. Tagged search-unlock (source, lead_source, list, tags), newsletter yes: the form says so.
+  search_unlock: { tag: "search-unlock", source: "search unlock", unlock: 1 } };
 export async function searchRequest(request, env, ctx, hook = LEAD_HOOK) {
   if (request.method !== "POST") return reply(405, { ok: 0 });
   if (!ourPage(request)) return reply(403, { ok: 0 });
@@ -539,11 +543,12 @@ export async function searchRequest(request, env, ctx, hook = LEAD_HOOK) {
   if (j.hp) return reply(200, { ok: 1 });                       // the hidden field a person never fills: say thanks, keep nothing
   const email = String(j.email || "").trim().slice(0, 160), wants = String(j.wants || "").trim().slice(0, 600);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { ok: 0, error: "email" });
-  if (wants.length < 3) return reply(400, { ok: 0, error: "wants" });
-  if (!(+j.t >= 1500)) return reply(200, { ok: 1 });            // filled in faster than a person can: thanks, nothing kept
+  const unlock = !!(SRC_TAGS[String(j.src || "")] || {}).unlock;
+  if (!unlock && wants.length < 3) return reply(400, { ok: 0, error: "wants" });
+  if (!(+j.t >= (unlock ? 800 : 1500))) return reply(200, { ok: 1 });            // filled in faster than a person can: thanks, nothing kept
   const cf = request.cf || {}, db = env && env.OFFERS_DB;
   const ipHash = await sha((request.headers.get("cf-connecting-ip") || "") + "|rtt-ss");
-  const row = { email, wants, q: cleanQ(j.q), place: String(j.place || "").slice(0, 80), page: String(j.page || "").slice(0, 200), country: String(cf.country || ""), region: String(cf.region || ""), city: String(cf.city || ""), newsletter: j.nl ? 1 : 0 };
+  const row = { email, wants: unlock ? `Unlocked ${SS_BONUS} more searches` : wants, q: cleanQ(j.q), place: String(j.place || "").slice(0, 80), page: String(j.page || "").slice(0, 200), country: String(cf.country || ""), region: String(cf.region || ""), city: String(cf.city || ""), newsletter: j.nl || unlock ? 1 : 0 };
   if (db) {
     try {
       const c = await db.prepare(`SELECT COUNT(*) AS n FROM search_requests WHERE ip_hash = ?1 AND at >= datetime('now','-1 day')`).bind(ipHash).first();
@@ -556,9 +561,9 @@ export async function searchRequest(request, env, ctx, hook = LEAD_HOOK) {
   // Dec 10 2026: the /experiences "tell me first" box sends src "experiences": the lead arrives tagged experiences
   // (source, lead_source, list and tags), not as a search request. Only known sources pass.
   const src = SRC_TAGS[String(j.src || "")] || null;
-  const b = new URLSearchParams({ email, source: src ? src.source : "search request", lead_source: src ? src.tag : "search_request", list: src ? src.tag : "search-requests", tags: src ? src.tag : "search-request", search_wants: wants, search_query: row.q,
+  const b = new URLSearchParams({ email, source: src ? src.source : "search request", lead_source: src ? src.tag : "search_request", list: src ? src.tag : "search-requests", tags: src ? src.tag : "search-request", search_wants: row.wants, search_query: row.q,
     search_place: row.place, page: row.page, page_url: "https://www.rallytakesthetrain.com" + (row.page.startsWith("/") ? row.page : "/"), city: row.city, region: row.region, country: row.country,
-    newsletter: row.newsletter ? "yes" : "no", consent: row.newsletter ? "checkbox" : "reply_only", submitted_at: new Date().toISOString() });
+    newsletter: row.newsletter ? "yes" : "no", consent: unlock ? "search_unlock_form" : row.newsletter ? "checkbox" : "reply_only", submitted_at: new Date().toISOString() });
   const send = hook ? fetch(hook, { method: "POST", body: b }).catch((e) => console.log("search request hook", e && e.message)) : null;
   if (send && ctx) ctx.waitUntil(send);
   return reply(200, { ok: 1 });
@@ -595,7 +600,7 @@ function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= 
 export const SS_JS = String.raw`${BK_TRACK}
 (function(){'use strict';
 var d=document,w=window,HUB='/christmas-events-for-kids',API='${SS_PATH}',LOG='/rtt/search-log',REQ='/rtt/search-request';
-var PWL='${PASS_LOGO}',PW=${SS_PAYWALL_ON?1:0},FREE=${SS_FREE},PASS='${SS_PASS_HREF}',PWP='${PW_PRICE}',MEM,memP;
+var BONUS=${SS_BONUS},PWL='${PASS_LOGO}',PW=${SS_PAYWALL_ON?1:0},FREE=${SS_FREE},PASS='${SS_PASS_HREF}',PWP='${PW_PRICE}',MEM,memP;
 var IC=${JSON.stringify(SVG)};
 function ic(n,c){return '<svg class="'+(c||'s-i')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
 var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4f6fa;--ss-acc:#1f3762;--ss-red:#b4232a;--ss-grn:#146c34}'+
@@ -611,9 +616,13 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-b:hover{background:var(--ss-soft);color:var(--ss-ink)}.s-b .s-i{width:20px;height:20px}.s-b[hidden]{display:none}'+
 '.s-bar,.s-prog,.s-fl,.s-ft{flex:none}'+
 '.s-left{margin:10px 18px 4px;padding:9px 12px;border-radius:12px;background:#fff8e6;border:1px solid #f1dfa6;color:var(--ss-ink);font-size:14px;line-height:1.45}.s-left b{font-weight:800}.s-left a{color:var(--ss-acc);font-weight:700;text-decoration:underline;text-underline-offset:2px}'+
-'.s-pw{margin:18px 16px 8px;padding:24px 20px 20px;border-radius:18px;border:1px solid #f1dfa6;background:linear-gradient(180deg,#fffaf0,#fff);text-align:center}.s-pwi{display:block;width:96px;height:96px;margin:0 auto;object-fit:contain;mix-blend-mode:multiply}@media (max-height:640px){.s-pwi{width:72px;height:72px}}'+
+'.s-pw{margin:18px 16px 8px;padding:24px 20px 20px;border-radius:18px;border:1px solid #f1dfa6;background:linear-gradient(180deg,#fffaf0,#fff);text-align:center}.s-pwi{display:block;width:96px;height:96px;margin:0 auto;object-fit:contain;mix-blend-mode:multiply}@media (max-height:640px),(max-width:520px){.s-pwi{width:64px;height:64px}.s-pw h3{margin-top:8px!important}}'+
 '.s-pw h3{margin:14px 0 6px!important;font-size:20px!important;line-height:1.25!important;font-weight:800;color:var(--ss-ink)}.s-pw p{margin:0 auto 16px!important;max-width:30em;color:var(--ss-sub);font-size:15px;line-height:1.5}'+
 '.s-pwb{display:flex;align-items:center;justify-content:center;min-height:50px;max-width:360px;margin:0 auto;padding:0 20px;border-radius:999px;background:var(--ss-red);color:#fff!important;font-weight:800;font-size:16px;text-decoration:none!important}.s-pwb:hover{filter:brightness(1.06)}.s-pwb:focus-visible,.s-pwl:focus-visible{outline:3px solid #f0b429;outline-offset:2px}'+
+'.s-uf{max-width:420px;margin:0 auto;text-align:left}.s-uf label{display:block;margin:0 0 6px;font-size:14px;font-weight:700;color:var(--ss-ink)}.s-ur{display:flex;gap:8px;flex-wrap:wrap}.s-ur input{flex:1 1 200px;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid #c9cfdb;border-radius:12px;font:inherit;font-size:16px;color:var(--ss-ink);background:#fff}.s-ur input:focus-visible{outline:3px solid #f0b429;outline-offset:1px;border-color:var(--ss-acc)}.s-ur input[aria-invalid=true]{border-color:var(--ss-red)}'+
+'.s-ub{flex:1 1 180px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--ss-red);color:#fff;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}.s-ub:disabled{opacity:.7;cursor:default}.s-ub:focus-visible{outline:3px solid #f0b429;outline-offset:2px}.s-uf .s-fine{margin:8px 0 0!important;font-size:12.5px;color:var(--ss-sub)}.s-uf .s-fine a{color:var(--ss-acc)}.s-uf .s-er{margin:6px 0 0!important;color:var(--ss-red);font-size:13.5px;font-weight:700}'+
+'.s-or{display:flex;align-items:center;gap:10px;max-width:420px;margin:14px auto!important;color:var(--ss-sub);font-size:13px}.s-or:before,.s-or:after{content:"";flex:1;height:1px;background:var(--ss-line)}'+
+'.s-pwb--2{background:#fff!important;color:var(--ss-acc)!important;border:2px solid var(--ss-acc);min-height:48px}.s-left--ok{background:#ecf7ef;border-color:#b9e2c4}'+
 '.s-pw small{display:block;margin-top:8px;color:var(--ss-sub);font-size:13px}.s-pwl{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--ss-acc)!important;font-size:14px;font-weight:700;text-decoration:underline!important;text-underline-offset:2px}'+
 '.s-tip{margin:12px 18px 2px;color:var(--ss-sub);font-size:14.5px;line-height:1.5}.s-tip b{color:var(--ss-ink);font-weight:700}'+
 '.s-nm{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:44px;margin:0 4px;padding:0 12px;border:1px solid var(--ss-line);border-radius:999px;background:#fff;color:var(--ss-acc);font:inherit;font-size:14px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background .12s,border-color .12s}'+
@@ -925,16 +934,34 @@ function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)ret
  }).catch(function(){bt.disabled=false;bt.textContent='Send request';er.textContent='That didn\u2019t send. Please check your connection and try again.';er.hidden=false})}
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
 function used(){var u=store('rtt_ss_used');return u&&u.length?u:[]}
+function allow(){return FREE+(store('rtt_ss_bonus')?BONUS:0)}
 d.addEventListener('click',function(e){var pw=e.target&&e.target.closest&&e.target.closest('[data-ss-pw]');if(pw)track('search_paywall_click',{where:pw.getAttribute('data-ss-pw'),used:used().length})},true);
 function member(){return d.documentElement.classList.contains('rtt-adfree')||MEM===true}
 function memAsk(){if(memP||member()||!PW)return;memP=fetch('/rtt/pass',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json()}).then(function(o){MEM=o&&o.member===true?true:o&&o.member===false?false:null;if(MEM!==false)memP=null;if(MEM===true&&root&&!root.hidden&&LJ&&list.querySelector('.s-pw'))render(LQ,LJ,LN)}).catch(function(){MEM=null;memP=null})}
 function pageOnly(j){return !!(j&&j.pg&&j.pg.length&&!(j.g||[]).length&&!(j.ev||[]).length&&!(j.tr||[]).length&&!(j.ch||[]).length)}
-function walled(k,j){if(!PW||member()||MEM===null||!k||pageOnly(j)||(j&&j.blocked))return false;var u=used();return u.length>=FREE&&u.indexOf(k)<0}
-function spend(k,j){if(!PW||member()||!k||pageOnly(j))return;var u=used();if(u.indexOf(k)>=0)return;u.push(k);store('rtt_ss_used',u.slice(-50));var left=Math.max(0,FREE-u.length);track('site_search_free_used',{left:left});if(left<=1)memAsk();var n=list.querySelector('.s-left');if(n)n.outerHTML=leftLine()}
-function leftLine(){if(!PW||member())return '';var left=Math.max(0,FREE-used().length);return '<p class="s-left" role="presentation"><b>'+(left===0?'That was your last free search.':(left===1?'1 free search':left+' free searches')+' remaining.')+'</b> <a href="'+PASS+'" data-ss-pw="counter">Get the Christmas Lifetime Pass for unlimited search</a></p>'}
-function paywall(q){busy(0);moreHide();fbar.hidden=true;if(ask)ask.innerHTML='';
- list.innerHTML='<div class="s-pw" role="group" aria-labelledby="rtt-ss-pwh"><img class="s-pwi" src="'+PWL+'" width="96" height="96" alt="" decoding="async"><h3 id="rtt-ss-pwh">You have used your '+FREE+' free searches</h3><p>Get the Christmas Lifetime Pass for unlimited search, and every ad gone for good.</p><a class="s-pwb" href="'+PASS+'" data-ss-pw="wall">Get the Christmas Lifetime Pass</a><small>'+esc(PWP)+'</small><a class="s-pwl" href="/account" data-ss-pw="signin">Already have the pass? Sign in</a></div>';
- index();say('You have used your '+FREE+' free searches. Get the Christmas Lifetime Pass for unlimited search.');track('search_paywall_view',{search_term:String(q||'').slice(0,80),free:FREE});memAsk()}
+function walled(k,j){if(!PW||member()||MEM===null||!k||pageOnly(j)||(j&&j.blocked))return false;var u=used();return u.length>=allow()&&u.indexOf(k)<0}
+function spend(k,j){if(!PW||member()||!k||pageOnly(j))return;var u=used();if(u.indexOf(k)>=0)return;u.push(k);store('rtt_ss_used',u.slice(-50));var left=Math.max(0,allow()-u.length);track('site_search_free_used',{left:left});if(left<=1)memAsk();var n=list.querySelector('.s-left');if(n)n.outerHTML=leftLine()}
+function leftLine(){if(!PW||member())return '';var left=Math.max(0,allow()-used().length);return '<p class="s-left" role="presentation"><b>'+(left===0?'That was your last free search.':(left===1?'1 free search':left+' free searches')+' remaining.')+'</b> <a href="'+PASS+'" data-ss-pw="counter">Get the Christmas Lifetime Pass for unlimited search</a></p>'}
+function paywall(q){busy(0);moreHide();fbar.hidden=true;if(ask)ask.innerHTML='';var n=allow(),can=!store('rtt_ss_bonus');
+ list.innerHTML='<div class="s-pw" role="group" aria-labelledby="rtt-ss-pwh"><img class="s-pwi" src="'+PWL+'" width="96" height="96" alt="" decoding="async"><h3 id="rtt-ss-pwh">You have used your '+n+' free searches</h3>'+
+ (can?'<p>Unlock '+BONUS+' more searches free with your email, or get the Christmas Lifetime Pass for unlimited search and every ad gone for good.</p>'+
+  '<form class="s-uf" novalidate aria-label="Unlock '+BONUS+' more searches"><label for="rtt-ss-ue">Your email</label><div class="s-ur"><input id="rtt-ss-ue" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="you@example.com" value="'+esc(store('rtt_ss_email')||'')+'" aria-describedby="rtt-ss-uer rtt-ss-ufn"><button type="submit" class="s-ub">Unlock '+BONUS+' more searches</button></div>'+
+  '<p class="s-er" id="rtt-ss-uer" role="alert" hidden></p><input type="text" name="hp" class="s-vh" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+  '<p class="s-fine" id="rtt-ss-ufn">We will email you Christmas picks for your area. Unsubscribe anytime. <a href="/privacy">Privacy</a></p></form><p class="s-or" aria-hidden="true"><span>or</span></p>'
+ :'<p>Get the Christmas Lifetime Pass for unlimited search, and every ad gone for good.</p>')+
+ '<a class="s-pwb'+(can?' s-pwb--2':'')+'" href="'+PASS+'" data-ss-pw="wall">Get the Christmas Lifetime Pass</a><small>'+esc(PWP)+'</small><a class="s-pwl" href="/account" data-ss-pw="signin">Already have the pass? Sign in</a></div>';
+ index();var f=list.querySelector('.s-uf');if(f){f.__t=Date.now();f.addEventListener('submit',unlock)}
+ say('You have used your '+n+' free searches. '+(can?'Unlock '+BONUS+' more free with your email, or get':'Get')+' the Christmas Lifetime Pass for unlimited search.');track('search_paywall_view',{search_term:String(q||'').slice(0,80),free:n,email_offer:can?1:0});memAsk()}
+function unlock(e){e.preventDefault();var f=e.currentTarget,em=f.querySelector('#rtt-ss-ue'),er=f.querySelector('#rtt-ss-uer'),bt=f.querySelector('.s-ub'),v=em.value.trim();
+ em.removeAttribute('aria-invalid');er.hidden=true;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){em.setAttribute('aria-invalid','true');er.textContent='Enter your email to unlock '+BONUS+' more searches.';er.hidden=false;em.focus();return}
+ bt.disabled=true;bt.textContent='Unlocking';
+ var body={src:'search_unlock',email:v,q:LQ||qlabel||'',place:LJ&&LJ.place?LJ.place.nm:(LJ&&LJ.where)||'',page:location.pathname,nl:1,hp:f.querySelector('[name=hp]').value,t:Date.now()-(f.__t||Date.now())};
+ fetch(REQ,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json'},credentials:'omit'}).then(function(r){return r.json().catch(function(){return{ok:r.ok?1:0}})}).then(function(o){
+  if(!o||!o.ok){bt.disabled=false;bt.textContent='Unlock '+BONUS+' more searches';er.textContent=o&&o.error==='email'?'That email does not look right. Check it and try again.':o&&o.error==='many'?'Too many tries today. Get the pass for unlimited search.':'That did not go through. Try again.';er.hidden=false;em.setAttribute('aria-invalid','true');em.focus();track('search_unlock_error',{error:o&&o.error||'fail'});return}
+  store('rtt_ss_bonus',1);store('rtt_ss_email',v);track('search_unlock_email',{search_term:String(LQ||qlabel||'').slice(0,80),bonus:BONUS});
+  if(LJ)render(LQ,LJ,LN);var n=list.querySelector('.s-left');if(n)n.outerHTML='<p class="s-left s-left--ok" role="status"><b>Unlocked.</b> '+BONUS+' more free searches, this one included.</p>';say('Unlocked. '+BONUS+' more free searches, this one included.');try{input.focus({preventScroll:true})}catch(x){}
+ }).catch(function(){bt.disabled=false;bt.textContent='Unlock '+BONUS+' more searches';er.textContent='That did not go through. Check your connection and try again.';er.hidden=false;track('search_unlock_error',{error:'network'})})}
 function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(!refilter&&walled(pk,j)){LJ=j;LQ=q;LN=!!near;paywall(qlabel||q);return}busy(0);setTimeout(moreArm,0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;
  if(j&&j.blocked){list.innerHTML='<p class="s-nt" role="status">This search is blocked.</p>';fbar.hidden=true;index();if(ask)ask.innerHTML='';logged[qlabel||q]=1;sentQ=qlabel||q;say('This search is blocked.');return}if(!refilter&&j.when&&F==='all')setF(j.when);if(nmb){nmb.setAttribute('aria-pressed',String(!!near));var nw=nmb.querySelector('.s-nmw'),wh=near?(j.where&&j.where!=='you'?j.where:''):'';nw.textContent=wh?'Near '+wh:'';nw.hidden=!wh;if(!wh)nmb.querySelector('.s-nml').hidden=false;else nmb.querySelector('.s-nml').hidden=true}
  var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl&&!(j.place&&j.place.area)?' near '+esc(pl):'';

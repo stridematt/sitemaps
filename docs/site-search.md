@@ -397,3 +397,20 @@ Two free searches, then the Christmas Lifetime Pass for unlimited search.
 - GA4: `site_search_free_used` (left), `search_paywall_view` (search_term), `search_paywall_click` (where: counter, wall,
   signin).
 - Off switch: `SS_PAYWALL_ON`. Number of free searches: `SS_FREE`.
+
+## Email unlock on the search wall (Dec 16 2026)
+
+Matt: "Give an email address to unlock 3 more searches. do this and send through zapier webhook".
+
+- The first wall offers an email box, "Unlock 3 more searches" (`SS_BONUS`), above the pass button (which becomes the
+  outlined second choice). Fine print: "We will email you Christmas picks for your area. Unsubscribe anytime."
+- It posts to `/rtt/search-request` with `src: search_unlock`. The Worker keeps it in `search_requests` and sends it to
+  the Zapier lead hook (`hooks.zapier.com/hooks/catch/29219243/49kh13v/`) with `source=search unlock`,
+  `lead_source`, `list` and `tags` = `search-unlock`, `newsletter=yes`, `consent=search_unlock_form`, plus the search,
+  place, page and the visitor's city, region and country. Same spam checks as requests (hidden field, under 0.8 s is
+  dropped, 5 a day per connection).
+- On success the search they were on opens at once, and the allowance is 5 (`rtt_ss_bonus` in localStorage). Once:
+  the next wall (6th search) offers only the pass.
+- GA4: `search_unlock_email` (the key event to star), `search_unlock_error`, and `search_paywall_view` now carries
+  `email_offer`.
+- Zapier: the Code step routes by signup page; check that `lead_source=search-unlock` lands in the Sender group you want.
