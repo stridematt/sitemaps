@@ -16,6 +16,8 @@
 
    Not here, change it in its own tool: the AdSense ad-blocking recovery message ("Make it magical for $1", AdSense,
    Privacy & messaging). */
+import { PROMO } from "./pass-promo.js";
+import { passOne } from "./pass-one.js";
 import { popupGuard } from "./popup/index.js";
 export const PASS_PRICE = [
   ["Next is one secure $1 payment", "Next is one secure $19.99 payment"],
@@ -63,7 +65,7 @@ export function passPrice(html) {
     out = r + out.slice(last);
   }
   if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$19.99</b>");
-  return passQuiet(passPromo(passPerks(out)));
+  return passOne(passQuiet(passPromo(passPerks(out))));   // Dec 16 2026: the one screen page goes in front (pass-one.js)
 }
 
 /* Dec 16 2026 (Matt: "lets improve this pass to make the offering more compelling. include unlimited access to christmas
@@ -100,7 +102,7 @@ export function passPerks(html) {
    buyer decides (the price card, the trust line under the first button, step 2 and the sticky bar). The pass still costs
    $19.99 without the code, so buttons and the FAQ keep $19.99. To end the promo: empty PROMO (code: "") and switch the
    discount off in Squarespace. The header's "50% off" tags are in headnav.js (HN_PROMO). */
-export const PROMO = { code: "DEC16", was: "$19.99", now: "$9.99", off: "50% off" };
+export { PROMO };   // lives in pass-promo.js so pass-one.js can read it without a circular import
 // the old price on its own line above the new one: side by side they were wider than the price card on a computer
 const WAS = `<s style="display:block;font-size:.36em;line-height:1.1;font-weight:600;opacity:.55;margin-bottom:.12em">${PROMO.was}</s>`;
 /* Dec 16 2026, later (Matt: "can you make the sales page better and make people want to sign up"). What was wrong, from

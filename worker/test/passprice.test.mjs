@@ -112,7 +112,7 @@ console.log("passprice 19.99 ok");
   const o = passPrice(page);
   assert.ok(o.includes("Next, enter code DEC16 at checkout and pay $9.99 (regular $19.99). Then you are ad-free for life."));
   assert.ok(o.includes("Remove the ads for $9.99 ") && o.includes("Now lose the ads for $9.99"));
-  assert.ok(o.includes('<script id="rtt-pass-quiet" data-cfasync="false">window.__rxp10=1</script></head>'));
+  assert.ok(o.includes('<script id="rtt-pass-quiet" data-cfasync="false">window.__rxp10=1</script>'));
   assert.ok(o.includes("'use strict'; if (window.__rxp10) return;"), "the old pop-up gets its guard");
   assert.equal(passPrice(o), o, "once");
   const other = page.replace('<div id="sqs-paywall-page-root"></div>', "");

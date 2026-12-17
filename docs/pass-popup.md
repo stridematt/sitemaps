@@ -212,3 +212,29 @@ Matt: "if they close it can we put want us to email you the gift guide? and put 
   the "Check your inbox" card. To count these as leads, mark `passpop_email` as a key event.
 - **Checked** at 1366x850, 390x780, 320x568 and 844x390 on a live guide with the hook intercepted (nothing was sent to
   Zapier): no scrolling inside either card, axe-core has no violations, the form posts once with the fields above.
+
+## The pass page on one screen (Dec 16 2026, night)
+
+Matt: "i want to update the ads free sales page so that it is just one screen and it has all the benefits less about
+the story and lets call it Christmas Event Lifetime Pass not ads free. use rally with wreath logo." Then: "new benefit
+is unlimited search".
+
+- **Code:** `worker/src/pass-one.js` (`passOne`, called at the end of `passPrice`), `worker/src/pass-promo.js` (the
+  promo, moved out of pass-price.js so both files can read it), `worker/test/passone.test.mjs`. Off switch:
+  `PASS_ONE_ON`.
+- **The page:** the wreath logo, "Christmas Event Lifetime Pass", the price ($19.99 struck, $9.99, code DEC16 with tap
+  to copy), one red button, "Everything your pass includes" (nine benefits, `PASS_BENEFITS`), and one line of story
+  with a link to https://www.rallytakesthetrain.com/our-story. The words "ad-free" are not on it.
+- **How:** the long page (Squarespace header script, `#rtt-sell`) is still built but hidden; the new buttons press its
+  buttons, so the sign-up window, its retry and its styling are unchanged. If that script gives up and shows
+  Squarespace's own paywall, the new page hides too. Only the paywall page is touched, never the member page.
+- **Fits one screen** at 1366x850, 1280x720, 390x780 and 360x740. On a 375x667 phone the last line (the story) is 35px
+  below the fold; on a 320x568 phone the list scrolls. The button is always on the first screen.
+- **GA4:** `pass_page_view`, `pass_cta_click`, `pass_code_copy`, each with `page_variant: "one_screen"`. The old page's
+  events (`adfree_sales_view`, `adfree_signup_form_view`, `adfree_signup_submit`) still fire.
+- **Not renamed here:** the plan in Squarespace is still "Lifetime Christmas Event Pass" (that is what checkout and
+  the receipt say), the sign-up window still says "keeps your ads off", the header link still says Remove Ads, and
+  the member page is still titled "You're Ad-Free!".
+- **Unlimited search:** real since the search paywall merged the same night (#1372, `worker/src/sitesearch.js`): two
+  free searches, then the pass. That wall calls it the "Christmas Lifetime Pass"; this page says "Christmas Event
+  Lifetime Pass" (Matt's words for this page). One name everywhere is still to do.
