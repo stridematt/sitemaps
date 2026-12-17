@@ -107,7 +107,7 @@ d.body.click(); assert.ok(pop.hidden, "a click elsewhere closes it");
 // phone menu: main sections first, then More
 const wrap = d.querySelector(".header-menu-nav-wrapper");
 assert.deepEqual([...wrap.children].map((x) => x.classList.contains("rtt-hn-h") ? "#" + x.textContent : x.hasAttribute("data-cd-nav") ? "COUNTDOWN" : x.textContent.trim()),
-  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas Experiences", "Decorating?", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Get Christmas Lifetime Pass", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas Experiences", "Decorating?", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Get Christmas Event Lifetime Pass", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
 assert.equal(wrap.querySelector('a[href="/experiences"]').textContent.trim(), "Christmas Experiences", "phone menu: below Christmas Events");
 assert.equal(wrap.querySelector("[data-pass-nav] a").getAttribute("href"), "/ad-free");
 assert.equal(wrap.querySelector("[data-cd-nav] a").getAttribute("href"), "/christmas-eve-tracker");

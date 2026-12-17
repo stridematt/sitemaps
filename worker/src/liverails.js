@@ -24,7 +24,7 @@ import { PROMO } from "./pass-promo.js";
 
 export const LR_MIN_W = 1560, LR_MIN_H = 820;
 export const LR_HREF = "/ad-free";
-export const LR_NAME = "Christmas Lifetime Pass";
+export const LR_NAME = "Christmas Event Lifetime Pass";   // Dec 17 2026, Matt: one name everywhere
 export const LR_POINTS = ["No ads", "Unlimited search", "Free signed book"];
 export const LR_IMG = "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_208,h_208/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
 const price = PROMO.code ? PROMO.now : PROMO.was;

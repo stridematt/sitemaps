@@ -55,7 +55,7 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   ".rgm .rla__h{margin-top:auto;font-size:14px}.rgm .rla__h1{display:none}.rgm .rla__h2{display:inline}",
   ".rgm .rla__go{min-height:58px;margin:0;font-size:18.5px;box-shadow:0 14px 26px -14px rgba(0,0,0,.9),inset 0 -3px 0 rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent}",
   ".rgm .rla__go:active{transform:translateY(1px)}",
-  ".rgm .rla__pass{min-height:60px}.rgm .rla__pt b{font-size:16.5px}.rgm .rla__pt small{font-size:13px}.rgm .rla__box{max-height:calc(100% - 280px)}",
+  ".rgm .rla__pass{min-height:60px}.rgm .rla__pt b{font-size:16.5px}.rgm .rla__pt small{font-size:12.5px;letter-spacing:-.15px}.rgm .rla__box{max-height:calc(100% - 280px)}",
   "}",
   "@media (max-height:520px){.rgm .rla{padding-top:58px;gap:6px}.rgm .rla__k{display:none}.rgm .rla__box{min-height:90px;max-height:calc(100% - 176px)}.rgm .rla__go{min-height:46px}.rgm .rla__pass{min-height:46px;padding:4px 12px 4px 4px}.rgm .rla__pass img{flex-basis:36px;width:36px;height:36px}.rgm .rla__h{display:none}}",
   "@media (prefers-reduced-motion:reduce){.rgm .rla__go:active,.rgm .rla__pass:active{transform:none}.rgm .rla__pass{transition:none}}",
@@ -89,7 +89,7 @@ export const LA_JS = [
   "function show(){",
   "if(open||!ready())return;v=cur(m);if(!v)return;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
   "if(!card){card=d.createElement(\"div\");card.className=\"rla\";card.setAttribute(\"role\",\"group\");card.setAttribute(\"aria-label\",\"Advertisement\");",
-  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">Scroll, press an arrow or click Next video to keep watching</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Lifetime Pass \u00b7 ' + LA_PASS_PRICE + ' once</small></span><i aria-hidden="true">\u203a</i></a>\';',
+  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">Scroll, press an arrow or click Next video to keep watching</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Event Lifetime Pass \u00b7 ' + LA_PASS_PRICE + '</small></span><i aria-hidden="true">\u203a</i></a>\';',
   "stage.appendChild(card);",
   'card.querySelector(".rla__go").addEventListener("click",function(e){e.stopPropagation();shut("button")});',
   // Matt: "add remove ads with christmas lifetime pass button to it ... below next video", then "make the remove ads

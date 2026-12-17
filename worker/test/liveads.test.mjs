@@ -75,7 +75,7 @@ await t('phones: the button is last and thumb sized, the card says to swipe up, 
   // Matt: "add remove ads with christmas lifetime pass button to it ... below next video"
   const pass = card.lastElementChild; assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free?from=live');
   assert.equal(pass.getAttribute('target'), null, 'same tab: quicker to appear on a phone than a new tab');
-  assert.equal(pass.querySelector('b').textContent, 'Remove ads for life'); assert.equal(pass.querySelector('small').textContent, 'Christmas Lifetime Pass \u00b7 $29.99 once');
+  assert.equal(pass.querySelector('b').textContent, 'Remove ads for life'); assert.equal(pass.querySelector('small').textContent, 'Christmas Event Lifetime Pass \u00b7 $29.99');
   assert.match(pass.querySelector('img').getAttribute('src'), /Rally_Takes_The_Train_Christmas\.png$/); assert.equal(pass.querySelector('img').getAttribute('alt'), '');
   assert.match(LA_CSS, /\.rgm \.rla__pass\{[^}]*min-height:56px/); assert.match(LA_CSS, /@media \(max-width:640px\),\(pointer:coarse\)\{[^@]*\.rla__pass\{min-height:60px\}/);
   pass.addEventListener('click', (e) => e.preventDefault()); pass.click();

@@ -168,6 +168,54 @@ function view(){ev("pass_page_view",{page_variant:"one_screen"})}if(D.readyState
 })(window,document);</script>`;
 export const PASS_ONE_AT = '<div id="sqs-paywall-page-root"';
 
+/* Search (Dec 17 2026, Matt: "make sure the page title is ... and that the seo title and description is optimized for
+   this and that it is not hidden from search in squarespace").
+
+   What Google saw before: status 401, the title "Rally Takes the Train", an empty description and Squarespace's own
+   <meta name="ROBOTS" content="NOINDEX">, which it puts on every paywall whatever the page's SEO settings say. So the
+   page could not be in search at all. passSeo gives the sales page its own title, description, canonical address,
+   sharing card and Product data, and takes the NOINDEX out. passOpen (below) decides who gets a 200. */
+export const PASS_SEO_TITLE = PASS_NAME + " | Rally Takes the Train";
+export const PASS_SEO_DESC = `${PASS_NAME}: no ads, unlimited search, Christmas train alerts and a free signed copy of Rally Takes the Train. ${price}, one time.`;
+export const PASS_SEO_URL = "https://www.rallytakesthetrain.com/ad-free";
+export const PASS_SEO_IMG = "https://res.cloudinary.com/hxoymedx/image/upload/c_pad,w_1200,h_630,b_rgb:fdf3e7/f_jpg,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
+const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+export const PASS_SEO_LD = `<script type="application/ld+json" id="rtt-pass-ld">${JSON.stringify({
+  "@context": "https://schema.org", "@type": "Product", name: PASS_NAME, description: PASS_SEO_DESC, image: PASS_SEO_IMG, url: PASS_SEO_URL,
+  brand: { "@type": "Brand", name: "Rally Takes the Train" },
+  offers: { "@type": "Offer", price: price.replace(/[^0-9.]/g, ""), priceCurrency: "USD", availability: "https://schema.org/InStock", url: PASS_SEO_URL },
+}).replace(/</g, "\\u003c")}</script>`;
+export function passSeo(head) {
+  let h = String(head);
+  h = h.replace(/<meta\s+name="robots"[^>]*>\s*/gi, "");
+  h = h.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, "");
+  h = h.replace(/<meta\s+(?:name|property|itemprop)="(?:description|og:title|og:description|og:url|og:type|og:image|twitter:title|twitter:description|twitter:image|twitter:card|twitter:url|name|image)"[^>]*>\s*/gi, "");
+  const t = `<title>${attr(PASS_SEO_TITLE)}</title>`;
+  h = /<title[^>]*>[\s\S]*?<\/title>/i.test(h) ? h.replace(/<title[^>]*>[\s\S]*?<\/title>/i, t) : h + t;
+  return h + `<meta name="description" content="${attr(PASS_SEO_DESC)}"><link rel="canonical" href="${PASS_SEO_URL}">`
+    + `<meta property="og:type" content="product"><meta property="og:title" content="${attr(PASS_NAME)}"><meta property="og:description" content="${attr(PASS_SEO_DESC)}"><meta property="og:url" content="${PASS_SEO_URL}"><meta property="og:image" content="${PASS_SEO_IMG}">`
+    + `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${attr(PASS_NAME)}"><meta name="twitter:description" content="${attr(PASS_SEO_DESC)}"><meta name="twitter:image" content="${PASS_SEO_IMG}">`
+    + PASS_SEO_LD;
+}
+/* Who gets the sales page as a 200 (so search engines can list it).
+
+   The rule in src/adfree-gate.js stands: the paywall is never a 200 to anything that could be read as a pass check. The
+   header's pass check falls back to fetch('/ad-free') and reads "200 plus the marker" as a pass holder, and the marker
+   is in the check's own source on every page. So the sales page is a 200 only when ALL of these hold:
+     - the address is /ad-free, the answer is the 401 paywall, and our sales page is in it (id="rp1");
+     - the visitor does not look signed in (no SiteUserInfo or siteUserCrumb cookie) and sent no authorization;
+     - the request is a page load or a crawler, never a script: Sec-Fetch-Dest is "document" or absent (browsers send
+       "empty" for fetch and XHR; Googlebot sends none).
+   It is applied after the shared page cache, on the way out, so a 200 copy of the paywall is never stored. */
+export const PASS_SIGNED = /(?:^|;\s*)(?:SiteUserInfo|siteUserCrumb)=/;
+export function passOpen({ method, path, status, cookie, authorization, dest, html }) {
+  if (method !== "GET" || status !== 401) return false;
+  if (String(path || "").replace(/\/+$/, "") !== "/ad-free") return false;
+  if (authorization || PASS_SIGNED.test(cookie || "")) return false;
+  if (dest && dest !== "document") return false;
+  const s = String(html || "");
+  return s.includes('<section id="rp1"') && s.includes('id="rtt-pass-ld"');
+}
 export function passOne(html) {
   let out = String(html);
   if (!PASS_ONE_ON || !out.includes('id="sqs-paywall-page-root"') || !out.includes("rtt-sell-bar") || out.includes('id="rtt-pass-one"')) return out;
@@ -175,5 +223,7 @@ export function passOne(html) {
   if (h < 0) return out;
   const at = out.indexOf(PASS_ONE_AT, h);   // the page itself goes where Squarespace's paywall is, so it is drawn as the HTML arrives
   if (at < 0) return out;
-  return out.slice(0, h) + PASS_ONE_CSS + PASS_ONE_HEAD + out.slice(h, at) + PASS_ONE_HTML + PASS_ONE_JS + out.slice(at);
+  let head = out.slice(0, h);
+  try { head = passSeo(head); } catch (e) { head = out.slice(0, h); }
+  return head + PASS_ONE_CSS + PASS_ONE_HEAD + out.slice(h, at) + PASS_ONE_HTML + PASS_ONE_JS + out.slice(at);
 }

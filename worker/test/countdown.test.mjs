@@ -47,9 +47,9 @@ const chip = (w, where = "row") => w.document.querySelector(`[data-cd-nav="${whe
   const pass = d.querySelector('#header .rtt-hn-live > [data-pass-nav="row"]');
   assert.ok(pass.classList.contains("rtt-plan-nav") && pass.nextElementSibling.querySelector('a[href^="/christmas-live"]'), "the pass pill keeps the pill's look, before Christmas Live");
   assert.equal(pass.querySelector("a").getAttribute("href"), "/ad-free");
-  assert.equal(pass.textContent, "Get Christmas Lifetime Pass");
-  assert.equal(pass.querySelector(".rtt-ps-w").textContent, "Christmas ", "the word that drops below 1,600px");
-  assert.equal(d.querySelector('.header-menu [data-pass-nav="menu"]').textContent, "Get Christmas Lifetime Pass");
+  assert.equal(pass.textContent, "Get Christmas Event Lifetime Pass");
+  assert.equal(pass.querySelector(".rtt-ps-w").textContent, "Christmas Event ", "the words that drops below 1,600px");
+  assert.equal(d.querySelector('.header-menu [data-pass-nav="menu"]').textContent, "Get Christmas Event Lifetime Pass");
   pass.querySelector("a").addEventListener("click", (e) => e.preventDefault()); pass.querySelector("a").click();
   assert.ok(w.__ev.some((e) => e[1] === "nav_pass_click" && e[2].where === "row"), "pass clicks are tracked");
   assert.equal(chip(w), "9d 02:03:04", "days, hours, minutes and seconds");

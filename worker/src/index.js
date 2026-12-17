@@ -49,6 +49,7 @@ import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with 
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
 import { passpopInject } from "./passpop.js";   // Dec 16 2026: the pass pop-up (docs/pass-popup.md)
+import { passOpen } from "./pass-one.js";   // Dec 17 2026: the pass sales page can be listed in search (passOpen)
 import { passCheck, PASS_PATH } from "./passcheck.js";   // Dec 16 2026: the pass check's light answer (docs/pass-check.md)
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
 import { giftPerf } from "./giftperf.js";   // Dec 13 2026: phone speed of the gift hub (hero photo priority, bands off screen)
@@ -14006,9 +14007,23 @@ try { await loadWkImgs(env); } catch (e) { }
       { const fr = sharedPageRequest(request, normPath(du.pathname));
         if (fr) {
           // stale-while-revalidate from this data center's copy, then the copy all data centers share (sharedPage)
-          return await sharedPage(fr, async () => { flagshipWarm(fr.path, ctx, env); return discover(fr.req, await goLive(fr.req, await slimLive(fr.req, await trainsLayer(fr.req, await handle(fr.req, ctx, env), ctx, env)), ctx)); }, ctx, env);
+          return await passOpenRes(request, await sharedPage(fr, async () => { flagshipWarm(fr.path, ctx, env); return discover(fr.req, await goLive(fr.req, await slimLive(fr.req, await trainsLayer(fr.req, await handle(fr.req, ctx, env), ctx, env)), ctx)); }, ctx, env));
         } }
-return await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
+return await passOpenRes(request, await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx)));
+      // Dec 17 2026: the pass sales page (/ad-free, a 401 paywall) goes out as a 200 to signed-out page loads and crawlers,
+      // so it can be in search. Never to a script's fetch or a signed-in visitor, and only after the shared cache, so the
+      // rule in src/adfree-gate.js holds (src/pass-one.js passOpen).
+      async function passOpenRes(req, res) {
+        try {
+          if (!res || res.status !== 401 || req.method !== "GET" || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+          const path = new URL(req.url).pathname;
+          if (path.replace(/\/+$/, "") !== "/ad-free") return res;
+          const html = await resText(res);
+          const open = passOpen({ method: req.method, path, status: res.status, cookie: req.headers.get("cookie"), authorization: req.headers.get("authorization"), dest: req.headers.get("sec-fetch-dest"), html });
+          const h = new Headers(res.headers); h.delete("content-length"); h.set("cache-control", "private, no-store");
+          return textRes(html, { status: open ? 200 : 401, statusText: open ? "OK" : "Unauthorized", headers: h });
+        } catch (e) { console.log("pass open", e && e.message); return res; }
+      }
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
       async function discover(req, res) {
         try {

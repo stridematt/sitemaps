@@ -343,3 +343,48 @@ thanks take me back to christmas live".
 - GA4: `pass_back_view` and `pass_back_click` (page_variant one_screen).
 - Checked in the test browser at 1366, 1280, 390, 360 and 320 wide: on the first screen at every size, axe clean, the
   buy button still opens the sign-up window.
+
+## Search, and one name everywhere (Dec 17, 12:00 AM)
+
+Matt: "make sure the page title is Christmas Live Pass and that the seo title and description is optimized for this
+and that it is not hidden from search in squarespace". Asked which name he meant, he chose "Christmas Event Lifetime
+Pass", and "one name everywhere".
+
+**What search engines saw before.** https://www.rallytakesthetrain.com/ad-free answered 401 with the title "Rally
+Takes the Train", an empty description and `<meta name="ROBOTS" content="NOINDEX">`. It could not be in search.
+
+**Squarespace cannot fix this.** The page lives in a member site. In its Page Settings, SEO has no title or
+description fields, and "Hide Page from Search Results" is locked on with the note "Pages in Member Sites are hidden
+from search engines." So the Worker does it.
+
+**What the Worker does now** (`passSeo` and `passOpen` in `worker/src/pass-one.js`, `passOpenRes` in `index.js`):
+
+- Title: "Christmas Event Lifetime Pass | Rally Takes the Train".
+- Description: "Christmas Event Lifetime Pass: no ads, unlimited search, Christmas train alerts and a free signed copy
+  of Rally Takes the Train. $29.99, one time." The price comes from `pass-promo.js`.
+- Canonical https://www.rallytakesthetrain.com/ad-free, a sharing card with Rally in the wreath, and Product data
+  with the $29.99 offer.
+- Squarespace's NOINDEX is taken out of the sales page.
+- The sales page goes out as a 200 instead of a 401, but only to a signed-out page load or a crawler. A script's
+  fetch and any signed-in visitor still get the 401, and the 200 is applied after the shared page cache so it is
+  never stored. This keeps the rule in `worker/src/adfree-gate.js`: the header's pass check reads "200 plus the
+  marker" as a pass holder, and the marker is in its own source on every page.
+- Pass holders are untouched: their member page was already a 200 and still carries Squarespace's NOINDEX.
+
+**One name: Christmas Event Lifetime Pass.** In the Worker: the header button (it reads "Get Christmas Event Lifetime
+Pass" from 1,600px wide and "Get Lifetime Pass" below that, as before), the banners on Christmas Live, the player's
+remove ads button (its second line is now "Christmas Event Lifetime Pass · $29.99"), and the search paywall. In
+Squarespace, changed by hand on Dec 17: the page title of /ad-free (was "You're Ad-Free!"), the pricing plan name and
+the member site name (both were "Lifetime Christmas Event Pass"). `pass-price.js` swaps both spellings for a sale.
+
+**Still says something else:** the member page's own text ("Your Lifetime Christmas Event Pass is active", "You're
+ad-free for life") and the sign-up window's line about keeping ads off. Those are a Squarespace code block and
+Squarespace's own window.
+
+**Not done:** the page is not in the sitemap, and nobody asked Google to index it (repo rule). The header button on
+every page links to it, which is enough for it to be found.
+
+**Checked:** in the test browser with the new code over the live page at 1366 and 390 wide: title, description,
+canonical and Product data present, no robots tag, accessibility check clean, the buy button still opens the sign-up
+window after the Squarespace renames. The header button fits at 1600 and 1728 wide. The 200 answer itself can only be
+checked once this is deployed.

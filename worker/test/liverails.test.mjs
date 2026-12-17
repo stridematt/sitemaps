@@ -17,7 +17,7 @@ await t('added once, before </body>; both sides are the pass banner, with Rally 
   for (const a of rails) {
     assert.equal(a.querySelector('a').getAttribute('href'), LR_HREF); assert.equal(LR_HREF, '/ad-free');
     assert.equal(a.querySelector('img').getAttribute('src'), LR_IMG); assert.match(LR_IMG, /Rally_Takes_The_Train_Christmas\.png$/);
-    assert.equal(a.querySelector('.rtt-lr__n').textContent, LR_NAME); assert.equal(LR_NAME, 'Christmas Lifetime Pass');
+    assert.equal(a.querySelector('.rtt-lr__n').textContent, LR_NAME); assert.equal(LR_NAME, 'Christmas Event Lifetime Pass');
     assert.deepEqual([...a.querySelectorAll('li')].map((l) => l.textContent), LR_POINTS); assert.equal(LR_POINTS.length, 3);
     assert.equal(a.querySelector('.rtt-lr__p').textContent, (PROMO.code ? PROMO.now : PROMO.was) + 'one time');
     assert.ok(a.textContent.trim().split(/\s+/).length <= 20, 'not too much text');

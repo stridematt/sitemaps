@@ -138,6 +138,9 @@ export const PROMO_SWAPS = PROMO.code ? [
   ["<p>One payment, one time. Every ad gone, for life.</p>", `<p>One payment, one time. Every ad gone, for life. Use code ${PROMO.code} at checkout for ${PROMO.off}.</p>`],
   ['<b>Pay $29.99, one time</b><span>Secure checkout. Nothing renews.</span>', `<b>Pay ${PROMO.now} with code ${PROMO.code}</b><span>Enter ${PROMO.code} at checkout for ${PROMO.off} the ${PROMO.was} pass. Nothing renews.</span>`],
   ["<b>Ad-free for life · $29.99</b>", `<b>Ad-free for life · ${S_WAS} ${PROMO.now}</b>`],
+  // Dec 17 2026: the member site and its plan are named "Christmas Event Lifetime Pass" in Squarespace now (were
+  // "Lifetime Christmas Event Pass"); both spellings are swapped so a sale still shows whichever is served
+  ["<span>Christmas Event Lifetime Pass</span></div>", `<span>${PROMO.off} with code ${PROMO.code}</span></div>`],
   ["<span>Lifetime Christmas Event Pass</span></div>", `<span>${PROMO.off} with code ${PROMO.code}</span></div>`],
   // Dec 16 2026 (Matt: pass page views in GA4 "but no transactions yet check it"). The sign-up window, the step between
   // the button and the payment, still said "one secure $29.99 payment" to someone who had just pressed a $9.99 button,

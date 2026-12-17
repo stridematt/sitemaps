@@ -72,3 +72,35 @@ console.log("passone ok");
   assert.ok(LA_JS.includes('/ad-free?from=live'), 'the player button says where they came from');
   console.log('passone back to Christmas Live ok');
 }
+
+// Search (Dec 17 2026): the sales page has its own title, description, canonical and no NOINDEX; who gets a 200.
+{
+  const m = await import('../src/pass-one.js'); const assert = (await import('node:assert/strict')).default;
+  const page = '<html><head><title>Rally Takes the Train</title><meta name="description" content="" /><meta name="ROBOTS" content="NOINDEX"><meta property="og:title" content="Rally Takes the Train"/><meta property="og:image" content="http://x/y.png"/><meta name="twitter:title" content="Rally Takes the Train"/></head><body class="system-page"><div id="rtt-sell-bar"></div><p>$1</p><div id="sqs-paywall-page-root"></div></body></html>';
+  const out = m.passOne(page), head = out.slice(0, out.indexOf('</head>'));
+  assert.equal(m.PASS_NAME, 'Christmas Event Lifetime Pass');
+  assert.equal((head.match(/<title>/g) || []).length, 1); assert.ok(head.includes('<title>Christmas Event Lifetime Pass | Rally Takes the Train</title>'));
+  assert.ok(!/noindex/i.test(head), 'Squarespace\'s NOINDEX is gone');
+  assert.equal((head.match(/name="description"/g) || []).length, 1); assert.ok(head.includes(`<meta name="description" content="${m.PASS_SEO_DESC}">`));
+  assert.ok(m.PASS_SEO_DESC.length <= 160 && m.PASS_SEO_TITLE.length <= 60, 'title and description fit what Google shows');
+  assert.ok(m.PASS_SEO_DESC.includes('$29.99') && !/[\u2013\u2014!]/.test(m.PASS_SEO_DESC + m.PASS_SEO_TITLE));
+  assert.ok(head.includes('<link rel="canonical" href="https://www.rallytakesthetrain.com/ad-free">'));
+  assert.equal((head.match(/property="og:title"/g) || []).length, 1); assert.equal((head.match(/property="og:image"/g) || []).length, 1);
+  const ld = JSON.parse(head.match(/<script type="application\/ld\+json" id="rtt-pass-ld">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(ld['@type'], 'Product'); assert.equal(ld.name, m.PASS_NAME); assert.equal(ld.offers.price, '29.99'); assert.equal(ld.offers.priceCurrency, 'USD');
+  assert.equal(m.passOne(out), out, 'running twice changes nothing');
+  const base = { method: 'GET', path: '/ad-free', status: 401, cookie: 'crumb=abc; _ga=1', authorization: null, dest: 'document', html: out };
+  assert.equal(m.passOpen(base), true, 'a signed-out page load');
+  assert.equal(m.passOpen({ ...base, cookie: null, dest: null }), true, 'a crawler: no cookies, no Sec-Fetch headers');
+  assert.equal(m.passOpen({ ...base, path: '/ad-free/' }), true);
+  assert.equal(m.passOpen({ ...base, dest: 'empty' }), false, 'a script\'s fetch (the pass check\'s fallback) still gets the 401');
+  assert.equal(m.passOpen({ ...base, cookie: 'crumb=a; SiteUserInfo=%7B%7D' }), false, 'a signed-in visitor still gets the 401');
+  assert.equal(m.passOpen({ ...base, cookie: 'siteUserCrumb=x' }), false);
+  assert.equal(m.passOpen({ ...base, authorization: 'Bearer x' }), false);
+  assert.equal(m.passOpen({ ...base, status: 200 }), false, 'the member page is left alone');
+  assert.equal(m.passOpen({ ...base, status: 404 }), false);
+  assert.equal(m.passOpen({ ...base, path: '/our-story' }), false);
+  assert.equal(m.passOpen({ ...base, method: 'HEAD' }), false);
+  assert.equal(m.passOpen({ ...base, html: page }), false, 'a paywall our sales page is not in stays a 401');
+  console.log('passone search ok');
+}
