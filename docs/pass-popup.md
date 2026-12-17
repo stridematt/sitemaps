@@ -238,3 +238,13 @@ is unlimited search".
 - **Unlimited search:** real since the search paywall merged the same night (#1372, `worker/src/sitesearch.js`): two
   free searches, then the pass. That wall calls it the "Christmas Lifetime Pass"; this page says "Christmas Event
   Lifetime Pass" (Matt's words for this page). One name everywhere is still to do.
+
+Later that night (Matt: "make it even better"), `worker/src/pass-one.js`:
+- A line that says what you get: "No ads. Unlimited search. Every Christmas, for life." and a green "50% off" tag by the price.
+- The three reasons to buy lead the list as tiles with icons (no ads, unlimited search, yours for life for the whole
+  family, `PASS_TOP`); the other six follow as the checklist.
+- Three steps under the button (Create a login, Pay $9.99 once, Ads off for life) in place of the checkout line.
+- Three questions under the page, closed until tapped (`PASS_FAQ`): subscription, family, do I need a pass.
+- A candy cane ribbon on the benefits card.
+- Still one screen at 1366x850 and 1280x720, questions included. On phones the button, the steps and all nine benefits
+  are on the first screen at 390x780 and 360x740; the story line and the questions are just below it.

@@ -24,13 +24,26 @@ export const PASS_LOGO = "https://res.cloudinary.com/hxoymedx/image/upload/c_fil
 export const PASS_BENEFITS = [
   ["No ads, on every page", "Guides, events, trains, museums, the blog"],
   ["Unlimited search", "Without a pass, 2 free searches"],
+  ["Yours for life, for the whole family", "One payment. Share your login"],
   ["Christmas Live without ads", "Christmas around the world, city by city"],
   ["Christmas Eve Express without ads", "Rally\u2019s tracker and the advent calendar"],
   ["Your Christmas planner without ads", "And the Christmas Eve service finder"],
   ["A signed copy of the book for $10", "$6.99 off Rally Takes the Train"],
   ["First to know about new events", "By email, as they are added"],
   ["Early access to event promotions", "Members hear first"],
-  ["Yours for life, for the whole family", "One payment. Share your login"],
+];
+// "make it even better" (Matt, the same night): the first three are the reasons to buy, so they are drawn as tiles
+export const PASS_TOP = 3;
+const ICON = [
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>',
+];
+// the three questions people ask before paying; closed until tapped, so the page stays one screen
+export const PASS_FAQ = [
+  ["Is this a subscription?", "No. You pay once and nothing renews."],
+  ["Can my family use it?", "Yes. Share your login with your family. We are not counting devices."],
+  ["Do I need a pass to use the site?", "No. The guides stay free. The pass takes the ads away, opens unlimited search and adds the member perks. It is a pass for this website, not a ticket to events."],
 ];
 const sale = !!PROMO.code;
 const price = sale ? PROMO.now : PROMO.was;
@@ -38,15 +51,16 @@ const price = sale ? PROMO.now : PROMO.was;
 export const PASS_ONE_HTML = `<section id="rp1" aria-labelledby="rp1-h"><div class="rp1-w">`
   + `<div class="rp1-a">`
   + `<div class="rp1-id"><img src="${PASS_LOGO}" width="96" height="96" alt="Rally the corgi in a Christmas wreath" decoding="async"><div><p class="rp1-k">Rally Takes the Train</p><h1 id="rp1-h">${PASS_NAME}</h1></div></div>`
-  + `<p class="rp1-s">One payment. Everything below, for life.</p>`
-  + `<div class="rp1-p">${sale ? `<s><span class="rp1-sr">Regular price </span>${PROMO.was}</s>` : ""}<b>${sale ? `<span class="rp1-sr">Now </span>` : ""}${price}</b><span class="rp1-o">one time<br>never renews</span></div>`
+  + `<p class="rp1-s">No ads. Unlimited search. Every Christmas, for life.</p>`
+  + `<div class="rp1-p">${sale ? `<s><span class="rp1-sr">Regular price </span>${PROMO.was}</s>` : ""}<b>${sale ? `<span class="rp1-sr">Now </span>` : ""}${price}</b><span class="rp1-o">one time<span class="rp1-o2"><br>never renews</span></span>${sale ? `<i class="rp1-off">${PROMO.off}</i>` : ""}</div>`
   + (sale ? `<p class="rp1-c">${PROMO.off} with code <button type="button" class="rp1-code" data-code="${PROMO.code}"><b>${PROMO.code}</b><i>Tap to copy</i></button><span class="rp1-live" aria-live="polite"></span></p>` : "")
   + `<button type="button" class="rp1-go" data-rp1="buy">Get my lifetime pass \u00b7 ${price} <span aria-hidden="true">\u2192</span></button>`
-  + `<p class="rp1-t">Secure checkout, about a minute. No subscription.</p>`
+  + `<ol class="rp1-st" aria-label="How it works"><li>Create a login</li><li>Pay ${price} once</li><li>Ads off for life</li></ol>`
   + `<p class="rp1-in">Already have a pass? <button type="button" data-rp1="signin">Sign in</button></p>`
   + `</div>`
-  + `<div class="rp1-b"><h2>Everything your pass includes</h2><ul>${PASS_BENEFITS.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ul>`
+  + `<div class="rp1-b"><h2>Everything your pass includes</h2><ul>${PASS_BENEFITS.map(([a, b], i) => `<li${i < PASS_TOP ? ` class="rp1-big"` : ""}>${i < PASS_TOP ? ICON[i] : ""}<b>${a}</b><span>${b}</span></li>`).join("")}</ul>`
   + `<p class="rp1-f">A family-run guide, made in memory of Kelsey\u2019s mom and dad and our corgi, Rally. Your pass keeps it running. <a href="/our-story">Read our story</a></p></div>`
+  + `<div class="rp1-q">${PASS_FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`
   + `</div></section>`;
 
 export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
@@ -77,18 +91,28 @@ export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
   + `.rp1-b ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}`
   + `.rp1-b li{position:relative;padding-left:30px}.rp1-b li:before{content:"\\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--green);color:#fff;font:800 13px/21px system-ui,sans-serif;text-align:center}`
   + `.rp1-b li b{display:block;font-weight:800;font-size:15.5px;line-height:1.25;color:var(--ink)}.rp1-b li span{display:block;margin-top:1px;font-size:13.5px;font-weight:600;line-height:1.3;color:var(--mut)}`
-  + `.rp1-b li:last-child{grid-column:1/-1}`
+  + ``
   + `.rp1-f{margin-top:14px!important;padding-top:12px!important;border-top:1px solid rgba(43,38,34,.14);font-size:13.5px;font-weight:600;line-height:1.45;color:var(--mut)}.rp1-f a{color:var(--ink)!important;font-weight:800;text-decoration:underline!important;text-underline-offset:3px;white-space:nowrap}`
+  // "even better": the sale tag, the three steps, the three tiles, the three questions, a candy cane ribbon on the card
+  + `.rp1-off{align-self:flex-start;padding:6px 10px;border-radius:999px;background:var(--green);color:#fff;font:800 12.5px/1 Nunito,sans-serif;font-style:normal;letter-spacing:.04em;white-space:nowrap;transform:rotate(4deg)}`
+  + `.rp1-st{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;max-width:440px;margin:12px 0 0!important;padding:0!important;counter-reset:rp1;font:700 13.5px/1.2 Nunito,sans-serif;color:var(--mut)}.rp1-st li{counter-increment:rp1;display:flex;align-items:center;gap:6px}.rp1-st li:before{content:counter(rp1);flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--green);color:var(--green);font:800 12px/20px Nunito,sans-serif;text-align:center}.rp1-st li+li{padding-left:8px;border-left:1px solid rgba(43,38,34,.2)}`
+  + `.rp1-b{position:relative;overflow:hidden}.rp1-b:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(135deg,#b3202a 0 12px,#fff 12px 24px)}`
+  + `.rp1-b ul{grid-template-columns:repeat(6,minmax(0,1fr))}.rp1-b li{grid-column:span 3}`
+  + `.rp1-b li.rp1-big{grid-column:span 2;padding:12px 12px 11px;border-radius:14px;background:#f3f8f3;box-shadow:inset 0 0 0 1.5px rgba(31,93,58,.28)}.rp1-b li.rp1-big:before{display:none}`
+  + `.rp1-big svg{display:block;width:26px;height:26px;margin-bottom:6px;fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.rp1-b li.rp1-big b{font-size:16px;color:var(--green)}`
+  + `.rp1-q{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}.rp1-q details{border-radius:14px;background:#fffdf8;box-shadow:0 0 0 1px rgba(43,38,34,.12)}`
+  + `.rp1-q summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 14px;font:800 14.5px/1.25 Nunito,sans-serif;color:var(--ink);cursor:pointer;list-style:none}.rp1-q summary::-webkit-details-marker{display:none}.rp1-q summary:after{content:"+";flex:0 0 auto;font:700 20px/1 system-ui,sans-serif;color:var(--green)}.rp1-q details[open] summary:after{content:"\\2212"}`
+  + `.rp1-q summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:14px}.rp1-q details p{padding:0 14px 12px!important;font-size:14px;font-weight:600;line-height:1.45;color:var(--mut)}`
   // shorter computer screens: tighten rather than scroll
-  + `@media (min-width:861px) and (max-height:760px){#rp1{padding-bottom:16px}.rp1-id img{flex-basis:76px;width:76px;height:76px}.rp1-s{margin-top:10px!important}.rp1-go{min-height:54px;margin-top:12px}.rp1-b ul{gap:7px 20px}.rp1-b li span{font-size:13px}.rp1-f{margin-top:10px!important;padding-top:9px!important}}`
+  + `@media (min-width:861px) and (max-height:760px){#rp1{padding-bottom:12px}.rp1-w{row-gap:14px}.rp1-b li.rp1-big{padding:9px 11px 8px}.rp1-big svg{width:22px;height:22px;margin-bottom:4px}.rp1-st{margin-top:9px!important}.rp1-id img{flex-basis:76px;width:76px;height:76px}.rp1-s{margin-top:10px!important}.rp1-go{min-height:54px;margin-top:12px}.rp1-b ul{gap:7px 20px}.rp1-b li span{font-size:13px}.rp1-f{margin-top:10px!important;padding-top:9px!important}}`
   // phones and narrow windows: one column, the button before the list, the short lines under each benefit go
   + `@media (max-width:860px){#rp1{align-items:flex-start;padding:calc(var(--rp1-top,96px) + 12px) 0 18px}.rp1-w{width:min(560px,100% - 28px);grid-template-columns:minmax(0,1fr);gap:14px}`
   + `.rp1-id{gap:12px}.rp1-id img{flex-basis:64px;width:64px;height:64px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}.rp1-k{font-size:11.5px}#rp1 h1{font-size:clamp(25px,7.2vw,34px)}`
-  + `.rp1-s{display:none}.rp1-p{margin-top:10px;gap:10px}.rp1-p>b{font-size:44px}.rp1-p s{font-size:21px}.rp1-c{margin-top:6px!important;font-size:15px}.rp1-code i{display:none}`
-  + `.rp1-go{max-width:none;min-height:56px;margin-top:10px;font-size:18px}.rp1-t{margin-top:8px!important;font-size:13.5px;text-align:center}.rp1-in{display:none}`
-  + `.rp1-b{padding:14px 14px 12px;border-radius:18px}.rp1-b h2{margin-bottom:8px!important;font-size:18px}.rp1-b ul{grid-template-columns:minmax(0,1fr);gap:6px}.rp1-b li{padding-left:27px}.rp1-b li:before{width:19px;height:19px;font:800 12px/19px system-ui,sans-serif}.rp1-b li b{font-size:15px}.rp1-b li span{display:none}`
+  + `.rp1-s{display:none}.rp1-p{margin-top:10px;gap:10px}.rp1-p>b{font-size:44px}.rp1-p s{font-size:21px}.rp1-o{font-size:11.5px;white-space:nowrap}.rp1-o2{display:none}.rp1-c{margin-top:6px!important;font-size:15px}.rp1-code i{display:none}`
+  + `.rp1-go{max-width:none;min-height:56px;margin-top:10px;font-size:18px}.rp1-st{max-width:none;justify-content:center;margin-top:9px!important;font-size:12.5px;gap:4px 6px}.rp1-st li+li{padding-left:6px}.rp1-in{display:none}`
+  + `.rp1-b{padding:14px 14px 12px;border-radius:18px}.rp1-b h2{margin-bottom:8px!important;font-size:18px}.rp1-b ul{gap:6px}.rp1-b li{grid-column:1/-1;padding-left:27px}.rp1-b li.rp1-big{grid-column:span 2;padding:9px 8px 8px;text-align:center}.rp1-big svg{width:22px;height:22px;margin:0 auto 4px}.rp1-b li.rp1-big b{font-size:13.5px;line-height:1.2}.rp1-q{grid-template-columns:minmax(0,1fr);gap:8px}.rp1-b li:before{width:19px;height:19px;font:800 12px/19px system-ui,sans-serif}.rp1-b li b{font-size:15px}.rp1-b li span{display:none}`
   + `.rp1-f{margin-top:10px!important;padding-top:9px!important;font-size:13px}}`
-  + `@media (max-width:380px){.rp1-w{gap:11px}#rp1{padding-top:calc(var(--rp1-top,96px) + 8px)}.rp1-id img{flex-basis:56px;width:56px;height:56px}.rp1-p{margin-top:6px}.rp1-p>b{font-size:40px}.rp1-go{min-height:54px;margin-top:8px}.rp1-t{margin-top:6px!important}.rp1-b{padding:12px 12px 10px}.rp1-b ul{gap:4px}.rp1-b li b{font-size:14.5px}.rp1-f{margin-top:8px!important;padding-top:8px!important;font-size:12.5px}}`
+  + `@media (max-width:380px){.rp1-w{gap:11px}#rp1{padding-top:calc(var(--rp1-top,96px) + 8px)}.rp1-id img{flex-basis:56px;width:56px;height:56px}.rp1-p{margin-top:6px}.rp1-p>b{font-size:40px}.rp1-go{min-height:54px;margin-top:8px}.rp1-st{margin-top:7px!important;font-size:12px}.rp1-b{padding:12px 12px 10px}.rp1-b ul{gap:4px}.rp1-b li b{font-size:14.5px}.rp1-f{margin-top:8px!important;padding-top:8px!important;font-size:12.5px}}`
   + `@media (prefers-reduced-motion:reduce){.rp1-go{transition:none}}`
   + `@media (forced-colors:active){#rp1{border-image:none}.rp1-go{border:2px solid ButtonText}.rp1-b{border:1px solid CanvasText}}`
   + `</style>`;
