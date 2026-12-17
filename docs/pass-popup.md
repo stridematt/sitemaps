@@ -248,3 +248,27 @@ Later that night (Matt: "make it even better"), `worker/src/pass-one.js`:
 - A candy cane ribbon on the benefits card.
 - Still one screen at 1366x850 and 1280x720, questions included. On phones the button, the steps and all nine benefits
   are on the first screen at 390x780 and 360x740; the story line and the questions are just below it.
+
+## $29.99 with a free signed copy, no sale (Dec 16 2026, night)
+
+Matt: "make the price $29.99 and include a free copy of Rally takes the train. remove the 50% off". His choices: the
+book ships free, new buyers only (people who bought at $1 to $19.99 keep the signed copy for $10), and DEC16 is turned
+off in Squarespace, not just hidden.
+
+- `worker/src/pass-promo.js`: `PROMO = { code: "", was: "$29.99", now: "$29.99", off: "" }`. With no code the struck
+  price, the code chip and the sale tag are not drawn, and `passPromo` leaves the page alone.
+- `worker/src/pass-price.js`: every $19.99 is $29.99 (the sign-up window, the prompts after an email sign-up).
+- `worker/src/pass-one.js`: the third tile is "A free signed copy of the book" (Rally Takes the Train, shipped free in
+  the U.S.), replacing the signed copy for $10; the line under the name and the third question ("How do I get my free
+  book?") say so too.
+- `worker/src/headnav.js`: the "50% off" tags on the Remove Ads links are gone. `worker/src/group/client.js`: the share
+  reward code is "Worth $29.99".
+- Squarespace: the plan's price is $29.99 and DEC16 is inactive.
+
+**Not built yet: how the buyer claims the book.** Squarespace applies one discount to an order, so one code cannot make
+both the book ($16.99) and its shipping ($5.79 an order plus $2.50 an item) free. Two ways that work:
+1. A separate "member's free copy" product at $0 with a free shipping code limited to one order per customer.
+2. A code for 100% off the signed copy, and the buyer pays $8.29 shipping.
+And nothing on the site can tell a $29.99 buyer from an earlier one (the member page is the same for all), so the claim
+has to reach new buyers another way, such as the email a new member gets. Until that exists the page says "we email
+you how to claim your signed copy", and each new order needs that email sent by hand.

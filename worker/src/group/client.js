@@ -673,7 +673,7 @@ function reward(from) {
     + '<div class="rgi__fx" aria-hidden="true"></div><button type="button" class="rgh__x" aria-label="Close">\u00d7</button>'
     + '<h2 class="rgw__h" id="rgw-h">' + (first ? "You unlocked the Christmas Event Lifetime Pass" : "Your pass code") + "</h2>"
     + '<p class="rgw__p">' + (first ? "Thank you for sharing. " : "") + "This code makes the Christmas Event Lifetime Pass free: every ad gone, on every page, for life.</p>"
-    + '<div class="rgw-tk"><div class="rgw-tk__a" aria-hidden="true">' + TRAIN + '</div><div class="rgw-tk__b"><span>Your code</span><b class="rgw-code">' + CODE + '</b><small>Worth $19.99. Yours free.</small></div></div>'
+    + '<div class="rgw-tk"><div class="rgw-tk__a" aria-hidden="true">' + TRAIN + '</div><div class="rgw-tk__b"><span>Your code</span><b class="rgw-code">' + CODE + '</b><small>Worth $29.99. Yours free.</small></div></div>'
     + '<a class="rgi__b wide rgw-go" href="' + PASS + '" target="_blank" rel="noopener">Copy code and go ad free</a>'
     + '<button type="button" class="rgi__b line wide rgw-cp">Copy code</button>'
     + '<p class="rgw__n">Paste the code at checkout. It is saved here: tap Your pass code on the bar any time.</p>'
