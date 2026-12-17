@@ -641,7 +641,7 @@ function alerts() {
    christmas event lifetime pass for free", then the same day "change it to 20% off lifetime pass when you share not
    free"). Sharing by any channel unlocks the code; it is
    kept on this device (rgr-won), and the gold pill on the bar then reads "Your pass code" and opens this again. */
-var CODE = "RALLYFREE4LIFE", PASS = "/ad-free", rwPend = null;
+var CODE = "SHARE20", PASS = "/ad-free", rwPend = null;
 function won() { return get("rgr-won", null); }
 function pillWon() { var g = $(".rgr-tab"); if (g) { g.classList.add("is-won"); g.setAttribute("aria-label", "Your pass code"); var s = $("span", g); if (s) s.textContent = "Your pass code"; } }
 function unlock(method) {

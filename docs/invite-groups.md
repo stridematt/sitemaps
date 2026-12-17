@@ -243,3 +243,4 @@ pass code". Share sheet note: "Share and get 20% off the Christmas Event Lifetim
 appears as soon as you share." Reward: "You unlocked 20% off", ticket line "20% off the Christmas Event Lifetime Pass.",
 button "Copy code and get the pass". The code is still `RALLYFREE4LIFE` (`CODE`); what it takes off is set in the store,
 not here.
+The code is `SHARE20` since Dec 16 2026 (Matt: "make the promo code share20"); `RALLYFREE4LIFE` is no longer shown.
