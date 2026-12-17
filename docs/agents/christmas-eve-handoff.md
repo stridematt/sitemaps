@@ -235,10 +235,25 @@ for 5 minutes, so add `?z=<time>` to see a change right away.
 
 ## 8. Open work (pick one, claim it, PR it)
 
-1. **Major parishes still not posted** (as of Dec 7): St. Paul the Apostle, Basilica of St. Patrick's Old Cathedral, St.
-   Jean Baptiste, St. Malachy's, St. Agnes, St. Joseph Yorkville, Our Lady of Good Counsel and St. Thomas More, Holy
-   Trinity (UWS), Transfiguration (Chinatown). Recipe A.
-2. **The 14 "not posted yet" NYC churches and the Bronx's 64.** Recipe A as each posts.
+1. **Major parishes still not posted** (as of Dec 15): St. Malachy's (no schedule on its home page), Holy Trinity (UWS,
+   only a generic holy day page), Transfiguration (Chinatown, its Christmas page still shows 2025). Recipe A. The other
+   seven from the Dec 7 list were added Dec 15.
+2. **Leads for the Dec 21 recheck.** The Dec 15 run stopped at its limit of 100 web pages, so most "not posted yet"
+   Brooklyn and Bronx churches were covered only by a search of their own sites, not opened one by one.
+   * `https://hearth-community.com/mass-times/christmas/diocese-of-brooklyn/` lists 70 Brooklyn and Queens parishes with
+     2026 times. It is a list of leads, never a source: open each parish's own site and read the time there.
+   * Posted, but as an image nobody has read yet: Holy Name of Jesus, Brooklyn
+     (`holynamebrooklyn.com/2026/12/11/christmas-masses-at-holy-name-brooklyn/`) and Sacred Heart, Bayside
+     (`sacredheartbayside-queens.org/announcements/christmas-new-year-s-mass-schedule-2026`). A full-page screenshot of
+     the page reads an image schedule when the image itself will not open.
+   * Not used because the year is unclear: St. Helena (a 2015 post under an undated panel), St. Brendan, Bronx (panel says
+     the schedule may vary), St. Brendan, Brooklyn (a 2025 page), Lafayette Avenue Presbyterian (a 2022 event).
+   * Old St. Patrick's, Holy Cross (Bronx) and St. Frances de Chantal (Bronx) come from undated "upcoming" Mass panels.
+     Confirm each against a December bulletin.
+   * Read again by eye: St. Patrick's Cathedral, Immaculate Conception Astoria (image schedules) and Calvary-St. George's
+     (the calendar hides two services behind "+3 more"). These three still carry `verified_on` Dec 7.
+   * New churches without `lat` and `lng` need them from a map listing; St. Paul the Apostle also needs its street number,
+     postal code and phone.
 3. **Queens and Staten Island guides**: ask Matt for blank Squarespace posts, then recipe E.
 4. **Pages of their own for St. Patrick's Cathedral and other big parishes** (search demand is highest there). Recipe B;
    Matt makes the Squarespace posts.

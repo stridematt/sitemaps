@@ -1,0 +1,338 @@
+{
+ "format": "city-overlay",
+ "city_id": "brooklyn-ny",
+ "verified_on": "2026-12-15",
+ "note": "Hand-verified Christmas Eve times for Brooklyn churches on the Brooklyn guide, each read on the church's own site.",
+ "churches": {
+  "cathedral-basilica-of-st-james-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://files.tilmaplatform.com/system/resources/W1siZiIsIjIwMjYvMTEvMTkvMjlxc3Q4ZTA1dV9zdF9qYW1lc19Ib2xpZGF5c19NYXNzX1NjaGVkdWxlXzIwMjYucGRmIl1d/st%20james%20Holidays%20Mass%20Schedule%202026.pdf",
+     "note": "Read Dec 15, 2026: the 2026 Holiday Mass Schedule the two parishes share, St. James and St. Charles"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "phone": "(718) 852-4002"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "st-charles-borromeo-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://files.tilmaplatform.com/system/resources/W1siZiIsIjIwMjYvMTEvMTkvMjlxc3Q4ZTA1dV9zdF9qYW1lc19Ib2xpZGF5c19NYXNzX1NjaGVkdWxlXzIwMjYucGRmIl1d/st%20james%20Holidays%20Mass%20Schedule%202026.pdf",
+     "note": "Read Dec 15, 2026: the 2026 Holiday Mass Schedule the two parishes share, St. James and St. Charles"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "phone": "(718) 625-1177",
+    "area": "Brooklyn Heights"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "our-lady-help-of-christians-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://olhcbrooklyn.org/announcements/christmas-new-year-s-mass-schedule-2026",
+     "note": "Read Dec 15, 2026: Christmas and New Year's Mass Schedule 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "st-thomas-aquinas-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://olhcbrooklyn.org/announcements/christmas-new-year-s-mass-schedule-2026",
+     "note": "Read Dec 15, 2026: Christmas and New Year's Mass Schedule 2026, posted by Our Lady Help of Christians for both churches"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [
+      "carols"
+     ],
+     "note": "Carols and anthems from 11:30 PM"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "st-bernard-of-clairvaux-catholic-church-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://saintbernardbrooklyn.com/wp-content/uploads/sites/8/2026/12/dec13_2026_stbernbklyn_compressed.pdf",
+     "note": "Read Dec 15, 2026: the Dec 13, 2026 parish bulletin"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Family Mass",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "20:00",
+     "end": null,
+     "name": "Christmas Eve Mass in Spanish",
+     "tags": [],
+     "note": null,
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Midnight Mass",
+     "tags": [],
+     "note": "The parish calls this its Midnight Mass. It starts at 10 PM"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "mary-queen-of-heaven-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://saintbernardbrooklyn.com/wp-content/uploads/sites/8/2026/12/dec13_2026_stbernbklyn_compressed.pdf",
+     "note": "Read Dec 15, 2026: the Dec 13, 2026 bulletin shared with St. Bernard"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "queen-of-all-saints-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://qasrcc.org/system/resources/W1siZiIsIjIwMjYvMTIvMDQvOHdkMG00cDBuMV9RQVNfQnVsbGV0aW5fd2Vla19vZl9EZWNlbWJlcl82dGhfMjAyNi5wZGYiXV0/QAS%20Bulletin%20week%20of%20December%206th%2C%202026.pdf",
+     "note": "Read Dec 15, 2026: 'Christmas 2026 at Queen of All Saints' in the Dec 6, 2026 bulletin"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "st-ephrem-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://stephremparish-brooklyn.org/system/resources/W1siZiIsIjIwMjYvMTIvMTAvNWs5NWlxZDN5ZF9EZWNlbWJlcl8xM18yMDI2LnBkZiJdXQ/December%2013%2C%202026.pdf",
+     "note": "Read Dec 15, 2026: the Christmas Mass Schedule in the Dec 13, 2026 bulletin"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [
+      "family"
+     ],
+     "note": "Live Nativity scene at 4:30 PM"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [
+      "carols"
+     ],
+     "note": "Carols from 11:30 PM"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "first-unitarian-congregational-society-in-brooklyn-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://www.firstubrooklyn.org/events/christmas-eve-candlelight-service/",
+     "note": "Read Dec 15, 2026: the congregation's event page for Dec 24, 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": "18:30",
+     "name": "Christmas Eve Candlelight Service",
+     "tags": [
+      "candlelight"
+     ],
+     "note": "In the Sanctuary, 119 Pierrepont Street"
+    }
+   ],
+   "church": {
+    "denomination": "unitarian",
+    "website": "https://www.firstubrooklyn.org/",
+    "area": "Brooklyn Heights"
+   },
+   "verified_on": "2026-12-15"
+  }
+ }
+}

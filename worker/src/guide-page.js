@@ -5,7 +5,7 @@
 import { CHURCH_CSS, fm, esc, miles, ORIGIN, shortName } from "./church-page.js";
 
 export const GUIDE_TRADITIONS = { catholic: "Catholic", episcopal: "Episcopal", baptist: "Baptist", lutheran: "Lutheran", methodist: "Methodist", presbyterian: "Presbyterian", orthodox: "Orthodox" };
-const BOROUGH = (loc) => /^(brooklyn)$/i.test(loc || "") ? "Brooklyn" : /^(bronx|the bronx)$/i.test(loc || "") ? "Bronx" : /^(queens|flushing|cambria heights|jamaica|astoria|forest hills|long island city|bayside)$/i.test(loc || "") ? "Queens" : /^(staten island)$/i.test(loc || "") ? "Staten Island" : "Manhattan";
+const BOROUGH = (loc) => /^(brooklyn)$/i.test(loc || "") ? "Brooklyn" : /^(bronx|the bronx)$/i.test(loc || "") ? "Bronx" : /^(queens|flushing|cambria heights|jamaica|astoria|forest hills|long island city|bayside|whitestone)$/i.test(loc || "") ? "Queens" : /^(staten island)$/i.test(loc || "") ? "Staten Island" : "Manhattan";
 const mins = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
 const fmT = (t) => (t === "24:00" ? "Midnight" : fm(t));
 const fmS = (t) => (t === "24:00" ? "midnight" : fm(t));   // inside a sentence
@@ -99,7 +99,7 @@ export function renderGuide(input) {
   // the borough most services are in (Manhattan for NYC) goes untagged: only the others say where they are
   const bCount = {}; for (const s of eve) { const b = BOROUGH((byId.get(s.church_id) || {}).locality); bCount[b] = (bCount[b] || 0) + 1; }
   const mainB = Object.keys(bCount).sort((x, y) => bCount[y] - bCount[x])[0];
-  const tagHtml = (s) => { const c = byId.get(s.church_id) || {}; return [s.family ? '<span class="cp-tag t-fam">Families</span>' : "", s.candlelight ? '<span class="cp-tag t-can">Candlelight</span>' : "", streamed(s) ? '<span class="cp-tag t-live">Streamed</span>' : "", s.language && s.language !== "en" ? '<span class="cp-tag t-lang">' + esc({ es: "Spanish", da: "Danish", de: "German", el: "Greek", ko: "Korean", zh: "Chinese", fr: "French", it: "Italian", pl: "Polish" }[s.language] || s.language) + "</span>" : "", (BOROUGH(c.locality) !== mainB ? '<span class="cp-tag">' + esc(BOROUGH(c.locality)) + "</span>" : "")].join(""); };
+  const tagHtml = (s) => { const c = byId.get(s.church_id) || {}; return [s.family ? '<span class="cp-tag t-fam">Families</span>' : "", s.candlelight ? '<span class="cp-tag t-can">Candlelight</span>' : "", streamed(s) ? '<span class="cp-tag t-live">Streamed</span>' : "", s.language && s.language !== "en" ? '<span class="cp-tag t-lang">' + esc({ es: "Spanish", da: "Danish", de: "German", el: "Greek", ko: "Korean", zh: "Chinese", fr: "French", it: "Italian", pl: "Polish", hu: "Hungarian" }[s.language] || s.language) + "</span>" : "", (BOROUGH(c.locality) !== mainB ? '<span class="cp-tag">' + esc(BOROUGH(c.locality)) + "</span>" : "")].join(""); };
   const tm = (s) => '<time datetime="' + (s.at_date || s.service_date) + "T" + (s.at_time || s.start_time) + ":00" + off + '">' + fmT(s.start_time) + "</time>";
   const row = (s) => { const c = byId.get(s.church_id); return '<li data-f="' + flags(s).join(" ") + '"><div class="cg-w"><b>' + link(c, nmOf(c)) + "</b><span>" + esc(s.title || "Christmas Eve " + noun1) + (s.venue_note ? " · " + esc(clip(s.venue_note, 90)) : "") + '</span><div class="cp-tags">' + tagHtml(s) + "</div></div></li>"; };
   // services at the same time share one time heading (4:00 PM has nine churches in NYC): shorter on a phone, easier to scan
