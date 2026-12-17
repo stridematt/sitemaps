@@ -284,3 +284,11 @@ you how to claim your signed copy", and each new order needs that email sent by 
 - Anyone who joins with a free pass code (RALLYFREE4LIFE from the share reward, 25 uses) gets the same Welcome email, so
   they get the book code too.
 - The page no longer says the shipping is free.
+
+**Christmas train alerts (Dec 16 2026, 9:45 PM Pacific).** Matt: "Add a benefit: Christmas Train Alerts. Christmas Trains
+go on sale fast. We monitor when they become available and will notify you when tickets release for 2027 so you don't
+miss it." Tenth benefit on the pass page, first in the checklist under the three tiles: "Christmas train alerts. Trains
+sell out fast. We watch for 2027 tickets and tell you the day they go on sale". Nothing sends these to pass holders
+automatically: the pass buyers' emails are in Squarespace (Content & Memberships), and the 2027 alerts that exist today
+are the free per-ride sign-ups on the train pages (docs/popup-email.md). Sending pass holders the alerts is a job to do
+when 2027 tickets open.

@@ -15,7 +15,7 @@ assert.equal(passOne("<html><head></head><body>member page rtt-sell-bar</body></
 const d = new JSDOM(PASS_ONE_HTML).window.document;
 assert.equal(PASS_NAME, "Christmas Event Lifetime Pass"); assert.equal(d.querySelector("h1").textContent, PASS_NAME);
 assert.match(PASS_LOGO, /Rally_Takes_The_Train_Christmas\.png$/); assert.equal(d.querySelector("img").getAttribute("src"), PASS_LOGO); assert.ok(d.querySelector("img").getAttribute("alt"));
-assert.equal(PASS_BENEFITS.length, 9); assert.deepEqual([...d.querySelectorAll(".rp1-b li b")].map((b) => b.textContent), PASS_BENEFITS.map((b) => b[0]));
+assert.equal(PASS_BENEFITS.length, 10); assert.ok(PASS_BENEFITS.some((b) => b[0] === "Christmas train alerts" && /2027 tickets/.test(b[1]))); assert.deepEqual([...d.querySelectorAll(".rp1-b li b")].map((b) => b.textContent), PASS_BENEFITS.map((b) => b[0]));
 assert.ok(PASS_BENEFITS.some((b) => b[0] === "Unlimited search")); assert.ok(PASS_BENEFITS.some((b) => /^No ads/.test(b[0]))); assert.ok(PASS_BENEFITS.some((b) => b[0] === "A free signed copy of the book" && /You pay only shipping/.test(b[1])));
 assert.ok(!/ad-free|ad free/i.test(d.body.textContent), "not called ad-free any more");
 assert.ok(!/[–—!]|magical/i.test(d.body.textContent)); assert.ok(d.body.textContent.split(/\s+/).length < 240, "one screen of words");

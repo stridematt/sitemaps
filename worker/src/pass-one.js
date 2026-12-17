@@ -25,6 +25,9 @@ export const PASS_BENEFITS = [
   ["No ads, on every page", "Guides, events, trains, museums, the blog"],
   ["Unlimited search", "Without a pass, 2 free searches"],
   ["A free signed copy of the book", "Rally Takes the Train. You pay only shipping"],
+  // Dec 16 2026 (Matt: "Add a benefit: Christmas Train Alerts. Christmas Trains go on sale fast. We monitor when they
+  // become available and will notify you when tickets release for 2027 so you don't miss it.")
+  ["Christmas train alerts", "Trains sell out fast. We watch for 2027 tickets and tell you the day they go on sale"],
   ["Christmas Live without ads", "Christmas around the world, city by city"],
   ["Christmas Eve Express without ads", "Rally\u2019s tracker and the advent calendar"],
   ["Your Christmas planner without ads", "And the Christmas Eve service finder"],
@@ -103,6 +106,8 @@ export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
   + `.rp1-q{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}.rp1-q details{border-radius:14px;background:#fffdf8;box-shadow:0 0 0 1px rgba(43,38,34,.12)}`
   + `.rp1-q summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 14px;font:800 14.5px/1.25 Nunito,sans-serif;color:var(--ink);cursor:pointer;list-style:none}.rp1-q summary::-webkit-details-marker{display:none}.rp1-q summary:after{content:"+";flex:0 0 auto;font:700 20px/1 system-ui,sans-serif;color:var(--green)}.rp1-q details[open] summary:after{content:"\\2212"}`
   + `.rp1-q summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:14px}.rp1-q details p{padding:0 14px 12px!important;font-size:14px;font-weight:600;line-height:1.45;color:var(--mut)}`
+  // ten benefits: three tiles, then seven in two columns; the first of the seven (train alerts) takes the full row
+  + `.rp1-b li:nth-child(4){grid-column:1/-1}`
   // shorter computer screens: tighten rather than scroll
   + `@media (min-width:861px) and (max-height:760px){#rp1{padding-bottom:12px}.rp1-w{row-gap:14px}.rp1-b li.rp1-big{padding:9px 11px 8px}.rp1-big svg{width:22px;height:22px;margin-bottom:4px}.rp1-st{margin-top:9px!important}.rp1-id img{flex-basis:76px;width:76px;height:76px}.rp1-s{margin-top:10px!important}.rp1-go{min-height:54px;margin-top:12px}.rp1-b ul{gap:7px 20px}.rp1-b li span{font-size:13px}.rp1-f{margin-top:10px!important;padding-top:9px!important}}`
   // phones and narrow windows: one column, the button before the list, the short lines under each benefit go
@@ -110,7 +115,7 @@ export const PASS_ONE_CSS = `<style id="rtt-pass-one-css">`
   + `.rp1-id{gap:12px}.rp1-id img{flex-basis:64px;width:64px;height:64px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}.rp1-k{font-size:11.5px}#rp1 h1{font-size:clamp(25px,7.2vw,34px)}`
   + `.rp1-s{display:none}.rp1-p{margin-top:10px;gap:10px}.rp1-p>b{font-size:44px}.rp1-p s{font-size:21px}.rp1-o{font-size:11.5px;white-space:nowrap}.rp1-o2{display:none}.rp1-c{margin-top:6px!important;font-size:15px}.rp1-code i{display:none}`
   + `.rp1-go{max-width:none;min-height:56px;margin-top:10px;font-size:18px}.rp1-st{max-width:none;justify-content:center;margin-top:9px!important;font-size:12.5px;gap:4px 6px}.rp1-st li+li{padding-left:6px}.rp1-in{display:none}`
-  + `.rp1-b{padding:14px 14px 12px;border-radius:18px}.rp1-b h2{margin-bottom:8px!important;font-size:18px}.rp1-b ul{gap:6px}.rp1-b li{grid-column:1/-1;padding-left:27px}.rp1-b li.rp1-big{grid-column:span 2;padding:9px 8px 8px;text-align:center}.rp1-big svg{width:22px;height:22px;margin:0 auto 4px}.rp1-b li.rp1-big b{font-size:13.5px;line-height:1.2}.rp1-q{grid-template-columns:minmax(0,1fr);gap:8px}.rp1-b li:before{width:19px;height:19px;font:800 12px/19px system-ui,sans-serif}.rp1-b li b{font-size:15px}.rp1-b li span{display:none}`
+  + `.rp1-b{padding:14px 14px 12px;border-radius:18px}.rp1-b h2{margin-bottom:8px!important;font-size:18px}.rp1-b ul{gap:6px}.rp1-b li{grid-column:1/-1;padding-left:27px}.rp1-b li.rp1-big{grid-column:span 2;padding:9px 8px 8px;text-align:center}.rp1-big svg{width:22px;height:22px;margin:0 auto 4px}.rp1-b li.rp1-big b{font-size:13.5px;line-height:1.2}.rp1-q{grid-template-columns:minmax(0,1fr);gap:8px}.rp1-b li:before{width:19px;height:19px;font:800 12px/19px system-ui,sans-serif}.rp1-b li b{font-size:15px}.rp1-b li span{display:none}.rp1-b li:nth-child(4) span{display:block;font-size:13px;line-height:1.3}`
   + `.rp1-f{margin-top:10px!important;padding-top:9px!important;font-size:13px}}`
   + `@media (max-width:380px){.rp1-w{gap:11px}#rp1{padding-top:calc(var(--rp1-top,96px) + 8px)}.rp1-id img{flex-basis:56px;width:56px;height:56px}.rp1-p{margin-top:6px}.rp1-p>b{font-size:40px}.rp1-go{min-height:54px;margin-top:8px}.rp1-st{margin-top:7px!important;font-size:12px}.rp1-b{padding:12px 12px 10px}.rp1-b ul{gap:4px}.rp1-b li b{font-size:14.5px}.rp1-f{margin-top:8px!important;padding-top:8px!important;font-size:12.5px}}`
   + `@media (prefers-reduced-motion:reduce){.rp1-go{transition:none}}`
