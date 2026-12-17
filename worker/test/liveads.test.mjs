@@ -39,7 +39,7 @@ await t('the first video has no ad; the next one does: card up, video paused and
   next(pl, 1); await sleep(200);
   const card = d.querySelector('.rgm .stage > .rla'); assert.ok(card && !card.hidden); assert.ok(pl.m.classList.contains('rla-on'));
   assert.equal(card.querySelectorAll('ins.adsbygoogle[data-ad-slot="8923300643"]').length, 1); assert.equal(w.adsbygoogle.length, 1, 'asked Google once');
-  assert.equal(card.querySelector('.rla__k').textContent, 'Advertisement'); assert.equal(card.querySelector('.rla__go').textContent, 'Next video');
+  assert.equal(card.querySelector('.rla__k').textContent, 'Advertisement'); assert.match(card.querySelector('.rla__go').textContent, /^Next video/);
   assert.ok(pl.vs[1]._paused && pl.vs[1].muted, 'the video under the card waits'); assert.ok(!pl.vs[0]._paused, 'other videos are not touched');
   assert.equal(w.__ev[0][0], 'live_ad_view'); assert.equal(w.__ev[0][1].ad_number, 1);
 });
@@ -60,6 +60,20 @@ await t('the player\'s own swipe, wheel and arrow keys do not reach it while the
   d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
   assert.equal(keys, 0, 'the arrow continued instead of skipping'); assert.ok(card.hidden);
   d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })); assert.equal(keys, 1, 'with no card the player gets its keys');
+});
+await t('phones: the button is last and thumb sized, the card says to swipe up, and a swipe up outside the ad continues', async () => {
+  assert.match(LA_CSS, /@media \(max-width:640px\),\(pointer:coarse\)\{[^@]*\.rla__go\{min-height:58px/); assert.ok(LA_CSS.includes('env(safe-area-inset-bottom)'));
+  assert.ok(LA_CSS.includes('.rgm .rla__h1{display:none}.rgm .rla__h2{display:inline}'));
+  const { w, d, open, next } = world(); const pl = open(); let reached = 0; ['touchstart', 'touchmove', 'touchend'].forEach((e) => pl.m.addEventListener(e, () => reached++));
+  await sleep(30); next(pl, 1); await sleep(200); const card = d.querySelector('.rla');
+  assert.equal(card.lastElementChild.className, 'rla__go', 'the button is the last thing on the card'); assert.match(card.querySelector('.rla__h2').textContent, /Swipe up to keep watching/);
+  const touch = (el, type, y) => { const e = new w.Event(type, { bubbles: true }); e.touches = type === 'touchend' ? [] : [{ clientY: y }]; e.changedTouches = [{ clientY: y }]; el.dispatchEvent(e); };
+  // a swipe that starts on the ad itself does nothing (that is the reader scrolling or tapping the ad)
+  const box = card.querySelector('.rla__box'); touch(box, 'touchstart', 600); touch(box, 'touchend', 300); assert.ok(!card.hidden);
+  // a swipe down does nothing; a swipe up on the card continues
+  touch(card, 'touchstart', 300); touch(card, 'touchend', 600); assert.ok(!card.hidden);
+  touch(card, 'touchstart', 600); touch(card, 'touchmove', 500); touch(card, 'touchend', 480);
+  assert.ok(card.hidden && !pl.vs[1]._paused); assert.equal(w.__ev[1][1].method, 'swipe'); assert.equal(reached, 0, 'the player never saw those touches');
 });
 await t('no fill: the card puts itself away and the video plays', async () => {
   const { w, d, open, next } = world(); const pl = open(); await sleep(30);
