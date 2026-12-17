@@ -292,3 +292,18 @@ sell out fast. We watch for 2027 tickets and tell you the day they go on sale". 
 automatically: the pass buyers' emails are in Squarespace (Content & Memberships), and the 2027 alerts that exist today
 are the free per-ride sign-ups on the train pages (docs/popup-email.md). Sending pass holders the alerts is a job to do
 when 2027 tickets open.
+
+## Side banners on Christmas Live: the pass, not Viator (Dec 16 2026, 10:10 PM Pacific)
+
+Matt: "swap out these viator banners with a christmas lifetime pass ad banner on both sides. make it look nice with
+rally in wreath. not too much text." `worker/src/liverails.js`, `worker/test/liverails.test.mjs`.
+- Both rails beside https://www.rallytakesthetrain.com/christmas-live-around-the-world are our own banner now: a dark
+  green card with a candy cane ribbon, Rally in the wreath, "Christmas Lifetime Pass", three lines (No ads, Unlimited
+  search, Free signed book), the price from pass-promo.js ($29.99, one time) and a red "Get the pass" button. The whole
+  card links to https://www.rallytakesthetrain.com/ad-free.
+- Same place and rules as before: only on screens at least 1560px wide and 820px tall, never for pass holders or the
+  kids view, steps aside for the footer. No "Ad" label or commission note, since it is our own offer.
+- Viator's script is no longer loaded on this page. Viator still has its banner on event pages (`viator-banner.js`).
+  The Viator rails are in git at commit 4ede54cc if they come back.
+- GA4: `pass_banner_view` and `pass_banner_click`, `placement` `live_rail_left` or `live_rail_right`
+  (`viator_banner_view` and `viator_banner_click` stop for these two placements).
