@@ -667,8 +667,8 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-on mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:#f0b429;text-decoration-thickness:2px;text-underline-offset:3px}'+
 '.s-tg{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;vertical-align:2px;font-family:inherit}'+
 '.s-tg--free{background:#e6f5ea;color:var(--ss-grn)}.s-tg--days{background:#fde8e7;color:#b3261e}'+
-'.s-prw{display:grid;grid-template-columns:minmax(0,1fr)}.s-pr-g,.s-pr-d{min-width:0}'+
-'@media (max-width:640px){.s-prw{gap:8px;padding:6px 12px 4px}.s-prw .s-o.s-gpo,.s-prw .s-hc{margin:0}.s-pr2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"g d" "h h" "f f" "c c"}.s-pr2 .s-pr-g{grid-area:g}.s-pr2 .s-pr-d{grid-area:d}.s-pr2 .s-pr-h{grid-area:h}.s-pr2 .s-pr-f{grid-area:f}.s-pr2 .s-pr-c{grid-area:c}.s-pr-f{min-width:0}.s-prw .s-pr-f .s-o.s-gpo{margin:0;min-height:48px;padding:7px 10px;gap:8px}.s-prw .s-pr-f .s-ib{width:30px;height:30px;border-radius:9px}.s-prw .s-pr-f .s-on{font-size:14.5px}.s-prw .s-pr-f .s-ar{display:none}'+
+'.s-prw{display:grid;grid-template-columns:minmax(0,1fr)}.s-pr-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:4px 12px;min-width:0}.s-pr-t .s-o.s-gpo{margin:0;min-width:0}.s-pr-t .s-ar{display:none}.s-pr-g,.s-pr-d{min-width:0}'+
+'@media (max-width:640px){.s-prw{gap:8px;padding:6px 12px 4px}.s-prw .s-o.s-gpo,.s-prw .s-hc{margin:0}.s-pr2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"g d" "h h" "t t"}.s-pr2 .s-pr-g{grid-area:g}.s-pr2 .s-pr-d{grid-area:d}.s-pr2 .s-pr-h{grid-area:h}.s-pr2 .s-pr-t{grid-area:t}.s-prw .s-pr-t{margin:0;gap:8px}.s-prw .s-pr-t .s-o.s-gpo{min-height:52px;padding:8px 10px;gap:8px}.s-prw .s-pr-t .s-ib{width:30px;height:30px;border-radius:9px}.s-prw .s-pr-t .s-on{font-size:14px;line-height:1.25}.s-prw .s-pr-t .s-om{display:none}'+
 '.s-pr2 .s-o.s-gpo{min-height:52px;padding:8px 10px;gap:8px}.s-pr2 .s-gpo .s-ar{display:none}.s-pr2 .s-gpo .s-ib{width:30px;height:30px;border-radius:9px}.s-pr2 .s-gpo .s-on{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:14px;line-height:1.25}.s-pr2 .s-gpo .s-tg{margin:0}'+
 '.s-prw .s-hc{padding:8px 10px;gap:6px 10px}.s-prw .s-hc>.s-ib{display:none}.s-prw .s-hc>.s-t{flex:0 1 auto}.s-prw .s-hc{flex-wrap:nowrap;justify-content:space-between}.s-prw .s-hp{flex:0 1 auto;margin-left:auto;gap:6px}.s-prw .s-o.s-hpo{flex:0 0 auto;min-height:40px;padding:3px 10px}.s-prw .s-hpo .s-on{font-size:13px}.s-prw .s-hpo .s-om{font-size:11.5px}}'+
 '@media (max-width:380px){.s-prw .s-hc{flex-wrap:wrap;justify-content:flex-start}.s-prw .s-hc>.s-ib{display:flex;width:30px;height:30px}.s-prw .s-hp{flex:1 1 100%}.s-prw .s-o.s-hpo{flex:1 1 0}}'+
@@ -773,11 +773,24 @@ function moreLabel(L){var c={},o=[],k,x;L.forEach(function(e){k=e.getAttribute('
    pressed a key and results lie below what they can see (above the phone keyboard too), a button says "8 more results
    below" with a bobbing arrow and the list's bottom fades. Any scroll, tap, key or new search puts it away; a tap on
    it closes the keyboard and scrolls the list down. */
+/* Dec 16 2026 (Matt: "auto pull to first result so they still get something but see at least 2 of the promotions"):
+   when the first result is below what can be seen, the list scrolls so the last two rows of the promo box (on phones
+   the flight and rental car cards) sit at the top with the first result under them. Not while the out-of-searches
+   offer is showing (it would scroll away), not when the first result is already in view. */
+function pullFirst(){if(!lsEl||!root||root.hidden)return;var pr=list.querySelector('.s-prw');if(!pr||list.querySelector('.s-left--out'))return;
+ var r0=pr.nextElementSibling;while(r0&&!r0.querySelector('[role=option]'))r0=r0.nextElementSibling;var o=r0&&r0.querySelector('[role=option]');if(!o)return;
+ var lb=lsEl.getBoundingClientRect(),vv=w.visualViewport,bot=vv?Math.min(lb.bottom,vv.offsetTop+vv.height):lb.bottom;
+ if(o.getBoundingClientRect().bottom<=bot-8)return;
+ var tops=[];[].forEach.call(pr.children,function(c){if(!c.offsetHeight)return;var t=Math.round(c.getBoundingClientRect().top);if(tops.indexOf(t)<0)tops.push(t)});tops.sort(function(a,b){return a-b});if(tops.length<3)return;
+ var y=lsEl.scrollTop+tops[tops.length-2]-lb.top-10,need=lsEl.scrollTop+o.getBoundingClientRect().bottom-bot+12;
+ lsEl.scrollTop=Math.max(0,Math.min(y,Math.max(need,0)))}
 function moreHide(){clearTimeout(mT);mT=0;if(moreB&&!moreB.hidden){moreB.hidden=true;panel.classList.remove('s-hasmore')}}
 function moreArm(){moreHide();mArm=Date.now();if(moreB)mT=setTimeout(moreShow,2000)}
 function moreScroll(){if(Date.now()-mArm>400)moreHide()}
 function moreShow(){mT=0;if(!root||root.hidden||!lsEl||!moreB)return;if(lsEl.scrollHeight-lsEl.scrollTop-lsEl.clientHeight<60)return;
  var lb=lsEl.getBoundingClientRect(),vv=w.visualViewport,vis=vv?Math.min(lb.bottom,vv.offsetTop+vv.height):lb.bottom,n=0;
+ var f0=null;[].some.call(list.querySelectorAll('[role=option]'),function(o){if(!/^(book|hub|gift_promo|hotel|decor|flight|car|all|page)$/.test(o.getAttribute('data-t'))){f0=o;return true}});
+ if(f0){var fr=f0.getBoundingClientRect();if(fr.top<vis&&fr.bottom>vis-84)return}   // Dec 16 2026: never cover the first result (pullFirst parks it near the bottom)
  var L=[];list.querySelectorAll('[role=option]').forEach(function(o){if(o.getBoundingClientRect().top>vis-24)L.push(o)});n=L.length;
  if(!n)return;moreN=n;moreTo=L[0];moreTx.textContent=moreLabel(L);
  moreB.style.bottom=Math.max(16,Math.round(panel.getBoundingClientRect().bottom-vis+16))+'px';
@@ -1019,15 +1032,18 @@ function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(
  if(dl>0&&j.kind!=='eve'&&((g||ev||tr||ex)||DECOR_RX.test(q)))pd='<div class="s-pr-d" role="presentation">'+opt('decor',i++,DECOR,box('tree'),'Still need to decorate?<span class="s-gx2"> Our picks for your home</span>','Decorations for the tree, front door, mantel and table','','','s-gpo')+'</div>';
  // Dec 16 2026 (Matt: "add another button below hotels in search that says need a last minute flight for the holidays?"):
  // Kiwi.com through Travelpayouts (kiwi.tpk.lv), Dec 1 to Jan 1, wherever the hotel card could show
- var fn=new Date(),pf='';if(j.kind!=='eve'&&(g||ev||tr||ex)&&(fn.getMonth()===11||(fn.getMonth()===0&&fn.getDate()<=1)))pf='<div class="s-pr-f" role="presentation">'+opt('flight',i++,FLY,box('plane'),'Need a last minute flight<span class="s-gx2"> for the holidays</span>?','Compare cheap flights home for Christmas and New Year\u2019s','<span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo','s-gpo')+'</div>';
- // Dec 16 2026 (Matt: "also need a rental car for the holidays?"): GetRentACar through Travelpayouts, same rule as flights
- if(pf)pf+='<div class="s-pr-f s-pr-c" role="presentation">'+opt('car',i++,CAR,box('car'),'Need a rental car<span class="s-gx2"> for the holidays</span>?','Compare rental cars for Christmas and New Year\u2019s trips','<span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo','s-gpo')+'</div>';
+ var fn=new Date(),pf='',NT='<span class="s-vh"> (opens in a new tab)</span>',NA=' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo';
+ // Dec 16 2026 (Matt: "make it better"): flight and rental car share one row, like gift and decorations, so the promo
+ // box is a row shorter and the first result comes up sooner
+ if(j.kind!=='eve'&&(g||ev||tr||ex)&&(fn.getMonth()===11||(fn.getMonth()===0&&fn.getDate()<=1)))pf='<div class="s-pr-t" role="presentation">'+
+  opt('flight',i++,FLY,box('plane'),'Need a <span class="s-gx2">last minute </span>flight?','Cheap flights home for the holidays',NT,NA,'s-gpo')+
+  opt('car',i++,CAR,box('car'),'Need a rental car?','For your Christmas and New Year\u2019s trips',NT,NA,'s-gpo')+'</div>';
  if(pv||ph||pd||pf)h+='<div class="s-prw'+(pv&&pd?' s-pr2':'')+'" role="presentation">'+pv+ph+pf+pd+'</div>';
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.kind==='train'?['tr','g','ev','xt','ex','ch','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';
- list.innerHTML=(total&&!pageOnly(j)?leftLine():'')+h;index();
+ list.innerHTML=(total&&!pageOnly(j)?leftLine():'')+h;index();if(!refilter&&lsEl)lsEl.scrollTop=0;if(!refilter&&total)setTimeout(pullFirst,0);
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;if(total)spend(pk,j);logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
  if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub|gift_promo|hotel|decor|flight|car)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
