@@ -5779,7 +5779,11 @@ function mdCollapseLinks(html) {
 /* ---- Nov 30 2026 (owner request): the "Rally's promise to parents" box (aside.rtt-vf, rewritten in the page by the
    rtt-vf-v2 script) becomes a smaller one that says plainly that every event was researched and confirmed, with
    what we check folded away. New class (rtt-conf) so the old script leaves it alone. ---- */
-var MD_CF_CHECKS = ["Dates, times and the exact address", "Ticket prices for adults, kids and families", "Age range and what kids can do", "Parking and public transit", "Restrooms, changing stations and stroller access", "Accessibility and sensory-friendly options", "Indoors or outdoors, and the bad-weather plan", "How big a crowd to expect"];
+/* Dec 18 2026 (Matt, Chicago audit): the list names only what we check for every event (dates, times, address, price,
+   ages). It used to also claim parking, restrooms, changing stations, accessibility, the weather plan and crowd size,
+   which most cards don't show. Every language list keeps the same three lines. */
+var MD_CF_CHECKS = ["Dates, times and the exact address", "Ticket prices for adults, kids and families", "Age range and what kids can do"];
+var MD_CF_SUMMARY = "What we check for every event";
 var MD_CHECK_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function mdConfirmBox(city) {
   if (MD_FR) return mdFoundBoxFr(MD_FR_HTML, city);
@@ -5788,9 +5792,9 @@ function mdConfirmBox(city) {
   if (MD_IT) return mdFoundBoxIt(MD_FR_HTML, city);
   if (MD_ES) return mdFoundBoxEs(MD_FR_HTML, city);
   if (MD_PT) return mdFoundBoxPt(MD_FR_HTML, city);
-  return `<aside class="rtt-conf" aria-labelledby="rtt-conf-h"><div class="rtt-conf__top"><span class="rtt-conf__badge" aria-hidden="true">${MD_CHECK_SVG.replace('width="14" height="14"', 'width="22" height="22"')}</span><div><p class="rtt-conf__k">Researched and confirmed</p><h2 class="rtt-conf__h" id="rtt-conf-h">Rally Takes the Train has confirmed all ${city} Christmas events</h2></div></div>`
-    + `<p class="rtt-conf__p">We researched every event and confirmed the details parents ask about most on the organizer’s own website, so you don’t have to. You can plan your Christmas with confidence.</p>`
-    + `<details class="rtt-conf__x"><summary><span>See the details parents ask about most</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
+  return `<aside class="rtt-conf" aria-labelledby="rtt-conf-h"><div class="rtt-conf__top"><span class="rtt-conf__badge" aria-hidden="true">${MD_CHECK_SVG.replace('width="14" height="14"', 'width="22" height="22"')}</span><div><p class="rtt-conf__k">Researched and confirmed</p><h2 class="rtt-conf__h" id="rtt-conf-h">We check every ${city} Christmas event we list</h2></div></div>`
+    + `<p class="rtt-conf__p">We check every event’s date, time, address, price and ages on the organizer’s own website. When an organizer hasn’t posted something, the listing says so.</p>`
+    + `<details class="rtt-conf__x"><summary><span>${MD_CF_SUMMARY}</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
     + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/christmas-events/organizer">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></aside>`;
 }
 /* where the "Coming up" card goes: right under the Top picks box (nav#rtt-big), owner request Nov 30 2026; if a page
@@ -5832,8 +5836,8 @@ function mdFoundBox(tldr, city) {
   const h = total ? `${total} Christmas events in ${city}, researched and confirmed` : `Every Christmas event in ${city}, researched and confirmed`;
   return `<section class="rtt-conf rtt-conf--found" aria-labelledby="rtt-conf-h"><div class="rtt-conf__top"><span class="rtt-conf__badge" aria-hidden="true">${MD_CHECK_SVG.replace('width="14" height="14"', 'width="22" height="22"')}</span><div><p class="rtt-conf__k">What Rally found</p><h2 class="rtt-conf__h" id="rtt-conf-h">${h}</h2></div></div>`
     + (keep.length ? `<ul class="rtt-conf__f">${keep.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
-    + `<p class="rtt-conf__p">We confirmed the details parents ask about most on each organizer’s own website, so you don’t have to${when ? `. Last checked <time datetime="${iso}">${when}</time>` : ""}.</p>`
-    + `<details class="rtt-conf__x"><summary><span>See the details parents ask about most</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
+    + `<p class="rtt-conf__p">We check every event’s date, time, address, price and ages on the organizer’s own website. When an organizer hasn’t posted something, the listing says so${when ? `. Last checked <time datetime="${iso}">${when}</time>` : ""}.</p>`
+    + `<details class="rtt-conf__x"><summary><span>${MD_CF_SUMMARY}</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
     + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/christmas-events/organizer">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></section>`;
 }
 /* Dec 1 2026 (owner request, after the French audit): every number a French page states is the page's own count, the
@@ -6258,12 +6262,12 @@ function mdFrStale(html) {
 }
 /* the same box in French, built from the cards (the French pages' own summary box is written differently) */
 var MD_FR_HTML = "";
-var MD_CF_CHECKS_FR = ["Les dates, les horaires et l’adresse exacte", "Les tarifs adultes, enfants et familles", "L’âge conseillé et ce que les enfants peuvent faire", "Le stationnement et les transports en commun", "Les toilettes, les tables à langer et l’accès poussette", "L’accessibilité et les options adaptées", "En intérieur ou en extérieur, et le plan B s’il pleut", "L’affluence à prévoir"];
+var MD_CF_CHECKS_FR = ["Les dates, les horaires et l’adresse exacte", "Les tarifs adultes, enfants et familles", "L’âge conseillé et ce que les enfants peuvent faire"];
 function mdFoundBoxFr(html, city) { return frTypo(mdFoundBoxFr0(html, city)); }
-var MD_CF_CHECKS_DE = ["Termine, Uhrzeiten und die genaue Adresse", "Eintrittspreise für Erwachsene, Kinder und Familien", "Empfohlenes Alter und was Kinder dort machen können", "Parken und öffentliche Verkehrsmittel", "Toiletten, Wickelräume und Zugang mit Kinderwagen", "Barrierefreiheit und reizarme Angebote", "Drinnen oder draußen, und was bei schlechtem Wetter passiert", "Wie voll es wird"];
-var MD_CF_CHECKS_NL = ["Data, tijden en het precieze adres", "Prijzen voor volwassenen, kinderen en gezinnen", "Leeftijd en wat kinderen er kunnen doen", "Parkeren en openbaar vervoer", "Toiletten, verschoontafels en toegang met de buggy", "Toegankelijkheid en prikkelarme opties", "Binnen of buiten, en wat er gebeurt bij slecht weer", "Hoe druk het wordt"];
-var MD_CF_CHECKS_IT = ["Date, orari e indirizzo esatto", "Prezzi per adulti, bambini e famiglie", "Età consigliata e cosa possono fare i bambini", "Parcheggio e mezzi pubblici", "Bagni, fasciatoi e accesso con il passeggino", "Accessibilità e opzioni a bassa stimolazione", "Al chiuso o all’aperto, e cosa succede col maltempo", "Quanta gente aspettarsi"];
-var MD_CF_CHECKS_ES = ["Fechas, horarios y la dirección exacta", "Precios para adultos, niños y familias", "Edad recomendada y qué pueden hacer los niños", "Aparcamiento y transporte público", "Baños, cambiadores y acceso con carrito", "Accesibilidad y opciones de baja estimulación", "Interior o exterior, y qué pasa si hace mal tiempo", "Cuánta gente esperar"];
+var MD_CF_CHECKS_DE = ["Termine, Uhrzeiten und die genaue Adresse", "Eintrittspreise für Erwachsene, Kinder und Familien", "Empfohlenes Alter und was Kinder dort machen können"];
+var MD_CF_CHECKS_NL = ["Data, tijden en het precieze adres", "Prijzen voor volwassenen, kinderen en gezinnen", "Leeftijd en wat kinderen er kunnen doen"];
+var MD_CF_CHECKS_IT = ["Date, orari e indirizzo esatto", "Prezzi per adulti, bambini e famiglie", "Età consigliata e cosa possono fare i bambini"];
+var MD_CF_CHECKS_ES = ["Fechas, horarios y la dirección exacta", "Precios para adultos, niños y familias", "Edad recomendada y qué pueden hacer los niños"];
 function mdFoundBoxEs(html, city) {
   const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
   const chip = (t) => cs.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights"), parade = chip("parade"), market = chip("market");
@@ -6284,7 +6288,7 @@ function mdFoundBoxEs(html, city) {
     + `<details class="rtt-conf__x"><summary><span>Qué comprobamos</span><span class="rtt-conf__n">${MD_CF_CHECKS_ES.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS_ES.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
     + `<p class="rtt-conf__o">Rally Takes the Train no organiza estos planes: publicamos lo que nos cuentan sus organizadores. ¿Organizas alguno? <a href="/christmas-events/organizer">Verifica tu ficha</a> o <a href="/list-your-christmas-event">añádelo gratis</a> (páginas en inglés), con estadísticas gratis de tu evento.</p></section>`;
 }
-var MD_CF_CHECKS_PT = ["Datas, horários e a morada exata", "Preços para adultos, crianças e famílias", "Idade recomendada e o que as crianças podem fazer", "Estacionamento e transportes públicos", "Casas de banho, fraldários e acesso com carrinho", "Acessibilidade e opções com poucos estímulos", "Interior ou exterior, e o que acontece se estiver mau tempo", "Quanta gente esperar"];
+var MD_CF_CHECKS_PT = ["Datas, horários e a morada exata", "Preços para adultos, crianças e famílias", "Idade recomendada e o que as crianças podem fazer"];
 function mdFoundBoxPt(html, city) {
   const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
   const chip = (t) => cs.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights"), parade = chip("parade"), market = chip("market");
