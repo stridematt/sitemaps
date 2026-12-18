@@ -191,8 +191,10 @@ test("city page confirmed box", () => {
   const withVf = ORIGIN.replace('<div class="rtt-xf" id="find"></div>', '<aside class="rtt-vf" aria-labelledby="rtt-vf-h"><p class="rtt-vf__k">Rally&rsquo;s promise to parents</p><h2 class="rtt-vf__h" id="rtt-vf-h">Every Testville event has to earn its spot on this list</h2></aside><div class="rtt-xf" id="find"></div>');
   const out = M.addMultiDates(withVf, "2026-12-02");
   assert.ok(!/class="rtt-vf"/.test(out), "old box gone (and with it the script that rewrites it)");
-  assert.match(out, /<h2 class="rtt-conf__h" id="rtt-conf-h">Rally Takes the Train has confirmed all Testville Christmas events<\/h2>/);
-  assert.match(out, /<details class="rtt-conf__x"><summary><span>See the details parents ask about most<\/span><span class="rtt-conf__n">8<\/span><\/summary>/);
+  assert.match(out, /<h2 class="rtt-conf__h" id="rtt-conf-h">We check every Testville Christmas event we list<\/h2>/);
+  // Dec 18 2026: only what we check for every event (no parking, restrooms or crowd claims)
+  assert.match(out, /<details class="rtt-conf__x"><summary><span>What we check for every event<\/span><span class="rtt-conf__n">3<\/span><\/summary>/);
+  assert.ok(!/Restrooms|Parking and public transit|crowd to expect|with confidence/.test(out), "no claims we don't check");
   assert.ok(!/<details class="rtt-conf__x" open/.test(out), "the checklist starts folded");
   assert.ok(out.includes('href="/christmas-events/organizer">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>'));
 });
@@ -219,7 +221,8 @@ test("city page found + confirmed box", () => {
   assert.match(out, /<li><a href="#free-events"><strong>3 free events<\/strong><\/a>, including Testville Tree Lighting<\/li>/);
   assert.match(out, /<li><strong>Meet Santa:<\/strong>/); assert.match(out, /<li><strong>Season:<\/strong> October 28 to January 3<\/li>/);
   assert.match(out, /Last checked <time datetime="2026-11-26">November 26, 2026<\/time>\./);
-  assert.match(out, /<span>See the details parents ask about most<\/span>/);
+  assert.match(out, /<span>What we check for every event<\/span>/);
+  assert.match(out, /We check every event’s date, time, address, price and ages on the organizer’s own website\./);
   assert.ok(!/nearby Elmtown/.test(out), "simplified: the first bullet's detail is folded into the heading");
 });
 
