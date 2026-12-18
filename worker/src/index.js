@@ -14035,6 +14035,13 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
       // rule in src/adfree-gate.js holds (src/pass-one.js passOpen).
       async function passOpenRes(req, res) {
         try {
+          // Dec 18 2026: the cart and account pages go straight to Squarespace and back, so they still carried the header's
+          // AdSense code (and fetched Google's script early). AdSense off and its remnants out there too (src/adsense-off.js).
+          if (res && res.status === 200 && req.method === "GET" && (res.headers.get("content-type") || "").includes("text/html") && /^\/(cart|account)(\/|$)/.test(new URL(req.url).pathname)) {
+            const body = await resText(res), hh = new Headers(res.headers); hh.delete("content-length");
+            let fixed = body; try { fixed = adsenseOff(body); } catch (e) { fixed = body; }
+            return textRes(fixed, { status: 200, headers: hh });
+          }
           if (!res || res.status !== 401 || req.method !== "GET" || !(res.headers.get("content-type") || "").includes("text/html")) return res;
           const path = new URL(req.url).pathname;
           if (path.replace(/\/+$/, "") !== "/ad-free") return res;
