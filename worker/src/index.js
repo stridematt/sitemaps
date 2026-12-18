@@ -5717,8 +5717,12 @@ __name(slimCopy, "slimCopy");
 /* Dec 2 2026 (owner request, Chicago over Google's 2MB read): an event with more than this many dated performances
    gets one Event node for the whole run instead of a node per date. */
 const LD_DATE_CAP = 8;
-function mdLd(html, ids, mod) {
+/* Dec 18 2026 (Matt, Chicago audit): a run that is still going kept a dated copy for every night that had already
+   passed (Chicago served 24 ended Events: the early Santa Days, sing-alongs, fireworks and brunches). With `day` set,
+   dates before it get no node; the card and the event's own page still list them. */
+function mdLd(html, ids, mod, day) {
   ids = ids || new Map();
+  const ahead = (r) => !day || !/^\d{4}-\d{2}-\d{2}$/.test(day) || r[0] >= day;
   const cards = mdCards(html), byUrl = new Map();
   for (const c of cards) if (c.href) byUrl.set(c.href.replace(/^https?:\/\/[^/]+/, ""), c);
   const offAny = (html.match(/"startDate":\s*"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?([+-]\d{2}:\d{2})"/) || [])[1] || "";
@@ -5741,7 +5745,7 @@ function mdLd(html, ids, mod) {
       const one = (r, i) => { const e = i > 0 ? slimCopy(n) : { ...n }; if (i > 0) e["@id"] = `${n["@id"] || n.url}-${r[0].replace(/-/g, "")}${r[1] ? r[1].replace(":", "") : ""}`; e.startDate = at(r[0], r[1]); e.endDate = r[2] ? at(r[0], r[2]) : r[1] ? at(r[0], r[1]) : r[0]; if (!r[2] && r[1]) delete e.endDate; if (e["@id"]) { ids.set(`${c.id}|${r[0]}|${r[1] || ""}`, e["@id"]); if (!ids.has(`${c.id}|${r[0]}`)) ids.set(`${c.id}|${r[0]}`, e["@id"]); } return e; };
       if (range) {
         const e = { ...n }; if (e["@id"]) ids.set(c.id, e["@id"]); e.startDate = range[1] ? at(range[0], range[1]) : range[0]; e.endDate = range[2] ? at(range[3], range[2]) : range[3]; out.push(e);
-        const inRun = occ.filter((r) => r[0] >= range[0] && r[0] <= range[3] && r[1]);
+        const inRun = occ.filter((r) => r[0] >= range[0] && r[0] <= range[3] && r[1] && ahead(r));
         if (inRun.length <= LD_DATE_CAP) inRun.forEach((r) => out.push(one(r, 1)));
       } else if (occ.length > LD_DATE_CAP) {
         /* a long run (a daily Santa visit, a month of shows): one node from the first date to the last, no copy per
@@ -5749,7 +5753,10 @@ function mdLd(html, ids, mod) {
         const f = occ[0], l = occ[occ.length - 1], e = { ...n };
         e.startDate = at(f[0], f[1]); e.endDate = l[2] ? at(l[0], l[2]) : l[1] ? at(l[0], l[1]) : l[0];
         if (e["@id"]) ids.set(c.id, e["@id"]); out.push(e);
-      } else occ.forEach((r, i) => out.push(one(r, i)));
+      } else {
+        const fut = occ.filter(ahead);
+        (fut.length ? fut : occ).forEach((r, i) => out.push(one(r, i)));
+      }
       changed = true;
     }
     if (!changed) return all;
@@ -10955,7 +10962,7 @@ function addMultiDates(html, today) {
   html = null;   // Dec 13 2026 (memory): the page before its cards were dated is not needed past this point
   const L = mdLocalNow(out), ids = new Map(), nmL = L ? L.mins : 12 * 60, dayL = L ? L.day : today;
   const stamp = `${dayL}T${String(Math.floor(nmL / 60)).padStart(2, "0")}:${String(nmL % 60).padStart(2, "0")}${L ? L.off : ""}`;
-  try { out = mdLd(out, ids, L ? stamp : null); } catch (e) { console.log("md ld", e && e.message); }
+  try { out = mdLd(out, ids, L ? stamp : null, dayL); } catch (e) { console.log("md ld", e && e.message); }
   try { out = mdPubDate(out, (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, "")); } catch (e) { console.log("pub date", e && e.message); }
   try { out = mdFreshDates(out, dayL, L ? `${dayL}T${String(Math.floor(nmL / 60)).padStart(2, "0")}:00${L.off}` : `${dayL}T00:00:00Z`); } catch (e) { console.log("fresh dates", e && e.message); }
   const canon = mdCanon(out), mdPath = canon ? canon.replace(/^https?:\/\/[^/]+/, "") + ".md" : "";

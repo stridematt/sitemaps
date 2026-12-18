@@ -427,6 +427,13 @@ full check found these, all fixed from data we already had. Run the same check o
   three stored nodes for the Nutcracker became three copies of every performance (Chicago: 32 duplicate date nodes
   from 7 events). Keep one node per event page `url` and let the Worker add the dates. Check: count `(url, startDate)`
   pairs on the served page; every pair once.
+- **Nights that have passed get no node** (Dec 18 2026). `mdLd(html, ids, mod, day)` skips dated copies before `day`
+  (the page's local day); before that, a run still going kept a node for every night already over (Chicago served 24
+  ended Events). The card and the event page still list every date. Test: `test/ldfuture.test.mjs`.
+- **Fixing a stored post by hand** (Chicago audit, Dec 18 2026): the PUT is refused with "Nonexistent member account:
+  null" when the post has no `authorId`; set it to `Static.SQUARESPACE_CONTEXT.authenticatedAccount.id` first, and
+  decode the `crumb` cookie (`decodeURIComponent`) for `X-CSRF-Token`. A cancelled event loses its card and plan row on
+  the guide, and its event page gets `eventStatus` EventCancelled and a "Cancelled" line in place of the tickets button.
 
 Quick way to run it: fetch the live page and every event page it links (from the Mac shell, 2 at a time, retry 429s
 slowly), then compare each city Event node with its card's `data-cal` and with its event page's Event node. The
