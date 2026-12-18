@@ -43,6 +43,8 @@ export const LA_ON = true;
    three videos, ad, two, ad, three, ad. Phones and computers alike. The count carries on if the player is closed and
    opened again, and a card that could not be shown (no room, Mediavine not ready) is tried again on the next video. */
 export const LA_GAPS = [2, 3];
+export const LA_WARM = true;        // load the first ad while the first video plays (see warm() below)
+export const LA_WARM_MS = 8000;     // give up warming after this long
 export const LA_MV_SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';   // the site's Mediavine slot (src/mediavine.js)
 export const LA_MIN_STAGE = 560;    // px of player needed for the card with a 300x250 in Mediavine's 350px frame
 export const LA_NOFILL_MS = 5000;
@@ -94,6 +96,8 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   // the ring is skipped for a focus the script made on a touch screen (.rla-auto) and is back the moment a key is used.
   "@media (max-width:640px) and (min-height:650px) and (max-height:780px),(pointer:coarse) and (min-height:650px) and (max-height:780px){.rgm .rla{padding-top:68px}.rgm .rla .rla__box{margin:-24px 0}.rgm .rla .rla__k,.rgm .rla .rla__h{position:relative;z-index:1}.rgm .rla .rla__h{display:block;margin:0;font-size:13.5px}}",
   "@media (pointer:coarse){.rgm .rla-auto:focus-visible,.rgm .rla .rla-auto:focus-visible{outline:none}}",
+  // (Mediavine leaves a slot at opacity:0 empty; at .01 it fills, and nothing can be seen of it)
+  ".rgm .rla.rla--warm{opacity:.01;pointer-events:none;z-index:0}",
   "html.rtt-adfree .rgm .rla,html.rtt-kids-mode .rgm .rla{display:none!important}",
 ].join("") + "</style>";
 
@@ -101,7 +105,7 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
 export const LA_JS = [
   "(function(w,d){",
   "if(w.__rttLa)return;w.__rttLa=1;",
-  'var H=d.documentElement,GAPS=w.__rttLaGaps||' + JSON.stringify(LA_GAPS) + ',since=0,gi=0,NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
+  'var H=d.documentElement,WARM=' + (LA_WARM ? 1 : 0) + ',GAPS=w.__rttLaGaps||' + JSON.stringify(LA_GAPS) + ',since=0,gi=0,NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
   'function noAds(){try{if(w.rttNoAds||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}',
   'function ga(n,p){try{if(typeof w.gtag==="function")w.gtag("event",n,p)}catch(e){}}',
   // Mediavine's script must already be on the page (the site loads it for visitors who get ads); this file never loads it
@@ -112,15 +116,14 @@ export const LA_JS = [
   'd.addEventListener("keydown",function(){var a=d.querySelectorAll(".rla-auto");for(var i=0;i<a.length;i++)a[i].classList.remove("rla-auto")},true);',
   "function watch(m){",
   'if(m.__rla)return;m.__rla=1;var stage=m.querySelector(".stage");if(!stage||!m.querySelector("video.mv"))return;',
-  "var first=1,card=null,v=null,wasMuted=false,t0=0,poll=0,nf=0,open=0;",
+  "var first=1,card=null,box=null,v=null,wasMuted=false,t0=0,poll=0,nf=0,open=0;",
   "function shut(how){",
   "if(!open)return;open=0;clearInterval(poll);clearTimeout(nf);m.classList.remove(\"rla-on\");if(card){card.hidden=true}",
   'ga("live_ad_continue",{method:how,seconds:Math.round((Date.now()-t0)/1000)});',
   "var x=v;v=null;if(x&&m.isConnected&&x===cur(m)){try{x.muted=wasMuted;if(x.currentTime>0)x.currentTime=0;var pr=x.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}",
   'foc(m.querySelector(".x"));',
   "}",
-  "function show(){",
-  "if(open||!ready())return 0;if(stage.clientHeight&&stage.clientHeight<" + LA_MIN_STAGE + ")return 0;v=cur(m);if(!v)return 0;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
+  "function build(){",
   "if(!card){card=d.createElement(\"div\");card.className=\"rla\";card.setAttribute(\"role\",\"group\");card.setAttribute(\"aria-label\",\"Advertisement\");",
   'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">Scroll, press an arrow or click Next video to keep watching</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Event Lifetime Pass \u00b7 ' + LA_PASS_PRICE + '</small></span><i aria-hidden="true">\u203a</i></a>\';',
   "stage.appendChild(card);",
@@ -141,7 +144,25 @@ export const LA_JS = [
   'card.addEventListener("click",function(e){e.stopPropagation()});',
   "}",
   // one Mediavine slot for the whole visit: made the first time, then left in the card for Mediavine to fill and refresh
-  'var box=card.querySelector(".rla__box");if(!box.querySelector(".mv-ad-slot"))box.innerHTML=\'' + LA_MV_SLOT + '\';',
+  'box=card.querySelector(".rla__box");if(!box.querySelector(".mv-ad-slot"))box.innerHTML=\'' + LA_MV_SLOT + '\';',
+  "}",
+  // Matt, Dec 18 2026: "can we make it faster so ads load faster?" then "run it on page load while video 1 is
+  // playing". The first card of a visit waited about 2.2 seconds for Mediavine's auction (later cards were instant,
+  // the slot is kept). So the card is built as soon as the player opens, while the first video plays: it is in the
+  // stage at its real size but see-through, untouchable and hidden from screen readers, which is enough for Mediavine
+  // to fill the slot. The moment the ad is in (or after LA_WARM_MS) the card is put away again, so only one ad is
+  // loaded ahead and Mediavine does not keep refreshing a card nobody can see. Matt chose this knowing an ad loaded
+  // before it is seen can be counted before it is seen; LA_WARM = false turns it off.
+  "var warmT=0;",
+  "function unwarm(hide){clearInterval(warmT);warmT=0;if(!card||!card.classList.contains(\"rla--warm\"))return;card.classList.remove(\"rla--warm\");card.removeAttribute(\"aria-hidden\");try{card.inert=false}catch(e){}if(hide)card.hidden=true}",
+  "function warm(){",
+  "if(!WARM||card||open||!ready())return;if(stage.clientHeight&&stage.clientHeight<" + LA_MIN_STAGE + ")return;build();",
+  "card.classList.add(\"rla--warm\");card.setAttribute(\"aria-hidden\",\"true\");try{card.inert=true}catch(e){}card.hidden=false;var w0=Date.now();",
+  "warmT=setInterval(function(){if(!m.isConnected){clearInterval(warmT);return}var f=box.querySelector(\"iframe\");if((f&&f.offsetHeight>40)||Date.now()-w0>" + LA_WARM_MS + "){if(f)ga(\"live_ad_warm\",{ms:Date.now()-w0});unwarm(true)}},150);",
+  "}",
+  "function show(){",
+  "if(open||!ready())return 0;if(stage.clientHeight&&stage.clientHeight<" + LA_MIN_STAGE + ")return 0;v=cur(m);if(!v)return 0;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
+  "build();unwarm(false);",
   "card.hidden=false;m.classList.add(\"rla-on\");",
   'ga("live_ad_view",{ad_number:shown});',
   // pause the video underneath once it is really playing (not before: the player treats a video that never starts as broken)
@@ -157,6 +178,7 @@ export const LA_JS = [
   "moves++;since++;if(since>=GAPS[gi%GAPS.length]&&show()){since=0;gi++}",
   '}).observe(m,{attributes:true,attributeFilter:["aria-label"]});',
   'if(!m.getAttribute("aria-label"))first=1;else first=0;',
+  "setTimeout(warm,400);setTimeout(warm,2500);",
   // On a computer people move on with the side arrows, the wheel or a two finger swipe on the trackpad. While the card
   // is up each of those continues (puts the card away and plays the video) instead of skipping the video underneath.
   'm.addEventListener("click",function(e){if(!open)return;var a=e.target.closest&&e.target.closest(".nav");if(!a)return;e.preventDefault();e.stopImmediatePropagation();shut("arrow")},true);',

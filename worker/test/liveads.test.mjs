@@ -132,6 +132,22 @@ await t('the cadence: 2 swipes, ad, 3 swipes, ad, 2 swipes, ad, 3 swipes, ad', a
   }
   assert.deepEqual(seen, [2, 5, 7, 10]);
 });
+await t('the first ad is loaded while the first video plays: card built out of sight, put away once filled, then shown as usual', async () => {
+  assert.ok(LA_CSS.includes('.rgm .rla.rla--warm{opacity:.01;pointer-events:none;z-index:0}'));
+  const { w, d, open, next } = world({ real: true }); const pl = open(); await sleep(520);
+  const card = d.querySelector('.rgm .stage > .rla'); assert.ok(card, 'built while video 1 plays');
+  assert.ok(card.classList.contains('rla--warm') && !card.hidden && card.getAttribute('aria-hidden') === 'true');
+  assert.ok(!pl.m.classList.contains('rla-on') && !pl.vs[0].paused, 'video 1 is not touched');
+  assert.equal(card.querySelectorAll('.rla__box .mv-ad-slot').length, 1);
+  const f = d.createElement('iframe'); Object.defineProperty(f, 'offsetHeight', { get: () => 250 }); card.querySelector('.mv-ad-slot').appendChild(f); await sleep(260);
+  assert.ok(card.hidden && !card.classList.contains('rla--warm') && !card.hasAttribute('aria-hidden'), 'put away once the ad is in');
+  next(pl, 1); await sleep(120); assert.ok(card.hidden, 'cadence unchanged: nothing on the first swipe');
+  next(pl, 2); await sleep(120); assert.ok(!card.hidden && pl.m.classList.contains('rla-on') && !card.classList.contains('rla--warm'));
+  assert.equal(d.querySelectorAll('.rla').length, 1); assert.equal(card.querySelectorAll('.mv-ad-slot').length, 1, 'still one slot');
+});
+await t('pass holders: nothing is loaded early', async () => {
+  const { d, open } = world({ real: true, pass: true }); open(); await sleep(520); assert.equal(d.querySelector('.rla'), null);
+});
 await (async () => {
   // phones, second pass: the swipe hint is kept, the label clears the top bar, no ring for a focus the script made
   assert.match(LA_CSS, /\(pointer:coarse\) and \(min-height:650px\) and \(max-height:780px\)\{[^@]*\.rla__box\{margin:-24px 0\}[^@]*\.rla__h\{display:block/);

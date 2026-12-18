@@ -82,3 +82,12 @@ Matt, on a computer: "the arrows removed and i cant swipe past the first ad fix 
 - Checked in Chrome on the live page with the real player and filled ads: arrow on the first ad played the video;
   wheel on the video moved to the next one and its ad; wheel on that ad played the video without skipping it; the next
   wheel moved on; the previous arrow on the third ad played that video. Not checked on a real trackpad.
+
+## The first ad loads while the first video plays (Dec 18 2026)
+
+Matt: "can we make it faster so ads load faster?" then "run it on page load while video 1 is playing". The first card
+of a visit waited about 2.2 seconds for Mediavine (later cards were instant because the slot is kept). Now the card is
+built as soon as the player opens, out of sight (`.rla--warm`: opacity .01, no touches, hidden from screen readers),
+Mediavine fills it, and it is put away the moment the ad is in. Measured in a phone-sized browser on the live page:
+every card, the first included, had its ad at 0 ms. Mediavine does not fill a slot at opacity 0, which is why it is .01.
+An ad loaded before it is seen can be counted before it is seen; Matt chose this. `LA_WARM = false` turns it off.
