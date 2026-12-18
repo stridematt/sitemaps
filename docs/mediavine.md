@@ -320,3 +320,8 @@ found two more places:
 
 The test runs on `main` that show as failed or cancelled this afternoon were GitHub checkout errors and newer pushes
 cancelling older runs, not test failures.
+
+The cart and account change in #1421 did not take effect: those addresses return before the place it was added (the
+`MD_BYPASS` line in the request handler). Fixed in the next pull request by sending GET /cart and /account through
+`passOpenRes` right there. Checked by calling the whole Worker with the real cart page: status 200, Squarespace's
+cookie header kept, guard in, no remnants, and a POST to /cart is untouched.
