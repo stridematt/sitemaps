@@ -348,6 +348,11 @@ Off switches: `LA_ON` in liveads.js, `PB_ON` in playerbar.js.
 
 `test/livebelow.test.mjs` was already failing on main before this change (the side banner markup moved); not touched here.
 
+The cart and account change in #1421 did not take effect: those addresses return before the place it was added (the
+`MD_BYPASS` line in the request handler). Fixed in the next pull request by sending GET /cart and /account through
+`passOpenRes` right there. Checked by calling the whole Worker with the real cart page: status 200, Squarespace's
+cookie header kept, guard in, no remnants, and a POST to /cart is untouched.
+
 ## Mediavine's privacy box could not be closed on phones (Dec 18, 1:59 PM)
 
 Matt: "there is a weird cookie banner from media vine on mobile and i cant close it. can we put that behind ours or

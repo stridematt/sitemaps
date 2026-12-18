@@ -14011,6 +14011,9 @@ var index_default = {
       // Create Your Christmas: the planner core (src/plan.js)
       if (du.pathname === PLAN_EV_PATH && request.method === "GET") return await planEvJson(du, env, ctx);
       if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });
+      // Dec 18 2026: the cart and account pages are handed to Squarespace as they are (MD_BYPASS), which left the header's AdSense
+      // code on them. They still go straight there and back; the page that comes back has AdSense taken out (passOpenRes).
+      if (request.method === "GET" && /^\/(cart|account)(\/|$)/.test(du.pathname)) { let r0 = null; try { r0 = await fetch(request); return typeof passOpenRes === "function" ? await passOpenRes(request, r0) : r0; } catch (e) { console.log("cart adsense", e && e.message); if (r0 && !r0.bodyUsed) return r0; return fetch(request); } }
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 try { await loadWkImgs(env); } catch (e) { }
 { const mv = await loadMoves(env), gp = normPath(du.pathname);
