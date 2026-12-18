@@ -2429,10 +2429,11 @@ tag.innerHTML = ICON.check + '<span>' + T('on_my_plan') + '</span>'; tag.setAttr
 tag.addEventListener('click', function () { openSheet('plan', 'card'); });
 book.insertAdjacentElement('beforebegin', tag);
 } else {
-var b = addBtn(d);
-if (book) book.insertAdjacentElement('afterend', b); else sec.appendChild(b);
+// Dec 18 2026 (Matt: "how can we simplify the elements?"): one add button per card. A card with the explorer row keeps
+// only the round + on that row (the one people see); the full-width button below the book link was a second copy
 var row = sec.querySelector(':scope > .ex-row');
 if (row) { var q = addBtn(d, 'rpl-q'); sec.classList.add('has-rplq'); row.insertAdjacentElement('afterend', q); quick.push([q, row]); }
+else { var b = addBtn(d); if (book) book.insertAdjacentElement('afterend', b); else sec.appendChild(b); }
 }
 });
 cityHref = cityUrl(city); cityName = crumbCity(); curCity = city; addVisited(city, cityName);
