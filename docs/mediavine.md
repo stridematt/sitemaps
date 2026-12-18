@@ -289,3 +289,8 @@ Nothing was loading, but the old code was still in the source. Two changes:
 
 Shared script files made by page builds before today (/rtt/s/) can still contain the old names. They are files, not
 page source, nothing in them can load Google's script (the guard), and they fall out of use as pages rebuild.
+
+After #1417 deployed, the live source of ten page types had none of the old names left, with three exceptions, fixed
+in a fourth pass: Christmas Live (its player ad and banners are added after the scrub, so the page is now scrubbed once
+more on its way out), the word in the comments of the header's inline scripts, and the name of Google's consent
+library inside the guard's own block list.

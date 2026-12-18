@@ -49,7 +49,7 @@ import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with 
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
 import { passpopInject } from "./passpop.js";   // Dec 16 2026: the pass pop-up (docs/pass-popup.md)
-import { adsenseOff, AS_SINCE } from "./adsense-off.js";   // Dec 18 2026: AdSense off at Mediavine launch
+import { adsenseOff, asScrub, AS_SINCE } from "./adsense-off.js";   // Dec 18 2026: AdSense off at Mediavine launch
 import { passOpen } from "./pass-one.js";   // Dec 17 2026: the pass sales page can be listed in search (passOpen)
 import { passCheck, PASS_PATH } from "./passcheck.js";   // Dec 16 2026: the pass check's light answer (docs/pass-check.md)
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
@@ -14174,6 +14174,9 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
             try { const ml = await hubMapLand(out, env.RTT_ASSETS, extStore, extHash); out = ml.html; } catch (e) { console.log("map land", e && e.message); }
             try { const x = await externalize(out, env.RTT_ASSETS, { css: false }); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/0"; } catch (e) { console.log("hub externalize", e && e.message); }
           }
+          // Dec 18 2026: the steps since adsenseOff (the Christmas Live player ad and banners, the explorer) add code that
+          // still names the old ad network; the page source is scrubbed once more on its way out (src/adsense-off.js)
+          try { if (out.includes('id="rtt-as-off"')) out = asScrub(out); } catch (e) { console.log("adsense scrub", e && e.message); }
           const r = textRes(out, res);
           r.headers.delete("content-length");
           if (typeof hubData === "number") r.headers.set("x-rtt-hub-data", String(hubData));
