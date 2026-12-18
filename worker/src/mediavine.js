@@ -1,4 +1,5 @@
 import { MV_PRIVACY } from "./mediavine-privacy.js";
+import { mvAnchor } from "./mv-anchor.js";
 /* Dec 18 2026 (Matt: "make sure ... media vine is installed on all in the most engaging places? we go live with media vine on
    monday"): grief library posts (.rtt-post.flal) get the heading slots too, even though they already carry display ads; the
    spacing rule keeps every new slot a screen and a bit from those ads and from each other. No slot goes in front of a heading
@@ -266,7 +267,7 @@ export function mvInject(html, p) {
   if (out.includes('id="rtt-mv-js"')) return out;
   const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_CSS + out.slice(h);
   const b = out.lastIndexOf("</body>");
-  return out.slice(0, b) + MV_JS + out.slice(b);
+  return mvAnchor(out.slice(0, b) + MV_JS + out.slice(b));   // Dec 18 2026: floating bars keep clear of Mediavine's bottom banner (mv-anchor.js)
 }
 
 /* ads.txt (Dec 13 2026, Matt: "yes" to serving Mediavine's file plus our AdSense line).
