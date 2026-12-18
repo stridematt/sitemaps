@@ -294,3 +294,14 @@ After #1417 deployed, the live source of ten page types had none of the old name
 in a fourth pass: Christmas Live (its player ad and banners are added after the scrub, so the page is now scrubbed once
 more on its way out), the word in the comments of the header's inline scripts, and the name of Google's consent
 library inside the guard's own block list.
+
+### ads.txt is a redirect on both addresses (Dec 18, 12:38 PM)
+
+Mediavine's dashboard showed "Ads.txt out of date" and recommends: "Add a 301 redirect from yoursite.com/ads.txt to
+the URL below ... Set it on www and the bare domain both." With AdSense gone there is no line of our own to keep, so:
+
+- **Bare domain** (https://rallytakesthetrain.com/ads.txt): a separate Cloudflare Worker, `rally-ads-txt` (route
+  `*rallytakesthetrain.com/ads.txt`, not in this repo), answered with two Google lines. That was what the dashboard
+  saw. Its code was changed in the Cloudflare dashboard to a 301 to Mediavine's file (version 38bdce02).
+- **www**: this Worker now answers /ads.txt with a 301 to `ADS_MV_URL` instead of serving its hourly copy.
+  `serveAdsTxt` and `ADS_OWN` stay in `mediavine.js`, unused, in case a line of our own is ever needed again.
