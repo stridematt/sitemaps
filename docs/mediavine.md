@@ -347,3 +347,21 @@ GA4: `live_ad_view`, `live_ad_continue` (as before), `live_player_bar_view {bann
 Off switches: `LA_ON` in liveads.js, `PB_ON` in playerbar.js.
 
 `test/livebelow.test.mjs` was already failing on main before this change (the side banner markup moved); not touched here.
+
+## Mediavine's privacy box could not be closed on phones (Dec 18, 1:59 PM)
+
+Matt: "there is a weird cookie banner from media vine on mobile and i cant close it. can we put that behind ours or
+disbale since we already hav eone?"
+
+It is Mediavine's consent tool (consentmanager.net, `#cmpwrapper`): a "Privacy Choices" box for visitors in US states
+with privacy laws (California among them) and a consent box in Europe. It is how Mediavine records the visitor's
+choice for its ad partners, so it is not hidden or disabled here; whether it can be switched off, or ours retired in
+its favour, is a question for Mediavine.
+
+Why it could not be closed: our pop-ups mark the rest of the page "inert" while they are open. The gift guide pop-up
+opens after 15 seconds and did that to Mediavine's box too. The box drew on top but took no taps. Reproduced in a
+phone-sized test browser on the live page.
+
+Fix (`worker/src/cmp-clear.js`, on every page): "inert" is taken off `#cmpwrapper` whenever a pop-up puts it on, and
+the gift guide pop-up now waits while Mediavine's box is showing. Checked on the live page with the fix applied: with
+our pop-up open, the box opens on top and "Save + Exit" closes it.
