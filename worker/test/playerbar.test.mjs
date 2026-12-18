@@ -61,5 +61,8 @@ await t('a pass holder: nothing happens', async () => {
   const { H, add } = run({ pass: true }); add('adhesion_wrapper'); add('rgm'); await sleep(30);
   assert.ok(!H.classList.contains('rtt-pb'));
 });
+await t('on a phone the player row stays stretched, so the full-height shell is never 0 tall', () => {
+  assert.ok(PB_CSS.includes('@media(max-width:520px){html.rtt-pb .rgm{align-content:normal!important}html.rtt-pb .rgm .shell{height:100%}}'));
+});
 console.log('\n' + n + ' passed');
 process.exit(0);

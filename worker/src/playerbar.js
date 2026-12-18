@@ -37,7 +37,11 @@ export const PB_CSS = '<style id="rtt-pb-css">' + [
   // align-content: without it the card sat at the top of the shorter player after the first video change (seen on the live page)
   "html.rtt-pb .rgm{bottom:calc(var(--rtt-pb-h,0px) + " + PB_STRIP + "px)!important;align-content:center}",
   "html.rtt-pb .rgm .shell{height:min(calc(92vh - var(--rtt-pb-h,0px) - " + PB_STRIP + "px),860px)}",
-  "@media(max-width:520px){html.rtt-pb .rgm .shell{height:100%}}",
+  // On a phone the player fills the screen: its shell is height:100% of the grid row. align-content:center (above)
+  // shrinks that row to its content, so 100% became 0 and the first video opened with no height at all (Matt, Dec 18:
+  // "the swipe isn't working on mobile and videos arent playing it is going strait to ads"). Phones keep the row
+  // stretched, as the player had it before the bar.
+  "@media(max-width:520px){html.rtt-pb .rgm{align-content:normal!important}html.rtt-pb .rgm .shell{height:100%}}",
   "html.rtt-adfree #rtt-pb,html.rtt-kids-mode #rtt-pb{display:none!important}",
   "@media print{#rtt-pb{display:none!important}}",
 ].join("") + "</style>";
