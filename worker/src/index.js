@@ -49,7 +49,8 @@ import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with 
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
 import { passpopInject } from "./passpop.js";   // Dec 16 2026: the pass pop-up (docs/pass-popup.md)
-import { adsenseOff, asScrub, AS_SINCE } from "./adsense-off.js";   // Dec 18 2026: AdSense off at Mediavine launch
+import { adsenseOff, asScrub, AS_SINCE } from "./adsense-off.js";
+import { cmpClear } from "./cmp-clear.js";   // Dec 18 2026   // Dec 18 2026: AdSense off at Mediavine launch
 import { passOpen } from "./pass-one.js";   // Dec 17 2026: the pass sales page can be listed in search (passOpen)
 import { passCheck, PASS_PATH } from "./passcheck.js";   // Dec 16 2026: the pass check's light answer (docs/pass-check.md)
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
@@ -11936,7 +11937,7 @@ function siteDiet(html, path) {
   const dieted = passpopInject(groupInject(giftpopInject(inviteInject(popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p), p), p), p), p);   // Dec 16 2026: the pass pop-up, never on Christmas train pages (src/passpop.js)   // Dec 15 2026: invite groups on event pages and guides (src/group/index.js)   // Dec 13 2026: the Christmas gift pop-up on every page (src/giftpop/index.js)   // Dec 11 2026: Invite a friend on every guide (src/invite.js)   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
   // Dec 18 2026 (Mediavine launch): AdSense off and its remnants out, here, because some pages are built outside the
   // main path and only share this step (/experiences came out with AdSense still on it). src/adsense-off.js
-  try { return asScrub(adsenseOff(dieted)); } catch (e) { console.log("adsense off (diet)", e && e.message); return dieted; }
+  try { return cmpClear(asScrub(adsenseOff(dieted))); } catch (e) { console.log("adsense off (diet)", e && e.message); return dieted; }   // cmpClear: Mediavine's privacy box stays tappable under our pop-ups (src/cmp-clear.js)
      // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
      // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
@@ -14010,6 +14011,9 @@ var index_default = {
       // Create Your Christmas: the planner core (src/plan.js)
       if (du.pathname === PLAN_EV_PATH && request.method === "GET") return await planEvJson(du, env, ctx);
       if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });
+      // Dec 18 2026: the cart and account pages are handed to Squarespace as they are (MD_BYPASS), which left the header's AdSense
+      // code on them. They still go straight there and back; the page that comes back has AdSense taken out (passOpenRes).
+      if (request.method === "GET" && /^\/(cart|account)(\/|$)/.test(du.pathname)) { let r0 = null; try { r0 = await fetch(request); return typeof passOpenRes === "function" ? await passOpenRes(request, r0) : r0; } catch (e) { console.log("cart adsense", e && e.message); if (r0 && !r0.bodyUsed) return r0; return fetch(request); } }
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 try { await loadWkImgs(env); } catch (e) { }
 { const mv = await loadMoves(env), gp = normPath(du.pathname);
