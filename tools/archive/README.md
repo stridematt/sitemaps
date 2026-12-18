@@ -1,42 +1,70 @@
-# Guide card archive (rally-events D1, table `guide_card_archive`)
+# Guide card archive (rally-events D1: `guide_card_archive`, `guide_card_dates`)
 
-Matt, Dec 18 2026: "i am ok removing events but i want the data stored in d1 so that next year we can rebuild."
+Matt, Dec 18 2026: "i am ok removing events but i want the data stored in d1 so that next year we can rebuild", then
+"all of the data extracted into columns to make it easy to use next year."
 
 The events directory already keeps a row for every event it has ever seen (`events`, `editions`, `arch_pages`,
 `page_detail` in `stridematt/rally-events`), so an event never disappears from the database. What it did not keep is
-what the guide page itself had: the card as published, the description and parent tip we wrote, the dates as the
-card stored them (`data-cal`), the card's structured data and why the card left the page. `guide_card_archive` keeps
-that, one row per card per guide per season, never deleted. Next season a guide can be rebuilt from it: take the
-rows for the city and season, check each event's 2027 page, and update dates, prices and the checked date.
+what the guide page itself had. These two tables keep it, never deleted:
 
-## Columns that matter most
+- **`guide_card_archive`**: one row per card per guide per season, every fact in its own column. The full list with
+  a comment on each column is in [schema.sql](schema.sql). In groups:
+  - which card: `guide_path`, `card_id`, `season`, `country`, `state`, `city`, `town`, `event_slug`, `event_page_url`,
+    `name`, `short_name`
+  - why it is here: `status` (`live` when captured, `past`, `cancelled`, `removed`), `status_note`, `event_status`
+  - when: `first_date`, `last_date`, `date_count`, `is_run`, `start_time`, `end_time`, `weekdays`, `when_text`
+  - what kind: `tag`, `types`, and 0/1 columns `is_santa`, `is_lights`, `is_trains`, `is_show`, `is_market`,
+    `is_parade`, `is_tree`, `is_crafts`, `is_food`, `is_story`, `is_skating`, `is_music`, `is_outing`, `is_free`,
+    `is_indoor`, `is_weekend`, `is_little_ones`
+  - where: `venue_name`, `street`, `locality`, `region`, `postal_code`, `country_code`, `latitude`, `longitude`,
+    `address`, `map_url`
+  - price: `cost_text`, `price`, `price_low`, `price_high`, `currency`, `ticket_url`, `availability`
+  - who it is for: `ages_text`, `age_min`, `age_max`, `audience`, `signup_text`, `needs_signup`
+  - who runs it: `host_name`, `host_url` (start here next year), `organizer_name`, `organizer_url`, `performer_name`,
+    `other_url`
+  - our words: `description`, `summary`, `parent_tip`, `checked_on`, `image_url`
+  - exactly as published: `dates_json` (the card's `data-cal`), `schema_json`, `card_html`, `captured_at`, `source`
+- **`guide_card_dates`**: one row per date (and showtime) the card listed: `date`, `start_time`, `end_time`,
+  `run_end_date` (set when the row is a run, open every day to that date), `weekday`.
 
-- `status`: `live` (still on the page when captured), `past` (its last date was over), `cancelled` (the organizer
-  cancelled), `removed` (taken off the page for another reason, in `status_note`).
-- `dates_json`: the card's `data-cal` (`d` is `[date, start, end, run_end]` rows), the form the Worker reads.
-- `card_html` and `schema_json`: the card and its Event node(s) exactly as published, so nothing has to be rewritten.
-- `description`, `parent_tip`, `when_text`, `cost_text`, `ages_text`, `host_url`, `checked_on`: the same facts as
-  plain text, for searching and for writing next year's card.
+A column is empty when the card or its structured data never had that fact (for example `latitude` on most cards, or
+`price` when the host posted none). Nothing is guessed: `age_min`/`age_max` come from the Ages line ("Ages 3 to 13",
+"Up to 8", "All ages" is 0 and empty).
+
+## Next year
+
+1. `SELECT * FROM guide_card_archive WHERE city='Chicago' AND season=2026 AND status<>'removed' ORDER BY first_date`
+2. For each row, open `host_url` and check the 2027 dates, times and prices.
+3. Write next year's card from the row (`description`, `parent_tip`, `venue_name`, `street`, ...), or start from
+   `card_html` and change the dates. Cancelled rows tell you to check whether it came back.
+
+Handy queries:
+- Every Santa event on a weekend: `... WHERE is_santa=1 AND is_weekend=1`
+- Free and indoors for little ones: `... WHERE is_free=1 AND is_indoor=1 AND (age_max<=5 OR is_little_ones=1)`
+- What ran on Saturdays in December: `SELECT a.name, d.date, d.start_time FROM guide_card_archive a JOIN guide_card_dates d USING (guide_path, card_id, season) WHERE d.weekday='Sat' AND d.date LIKE '2026-12-%'`
+- Hosts to contact before the season: `SELECT DISTINCT host_name, host_url FROM guide_card_archive WHERE city='Chicago'`
 
 ## Capture a guide
 
 1. Save the guide as Squarespace stores it (the admin origin serves it without the Worker):
    `curl -s -o page.html "https://rally-takes-the-train-site.squarespace.com/<guide path>?nc=$RANDOM"`
 2. Build the SQL (every card; `--status` for cards being cancelled or removed, `--only` to write just some cards,
-   `--append` to add to a file without the table definition):
+   `--append` to add to a file without the table definitions):
    `python3 tools/archive/archive_guide.py page.html --path <guide path> --city Chicago --state IL --season 2026 --today <YYYY-MM-DD> --out tools/archive/out/<city>-<season>.sql`
-3. Matt loads it after the merge:
+3. Check it loads: `python3 -c "import sqlite3; sqlite3.connect(':memory:').executescript(open('<file>').read())"`
+4. Matt loads it after the merge:
    `cd ~/sitemaps && git checkout main && git pull && npx wrangler d1 execute rally-events --remote --file tools/archive/out/<city>-<season>.sql --yes`
 
-Re-running updates the same rows (key: guide path, card id, season), so capture again whenever cards are removed.
-**Before removing a card from any guide, capture it first** (or capture the copy from before the edit with `--only`).
+Re-running updates the same rows (key: guide path, card id, season) and replaces that card's dates, so capture again
+whenever cards change. **Before removing a card from any guide, capture it first** (or capture the copy from before
+the edit with `--only`).
 
 ## Captured
 
 | Guide | Season | Cards | File |
 |---|---|---|---|
-| Chicago (`/illinois-events/chicago/best-christmas-activities`) | 2026 | 115: 51 live, 62 past, 1 cancelled (Winter Wonderland at Green Briar Park), 1 removed (Christmas Indoor Snow Foam Party, no host page found) | `out/chicago-il-2026.sql` |
+| Chicago (`/illinois-events/chicago/best-christmas-activities`) | 2026 | 115 cards, 371 dates: 51 live, 62 past, 1 cancelled (Winter Wonderland at Green Briar Park), 1 removed (Christmas Indoor Snow Foam Party, no host page found) | `out/chicago-il-2026.sql` |
 
 ## Read it back
 
-`npx wrangler d1 execute rally-events --remote --command "SELECT name, status, first_date, last_date, cost_text FROM guide_card_archive WHERE city='Chicago' AND season=2026 ORDER BY first_date"`
+`cd ~/sitemaps && npx wrangler d1 execute rally-events --remote --command "SELECT name, status, first_date, last_date, venue_name, price_low, price_high FROM guide_card_archive WHERE city='Chicago' AND season=2026 ORDER BY first_date"`
