@@ -49,6 +49,7 @@ import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with 
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
 import { passpopInject } from "./passpop.js";   // Dec 16 2026: the pass pop-up (docs/pass-popup.md)
+import { adsenseOff } from "./adsense-off.js";   // Dec 18 2026: AdSense off at Mediavine launch
 import { passOpen } from "./pass-one.js";   // Dec 17 2026: the pass sales page can be listed in search (passOpen)
 import { passCheck, PASS_PATH } from "./passcheck.js";   // Dec 16 2026: the pass check's light answer (docs/pass-check.md)
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
@@ -14041,6 +14042,7 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
             try { eo = cookieSlim(eo); } catch (e) { }
             // Dec 7 2026: dead ends lead to search: the broken address as a search, the header search and layout (src/notfound.js)
             if (res.status === 404) { try { const np = new URL(req.url).pathname; eo = bellInject(hnInject(ssInject(nfInject(eo, np), np), np), np); } catch (e) { console.log("404 search", e && e.message); } }
+            try { eo = adsenseOff(eo); } catch (e) { }   // Dec 18 2026: error pages carry the header's AdSense code too (src/adsense-off.js)
             const er = textRes(eo, res);
             er.headers.delete("content-length");
             return er;
@@ -14090,6 +14092,7 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
           // Dec 7 2026: the home page's find band, with the hub's live numbers (src/livelink.js)
           if (normPath(new URL(req.url).pathname) === "/") { try { let N = null; try { N = await netData(ctx, env); } catch (e) {} out = homeFind(out, N); } catch (e) { console.log("home find", e && e.message); } }
           try { out = siteDiet(out, new URL(req.url).pathname); } catch (e) {}
+          try { out = adsenseOff(out); } catch (e) { console.log("adsense off", e && e.message); }   // Dec 18 2026: Mediavine launch day, AdSense off on every page (src/adsense-off.js)
           try { out = giftPerf(out, new URL(req.url).pathname); } catch (e) {}   // Dec 13 2026: the gift hub and guides on phones (src/giftperf.js)
           // the hub and the flagship guides: fetch a flagship guide as soon as a reader is about to open it
           { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }

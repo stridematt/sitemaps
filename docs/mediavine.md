@@ -214,3 +214,39 @@ then "i dont want adsense to turn off. i just want to be prepared to launch mond
 - AdSense is not changed: its containers keep serving until launch. The new slots stay empty and take no room until
   Mediavine fills them.
 
+
+## Launch day: AdSense off (Dec 18 2026)
+
+Mediavine (Dec 18): "Looks like you're all set to launch your Mediavine ads. Feel free to remove any existing ads at
+this point. Once this is complete, please clear your site's cache and let us know. We will check things over to make
+sure you didn't miss anything, and then flip the switch on your new ads." They launch Monday to Friday, 9am to 3:30pm
+Central. Matt: "Can you remove adsense on the site and clear cache and follow instructions?"
+
+**One switch: `ADSENSE_OFF` in `worker/src/adsense-off.js`.** AdSense was in the Squarespace header, in seven modules
+of the Worker, in the Christmas Live player ad, in shared script files that visitors keep for a year, and in code
+outside this repo. Rather than edit each on a deadline, one step on every page the Worker serves (and on error pages)
+turns all of it off:
+
+- The two header blocks that only serve AdSense leave the page ("RTT ad speed-up v1", "RTT ad-blocking recovery v1"),
+  with the header's loader line and any plain adsbygoogle.js script tag.
+- A small script, first in `<head>`, makes sure Google's AdSense script and its consent library are never requested,
+  whoever asks. The asking script gets an error, as with an ad blocker.
+- Every AdSense `<ins>` is taken out as it appears. A display ad container (`aside.rtt-ad`) loses its "Advertisement"
+  label and becomes a plain Mediavine slot that takes no room until Mediavine fills it. These are the places Jacob
+  reviewed. Other AdSense wrappers are hidden. House ads (the book, gift guides) are untouched.
+- The ad between videos in the Christmas Live player no longer shows (it only shows when AdSense's script is there).
+
+**Checked before merge**, new code over the live pages in a test browser, scrolled to the bottom, at computer and
+phone sizes: Our Story, Dogs on Trains, the events hub, Christmas train rides, a state events guide, a blog post,
+Christmas Live, the homepage, train museums, a grief page, a gift guide and a 404. On every one: no request for
+adsbygoogle.js or Google's consent library, no "Advertisement" label left showing, no empty ad box, no page error, the
+same number of Mediavine slots as before, and Mediavine's own scripts still load.
+
+**Still to do after launch has settled** (none of it blocks launch):
+- Delete the AdSense code itself: the header blocks "RTT AdSense v3" and "RTT AdSense extras v1" need their placement
+  code kept or moved (their containers are Mediavine's slots), the loaders in adspot, church-page, experiences,
+  guide-page, hubads, museum-lean and trains, and `liveads.js`. Then `fcOnce`, then `adsense-off.js`.
+- `ADS_OWN` in ads.txt still has our AdSense line. It is harmless with no AdSense on the page; empty it in the cleanup.
+- The bare domain's ads.txt (see above) is still Matt's Cloudflare change.
+
+To turn AdSense back on in an emergency: `ADSENSE_OFF = false`.
