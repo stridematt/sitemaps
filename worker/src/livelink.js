@@ -736,6 +736,9 @@ export const LIVE_INTRO_HI = '<style id="rlg-hi-css">' + [
 export const LIVE_TAP_CSS = '<style id="rlg-tap-css">' + [
   "#rlg-top > p:not(.rtl-intro){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:59px}",
   "@media (min-width:768px){#rlg-top > p:not(.rtl-intro){margin-bottom:65px}}",
+  // Dec 18 2026: with no plan bar the pill sat at 18px, behind Mediavine's bottom banner (50px on a phone). It rides
+  // above the banner now (--rtt-anch is the banner's height, written by mv-anchor.js; 0 when there is no banner).
+  "a.rg-sc{bottom:calc(18px + var(--rtt-anch,0px) + var(--rtt-anch-gap,0px))!important}",
   "body:has(.rpl-bar.is-on) a.rg-sc{bottom:calc(84px + var(--rtt-anch,0px) + var(--rtt-anch-gap,0px))!important}",
   "@media (max-width:767px){html body #rlg-top ul.rlg-hi{padding-left:12px;padding-right:12px;box-sizing:border-box}}",
   ".rally-globe .gbox:has(> .fact.in:not([hidden])) > .zm{opacity:0;visibility:hidden;pointer-events:none}",

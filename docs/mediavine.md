@@ -347,3 +347,11 @@ GA4: `live_ad_view`, `live_ad_continue` (as before), `live_player_bar_view {bann
 Off switches: `LA_ON` in liveads.js, `PB_ON` in playerbar.js.
 
 `test/livebelow.test.mjs` was already failing on main before this change (the side banner markup moved); not touched here.
+
+## Floating bars and Mediavine's bottom banner (Dec 18 2026, afternoon)
+
+The site's floating bars read `--rtt-anch` (the bottom ad's height) from `<html>`. The watcher that writes it is in the
+Squarespace header and only measures AdSense's anchor ad, so with Mediavine it stayed `0px` and the "Scroll down for the
+live globe" pill on Christmas Live sat behind the banner on phones. `src/mv-anchor.js` (added by `mvInject`, every page
+but the homepage) measures `.adhesion_wrapper` and writes `--rtt-anch` and `--rtt-anch-gap` (10px). On Christmas Live the
+pill's base rule now adds both. Tests: `test/mvanchor.test.mjs`.
