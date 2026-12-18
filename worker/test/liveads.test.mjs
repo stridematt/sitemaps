@@ -1,7 +1,7 @@
 // An ad between videos in the Christmas Live player (src/liveads.js, Dec 16 2026). Run: node test/liveads.test.mjs
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { liveAds, LA_JS, LA_CSS, LA_MV_SLOT, LA_MIN_STAGE, LA_EVERY, LA_ON } from '../src/liveads.js';
+import { liveAds, LA_JS, LA_CSS, LA_MV_SLOT, LA_MIN_STAGE, LA_EVERY, LA_EVERY_PHONE, LA_ON } from '../src/liveads.js';
 
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
@@ -11,6 +11,8 @@ const out = liveAds(page);
 
 await t('only on the Christmas Live page, once, with the site\'s Mediavine slot and nothing of AdSense left', () => {
   assert.equal(LA_ON, true); assert.equal(LA_EVERY, 1, 'between every swipe');
+  assert.equal(LA_EVERY_PHONE, 2, 'phones: before every second video');
+  assert.ok(LA_JS.includes('EVERY=(w.matchMedia&&w.matchMedia("(max-width:640px),(pointer:coarse)").matches)?2:1'), 'the phone number is in the served script');
   assert.ok(out.endsWith('</script></body></html>') && liveAds(out) === out);
   assert.equal(liveAds('<html><body>no player here</body></html>'), '<html><body>no player here</body></html>');
   assert.equal(LA_MV_SLOT, '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>');
@@ -85,7 +87,7 @@ await t('phones: the button is last and thumb sized, the card says to swipe up, 
   assert.ok(!card.hidden); assert.equal(w.__ev[w.__ev.length - 1][0], 'live_ad_pass_click'); assert.equal(reached, 0); assert.match(card.querySelector('.rla__h2').textContent, /Swipe up to keep watching/);
   const touch = (el, type, y) => { const e = new w.Event(type, { bubbles: true }); e.touches = type === 'touchend' ? [] : [{ clientY: y }]; e.changedTouches = [{ clientY: y }]; el.dispatchEvent(e); };
   // a swipe that starts on the ad itself does nothing (that is the reader scrolling or tapping the ad)
-  const box = card.querySelector('.rla__box'); touch(box, 'touchstart', 600); touch(box, 'touchend', 300); assert.ok(!card.hidden);
+  const box = card.querySelector('.rla__box'); const unit = w.document.createElement('div'); unit.className = 'adunit'; box.firstElementChild.appendChild(unit); touch(unit, 'touchstart', 600); touch(unit, 'touchend', 300); assert.ok(!card.hidden);
   // a swipe down does nothing; a swipe up on the card continues
   touch(card, 'touchstart', 300); touch(card, 'touchend', 600); assert.ok(!card.hidden);
   touch(card, 'touchstart', 600); touch(card, 'touchmove', 500); touch(card, 'touchend', 480);

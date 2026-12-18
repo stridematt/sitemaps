@@ -64,5 +64,10 @@ await t('a pass holder: nothing happens', async () => {
 await t('on a phone the player row stays stretched, so the full-height shell is never 0 tall', () => {
   assert.ok(PB_CSS.includes('@media(max-width:520px){html.rtt-pb .rgm{align-content:normal!important}html.rtt-pb .rgm .shell{height:100%}}'));
 });
+await t('the label strip stays when the phone bar script hides fixed bars; pass holders still get none', () => {
+  const a = PB_CSS.indexOf('html.rtt-pb #rtt-pb,html.rtt-pb #rtt-pb.rhub-absorbed{display:flex!important}');
+  const b = PB_CSS.indexOf('html.rtt-adfree #rtt-pb,html.rtt-kids-mode #rtt-pb{display:none!important}');
+  assert.ok(a > 0 && b > a, 'the pass rule comes later, so it wins');
+});
 console.log('\n' + n + ' passed');
 process.exit(0);

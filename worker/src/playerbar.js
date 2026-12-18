@@ -42,6 +42,10 @@ export const PB_CSS = '<style id="rtt-pb-css">' + [
   // "the swipe isn't working on mobile and videos arent playing it is going strait to ads"). Phones keep the row
   // stretched, as the player had it before the bar.
   "@media(max-width:520px){html.rtt-pb .rgm{align-content:normal!important}html.rtt-pb .rgm .shell{height:100%}}",
+  // On phones another script on the site (rhub, not in this repo) tucks fixed bottom bars away with
+  // .rhub-absorbed{display:none!important}; that left an empty 26px gap above the banner. This strip is the banner's
+  // label, so it stays whenever the banner is shown. (Pass holders and the kids view: the next rule still wins.)
+  "html.rtt-pb #rtt-pb,html.rtt-pb #rtt-pb.rhub-absorbed{display:flex!important}",
   "html.rtt-adfree #rtt-pb,html.rtt-kids-mode #rtt-pb{display:none!important}",
   "@media print{#rtt-pb{display:none!important}}",
 ].join("") + "</style>";
