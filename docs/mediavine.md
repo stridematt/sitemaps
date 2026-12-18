@@ -320,3 +320,30 @@ found two more places:
 
 The test runs on `main` that show as failed or cancelled this afternoon were GitHub checkout errors and newer pushes
 cancelling older runs, not test failures.
+
+## Christmas Live player: Mediavine between videos and under the player (Dec 18 2026, afternoon)
+
+Matt: "we are now live with mediavine. i would like to integrate into christmas live ... mediavine said its good to
+do. both desktop and phone", then "lets keep the video between ... make sure it is a mediavine ad between videos".
+
+Two changes, neither touches the player's own code (the rally-social Worker's embed.js, not in this repo):
+
+- **The card between videos is a Mediavine ad** (`worker/src/liveads.js`). The card only showed when AdSense's script
+  was on the page, so since the morning it had not shown at all. It now holds one of the site's Mediavine slots
+  (`aside.rtt-ad.rtt-ad--mv.mv-ad-slot`), which Mediavine's script fills and refreshes. One slot is kept for the whole
+  visit to the player, so from the second card on the ad is already there. Still no card before the first video. If
+  the slot is empty after 5 seconds the card closes itself; after two empty tries in a row no more cards show on that
+  page view. No card on a player under 560px tall, so the ad is never cropped.
+- **Mediavine's bottom banner stays in view under the player** (`worker/src/playerbar.js`). The player is a full
+  screen layer above everything, so it used to cover the adhesion banner. While the player is open and the banner is
+  docked at the bottom, the player now ends just above it, with a strip that says "Advertisement" and links to the
+  pass. No banner (closed, blocked, a pass holder): the player is full height as before.
+
+Tried on the live page in Chrome at 2016x1148 with the new code: Mediavine filled the card's slot in about 2 seconds,
+the video under the card was paused and played again after "Next video", the second card had its ad at once (still
+one slot), and the 728x90 banner showed under the player with the card centred above it. Not tried on a phone.
+
+GA4: `live_ad_view`, `live_ad_continue` (as before), `live_player_bar_view {banner_height}`.
+Off switches: `LA_ON` in liveads.js, `PB_ON` in playerbar.js.
+
+`test/livebelow.test.mjs` was already failing on main before this change (the side banner markup moved); not touched here.
