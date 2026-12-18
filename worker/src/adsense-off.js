@@ -52,7 +52,7 @@ const AS_TAG = /<script\b[^>]*\bsrc=["'](?:https?:)?\/\/pagead2\.googlesyndicati
 
 export const AS_OFF = `<script data-cfasync="false" data-rtt-inline id="rtt-as-off">(function(w,d){
 if(w.__rttAsOff)return;w.__rttAsOff=1;w.rttOldAdsOff=1;
-var G="adsby"+"google",RE=new RegExp("pagead2\\\\.googlesyn"+"dication\\\\.com\\\\/pagead\\\\/js\\\\/"+G+"\\\\.js|fundingchoicesmessages\\\\.google\\\\.com\\\\/i\\\\/(?:ca-)?pub-"),CL=new RegExp("\\\\b(?:"+G+"|rttslot)\\\\b");
+var G="adsby"+"google",RE=new RegExp("pagead2\\\\.googlesyn"+"dication\\\\.com\\\\/pagead\\\\/js\\\\/"+G+"\\\\.js|fundingcho"+"icesmessages\\\\.google\\\\.com\\\\/i\\\\/(?:ca-)?pub-"),CL=new RegExp("\\\\b(?:"+G+"|rttslot)\\\\b");
 function fail(el){setTimeout(function(){try{el.dispatchEvent(new Event("error"))}catch(e){}},0)}
 try{var P=w.HTMLScriptElement&&w.HTMLScriptElement.prototype,D=P&&Object.getOwnPropertyDescriptor(P,"src");
 if(D&&D.set&&D.configurable)Object.defineProperty(P,"src",{configurable:true,enumerable:D.enumerable,get:D.get,set:function(v){
@@ -105,6 +105,8 @@ export function asScrub(html) {
   out = out.split("adsbygoogle").join("rttslot");
   out = out.split("ca-" + AS_PUB).join("").split(AS_PUB).join("");
   out = out.replace(/<!--([^<]{0,3000}?)-->/g, (c) => /adsense/i.test(c) ? c.replace(/Google AdSense|AdSense|adsense/gi, "old ad") : c);
+  // the word in the comments of inline scripts (whole word only, so no identifier is touched; words on the page stay)
+  out = out.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (m, at, body) => /\bsrc\s*=|ld\+json/i.test(at) || !/AdSense/.test(body) ? m : "<script" + at + ">" + body.replace(/\bGoogle AdSense\b|\bAdSense\b/g, "old ad") + "</script>");
   return out;
 }
 

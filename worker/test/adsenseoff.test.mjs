@@ -86,7 +86,9 @@ await t("nothing of the old ad code is left in the page source (Mediavine, Dec 1
   const out = adsenseOff(page(V3, "<p>We used to show Google AdSense ads.</p>"));
   for (const bad of ["adsbygoogle", "googlesyndication", "google-adsense-account", AS_PUB, "RTT AdSense"]) assert.ok(!out.includes(bad), "gone from the source: " + bad);
   assert.ok(out.includes("<p>We used to show Google AdSense ads.</p>"), "words on the page are not touched");
-  assert.ok(!/adsbygoogle|googlesyndication|adsense/i.test(AS_OFF), "the guard is not a remnant itself");
+  assert.ok(!/adsbygoogle|googlesyndication|adsense|fundingchoices/i.test(AS_OFF), "the guard is not a remnant itself");
+  { const js = asScrub('<script>/* AdSense unit "RTT City" */var loadAdSenseX=1;</script><p>Google AdSense</p><script type="application/ld+json">{"a":"AdSense"}</script>');
+    assert.equal(js, '<script>/* old ad unit "RTT City" */var loadAdSenseX=1;</script><p>Google AdSense</p><script type="application/ld+json">{"a":"AdSense"}</script>', "the word in script comments only; identifiers, page text and data are left"); }
   assert.equal(asScrub(asScrub(V3)), asScrub(V3));
   // and the placement code still runs: its containers are made, emptied, and the old script address asks for nothing
   const d = new JSDOM(out, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://www.rallytakesthetrain.com/our-story" }); await sleep(60);
