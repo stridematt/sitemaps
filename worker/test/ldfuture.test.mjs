@@ -17,4 +17,9 @@ assert.ok(!healed.includes("p#event-over"), "event that is over loses its node")
 assert.ok(healed.includes("p#event-next"));
 const g = JSON.parse(mdLd(out).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"].filter((x) => x.url === "/e/run");
 assert.equal(g.length, 3, "mdLd expands the run to a node per date");
-console.log("ok future runs keep schema\n1 passed");
+// Dec 18 2026: given the day, the nights that have passed get no node (Chicago served 24 ended Events)
+const g2 = JSON.parse(mdLd(out, null, null, "2026-12-06").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"].filter((x) => x.url === "/e/run");
+assert.equal(g2.length, 1, "only the night still to come keeps a node");
+assert.ok(g2[0].startDate.startsWith("2026-12-20"), "the remaining node is the Dec 20 night");
+assert.equal(g2[0]["@id"], "p#event-run", "the kept node is the full main node");
+console.log("ok future runs keep schema\nok passed nights dropped\n2 passed");
