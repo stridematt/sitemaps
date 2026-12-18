@@ -305,3 +305,18 @@ the URL below ... Set it on www and the bare domain both." With AdSense gone the
   saw. Its code was changed in the Cloudflare dashboard to a 301 to Mediavine's file (version 38bdce02).
 - **www**: this Worker now answers /ads.txt with a 301 to `ADS_MV_URL` instead of serving its hourly copy.
   `serveAdsTxt` and `ADS_OWN` stay in `mediavine.js`, unused, in case a line of our own is ever needed again.
+
+### Launch day, last sweep (Dec 18, 12:47 PM)
+
+Matt: "fix whatever else needs to be fixed". A scan of 104 pages that are linked on the site but not in the sitemap
+found two more places:
+
+- **The cart and account pages.** The Worker hands them straight to Squarespace and back, so they still carried the
+  header's AdSense code, and the cart fetched Google's script early on every visit (one request, seen in a test
+  browser). They now get the same step as every other page (`passOpenRes` in `index.js`).
+- **Weekend pages** ("this weekend" pages are stored for days): stored copies had the first version of the guard from
+  11:23 AM, and the later scrub had renamed the names inside it. `adsenseOff` now swaps an earlier guard for the
+  current one.
+
+The test runs on `main` that show as failed or cancelled this afternoon were GitHub checkout errors and newer pushes
+cancelling older runs, not test failures.

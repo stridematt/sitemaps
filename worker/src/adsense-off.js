@@ -112,7 +112,14 @@ export function asScrub(html) {
 
 export function adsenseOff(html) {
   let out = String(html);
-  if (!ADSENSE_OFF || out.includes('id="rtt-as-off"')) return out;
+  if (!ADSENSE_OFF) return out;
+  if (out.includes('id="rtt-as-off"')) {
+    if (out.includes(AS_OFF)) return out;
+    // a stored copy with an earlier version of the guard (weekend pages are kept for days): swap in this one
+    const i = out.lastIndexOf("<script", out.indexOf('id="rtt-as-off"')), c = out.indexOf('<style id="rtt-as-off-css">', i), e = c < 0 ? -1 : out.indexOf("</style>", c);
+    if (i < 0 || c < 0 || e < 0 || c - i > 9000) return out;
+    return asScrub(out.slice(0, i) + out.slice(e + 8)).replace(/(<head\b[^>]*>)/i, "$1" + AS_OFF.replace(/\$/g, "$$$$"));
+  }
   const hd = out.match(/<head\b[^>]*>/i);
   if (!hd) return out;
   for (const [a, b] of AS_BLOCKS) {

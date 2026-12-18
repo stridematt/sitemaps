@@ -97,4 +97,12 @@ await t("nothing of the old ad code is left in the page source (Mediavine, Dec 1
   assert.ok(w.document.querySelector('script[src^="data:text/javascript,//"]'), "what was Google's script is an empty data: script");
 });
 
+await t("a stored copy with an earlier guard gets this one, once", () => {
+  const OLD = '<script data-cfasync="false" data-rtt-inline id="rtt-as-off">(function(w,d){w.rttAdsenseOff=1;var RE=/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/;})(window,document)</script><style id="rtt-as-off-css">ins.adsbygoogle{display:none!important}</style>';
+  const out = adsenseOff(page(OLD + "<title>x</title>", '<p>$1 and $& stay</p><ins class="adsbygoogle"></ins>'));
+  assert.ok(out.startsWith('<!doctype html><html lang="en"><head>' + AS_OFF + '<meta charset="utf-8"><title>x</title>'));
+  assert.equal(out.split('id="rtt-as-off"').length, 2); assert.ok(!/adsbygoogle|googlesyndication|rttAdsenseOff/.test(out)); assert.ok(out.includes("<p>$1 and $& stay</p>"));
+  assert.equal(adsenseOff(out), out);
+});
+
 console.log(n + " passed");
