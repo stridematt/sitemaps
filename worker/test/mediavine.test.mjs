@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { createHash } from "node:crypto";
 import { MV_PRIVACY } from "../src/mediavine-privacy.js";
-import { mvInject, mvPrivacy, mvOrganizer, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW } from "../src/mediavine.js";
+import { mvInject, mvPrivacy, mvOrganizer, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -157,7 +157,6 @@ await t("consent library: a page with no AdSense script still gets the recovery 
   const w = await fcPage(false);
   await sleep(1000); assert.equal(fcTags(w), 0); await sleep(5600); assert.equal(fcTags(w), 1);
 });
-console.log(`${n} passed`);
 
 // Dec 15 2026, Jacob's final pass
 const ORG = '<html><head></head><body><div id="rod-wrap"><div class="rod mv-dual-edge" id="rod"><div class="rod-card" data-step="email" id="rod-signin"><h2>Sign in</h2></div></div>'
@@ -218,3 +217,20 @@ await t("privacy page: Mediavine's policy language, exactly as published, under 
   assert.equal(mvPrivacy(pp, "/our-story"), pp);
   assert.equal(mvInject(pp, "/privacy").split("Mediavine Programmatic Advertising (Ver 1.1)").length, 2);
 });
+
+await t("Dec 18: the 27 advertised train pages get Mediavine's disable-all code once, and no slot tagging", () => {
+  assert.equal(MV_OFF_PATHS.size, 27);
+  assert.ok(MV_OFF_DIV.includes('data-blocklist-all="1"'));
+  const p = "/christmas-train-rides/oregon/holiday-express-portland";
+  const out = mvInject(page("<main><h2>a</h2></main>", WRAP), p);
+  assert.equal(out.split('id="mediavine-settings"').length, 2);
+  assert.ok(out.indexOf(MV_OFF_DIV) > out.indexOf("<body>"));
+  assert.ok(!out.includes('id="rtt-mv-js"') && !out.includes('id="rtt-mv-css"'));
+  assert.ok(out.includes('id="rtt-mv-af"'));
+  assert.equal(mvInject(out, p), out);
+  assert.equal(mvOff(page('<div id="mediavine-settings"></div>'), p), page('<div id="mediavine-settings"></div>'));
+  const other = mvInject(page("<main></main>"), "/christmas-train-rides/oregon/some-other-ride");
+  assert.ok(!other.includes("mediavine-settings") && other.includes('id="rtt-mv-js"'));
+  assert.ok(!mvInject(page("<main></main>"), "/christmas-train-rides").includes("mediavine-settings"));
+});
+console.log(`${n} passed`);

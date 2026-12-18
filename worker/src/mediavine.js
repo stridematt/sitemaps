@@ -174,11 +174,57 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",sync);else syn
 var n=0,t=setInterval(function(){sync();var c=d.querySelector("chat-widget");if((c&&c.shadowRoot&&c.shadowRoot.getElementById("rtt-mv-chat"))||++n>60)clearInterval(t)},500);
 })(window,document);</script>`;
 
+/* Dec 18 2026 (Matt: "disable ads on the 27 christmas train pages", https://help.mediavine.com/disable-ads-on-specific-pages):
+   the 27 Christmas train ride pages that the Google Ads train campaigns send people to show no Mediavine ads. The code is
+   the one Mediavine's dashboard made (Settings, Disable Ads, All Ads: Disable), one per page as Mediavine asks. It ends
+   on Feb 16 2027 (the dashboard's 60 day default); to change that, make a new code there and replace MV_OFF_DIV.
+   These pages also get none of the site's own Mediavine slot tagging (no rtt-mv-js), so nothing is set up for an ad.
+   test/mediavine.test.mjs */
+export const MV_OFF_DIV = '<div id="mediavine-settings" data-blocklist-all="1" data-expires-at="2027-02-16"></div>';
+export const MV_OFF_PATHS = new Set([
+  "/christmas-train-rides/alabama/christmas-at-the-station-calera",
+  "/christmas-train-rides/arizona/holiday-hoedown-christmas-train-cottonwood",
+  "/christmas-train-rides/arizona/polar-express-train-ride-williams",
+  "/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale",
+  "/christmas-train-rides/california/holiday-lights-train-ride-los-angeles",
+  "/christmas-train-rides/california/santa-cruz-holiday-lights-train",
+  "/christmas-train-rides/california/new-years-holiday-lights-train-santa-cruz",
+  "/christmas-train-rides/colorado/holiday-express-leadville",
+  "/christmas-train-rides/connecticut/northern-lights-limited-thomaston",
+  "/christmas-train-rides/connecticut/santa-express-thomaston",
+  "/christmas-train-rides/delaware/holiday-lights-express-wilmington",
+  "/christmas-train-rides/florida/santa-express-sebring",
+  "/christmas-train-rides/georgia/cordele-holiday-train",
+  "/christmas-train-rides/minnesota/santas-train-shop-st-paul",
+  "/christmas-train-rides/missouri/monett-holiday-express",
+  "/christmas-train-rides/new-hampshire/santa-express-lincoln",
+  "/christmas-train-rides/new-jersey/seashore-lines-santa-express-richland-and-tuckahoe",
+  "/christmas-train-rides/new-jersey/woodstown-central-railroad-christmas-trains",
+  "/christmas-train-rides/new-york/candy-cane-express-corinth",
+  "/christmas-train-rides/new-york/polar-express-train-ride-utica",
+  "/christmas-train-rides/ohio/north-pole-express-lebanon",
+  "/christmas-train-rides/ohio/santa-train-mount-perry",
+  "/christmas-train-rides/oregon/candy-cane-express-garibaldi",
+  "/christmas-train-rides/oregon/holiday-express-portland",
+  "/christmas-train-rides/pennsylvania/santa-express-williamsport",
+  "/christmas-train-rides/tennessee/holiday-lights-train-chattanooga",
+  "/christmas-train-rides/tennessee/santas-hiwassee-holiday-delano"
+]);
+export function mvOff(html, p) {
+  let out = String(html);
+  if (!MV_OFF_PATHS.has(p) || out.includes('id="mediavine-settings"')) return out;
+  const m = out.match(/<body\b[^>]*>/i);
+  if (!m) return out;
+  const i = m.index + m[0].length;
+  return out.slice(0, i) + MV_OFF_DIV + out.slice(i);
+}
+
 export function mvInject(html, p) {
   let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
   if (!out.includes('id="rtt-mv-af"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_AF + out.slice(h); }
   out = mvPrivacy(mvOrganizer(out, p), p);
+  if (MV_OFF_PATHS.has(p)) return mvOff(out, p);   // Dec 18 2026: no Mediavine ads on the 27 advertised train pages
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);
     if (i > -1 && out.slice(i, i + 600).includes(MV_TAG)) out = out.slice(0, i) + MV_HOME_ON + out.slice(i + MV_HOME_SKIP.length);
