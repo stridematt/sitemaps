@@ -414,6 +414,8 @@ export const LIVE_X_CSS = '<style id="rlg-x-css">' + [
   // a soft rise as blocks scroll into view, only where the browser can tie it to scrolling, never for reduced motion
   "@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.rlg-hd,.rlg-panel,.rlg-eve,.rlg-tiles li,.rlg-ps__c,.rlg-steps>li,#rlg-hubs #rlg-ctas a{animation:rlgrise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}",
   "@keyframes rlgrise{from{opacity:.001;translate:0 26px}to{opacity:1;translate:0 0}}",
+  // a filled Mediavine slot between sections gets the same breathing room as a section
+  "aside.rtt-ad.rtt-ad--mv.rlg-mv:has(*){margin-top:56px}@media(max-width:760px){aside.rtt-ad.rtt-ad--mv.rlg-mv:has(*){margin-top:40px}}",
   // Matt's letter
   ".rlg-letter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;align-items:start}",
   ".rlg-letter__hd{position:sticky;top:110px}",
@@ -606,7 +608,17 @@ export const LIVE_APP_HTML = `<section id="rlg-app" class="rlg-x rlg-x--top" ari
 export const LIVE_TOC_HTML = `<nav class="rlg-toc" aria-label="On this page"><span>On this page</span>`
   + [["rlg-story", "Our story"], ["rlg-trust", "Safe for kids"], ["rlg-how", "How it works"], ["rlg-eve", "Christmas Eve"], ["rlg-app", "Get the app"], ["rlg-now", "Tips"], ["rlg-about", "Questions"], ["rlg-hubs", "Guides"]].map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")
   + `</nav>`;
-export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_TOC_HTML + LIVE_STORY_HTML + LIVE_TRUST_HTML + LIVE_HOW_HTML + LIVE_FINALE_HTML + LIVE_APP_HTML;
+/* Mediavine slots between the sections (Dec 18 2026, Matt, Mediavine launch day: "can you optimize media vine placements
+   on this page"). A scan of the live page on a computer found three in-content ads on a page 14,000px tall: under the
+   gift card, under the globe and after At a glance, with 7,600px of sections between the last two and nothing from the
+   questions to the end. Three of the site's Mediavine slots (the kind Mediavine's launch team reviewed) go between
+   sections, never inside one: after Made by parents, after Christmas Eve and after the questions. With them no stretch
+   of the page is longer than about 3,400px without an ad, and none is closer than about 1,800px to the next. Tried on
+   the live page: Mediavine filled all three within two seconds of each coming near the screen. An empty slot takes no
+   room, pass holders and the kids view get none (src/mediavine.js), and nothing sits beside Matt's story or the family
+   photos, which already have the Audible and Prime cards under them. */
+export const LIVE_MV = (n) => `<aside class="rtt-ad rtt-ad--mv mv-ad-slot rlg-mv" id="rlg-mv${n}" aria-label="Advertisement"></aside>`;
+export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_TOC_HTML + LIVE_STORY_HTML + LIVE_TRUST_HTML + LIVE_MV(1) + LIVE_HOW_HTML + LIVE_FINALE_HTML + LIVE_MV(2) + LIVE_APP_HTML;
 // in place of the old city list (#rlg-now): how the family uses it
 export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x rlg-x--top" aria-labelledby="rlg-tips-h"><div class="rlg-panel">`
   + HD("From our house", "rlg-tips-h", "How we use Christmas Live at home", "We made this for nights at home with our own kids. Here is what works for us.")
@@ -803,7 +815,7 @@ export function liveBelow(html) {
   // 5. the hub links close the page, after the questions (or after the tips if the questions are gone)
   const ab = out.indexOf('<section id="rlg-about"');
   const at = ab > 0 ? out.indexOf("</section>", ab) : out.indexOf("</section>", out.indexOf('<section id="rlg-now"'));
-  if (at > 0) out = out.slice(0, at + 10) + LIVE_HUBS_HTML + out.slice(at + 10);
+  if (at > 0) out = out.slice(0, at + 10) + LIVE_MV(3) + LIVE_HUBS_HTML + out.slice(at + 10);
   // 6. the schema: the FAQPage loses the same two questions and gets the same answer fix, and the ItemLists of the two
   //    removed city lists (#glowing, "Cities with Christmas videos on the globe", and #cities, "Christmas around the
   //    world, city by city") go with every reference to them, so the markup matches the page
