@@ -200,3 +200,17 @@ display ad containers and their cards are not `section.rtt-pe-ride`.
   tap-to-copy chip under the first button and in the price card, a four-line "what you get" list beside the story, a
   smaller photo so the offer fits the first screen on a computer. Kelsey's story is unchanged. "your $19.99 simply keeps
   the servers running" now reads "your pass simply keeps", and the FAQ asks "Where does my money go?".
+
+## Dec 18 2026: grief library posts get heading slots too
+
+Matt: "make sure ... media vine is installed on all in the most engaging places? we go live with media vine on monday",
+then "i dont want adsense to turn off. i just want to be prepared to launch monday".
+
+- `heads()` used to skip blog posts that already had display ads, so the grief posts (three or four `aside.rtt-ad`
+  each) got no Mediavine-only slots. Posts whose content is `.rtt-post.flal` (the grief library) now get them as well,
+  with the usual spacing: a screen and a bit from every display ad and from each other, at most 10.
+- No slot in front of a heading inside `[data-mv-skip]`, the support box (`.rtt-post__box--support`) or the Light a
+  candle card (`.rtt-lc`), and none in front of a crisis heading (988, "crisis", "more than a hard day").
+- AdSense is not changed: its containers keep serving until launch. The new slots stay empty and take no room until
+  Mediavine fills them.
+

@@ -1,4 +1,8 @@
 import { MV_PRIVACY } from "./mediavine-privacy.js";
+/* Dec 18 2026 (Matt: "make sure ... media vine is installed on all in the most engaging places? we go live with media vine on
+   monday"): grief library posts (.rtt-post.flal) get the heading slots too, even though they already carry display ads; the
+   spacing rule keeps every new slot a screen and a bit from those ads and from each other. No slot goes in front of a heading
+   in the support box, the Light a candle card, or a crisis heading (988, crisis, "more than a hard day"). */
 /* Dec 17 2026 (Matt: "i want media vine ads on it yes but we ar not launched yet, can it be set up so that they show when we
    launch?"): the Christmas grief hub (/christmas-grief) joins the grief library on LIST, so it gets slots before headings
    that stay empty until Mediavine fills them on launch day, like every other slot. A heading inside an element marked
@@ -81,10 +85,10 @@ while(r&&r!==d.body&&r.querySelectorAll("h2").length<need)r=r.parentElement;
 if(!r||r===d.body)return null;
 if(/\\brtt-post\\b/.test(r.className||"")&&r.parentElement&&r.parentElement.querySelectorAll(":scope > .rtt-post").length>1)r=r.parentElement;
 return {r:r,h:h.filter(function(x){return r.contains(x)})}}
-function heads(){if(!(LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&!display())))return 0;
+function heads(){if(!(LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&(!display()||d.querySelector(".rtt-post.flal")))))return 0;
 var o=root();if(!o)return 0;var r=o.r,GAP=Math.max(900,Math.round((w.innerHeight||800)*1.1)),top=y(r),last=top,made=0;
 var ads=[].map.call(d.querySelectorAll("aside.rtt-ad,aside.rtt-vb"),y);
-for(var i=0;i<o.h.length&&made<10;i++){var a=o.h[i];if(a.closest("[data-mv-skip]"))continue;
+for(var i=0;i<o.h.length&&made<10;i++){var a=o.h[i];if(a.closest("[data-mv-skip],.rtt-post__box--support,.rtt-lc")||/\\b(988|crisis)\\b|more than a hard day/i.test(a.textContent))continue;
 while(a.parentElement&&a.parentElement!==r&&a.parentElement.firstElementChild===a&&!a.parentElement.matches("aside,nav,a,button,li,details"))a=a.parentElement;
 var t=y(a);if(t-top<500||t-last<GAP||isAd(a.previousElementSibling))continue;
 var near=false;for(var k=0;k<ads.length;k++)if(Math.abs(ads[k]-t)<GAP/2){near=true;break}
