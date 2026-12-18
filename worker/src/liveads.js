@@ -38,6 +38,10 @@ import { PROMO } from "./pass-promo.js";
 
 export const LA_ON = true;
 export const LA_EVERY = 1;          // an ad before every Nth video the visitor moves to
+/* Phones (Dec 18 2026, Matt after the first hour on Mediavine: "make mobile better"): on a phone the card takes the
+   whole screen, so one before every video read as "it is going strait to ads". There it comes before every second
+   video: two videos, then the card. Computers keep LA_EVERY. */
+export const LA_EVERY_PHONE = 2;
 export const LA_MV_SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';   // the site's Mediavine slot (src/mediavine.js)
 export const LA_MIN_STAGE = 560;    // px of player needed for the card with a 300x250 in Mediavine's 350px frame
 export const LA_NOFILL_MS = 5000;
@@ -88,7 +92,7 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
 export const LA_JS = [
   "(function(w,d){",
   "if(w.__rttLa)return;w.__rttLa=1;",
-  'var H=d.documentElement,EVERY=' + LA_EVERY + ',NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
+  'var H=d.documentElement,EVERY=(w.matchMedia&&w.matchMedia("(max-width:640px),(pointer:coarse)").matches)?' + LA_EVERY_PHONE + ':' + LA_EVERY + ',NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
   'function noAds(){try{if(w.rttNoAds||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}',
   'function ga(n,p){try{if(typeof w.gtag==="function")w.gtag("event",n,p)}catch(e){}}',
   // Mediavine's script must already be on the page (the site loads it for visitors who get ads); this file never loads it
@@ -115,10 +119,12 @@ export const LA_JS = [
   // page itself now draws as its HTML arrives (pass-one.js).
   'card.querySelector(".rla__pass").addEventListener("click",function(e){e.stopPropagation();ga("live_ad_pass_click",{ad_number:shown,link_url:"/ad-free"})});',
   // the player listens for swipes and the wheel on its window: keep them on the card, and let a swipe up continue
+  // (a swipe that starts on the ad itself never counts; the empty frame Mediavine leaves around it does, since on a
+  // phone that frame is most of the card)
   "var ty=null,tt=0;",
   'card.addEventListener("touchstart",function(e){e.stopPropagation();ty=e.touches.length===1?e.touches[0].clientY:null;tt=Date.now()},{passive:true});',
   'card.addEventListener("touchmove",function(e){e.stopPropagation()},{passive:true});',
-  'card.addEventListener("touchend",function(e){e.stopPropagation();var dy=ty!==null&&e.changedTouches[0]?e.changedTouches[0].clientY-ty:0;if((dy<-60||dy<-28&&Date.now()-tt<320)&&!(e.target.closest&&e.target.closest(".rla__box")))shut("swipe");ty=null});',
+  'card.addEventListener("touchend",function(e){e.stopPropagation();var dy=ty!==null&&e.changedTouches[0]?e.changedTouches[0].clientY-ty:0;if((dy<-60||dy<-28&&Date.now()-tt<320)&&!(e.target.closest&&e.target.closest(".adunit,iframe")))shut("swipe");ty=null});',
   'card.addEventListener("touchcancel",function(e){e.stopPropagation();ty=null});',
   'card.addEventListener("click",function(e){e.stopPropagation()});',
   "}",
