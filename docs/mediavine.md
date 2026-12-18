@@ -267,3 +267,25 @@ behind, fixed here:
 
 Also: a display ad container that has only its label (its ad is filled later, near the screen) is converted to an
 empty slot straight away, and an unknown wrapper that holds nothing but the label and the ad is hidden.
+
+### Launch day, third pass: remnants in the page source, and old copies in other data centers (Dec 18, 12:11 PM)
+
+Keyanna Mayfield at Mediavine, with a screenshot of the page source showing the header's "RTT AdSense v3" block: "Can
+you also remove any additional remnants of Adsense scripts as well ... I'll continue forward in the meantime, but
+please make sure to remove this then let me know."
+
+Nothing was loading, but the old code was still in the source. Two changes:
+
+1. **`asScrub`** (in `adsense-off.js`, run on every page) takes the remnants out of what is served: the
+   `google-adsense-account` meta tag, Google's script address wherever it is written, the name of Google's ad class
+   and queue (renamed "rttslot", so the header's placement code still makes its containers, which are Mediavine's
+   slots, with an inert `<ins>` that the guard removes), our publisher id, and the word in HTML comments. The guard
+   itself no longer spells any of those names. The code is still in Squarespace's header; it is rewritten on its way
+   out. Deleting it at the source is the cleanup listed above.
+2. **Old copies.** After a deploy, each Cloudflare data center serves the last copy of a page it built that day, once,
+   while it rebuilds (`stale-deploy`). A data center that had not served a page since before AdSense came out still
+   held a copy with AdSense in it. Seen in a test browser on two pages at about 12:20 PM: the AdSense script and ads
+   loaded from such a copy. Copies built before `AS_SINCE` (1:00 PM Pacific, Dec 18) are no longer used for that.
+
+Shared script files made by page builds before today (/rtt/s/) can still contain the old names. They are files, not
+page source, nothing in them can load Google's script (the guard), and they fall out of use as pages rebuild.
