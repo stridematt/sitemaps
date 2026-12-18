@@ -3394,7 +3394,7 @@
    "price_low": 17.5,
    "price_high": 38,
    "free": false,
-   "tickets": "On sale December 19 and 22: on December 16 the 3:00 pm train on December 19 had 2 spots left and the 11:00 am train was on a waitlist; December 22 had 12 spots left at 10:00 am and open seats at 12:30 pm; both December 18 trains were on a waitlist (checked December 16, 2026)",
+   "tickets": "On sale December 22: on December 17 the 10:00 am train on December 22 had 7 spots left and the 12:30 pm train had open seats; both December 18 and both December 19 trains were on a waitlist (checked December 17, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 3 on a lap with a lap ticket",
@@ -3523,11 +3523,12 @@
    ],
    "sold_dates": [
     "2026-12-16",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026. Dec 9 2026: the calendar no longer lists December 22 (it did on Dec 4), so that date is dropped. Dec 13 2026: read the calendar and one checkout on the public booking page; $25 coach adult came to $32.91 with cocoa line, tax and fees. Dec 15 2026: the calendar lists December 22 again, with seats.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
-   "status_checked": "2026-12-16",
+   "status_checked": "2026-12-17",
    "cp_addr": "Springdale Depot, 306 East Emma Ave, Springdale, AR 72764",
    "cp_rec": {
     "text": "Book the Silver Feather Dome seats for the most magical ride. Sip hot cocoa and enjoy holiday treats while you listen to classic Christmas stories, then watch Santa make his rounds, greeting every passenger and posing for photos."
@@ -28477,9 +28478,9 @@
    "price_low": 28,
    "price_high": 850,
    "free": false,
-   "tickets": "On sale: the 1:30 pm train on December 19 and 20, and the 11:00 am and 2:00 pm trains on December 24, had seats on the booking calendar (checked December 17, 2026)",
+   "tickets": "Last seats: on the evening of December 17 the booking calendar had seats only on the 1:30 pm train on December 19 and the 2:00 pm train on December 24; December 20 was gone (checked December 17, 2026)",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "All ages; under 2 free on a lap",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818",
@@ -28862,6 +28863,9 @@
     "Frederick",
     6,
     4
+   ],
+   "sold_dates": [
+    "2026-12-20"
    ]
   },
   {
@@ -39487,9 +39491,9 @@
    "price_low": 42.99,
    "price_high": 207.96,
    "free": false,
-   "tickets": "Nearly sold out online: on December 17, 2026 the booking calendar showed only the 6:30 pm train on Friday, December 18, with 6 spots left",
-   "sold_out": false,
-   "few_left": true,
+   "tickets": "Sold out online: on the evening of December 17, 2026 the booking calendar showed no seats left in December; Friday, December 18 was the last day (checked December 17, 2026)",
+   "sold_out": true,
+   "few_left": false,
    "best_ages": "All ages; under 3 free with an adult ticket",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/",
@@ -39530,8 +39534,16 @@
     "2026-12-20": []
    },
    "sold_dates": [
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06",
     "2026-12-12",
     "2026-12-13",
+    "2026-12-18",
     "2026-12-19",
     "2026-12-20"
    ],
@@ -40853,7 +40865,7 @@
    "price_low": 29.0,
    "price_high": 74.0,
    "free": false,
-   "tickets": "On sale December 17 to 24; on December 17 every December 19 train was on a waitlist, and the late afternoon trains on December 18, 20, 22, 23 and 24 were down to 2 to 10 spots; December 17 and 21 had open seats on every train (checked December 17, 2026)",
+   "tickets": "On sale December 18 to 24; on the evening of December 17 every December 19 train was on a waitlist, as was the 4:15 pm train on December 24, and the late afternoon trains on December 18 and 20 to 23 were down to 1 to 7 spots (checked December 17, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; 2 and under ride free on a lap",
@@ -60704,7 +60716,7 @@
    "price_low": 38,
    "price_high": 280,
    "free": false,
-   "tickets": "Nearly sold out: on December 16 the last seats were December 23 at 12:30 and 1:30 pm (1 spot each); every other train from December 18 to 23 was waitlist only (checked December 16, 2026)",
+   "tickets": "Nearly sold out: on the evening of December 17 the last seats were December 18 at 4:30 pm and December 23 at 1:30 pm (1 spot each); every other train from December 18 to 23 was waitlist only (checked December 17, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 1 free on a lap",
@@ -60890,7 +60902,6 @@
     "2026-12-10",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-18",
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
@@ -60983,7 +60994,7 @@
    "departures": 111,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-   "status_checked": "2026-12-16",
+   "status_checked": "2026-12-17",
    "cp_addr": "4119 Cromwell Rd, Chattanooga, TN 37421",
    "cp_rec": {
     "text": "Santa boards at the North Pole on this 60-minute holiday train. Hot chocolate, a cookie and keepsakes are included, with festive lights, music and storytelling the whole way."
@@ -71046,7 +71057,7 @@
    "price": "$25 for everyone 3 and up; 2 and under free on a parent's lap",
    "price_low": 25,
    "price_high": 25,
-   "tickets": "Seats at 4:00 pm on Thursday, December 17 (8 spots left), 1 spot at 10:00 am on December 19, and on every December 21 to 23 train from 9:00 am; December 18 and the other December 19 trains are on a waitlist. On December 14 the 5:00 pm Christmas Light Train ($35) was sold out December 15 to 26 and had seats December 28, 29 and 30 and January 2 (checked December 17, 2026)",
+   "tickets": "On sale December 21 to 23: on the evening of December 17 every 9:00 am to 12:00 pm train on December 21, 22 and 23 had seats; the December 18 and 19 trains were on a waitlist. On December 14 the 5:00 pm Christmas Light Train ($35) was sold out December 15 to 26 and had seats December 28, 29 and 30 and January 2 (checked December 17, 2026)",
    "best_ages": "All ages; 2 and under ride free on a lap",
    "book": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
    "santa": true,
