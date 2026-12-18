@@ -30,7 +30,9 @@ await t("Our Story gets slots before headings (Jacob, Dec 14); the organizer pag
   const list = new RegExp(MV_JS.match(/var LIST=\/(.+?)\/;/)[1].replace(/\\\\/g, "\\"));
   for (const p of ["/our-story", "/whistle-stop", "/christmas-grief"]) assert.ok(list.test(p), p);   // Dec 17: the Christmas grief hub
   assert.ok(!list.test("/christmas-grief-2"));
-  assert.ok(MV_JS.includes('if(a.closest("[data-mv-skip]"))continue;'), "no slot before a heading inside data-mv-skip");
+  assert.ok(MV_JS.includes('a.closest("[data-mv-skip],.rtt-post__box--support,.rtt-lc")'), "no slot before data-mv-skip, support box or candle card");
+  assert.ok(MV_JS.includes("more than a hard day"), "no slot before a crisis heading");
+  assert.ok(MV_JS.includes('d.querySelector(".rtt-post.flal")'), "grief posts get heading slots even with display ads");   // Dec 18
   for (const p of ["/christmas-events/organizer", "/christmas-events", "/our-story-2"]) assert.ok(!list.test(p), p);   // Dec 15: organizer slots come from mvOrganizer
   assert.ok(!MV_JS.includes('"/our-story")return'));
 });
