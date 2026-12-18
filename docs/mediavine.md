@@ -347,3 +347,8 @@ GA4: `live_ad_view`, `live_ad_continue` (as before), `live_player_bar_view {bann
 Off switches: `LA_ON` in liveads.js, `PB_ON` in playerbar.js.
 
 `test/livebelow.test.mjs` was already failing on main before this change (the side banner markup moved); not touched here.
+
+The cart and account change in #1421 did not take effect: those addresses return before the place it was added (the
+`MD_BYPASS` line in the request handler). Fixed in the next pull request by sending GET /cart and /account through
+`passOpenRes` right there. Checked by calling the whole Worker with the real cart page: status 200, Squarespace's
+cookie header kept, guard in, no remnants, and a POST to /cart is untouched.
