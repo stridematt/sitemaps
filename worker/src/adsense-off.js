@@ -22,10 +22,14 @@
         it (a module, a cached file, the player). The script element gets an "error" event instead, which is what an ad
         blocker produces, so each module's own tidy-up for blocked ads runs.
       - every AdSense <ins> is taken out as it appears. Its container, when it is one of the site's display ad
-        containers (aside.rtt-ad, not a house ad), loses the "Advertisement" label and becomes a plain Mediavine slot
-        (rtt-ad--mv: no room until Mediavine fills it; src/mediavine.js tags it mv-ad-slot where Mediavine is allowed).
+        containers (aside.rtt-ad, not a house ad), loses the "Advertisement" label and becomes an empty slot
+        (rtt-as-off: no room until Mediavine fills it; src/mediavine.js tags it mv-ad-slot where Mediavine is allowed).
+        The site's own code later turns some of these into house cards (the book, gift guides): the styles here leave
+        house cards alone, and any empty ad container that is not a house card takes no room.
         These are the same places Jacob at Mediavine reviewed. Any other wrapper (.cp-ad, an "Advertisement" region) is
-        hidden.
+        hidden. A display ad container that has no <ins> yet (the header fills some only when they come near the
+        screen) is converted the same way, so no empty box with a reserved height is left. On the ride pages the two
+        AdSense boxes (.rtt-rp__feed, .rtt-rp__ad) are hidden outright.
 
    The placement code in the header ("RTT AdSense v3" and "extras") stays for now on purpose: it makes the containers
    that are Mediavine's slots. Follow-up, after launch has settled: delete the AdSense code itself from the modules and
@@ -52,22 +56,30 @@ if(D&&D.set&&D.configurable)Object.defineProperty(P,"src",{configurable:true,enu
 if(RE.test(String(v))){try{this.setAttribute("data-rtt-as-off","1")}catch(e){}fail(this);return}
 D.set.call(this,v)}})}catch(e){}
 var HOUSE=/\\brtt-ad--(book|gg|lf)\\b/;
+function ours(a){return !HOUSE.test(a.className)&&!a.querySelector("[data-book-ad]")}
+function conv(a){var l=a.querySelectorAll(".rtt-ad__label");for(var k=0;k<l.length;k++)if(l[k].parentNode)l[k].parentNode.removeChild(l[k]);
+a.classList.add("rtt-as-off");if(!a.getAttribute("aria-label"))a.setAttribute("aria-label","Advertisement")}
+function hide(b){b.setAttribute("data-rtt-as-off","1");b.style.setProperty("display","none","important")}
+function bare(n){return !n.querySelector("img,iframe,a,video,button,input")&&/^(advertisement\\s*\\d*\\s*)*$/i.test((n.textContent||"").replace(/\\s+/g," ").trim())}
 function fix(i){if(!i||i.__rttOff)return;i.__rttOff=1;
 var a=i.closest?i.closest("aside.rtt-ad"):null;
-if(a&&!HOUSE.test(a.className)&&!a.querySelector("[data-book-ad]")){
-var l=a.querySelectorAll(".rtt-ad__label");for(var k=0;k<l.length;k++)if(l[k].parentNode)l[k].parentNode.removeChild(l[k]);
-if(i.parentNode)i.parentNode.removeChild(i);
-a.classList.add("rtt-ad--mv","rtt-as-off");if(!a.getAttribute("aria-label"))a.setAttribute("aria-label","Advertisement");return}
-var b=i.closest?i.closest('.cp-ad,[aria-label^="Advertisement"]'):null;
-if(b&&b!==d.body&&b!==d.documentElement){b.setAttribute("data-rtt-as-off","1");b.style.setProperty("display","none","important");return}
-i.style.setProperty("display","none","important")}
+if(a&&ours(a)){if(i.parentNode)i.parentNode.removeChild(i);conv(a);return}
+var b=i.closest?(i.closest(".cp-ad,.rtt-rp__feed,.rtt-rp__ad")||i.closest('[aria-label^="Advertisement"]')):null;
+i.style.setProperty("display","none","important");
+if(b&&b!==d.body&&b!==d.documentElement){hide(b);return}
+var n=i.parentNode,up=0;while(n&&n.nodeType===1&&up<3&&n!==d.body&&!/^(MAIN|ARTICLE|SECTION|BODY|HTML)$/.test(n.tagName)&&bare(n)){hide(n);n=n.parentNode;up++}}
+function box(a){if(a.__rttOff||a.classList.contains("rtt-ad--mv")||!ours(a))return;
+if(a.querySelector(".rtt-ad__label")||/^Advertisement/.test(a.getAttribute("aria-label")||"")){a.__rttOff=1;conv(a)}}
 function scan(r){if(!r||r.nodeType!==1)return;if(r.tagName==="INS"){if(/\\badsbygoogle\\b/.test(r.className))fix(r);return}
-var l=r.getElementsByTagName?r.getElementsByTagName("ins"):[];if(!l.length)return;l=[].slice.call(l);
-for(var k=0;k<l.length;k++)if(/\\badsbygoogle\\b/.test(l[k].className))fix(l[k])}
+var l=r.getElementsByTagName?r.getElementsByTagName("ins"):[],k;if(l.length){l=[].slice.call(l);
+for(k=0;k<l.length;k++)if(/\\badsbygoogle\\b/.test(l[k].className))fix(l[k])}
+if(r.tagName==="ASIDE"){if(/\\brtt-ad\\b/.test(r.className))box(r)}
+else if(r.tagName==="P"&&/\\brtt-ad__label\\b/.test(r.className)){var pa=r.closest("aside.rtt-ad");if(pa)box(pa);return}
+if(r.querySelectorAll){var q=r.querySelectorAll("aside.rtt-ad");for(k=0;k<q.length;k++)box(q[k])}}
 try{new MutationObserver(function(m){for(var x=0;x<m.length;x++){var n=m[x].addedNodes;for(var y=0;y<n.length;y++)scan(n[y])}}).observe(d.documentElement,{childList:true,subtree:true})}catch(e){}
 function all(){scan(d.documentElement)}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",all);else all();
-})(window,document)</script><style id="rtt-as-off-css">ins.adsbygoogle{display:none!important}aside.rtt-ad.rtt-as-off{min-height:0!important;height:auto!important;width:auto!important;max-width:100%!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}aside.rtt-ad.rtt-as-off:not(:has(*)){height:0!important;margin:0!important;overflow:hidden!important}</style>`;
+})(window,document)</script><style id="rtt-as-off-css">ins.adsbygoogle,.rtt-rp__feed,.rtt-rp__ad{display:none!important}aside.rtt-ad.rtt-as-off:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf){min-height:0!important;height:auto!important;width:auto!important;max-width:100%!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}aside.rtt-ad:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf):not(:has(*)){min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>`;
 
 export function adsenseOff(html) {
   let out = String(html);
