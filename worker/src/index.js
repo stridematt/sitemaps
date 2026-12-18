@@ -3362,16 +3362,20 @@ function upgradeCal(c,w,now){
  var r=state(c,now);if(!r)return;var o=options(r),today=r.today,b0=w.querySelector(".rtt-cal__b"),l0=w.querySelector(".rtt-cal__l");
  var btn=b0?b0.innerHTML:"<span>Add to calendar</span>",pick=l0&&l0.firstChild&&l0.firstChild.nodeType===3?l0.firstChild.nodeValue:"Pick a date";
  var groups={},order=[];o.forEach(function(x,i){var d=dt(x.d),k=MOL[d.getMonth()]+" "+d.getFullYear();if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push('<option value="'+i+'">'+esc(optLabel(x,today))+"</option>");});
- var sel=o.length>1?'<label class="rtt-cal__l">'+esc(pick)+"<select>"+(order.length>1?order.map(function(k){return '<optgroup label="'+k+'">'+groups[k].join("")+"</optgroup>";}).join(""):groups[order[0]].join(""))+"</select></label>":"";
+ var mkSel=function(){return o.length>1?'<label class="rtt-cal__l">'+esc(pick)+"<select>"+(order.length>1?order.map(function(k){return '<optgroup label="'+k+'">'+groups[k].join("")+"</optgroup>";}).join(""):groups[order[0]].join(""))+"</select></label>":"";};
  var n=document.createElement("div");n.className="rtt-cal";n.setAttribute("data-md-cal","");
- n.innerHTML='<button type="button" class="rtt-cal__b" aria-expanded="false">'+btn+'</button><div class="rtt-cal__m" hidden>'+sel+'<div class="rtt-cal__p"><a data-p="google" target="_blank" rel="noopener">Google Calendar</a><a data-p="ics">Apple / Outlook (.ics)</a><a data-p="outlook" target="_blank" rel="noopener">Outlook.com</a></div></div>';
+ /* Dec 18 2026 (Matt: "how can we simplify the elements?"): the menu (date list and the three calendar links) is built the
+    first time it opens, not for every card on load: about 20 fewer elements per card */
+ n.innerHTML='<button type="button" class="rtt-cal__b" aria-expanded="false">'+btn+'</button><div class="rtt-cal__m" hidden></div>';
  w.parentNode.replaceChild(n,w);n._o=o;
- var b=n.querySelector(".rtt-cal__b"),m=n.querySelector(".rtt-cal__m"),s=n.querySelector("select");
- b.addEventListener("click",function(){var open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));});
- [].forEach.call(n.querySelectorAll("[data-p]"),function(a){a.addEventListener("click",function(){var x=o[s?+s.value:0],p=a.getAttribute("data-p");a.href=calLinks(c,r.D,x,p);
+ var b=n.querySelector(".rtt-cal__b"),m=n.querySelector(".rtt-cal__m"),s=null,made=false;n._fill=fill;
+ b.addEventListener("click",function(){fill();var open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));});
+ function fill(){if(made)return;made=true;
+ m.innerHTML=mkSel()+'<div class="rtt-cal__p"><a data-p="google" target="_blank" rel="noopener">Google Calendar</a><a data-p="ics">Apple / Outlook (.ics)</a><a data-p="outlook" target="_blank" rel="noopener">Outlook.com</a></div>';s=m.querySelector("select");
+ [].forEach.call(m.querySelectorAll("[data-p]"),function(a){a.addEventListener("click",function(){var x=o[s?+s.value:0],p=a.getAttribute("data-p");a.href=calLinks(c,r.D,x,p);
   if(p==="ics")a.setAttribute("download",(r.D.n||"event").replace(/[^\w\- ]+/g,"").slice(0,60)+".ics");
   try{if(window.gtag)window.gtag("event","christmas_gate_calendar_add",{provider:p,event_id:c.id});}catch(e){}
-  setTimeout(function(){m.hidden=true;b.setAttribute("aria-expanded","false");},300);});});}
+  setTimeout(function(){m.hidden=true;b.setAttribute("aria-expanded","false");},300);});});}}
 function paint(c,now){
  var r=state(c,now);if(!r)return;var s=r.s,h3=c.querySelector(".rtt-xh h3"),sig=c.querySelector(".rtt-md-sig");
  if(c.matches&&c.matches(".rtt-fp__h--past~section"))s=null;
@@ -3453,7 +3457,7 @@ function run(){var now=cityNow();[].forEach.call(document.querySelectorAll("sect
 document.addEventListener("click",function(ev){var ag=ev.target.closest&&ev.target.closest("[data-ag]");if(ag){try{if(window.gtag)window.gtag("event","christmas_today_click",{link_url:ag.getAttribute("href"),transport_type:"beacon"});}catch(e){}return;}var lk=ev.target.closest&&ev.target.closest("[data-md-live]");if(lk){var cc=lk.closest("section.rtt-pe-ride");try{if(window.gtag)window.gtag("event","christmas_live_click",{mode:lk.getAttribute("data-mode"),event_id:cc?cc.id:""});}catch(e){}return;}
  var t=ev.target.closest&&ev.target.closest(".rtt-md__more,.rtt-md__cal");if(!t)return;var c=t.closest("section.rtt-pe-ride");if(!c)return;
  if(t.classList.contains("rtt-md__more")){var a=c.querySelector(".rtt-md__all");if(a){a.open=true;a.scrollIntoView({block:"nearest",behavior:"smooth"});}return;}
- var w=c.querySelector(".rtt-cal");if(!w)return;if(!w.hasAttribute("data-md-cal")){upgradeCal(c,w,new Date());w=c.querySelector(".rtt-cal");}
+ var w=c.querySelector(".rtt-cal");if(!w)return;if(!w.hasAttribute("data-md-cal")){upgradeCal(c,w,new Date());w=c.querySelector(".rtt-cal");}if(w._fill)w._fill();
  var s=w.querySelector("select"),o=w._o||[],d=t.getAttribute("data-d"),st=t.getAttribute("data-st")||"";
  if(s)o.forEach(function(x,i){if(x.d===d&&(x.st===st||!st))s.value=String(i);});
  var b=w.querySelector(".rtt-cal__b"),m=w.querySelector(".rtt-cal__m");if(b&&m&&m.hidden)b.click();w.scrollIntoView({block:"nearest",behavior:"smooth"});});
