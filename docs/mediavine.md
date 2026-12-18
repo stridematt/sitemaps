@@ -200,3 +200,11 @@ display ad containers and their cards are not `section.rtt-pe-ride`.
   tap-to-copy chip under the first button and in the price card, a four-line "what you get" list beside the story, a
   smaller photo so the offer fits the first screen on a computer. Kelsey's story is unchanged. "your $19.99 simply keeps
   the servers running" now reads "your pass simply keeps", and the FAQ asks "Where does my money go?".
+
+## Dec 17 2026: the Christmas grief hub (PR #1402)
+
+Matt: "i want media vine ads on it yes but we ar not launched yet, can it be set up so that they show when we launch?"
+`/christmas-grief` is on `LIST` with the rest of the grief library, so it gets slots before headings that stay empty
+until launch. New rule in `heads()`: no slot in front of a heading inside an element marked `data-mv-skip`. The hub marks
+its crisis support box (`#support`) and its Light a candle band (`#light-a-candle`). Live check after deploy: 3 empty
+slots, none before either section. Use `data-mv-skip` on any page section an ad should never sit directly above.

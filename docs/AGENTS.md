@@ -105,7 +105,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Create Your Christmas (planner) | `plan.js`, `plan-core.js` | [create-your-christmas.md](create-your-christmas.md) | `plan`, `planev` |
 | Christmas Live links (videos per city and event) | `livelink.js`; videos from `rally-social` | [browser-notifications.md](browser-notifications.md) | `livelink` |
 | Header, navigation, phone menu, banner | `headnav.js`, `menu.js`, `xhsettle.js` | [phone-menu.md](phone-menu.md) (the phone menu and its Christmas Live card) | `headnav`, `menu` |
-| Header Christmas Eve Countdown pill, "Decorating?" nav item, My Christmas plan in More (Dec 14 2026) | `headnav.js` (`cd`, `decor`, `pn`, `hnInject`) | [header-countdown.md](header-countdown.md) | `countdown`, `headnav`, `plannav` |
+| Header Christmas Eve Countdown pill, "Christmas Grief" nav item (was "Decorating?" until Dec 17 2026), My Christmas plan in More (Dec 14 2026) | `headnav.js` (`cd`, `decor`, `pn`, `hnInject`) | [header-countdown.md](header-countdown.md) | `countdown`, `headnav`, `plannav` |
 | International (languages, hreflang) | `index.js` (`MD_PAGES_*`), `*-client.js`, `tools/auto_pair.py`, `tools/clusters.json`, `tools/intl/` | [international.md](international.md) | `intl` tests in CI |
 | Counts (home, hub, guides) | `index.js` (healers), `tools/truth/`, `sqsp.js` | the `rally-country-builder` skill, `claude/counts-sync.md` | `counts`, `sqsp` |
 | Sitemaps, llms.txt, IndexNow | `index.js` (`serveSitemap`, `LLMS`), `tools/sitemap/`, `tools/llms/`, `tools/indexnow/` | README.md | `sitemap` |
@@ -117,6 +117,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Invite groups: the page a friend lands on from an "Invite a friend" link (who invited them, who is in, I'm in, invite someone else, tell the sender, add to calendar, live list, "Sarah is in" alerts; Dec 15 2026); per page wording (send this gift guide, train, experience), gift guide landing card, "How this works" sheet | `worker/src/group/` (`groupApi`, `groupInject`, `client.js`), tables `worker/offers/invite_groups.sql` (rally-offers) | [agents/invite-share-handoff.md](agents/invite-share-handoff.md) (start here), [invite-groups.md](invite-groups.md) | `group` |
 | Christmas gift pop-up (the book on Amazon, Kindle, Kindle Unlimited gift; sitewide, after 10 seconds; Dec 13 2026) | `worker/src/giftpop/` | [gift-popup.md](gift-popup.md) | `giftpop` |
 | Mediavine targeting (homepage script, mv-ad-slot on display ads, Mediavine-only slots, mv-dual-edge; cookie banner at the top; Dec 13 2026) | `worker/src/mediavine.js`, `cookiebar.js` | [mediavine.md](mediavine.md) | `mediavine`, `cookiebar` |
+| Christmas grief hub `/christmas-grief`, Kelsey's first Christmas post, the Light a Candle wall (Christmas wording, Dec 17 2026); header link and Mediavine slots for the hub | Squarespace Code Blocks (no repo code); `headnav.js` (`DECOR`), `mediavine.js` (`LIST`, `data-mv-skip`); candles: dashboard Worker `rally-tg`, D1 `rally-tg-counts` | [agents/christmas-grief-handoff.md](agents/christmas-grief-handoff.md), `docs/grief/` | `headnav`, `countdown`, `mediavine` |
 | Ride checking popup email path (email me this link, 2027 alerts, ask on close, `/christmas-train-rides/go/<ride>` tracked link), ride page email box, share this train box with friend email; Dec 13 2026 | `trains.js` (`trCheckPop`, `TR_CP`, `trGoPage`, `trEmailBox`, `trShareBox`) | [popup-email.md](popup-email.md) | `popemail` |
 
 Run every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
@@ -138,6 +139,7 @@ Run every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/
 | Christmas Eve services | [christmas-eve-services-system.md](christmas-eve-services-system.md) |
 | Gift guides, the gift list, gifts in the planner | [agents/gifts-handoff.md](agents/gifts-handoff.md) |
 | The invite bar, share sheet, "I'm in" groups, How it works, the share reward (SHARE20) | [agents/invite-share-handoff.md](agents/invite-share-handoff.md) |
+| The Christmas grief hub, Kelsey's first Christmas post, the Light a Candle wall | [agents/christmas-grief-handoff.md](agents/christmas-grief-handoff.md) |
 | A site-wide widget, ad or analytics change | [squarespace-code-injection.md](squarespace-code-injection.md) first; prefer the Worker |
 
 ## 7. Several agents at once

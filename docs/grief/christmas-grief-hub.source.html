@@ -1,0 +1,283 @@
+<!-- Reference copy of the Code Block on /christmas-grief (Squarespace), Dec 17 2026. The live page is the source of truth.
+     Differences from live: {{T:slug}} stands for each post's title (filled in when the page was built), and the live block
+     also holds the page's JSON-LD @graph (CollectionPage, ImageObject, ItemList, BreadcrumbList, FAQPage, VideoObject, photos).
+     See docs/agents/christmas-grief-handoff.md. -->
+<style>
+.cgx{--night:#1d2833;--lamp:#f1dca9;--lamp2:#e9c983;--rail:#a8352d;--sea:#5f8c9b;--ink:#25221f;--mute:#5d5852;--paper:#fdfcf9;--hair:#e4ded3;color:var(--ink);font-family:Nunito,-apple-system,"Segoe UI",sans-serif}
+.cgx *{box-sizing:border-box}
+.cgx a{color:var(--rail);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cgx a:hover{text-decoration-thickness:2px}
+.cgx a:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
+.cgx h1,.cgx h2,.cgx h3{font-family:Fraunces,Georgia,serif;color:inherit;margin:0;font-weight:500;letter-spacing:-.012em}
+.cgx p{margin:0 0 1em;font-size:17.5px;line-height:1.72;color:var(--mute)}
+.cgx-wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.cgx-tunnel{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:var(--night);color:#f6efe2;padding:34px 0 0;overflow:hidden}
+.cgx-tunnel:after{content:"";display:block;height:190px;background:linear-gradient(180deg,var(--night) 0%,#3c4a52 35%,#c8d3d2 75%,var(--paper) 100%)}
+.cgx-crumb{font-size:13.5px;color:#b9c2c6;margin:0 0 40px}
+.cgx-crumb a{color:#e7d6ae;text-decoration:none}
+.cgx-crumb a:hover{text-decoration:underline}
+.cgx-crumb span{margin:0 7px;color:#6f7d85}
+.cgx-hero{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
+.cgx-frame{position:relative;padding-top:177.78%;border-radius:14px;overflow:hidden;background:#0f161c;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.cgx-frame iframe{position:absolute!important;inset:0;width:100%!important;height:100%!important;border:0}
+.cgx-h1{font-size:50px;line-height:1.06;color:#fbf3e3!important;margin:0 0 22px!important}
+.cgx-lede{color:#d9d4cb!important;font-size:18.5px!important}
+.cgx-by{color:#9fabb1!important;font-size:14px!important;margin-top:18px!important}
+.cgx-light{position:relative;margin:0}
+.cgx-light:before{content:"";position:absolute;left:50%;top:46%;width:150%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(241,220,169,.42),rgba(241,220,169,0));pointer-events:none}
+.cgx-light img{position:relative;display:block;width:100%!important;height:auto!important;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.cgx-light figcaption{position:relative;font-size:12.5px;color:#9fabb1;margin-top:12px;font-style:italic}
+.cgx-ways{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none}
+.cgx-ways a{color:var(--lamp);font-weight:700;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(241,220,169,.45);padding-bottom:2px}
+.cgx-ways a:hover{border-bottom-color:var(--lamp)}
+.cgx-body{background:var(--paper);width:100vw;margin-left:calc(50% - 50vw);padding:10px 0 60px}
+.cgx-why p{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.55;color:#3b3732;font-weight:300}
+.cgx-why p+p{font-size:19px;line-height:1.65}
+.cgx-h2{font-size:34px;line-height:1.15;margin:0 0 12px!important;color:var(--ink)}
+.cgx-sec{padding:64px 0 0}
+.cgx-intro{max-width:600px}
+.cgx-track{position:relative;list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0 18px;width:min(1000px,calc(100vw - 44px));left:50%;transform:translateX(-50%)}
+.cgx-track:before{content:"";position:absolute;left:0;right:0;top:66px;height:2px;background:linear-gradient(90deg,rgba(138,111,85,0),rgba(138,111,85,.45) 8%,rgba(138,111,85,.45) 92%,rgba(138,111,85,0))}
+.cgx-stop{position:relative;padding:92px 14px 0 0;z-index:1}
+.cgx-taper{position:absolute;top:0;left:0;width:30px;height:66px}
+.cgx-taper:before{content:"";position:absolute;left:50%;top:14px;width:120px;height:120px;transform:translate(-50%,-50%) scale(.4);border-radius:50%;background:radial-gradient(closest-side,rgba(241,206,120,.55),rgba(241,206,120,0));opacity:0;transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
+.cgx-taper svg{position:relative;display:block;width:30px;height:66px;overflow:visible}
+.cgx-taper .f{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.15);opacity:0;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.cgx-taper .wax{fill:#efe4d0;stroke:#d6c8b1}.cgx-stop.is-day .cgx-taper .wax{fill:var(--rail);stroke:#7d2a22}
+.cgx-stop.is-lit .cgx-taper:before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cgx-stop.is-lit .cgx-taper .f{opacity:1;transform:scale(1);animation:cgxflick 2.2s ease-in-out .7s infinite}
+.cgx-stop:nth-child(2n).is-lit .cgx-taper .f{animation-duration:2.7s}.cgx-stop:nth-child(3n).is-lit .cgx-taper .f{animation-duration:1.9s}
+@keyframes cgxflick{0%,100%{transform:scale(1) rotate(-1.5deg)}35%{transform:scale(1.05,.95) rotate(1.5deg)}70%{transform:scale(.97,1.04) rotate(-.5deg)}}
+@media (prefers-reduced-motion:reduce){.cgx-taper .f,.cgx-taper:before{transition:none}.cgx-stop.is-lit .cgx-taper .f{animation:none}}
+.cgx-stop time{display:block;font-weight:800;font-size:14px;color:var(--rail);margin-bottom:4px}
+.cgx-stop h3{font-size:20px;margin:0 0 8px;color:var(--ink)}
+.cgx-stop p{font-size:15px;line-height:1.55;margin:0 0 8px}
+.cgx-stop a{font-size:15px;font-weight:700}
+.cgx-first{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.cgx-first li{border-bottom:1px solid var(--hair);padding:24px 0}
+.cgx-first a{font-family:Fraunces,Georgia,serif;font-size:27px;line-height:1.2;color:var(--ink);text-decoration:none}
+.cgx-first a:hover{color:var(--rail)}
+.cgx-first p{margin:8px 0 0;font-size:16.5px}
+.cgx-shelf{display:grid;grid-template-columns:230px 1fr;gap:40px;padding:56px 0 0}
+.cgx-shelf>div:first-child h2{font-size:26px;line-height:1.2;margin:0 0 10px!important;position:sticky;top:120px}
+.cgx-shelf>div:first-child p{font-size:15.5px;line-height:1.6}
+.cgx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.cgx-list li{border-bottom:1px solid var(--hair);padding:16px 0 15px}
+.cgx-list a{font-family:Fraunces,Georgia,serif;font-size:19.5px;line-height:1.3;color:var(--ink);text-decoration:none}
+.cgx-list a:hover{color:var(--rail);text-decoration:underline}
+.cgx-list p{font-size:15.5px;line-height:1.55;margin:5px 0 0}
+.cgx-ours{margin:72px 0 0;padding:34px 0 0;border-top:1px solid var(--ink)}
+.cgx-letter p{font-family:Fraunces,Georgia,serif;font-size:19.5px;line-height:1.7;color:#3b3732;font-weight:300}
+.cgx-letter .cgx-sig{font-style:italic;font-size:21px;color:var(--ink);margin-top:6px}
+.cgx-also{font-size:15.5px!important;margin-top:18px!important}
+.cgx-help{margin:56px 0 0;padding:28px 30px;border-left:4px solid var(--rail);background:#f6f2ec}
+.cgx-help h2{font-size:24px;margin:0 0 10px!important}
+.cgx-help .num{font-weight:800;color:var(--ink)}
+.cgx-candle{width:100vw;margin-left:calc(50% - 50vw);background:var(--night);color:#f6efe2;margin-top:64px;padding:44px 0}
+.cgx-candle .cgx-wrap{display:flex;gap:26px;align-items:center}
+.cgx-candle svg{flex:0 0 34px}
+.cgx-candle h2{font-size:26px;color:#fbf3e3!important;margin:0 0 6px!important}
+.cgx-candle p{color:#cfd3d1;margin:0}
+.cgx-candle a.go{display:inline-block;margin-top:14px;background:var(--lamp);color:var(--night);font-weight:800;text-decoration:none;padding:11px 20px;border-radius:999px}
+.cgx-candle a.go:hover{background:var(--lamp2)}
+.cgx-faq details{border-bottom:1px solid var(--hair)}
+.cgx-faq details:first-of-type{border-top:1px solid var(--ink);margin-top:22px}
+.cgx-faq summary{cursor:pointer;list-style:none;font-family:Fraunces,Georgia,serif;font-size:20px;padding:18px 34px 18px 0;position:relative;color:var(--ink)}
+.cgx-faq summary::-webkit-details-marker{display:none}
+.cgx-faq summary:after{content:"+";position:absolute;right:4px;top:15px;font-family:Nunito,sans-serif;font-size:24px;color:var(--rail)}
+.cgx-faq details[open] summary:after{content:"\2212"}
+.cgx-faq details p{padding:0 0 18px;margin:0}
+.cgx-more{margin:56px 0 0}
+.cgx-more p{font-size:16px}
+.cgx-fine{font-size:13.5px!important;color:#8a847c!important;margin-top:28px!important}
+
+.cgx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px;width:min(1000px,calc(100vw - 44px));position:relative;left:50%;transform:translateX(-50%)}
+.cgx-card{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none!important;color:var(--ink)!important;box-shadow:0 1px 0 var(--hair),0 14px 34px rgba(29,40,51,.08)}
+.cgx-card:hover .cgx-ct{color:var(--rail)}
+.cgx-art{display:block;position:relative;padding-top:75%;overflow:hidden;background:#efe8dc}
+.cgx-art img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;margin:0!important}
+.cgx-ct{display:block;font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.25;padding:18px 20px 6px}
+.cgx-cd{display:block;font-size:15px;line-height:1.55;color:var(--mute);padding:0 20px 20px}
+.cgx-shelf{grid-template-columns:260px 1fr!important;gap:44px!important}
+.cgx-side .cgx-art{border-radius:12px;margin:0 0 18px}
+.cgx-side h2{position:static!important}
+.cgx-side{position:sticky;top:120px;align-self:start}
+.cgx-list li{padding:0!important}
+.cgx-list a{display:block;padding:16px 0 4px}
+.cgx-list p{padding:0 0 15px}
+@media (max-width:860px){.cgx-hero{grid-template-columns:1fr}.cgx-light{max-width:320px;width:100%;margin:0 auto}.cgx-h1{font-size:40px}.cgx-shelf{grid-template-columns:1fr;gap:14px}.cgx-shelf>div:first-child h2{position:static}
+.cgx-track{grid-template-columns:1fr;width:auto;left:auto;transform:none}.cgx-track:before{display:none}.cgx-stop{padding:4px 0 30px 52px;min-height:76px}.cgx-taper{top:2px}}
+@media (max-width:520px){.cgx-h1{font-size:33px}.cgx-h2{font-size:28px}.cgx-first a{font-size:23px}.cgx-why p{font-size:19px}.cgx-candle .cgx-wrap{align-items:flex-start}.cgx-help{padding:22px 20px}}
+
+@media (max-width:860px){.cgx-cards{grid-template-columns:1fr;width:auto;left:auto;transform:none}.cgx-card{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto 1fr}.cgx-card .cgx-art{grid-row:1/3;grid-column:1;padding-top:0;min-height:132px}.cgx-card .cgx-ct{grid-column:2}.cgx-card .cgx-cd{grid-column:2}.cgx-ct{font-size:18.5px;padding:14px 14px 4px}.cgx-cd{font-size:14px;padding:0 14px 14px}
+.cgx-shelf{grid-template-columns:1fr!important;gap:6px!important;padding-top:44px!important}.cgx-side{position:static}.cgx-side .cgx-art{padding-top:46%;border-radius:12px}.cgx-list a{font-size:18px;padding:14px 0 3px}.cgx-list p{font-size:14.5px;padding:0 0 13px}
+.cgx-light{max-width:260px!important}.cgx-tunnel:after{height:120px}.cgx-sec{padding-top:48px}}
+.cgx-hero{align-items:start}.cgx-hero .cgx-video{position:sticky;top:110px}.cgx-hero .cgx-letter p{color:#e6dfd1!important;font-size:18.5px!important;line-height:1.68!important;margin:0 0 16px!important}.cgx-hero .cgx-letter p:first-child{font-size:21px!important;color:#fbf3e3!important}.cgx-hero .cgx-letter .cgx-sig{color:var(--lamp)!important;font-size:22px!important;margin:20px 0 0!important}.cgx-hero .cgx-also{color:#9fabb1!important;font-size:14.5px!important;margin:22px 0 0!important}.cgx-hero .cgx-also a{color:#e7d6ae}.cgx-body .cgx-lede{color:#3b3732!important;font-family:Fraunces,Georgia,serif;font-size:21px!important;line-height:1.55!important;font-weight:300;max-width:760px;margin:36px 0 0!important}@media (max-width:860px){.cgx-hero .cgx-video{position:relative;top:0}.cgx-hero .cgx-letter p{font-size:17px!important}.cgx-hero .cgx-letter p:first-child{font-size:19px!important}.cgx-body .cgx-lede{font-size:19px!important}}
+.cgx-body .cgx-lede{margin:40px 0 0!important}.cgx-why{margin:72px 0 0}.cgx-why h2{margin-bottom:18px!important}.cgx-why p{font-size:20px;line-height:1.6;margin:0 0 18px}.cgx-why .cgx-rest p{font-size:18px;line-height:1.7}.cgx-why summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:Nunito,sans-serif;font-weight:800;font-size:15.5px;color:var(--rail);padding:4px 0 3px;border-bottom:1.5px solid currentColor}.cgx-why summary::-webkit-details-marker{display:none}.cgx-why summary:focus-visible{outline:2px solid var(--rail);outline-offset:4px}.cgx-why summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.cgx-why details[open] summary:after{transform:translateY(2px) rotate(-135deg)}.cgx-why .open-t{display:none}.cgx-why details[open] .open-t{display:inline}.cgx-why details[open] .closed-t{display:none}.cgx-why details[open] summary{margin-bottom:20px}@media (max-width:520px){.cgx-why{margin-top:56px}.cgx-why p{font-size:18px}.cgx-why .cgx-rest p{font-size:17px}}
+.cgx-pick{margin:44px 0 0;padding:28px 28px 24px;background:#f6f2ec;border-radius:16px}.cgx-pick h2{margin:0 0 16px!important;font-size:28px!important}.pk-btns{display:flex;flex-wrap:wrap;gap:10px}.pk-btn{font:700 15.5px Nunito,sans-serif;color:var(--ink);background:#fff;border:1.5px solid rgba(138,111,85,.35);border-radius:999px;padding:11px 18px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}.pk-btn:hover{border-color:var(--rail)}.pk-btn[aria-expanded="true"]{background:var(--rail);border-color:var(--rail);color:#fff}.pk-btn:focus-visible,.lc-chip:focus-visible,.sh-btn:focus-visible{outline:2px solid var(--rail);outline-offset:3px}.pk-panel{margin:18px 0 0}.pk-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}.pk-panel li a{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.35;color:var(--ink);text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(138,111,85,.2)}.pk-panel li a:hover{color:var(--rail);text-decoration:underline}.cgx-lc{margin-top:72px}.cgx-lc .cgx-wrap{display:grid!important;grid-template-columns:70px 1fr;gap:34px;align-items:start}.lc-candle{position:relative;padding-top:12px}.lc-candle:before{content:"";position:absolute;left:50%;top:40px;width:220px;height:220px;transform:translate(-50%,-50%) scale(.4);border-radius:50%;background:radial-gradient(closest-side,rgba(241,206,120,.45),rgba(241,206,120,0));opacity:0;transition:opacity 1.4s,transform 1.4s;pointer-events:none}.lc-candle svg{position:relative;display:block;width:60px;height:130px;overflow:visible}.lc-candle .lf{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.15);opacity:0;transition:opacity .5s,transform .8s cubic-bezier(.2,1.4,.4,1)}.cgx-lc.is-lit .lc-candle:before{opacity:1;transform:translate(-50%,-50%) scale(1)}.cgx-lc.is-lit .lc-candle .lf{opacity:1;transform:scale(1);animation:cgxflick 2.4s ease-in-out .8s infinite}.lc-sub{margin:0 0 20px!important;max-width:560px}.lc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.lc-chip{font:700 15px Nunito,sans-serif;color:#f6efe2;background:transparent;border:1.5px solid rgba(241,220,169,.45);border-radius:999px;padding:9px 16px;cursor:pointer}.lc-chip[aria-pressed="true"]{background:var(--lamp);border-color:var(--lamp);color:var(--night)}.lc-l{display:block;font-size:13.5px;color:#b9c2c6;margin:0 0 6px}.lc-in{width:100%;max-width:420px;box-sizing:border-box;background:#1b2730;border:1.5px solid rgba(241,220,169,.3);border-radius:10px;color:#fbf3e3;font:16px Nunito,sans-serif;padding:12px 14px}.lc-in:focus{outline:none;border-color:var(--lamp)}.lc-ck{display:flex;gap:8px;align-items:center;font-size:14px;color:#cfd3d1;margin:12px 0 16px}.lc-ck input{accent-color:#e7c77d;width:17px;height:17px}.cgx-lc button.go{display:inline-block;background:var(--lamp);color:var(--night);font:800 16px Nunito,sans-serif;border:0;padding:12px 22px;border-radius:999px;cursor:pointer}.cgx-lc button.go:hover{background:var(--lamp2)}.lc-msg{font-family:Fraunces,Georgia,serif;font-size:26px!important;color:#fbf3e3!important;margin:4px 0 8px!important;outline:none}.lc-status{margin:0 0 14px!important}.lc-acts{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.lc-acts a{color:var(--lamp);font-weight:800}.lc-again{background:none;border:0;color:#cfd3d1;font:700 14.5px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:0}.lc-count{font-size:13.5px!important;color:#9fabb1!important;margin:18px 0 0!important}.cgx-share{margin:72px 0 0;padding:32px;border:1.5px solid rgba(138,111,85,.25);border-radius:16px}.cgx-share h2{margin:0 0 10px!important}.cgx-share>p{max-width:640px}.sh-msg{margin:18px 0 20px;padding:16px 20px;background:#f6f2ec;border-radius:12px;font-family:Fraunces,Georgia,serif;font-size:17.5px;line-height:1.55;color:#3b3732;border:0}.sh-btns{display:flex;flex-wrap:wrap;gap:10px}.sh-btn{display:inline-block;font:800 15px Nunito,sans-serif;color:var(--rail);background:#fff;border:1.5px solid var(--rail);border-radius:999px;padding:11px 20px;text-decoration:none;cursor:pointer}.sh-btn.is-main{background:var(--rail);color:#fff}.sh-btn:hover{text-decoration:none;filter:brightness(.96)}.sh-note{font-size:14px!important;color:var(--rail)!important;margin:10px 0 0!important;min-height:1em}@media (pointer:fine){.sh-sms{display:none}.sh-btn[data-m="email"]{background:var(--rail);color:#fff}}@media (max-width:600px){.cgx-pick{padding:22px 18px}.cgx-pick h2{font-size:24px!important}.pk-btn{font-size:14.5px;padding:10px 14px}.cgx-lc .cgx-wrap{grid-template-columns:44px 1fr;gap:18px}.lc-candle svg{width:40px;height:88px}.cgx-share{padding:24px 18px}.lc-msg{font-size:22px!important}}@media (prefers-reduced-motion:reduce){.lc-candle .lf,.lc-candle:before{transition:none}.cgx-lc.is-lit .lc-candle .lf{animation:none}}
+</style>
+<div class="cgx" id="christmas-grief">
+<section class="cgx-tunnel">
+<div class="cgx-wrap" style="max-width:1040px">
+<nav class="cgx-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/losing-a-parent">Losing a Parent</a><span>/</span><a href="/holidays-without-parents">Holidays Without Parents</a><span>/</span>Christmas Grief</nav>
+<div class="cgx-hero">
+<div>
+<h1 class="cgx-h1">Christmas grief, and how to get through the season after your mom or dad dies</h1>
+<div class="cgx-letter" id="our-story">
+<p>The platform and book Rally Takes the Train are dedicated to my mom, Debra Kay Lizée, my dad, Thomas Lizée, and our family corgi, Rally.</p>
+<p>In December 2020, during the pandemic, my mom went into a coma on Christmas Day. That same day, I found out I was pregnant, and I never got to tell her. Two months after my mom's memorial, my dad passed away.</p>
+<p>My mom always dreamed of writing a children's book about our corgi, Rally. She passed before she was able to. While I was coping with her loss, my husband Matt had the idea of writing a children's book in her memory, which became Rally Takes the Train. Rally passed the day before my daughter was born in 2024, so the book and this website are dedicated to him as well.</p>
+<p>Since 2021, I've had to manage Christmas grief. My goal is to share my experiences with you so that Christmas may (yeah right) be a little bit easier for you this year.</p>
+<p class="cgx-sig">Kelsey Lizée Cecil</p>
+</div>
+<ul class="cgx-ways"><li><a href="#start">Start with three guides</a></li><li><a href="#week">See Christmas week</a></li><li><a href="#support">Get support now</a></li></ul>
+<p class="cgx-also">More of our story: <a href="/blog/the-story-behind-christmas-live-finding-light-on-our-familys-hardest-day">{{T:the-story-behind-christmas-live-finding-light-on-our-familys-hardest-day}}</a></p>
+</div>
+<figure class="cgx-light cgx-video"><div class="cgx-frame"><iframe src="https://www.youtube-nocookie.com/embed/CWawlPT39r0?rel=0&amp;modestbranding=1&amp;playsinline=1" title="The story behind the story, from Rally Takes the Train" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>The story behind the story, from Kelsey.</figcaption></figure>
+</div>
+</div>
+</section>
+<div class="cgx-body">
+<div class="cgx-wrap">
+<section class="cgx-pick" id="right-now" aria-labelledby="cgx-pick-h">
+<h2 class="cgx-h2" id="cgx-pick-h">What do you need right now?</h2>
+<div class="pk-btns"><button type="button" class="pk-btn" aria-expanded="false" aria-controls="pk-eve" data-k="eve">I'm dreading Christmas Eve</button><button type="button" class="pk-btn" aria-expanded="false" aria-controls="pk-kids" data-k="kids">I have little kids</button><button type="button" class="pk-btn" aria-expanded="false" aria-controls="pk-alone" data-k="alone">I'll be alone this year</button><button type="button" class="pk-btn" aria-expanded="false" aria-controls="pk-skip" data-k="skip">I don't want to celebrate</button></div>
+<div class="pk-panel" id="pk-eve" hidden><ul><li><a href="/blog/things-to-do-on-christmas-when-grieving">{{T:things-to-do-on-christmas-when-grieving}}</a></li><li><a href="/blog/first-christmas-without-mom-or-dad">{{T:first-christmas-without-mom-or-dad}}</a></li><li><a href="/blog/holiday-grief-triggers">{{T:holiday-grief-triggers}}</a></li></ul></div>
+<div class="pk-panel" id="pk-kids" hidden><ul><li><a href="/blog/parenting-through-grief-at-christmas">{{T:parenting-through-grief-at-christmas}}</a></li><li><a href="/blog/explaining-death-to-children-at-christmas">{{T:explaining-death-to-children-at-christmas}}</a></li><li><a href="/blog/child-grief-first-christmas-after-death">{{T:child-grief-first-christmas-after-death}}</a></li></ul></div>
+<div class="pk-panel" id="pk-alone" hidden><ul><li><a href="/blog/christmas-alone-after-losing-parents">{{T:christmas-alone-after-losing-parents}}</a></li><li><a href="/blog/alone-at-christmas-after-losing-family">{{T:alone-at-christmas-after-losing-family}}</a></li><li><a href="/blog/no-home-to-go-home-to">{{T:no-home-to-go-home-to}}</a></li></ul></div>
+<div class="pk-panel" id="pk-skip" hidden><ul><li><a href="/blog/not-wanting-to-celebrate-christmas">{{T:not-wanting-to-celebrate-christmas}}</a></li><li><a href="/blog/holiday-grief-boundaries">{{T:holiday-grief-boundaries}}</a></li><li><a href="/blog/dealing-with-grief-during-holidays">{{T:dealing-with-grief-during-holidays}}</a></li></ul></div>
+</section>
+<p class="cgx-lede">Christmas grief is the heavy, often surprising sadness that shows up around the holidays after someone you love has died. You get through it by deciding ahead of time what this Christmas will look like, planning for the few hardest hours instead of the whole season, and letting it be different this year. Every guide we've written about Christmas after losing a parent is here, in the order you'll probably need them.</p>
+<section class="cgx-why" id="why-christmas-hurts">
+<h2 class="cgx-h2">Why Christmas grief hits so hard</h2>
+<p>Christmas is the same things, every year. In my family that meant prime rib, wine, my vegetarian plate, and my mom and my brother Eric in the kitchen making the au jus. The first Christmas after she died, Eric made it alone. It's just au jus, but I knew how hard that was for him.</p>
+<details class="cgx-rest"><summary><span class="closed-t">Read the rest of Kelsey's story</span><span class="open-t">Show less</span></summary>
+<p>That's what nobody warns you about. Your mom or dad isn't only missing from the table. They're missing from every tradition they were part of. For me it's the stockings. My mom filled them with quirky, random things we never would have expected and always loved, and I miss her smile watching us open them more than almost anything. There was nothing to open that year, or any year since.</p>
+<p>The empty chair was awful to look at, so we took the extra chairs away. My dad was heartbroken. We thought about skipping Christmas, but my mom wouldn't have liked that, and we had Holden, so we kept going.</p>
+<p>The second Christmas was a little easier, but the grief itself doesn't get easier. It just gets more manageable. It becomes part of your life, the same way your parents always will be. If this is your first one, here's what I'd tell you: decide early if this year is the same, smaller or skipped. Keep one tradition that feels like them and let the others rest. Plan for the hardest hours, usually Christmas Eve, the morning and dinner, and give yourself a way to leave early. And plan something for December 26, because the quiet after everyone goes home can be harder than the day.</p>
+</details>
+</section>
+<section class="cgx-sec" id="week">
+<h2 class="cgx-h2">Christmas week, one candle at a time</h2>
+<p class="cgx-intro">It's not the whole month that's hard. It's a handful of days. Here's when they fall this year, and what we wrote for each one.</p>
+<ol class="cgx-track">
+<li class="cgx-stop"><span class="cgx-taper" aria-hidden="true"><svg viewBox="0 0 34 74"><g class="f"><path d="M17 2c5 7 9 11 9 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 3 5 4 5 0-4-2-7 0-11z" fill="#ee9f3a"/><path d="M17 12c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 2-4 4-8z" fill="#ffe7a3"/></g><line x1="17" y1="26" x2="17" y2="33" stroke="#3b3732" stroke-width="1.6" stroke-linecap="round"/><rect class="wax" x="9" y="32" width="16" height="42" rx="3" stroke-width="1"/></svg></span><time datetime="2026-12-21">Monday, Dec 21</time><h3>Longest Night</h3><p>A lot of churches hold a quiet Blue Christmas service for people who are grieving. You can just go and sit.</p><a href="/blog/holiday-grief-support">Find support near you</a></li>
+<li class="cgx-stop"><span class="cgx-taper" aria-hidden="true"><svg viewBox="0 0 34 74"><g class="f"><path d="M17 2c5 7 9 11 9 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 3 5 4 5 0-4-2-7 0-11z" fill="#ee9f3a"/><path d="M17 12c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 2-4 4-8z" fill="#ffe7a3"/></g><line x1="17" y1="26" x2="17" y2="33" stroke="#3b3732" stroke-width="1.6" stroke-linecap="round"/><rect class="wax" x="9" y="32" width="16" height="42" rx="3" stroke-width="1"/></svg></span><time datetime="2026-12-24">Thursday, Dec 24</time><h3>Christmas Eve</h3><p>The quiet is when it gets you. Have a small plan for the night, and a time it ends.</p><a href="/blog/things-to-do-on-christmas-when-grieving">Gentle ideas for the day</a></li>
+<li class="cgx-stop is-day"><span class="cgx-taper" aria-hidden="true"><svg viewBox="0 0 34 74"><g class="f"><path d="M17 2c5 7 9 11 9 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 3 5 4 5 0-4-2-7 0-11z" fill="#ee9f3a"/><path d="M17 12c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 2-4 4-8z" fill="#ffe7a3"/></g><line x1="17" y1="26" x2="17" y2="33" stroke="#3b3732" stroke-width="1.6" stroke-linecap="round"/><rect class="wax" x="9" y="32" width="16" height="42" rx="3" stroke-width="1"/></svg></span><time datetime="2026-12-25">Friday, Dec 25</time><h3>Christmas Day</h3><p>Decide who takes over their jobs. My brother still makes the au jus. Change one small thing, and know where you can step outside.</p><a href="/blog/first-christmas-without-mom-or-dad">A plan for the first one</a></li>
+<li class="cgx-stop"><span class="cgx-taper" aria-hidden="true"><svg viewBox="0 0 34 74"><g class="f"><path d="M17 2c5 7 9 11 9 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 3 5 4 5 0-4-2-7 0-11z" fill="#ee9f3a"/><path d="M17 12c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 2-4 4-8z" fill="#ffe7a3"/></g><line x1="17" y1="26" x2="17" y2="33" stroke="#3b3732" stroke-width="1.6" stroke-linecap="round"/><rect class="wax" x="9" y="32" width="16" height="42" rx="3" stroke-width="1"/></svg></span><time datetime="2026-12-26">Saturday, Dec 26</time><h3>The day after</h3><p>You might feel relief, sadness and guilt about the good moments, all at once. That's normal.</p><a href="/blog/grief-during-the-holidays-years-later">Why it still hurts later</a></li>
+<li class="cgx-stop"><span class="cgx-taper" aria-hidden="true"><svg viewBox="0 0 34 74"><g class="f"><path d="M17 2c5 7 9 11 9 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 3 5 4 5 0-4-2-7 0-11z" fill="#ee9f3a"/><path d="M17 12c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 2-4 4-8z" fill="#ffe7a3"/></g><line x1="17" y1="26" x2="17" y2="33" stroke="#3b3732" stroke-width="1.6" stroke-linecap="round"/><rect class="wax" x="9" y="32" width="16" height="42" rx="3" stroke-width="1"/></svg></span><time datetime="2026-12-31">Thursday, Dec 31</time><h3>New Year's Eve</h3><p>The first year they won't be in. Midnight can hit harder than Christmas did.</p><a href="/blog/new-years-eve-after-losing-a-parent">Getting through New Year's Eve</a></li>
+</ol>
+</section>
+<section class="cgx-candle cgx-lc" id="light-a-candle" data-mv-skip>
+<div class="cgx-wrap">
+<div class="lc-candle"><svg viewBox="0 0 34 74" aria-hidden="true"><g class="lf"><path d="M17 2c5 7 9 11 9 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 3 5 4 5 0-4-2-7 0-11z" fill="#ee9f3a"/><path d="M17 12c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 2-4 4-8z" fill="#ffe7a3"/></g><line x1="17" y1="26" x2="17" y2="33" stroke="#c9c2b6" stroke-width="1.6" stroke-linecap="round"/><rect x="9" y="32" width="16" height="42" rx="3" fill="#f6efe2"/></svg></div>
+<div class="lc-main">
+<h2>Light a candle for someone you miss</h2>
+<p class="lc-sub">Say their name. Your candle joins the Wall of Remembrance with everyone else who is missing someone this Christmas.</p>
+<form class="lc-form" novalidate>
+<div class="lc-chips" role="group" aria-label="Who is it for"><button type="button" class="lc-chip" aria-pressed="false" data-who="Mom">Mom</button><button type="button" class="lc-chip" aria-pressed="false" data-who="Dad">Dad</button><button type="button" class="lc-chip" aria-pressed="false" data-who="Grandma">Grandma</button><button type="button" class="lc-chip" aria-pressed="false" data-who="Grandpa">Grandpa</button></div>
+<label class="lc-l" for="lc-name">Or type their name</label><input id="lc-name" class="lc-in" type="text" maxlength="60" autocomplete="off" placeholder="Debra, Grandpa Tom...">
+<label class="lc-ck"><input type="checkbox" id="lc-wall" checked> Add this name to the Wall of Remembrance</label>
+<button type="submit" class="go">Light a candle</button>
+</form>
+<div class="lc-done" hidden><p class="lc-msg" tabindex="-1"></p><p class="lc-status"></p><p class="lc-acts"><a href="/light-a-candle#rtc-wh">See the Wall of Remembrance</a><button type="button" class="lc-again">Light another</button></p></div>
+<p class="lc-count" hidden></p>
+</div>
+</div>
+</section>
+<section class="cgx-sec" id="start">
+<h2 class="cgx-h2">If you only read three things this December</h2>
+<div class="cgx-cards"><a class="cgx-card" href="/blog/first-christmas-without-mom-or-dad"><span class="cgx-art"><img src="https://www.rallytakesthetrain.com/img/events/grief-hub-first-christmas-2021-table.jpg" width="1200" height="900" loading="lazy" alt="Kelsey holding her baby son Holden at the Christmas dinner table on her first Christmas without her mom."></span><span class="cgx-ct">{{T:first-christmas-without-mom-or-dad}}</span><span class="cgx-cd">Our founder's own first Christmas without her mom, and an hour by hour plan for Christmas Eve, the morning, dinner and the day after.</span></a><a class="cgx-card" href="/blog/dealing-with-grief-during-holidays"><span class="cgx-art"><img src="https://www.rallytakesthetrain.com/img/events/grief-hub-christmas-dinner-table-family.jpg" width="1200" height="900" loading="lazy" alt="Matt, Kelsey, their kids and extended family smiling around a full Christmas dinner table."></span><span class="cgx-ct">{{T:dealing-with-grief-during-holidays}}</span><span class="cgx-cd">For the weeks when every store, song and group text seems built around a family that's still whole.</span></a><a class="cgx-card" href="/blog/not-wanting-to-celebrate-christmas"><span class="cgx-art"><img src="https://www.rallytakesthetrain.com/img/events/grief-hub-kitchen-christmas-breakfast.jpg" width="1200" height="900" loading="lazy" alt="Kelsey and family cooking breakfast together at the stove on a quiet Christmas morning."></span><span class="cgx-ct">{{T:not-wanting-to-celebrate-christmas}}</span><span class="cgx-cd">Skipping Christmas this year is allowed. How to decide, what to tell family, and how to make a quiet day feel cared for.</span></a></div>
+</section>
+<section class="cgx-shelf" id="the-day">
+<div class="cgx-side"><span class="cgx-art"><img src="https://www.rallytakesthetrain.com/img/events/grief-hub-christmas-morning-family.jpg" width="1200" height="900" loading="lazy" style="object-position:50% 45%" alt="Kelsey's family gathered in matching Christmas pajamas on Christmas morning, with a table of cinnamon rolls and pastries in front of the tree."></span><h2>The day itself</h2><p>How to make it through Christmas without drowning in grief.</p></div>
+<ul class="cgx-list">
+<li><a href="/blog/things-to-do-on-christmas-when-grieving">{{T:things-to-do-on-christmas-when-grieving}}</a><p>Small, planned, flexible ideas for a day that doesn't have to look like Christmas used to.</p></li>
+<li><a href="/blog/christmas-alone-after-losing-parents">{{T:christmas-alone-after-losing-parents}}</a><p>Spending the day alone, by choice or not, and how to shape it so it feels less lonely.</p></li>
+<li><a href="/blog/alone-at-christmas-after-losing-family">{{T:alone-at-christmas-after-losing-family}}</a><p>For when everyone around you is going home and there's no home left to go to.</p></li>
+<li><a href="/blog/holiday-grief-boundaries">{{T:holiday-grief-boundaries}}</a><p>What to say when family wants a normal Christmas and you can't pretend.</p></li>
+<li><a href="/blog/holiday-grief-triggers">{{T:holiday-grief-triggers}}</a><p>Why one song or one smell can undo you in the middle of a store, and how to plan for it.</p></li>
+<li><a href="/blog/christmas-songs-about-lost-loved-ones">{{T:christmas-songs-about-lost-loved-ones}}</a><p>The carols that hurt now, the ones that help, and what to do when one comes on.</p></li>
+<li><a href="/blog/gifts-for-someone-who-lost-a-parent">{{T:gifts-for-someone-who-lost-a-parent}}</a><p>For friends and family: what actually helps someone facing their first Christmas without a parent.</p></li>
+</ul>
+</section>
+<section class="cgx-shelf" id="missing-them">
+<div class="cgx-side"><span class="cgx-art"><img src="https://www.rallytakesthetrain.com/img/events/grief-hub-rally-under-christmas-tree.jpg" width="1200" height="900" loading="lazy" style="object-position:50% 70%" alt="Rally, the family's real corgi, asleep under a lit Christmas tree."></span><h2>Missing Mom, missing Dad</h2><p>When the people who made Christmas magical for you are gone, and how to get through it.</p></div>
+<ul class="cgx-list">
+<li><a href="/blog/missing-mom-at-christmas">{{T:missing-mom-at-christmas}}</a><p>Her stocking, her recipes, her voice on the phone.</p></li>
+<li><a href="/blog/christmas-without-dad">{{T:christmas-without-dad}}</a><p>When his traditions and his place at the table suddenly belong to someone else.</p></li>
+<li><a href="/blog/grief-at-christmas-after-losing-parents">{{T:grief-at-christmas-after-losing-parents}}</a><p>Christmas when both your parents are gone, and being the grown-up generation now.</p></li>
+<li><a href="/blog/holidays-after-losing-both-parents">{{T:holidays-after-losing-both-parents}}</a><p>Who hosts now, how siblings drift or pull together, and building a season that is yours.</p></li>
+<li><a href="/blog/no-home-to-go-home-to">{{T:no-home-to-go-home-to}}</a><p>When the house is sold and the place you went home to no longer exists.</p></li>
+<li><a href="/blog/home-for-the-holidays-without-parents">{{T:home-for-the-holidays-without-parents}}</a><p>Why "home for the holidays" lands differently now, and what home can mean from here.</p></li>
+<li><a href="/blog/grief-during-the-holidays-years-later">{{T:grief-during-the-holidays-years-later}}</a><p>Years later and the holidays still sting. Why that happens, and why it doesn't mean you're stuck.</p></li>
+</ul>
+</section>
+<section class="cgx-shelf" id="traditions">
+<div class="cgx-side"><span class="cgx-art"><img src="https://www.rallytakesthetrain.com/img/events/grief-hub-gingerbread-house-tradition.jpg" width="1200" height="900" loading="lazy" alt="Kelsey and her son decorating a gingerbread house together at the kitchen table at Christmas."></span><h2>Traditions and decorations</h2><p>How to keep your parents' memories alive, how to start new traditions for your family, and most importantly, how to honor your parents and how they raised you.</p></div>
+<ul class="cgx-list">
+<li><a href="/blog/honoring-deceased-parents-at-christmas">{{T:honoring-deceased-parents-at-christmas}}</a><p>Including your mom or dad without the whole day becoming about grief.</p></li>
+<li><a href="/blog/remembering-loved-ones-during-holidays">{{T:remembering-loved-ones-during-holidays}}</a><p>Candles, ornaments, recipes and toasts that keep them part of the season.</p></li>
+<li><a href="/blog/new-christmas-traditions-after-loss">{{T:new-christmas-traditions-after-loss}}</a><p>New traditions to try, from quiet and solo to big and family-wide.</p></li>
+<li><a href="/blog/changing-holiday-traditions-after-death">{{T:changing-holiday-traditions-after-death}}</a><p>Deciding which traditions to keep, change or rest for a year.</p></li>
+<li><a href="/blog/recreating-christmas-traditions-after-death">{{T:recreating-christmas-traditions-after-death}}</a><p>Rebuilding the Christmas they used to run, one recipe and one ritual at a time.</p></li>
+<li><a href="/blog/creating-christmas-traditions-after-loss">{{T:creating-christmas-traditions-after-loss}}</a><p>From going home for Christmas to being the one who creates it.</p></li>
+<li><a href="/blog/creating-family-traditions-after-loss">{{T:creating-family-traditions-after-loss}}</a><p>Becoming the Christmas you used to come home to, for your own family.</p></li>
+<li><a href="/blog/holidays-without-parents-as-an-adult">{{T:holidays-without-parents-as-an-adult}}</a><p>Hosting for the first time when your parents were always the hosts.</p></li>
+<li><a href="/blog/deceased-parents-christmas-decorations">{{T:deceased-parents-christmas-decorations}}</a><p>What to keep, share, use or let go of from the boxes in the garage.</p></li>
+</ul>
+</section>
+<section class="cgx-shelf" id="kids">
+<div class="cgx-side"><span class="cgx-art"><img src="https://www.rallytakesthetrain.com/img/events/grief-hub-kelsey-kids-christmas.jpg" width="1200" height="900" loading="lazy" style="object-position:50% 35%" alt="Kelsey Lizee Cecil helping her son Holden and daughter Clara open Christmas presents by the fireplace, all in matching Santa pajamas."></span><h2>With kids</h2><p>Keeping Christmas warm for your children, helping them miss a grandparent too, and how to talk to them about the grandparents who aren't here.</p></div>
+<ul class="cgx-list">
+<li><a href="/blog/parenting-through-grief-at-christmas">{{T:parenting-through-grief-at-christmas}}</a><p>Making Christmas special for your kids while you're grieving, and what you can hand off.</p></li>
+<li><a href="/blog/parenting-at-christmas-after-losing-mom">{{T:parenting-at-christmas-after-losing-mom}}</a><p>Making Christmas for your kids when you miss the person who made it for you.</p></li>
+<li><a href="/blog/explaining-death-to-children-at-christmas">{{T:explaining-death-to-children-at-christmas}}</a><p>Simple, honest words for why Grandma or Grandpa isn't here this year.</p></li>
+<li><a href="/blog/child-grief-first-christmas-after-death">{{T:child-grief-first-christmas-after-death}}</a><p>What grief looks like in children at Christmas, and how to give them room for it.</p></li>
+<li><a href="/blog/remembering-deceased-grandparents-at-christmas">{{T:remembering-deceased-grandparents-at-christmas}}</a><p>Gentle ways to keep a grandparent part of your child's Christmas.</p></li>
+<li><a href="/blog/keeping-grandparents-memory-alive">{{T:keeping-grandparents-memory-alive}}</a><p>When your kids will never meet your mom, her traditions can still be theirs.</p></li>
+</ul>
+</section>
+<section class="cgx-shelf" id="light">
+<div class="cgx-side"><span class="cgx-art"><img src="https://www.rallytakesthetrain.com/img/events/grief-hub-family-golf-cart-christmas.jpg" width="1200" height="900" loading="lazy" style="object-position:50% 45%" alt="Kelsey and Matt Cecil with their kids Clara and Holden in gingerbread outfits on a golf cart decorated with candy garlands for Christmas."></span><h2>Finding light again</h2><p>Joy can come back in small pieces, and feeling it doesn't mean you've stopped missing them.</p></div>
+<ul class="cgx-list">
+<li><a href="/blog/christmas-without-parents-finding-joy">{{T:christmas-without-parents-finding-joy}}</a><p>Letting yourself enjoy parts of Christmas again without the guilt that tends to follow.</p></li>
+<li><a href="/blog/finding-joy-during-holidays-after-loss">{{T:finding-joy-during-holidays-after-loss}}</a><p>Building a new kind of Christmas that holds both the loss and the light.</p></li>
+</ul>
+</section>
+<section class="cgx-share" id="send-this">
+<h2 class="cgx-h2">Know someone missing a parent this Christmas?</h2>
+<p>People who are grieving rarely go looking for help. Usually a friend sends them something. Send them this page with a note from you.</p>
+<blockquote class="sh-msg">Thinking of you this Christmas. I know this one is hard without your mom or dad. I found this and thought of you: rallytakesthetrain.com/christmas-grief</blockquote>
+<div class="sh-btns"><a class="sh-btn sh-sms is-main" data-m="sms" href="sms:?&amp;body=Thinking%20of%20you%20this%20Christmas.%20I%20know%20this%20one%20is%20hard%20without%20your%20mom%20or%20dad.%20I%20found%20this%20and%20thought%20of%20you%3A%20https%3A%2F%2Fwww.rallytakesthetrain.com%2Fchristmas-grief">Send a text</a><a class="sh-btn" data-m="email" href="mailto:?subject=Thinking%20of%20you%20this%20Christmas&amp;body=Thinking%20of%20you%20this%20Christmas.%20I%20know%20this%20one%20is%20hard%20without%20your%20mom%20or%20dad.%20I%20found%20this%20and%20thought%20of%20you%3A%20https%3A%2F%2Fwww.rallytakesthetrain.com%2Fchristmas-grief">Send an email</a><button type="button" class="sh-btn sh-copy" data-m="copy">Copy the link</button><button type="button" class="sh-btn sh-native" data-m="native" hidden>More ways to share</button></div>
+<p class="sh-note" aria-live="polite"></p>
+</section>
+<section class="cgx-help" id="support" data-mv-skip>
+<h2>If Christmas feels like too much</h2>
+<p>If you can't get out of bed for days, can't eat or sleep, or feel like life has no point without your parent, reach out to your doctor, a grief counselor or a local hospice. Many run free grief groups in December. If you're having thoughts of suicide or are in crisis, call or text <a class="num" href="tel:988">988</a> to reach the 988 Suicide and Crisis Lifeline in the US, any time.</p>
+<p style="margin:0"><a href="/blog/holiday-grief-support">{{T:holiday-grief-support}}</a><br><a href="/grief-resources">Grief support and crisis resources</a></p>
+</section>
+</div>
+<div class="cgx-wrap">
+<section class="cgx-sec cgx-faq" id="faq">
+<h2 class="cgx-h2">Questions people ask about Christmas grief</h2>
+<details><summary>What is Christmas grief?</summary><p>Christmas grief is the sadness, longing and sometimes dread that comes with the holidays after someone you love has died. Because Christmas is built on traditions and family, it tends to make an absence feel sharper than an ordinary day. It's a normal part of grieving, not a sign that something is wrong with you.</p></details>
+<details><summary>Why is Christmas so hard after a parent dies?</summary><p>Your mom or dad was part of every Christmas you remember, so their absence turns up in a dozen small places at once: the stocking, the recipe, the chair at the table, the call on Christmas morning. The first year also stacks many firsts together. Our guide to the <a href="/blog/first-christmas-without-mom-or-dad">first Christmas without Mom or Dad</a> walks through it hour by hour.</p></details>
+<details><summary>Is it okay to skip Christmas the year my parent died?</summary><p>Yes. Some families keep Christmas the same, some make it smaller and some skip it for a year, and none of those is more loving than the others. A first-year choice isn't a forever choice. Read <a href="/blog/not-wanting-to-celebrate-christmas">when you don't want to celebrate Christmas</a> for how to decide and what to tell family.</p></details>
+<details><summary>How do I get through Christmas Day while grieving?</summary><p>Plan the few hardest hours rather than the whole day. Decide who takes over your parent's jobs, change one small detail so the day feels different, give the evening a clear start and end, and know where you can step outside. Here are <a href="/blog/things-to-do-on-christmas-when-grieving">gentle things to do on Christmas when you're grieving</a>.</p></details>
+<details><summary>Should we keep our family's Christmas traditions after a death?</summary><p>Keep the ones that comfort you, rest the ones that hurt too much this year, and add something new if it helps. Many families keep one tradition that feels like the person who died and change the rest. See <a href="/blog/changing-holiday-traditions-after-death">keeping or changing traditions after a loss</a>.</p></details>
+<details><summary>How do I make Christmas good for my kids when I'm grieving?</summary><p>Children need honesty, routine and warmth more than a perfect holiday. A short, true sentence about who is missing, a few familiar rituals and some downtime go a long way, and a partner or friend can take over some of the jobs. Start with <a href="/blog/parenting-through-grief-at-christmas">creating Christmas for your kids when your own heart is breaking</a>.</p></details>
+<details><summary>Why do the holidays still hurt years after my parent died?</summary><p>Grief doesn't follow a fixed timeline, and holidays bring back memories in a way ordinary days don't. For some people a later Christmas is harder than the first, once the shock has worn off. Read <a href="/blog/grief-during-the-holidays-years-later">why the holidays are still hard years later</a>.</p></details>
+<details><summary>Where can I find grief support at Christmas?</summary><p>Hospices, churches and grief centers often run extra groups and Longest Night services in December, and many are free. Our <a href="/blog/holiday-grief-support">holiday grief support guide</a> lists where to look. If you're in crisis in the US, call or text 988 any time.</p></details>
+</section>
+<section class="cgx-more" id="more">
+<h2 class="cgx-h2" style="font-size:24px">More from Finding the Light After Loss</h2>
+<p><a href="/holidays-without-parents">Holidays without parents</a>, <a href="/losing-a-parent">losing a parent</a>, <a href="/pain-of-losing-a-parent">the pain of losing a parent</a>, <a href="/dead-parents-club">the dead parents club</a>, <a href="/new-family-traditions">new family traditions</a>, <a href="/parenting-without-parents">parenting without parents</a>, <a href="/helping-children-with-grief">helping children with grief</a> and <a href="/finding-home-again">finding home again</a>.</p>
+<p class="cgx-fine">Written by the Rally Takes the Train team for Finding the Light After Loss, a library for adults grieving a mom or dad. General information, not medical or mental health advice.</p>
+</section>
+</div>
+</div>
+</div>
+<script>(function(){function g(n,p){try{if(window.gtag)gtag("event",n,p||{})}catch(e){}}var pk=document.querySelector(".cgx-pick");if(pk){var bs=[].slice.call(pk.querySelectorAll(".pk-btn"));bs.forEach(function(b){b.addEventListener("click",function(){var open=b.getAttribute("aria-expanded")==="true";bs.forEach(function(o){o.setAttribute("aria-expanded","false");document.getElementById(o.getAttribute("aria-controls")).hidden=true});if(!open){b.setAttribute("aria-expanded","true");document.getElementById(b.getAttribute("aria-controls")).hidden=false;g("grief_hub_need",{need:b.getAttribute("data-k")})}})});pk.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".pk-panel a");if(a)g("grief_hub_need_click",{link_url:a.getAttribute("href")})})}var lc=document.querySelector(".cgx-lc");if(lc){var f=lc.querySelector(".lc-form"),inp=lc.querySelector("#lc-name"),wall=lc.querySelector("#lc-wall"),done=lc.querySelector(".lc-done"),msg=lc.querySelector(".lc-msg"),st=lc.querySelector(".lc-status"),cnt=lc.querySelector(".lc-count"),chips=[].slice.call(lc.querySelectorAll(".lc-chip")),chip="";function setCount(c,p){if(!c)return;cnt.textContent=Number(c).toLocaleString("en-US")+" candles lit"+(p?" \u00b7 "+Number(p).toLocaleString("en-US")+" names on the wall":"");cnt.hidden=false}chips.forEach(function(c){c.addEventListener("click",function(){var on=c.getAttribute("aria-pressed")!=="true";chips.forEach(function(o){o.setAttribute("aria-pressed","false")});chip=on?c.getAttribute("data-who"):"";if(on)c.setAttribute("aria-pressed","true")})});var loaded=0;function load(){if(loaded)return;loaded=1;fetch("/__tg/wall",{credentials:"omit"}).then(function(r){return r.json()}).then(function(d){setCount(d.candles,(d.names||[]).length)}).catch(function(){})}if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();io.disconnect()}},{rootMargin:"300px"});io.observe(lc)}else load();f.addEventListener("submit",function(e){e.preventDefault();var who=(inp.value||"").replace(/^\s*(for|in memory of)\s+/i,"").trim().slice(0,60)||chip;var onWall=wall.checked&&!!who;lc.classList.add("is-lit");f.hidden=true;done.hidden=false;msg.textContent=who?"Your candle is lit for "+who+".":"Your candle is lit.";st.textContent=onWall?"Adding it to the wall...":"";try{msg.focus({preventScroll:true})}catch(x){}g("hub_candle_lit",{named:who?"yes":"no",feed:onWall?"yes":"no"});fetch("/__tg/candle",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:onWall?who:"",lang:"en",src:"wall"}),credentials:"omit"}).then(function(r){return r.json()}).then(function(j){if(j&&j.candles)setCount(j.candles,0);if(!onWall)return;if(j&&j.status==="approved"&&j.id){st.textContent="";var a=document.createElement("a");a.href="/light-a-candle#c-"+j.id;a.textContent="It is on the wall now. See your candle.";st.appendChild(a)}else st.textContent="It will join the wall after a quick review."}).catch(function(){if(onWall)st.textContent="Your candle is lit here. We could not add it to the wall just now."})});lc.querySelector(".lc-again").addEventListener("click",function(){lc.classList.remove("is-lit");done.hidden=true;f.hidden=false;inp.value="";chip="";chips.forEach(function(o){o.setAttribute("aria-pressed","false")});inp.focus()})}var sh=document.querySelector(".cgx-share");if(sh){var note=sh.querySelector(".sh-note"),url="https://www.rallytakesthetrain.com/christmas-grief",txt="Thinking of you this Christmas. I know this one is hard without your mom or dad. I found this and thought of you:",nat=sh.querySelector(".sh-native");if(navigator.share)nat.hidden=false;sh.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".sh-btn");if(!b)return;var m=b.getAttribute("data-m");g("share",{method:m,content_type:"christmas_grief_hub",item_id:"christmas-grief"});if(m==="copy"){e.preventDefault();var done2=function(){note.textContent="Link copied. Paste it into a message to them."};if(navigator.clipboard)navigator.clipboard.writeText(url).then(done2,function(){note.textContent=url});else note.textContent=url}if(m==="native"){e.preventDefault();navigator.share({title:"Christmas grief",text:txt,url:url}).catch(function(){})}})}})();</script>
+<script>(function(){var tr=document.querySelector(".cgx-track");if(!tr)return;var s=[].slice.call(tr.querySelectorAll(".cgx-stop"));function u(){var vh=window.innerHeight,row=s.length>1&&Math.abs(s[0].getBoundingClientRect().top-s[1].getBoundingClientRect().top)<4,left=0;s.forEach(function(e,i){if(e.classList.contains("is-lit"))return;left++;var t=e.getBoundingClientRect().top;if(t<(row?vh*(0.86-i*0.1):vh*0.72))e.classList.add("is-lit")});if(!left)window.removeEventListener("scroll",u)}window.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);setTimeout(u,300)})();</script>
+<script>(function(){function f(){var t=document.querySelector(".cgx-tunnel");if(!t)return;t.style.marginTop="0px";var h=document.querySelector("header");var hb=h?h.getBoundingClientRect().bottom:0;var top=t.getBoundingClientRect().top+window.scrollY;var gap=top-Math.max(hb,0);if(gap>4&&gap<400)t.style.marginTop=(-gap)+"px";}if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);window.addEventListener("load",f);})();</script>

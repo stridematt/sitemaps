@@ -1,5 +1,10 @@
 # Header: Christmas Eve Countdown, Decorating?, and the plan in More
 
+> **Dec 17 2026:** the "Decorating?" slot now reads **Christmas Grief** and links to `/christmas-grief` (Matt: "replace
+> christmas Decorating? With Christmas Grief in Hero and link to https://www.rallytakesthetrain.com/christmas-grief"; PR #1400).
+> The slot, its phone menu item and the first-frame swap below work the same way; read "Decorating?" as "Christmas Grief".
+> GA4 event: `nav_christmas_grief_click`. See [agents/christmas-grief-handoff.md](agents/christmas-grief-handoff.md).
+
 Added Dec 14 2026 at Matt's request. Code: `worker/src/headnav.js`. Tests: `worker/test/countdown.test.mjs`,
 `worker/test/headnav.test.mjs`, `worker/test/plannav.test.mjs`.
 
