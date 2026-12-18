@@ -263,3 +263,12 @@ sheet gets the reward note, "How this works" and Nextdoor first, and a share unl
 - No group and no landing card: the link opens Christmas Live itself.
 - On a computer the bar stays just above the "My Christmas plan" bar while that is showing.
 - GA4: the same events, with `inv_kind` live; `share` with `content_type` live.
+
+**Christmas Live, second pass (Dec 17 2026, Matt: "make it better").**
+- The message carries the page's own numbers, read from `.stats b[data-k]`: "Watch Christmas live from 742 cities
+  around the world with us. 4,167 videos, and new ones every day until Christmas:" (the plain line if they are missing).
+- The sender's first name rides on the link (`#inv=Name`; typed in the computer sheet, or the name the other pages'
+  sheet remembered). Family who open it see "Matt shared Christmas Live with you. Pass it on to your family" on the bar
+  (`invite_land`, `inv_role` friend). Still no pop-up over the page.
+- The page's own Share button (`.ksh`) opens this same share, so it earns the same reward.
+- The computer sheet also has Pinterest, Threads, Reddit, LinkedIn, Bluesky and Telegram.

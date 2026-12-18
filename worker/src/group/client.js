@@ -733,7 +733,7 @@ function sheetSocial() {
     e.preventDefault();
     var nm = cleanName(($(".ris input") || {}).value), ta = $(".ris textarea"), msg = ((ta && ta.value) || "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
     var u = location.origin + PATH + "?utm_source=nextdoor&utm_medium=share&utm_campaign=invite_bar&utm_content=" + KIND + "#inv=" + encodeURIComponent(nm || "A neighbor");
-    if (LIVE) { u = liveUrl("nextdoor"); msg = LIVE_MSG; }
+    if (LIVE) { u = liveUrl("nextdoor"); msg = liveMsg(); }
     try { if (w.gtag) w.gtag("event", "share", { method: "nextdoor", content_type: KIND, item_id: PATH, with_name: nm ? 1 : 0, placement: "invite_sheet" }); } catch (x) {}
     w.open("https://nextdoor.com/sharekit/?source=rallytakesthetrain&body=" + encodeURIComponent((msg ? msg + " " : "") + u), "_blank", "noopener");
   });
@@ -775,8 +775,15 @@ function track() {
    Same markup and class names as the footer script's bar and sheet, so the loader adds How it works and the gold pill,
    the phone hub docks the bell in it, and the sheet gets the reward note, "How this works", Nextdoor and the network
    order from the functions above. On a phone the Share button opens the phone's own share sheet. */
+/* Dec 17 2026 (Matt: "make it better"): the message carries the page's own live numbers ("from 742 cities ... 4,167
+   videos"); the sender's first name rides on the link, so family see "Matt shared Christmas Live with you" on the bar
+   and are asked to pass it on; the page's own Share button opens this same share; and the computer sheet has the other
+   networks too. */
 var LIVE_TXT = "Share Christmas Live with family", LIVE_MSG = "Watch Christmas live around the world with us. New videos every day until Christmas:";
-function liveUrl(src) { return location.origin + PATH + "?utm_source=" + src + "&utm_medium=share&utm_campaign=invite_bar&utm_content=live"; }
+function liveNum(k) { var b = $('.stats b[data-k="' + k + '"]'), v = b ? +(b.getAttribute("data-v") || 0) : 0; return v > 0 ? v.toLocaleString("en-US") : ""; }
+function liveMsg() { var c = liveNum("c"), p = liveNum("p"); return c && p ? "Watch Christmas live from " + c + " cities around the world with us. " + p + " videos, and new ones every day until Christmas:" : LIVE_MSG; }
+function liveName() { var i = $(".ris.rgl .ris__nm"), n = i ? i.value : ""; if (!i) { try { n = localStorage.getItem("rib-name-v1") || ""; } catch (e) {} } return cleanName(n); }
+function liveUrl(src) { var n = liveName(); return location.origin + PATH + "?utm_source=" + src + "&utm_medium=share&utm_campaign=invite_bar&utm_content=live" + (n ? "#inv=" + encodeURIComponent(n) : ""); }
 function liveCss() {
   if ($("#rgl-css")) return; var s = d.createElement("style"); s.id = "rgl-css";
   s.textContent = ".rib.rgl{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;width:min(600px,calc(100vw - 16px));font-family:Nunito,system-ui,-apple-system,sans-serif}"
@@ -797,11 +804,14 @@ function liveCss() {
     + ".ris.rgl .ris__g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}"
     + ".ris.rgl .ris__n{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:72px;margin:0;padding:10px 2px 8px;border:1.5px solid #efe3cc;border-radius:14px;background:#fff;color:#24301f;font:700 12.5px/1.15 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}"
     + ".ris.rgl .ris__i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;color:#fff}.ris.rgl .ris__i svg{width:20px;height:20px}"
+    + ".ris.rgl .ris__ml{display:block;margin:14px 0 5px;font:800 13px/1.2 Nunito,system-ui,sans-serif;color:#24301f}.ris.rgl .ris__ml i{font-style:normal;font-weight:600;color:#7a6a52}"
+    + ".ris.rgl .ris__nm{box-sizing:border-box;width:100%;height:46px;padding:0 12px;border:2px solid #d9c7a3;border-radius:12px;background:#fff;color:#0b1530;font:700 16px/1 Nunito,system-ui,sans-serif}.ris.rgl .ris__nm:focus{outline:0;border-color:#c8102e}"
+    + ".rib.rgl .rib__s.on{display:block;margin-top:1px;color:#6b5a4a;font:700 12.5px/1.2 Nunito,system-ui,sans-serif}"
     + ".ris.rgl button:focus-visible{outline:3px solid #c8102e;outline-offset:2px}";
   d.head.appendChild(s);
 }
 function liveShare(from) {
-  if (phone() && w.navigator.share) { w.navigator.share({ title: "Christmas Live Around the World", text: LIVE_MSG, url: liveUrl("native") }).catch(function () {}); try { w.gtag && w.gtag("event", "share", { method: "native", content_type: "live", item_id: PATH, placement: from }); } catch (e) {} return; }
+  if (phone() && w.navigator.share) { w.navigator.share({ title: "Christmas Live Around the World", text: liveMsg(), url: liveUrl("native") }).catch(function () {}); try { w.gtag && w.gtag("event", "share", { method: "native", content_type: "live", item_id: PATH, placement: from }); } catch (e) {} return; }
   liveSheet();
 }
 function liveSheet() {
@@ -810,23 +820,32 @@ function liveSheet() {
   var nets = [["facebook", "Facebook", "#1877f2", '<path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6H14v-6h2.5l.5-3.5h-3V8.6c0-.4.2-.6.6-.6z" fill="currentColor" stroke="none"/>'],
     ["whatsapp", "WhatsApp", "#25d366", '<path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8 18.4z"/>'], ["sms", "Text", "#34c759", '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>'],
     ["email", "Email", "#7a0c1e", '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'], ["x", "X", "#111", '<path d="M5 5l14 14M19 5 5 19"/>'],
+    ["pinterest", "Pinterest", "#bd081c", '<path d="M12 4v10M9 20l3-12"/><circle cx="12" cy="9" r="5"/>'], ["threads", "Threads", "#111", '<circle cx="12" cy="12" r="4"/><path d="M16 12c0 5-2 8-5 8a8 8 0 1 1 7-12"/>'],
+    ["reddit", "Reddit", "#ff4500", '<circle cx="12" cy="13" r="6"/><path d="M9.5 13h.01M14.5 13h.01M9.5 16c1.5 1 3.5 1 5 0M12 7l1-3 3 1"/>'], ["linkedin", "LinkedIn", "#0a66c2", '<path d="M7 10v7M7 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4M11 10v7"/>'],
+    ["bluesky", "Bluesky", "#0085ff", '<path d="M4 7c3 0 6 3 8 6 2-3 5-6 8-6 0 4-1 7-4 7 2 1 2 4-1 4-2 0-3-2-3-4 0 2-1 4-3 4-3 0-3-3-1-4-3 0-4-3-4-7z"/>'], ["telegram", "Telegram", "#229ed9", '<path d="m4 12 16-7-3 15-5-4-3 3v-5l8-6"/>'],
     ["copy", "Copy link", "#5b4636", '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>']];
   s = d.createElement("div"); s.className = "ris rgl"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-labelledby", "rgl-h");
   s.innerHTML = '<div class="rgl__bg"></div><div class="ris__b"><div class="ris__hd"><div><p class="ris__h" id="rgl-h">' + LIVE_TXT + '</p><p class="ris__p">Send it to grandparents, cousins and friends, so they can watch Christmas around the world with you.</p></div><button type="button" class="ris__x" aria-label="Close">\u00d7</button></div>'
+    + '<label class="ris__ml" for="rgl-nm">Your first name <i>optional, so they know it is you</i></label><input class="ris__nm" id="rgl-nm" type="text" maxlength="20" autocomplete="given-name" autocapitalize="words">'
     + '<div class="ris__g">' + nets.map(function (n) { return '<button type="button" class="ris__n" data-net="' + n[0] + '">' + ic(n[2], n[3]) + "<span>" + n[1] + "</span></button>"; }).join("") + "</div></div>";
   var shut = function () { s.hidden = true; try { back && back.focus && back.focus(); } catch (e) {} };
   $(".rgl__bg", s).onclick = shut; $(".ris__x", s).onclick = shut;
   s.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); shut(); } });
   var E = encodeURIComponent;
   [].forEach.call(s.querySelectorAll(".ris__n"), function (b) { b.addEventListener("click", function () {
-    var n = b.getAttribute("data-net"), u = liveUrl(n), t = LIVE_MSG;
+    var n = b.getAttribute("data-net"), u = liveUrl(n), t = liveMsg();
+    try { var nm0 = liveName(); if (nm0) localStorage.setItem("rib-name-v1", nm0); } catch (e) {}
     try { w.gtag && w.gtag("event", "share", { method: n, content_type: "live", item_id: PATH, placement: "invite_sheet" }); } catch (e) {}
     if (n === "copy") { try { w.navigator.clipboard.writeText(u).then(function () { var sp = $("span:last-child", b); if (sp) sp.textContent = "Copied"; }, function () {}); } catch (e) {} return; }
-    var href = n === "facebook" ? "https://www.facebook.com/sharer/sharer.php?u=" + E(u) : n === "whatsapp" ? "https://wa.me/?text=" + E(t + " " + u) : n === "x" ? "https://twitter.com/intent/tweet?text=" + E(t) + "&url=" + E(u)
+    var href = n === "pinterest" ? "https://www.pinterest.com/pin/create/button/?url=" + E(u) + "&description=" + E(t) : n === "threads" ? "https://www.threads.net/intent/post?text=" + E(t + " " + u)
+      : n === "reddit" ? "https://www.reddit.com/submit?url=" + E(u) + "&title=" + E("Christmas Live Around the World") : n === "linkedin" ? "https://www.linkedin.com/sharing/share-offsite/?url=" + E(u)
+      : n === "bluesky" ? "https://bsky.app/intent/compose?text=" + E(t + " " + u) : n === "telegram" ? "https://t.me/share/url?url=" + E(u) + "&text=" + E(t)
+      : n === "facebook" ? "https://www.facebook.com/sharer/sharer.php?u=" + E(u) : n === "whatsapp" ? "https://wa.me/?text=" + E(t + " " + u) : n === "x" ? "https://twitter.com/intent/tweet?text=" + E(t) + "&url=" + E(u)
       : n === "sms" ? "sms:?&body=" + E(t + " " + u) : "mailto:?subject=" + E("Christmas Live Around the World") + "&body=" + E(t + "\n\n" + u);
     if (n === "sms" || n === "email") location.href = href; else w.open(href, "_blank", "noopener");
   }); });
   d.body.appendChild(s);
+  try { var nm = cleanName(localStorage.getItem("rib-name-v1") || ""); if (nm) $(".ris__nm", s).value = nm; } catch (e) {}
   var f = $(".ris__n", s); f && f.focus();
 }
 function liveBar() {
@@ -838,6 +857,12 @@ function liveBar() {
     + '<button type="button" class="rib__tx"><span class="rib__t">' + LIVE_TXT + '</span><span class="rib__s"></span></button>'
     + '<button type="button" class="rib__go" aria-haspopup="dialog" aria-label="' + LIVE_TXT + '">' + ICON.share + "<span>Share</span></button>"
     + '<button type="button" class="rib__x" aria-label="Close">\u00d7</button></div>';
+  /* arrived by a family member's link: say who sent it, and ask them to pass it on */
+  var from = cleanName((/(?:^|[#&])inv=([^&]*)/.exec(location.hash) || [])[1] ? decodeURIComponent((/(?:^|[#&])inv=([^&]*)/.exec(location.hash) || [])[1]) : "");
+  if (from) { ROLE = "friend"; DEPTH = 1; $(".rib__t", b).textContent = from + " shared Christmas Live with you"; var sub = $(".rib__s", b); sub.textContent = "Pass it on to your family"; sub.className = "rib__s on";
+    ga("invite_land", { view: "link", method: (/[?&]utm_source=([a-z0-9_-]{1,20})/i.exec(location.search) || [])[1] || "none", has_group: 0 }); }
+  /* the page's own Share button opens this same share, so it earns the same reward */
+  d.addEventListener("click", function (e) { var k = e.target && e.target.closest ? e.target.closest(".ksh") : null; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); ga("invite_bar_click", { target: "page_button" }); liveShare("page"); }, true);
   $(".rib__tx", b).addEventListener("click", function () { liveShare("words"); });
   $(".rib__go", b).addEventListener("click", function () { liveShare("button"); });
   $(".rib__x", b).addEventListener("click", function () { b.remove(); try { sessionStorage.setItem("rgl-x", "1"); } catch (e) {} });
