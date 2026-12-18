@@ -250,3 +250,20 @@ same number of Mediavine slots as before, and Mediavine's own scripts still load
 - The bare domain's ads.txt (see above) is still Matt's Cloudflare change.
 
 To turn AdSense back on in an emergency: `ADSENSE_OFF = false`.
+
+### Launch day, second pass (Dec 18, about noon)
+
+Matt: "qa it one more time". A second check of 24 live pages, two from every section of the sitemap, plus the
+Christmas Live player and the train rides page in Chrome, found no AdSense request anywhere and three things left
+behind, fixed here:
+
+- **Ride pages** (/christmas-train-rides/<state>/<ride>, 282 pages): the AdSense box in the page (.rtt-rp__feed) kept
+  its "Advertisement" label over 120px of empty space. It and the drop-down ad boxes (.rtt-rp__ad) are now hidden.
+- **City guides**: one ad container (rtt-ad--x) was reset by the site's own code after its ad was taken out, and kept
+  150px of empty space. Any empty ad container that is not a house card now takes no room.
+- **House cards on city guides** (the book, gift guide and Amazon cards that the site rotates into ad containers) had
+  lost their own padding and border, because the container had been marked as an empty slot first. The slot styles
+  now leave house cards alone.
+
+Also: a display ad container that has only its label (its ad is filled later, near the screen) is converted to an
+empty slot straight away, and an unknown wrapper that holds nothing but the label and the ad is hidden.

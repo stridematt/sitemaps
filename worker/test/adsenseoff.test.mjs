@@ -47,15 +47,35 @@ await t("a display ad container becomes a plain Mediavine slot; other wrappers a
     + '<aside class="cp-ad" id="b" aria-label="Advertisement 1"><small>Advertisement</small><ins class="adsbygoogle"></ins></aside>'
     + '<aside class="rtt-ad rtt-ad--book" id="c"><a href="/shop">The book</a></aside><div id="e"><ins class="adsbygoogle"></ins></div>');
   const d = w.document, a = d.getElementById("a");
-  assert.equal(a.children.length, 0, "label and <ins> are gone"); assert.ok(a.classList.contains("rtt-ad--mv") && a.classList.contains("rtt-as-off") && a.classList.contains("rtt-ad--flow"));
+  assert.equal(a.children.length, 0, "label and <ins> are gone"); assert.ok(a.classList.contains("rtt-as-off") && a.classList.contains("rtt-ad--flow") && !a.classList.contains("rtt-ad--mv"));
   assert.equal(a.getAttribute("aria-label"), "Advertisement");
   assert.equal(d.getElementById("b").style.display, "none"); assert.equal(d.getElementById("b").getAttribute("data-rtt-as-off"), "1");
   assert.equal(d.getElementById("c").className, "rtt-ad rtt-ad--book"); assert.ok(d.getElementById("c").querySelector("a"));
   assert.equal(d.querySelector("#e ins").style.display, "none");
   // an ad added later (the site's own ad code runs after the page has loaded)
   const x = d.createElement("aside"); x.className = "rtt-ad rtt-ad--x"; x.innerHTML = '<p class="rtt-ad__label">Advertisement</p><ins class="adsbygoogle"></ins>'; d.body.appendChild(x);
-  await sleep(30); assert.equal(x.children.length, 0); assert.ok(x.classList.contains("rtt-ad--mv"));
+  await sleep(30); assert.equal(x.children.length, 0); assert.ok(x.classList.contains("rtt-as-off"));
   assert.equal(d.querySelectorAll("ins.adsbygoogle").length, 2, "only the two outside display containers remain, hidden");
+});
+
+await t("a container waiting for its ad (label, no <ins> yet), a ride page box and an unknown wrapper leave no empty space", async () => {
+  const w = await dom('<aside class="rtt-ad rtt-ad--x rtt-pz" id="a" aria-label="Advertisement"><p class="rtt-ad__label">Advertisement</p></aside>'
+    + '<div class="rtt-rp__feed" id="f" data-on><span class="rtt-rp__adl">Advertisement</span><div><ins class="adsbygoogle"></ins></div></div>'
+    + '<div id="u"><div id="u2"><small>Advertisement</small><ins class="adsbygoogle"></ins></div><p>Real text stays</p></div>'
+    + '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" id="m" aria-label="Advertisement"></aside><aside class="rtt-ad rtt-ad--gg" id="g" aria-label="Advertisement"><a href="/gift-guides">Gifts</a></aside>');
+  const d = w.document, a = d.getElementById("a");
+  assert.equal(a.children.length, 0); assert.ok(a.classList.contains("rtt-as-off"));
+  const css = d.getElementById("rtt-as-off-css").textContent;
+  assert.ok(css.includes("aside.rtt-ad:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf):not(:has(*)){min-height:0!important;height:0!important"), "any empty ad container that is not a house card takes no room");
+  assert.ok(css.includes("aside.rtt-ad.rtt-as-off:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf){"), "a container the site later turns into a house card keeps its own look");
+  assert.equal(d.getElementById("f").style.display, "none"); assert.ok(/\.rtt-rp__feed,\.rtt-rp__ad\{display:none!important\}/.test(d.getElementById("rtt-as-off-css").textContent));
+  assert.equal(d.getElementById("u2").style.display, "none", "a wrapper holding only the label and the ad"); assert.equal(d.getElementById("u").style.display, "", "its parent has real content");
+  assert.equal(d.getElementById("m").className, "rtt-ad rtt-ad--mv mv-ad-slot", "Mediavine's own slots are left alone"); assert.equal(d.getElementById("g").className, "rtt-ad rtt-ad--gg");
+  // the header fills this one later: the <ins> is taken out again
+  const i = d.createElement("ins"); i.className = "adsbygoogle"; a.appendChild(i); await sleep(30); assert.equal(a.children.length, 0);
+  // a label added after its container
+  const x = d.createElement("aside"); x.className = "rtt-ad rtt-ad--city"; d.body.appendChild(x); const p = d.createElement("p"); p.className = "rtt-ad__label"; p.textContent = "Advertisement"; x.appendChild(p);
+  await sleep(30); assert.equal(x.children.length, 0); assert.ok(x.classList.contains("rtt-as-off"));
 });
 
 console.log(n + " passed");
