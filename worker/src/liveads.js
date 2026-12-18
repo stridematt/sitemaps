@@ -26,7 +26,8 @@
      own stall watchdogs quiet; the player already expects pauses, a tap on the video does the same) and muted until
      then. "Next video", a swipe up on the card, or the down/right arrow puts the card away and plays the video from
      the start with its sound as it was.
-   - the first video of a visit to the player has no ad in front of it. Every move after that does (LA_EVERY).
+   - the first video of a visit to the player has no ad in front of it. After that the card follows LA_GAPS
+     (__rttLaGaps is only for the tests).
    - the ad is never on top of a playing video: Google does not allow its ads to overlap video content.
    - no fill within a few seconds, an ad blocker, or Google's script missing: the card goes away by itself and the
      video plays. The card can never be the thing that stops the videos.
@@ -37,11 +38,11 @@
 import { PROMO } from "./pass-promo.js";
 
 export const LA_ON = true;
-export const LA_EVERY = 1;          // an ad before every Nth video the visitor moves to
-/* Phones (Dec 18 2026, Matt after the first hour on Mediavine: "make mobile better"): on a phone the card takes the
-   whole screen, so one before every video read as "it is going strait to ads". There it comes before every second
-   video: two videos, then the card. Computers keep LA_EVERY. */
-export const LA_EVERY_PHONE = 2;
+/* How many videos go by between ad cards (Dec 18 2026, Matt: "change it so they scroll 2 videos before seeing an add.
+   i want the add cadance to go 2 swipes ad 3 swipes, ad 2 swipes ad, 3 swipes"), then it repeats: two videos, ad,
+   three videos, ad, two, ad, three, ad. Phones and computers alike. The count carries on if the player is closed and
+   opened again, and a card that could not be shown (no room, Mediavine not ready) is tried again on the next video. */
+export const LA_GAPS = [2, 3];
 export const LA_MV_SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';   // the site's Mediavine slot (src/mediavine.js)
 export const LA_MIN_STAGE = 560;    // px of player needed for the card with a 300x250 in Mediavine's 350px frame
 export const LA_NOFILL_MS = 5000;
@@ -85,6 +86,14 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   ".rgm .rla .rla__box{display:flex;align-items:center;justify-content:center;min-height:250px;max-height:none;overflow:visible;background:transparent;border-radius:0}",
   ".rgm .rla .rla__box>aside.rtt-ad--mv{display:block;width:100%;margin:0;padding:0;text-align:center}",
   "@media (max-height:780px){.rgm .rla{gap:8px;padding-top:62px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.rgm .rla .rla__h{display:none}.rgm .rla .rla__k{margin-top:0}.rgm .rla .rla__go{min-height:50px;margin:0}.rgm .rla .rla__pass{min-height:48px;padding:4px 12px 4px 4px}}",
+  // Phones, second pass (Dec 18 2026, Matt: "make it better"). Mediavine's frame is 350px tall around a 250px ad, so
+  // 50px above and below the ad is empty. On a phone the card pulls its neighbours 24px into that empty space (the ad
+  // and the frame are not resized or cropped), which makes room to keep the "Swipe up to keep watching" line and to
+  // move the Advertisement label clear of the Sound and Share buttons. The gold button and the close button are
+  // focused by the script for screen readers and keyboards; after a touch that focus drew a ring nobody asked for, so
+  // the ring is skipped for a focus the script made on a touch screen (.rla-auto) and is back the moment a key is used.
+  "@media (max-width:640px) and (min-height:650px) and (max-height:780px),(pointer:coarse) and (min-height:650px) and (max-height:780px){.rgm .rla{padding-top:68px}.rgm .rla .rla__box{margin:-24px 0}.rgm .rla .rla__k,.rgm .rla .rla__h{position:relative;z-index:1}.rgm .rla .rla__h{display:block;margin:0;font-size:13.5px}}",
+  "@media (pointer:coarse){.rgm .rla-auto:focus-visible,.rgm .rla .rla-auto:focus-visible{outline:none}}",
   "html.rtt-adfree .rgm .rla,html.rtt-kids-mode .rgm .rla{display:none!important}",
 ].join("") + "</style>";
 
@@ -92,12 +101,15 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
 export const LA_JS = [
   "(function(w,d){",
   "if(w.__rttLa)return;w.__rttLa=1;",
-  'var H=d.documentElement,EVERY=(w.matchMedia&&w.matchMedia("(max-width:640px),(pointer:coarse)").matches)?' + LA_EVERY_PHONE + ':' + LA_EVERY + ',NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
+  'var H=d.documentElement,GAPS=w.__rttLaGaps||' + JSON.stringify(LA_GAPS) + ',since=0,gi=0,NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
   'function noAds(){try{if(w.rttNoAds||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}',
   'function ga(n,p){try{if(typeof w.gtag==="function")w.gtag("event",n,p)}catch(e){}}',
   // Mediavine's script must already be on the page (the site loads it for visitors who get ads); this file never loads it
   'function ready(){return armed&&!dead&&!noAds()&&!!(w.$mediavine||d.querySelector(\'script[src*="scripts.mediavine.com"]\'))}',
   "function cur(m){var vs=m.querySelectorAll(\"video.mv\");for(var i=0;i<vs.length;i++){var t=vs[i].style.transform||\"\";if(t.indexOf(\"calc(\")<0)return vs[i]}return null}",
+  // focus set by the script: marked so a touch screen does not draw a ring for it; any key press shows rings again
+  'function foc(el){if(!el)return;try{el.classList.add("rla-auto");el.focus({preventScroll:true});if(!el.__rlaB){el.__rlaB=1;el.addEventListener("blur",function(){el.classList.remove("rla-auto")})}}catch(e){}}',
+  'd.addEventListener("keydown",function(){var a=d.querySelectorAll(".rla-auto");for(var i=0;i<a.length;i++)a[i].classList.remove("rla-auto")},true);',
   "function watch(m){",
   'if(m.__rla)return;m.__rla=1;var stage=m.querySelector(".stage");if(!stage||!m.querySelector("video.mv"))return;',
   "var first=1,card=null,v=null,wasMuted=false,t0=0,poll=0,nf=0,open=0;",
@@ -105,10 +117,10 @@ export const LA_JS = [
   "if(!open)return;open=0;clearInterval(poll);clearTimeout(nf);m.classList.remove(\"rla-on\");if(card){card.hidden=true}",
   'ga("live_ad_continue",{method:how,seconds:Math.round((Date.now()-t0)/1000)});',
   "var x=v;v=null;if(x&&m.isConnected&&x===cur(m)){try{x.muted=wasMuted;if(x.currentTime>0)x.currentTime=0;var pr=x.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}",
-  'try{var c=m.querySelector(".x");if(c)c.focus({preventScroll:true})}catch(e){}',
+  'foc(m.querySelector(".x"));',
   "}",
   "function show(){",
-  "if(open||!ready())return;if(stage.clientHeight&&stage.clientHeight<" + LA_MIN_STAGE + ")return;v=cur(m);if(!v)return;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
+  "if(open||!ready())return 0;if(stage.clientHeight&&stage.clientHeight<" + LA_MIN_STAGE + ")return 0;v=cur(m);if(!v)return 0;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
   "if(!card){card=d.createElement(\"div\");card.className=\"rla\";card.setAttribute(\"role\",\"group\");card.setAttribute(\"aria-label\",\"Advertisement\");",
   'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">Scroll, press an arrow or click Next video to keep watching</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Event Lifetime Pass \u00b7 ' + LA_PASS_PRICE + '</small></span><i aria-hidden="true">\u203a</i></a>\';',
   "stage.appendChild(card);",
@@ -136,13 +148,13 @@ export const LA_JS = [
   "var mine=v;clearInterval(poll);poll=setInterval(function(){if(!open||!m.isConnected||mine!==cur(m)){clearInterval(poll);return}try{if(!mine.paused&&mine.currentTime>0.08){mine.pause();clearInterval(poll)}}catch(e){clearInterval(poll)}},80);",
   // nothing from Mediavine in time: get out of the way; twice in a row, stop showing cards on this page view
   'clearTimeout(nf);if(box.querySelector("iframe")){misses=0}else{nf=setTimeout(function(){if(!open)return;if(box.querySelector("iframe")){misses=0;return}misses++;if(misses>=2)dead=1;shut("no_fill")},NOFILL)}',
-  'try{card.querySelector(".rla__go").focus({preventScroll:true})}catch(e){}',
+  'foc(card.querySelector(".rla__go"));return 1;',
   "}",
   // the player names its window after the video it is showing: a new name is a new video
   "new MutationObserver(function(){",
   "if(first){first=0;return}",
   "if(open){shut(\"swipe\");}",   // the player moved on by itself (it should not while the card is up): never stack cards
-  "moves++;if(moves%EVERY===0)show();",
+  "moves++;since++;if(since>=GAPS[gi%GAPS.length]&&show()){since=0;gi++}",
   '}).observe(m,{attributes:true,attributeFilter:["aria-label"]});',
   'if(!m.getAttribute("aria-label"))first=1;else first=0;',
   // On a computer people move on with the side arrows, the wheel or a two finger swipe on the trackpad. While the card

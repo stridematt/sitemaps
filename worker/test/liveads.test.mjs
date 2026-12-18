@@ -1,7 +1,7 @@
 // An ad between videos in the Christmas Live player (src/liveads.js, Dec 16 2026). Run: node test/liveads.test.mjs
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { liveAds, LA_JS, LA_CSS, LA_MV_SLOT, LA_MIN_STAGE, LA_EVERY, LA_EVERY_PHONE, LA_ON } from '../src/liveads.js';
+import { liveAds, LA_JS, LA_CSS, LA_MV_SLOT, LA_MIN_STAGE, LA_GAPS, LA_ON } from '../src/liveads.js';
 
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
@@ -10,14 +10,13 @@ const page = '<html><head><script src="https://scripts.mediavine.com/tags/rally-
 const out = liveAds(page);
 
 await t('only on the Christmas Live page, once, with the site\'s Mediavine slot and nothing of AdSense left', () => {
-  assert.equal(LA_ON, true); assert.equal(LA_EVERY, 1, 'between every swipe');
-  assert.equal(LA_EVERY_PHONE, 2, 'phones: before every second video');
-  assert.ok(LA_JS.includes('EVERY=(w.matchMedia&&w.matchMedia("(max-width:640px),(pointer:coarse)").matches)?2:1'), 'the phone number is in the served script');
+  assert.equal(LA_ON, true); assert.deepEqual(LA_GAPS, [2, 3], 'two videos, ad, three videos, ad, and round again');
+  assert.ok(LA_JS.includes('GAPS=w.__rttLaGaps||[2,3],since=0,gi=0'), 'the cadence is in the served script');
   assert.ok(out.endsWith('</script></body></html>') && liveAds(out) === out);
   assert.equal(liveAds('<html><body>no player here</body></html>'), '<html><body>no player here</body></html>');
   assert.equal(LA_MV_SLOT, '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>');
   assert.ok(LA_JS.includes(LA_MV_SLOT) && LA_MIN_STAGE >= 560);
-  assert.ok(LA_JS.includes('stage.clientHeight<' + LA_MIN_STAGE + ')return;') && !LA_JS.includes('LA_MIN_STAGE'), 'the height limit is a number in the served script');
+  assert.ok(LA_JS.includes('stage.clientHeight<' + LA_MIN_STAGE + ')return 0;') && !LA_JS.includes('LA_MIN_STAGE'), 'the height limit is a number in the served script');
   assert.ok(!/adsbygoogle|ca-pub|googlesyndication|data-ad-slot/.test(LA_JS + LA_CSS), 'no AdSense in what is served');
   assert.ok(!/createElement\("script"\)/.test(LA_JS), 'never loads an ad script itself');
   assert.match(LA_CSS, /\.rgm \.rla \.rla__box\{[^}]*max-height:none;overflow:visible/, 'the ad is never cropped');
@@ -28,7 +27,7 @@ await t('only on the Christmas Live page, once, with the site\'s Mediavine slot 
 // a stand-in for the player: a window (.rgm) with a stage and three videos; the one without calc() is on screen
 function world(opts = {}) {
   const dom = new JSDOM(opts.pass ? out.replace('<html>', '<html class="rtt-adfree">') : opts.noScript ? out.replace(/<script src="https:\/\/scripts\.mediavine[^>]*><\/script>/, '') : out, { runScripts: 'dangerously', url: 'https://www.rallytakesthetrain.com/christmas-live-around-the-world',
-    beforeParse(w) { w.gtag = (a, name, p) => (w.__ev = w.__ev || []).push([name, p]); if (opts.gate) w.rttAdGate = opts.gate; } });
+    beforeParse(w) { w.gtag = (a, name, p) => (w.__ev = w.__ev || []).push([name, p]); if (opts.gate) w.rttAdGate = opts.gate; if (!opts.real) w.__rttLaGaps = [1]; } });   // the older tests step one video at a time
   const w = dom.window, d = w.document;
   const open = () => { const m = d.createElement('div'); m.className = 'rgm'; m.innerHTML = '<div class="shell"><div class="stage"><div class="top"><button class="x">x</button></div><video class="mv"></video><video class="mv"></video><video class="mv"></video><div class="info"></div></div></div>';
     const vs = [...m.querySelectorAll('video')]; vs.forEach((v, i) => { v.style.transform = i === 0 ? 'translateY(0px)' : 'translateY(calc(' + (i === 1 ? 100 : -100) + '% + 0px))'; v._paused = false; v._t = 1; v._plays = 0;
@@ -76,7 +75,7 @@ await t('phones: the button is last and thumb sized, the card says to swipe up, 
   assert.ok(LA_CSS.includes('.rgm .rla__h1{display:none}.rgm .rla__h2{display:inline}'));
   const { w, d, open, next } = world(); const pl = open(); let reached = 0; ['touchstart', 'touchmove', 'touchend'].forEach((e) => pl.m.addEventListener(e, () => reached++));
   await sleep(30); next(pl, 1); await sleep(200); const card = d.querySelector('.rla');
-  assert.equal(card.lastElementChild.previousElementSibling.className, 'rla__go', 'Next video sits at the thumb');
+  assert.ok(card.lastElementChild.previousElementSibling.classList.contains('rla__go'), 'Next video sits at the thumb');
   // Matt: "add remove ads with christmas lifetime pass button to it ... below next video"
   const pass = card.lastElementChild; assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free?from=live');
   assert.equal(pass.getAttribute('target'), null, 'same tab: quicker to appear on a phone than a new tab');
@@ -123,4 +122,21 @@ await t('a player with different markup: nothing runs, nothing throws', async ()
   const { w, d } = world(); const m = d.createElement('div'); m.className = 'rgm'; m.innerHTML = '<div>new layout</div>'; d.body.appendChild(m); m.setAttribute('aria-label', 'a'); await sleep(30); m.setAttribute('aria-label', 'b'); await sleep(100);
   assert.equal(d.querySelector('.rla'), null);
 });
+await t('the cadence: 2 swipes, ad, 3 swipes, ad, 2 swipes, ad, 3 swipes, ad', async () => {
+  const { d, open, next } = world({ real: true }); const pl = open(); await sleep(30);
+  const seen = [];
+  for (let k = 1; k <= 10; k++) {
+    next(pl, k); await sleep(120);
+    const card = d.querySelector('.rgm .stage > .rla');
+    if (card && !card.hidden) { seen.push(k); card.querySelector('.rla__go').click(); await sleep(30); }
+  }
+  assert.deepEqual(seen, [2, 5, 7, 10]);
+});
+await (async () => {
+  // phones, second pass: the swipe hint is kept, the label clears the top bar, no ring for a focus the script made
+  assert.match(LA_CSS, /\(pointer:coarse\) and \(min-height:650px\) and \(max-height:780px\)\{[^@]*\.rla__box\{margin:-24px 0\}[^@]*\.rla__h\{display:block/);
+  assert.ok(LA_CSS.includes('@media (pointer:coarse){.rgm .rla-auto:focus-visible,.rgm .rla .rla-auto:focus-visible{outline:none}}'));
+  assert.ok(LA_JS.includes('function foc(el)') && LA_JS.includes('foc(card.querySelector(".rla__go"))') && LA_JS.includes('foc(m.querySelector(".x"))'));
+  console.log('ok   phones: hint kept, label clear, no ring after a touch');
+})();
 console.log('\n' + n + ' passed');

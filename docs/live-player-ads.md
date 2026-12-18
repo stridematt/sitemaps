@@ -16,7 +16,7 @@ guides? dont break it", with an AdSense in-feed unit: client `ca-pub-99694923671
 - **It cannot be what stops the videos:** no ad from Google within 5 seconds, an ad blocker, or Google's script missing,
   and the card goes away by itself. If the player's markup ever changes, nothing runs.
 - **Who:** never pass holders or the kids view.
-- **How often:** `LA_EVERY = 1` (every move). Set it to 3 for an ad before every third video. `LA_ON = false` turns
+- **How often:** `LA_GAPS = [2, 3]` (Dec 18 2026): two videos, ad, three videos, ad, repeating, on phones and computers. `LA_ON = false` turns
   it off.
 - **GA4:** `live_ad_view` (`ad_number`), `live_ad_continue` (`method`: button, swipe, key, no_fill; `seconds`).
 - **One thing that bit:** `adsbygoogle.push({})` fills the first empty unit in the page, and this page has units
@@ -35,7 +35,7 @@ guides? dont break it", with an AdSense in-feed unit: client `ca-pub-99694923671
   AdSense account gets a policy notice about this page, set `LA_ON = false` first.
 - **Mediavine.** When Mediavine goes live and AdSense comes off the site, turn this off with the rest.
 - **Viewers.** An ad before every video is a lot. Watch `live_video_view` per session and `live_player_close` in GA4
-  for a few days; if people watch fewer videos, raise `LA_EVERY`.
+  for a few days; if people watch fewer videos, raise the numbers in `LA_GAPS`.
 
 ## Phones (Dec 16 2026, 10:30 PM Pacific; Matt: "mobile optimize it")
 
