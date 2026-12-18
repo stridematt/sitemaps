@@ -219,11 +219,44 @@ export function mvOff(html, p) {
   return out.slice(0, i) + MV_OFF_DIV + out.slice(i);
 }
 
+/* Dec 18 2026 (Matt: "can we remove all house ads from these pages? we just went live with mediavine and i want to optimize
+   the city guides for mediavine"). City guides are the pages with event cards (section.rtt-pe-ride, as the page is served).
+   The site's own promos there come from Squarespace code injection: Amazon book, Prime, Audible and gift guide cards at
+   the top and between events (rtt-ad--book, --gg, --gift, --lf, and the old AdSense city slots, rtt-ad--city), the house
+   banner slot (rtt-ad--x), the Rally Shop keepsake card (rtt-gift), the sticky book bar (rtt-sticky) and the house promos
+   (.rtt-house). On city guides:
+   - each card that sat in an ad position (top or between events) becomes an empty Mediavine slot, so the ad spacing the
+     page had stays and Mediavine fills it (none goes right next to another Mediavine slot; that one is just taken out),
+   - the banner slot, the Rally Shop card, the sticky book bar and the house promos are taken out,
+   - a style hides all of them from the first paint, so nothing flashes or jumps.
+   Every other page keeps its house ads. Code injection is untouched: deleting MV_NOHOUSE here brings them back.
+   test/mediavine.test.mjs */
+export const MV_NOHOUSE = `<style id="rtt-mv-nohouse">aside.rtt-ad--book,aside.rtt-ad--gg,aside.rtt-ad--gift,aside.rtt-ad--lf,aside.rtt-ad--city:not(.rtt-ad--mv),aside.rtt-ad--x,aside.rtt-gift,aside.rtt-sticky,.rtt-house{display:none!important}</style>
+<script data-cfasync="false" id="rtt-mv-nohouse-js">(function(w,d){
+var SWAP="aside.rtt-ad--book,aside.rtt-ad--gg,aside.rtt-ad--gift,aside.rtt-ad--lf,aside.rtt-ad--city",DROP="aside.rtt-ad--x,aside.rtt-gift,aside.rtt-sticky,.rtt-house",q=0;
+function mv(e){return !!(e&&e.matches&&e.matches("aside.rtt-ad--mv"))}
+function mk(){var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-ad-slot";a.setAttribute("aria-label","Advertisement");return a}
+function sweep(){q=0;var l=d.querySelectorAll(DROP),i;for(i=0;i<l.length;i++)l[i].remove();
+l=d.querySelectorAll(SWAP);for(i=0;i<l.length;i++){var e=l[i];if(mv(e))continue;
+if(mv(e.previousElementSibling)||mv(e.nextElementSibling))e.remove();else e.replaceWith(mk())}}
+sweep();try{var mo=new MutationObserver(function(){if(!q){q=1;(w.requestAnimationFrame||setTimeout)(sweep)}});mo.observe(d.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();sweep()},60000)}catch(e){}
+})(window,document);</script>`;
+export function mvNoHouse(html) {
+  let out = String(html);
+  if (!out.includes('<section class="rtt-pe-ride') || out.includes('id="rtt-mv-nohouse"')) return out;
+  const h = out.indexOf("</head>"), b = out.indexOf("<body");
+  if (h < 0 || b < 0) return out;
+  const be = out.indexOf(">", b) + 1;
+  const [css, js] = MV_NOHOUSE.split("\n<script");
+  out = out.slice(0, be) + "<script" + js + out.slice(be);
+  return out.slice(0, h) + css + out.slice(h);
+}
+
 export function mvInject(html, p) {
   let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
   if (!out.includes('id="rtt-mv-af"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_AF + out.slice(h); }
-  out = mvPrivacy(mvOrganizer(out, p), p);
+  out = mvNoHouse(mvPrivacy(mvOrganizer(out, p), p));   // Dec 18 2026: city guides carry no house ads
   if (MV_OFF_PATHS.has(p)) return mvOff(out, p);   // Dec 18 2026: no Mediavine ads on the 27 advertised train pages
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);

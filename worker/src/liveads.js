@@ -1,4 +1,17 @@
-/* An ad between videos in the Christmas Live player (Dec 16 2026).
+/* An ad between videos in the Christmas Live player (Dec 16 2026; a Mediavine ad since Dec 18 2026).
+
+   Dec 18 2026, Mediavine launch day. AdSense came off the site that morning, and this card only showed when AdSense's
+   script was there, so no ad was showing between videos. Matt: "make sure it is a mediavine ad between videos".
+   The card is the same card with the same ways to continue; what is inside it changed:
+   - the ad is one of the site's Mediavine slots (aside.rtt-ad.rtt-ad--mv.mv-ad-slot), the kind Mediavine's launch team
+     reviewed. Mediavine's own script fills it (tried on the live page: a 300x250 arrived within a few seconds) and
+     refreshes it. Nothing here asks any ad network for anything, and this file never loads an ad script.
+   - there is one slot for the whole visit to the player. It stays in the card between videos, so from the second card
+     on the ad is already there and the card never waits. (The AdSense card made and threw away a unit each time.)
+   - the card shows only when Mediavine's script is on the page. If the slot is still empty after a few seconds the card
+     goes away by itself, and after two empty tries in a row no more cards are shown on that page view.
+   - the ad is never cropped: on a screen too short for the card (under 560px of player) no card is shown.
+   The rest of this note is the Dec 16 design, which still holds, with "Google" read as "the ad".
 
    Matt: "on christmas live can we add an ad between every swipe like how we are already showing the one that go to
    gift guides? dont break it", with an AdSense in-feed unit (client ca-pub-9969492367151468, slot 8923300643, layout
@@ -25,9 +38,8 @@ import { PROMO } from "./pass-promo.js";
 
 export const LA_ON = true;
 export const LA_EVERY = 1;          // an ad before every Nth video the visitor moves to
-export const LA_CLIENT = "ca-pub-9969492367151468";
-export const LA_SLOT = "8923300643";
-export const LA_LAYOUT_KEY = "-hh+z+68-1u-8p";
+export const LA_MV_SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';   // the site's Mediavine slot (src/mediavine.js)
+export const LA_MIN_STAGE = 560;    // px of player needed for the card with a 300x250 in Mediavine's 350px frame
 export const LA_NOFILL_MS = 5000;
 export const LA_PASS_IMG = "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_208,h_208/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";   // the same file the side banners use, so it is already downloaded
 export const LA_PASS_PRICE = PROMO.code ? PROMO.now : PROMO.was;
@@ -64,6 +76,11 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   // (Dec 16, 11:10 PM, Matt on a computer: "the arrows removed and i cant swipe past the first ad fix it": the arrows
   // stay now, and they, the wheel and a trackpad swipe all continue past the card.)
   ".rgm.rla-on .info,.rgm.rla-on .swp,.rgm.rla-on .tapsnd,.rgm.rla-on .bars{visibility:hidden}",
+  // Dec 18 2026, the Mediavine slot: it is as tall as Mediavine makes it (350px around a 300x250 today) and is never
+  // cropped, so the box no longer clips or caps it; on shorter screens the hint line and spare padding go first.
+  ".rgm .rla .rla__box{display:flex;align-items:center;justify-content:center;min-height:250px;max-height:none;overflow:visible;background:transparent;border-radius:0}",
+  ".rgm .rla .rla__box>aside.rtt-ad--mv{display:block;width:100%;margin:0;padding:0;text-align:center}",
+  "@media (max-height:780px){.rgm .rla{gap:8px;padding-top:62px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.rgm .rla .rla__h{display:none}.rgm .rla .rla__k{margin-top:0}.rgm .rla .rla__go{min-height:50px;margin:0}.rgm .rla .rla__pass{min-height:48px;padding:4px 12px 4px 4px}}",
   "html.rtt-adfree .rgm .rla,html.rtt-kids-mode .rgm .rla{display:none!important}",
 ].join("") + "</style>";
 
@@ -71,23 +88,23 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
 export const LA_JS = [
   "(function(w,d){",
   "if(w.__rttLa)return;w.__rttLa=1;",
-  'var H=d.documentElement,EVERY=' + LA_EVERY + ',NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0;',
+  'var H=d.documentElement,EVERY=' + LA_EVERY + ',NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
   'function noAds(){try{if(w.rttNoAds||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}',
   'function ga(n,p){try{if(typeof w.gtag==="function")w.gtag("event",n,p)}catch(e){}}',
-  // Google's script must already be on the page (the site loads it for visitors who get ads); this file never loads it
-  'function ready(){return armed&&!noAds()&&!!d.querySelector(\'script[src*="adsbygoogle.js"]\')}',
+  // Mediavine's script must already be on the page (the site loads it for visitors who get ads); this file never loads it
+  'function ready(){return armed&&!dead&&!noAds()&&!!(w.$mediavine||d.querySelector(\'script[src*="scripts.mediavine.com"]\'))}',
   "function cur(m){var vs=m.querySelectorAll(\"video.mv\");for(var i=0;i<vs.length;i++){var t=vs[i].style.transform||\"\";if(t.indexOf(\"calc(\")<0)return vs[i]}return null}",
   "function watch(m){",
   'if(m.__rla)return;m.__rla=1;var stage=m.querySelector(".stage");if(!stage||!m.querySelector("video.mv"))return;',
   "var first=1,card=null,v=null,wasMuted=false,t0=0,poll=0,nf=0,open=0;",
   "function shut(how){",
-  "if(!open)return;open=0;clearInterval(poll);clearTimeout(nf);m.classList.remove(\"rla-on\");if(card){card.hidden=true;var b=card.querySelector(\".rla__box\");if(b)b.innerHTML=\"\"}",
+  "if(!open)return;open=0;clearInterval(poll);clearTimeout(nf);m.classList.remove(\"rla-on\");if(card){card.hidden=true}",
   'ga("live_ad_continue",{method:how,seconds:Math.round((Date.now()-t0)/1000)});',
   "var x=v;v=null;if(x&&m.isConnected&&x===cur(m)){try{x.muted=wasMuted;if(x.currentTime>0)x.currentTime=0;var pr=x.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}",
   'try{var c=m.querySelector(".x");if(c)c.focus({preventScroll:true})}catch(e){}',
   "}",
   "function show(){",
-  "if(open||!ready())return;v=cur(m);if(!v)return;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
+  "if(open||!ready())return;if(stage.clientHeight&&stage.clientHeight<" + LA_MIN_STAGE + ")return;v=cur(m);if(!v)return;open=1;shown++;t0=Date.now();wasMuted=v.muted;try{v.muted=true}catch(e){}",
   "if(!card){card=d.createElement(\"div\");card.className=\"rla\";card.setAttribute(\"role\",\"group\");card.setAttribute(\"aria-label\",\"Advertisement\");",
   'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">Scroll, press an arrow or click Next video to keep watching</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Event Lifetime Pass \u00b7 ' + LA_PASS_PRICE + '</small></span><i aria-hidden="true">\u203a</i></a>\';',
   "stage.appendChild(card);",
@@ -105,20 +122,14 @@ export const LA_JS = [
   'card.addEventListener("touchcancel",function(e){e.stopPropagation();ty=null});',
   'card.addEventListener("click",function(e){e.stopPropagation()});',
   "}",
-  'var box=card.querySelector(".rla__box");box.innerHTML=\'<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="' + LA_LAYOUT_KEY + '" data-ad-client="' + LA_CLIENT + '" data-ad-slot="' + LA_SLOT + '"></ins>\';',
+  // one Mediavine slot for the whole visit: made the first time, then left in the card for Mediavine to fill and refresh
+  'var box=card.querySelector(".rla__box");if(!box.querySelector(".mv-ad-slot"))box.innerHTML=\'' + LA_MV_SLOT + '\';',
   "card.hidden=false;m.classList.add(\"rla-on\");",
-  // Google fills the first empty unit it finds in the page, and this page has units further up still waiting for the
-  // reader to scroll to them. Step those aside for the one call (the same thing the site's own rttAdPush does), so the
-  // request is for this unit and theirs stay untouched.
-  'var mine0=box.querySelector("ins"),others=[].filter.call(d.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])"),function(x){return x!==mine0&&!x.hasAttribute("data-anchor-status")});',
-  'others.forEach(function(x){x.classList.remove("adsbygoogle");x.classList.add("rtt-hold")});',
-  "try{(w.adsbygoogle=w.adsbygoogle||[]).push({})}catch(e){}",
-  'others.forEach(function(x){x.classList.remove("rtt-hold");x.classList.add("adsbygoogle")});',
   'ga("live_ad_view",{ad_number:shown});',
   // pause the video underneath once it is really playing (not before: the player treats a video that never starts as broken)
   "var mine=v;clearInterval(poll);poll=setInterval(function(){if(!open||!m.isConnected||mine!==cur(m)){clearInterval(poll);return}try{if(!mine.paused&&mine.currentTime>0.08){mine.pause();clearInterval(poll)}}catch(e){clearInterval(poll)}},80);",
-  // nothing from Google in time: get out of the way
-  'clearTimeout(nf);nf=setTimeout(function(){if(!open)return;var i=box.querySelector("ins");var st=i&&i.getAttribute("data-ad-status");if(st==="unfilled"||!i||!i.querySelector("iframe"))shut("no_fill")},NOFILL);',
+  // nothing from Mediavine in time: get out of the way; twice in a row, stop showing cards on this page view
+  'clearTimeout(nf);if(box.querySelector("iframe")){misses=0}else{nf=setTimeout(function(){if(!open)return;if(box.querySelector("iframe")){misses=0;return}misses++;if(misses>=2)dead=1;shut("no_fill")},NOFILL)}',
   'try{card.querySelector(".rla__go").focus({preventScroll:true})}catch(e){}',
   "}",
   // the player names its window after the video it is showing: a new name is a new video
