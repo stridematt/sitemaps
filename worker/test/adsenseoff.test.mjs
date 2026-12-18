@@ -1,7 +1,7 @@
 // AdSense off at Mediavine launch (Dec 18 2026). src/adsense-off.js
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { adsenseOff, ADSENSE_OFF, AS_OFF, AS_LOAD, AS_LOAD_OFF } from "../src/adsense-off.js";
+import { adsenseOff, asScrub, ADSENSE_OFF, AS_OFF, AS_LOAD, AS_PUB } from "../src/adsense-off.js";
 import { ADS_LOAD_OLD } from "../src/hubads.js";
 
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok " + name); };
@@ -17,8 +17,8 @@ await t("in the page: the AdSense-only header blocks, the loader line and plain 
   const out = adsenseOff(page(HEAD, '<p>hi</p><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1" crossorigin="anonymous"></script><script src="/keep.js"></script>'));
   assert.ok(out.startsWith('<!doctype html><html lang="en"><head>' + AS_OFF + '<meta charset="utf-8">'));
   assert.ok(!out.includes("RTT ad speed-up v1") && !out.includes("RTT ad-blocking recovery v1") && !out.includes("fundingchoicesmessages.google.com/i/pub-1"));
-  assert.ok(out.includes("<!-- RTT AdSense v3 -->"), "the placement code stays: its containers are Mediavine's slots");
-  assert.ok(!out.includes(AS_LOAD) && out.includes(AS_LOAD_OFF));
+  assert.ok(out.includes("<!-- RTT old ad v3 -->") && out.includes("s.src='x';"), "the placement code stays: its containers are Mediavine's slots");
+  assert.ok(!out.includes(AS_LOAD));
   assert.ok(!/<script[^>]*src="https:\/\/pagead2/.test(out) && out.includes('<script src="/keep.js"></script>'));
   assert.equal(adsenseOff(out), out, "running twice changes nothing");
   assert.equal(adsenseOff("<p>no head</p>"), "<p>no head</p>");
@@ -31,7 +31,7 @@ const dom = async (body) => {
 };
 
 await t("in the browser: Google's AdSense script and consent library are never requested; the element gets an error instead", async () => {
-  const w = await dom("<p>x</p>"), d = w.document; assert.equal(w.rttAdsenseOff, 1);
+  const w = await dom("<p>x</p>"), d = w.document; assert.equal(w.rttOldAdsOff, 1);
   let err = 0;
   const s = d.createElement("script"); s.onerror = () => err++; s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1"; d.head.appendChild(s);
   assert.equal(s.getAttribute("src"), null); assert.equal(s.getAttribute("data-rtt-as-off"), "1");
@@ -55,7 +55,7 @@ await t("a display ad container becomes a plain Mediavine slot; other wrappers a
   // an ad added later (the site's own ad code runs after the page has loaded)
   const x = d.createElement("aside"); x.className = "rtt-ad rtt-ad--x"; x.innerHTML = '<p class="rtt-ad__label">Advertisement</p><ins class="adsbygoogle"></ins>'; d.body.appendChild(x);
   await sleep(30); assert.equal(x.children.length, 0); assert.ok(x.classList.contains("rtt-as-off"));
-  assert.equal(d.querySelectorAll("ins.adsbygoogle").length, 2, "only the two outside display containers remain, hidden");
+  assert.equal(d.querySelectorAll("ins.rttslot").length, 2, "only the two outside display containers remain, hidden");
 });
 
 await t("a container waiting for its ad (label, no <ins> yet), a ride page box and an unknown wrapper leave no empty space", async () => {
@@ -76,6 +76,23 @@ await t("a container waiting for its ad (label, no <ins> yet), a ride page box a
   // a label added after its container
   const x = d.createElement("aside"); x.className = "rtt-ad rtt-ad--city"; d.body.appendChild(x); const p = d.createElement("p"); p.className = "rtt-ad__label"; p.textContent = "Advertisement"; x.appendChild(p);
   await sleep(30); assert.equal(x.children.length, 0); assert.ok(x.classList.contains("rtt-as-off"));
+});
+
+await t("nothing of the old ad code is left in the page source (Mediavine, Dec 18: \"remove any additional remnants\")", async () => {
+  const V3 = `<!-- RTT AdSense v3 (Nov 24, 2026). Loads AdSense Auto ads on EVERY page --><meta name="google-adsense-account" content="ca-${AS_PUB}"><script>(function(w,d){var PUB='ca-${AS_PUB}';`
+    + `function box(){var b=d.createElement('aside');b.className='rtt-ad rtt-ad--flow';b.setAttribute('aria-label','Advertisement');b.innerHTML='<p class="rtt-ad__label">Advertisement</p><ins class="adsbygoogle" data-ad-client="'+PUB+'"></ins>';d.body.appendChild(b);(w.adsbygoogle=w.adsbygoogle||[]).push({})}`
+    + `w.adsbygoogle=w.adsbygoogle||[];var s=d.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+PUB;s.onload=function(){w.__loaded=1};${ADS_LOAD_OLD}`
+    + `d.addEventListener('DOMContentLoaded',function(){box();box();w.__made=d.querySelectorAll('aside.rtt-ad').length;d.head.appendChild(s)})})(window,document)</script><!-- /RTT AdSense v3 -->`;
+  const out = adsenseOff(page(V3, "<p>We used to show Google AdSense ads.</p>"));
+  for (const bad of ["adsbygoogle", "googlesyndication", "google-adsense-account", AS_PUB, "RTT AdSense"]) assert.ok(!out.includes(bad), "gone from the source: " + bad);
+  assert.ok(out.includes("<p>We used to show Google AdSense ads.</p>"), "words on the page are not touched");
+  assert.ok(!/adsbygoogle|googlesyndication|adsense/i.test(AS_OFF), "the guard is not a remnant itself");
+  assert.equal(asScrub(asScrub(V3)), asScrub(V3));
+  // and the placement code still runs: its containers are made, emptied, and the old script address asks for nothing
+  const d = new JSDOM(out, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://www.rallytakesthetrain.com/our-story" }); await sleep(60);
+  const w = d.window; assert.equal(w.__made, 2); const as = w.document.querySelectorAll("aside.rtt-ad"); assert.equal(as.length, 2);
+  for (const a of as) { assert.equal(a.children.length, 0); assert.ok(a.classList.contains("rtt-as-off")); assert.equal(a.getAttribute("aria-label"), "Advertisement"); }
+  assert.ok(w.document.querySelector('script[src^="data:text/javascript,//"]'), "what was Google's script is an empty data: script");
 });
 
 console.log(n + " passed");

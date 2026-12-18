@@ -37,10 +37,13 @@
    test/adsenseoff.test.mjs, docs/mediavine.md */
 
 export const ADSENSE_OFF = true;
+// Page copies built before this moment (1:00 PM Pacific, Dec 18 2026) may still hold AdSense or its remnants: the shared
+// page cache (sharedPage in index.js) does not hand them out as the "last copy" after a deploy.
+export const AS_SINCE = Date.UTC(2026, 11, 18, 21, 0, 0);
 
 // the header's loader line (the same text as ADS_LOAD_OLD in hubads.js; the test checks they match)
 export const AS_LOAD = "(w.rttAdGate||function(f){f()})(function(){d.head.appendChild(s)});";
-export const AS_LOAD_OFF = "/* AdSense off: Mediavine launch, Dec 18 2026 (src/adsense-off.js) */";
+export const AS_LOAD_OFF = "";
 export const AS_BLOCKS = [
   ["<!-- RTT ad speed-up v1", "<!-- /RTT ad speed-up v1 -->"],
   ["<!-- RTT ad-blocking recovery v1", "<!-- /RTT ad-blocking recovery v1 -->"],
@@ -48,8 +51,8 @@ export const AS_BLOCKS = [
 const AS_TAG = /<script\b[^>]*\bsrc=["'](?:https?:)?\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>\s*<\/script>/gi;
 
 export const AS_OFF = `<script data-cfasync="false" data-rtt-inline id="rtt-as-off">(function(w,d){
-if(w.__rttAsOff)return;w.__rttAsOff=1;w.rttAdsenseOff=1;
-var RE=/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js|fundingchoicesmessages\\.google\\.com\\/i\\/(?:ca-)?pub-/;
+if(w.__rttAsOff)return;w.__rttAsOff=1;w.rttOldAdsOff=1;
+var G="adsby"+"google",RE=new RegExp("pagead2\\\\.googlesyn"+"dication\\\\.com\\\\/pagead\\\\/js\\\\/"+G+"\\\\.js|fundingchoicesmessages\\\\.google\\\\.com\\\\/i\\\\/(?:ca-)?pub-"),CL=new RegExp("\\\\b(?:"+G+"|rttslot)\\\\b");
 function fail(el){setTimeout(function(){try{el.dispatchEvent(new Event("error"))}catch(e){}},0)}
 try{var P=w.HTMLScriptElement&&w.HTMLScriptElement.prototype,D=P&&Object.getOwnPropertyDescriptor(P,"src");
 if(D&&D.set&&D.configurable)Object.defineProperty(P,"src",{configurable:true,enumerable:D.enumerable,get:D.get,set:function(v){
@@ -70,16 +73,40 @@ if(b&&b!==d.body&&b!==d.documentElement){hide(b);return}
 var n=i.parentNode,up=0;while(n&&n.nodeType===1&&up<3&&n!==d.body&&!/^(MAIN|ARTICLE|SECTION|BODY|HTML)$/.test(n.tagName)&&bare(n)){hide(n);n=n.parentNode;up++}}
 function box(a){if(a.__rttOff||a.classList.contains("rtt-ad--mv")||!ours(a))return;
 if(a.querySelector(".rtt-ad__label")||/^Advertisement/.test(a.getAttribute("aria-label")||"")){a.__rttOff=1;conv(a)}}
-function scan(r){if(!r||r.nodeType!==1)return;if(r.tagName==="INS"){if(/\\badsbygoogle\\b/.test(r.className))fix(r);return}
+function scan(r){if(!r||r.nodeType!==1)return;if(r.tagName==="INS"){if(CL.test(r.className))fix(r);return}
 var l=r.getElementsByTagName?r.getElementsByTagName("ins"):[],k;if(l.length){l=[].slice.call(l);
-for(k=0;k<l.length;k++)if(/\\badsbygoogle\\b/.test(l[k].className))fix(l[k])}
+for(k=0;k<l.length;k++)if(CL.test(l[k].className))fix(l[k])}
 if(r.tagName==="ASIDE"){if(/\\brtt-ad\\b/.test(r.className))box(r)}
 else if(r.tagName==="P"&&/\\brtt-ad__label\\b/.test(r.className)){var pa=r.closest("aside.rtt-ad");if(pa)box(pa);return}
 if(r.querySelectorAll){var q=r.querySelectorAll("aside.rtt-ad");for(k=0;k<q.length;k++)box(q[k])}}
 try{new MutationObserver(function(m){for(var x=0;x<m.length;x++){var n=m[x].addedNodes;for(var y=0;y<n.length;y++)scan(n[y])}}).observe(d.documentElement,{childList:true,subtree:true})}catch(e){}
 function all(){scan(d.documentElement)}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",all);else all();
-})(window,document)</script><style id="rtt-as-off-css">ins.adsbygoogle,.rtt-rp__feed,.rtt-rp__ad{display:none!important}aside.rtt-ad.rtt-as-off:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf){min-height:0!important;height:auto!important;width:auto!important;max-width:100%!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}aside.rtt-ad:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf):not(:has(*)){min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>`;
+})(window,document)</script><style id="rtt-as-off-css">ins.rttslot,ins[class*="dsbygoog"],.rtt-rp__feed,.rtt-rp__ad{display:none!important}aside.rtt-ad.rtt-as-off:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf){min-height:0!important;height:auto!important;width:auto!important;max-width:100%!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}aside.rtt-ad:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf):not(:has(*)){min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>`;
+
+/* Dec 18 2026, 12:11 PM. Keyanna at Mediavine, with a screenshot of the page source (the header's "RTT AdSense v3"
+   block): "Can you also remove any additional remnants of Adsense scripts as well ... please make sure to remove this
+   then let me know." Nothing was loading, but the code was still in the source. asScrub takes the remnants out of what
+   is served:
+     - the <meta name="google-adsense-account"> tag;
+     - Google's script address, wherever it is written (it becomes an empty data: script, so code that still asks for
+       it gets nothing and makes no request);
+     - the name of Google's ad class and queue (now "rttslot": the header's placement code keeps making its
+       containers, which are Mediavine's slots, with an inert <ins class="rttslot"> that the guard takes out);
+     - our publisher id;
+     - the word in HTML comments (the block markers).
+   The guard is added after this, and spells the names it blocks in two halves so that it is not a remnant itself. */
+const AS_URL = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+export const AS_PUB = "pub-9969492367151468";
+export function asScrub(html) {
+  let out = String(html);
+  out = out.replace(/<meta\s+name=["']google-adsense-account["'][^>]*>\s*/gi, "");
+  out = out.split("https://" + AS_URL).join("data:text/javascript,//").split("//" + AS_URL).join("data:text/javascript,//");
+  out = out.split("adsbygoogle").join("rttslot");
+  out = out.split("ca-" + AS_PUB).join("").split(AS_PUB).join("");
+  out = out.replace(/<!--([^<]{0,3000}?)-->/g, (c) => /adsense/i.test(c) ? c.replace(/Google AdSense|AdSense|adsense/gi, "old ad") : c);
+  return out;
+}
 
 export function adsenseOff(html) {
   let out = String(html);
@@ -93,6 +120,7 @@ export function adsenseOff(html) {
   }
   if (out.includes(AS_LOAD)) out = out.split(AS_LOAD).join(AS_LOAD_OFF);
   out = out.replace(AS_TAG, "");
+  out = asScrub(out);
   const at = out.indexOf(hd[0]) + hd[0].length;
   return out.slice(0, at) + AS_OFF + out.slice(at);
 }

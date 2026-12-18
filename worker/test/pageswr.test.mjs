@@ -113,11 +113,19 @@ await t('a new day or a new deploy never serves the old page', async () => {
   assert.notEqual(a.edge, pageKeys(P, '2026-12-03', 'b2').edge); assert.notEqual(a.kv, pageKeys(P, '2026-12-03', 'b2').kv);
 });
 
+await t('a copy built before AdSense came out is never served as the last page (Dec 18 2026)', async () => {
+  const cache = memCache(), ctx = ctxOf(), b = builder(), now = Date.now();
+  const r1 = await sharedPage(fr, b.f, ctx, {}, { cache, now, day: DAY, build: 'old', since: 0 }); await r1.text(); await ctx.done();
+  const c2 = ctxOf(), r2 = await sharedPage(fr, b.f, c2, {}, { cache, now: now + 60e3, day: DAY, build: 'new', since: now + 1 });
+  assert.equal(r2.headers.get('x-rtt-page'), 'miss'); assert.ok((await r2.text()).endsWith('page2')); await c2.done();
+});
+
 await t('after a deploy the last page built today is served once while the new one is built (Dec 13 2026)', async () => {
   const cache = memCache(), ctx = ctxOf(), b = builder(), now = Date.now();
   const r1 = await sharedPage(fr, b.f, ctx, {}, { cache, now, day: DAY, build: 'old' }); await r1.text(); await ctx.done();
   const ctx2 = ctxOf();
-  const r2 = await sharedPage(fr, b.f, ctx2, {}, { cache, now: now + 60e3, day: DAY, build: 'new' });
+  // Dec 18 2026: a copy from before AdSense came out is never the "last page" (since; src/adsense-off.js)
+  const r2 = await sharedPage(fr, b.f, ctx2, {}, { cache, now: now + 60e3, day: DAY, build: 'new', since: 0 });
   assert.equal(r2.headers.get('x-rtt-page'), 'stale-deploy');
   assert.ok((await r2.text()).endsWith('page1'), 'no visitor waits for the build');
   await ctx2.done(); assert.equal(b.calls, 2, 'rebuilt for the new deploy after the response');

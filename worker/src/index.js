@@ -49,7 +49,7 @@ import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with 
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
 import { passpopInject } from "./passpop.js";   // Dec 16 2026: the pass pop-up (docs/pass-popup.md)
-import { adsenseOff } from "./adsense-off.js";   // Dec 18 2026: AdSense off at Mediavine launch
+import { adsenseOff, AS_SINCE } from "./adsense-off.js";   // Dec 18 2026: AdSense off at Mediavine launch
 import { passOpen } from "./pass-one.js";   // Dec 17 2026: the pass sales page can be listed in search (passOpen)
 import { passCheck, PASS_PATH } from "./passcheck.js";   // Dec 16 2026: the pass check's light answer (docs/pass-check.md)
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
@@ -1939,7 +1939,9 @@ async function sharedPage(fr, build, ctx, env, opt = {}) {
   if (!best) {
     let prev = null; try { prev = await cache.match(K.last); } catch (e) { prev = null; }
     const b = builtOf(prev);
-    if (prev && now - b <= PAGE_MAX_STALE_MS) { refresh(); return serve(prev.body, prev.headers, "stale-deploy", b); }
+    // Dec 18 2026 (Mediavine launch): a data center that has not served a page since before AdSense came out still holds
+    // a copy with AdSense in it, and would hand it out once after every deploy. Copies older than AS_SINCE are not used.
+    if (prev && now - b <= PAGE_MAX_STALE_MS && b >= (opt.since == null ? AS_SINCE : opt.since)) { refresh(); return serve(prev.body, prev.headers, "stale-deploy", b); }
     if (prev && prev.body && prev.body.cancel) prev.body.cancel().catch(() => { });
   }
   if (best) {
