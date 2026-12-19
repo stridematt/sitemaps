@@ -41652,7 +41652,7 @@
    "price_low": 39,
    "price_high": 72,
    "free": false,
-   "tickets": "Last seats: on the evening of December 17 the booking calendar had First Class on Monday, December 21 (11 spots at 4:30 pm and open seats at 7:00 pm) plus 1 coach spot at 4:30 pm; Sunday, December 20 had 1 Lounge spot each at 1:30 and 4:30 pm, with every other seat sold out; December 18 and 19 were call to book only (checked December 17, 2026)",
+   "tickets": "Last night: on the night of December 18 the booking calendar had nothing left on December 19 and 20 and only Monday, December 21: First Class at 4:30 pm (3 spots, $68 adults, $58 kids 2 to 12) and 7:00 pm (42 spots), plus 1 coach spot at 7:00 pm; the 4:30 pm coach was call to book (checked December 18, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 9",
@@ -41743,15 +41743,13 @@
    "sold_dates": [
     "2026-12-04",
     "2026-12-05",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "sold_times": {
     "2026-12-17": [
      "16:30"
-    ],
-    "2026-12-19": [
-     "13:30",
-     "19:00"
     ]
    },
    "tiers": [
@@ -41796,7 +41794,7 @@
    "departures": 57,
    "status_note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-   "status_checked": "2026-12-17",
+   "status_checked": "2026-12-18",
    "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501",
    "cp_rec": {
     "text": "Book a First Class table for four so your family sits together, and wear your pajamas for hot chocolate and cookies on the way to the North Pole. Santa gives every passenger a silver bell, just like in the book."
