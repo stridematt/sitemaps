@@ -2,6 +2,7 @@ import { adSpot } from "./adspot.js";
 import { joinFlight, flightLive } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
 import { liveAds } from "./liveads.js";   // Dec 16 2026: an AdSense unit between videos in the Christmas Live player
 import { livePlayerBar } from "./playerbar.js";   // Dec 18 2026: Mediavine's bottom banner stays in view under the player
+import { liveSearch } from "./livesearch.js";   // Dec 18 2026: Search events in the player (the Christmas plan no longer loads here)
 import { liveRails } from "./liverails.js";   // side banners beside the page on wide screens (Dec 16 2026: the Christmas Lifetime Pass; were Viator)
 /* Dec 4 2026 (Matt, watching Christmas Live in his kitchen: "what if when someone clicked from an Encinitas event or
    city guide it could say Watch Christmas happen live in Encinitas, and took them to their city ... I want to transport
@@ -572,7 +573,7 @@ export const LIVE_HOW_HTML = `<section id="rlg-how" class="rlg-x rlg-x--top" ari
   + `<li><strong>Click a city and travel there.</strong> Tap any glowing light, search for a city by name or press Hop on Rally's train and let Rally the corgi carry you from city to city. At each stop he shares a Christmas fact about that city, and every city you visit adds a stamp to your Christmas passport.</li>`
   + `<li><strong>Watch Christmas as it happens.</strong> When an event posts a Christmas video on its public Instagram account, it shows up on the globe and on that city's page within minutes. The newest cities pulse as their videos arrive, and the shaded half of the globe follows the real night side of the Earth right now.</li>`
   + `<li><strong>Preview an event before you go.</strong> This was the part I wanted most as a parent. Events that have not happened yet share video from past years, so you can see the lights, the crowd and the setting before you load everyone into the car.</li>`
-  + `<li><strong>Add it to your Christmas plan.</strong> Every video links to that city's guide, with dates, times, prices and the host's own page, so an event you like can go straight onto your family's Christmas plan.</li>`
+  + `<li><strong>Find one near you.</strong> Every video links to that city's guide, with dates, times, prices and the host's own page, and Search events under each video looks up Christmas trains, events and cities close to home.</li>`
   + `<li><strong>Come back tomorrow.</strong> New videos arrive every few minutes from late November through the first week of January, and each one stays for three days before making room for new ones.</li>`
   + `</ol></div></section>`;
 /* The Christmas Eve finale (Matt: "we are doing a grand finale on Christmas Eve on Rally's Christmas Express ... it is more
@@ -626,7 +627,7 @@ export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x rlg-
   + NUM("Watch when it is evening somewhere", "Tree lightings, markets and parades happen after dark, so new videos come from wherever evening has just fallen. From the United States, Europe's Christmas markets are in full swing during your morning, and American cities fill in from late afternoon on the East Coast through the evening on the West Coast. Holden loves to watch Christmas Live (and I love it too sometimes) while we are busy having adult conversations. If you need entertainment for your kids during Christmas, this is it.")
   + NUM("A trip around the world before bed", "A handful of stops on Rally's train makes a good bedtime trip. Every city adds a stamp to the Christmas passport, kids move up from Passenger toward Christmas Legend, and the passport is still there the next night.")
   + NUM("Turn it into a geography lesson", "Spin to a country, find it together on a paper map, learn how to say Merry Christmas there, then watch what Christmas looks like in that city. Teachers can pair it with our <a href=\"/for-educators\">free train lesson plans</a>.")
-  + NUM("Let the kids pick the outings", "Watch a few previews together, let the kids choose what they want to see in person, and add those events to your Christmas plan. If what they love is far away, look for one close to home with the guides at the bottom of this page.")
+  + NUM("Let the kids pick the outings", "Watch a few previews together, let the kids choose what they want to see in person, then press Search events under the video to find it. If what they love is far away, look for one close to home with the guides at the bottom of this page.")
   + NUM("Come back every day", "The globe looks different every time you open it. Press Remind me every day or bookmark the page, and on December 24 watch Rally deliver presents around the world.")
   + `</ol>`
   + `<p class="rlg-more"><a class="rlg-btn rlg-btn--navy" href="#rlg-top">Back to the globe ${ICON.up}</a></p>`
@@ -668,7 +669,7 @@ const LIVE_ADD_FAQ = [
   ["How do I move around the globe?", "Drag to spin it and tap any glowing light to visit that city. The shaded side is where it is night right now. Zoom with the + and \u2212 buttons, pinch on a phone, or hold Ctrl (Command on a Mac) and scroll."],
   ["How do I find a city or country?", "Type a city in Find a city, or pick one from Choose a city. Next to the Just posted list, the country buttons show only the newest videos from that country, and Everywhere shows them all again."],
   ["What happens when I pick a city?", "A card opens with a Christmas fact about that city, a button to watch its videos and a link to that city's Christmas guide with dates, prices and events. If a city has no videos yet, it points you to Christmas events near you instead."],
-  ["How does the video player work?", "Videos play full screen, one after another, and carry on from city to city by themselves. Swipe up or use the arrows for the next video, and tap for sound. Under each video you can follow the event on Instagram, press Plan a visit to open that event's page, or press Report this video."],
+  ["How does the video player work?", "Videos play full screen, one after another, and carry on from city to city by themselves. Swipe up or use the arrows for the next video, and tap for sound. Under each video you can follow the event on Instagram, press Search events to look up Christmas trains, events and cities, press Plan a visit to open that event's page, or press Report this video."],
   ["How does Rally's Christmas passport work?", "Every city you visit adds a stamp, and kids move up from Passenger to Junior Conductor, Conductor, Chief Engineer, World Traveler and Christmas Legend as the stamps add up. The bar shows how many cities you have visited, and tapping a stamp takes you back to that city. Stamps save in your browser on that device."],
   ["Can I share a city with family and friends?", "Yes. Press Share to send a link to any city, or save a story image to post on Instagram, TikTok or Snapchat. You can also press Bookmark this page to come back easily."],
   ["What languages is Christmas Live in?", "Seven: English, French, German, Spanish, Italian, Dutch and Portuguese."],
@@ -852,7 +853,8 @@ export function liveBelow(html) {
     if (liveSchema(J)) hit = true;
     return hit ? o + JSON.stringify(J).replace(/<\//g, "<\\/") + c : all;
   });
-  return livePlayerBar(liveAds(liveRails(out)));   // Dec 16 2026: an ad between videos in the player (src/liveads.js)
+  return liveSearch(livePlayerBar(liveAds(liveRails(out))));   // Dec 18 2026: Search events in the player, in place of the Christmas plan (src/livesearch.js)
+  // (Dec 16 2026: liveAds is the ad between videos in the player, src/liveads.js)
 }
 /* Structured data audit (Dec 12 2026, Matt: "audit the structured data for this page so that it ranks"). What was missing
    or stale in the page's own graph, added here so the markup says what the page now shows:

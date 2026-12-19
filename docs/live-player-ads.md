@@ -91,3 +91,12 @@ built as soon as the player opens, out of sight (`.rla--warm`: opacity .01, no t
 Mediavine fills it, and it is put away the moment the ad is in. Measured in a phone-sized browser on the live page:
 every card, the first included, had its ad at 0 ms. Mediavine does not fill a slot at opacity 0, which is why it is .01.
 An ad loaded before it is seen can be counted before it is seen; Matt chose this. `LA_WARM = false` turns it off.
+
+## Search events in the player; the Christmas plan no longer loads on Christmas Live (Dec 18 2026)
+
+Matt: "we need to speed this up. So it loads daster on mobile. can we remove my christmas plan integration from
+crhsitmas live and put a search events button that open sitewide search?" The plan loader (`src/plan.js`) used to force
+the plan on for every visitor to this page: a 239 KB script, the plan bar, "My plan" and "Add to plan" in the player and
+one small request per video. It now stops first thing on this page. `src/livesearch.js` adds one button, Search events,
+to each video's action row; it closes the player and opens the site-wide search (`[data-rtt-ss-open]`). The dates line
+the plan added under each video is gone with it. Tests: `test/livesearch.test.mjs`, `test/plannav.test.mjs`.

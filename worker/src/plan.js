@@ -54,8 +54,13 @@ const FEAT_LBL = { en: "Featured", da: "Fremh√¶vet", de: "Hervorgehoben", el: "Œ
 
 // ES5 on purpose: it runs on every page in every browser. Must not contain any SITE_DIET signature (siteDiet reruns
 // over pages that already carry it).
+/* Dec 18 2026 (Matt: "we need to speed this up ... remove my christmas plan integration from crhsitmas live"): the plan
+   does not load on Christmas Live at all, not even for a visitor who has a plan (it used to be forced on there for
+   everyone). No plan bar, no "My plan" pill or "Add to plan" in the player; the player has Search events instead
+   (src/livesearch.js). The plan is unchanged on every other page, and a plan made earlier is still there. */
 export const PLAN_LOADER = `<script data-cfasync="false" id="rtt-plan2">(function(){
 if(window.__rttPlan2)return;window.__rttPlan2=1;
+if(/^\\/christmas-live-around-the-world\\/?$/.test(location.pathname))return;
 var CFG=window.RTT_PLAN_CONFIG=window.RTT_PLAN_CONFIG||{},SQ=${JSON.stringify(SQ)},I=${JSON.stringify(I18N)},k;
 CFG.email=false;CFG.ldPaths=${JSON.stringify(PLAN_LD_PATHS)};CFG.i18n=CFG.i18n||{};for(k in I)CFG.i18n[k]=SQ+I[k];CFG.featured=CFG.featured||{};
 var CORE=${JSON.stringify(PLAN_PATH)},FK="rtt-plan-feat",DK="rtt-plan-feat-added",ON="rtt-plan-on",started=false;
@@ -64,7 +69,6 @@ function has(){
 var p=ls("rtt-plan-v1");if(p&&p.items){for(var x in p.items)return 1;}
 if(ls(ON))return 1;
 if(/(?:^|; )rtt-plan-c=/.test(document.cookie)||/[?&#](plan|going)=/.test(location.search+location.hash))return 1;
-if(/^\\/christmas-live-around-the-world\\/?$/.test(location.pathname))return 1;
 return 0;}
 var CITY=location.pathname.replace(/\\/+$/,"").split("/").pop();
 function addFeatured(){
