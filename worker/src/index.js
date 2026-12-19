@@ -3811,7 +3811,9 @@ function mdAgendaLd(A, url, stamp, ids, pageOnly) {
   const L0 = items([...A.P.D0.timed, ...A.P.D0.runs], A.P.d0);
   const LW = []; A.W.forEach((w) => items([...w.timed, ...w.runs], w.d).forEach((li) => { const k = li.item ? li.item["@id"] : li.url; if (!LW.some((y) => (y.item ? y.item["@id"] : y.url) === k)) LW.push({ ...li, position: LW.length + 1 }); }));
   const city = mdText(A.city), g = [];
-  if (pageOnly) return `<script type="application/ld+json" id="rtt-ag-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", "@id": url, url, dateModified: stamp, ...(A.wk ? { relatedLink: [SITE_ORIGIN + A.wk] } : {}), speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-ag__sum"] } }] }).replace(/</g, "\\u003c")}</script>`;
+  // Dec 19 2026: on a guide (pageOnly) this block no longer gives the page a dateModified of the hour it was built; the
+  // guide's real last edit is in its own structured data (mdRealModified)
+  if (pageOnly) return `<script type="application/ld+json" id="rtt-ag-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", "@id": url, url, ...(A.wk ? { relatedLink: [SITE_ORIGIN + A.wk] } : {}), speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-ag__sum"] } }] }).replace(/</g, "\\u003c")}</script>`;
   g.push({ "@type": "ItemList", "@id": url + "#today", name: F(`Christmas events in ${city} on ${mdLongNoYear(A.P.d0)}, ${year(A.P.d0)}`, `Sorties de Noël ${frA(city)} le ${mdLongNoYear(A.P.d0)} ${year(A.P.d0)}`, `Weihnachtsausflüge ${frA(city)} am ${mdLongNoYear(A.P.d0)} ${year(A.P.d0)}`, `Kerstuitjes ${frA(city)} op ${mdLongNoYear(A.P.d0)} ${year(A.P.d0)}`, `Eventi di Natale ${frA(city)} ${mdLongNoYear(A.P.d0)} ${year(A.P.d0)}`, `Planes de Navidad ${frA(city)} el ${mdLongNoYear(A.P.d0)} de ${year(A.P.d0)}`, `Eventos de Natal ${frA(city)} ${mdLongNoYear(A.P.d0)} de ${year(A.P.d0)}`), description: mdText(A.sum), dateModified: stamp, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: L0.length, itemListElement: L0 });
   if (LW.length) g.push({ "@type": "ItemList", "@id": url + "#weekend", name: F(`Christmas events in ${city}, ${A.P.label.toLowerCase()}: ${A.P.days.map(mdLongNoYear).join(" and ")}, ${year(A.P.days[0])}`, `Sorties de Noël ${frA(city)}, ${mdLabel(A.P.label).toLowerCase()} : ${A.P.days.map(mdLongNoYear).join(" et ")} ${year(A.P.days[0])}`, `Weihnachtsausflüge ${frA(city)}, ${mdLabel(A.P.label)}: ${A.P.days.map(mdLongNoYear).join(" und ")} ${year(A.P.days[0])}`, `Kerstuitjes ${frA(city)}, ${mdLabel(A.P.label).toLowerCase()}: ${A.P.days.map(mdLongNoYear).join(" en ")} ${year(A.P.days[0])}`, `Eventi di Natale ${frA(city)}, ${mdLabel(A.P.label).toLowerCase()}: ${A.P.days.map(mdLongNoYear).join(" e ")} ${year(A.P.days[0])}`, `Planes de Navidad ${frA(city)}, ${mdLabel(A.P.label).toLowerCase()}: ${A.P.days.map(mdLongNoYear).join(" y ")} de ${year(A.P.days[0])}`, `Eventos de Natal ${frA(city)}, ${mdLabel(A.P.label).toLowerCase()}: ${A.P.days.map(mdLongNoYear).join(" e ")} de ${year(A.P.days[0])}`), dateModified: stamp, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: LW.length, itemListElement: LW });
   g.push({ "@type": "WebPage", "@id": url, url, dateModified: stamp, hasPart: g.map((x) => ({ "@id": x["@id"] })), speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-ag__h", ".rtt-ag__sum"] } });
@@ -10923,6 +10925,20 @@ function mdPubDate(html, path) {
   });
   return out;
 }
+/* Dec 19 2026: the post's real last edit, from Squarespace's own <meta itemprop="dateModified"> (for example
+   2026-12-18T23:56:00-0800), moved to the city's offset (off, "-06:00") so the byline shows the city's date.
+   Returns { day: "YYYY-MM-DD", stamp: "YYYY-MM-DDTHH:MM±HH:MM" } or null. */
+function mdRealModified(html, off) {
+  const m = String(html || "").match(/<meta itemprop="dateModified" content="(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?::\d{2})?(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})"/);
+  if (!m) return null;
+  const z = m[2] === "Z" ? "+00:00" : m[2].replace(/^([+-]\d{2}):?(\d{2})$/, "$1:$2");
+  const ms = Date.parse(`${m[1]}:00${z}`); if (!Number.isFinite(ms)) return null;
+  const o = /^([+-])(\d{2}):(\d{2})$/.exec(off || "");
+  if (!o) return { day: m[1].slice(0, 10), stamp: m[1] + z };
+  const shift = (o[1] === "-" ? -1 : 1) * (+o[2] * 60 + +o[3]);
+  const t = new Date(ms + shift * 60000).toISOString().slice(0, 16);
+  return { day: t.slice(0, 10), stamp: t + off };
+}
 function mdFreshDates(html, day, stamp) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return html;
   const d = new Date(day + "T12:00:00Z"), long = `${MD_MOL_F[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
@@ -10931,6 +10947,10 @@ function mdFreshDates(html, day, stamp) {
   /* Dec 8 2026 (Matt: "set updated date to day in schema and on page"): a guide whose byline has only the reading time
      (Toronto, Paris and the other international guides) gets the same "Updated <today>" in front of it */
   if (!MD_FR && !MD_DE && !MD_NL && !MD_IT && !MD_ES && !MD_PT && !/<p class="rtt-post__meta"><span>Updated /.test(out)) out = out.replace(/<p class="rtt-post__meta">(?=<span>[^<]*\bmin read<\/span>)/, `<p class="rtt-post__meta"><span>Updated <time datetime="${stamp}">${long}</time></span><span aria-hidden="true"> · </span>`);
+  /* Dec 19 2026 (Matt: "remove the 91 minute read thing that is not necessary"): the reading time comes off the byline,
+     with the dot in front of it; the "Updated" date stays */
+  out = out.replace(/(<p class="rtt-post__meta">[\s\S]{0,400}?)<span aria-hidden="true">\s*(?:&middot;|·)\s*<\/span><span>\d+\s*min[^<]{0,24}<\/span>/, "$1");
+  out = out.replace(/<p class="rtt-post__meta"><span>\d+\s*min[^<]{0,24}<\/span><\/p>/, "");
   out = out.replace(/(<meta itemprop="dateModified" content=")[^"]*(")/, (m, a, b) => a + stamp + b);
   // the page's own Article / WebPage data (the one whose url is this page); events and other blocks keep their dates
   out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => {
@@ -11004,9 +11024,14 @@ function addMultiDates(html, today) {
   html = null;   // Dec 13 2026 (memory): the page before its cards were dated is not needed past this point
   const L = mdLocalNow(out), ids = new Map(), nmL = L ? L.mins : 12 * 60, dayL = L ? L.day : today;
   const stamp = `${dayL}T${String(Math.floor(nmL / 60)).padStart(2, "0")}:${String(nmL % 60).padStart(2, "0")}${L ? L.off : ""}`;
-  try { out = mdLd(out, ids, L ? stamp : null, dayL); } catch (e) { console.log("md ld", e && e.message); }
+  /* Dec 19 2026 (Matt: "make sure the page is not auto updating and that we are only updating when we are actually
+     updating"): the page's modified date (byline, meta tags, BlogPosting) is the post's real last edit in Squarespace
+     (its own <meta itemprop="dateModified">, which moves only when the post is saved), in the city's time, not the hour
+     the page was built. No real date found: the dates are left as Squarespace sent them. */
+  const realMod = mdRealModified(out, L ? L.off : "");
+  try { out = mdLd(out, ids, realMod ? realMod.stamp : null, dayL); } catch (e) { console.log("md ld", e && e.message); }
   try { out = mdPubDate(out, (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, "")); } catch (e) { console.log("pub date", e && e.message); }
-  try { out = mdFreshDates(out, dayL, L ? `${dayL}T${String(Math.floor(nmL / 60)).padStart(2, "0")}:00${L.off}` : `${dayL}T00:00:00Z`); } catch (e) { console.log("fresh dates", e && e.message); }
+  if (realMod) try { out = mdFreshDates(out, realMod.day, realMod.stamp); } catch (e) { console.log("fresh dates", e && e.message); }
   const canon = mdCanon(out), mdPath = canon ? canon.replace(/^https?:\/\/[^/]+/, "") + ".md" : "";
   if (mdPath) out = out.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdPath}" title="${F("Today’s list as plain text", "La liste du jour en texte brut", "Die Liste von heute als reiner Text", "De lijst van vandaag als platte tekst", "La lista di oggi in testo semplice", "La lista de hoy en texto plano", "A lista de hoje em texto simples")}">\n</head>`);
   if (today && !out.includes("data-md-agenda")) { try { let ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = mdAfterTopPicks(out);
@@ -14306,7 +14331,7 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, healBg, healFg, HEAL_BG, segReplace, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdRealModified, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, healBg, healFg, HEAL_BG, segReplace, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
 export { siteDietOnly, originDiet, ORIGIN_DIET_SIGS };
 export { RTT_REDIRECTS, RTT_REDIRECT_KEYS, redirectTargets, flagshipWarm, wkPoolCountsLoad, wkPoolOthers, wkPoolCardsKey, wkPoolKvKey, wkPoolPrevDay };   // Dec 13 2026: state guide build speed (stateperf.test.mjs)
 export { healed, afterPage, afterPageOpen, afterPageRun };   // Dec 14 2026: state guide recount after the page, as a background build (staterecount.test.mjs)
