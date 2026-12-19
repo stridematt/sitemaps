@@ -300,9 +300,20 @@ const LIVE_GIFTS_AT = '</aside>\n<script data-cfasync="false" id="rtt-live-gifts
    screen, never for ad-free pass holders or the kids view, and the room given back if Google sends nothing. */
 export const LIVE_AD_GIFTS = adSpot({ id: "rtt-live-ad1", cls: "rtt-ad--lg1", css: "max-width:900px;margin:18px auto 0;padding:0 12px", event: "live_gifts_ad" });
 export const LIVE_AD_GLOBE = adSpot({ id: "rtt-live-ad2", cls: "rtt-ad--lg2", css: "max-width:1120px;margin:36px auto 0;padding:0 20px", event: "live_globe_ad" });
-export function liveGifts(html) {
+/* Dec 18 2026 (Matt, with a screenshot of the card: "can you remove this gift ad from above crhismtas live for now?").
+   The gift card is off: LIVE_GIFTS_ON = false. What stays in its place is only what the page still needs there: the
+   rule that hides the old house banner above the globe, the Mediavine slot that sat under the card, and the empty
+   marker that rule counts from. Nothing else on the page changes. true brings the card back exactly as it was. */
+export const LIVE_GIFTS_ON = false;
+export const LIVE_GIFTS_OFF_HTML = '<style id="rtt-live-gifts-css">aside.rtt-ad.rtt-ad--top,#rtt-live-gifts-js+:not(.rally-globe),#rtt-live-gifts-js+:not(.rally-globe)+:not(.rally-globe){display:none!important}</style>\n'
+  + LIVE_AD_GIFTS + '<script data-cfasync="false" id="rtt-live-gifts-js"></script>';
+export function liveGifts(html, on = LIVE_GIFTS_ON) {
   const out = String(html);
-  if (out.includes('id="rtt-live-gifts"')) return out;
+  if (out.includes('id="rtt-live-gifts-css"')) return out;
+  if (!on) {
+    const m0 = /<header id="rlg-top">[\s\S]{0,20000}?<\/header>/.exec(out);
+    return m0 ? out.slice(0, m0.index + m0[0].length) + "\n" + LIVE_GIFTS_OFF_HTML + out.slice(m0.index + m0[0].length) : out;
+  }
   const m = /<header id="rlg-top">[\s\S]{0,20000}?<\/header>/.exec(out);
   if (!m) return out;
   const at = m.index + m[0].length;
