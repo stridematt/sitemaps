@@ -5394,6 +5394,24 @@ if(!(hp&&hp.value))try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive
 try{localStorage.setItem("ke-unlocked-v1","email");localStorage.setItem("rta-sub-v1","1")}catch(x){}try{document.cookie="ke-unlocked-v1=email;path=/;max-age=31536000;SameSite=Lax"}catch(x){}
 ev("ride_email_submit",{optin_next_season:o?"yes":"no"});F.hidden=true;var ok=B.querySelector(".rtt-eb__ok");ok.hidden=false;ok.setAttribute("tabindex","-1");try{ok.focus()}catch(x){}});
 })();</script>`;
+// Dec 18 2026 (Matt, Portland: "say 1 train left on saturday and 2 on sunday. book now"): the trains still open on the
+// next two running days (within three days), counted from the seat check; said only when some departures on those days
+// are already full, so a ride that only ever runs one or two trains a day is not made to sound short, and only from a
+// fresh seat check. Opt-in per ride (cp_count), set only after the counts were read from the booking calendar
+function trSoonLeft(t, day) {
+  if (!(t.cp_count || (t.story && t.story.cp_count)) || !trCheckedAt(t) || trAgeDays(t, day) > 1) return null; // counts only from a seat check made today or yesterday
+  const deps = trDeps(t).filter(([d]) => d >= day && d <= trAddDays(day, 3)), L = trLocal(t.tz), WDF = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const ds = [...new Set(deps.map(([d]) => d))].sort(), out = [];
+  for (const d of ds) {
+    const all = deps.filter(([x]) => x === d), open = all.filter(([, hm, so]) => !so && (!hm || d !== L.day || (([h, m]) => h * 60 + m >= L.mins)(String(hm).split(":").map(Number))));
+    if (open.length) out.push({ d, n: open.length, short: open.length < all.length, wd: d === L.day ? "Today" : WDF[trWd(d)] });
+    if (out.length === 2) break;
+  }
+  if (!out.length || !out.some((o) => o.short)) return null;
+  const one = (o, first) => `${o.wd} has ${o.n} ${o.n === 1 ? "train" : "trains"} left`;
+  const say = out.length === 2 ? `${one(out[0])} and ${out[1].wd} has ${out[1].n}` : one(out[0]);
+  return { say: `${say}. Book now.`, days: out };
+}
 function trCheckPop(t, day) {
   if (!t.fhdn || !t.book || !(t.fh_open > 0) || !t.fh_at || t.status === "postponed" || t.status === "cancelled") return "";
   const cs = trCmpState(t, day)[2]; if (cs === "sold" || cs === "ended") return "";
@@ -5408,7 +5426,7 @@ function trCheckPop(t, day) {
   // the third tile counts down to Christmas instead, and the line above the button says the live prices are on the
   // booking page
   const xd = Math.round((Date.parse(`${day.slice(0, 4)}-12-25T12:00:00Z`) - Date.parse(`${day}T12:00:00Z`)) / 864e5);
-  const fd = trFinalDay(t, day);
+  const fd = trFinalDay(t, day), sl = fd ? null : trSoonLeft(t, day);
   const tiles = fd ? [fd.ts.length ? [String(fd.ts.length), fd.ts.length === 1 ? "Train left" : "Trains left"] : null, [fd.today ? "Today" : fd.short, "Last day of the season"], xd > 0 && xd < 40 ? [String(xd), xd === 1 ? "Day until Christmas" : "Days until Christmas"] : null].filter(Boolean)
     : [[String(t.fh_open), t.fh_open === 1 ? "Day with open seats" : "Days with open seats"], nx ? [`${WD[trWd(nx)].slice(0, 3)}, ${trDateShort(nx)}`, "Next open day"] : null, xd > 0 && xd < 40 ? [String(xd), xd === 1 ? "Day until Christmas" : "Days until Christmas"] : null].filter(Boolean);
   const train = `<svg class="rtt-cp__tr" viewBox="0 0 64 32" aria-hidden="true"><rect x="2" y="8" width="26" height="16" rx="3" fill="#c8102e"/><rect x="6" y="11" width="7" height="6" rx="1" fill="#fbf5ea"/><rect x="16" y="11" width="7" height="6" rx="1" fill="#fbf5ea"/><rect x="31" y="4" width="24" height="20" rx="3" fill="#1f6b4f"/><rect x="35" y="8" width="8" height="7" rx="1" fill="#f2c14e"/><rect x="51" y="0" width="5" height="8" rx="1" fill="#2b2622"/><path d="M55 14h6l2 10h-8z" fill="#2b2622"/><circle cx="9" cy="26" r="3.5" fill="#2b2622"/><circle cx="21" cy="26" r="3.5" fill="#2b2622"/><circle cx="38" cy="26" r="4" fill="#2b2622"/><circle cx="50" cy="26" r="4" fill="#2b2622"/><rect x="27" y="19" width="5" height="3" fill="#2b2622"/></svg>`;
@@ -5469,7 +5487,7 @@ function trCheckPop(t, day) {
 ${insight}<ol class="rtt-cp__steps">${steps.map((x) => `<li>${trEsc(x)}</li>`).join("")}</ol></div>
 <div class="rtt-cp__done" data-cp-done hidden><i class="rtt-cp__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><h2 class="rtt-cp__h rtt-cp__h--ok" id="rtt-cp-h2"><span class="rtt-cp__ok" aria-hidden="true">✓</span>${fd ? (fd.today ? "Last day: seats open today" : "Last day: seats still open") : insight ? "Seats open for now" : "Seats are open"}</h2>
 <div class="rtt-cp__tiles">${tiles.map(([a, b]) => `<div class="rtt-cp__tile"><b>${trEsc(a)}</b><small>${trEsc(b)}</small></div>`).join("")}</div>
-<p class="rtt-cp__urg${few || insight || fd ? " is-few" : ""}${insight || fd ? " is-long" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${fd ? `${fd.today ? "Today is the last day of the season" : `${trEsc(fd.wd)}, ${trEsc(trDateShort(fd.d))} is the last day of the season`}${fd.say ? `, with ${fd.ts.length > 1 ? "the final trains" : "the final train"} at ${trEsc(fd.say)}` : ""}. After that there are no more until next Christmas. Book now.` : insight ? "This train experience is trending and will sell out. Book now." : few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
+<p class="rtt-cp__urg${few || insight || fd || sl ? " is-few" : ""}${insight || fd ? " is-long" : ""}"><span class="rtt-cp__dot" aria-hidden="true"></span>${fd ? `${fd.today ? "Today is the last day of the season" : `${trEsc(fd.wd)}, ${trEsc(trDateShort(fd.d))} is the last day of the season`}${fd.say ? `, with ${fd.ts.length > 1 ? "the final trains" : "the final train"} at ${trEsc(fd.say)}` : ""}. After that there are no more until next Christmas. Book now.` : sl ? trEsc(sl.say) : insight ? "This train experience is trending and will sell out. Book now." : few ? "Book now. Limited spots left." : "Book now while seats are open."}</p>
 <a class="rtt-cp__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="check_pop" data-ride="${trEsc(t.id)}" data-name="${trEsc(nm)}${town ? ` (${trEsc(town)})` : ""}"><span class="rtt-cp__shine" aria-hidden="true"></span>See current price and availability<span class="rtt-tr-sr"> for ${trEsc(nm)} (opens FareHarbor in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 ${insight}${pick}${dayBtns}${em}${txt}</div></div></div>${TR_CP}`;
 }
@@ -8292,7 +8310,7 @@ async function trEventLinks(html, ctx, env) {
 
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
 export { trHubSearchData as trHubSearchDataX, trHubFinderBk, trFh, trFhTick, trFhCheck, trSoldBtn, trAlertJs, trNoOutbound as trNoOutboundX, trCmpState as trCmpStateX, trRow as trRowX, trHubBookNow, trBookBtn, trBuyAssets as trBuyAssetsX, trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
-export { trPexAdJs, TR_PEX_SLIDE, trCheckPop, trGoPage, trEmailBox, trShareBox, trRideHero, TR_SB_CSS, TR_MD_JS, trFinalDay, trHeroGo, trStickyBar };
+export { trPexAdJs, TR_PEX_SLIDE, trCheckPop, trGoPage, trEmailBox, trShareBox, trRideHero, TR_SB_CSS, TR_MD_JS, trFinalDay, trSoonLeft, trHeroGo, trStickyBar };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
 export { trGoodFallback };

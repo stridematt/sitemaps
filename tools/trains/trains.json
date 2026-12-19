@@ -50484,7 +50484,7 @@
    "price_low": 25,
    "price_high": 105,
    "free": false,
-   "tickets": "On sale December 18 to 27; on the morning of December 18 the 7:00 pm train had seats on December 18, 21, 22 and 23 (the only train left those days); December 19 had seats at 11:30 am and 1:00 pm, December 20 at 11:30 am, 1:00 and 2:30 pm, December 26 at 11:30 am, 1:00 and 2:30 pm with 1 spot at 4:00 pm, and December 27 on every train (checked December 18, 2026)",
+   "tickets": "Last trains: on the evening of December 18 the booking calendar had 1 train left on Saturday, December 19, at 1:00 pm, and 2 on Sunday, December 20, at 1:00 and 2:30 pm; December 21, 22 and 23 had only the 7:00 pm train; December 26 had 11:30 am, 1:00 and 2:30 pm, and December 27 had 11:30 am, 1:00, 2:30 and 4:00 pm (checked December 18, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 3 free on a lap",
@@ -50653,12 +50653,43 @@
      "16:00",
      "17:30"
     ],
-    "2026-12-21": [
-     "16:00"
+    "2026-12-19": [
+     "10:00",
+     "11:30",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
     ],
-    "2026-12-23": [
+    "2026-12-20": [
+     "10:00",
+     "11:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-21": [
      "16:00",
      "17:30"
+    ],
+    "2026-12-22": [
+     "14:30",
+     "16:00",
+     "17:30"
+    ],
+    "2026-12-23": [
+     "14:30",
+     "16:00",
+     "17:30"
+    ],
+    "2026-12-26": [
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-27": [
+     "17:30",
+     "19:00"
     ]
    },
    "tiers": [
@@ -50868,7 +50899,8 @@
       "Portland Christmas Train {year}: Holiday Express"
      ],
      "lead": "A 45-minute steam train ride along the Willamette River in Portland, with Santa aboard."
-    }
+    },
+    "cp_count": true
    },
    "notes": [
     [
