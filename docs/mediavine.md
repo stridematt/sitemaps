@@ -391,3 +391,26 @@ mobile under the header (or under the rail tip on city guides) it is interferein
 - Checked on the live site at phone size with the new script, on a city guide, Our Story, the train rides page and a
   gift guide: top right under the header (under the rail on the guide), tappable, the card opens, no bell at the
   bottom. Not checked on a real phone.
+
+### Polish, the same morning (Dec 19, 4:48 AM)
+
+Matt: "you are an expert mobile designer. improve the bell positioning so it is perfect". A review at five phone sizes
+(320x568, 390x664, 390x780, 430x739 and a phone on its side, 780x360) found these, all fixed:
+
+- **Not lined up.** It sat 10px from the right edge. It is now 16px in (plus the notch's inset on a phone on its side),
+  so its centre is on the centre of the menu button above it (350 against 351 at 390 wide).
+- **It covered a control.** On the events hub and the train finder the "Pause the snow" button is in that corner at
+  the top of the page, and the bell sat on it. At the top of a page the bell now sits just under any button or link
+  already in its corner. Only at the top of the page, so it does not hop as links scroll past under it.
+- **It covered the chat greeting's close button on short phones.** The chat widget keeps itself 300px off the bottom,
+  which on a 568px tall screen reaches up to the bell. The bell is now under the greeting (z-index 99999990 against
+  99999999) instead of over it; it is back in full once the greeting is closed. Its card still opens above everything.
+- **A phone on its side.** Wide but short (under 520px tall), it was not treated as a phone, and the bottom-left bell
+  ended up over the cookie bar at the top left. It takes the top right corner there too.
+- **It jumped.** When a city guide's rail appears the bell now glides down (0.22s) instead of jumping, and it comes in
+  from above, not from below.
+- **The label** beside it can no longer run off the left edge of a narrow phone.
+- **Experiences** still draws the old phone strip under its header (that page is built outside the main path); the
+  bell sits under it there.
+
+The script is 44,986 characters; the test's limit is 45,000.
