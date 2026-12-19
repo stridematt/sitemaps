@@ -120,6 +120,44 @@ export const FIND_CSS = `<style id="rtt-find-css">
 @media print{.rtt-find{display:none}}
 </style>`;
 export const SEARCH_ICON = '<svg class="rtt-find__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="m16.2 16.2 4.3 4.3"/></svg>';
+/* Christmas Live: a search bar above the globe (Dec 18 2026). Matt: "add a sitewide search for find christmas events
+   and christmas experiences near you above the globe o people hitting the page can easily search faster".
+   The site's own search field (.rtt-find, the one on the homepage and the city guides) under a one-line label, between
+   the intro and the globe. The whole bar is one link: a tap opens the site-wide search sheet ([data-rtt-ss-open], empty
+   query, so the search's own typed examples run in it); without script it goes to the events hub. It is left out on a
+   ?city= link (src/livedeep.js), where the visitor is taken straight to the globe.
+   It is a button in a small form, not a link, on purpose. The site loads a Travelpayouts script (emrldco.com, in the
+   Squarespace header, not in this repo) that reacts to taps on links: in testing, a tap on this bar built as a link
+   opened the link's address in a new tab and sent the tab the visitor was on to a Klook affiliate page (5 runs of 5).
+   A button is not a link, so that script leaves it alone and the search opens. */
+export const LIVE_FIND_LABEL = "Find Christmas events and Christmas experiences near you";
+export const LIVE_FIND_CSS = '<style id="rlg-find-css">'
+  + ".rlg-find-w{box-sizing:border-box;max-width:800px;margin:0 auto;padding:6px 20px 26px;text-align:center}"
+  + ".rlg-find-w .rlg-find-l{margin:0 0 12px;font:800 1.06rem/1.35 Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;color:#0b1530;text-wrap:balance}"
+  + ".rlg-find-w .rtt-find{margin:0 auto;text-align:left;border:1.5px solid #d6dcea;box-shadow:0 12px 28px rgba(11,21,48,.12)}"
+  + ".rlg-find-w .rlg-find-f{display:flex;flex:1;min-width:0;margin:0}"
+  + ".rlg-find-w button.rtt-find__q{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}"
+  + ".rlg-find-w .rlg-find__go{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#0b1530;color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif}"
+  + ".rlg-find-w .rtt-find__q:hover .rlg-find__go{background:#16254d}"
+  + "@media (max-width:640px){.rlg-find-w{padding:2px 16px 22px}.rlg-find-w .rlg-find-l{font-size:1rem}.rlg-find-w .rtt-find__q{padding-right:5px}.rlg-find-w .rlg-find__go{min-height:42px;padding:0 16px;font-size:14px}}"
+  + "@media print{.rlg-find-w{display:none}}"
+  + "</style>";
+export const LIVE_FIND_HTML = '<div class="rlg-find-w" id="rlg-find"><p class="rlg-find-l" id="rlg-find-l">' + LIVE_FIND_LABEL + '</p>'
+  + '<div class="rtt-find" role="search" aria-labelledby="rlg-find-l">'
+  + '<form class="rlg-find-f" action="/christmas-events-for-kids" method="get"><button type="submit" class="rtt-find__q" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="live_top" aria-label="' + LIVE_FIND_LABEL + '">'
+  + SEARCH_ICON + '<span class="rtt-find__t" aria-hidden="true">Search a city or event</span><span class="rlg-find__go" aria-hidden="true">Search</span></button></form></div></div>';
+export function liveFind(html) {
+  const out = String(html);
+  if (out.includes('id="rlg-find"')) return out;
+  const m = /<header id="rlg-top">[\s\S]{0,20000}?<\/header>/.exec(out);
+  if (!m) return out;
+  const at = m.index + m[0].length;
+  let o = out.slice(0, at) + "\n" + LIVE_FIND_HTML + out.slice(at);
+  const hd = o.indexOf("</head>");
+  if (hd > 0) o = o.slice(0, hd) + (o.includes('id="rtt-find-css"') ? "" : FIND_CSS) + LIVE_FIND_CSS + o.slice(hd);
+  return o;
+}
+
 export function findRowHtml(L, place, cta) {
   let city = String(place || (L && L.city) || "").split(",")[0].trim();
   if (L && L.city && city.length > L.city.length && city.startsWith(L.city)) city = L.city;   // "New York City" reads as "New York"
@@ -874,7 +912,7 @@ export function liveBelow(html) {
     if (liveSchema(J)) hit = true;
     return hit ? o + JSON.stringify(J).replace(/<\//g, "<\\/") + c : all;
   });
-  return liveDeep(liveWheels(liveQuiet(liveApp(liveCalm(liveSearch(livePlayerBar(liveAds(liveRails(out)))))))));   // liveCalm, Dec 18 2026: fewer things floating over this page (src/livecalm.js) //   // Dec 18 2026: Search events in the player, in place of the Christmas plan (src/livesearch.js)
+  return liveDeep(liveWheels(liveQuiet(liveApp(liveCalm(liveSearch(livePlayerBar(liveAds(liveRails(liveFind(out))))))))));   // liveCalm, Dec 18 2026: fewer things floating over this page (src/livecalm.js) //   // Dec 18 2026: Search events in the player, in place of the Christmas plan (src/livesearch.js)
   // (Dec 16 2026: liveAds is the ad between videos in the player, src/liveads.js)
 }
 /* Structured data audit (Dec 12 2026, Matt: "audit the structured data for this page so that it ranks"). What was missing

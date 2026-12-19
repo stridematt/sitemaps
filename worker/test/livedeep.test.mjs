@@ -7,7 +7,7 @@ const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 const out = liveDeep(page);
 assert.equal(out.split('id="rtt-ld-js"').length, 2); assert.equal(liveDeep(out), out);
 assert.ok(out.indexOf(LD_HEAD) === out.indexOf('<head>') + 6, 'the first thing in the head, so it is decided before anything is drawn');
-assert.ok(LD_HEAD.includes('html.rtt-deep #rlg-top,html.rtt-deep #rtt-live-ad1{display:none!important}'));
+assert.ok(LD_HEAD.includes('html.rtt-deep #rlg-top,html.rtt-deep #rlg-find,html.rtt-deep #rtt-live-ad1{display:none!important}'));
 const cls = (url) => { const d = new JSDOM(out, { runScripts: 'dangerously', url }); const on = d.window.document.documentElement.classList.contains('rtt-deep'); d.window.close(); return on; };
 const B = 'https://www.rallytakesthetrain.com/christmas-live-around-the-world';
 assert.equal(cls(B + '?city=beverly-hills-ca'), true);
