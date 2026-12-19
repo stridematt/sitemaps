@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -179,6 +179,16 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   not rechecked: give stamp a name long enough to be unique, and put back any date it should not have changed.
   The sensory and access list kept five sessions that had passed, and the trains list two rides: check those lists
   line by line. Uniqueness 89.3%.
+
+- **Jacksonville** (Dec 19): 38 of 70 cards had ended (32 left); archive PR #1497. The summary said "1 free events"
+  because it had claimed 20 when 27 cards were free: always recount free from the cards. The Glowing Gardens card id
+  (`ev-glowing-gardens-jacksonville-fl`) did not match its Event node (`#event-jacksonville-glowing-gardens`), so the
+  audit showed a card with no event and an ItemList stop with no card: rename the card id (and its `-h` heading id,
+  and any `#event-` reference to the old slug) to the node's, never the `/christmas-events/` page slug. The kids
+  plan (Dec 5) was rebuilt for Monday Dec 21 around a free library gingerbread hour and the Riverside rink, whose
+  weekday hours start at 4 pm. A card ZIP was wrong (Tulua Springfield at 1705 N Main St said 32233; the geocoder
+  returned 32206): when the geocoder disagrees with a card's ZIP, check and fix the card. An FAQ question "When is
+  Light-Up! Night" carried an exclamation mark from the event's own name: drop it from the question. Uniqueness 87.7%.
 
 ## Browser helpers (admin tab)
 
