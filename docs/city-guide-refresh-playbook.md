@@ -84,8 +84,9 @@ Matt, Dec 19 2026: every event's place has latitude and longitude, and the page'
    single place (the CTA Holiday Train across Chicago) takes the city's coordinates.
 4. Check every result is within about 100 km of the city (Campo at 66 km is real), then write
    `geo: {"@type":"GeoCoordinates", latitude, longitude}` into each Event's `location` Place in the stored post.
-5. Give the page's Article, BlogPosting and WebPage nodes a `contentLocation` Place with the city's coordinates
-   (rally-events D1 `places`, e.g. `US-CA/san-jose` 37.3394, -121.895).
+5. Give the page's BlogPosting and WebPage nodes in the stored post a `contentLocation` Place with the city's
+   coordinates (rally-events D1 `places`, e.g. `US-CA/san-jose` 37.3394, -121.895). Squarespace's own small Article node
+   can't be edited from the post: the Worker copies the page's contentLocation onto it (`pagegeo.js`, PR #1491).
 6. `audit_guide.py` reports `events_without_coordinates` (must be 0) and `page_location` (every node "geo"); the live
    audit reports `noCoordinates` and `pageLocation`. Cards the Worker adds from D1 (NYC's Wollman Rink) take their
    coordinates from D1, so check the live page too.
