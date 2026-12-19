@@ -14,13 +14,13 @@
 
    - It is decided before anything is drawn: a one-line script as the first thing in <head> puts rtt-deep on <html>.
      Without script nothing changes.
-   - Only the intro (#rlg-top) and the slot between it and the globe (#rtt-live-ad1) are left out, and only for that
+   - Only the intro (#rlg-top), the search bar under it (#rlg-find) and the slot above the globe (#rtt-live-ad1) are left out, and only for that
      page view. Everything below the globe is as usual, and the same page without ?city= is untouched.
    - Search engines: a city link's canonical is the plain page, which keeps its intro and its h1.
    - Also applies to the "watch live from this city" links on city guides (src/livelink.js liveUrl), which use ?city=.
    The globe's own code (rally-social's embed.js) is not changed. */
 export const LD_HEAD = '<script data-cfasync="false" id="rtt-ld-js">try{if(/[?&]city=[a-z0-9-]{2,60}(&|$)/i.test(location.search))document.documentElement.classList.add("rtt-deep")}catch(e){}</script>'
-  + '<style id="rtt-ld-css">html.rtt-deep #rlg-top,html.rtt-deep #rtt-live-ad1{display:none!important}</style>';
+  + '<style id="rtt-ld-css">html.rtt-deep #rlg-top,html.rtt-deep #rlg-find,html.rtt-deep #rtt-live-ad1{display:none!important}</style>';
 
 export function liveDeep(html) {
   const out = String(html);
