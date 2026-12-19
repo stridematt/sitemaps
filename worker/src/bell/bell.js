@@ -778,6 +778,11 @@
     // press on the bell counts too). It waits while a video or dialog is open or the visitor is typing. This replaces
     // the invite, which only opened for a visitor who could still be asked about notifications, twenty seconds into a
     // third page. On a page where it opens, no follow-up card opens by itself as well.
+    // Dec 18 2026 (Matt, after a phone audit of Christmas Live: "turn live new views strip, share with afmily, and ge
+    // tbook off this page only"): on Christmas Live itself nothing of the bell's opens by itself. The card told people
+    // to "Watch Christmas happen in real time on Christmas Live" while they were on it, and on a phone it floated over
+    // the page until closed. The bell in the header and Remind me every day under the globe still open it by hand.
+    if (PATH === LIVE) return;
     if (now - (+get("rtl-bell-t") || 0) < 432e5) {
       // a follow-up for a visitor who did not come through the bell, ten seconds in
       var au = autoNext();

@@ -563,7 +563,7 @@ const push = (perm, answer) => (w) => {
   // the mark waits for the trains hub, and the Christmas Live mark does nothing there
   t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-ev", "1"); w.performance.now = () => 9e3; }, "/christmas-live-around-the-world", page, 3700);
   assert.ok(t.q(".rtb") && t.w.sessionStorage.getItem("rtl-bell-ev") === "1", "the trains hub's mark is not used on another page");
-  assert.equal(t.q(".rtn").getAttribute("data-state"), "trains", "(the card here is Christmas Live's own follow-up)"); t.w.close();
+  assert.equal(t.q(".rtn"), null, "Dec 18 2026: on Christmas Live no card opens by itself, not even its own follow-up"); t.w.close();
 
   // Dec 9 2026, the sleigh: once per visitor, on a computer with a mouse, Santa's sleigh flies in from the far side of the
   // screen to the bell, and the bell rings when it lands. One element, moved by the browser's own animation.
@@ -696,9 +696,9 @@ const push = (perm, answer) => (w) => {
   assert.ok(t.q(".rtb") && !t.q(".rtn")); t.w.close();
   // the Christmas Live page: the trains near them, for a subscriber too
   t = await bell(anyone(LOCAL), "/christmas-live-around-the-world", page, 3700);
-  assert.equal(t.q(".rtn").getAttribute("data-state"), "trains"); t.w.close();
+  assert.ok(t.q(".rtb") && !t.q(".rtn"), "Dec 18 2026: nothing opens by itself on Christmas Live"); t.w.close();
   t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rg-push", "1")), "/christmas-live-around-the-world", page, 3700);
-  assert.equal(t.q(".rtn").getAttribute("data-state"), "trains", "a subscriber on Christmas Live: the trains near them"); t.w.close();
+  assert.ok(t.q(".rtb") && !t.q(".rtn"), "nor for a subscriber"); t.w.close();
 
   // the badge: a visitor who was here before (first seen more than six hours ago) sees how many cities have new videos today
   const old = String(Date.now() - 8 * 3600e3);
