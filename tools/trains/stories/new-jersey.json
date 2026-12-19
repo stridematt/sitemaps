@@ -415,9 +415,9 @@
   "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser",
   "cp_count": "weekend",
   "cp_line": {
-   "say": "Only 4 Tuckahoe trains are left this weekend, all on Saturday at 10:45 am, 1:30, 4:10 and 6:30 pm. Sunday's 3 trains leave from Richland. Book now.",
-   "tag": "4 Tuckahoe trains left this weekend",
-   "until": "2026-12-20"
+   "say": "Tonight's 6:30 pm train is the last one from Tuckahoe this weekend. Sunday's 3 trains leave from Richland at 10:45 am, 1:30 and 4:10 pm. Book now.",
+   "tag": "Last Tuckahoe train: 6:30 pm tonight",
+   "until": "2026-12-19"
   }
  },
  "nj-flemington": {
