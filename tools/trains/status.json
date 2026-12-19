@@ -1112,7 +1112,7 @@
  "oh-mount-perry-santa-train": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/zwsr/items/539852/calendar/",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing (December 7) and the railroad's Santa Train page (December 9, 2026).",
   "tickets": "On sale: Saturday, December 19 and Sunday, December 20, trains every hour from 1:00 to 4:00 pm with open seats, indoor and open air (checked December 17, 2026)",
   "price": "Indoor or outdoor seats: adults 14+ $10; youth 3 to 13 $7; 2 and under free. Bring a new toy or food donation and it is $7 and $4.",
@@ -1222,7 +1222,7 @@
  "tn-delano-hiwassee-holiday": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
   "tickets": "On sale: on December 17 every train on the last four days, December 19 to 22, had seats (checked December 17, 2026)",
   "price": "Mistletoe Class $30 a seat; Holly Class dome, observation or lounge $45 a seat; ages 1 and up; under 1 free on a lap",
@@ -1335,7 +1335,7 @@
  "nj-cape-may-county": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-  "checked": "2026-12-15",
+  "checked": "2026-12-18",
   "note": "Read from all three FareHarbor listings: Starlight Richland (564841), Tuckahoe (171112) and Richland (171108).",
   "tickets": "On sale: Fri Dec 18 (6:30 pm Santa Starlight Express from Richland), Sat Dec 19 (10:45, 1:30, 4:10 and 6:30 from Tuckahoe), Sun Dec 20 (10:45, 1:30 and 4:10 from Richland) and Wed Dec 23 (4:00 and 6:30 from Tuckahoe), all with seats on the booking calendar (checked December 15, 2026)",
   "price": "Coach $40.95 adults (13 and up) and $36.95 children 2 to 12 from December 18 (it was $38.95 and $34.95 through December 13); under 2 free",
@@ -1359,7 +1359,7 @@
  "or-garibaldi": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
   "tickets": "On sale December 18 to 23; on December 17 every remaining train still had seats (checked December 17, 2026)",
   "price": "Indoor cars: adults $42, children 3 to 12 $32 ($48 and $38 at peak times). Covered outdoor car: adults $33, children $23 ($37 and $27 at peak). Infants on a lap free. Whole caboose for up to 10: $500 ($600 at peak).",
@@ -1930,10 +1930,10 @@
  "ny-utica": {
   "status": "update",
   "season": "December 4 to 21, 2026; opening shows in Union Station at 4:30 and 7:00 pm, and 1:30 pm on select weekends, with the train leaving half an hour later",
-  "tickets": "Last seats: on the evening of December 17 the booking calendar had First Class on Monday, December 21 (11 spots at 4:30 pm and open seats at 7:00 pm) plus 1 coach spot at 4:30 pm; Sunday, December 20 had 1 Lounge spot each at 1:30 and 4:30 pm, with every other seat sold out; December 18 and 19 were call to book only (checked December 17, 2026)",
+  "tickets": "Last night: on the night of December 18 the booking calendar had nothing left on December 19 and 20 and only Monday, December 21: First Class at 4:30 pm (3 spots, $68 adults, $58 kids 2 to 12) and 7:00 pm (42 spots), plus 1 coach spot at 7:00 pm; the 4:30 pm coach was call to book (checked December 18, 2026)",
   "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "tiers": [
    [
     "Coach Class adult (13+)",
@@ -1979,7 +1979,9 @@
   "sold_dates": [
    "2026-12-04",
    "2026-12-05",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  "ca-santacruz": {
@@ -2187,7 +2189,7 @@
   "tickets": "On sale: every remaining December night, December 17 to 30 except Christmas Day, had seats on both evening trains on the booking calendar (checked December 17, 2026)",
   "note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
   "source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "tiers": [
    [
     "Adults (16+)",
@@ -2309,7 +2311,7 @@
   "tickets": "On sale: on December 15, 2026 the 10:00 am, 11:45 am and 1:30 pm trains on December 19 and 20 had seats; the 3:15 pm trains were gone",
   "note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-  "checked": "2026-12-15",
+  "checked": "2026-12-18",
   "tiers": [
    [
     "People (3 and up)",
@@ -2390,7 +2392,7 @@
   "tickets": "On sale: 11 nights left, December 18 to 23 and 26 to 30, all with seats on Blazin' M Ranch's FareHarbor booking calendar (checked December 17, 2026)",
   "note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
   "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "tiers": [
    [
     "General Admission (13 to 64)",
@@ -3020,7 +3022,7 @@
  "mn-st-paul": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "price": "Adults (16+) $21.40, children 4 to 15 $12.84, infants free; Family of 4 Bundle $58.85; prices include fees",
   "price_low": 12.84,
   "price_high": 58.85,

@@ -5173,7 +5173,9 @@ function trHeroGo(t, day, st) {
   if (!t.book) return "";
   const fp = trFromPrice(t), next = trNextOpenDep(t, day), cs = trCmpState(t, day)[2], sold = st && st.k === "sold";
   const fd = !sold && cs !== "sold" ? trFinalDay(t, day) : null;
-  const bits = [fp ? `<b>From ${trMoney(fp)}</b>` : t.free ? "<b>Free</b>" : "", fd ? `<span class="rtt-hgo__few">Last day ${fd.today ? "today" : fd.short}</span>${fd.say ? ` ${fd.ts.length > 1 ? "Final trains" : "Final train"} ${fd.say}` : ""}` : next ? `Next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : "", !fd && cs === "few" ? `<span class="rtt-hgo__few">Few seats left</span>` : cs === "sold" ? `<span class="rtt-hgo__few">Sold out</span>` : ""].filter(Boolean);
+  // Dec 18 2026 (Matt: "make sure it is included on the pages too"): the weekend count from the popup, in the hero
+  const wl = !fd && !sold && cs !== "sold" ? trSoonLeft(t, day) : null, wtag = wl && wl.weekend ? `<span class="rtt-hgo__few">${trEsc(wl.tag)}</span> ` : "";
+  const bits = [fp ? `<b>From ${trMoney(fp)}</b>` : t.free ? "<b>Free</b>" : "", fd ? `<span class="rtt-hgo__few">Last day ${fd.today ? "today" : fd.short}</span>${fd.say ? ` ${fd.ts.length > 1 ? "Final trains" : "Final train"} ${fd.say}` : ""}` : next ? `${wtag}Next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : "", !fd && cs === "few" ? `<span class="rtt-hgo__few">Few seats left</span>` : cs === "sold" ? `<span class="rtt-hgo__few">Sold out</span>` : ""].filter(Boolean);
   return `<div class="rtt-hgo">${bits.length ? `<p class="rtt-hgo__k">${bits.join('<span aria-hidden="true"> · </span><span class="rtt-tr-sr">. </span>')}</p>` : ""}<a class="rtt-hgo__btn" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-tix-go>${sold ? "Check for returned seats" : "See live price &amp; availability"}<span aria-hidden="true">→</span><span class="rtt-tr-sr"> from ${trEsc(trClip(t.railroad || "the railroad", 40))} (opens in a new tab)</span></a></div>`;
 }
 // Dec 7 2026 (Matt: compare the seat types): a card per seat type from the ride's story ("seats"), with the railroad's
@@ -5395,8 +5397,8 @@ try{localStorage.setItem("ke-unlocked-v1","email");localStorage.setItem("rta-sub
 ev("ride_email_submit",{optin_next_season:o?"yes":"no"});F.hidden=true;var ok=B.querySelector(".rtt-eb__ok");ok.hidden=false;ok.setAttribute("tabindex","-1");try{ok.focus()}catch(x){}});
 })();</script>`;
 // Dec 18 2026 (Matt, Portland: "say 1 train left on saturday and 2 on sunday. book now"): the trains still open on the
-// next two running days (within three days), counted from the seat check; said only when some departures on those days
-// are already full, so a ride that only ever runs one or two trains a day is not made to sound short, and only from a
+// next two running days (within three days), counted from the seat check; the per-day wording only when some departures
+// on those days are already full (the "weekend" total is said whenever the weekend has trains left), so a ride that only ever runs one or two trains a day is not made to sound short, and only from a
 // fresh seat check. Opt-in per ride (cp_count), set only after the counts were read from the booking calendar
 function trSoonLeft(t, day) {
   if (!(t.cp_count || (t.story && t.story.cp_count)) || !trCheckedAt(t) || trAgeDays(t, day) > 1) return null; // counts only from a seat check made today or yesterday
@@ -5407,14 +5409,14 @@ function trSoonLeft(t, day) {
     if (open.length) out.push({ d, n: open.length, short: open.length < all.length, wd: d === L.day ? "Today" : WDF[trWd(d)] });
     if (out.length === 2) break;
   }
-  if (!out.length || !out.some((o) => o.short)) return null;
+  const mode = t.cp_count || (t.story && t.story.cp_count);
+  if (!out.length || (mode !== "weekend" && !out.some((o) => o.short))) return null;
   // Dec 18 2026 (Matt: "say x trains are left this weekend book now"): a story with cp_count "weekend" adds up the trains
   // left on Saturday and Sunday of this weekend instead of naming each day; on weekdays it names the days as above
   const sun = trAddDays(day, (7 - trWd(day)) % 7), wk = out.filter((o) => [6, 0].includes(trWd(o.d)) && o.d <= sun);
-  const mode = t.cp_count || (t.story && t.story.cp_count);
   if (mode === "weekend" && wk.length && wk[0] === out[0]) {
     const n = wk.reduce((a, o) => a + o.n, 0);
-    return { say: `${n} ${n === 1 ? "train is" : "trains are"} left this weekend. Book now.`, days: wk, weekend: true };
+    return { say: `${n} ${n === 1 ? "train is" : "trains are"} left this weekend. Book now.`, days: wk, weekend: true, n, tag: `${n} ${n === 1 ? "train" : "trains"} left this weekend` };
   }
   const one = (o) => `${o.wd} has ${o.n} ${o.n === 1 ? "train" : "trains"} left`;
   const say = out.length === 2 ? `${one(out[0])} and ${out[1].wd} has ${out[1].n}` : one(out[0]);
@@ -5695,7 +5697,8 @@ function trStickyBar(t, day, st) {
   const cs = trCmpState(t, day)[2], sold = st && st.k === "sold";
   const top = fp ? `From ${trMoney(fp)}` : t.free ? "Free" : trShortName(t);
   const fd = !sold && cs !== "sold" ? trFinalDay(t, day) : null;
-  const sub = fd ? `Last day ${fd.today ? "today" : fd.short}${fd.say ? `: ${fd.say}` : ""}` : [next ? `Next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : "", cs === "few" ? "few seats left" : ""].filter(Boolean).join(", ");
+  const wl = !fd && !sold && cs !== "sold" ? trSoonLeft(t, day) : null;
+  const sub = fd ? `Last day ${fd.today ? "today" : fd.short}${fd.say ? `: ${fd.say}` : ""}` : wl && wl.weekend ? `${wl.tag[0].toUpperCase()}${wl.tag.slice(1)}${next ? `, next ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : ""}` : [next ? `Next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : "", cs === "few" ? "few seats left" : ""].filter(Boolean).join(", ");
   return `<div class="rtt-sb" role="region" aria-label="Tickets" data-sb hidden><span class="rtt-sb__t"><b>${trEsc(top)}</b>${sub ? `<small data-pk-bar>${trEsc(sub)}</small>` : `<small data-pk-bar></small>`}</span><a class="rtt-sb__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-sb-go>${sold ? "Returned seats" : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))} (opens in a new tab)</span></a></div>${TR_SB}`;
 }
 var TR_SB_CSS = `<style id="rtt-sb-css">.rtt-sb{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--rtt-sb-off,0px) + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:#2b2622;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.28);font:700 14px/1.3 "Nunito",sans-serif;transform:translateY(0);transition:transform .2s,opacity .2s}

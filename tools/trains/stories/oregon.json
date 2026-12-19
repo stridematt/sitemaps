@@ -602,7 +602,8 @@
     "Garibaldi Christmas Train {year}: Candy Cane Express"
    ],
    "lead": "A one-hour steam Christmas train from Garibaldi to Rockaway Beach and back on the coast."
-  }
+  },
+  "cp_count": "weekend"
  },
  "or-lebanon-grouchy-christmas": {
   "lede": "A Very Grouchy Christmas Ride is Santiam Excursion Trains' one-afternoon holiday special in Lebanon: about an hour on the train on Sunday, December 20, 2026, with crafts, popcorn, free hot chocolate and a special guest the railroad promises is not Santa. It replaces that day's Candy Cane Express, with two departures at 2:00 and 4:00 pm.",
@@ -1082,6 +1083,6 @@
    ],
    "lead": "A 45-minute steam train ride along the Willamette River in Portland, with Santa aboard."
   },
-  "cp_count": true
+  "cp_count": "weekend"
  }
 }

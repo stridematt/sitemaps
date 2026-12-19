@@ -628,7 +628,8 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-14",
-"departures": 56
+"departures": 56,
+"sold_times": {}
 },
 "az-clarkdale": {
 "sched": {
@@ -1602,8 +1603,8 @@
 "2026-12-17": [
 "17:00"
 ],
-"2026-12-19": [
-"17:00"
+"2026-12-20": [
+"18:30"
 ],
 "2026-12-22": [
 "18:30"
@@ -4161,7 +4162,12 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-04",
-"departures": 20
+"departures": 20,
+"sold_times": {
+"2026-12-19": [
+"14:15"
+]
+}
 },
 "ct-thomaston-lights": {
 "sched": {
@@ -9061,7 +9067,25 @@
 "status": null,
 "from": "guide",
 "checked": null,
-"departures": 12
+"departures": 12,
+"sold_times": {
+"2026-12-19": [
+"10:30",
+"11:00",
+"11:30",
+"12:00",
+"15:00",
+"15:30"
+],
+"2026-12-20": [
+"10:30",
+"11:00",
+"11:30",
+"12:00",
+"15:00",
+"15:30"
+]
+}
 },
 "mn-st-paul-night-trains": {
 "sched": {
@@ -10554,7 +10578,8 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-14",
-"departures": 24
+"departures": 24,
+"sold_times": {}
 },
 "nj-woodstown": {
 "sched": {
@@ -10989,7 +11014,9 @@
 "sold": [
 "2026-12-04",
 "2026-12-05",
-"2026-12-18"
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
 ],
 "tiers": [
 [
@@ -11035,10 +11062,6 @@
 "sold_times": {
 "2026-12-17": [
 "16:30"
-],
-"2026-12-19": [
-"13:30",
-"19:00"
 ]
 }
 },
@@ -12746,7 +12769,8 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-04",
-"departures": 36
+"departures": 36,
+"sold_times": {}
 },
 "oh-bellevue": {
 "sched": {
@@ -13434,7 +13458,8 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-13",
-"departures": 27
+"departures": 27,
+"sold_times": {}
 },
 "or-garibaldi-tree-lighting": {
 "sched": {
@@ -15995,7 +16020,8 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-14",
-"departures": 29
+"departures": 29,
+"sold_times": {}
 },
 "tn-knoxville": {
 "sched": {
@@ -18809,10 +18835,13 @@
 "19:00"
 ],
 "2026-12-19": [
-"17:00"
+"17:00",
+"18:00",
+"19:00"
 ],
 "2026-12-20": [
-"17:00"
+"17:00",
+"18:00"
 ]
 }
 },
@@ -19086,7 +19115,19 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-07",
-"departures": 15
+"departures": 15,
+"sold_times": {
+"2026-12-19": [
+"10:00",
+"11:45",
+"13:30",
+"15:15"
+],
+"2026-12-20": [
+"13:30",
+"15:15"
+]
+}
 },
 "vt-lyndonville-north-pole-express": {
 "sched": {
@@ -19290,7 +19331,8 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-11",
-"departures": 13
+"departures": 13,
+"sold_times": {}
 },
 "ny-utica-return-santa": {
 "sched": {
