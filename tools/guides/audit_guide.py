@@ -110,13 +110,20 @@ def main():
     sents = re.split(r"(?<=[.?!])\s+", plain)
     stale = []
     for s in sents:
-        for mo, dy in re.findall(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})\b", s):
+        ds = []
+        past = re.search(r"\b(was|were|ran|opened|began|started|lit|dedicated|staged|held|wrapped|ended|last year)\b", s, re.I)
+        for mo, dy, yr in re.findall(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})\b(?:,? ((?:19|20)\d\d))?", s):
             y = today.year if MONTHS[mo] >= 10 or today.month < 10 else today.year + 1
             if MONTHS[mo] <= 2 and today.month >= 10: y = today.year + 1
+            if yr:  # an explicit year: history (an earlier year) is fine, this season's past dates still count (San Jose, Dec 19)
+                if int(yr) < today.year - (1 if today.month < 6 else 0): continue
+                y = int(yr)
             try:
-                if date(y, MONTHS[mo], int(dy)) < today and not re.search(r"\b(19|20)\d\d\b", s.split(mo)[1][:12] if mo in s else ""):
-                    stale.append(s[:240]); break
+                ds.append(date(y, MONTHS[mo], int(dy)))
             except ValueError: pass
+        # flag a sentence whose dates are all past (a run that ends later is fine) unless it is written in the past tense
+        if ds and max(ds) < today and not past and not re.search(r"\b(Updated|updated)\b", s):
+            stale.append(s[:240])
     gone = json.load(open(a.gone)) if a.gone else []
     named = [s[:240] for s in sents if any(g and g.lower() in s.lower() for g in gone)]
     R["stale"] = {"past_dates": stale, "names_removed_events": named}

@@ -108,3 +108,8 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   Christmas in the Park runs to Jan 3 when the host says Jan 1. The long "Looking further afield" list of every
   California city is shared word for word across the state's guides; replacing it with the nearest guides took
   uniqueness from 84.6% to 85.3%.
+- Also from San Jose: each card's own event FAQ ("When does Christmas in the Park open in 2026?", "Is there a sensory-friendly
+  time?") holds dated sentences too, and the history timeline ("runs there to January 3, 2027") can disagree with the
+  card. `audit_guide.py` now flags sentences whose dates, with or without a year, are all in the past unless written in
+  the past tense. Removed-event names can hide behind a different apostrophe (Children’s vs Children's): search both.
+  NYC follow-up the same day: two event FAQs still said Bryant Park "opens October 28" and Santaland "opens November 27".
