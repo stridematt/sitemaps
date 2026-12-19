@@ -71,12 +71,18 @@ def main():
     # schema
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', post, re.S)
     bad, events, lists, refs, faq_ld = 0, {}, [], [], []
+    nogeo, pagegeo = set(), []  # Matt, Dec 19 2026: every event and the page itself carry coordinates
     def walk(o):
         if isinstance(o, list): [walk(x) for x in o]; return
         if not isinstance(o, dict): return
         t = o.get("@type")
         if t == "Event" and "#event-" in str(o.get("@id", "")):
             k = re.sub(r"-\d{8,12}$", "", o["@id"].split("#event-")[1]); events.setdefault(k, []).append(str(o.get("endDate") or o.get("startDate") or ""))
+            locs = [l for l in (o.get("location") if isinstance(o.get("location"), list) else [o.get("location")]) if isinstance(l, dict) and l.get("@type") != "VirtualLocation"]
+            if not any(isinstance(l.get("geo"), dict) and l["geo"].get("latitude") is not None for l in locs): nogeo.add(k)
+        if t in ("Article", "BlogPosting", "WebPage", "CollectionPage"):
+            cl = o.get("contentLocation")
+            pagegeo.append(f'{t}:{"geo" if isinstance(cl, dict) and isinstance(cl.get("geo"), dict) else "none"}')
         if t == "ItemList" and isinstance(o.get("itemListElement"), list):
             lists.append((o.get("name") or "", o.get("numberOfItems"), len(o["itemListElement"])))
             for li in o["itemListElement"]:
@@ -92,7 +98,8 @@ def main():
                    "ended_nodes": sorted({k for k, v in events.items() if v and max(x[:10] for x in v) < a.today}),
                    "cards_without_event": sorted(ids - set(events)), "events_without_card": sorted(set(events) - ids),
                    "list_count_mismatch": [l for l in lists if l[1] is not None and l[1] != l[2]],
-                   "stops_missing_card": sorted({f"{n}: {k}" for n, k in refs if k not in ids})}
+                   "stops_missing_card": sorted({f"{n}: {k}" for n, k in refs if k not in ids}),
+                   "events_without_coordinates": sorted(nogeo), "page_location": pagegeo}
 
     # FAQ: visible <details> whose summary is a question, against FAQPage
     vis = []
