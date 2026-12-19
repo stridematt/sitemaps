@@ -243,6 +243,21 @@
     + "@keyframes rtb-pulse{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(1.75);opacity:0}}"
     + "@media (max-width:759px),(hover:none){.rtb,.rtb-b{width:58px;height:58px}.rtb-tip{left:68px}.rtn{bottom:68px}.rtb-b svg{width:37px;height:42px}.rtb-b{transition:opacity .2s}"
     + "}"
+    // Dec 19 2026 (Matt, the day after Mediavine's ads went live: "can we move the bell on mobile to the top right corner
+    // of the screen on mobile under the header (or under the rail tip on city guides) it is interfereing iwth the ads so
+    // I need to move it up"). A phone: the bell sits in the top right corner, just under whatever is pinned to the top of
+    // the screen (the cookie bar, the header, a city guide's rail and its tip): .tp, with --rtb-top set by topMode().
+    // Its card opens downward from it, across the screen, so nothing of the bell is at the bottom where the ads are.
+    + ".rtb.tp{left:auto;right:10px;bottom:auto!important;top:var(--rtb-top,74px);width:48px;height:48px}"
+    + ".rtb.tp .rtb-b{width:48px;height:48px}.rtb.tp .rtb-b svg{width:30px;height:35px}"
+    + ".rtb.tp.open .rtb-b{opacity:1;pointer-events:auto}"
+    + ".rtb.tp .rtb-tip{left:auto;right:58px}"
+    + ".rtb.tp .rtn{position:fixed;left:10px;right:10px;width:auto;top:calc(var(--rtb-top,74px) + 56px);bottom:auto!important;max-height:calc(100vh - var(--rtb-top,74px) - 56px - 130px)!important}"
+    + ".rtb.tp .rtn:before{display:none}"
+    // On pages with the Invite a friend bar, the phone hub in Squarespace's header (rally-mobile-hub) hides this bell and
+    // shows a copy of it inside the bar at the bottom of the screen (html.rhub-dock, .rhub-bell). At the top the bell is
+    // itself again and the copy is not shown, so no bell is left at the bottom.
+    + "@media (max-width:759px){html.rhub-dock .rtb.tp:not(.open){visibility:visible!important;pointer-events:auto!important}html.rhub-dock .rhub-bell{display:none!important}}"
     // Dec 18 2026 (Matt: "update the bell to not auto open on the site. on desktop just have it shake same on mobile"):
     // the shake and the pulsing gold ring are no longer for phones only. Every bell shakes every few seconds until it has
     // been pressed once on the page (.seen); the pill-shaped bell in the header shakes without the round ring.
@@ -293,34 +308,24 @@
   // - it keeps 26px clear of the ad and its tab, the same room the plan bar keeps (--rtt-anch-gap), and 10px from
   //   anything else;
   // - while a full-screen layer covers it, it stays where it is.
-  var seen = [], lq = 0, MO = W.MutationObserver && new MutationObserver(soon), RO = W.ResizeObserver && new ResizeObserver(soon);
+  var lq = 0, MO = W.MutationObserver && new MutationObserver(soon);
   // run lift now and on each frame for about half a second, to follow an ad (or a bar) that slides
   function soon() {
     if (lq || gone) return;
     var n = lq = 1;   // busy until the last frame, so a change seen meanwhile does not start a second run
     (function f() { lift(); if (++n < 31 && !gone) requestAnimationFrame(f); else lq = 0; })();
   }
-  // the top of Google's bottom anchor ad once it has settled (its own height from the bottom of the screen, not where it
-  // is mid-slide), with its collapse tab; the screen height when there is none
-  function anchorTop(hh) {
-    var t = hh;
-    [].forEach.call(D.querySelectorAll("ins.adsbygoogle[data-anchor-status]"), function (a) {
-      if (seen.indexOf(a) < 0) { seen.push(a); MO && MO.observe(a, { attributes: !0 }); RO && RO.observe(a); }
-      var cs = getComputedStyle(a), r = a.getBoundingClientRect(), h = a.offsetHeight, up = 0;
-      if (a.getAttribute("data-anchor-status") != "displayed" || cs.position != "fixed" || cs.display == "none" || h < 10 || h > hh / 2 || (cs.bottom != "0px" && r.top < hh / 2)) return;
-      [].forEach.call(a.querySelectorAll("*"), function (c) { var q = r.top - c.getBoundingClientRect().top; if (q > up && q < 60) up = q; });
-      t = Math.min(t, hh - h - up);
-    });
-    return t;
-  }
+  // (Dec 19 2026: the watch on Google's AdSense anchor ad that was here went with AdSense. The probe below finds
+  // Mediavine's bottom ad like anything else pinned to the bottom of the screen.)
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
     if (gone || D.hidden) return;
     if (!nav && !isOpen && done()) { nav = 1; label(); }   // turned on from the Christmas Live page's own button, or the card just closed
     if (inHeader()) return;
+    if (topMode()) return;
     try {
       wrap.style.pointerEvents = "none";
-      for (var hh = W.innerHeight, at0 = anchorTop(hh), blind = 0, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = Math.max(base, at0 < hh ? Math.round(hh - at0 + 26) : 0), k = 0; k < 12; k++) {
+      for (var hh = W.innerHeight, at0 = hh, blind = 0, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = Math.max(base, at0 < hh ? Math.round(hh - at0 + 26) : 0), k = 0; k < 12; k++) {
         var top = null, hit = 0, gap = 10;
         // the bell's own box, plus a little below it: the very bottom edge on the first pass. (Dec 8: the first pass only
         // looked at the edge, so a pill floating 10px above it, the owner's "Ads off" note, sat on top of the bell.)
@@ -334,7 +339,6 @@
             if (pr && pr.height >= hh * .45) { blind = 1; return; }   // a full-screen layer (search, menu): it hides the bars
             if (!pr || pr.top <= hh * .25) return;
             hit = 1;
-            if (pin.closest("ins.adsbygoogle") || pin.querySelector("ins.adsbygoogle")) gap = 26;
             // Dec 9 2026 (Matt, a phone screenshot: "on mobile bell is hidden when you hide google ads move it up"). A
             // collapsed Google anchor ad leaves a thin bar with a tab (the arrow that brings it back) sticking out above
             // the bar, right where the bell is. The bar is the pinned element; the tab is a child outside the bar's own
@@ -367,6 +371,27 @@
   // (src/headnav.js, --rtt-hn-off), so the bell only follows it: its top changes and nothing else. Before, every scroll
   // frame took the bell's classes off and put them back with a forced layout in between (about 1,500 class changes in
   // one scroll down the events hub). The full fit runs again only when the pill or the room beside it changes.
+  // A phone (Dec 19 2026): the top right corner, under whatever is pinned to the top of the screen. The lowest bottom edge
+  // of: the cookie bar, the site header (it slides away on the way down a page; then the bell rises with it), a city
+  // guide's rail and the rail's tip while it shows. Only the top changes on a scroll.
+  var tpOn = !1, tpAt = -1, TOPS = "#rtt-cc,header#header,.rhj,.rhj__tip.is-on";
+  function topMode() {
+    var on = W.innerWidth < 760;
+    if (!on) { if (tpOn) { tpOn = !1; tpAt = -1; wrap.classList.remove("tp"); wrap.style.removeProperty("--rtb-top"); } return !1; }
+    var y = 0, hh = W.innerHeight;
+    try {
+      [].forEach.call(D.querySelectorAll(TOPS), function (el) {
+        var cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return;
+        if (cs.position !== "fixed" && cs.position !== "sticky" && el.id !== "header") return;
+        var r = el.getBoundingClientRect(); if (r.width < 40 || r.height < 8 || r.top > hh * .4 || r.height > hh * .6) return;
+        if (r.bottom > y) y = r.bottom;
+      });
+    } catch (e) {}
+    y = Math.max(8, Math.min(Math.round(y) + 8, Math.round(hh * .5)));
+    if (!tpOn) { tpOn = !0; wrap.classList.remove("hd", "ic"); wrap.style.left = wrap.style.top = wrap.style.bottom = ""; wrap.classList.add("tp"); }
+    if (y !== tpAt) { tpAt = y; wrap.style.setProperty("--rtb-top", y + "px"); }
+    return !0;
+  }
   var hk = "", hh0 = 0;
   function inHeader(scrolling) {
     var was = head, at = W.innerWidth >= 800 && D.querySelector(".header-display-desktop .rtt-hn-live"), r = at && at.getBoundingClientRect();
@@ -753,7 +778,7 @@
     // which the site's own watcher writes to <html> as --rtt-anch every half second; a layer opening or closing (classes
     // on <html> and <body>); and each anchor ad itself (anchorTop)
     if (MO) { MO.observe(D.body, { childList: !0, attributes: !0, attributeFilter: ["class"] }); MO.observe(H, { attributes: !0, attributeFilter: ["style", "class"] }); }
-    var sc = 0; W.addEventListener("scroll", function () { if (head && !sc) sc = requestAnimationFrame(function () { sc = 0; inHeader(1); }); }, { passive: !0 });
+    var sc = 0; W.addEventListener("scroll", function () { if ((head || tpOn) && !sc) sc = requestAnimationFrame(function () { sc = 0; if (tpOn) topMode(); else inHeader(1); }); }, { passive: !0 });
     var pv = 1;
     try {
       pv = (+sessionStorage.getItem("rtl-bell-pv") || 0) + 1; sessionStorage.setItem("rtl-bell-pv", String(pv));
