@@ -65,6 +65,7 @@ the edit with `--only`).
 |---|---|---|---|
 | Chicago (`/illinois-events/chicago/best-christmas-activities`) | 2026 | 115 cards, 371 dates: 51 live, 62 past, 1 cancelled (Winter Wonderland at Green Briar Park), 1 removed (Christmas Indoor Snow Foam Party, no host page found) | `out/chicago-il-2026.sql` |
 | Los Angeles (`/california-events/los-angeles/best-christmas-activities`) | 2026 | 87 cards, 139 dates: 35 live, 52 past (captured Dec 19 before the 52 ended cards came off) | `out/los-angeles-ca-2026.sql` |
+| San Diego (`/california-events/san-diego/best-christmas-activities`) | 2026 | 83 cards, 185 dates: 34 live, 49 past (captured Dec 19 before the 49 ended cards came off) | `out/san-diego-ca-2026.sql` |
 
 ## Read it back
 
