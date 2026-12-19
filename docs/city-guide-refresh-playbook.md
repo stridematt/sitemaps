@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -113,3 +113,23 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   card. `audit_guide.py` now flags sentences whose dates, with or without a year, are all in the past unless written in
   the past tense. Removed-event names can hide behind a different apostrophe (Children’s vs Children's): search both.
   NYC follow-up the same day: two event FAQs still said Bryant Park "opens October 28" and Santaland "opens November 27".
+- **San Francisco** (Dec 19): 39 of 71 cards had ended (32 left); archive PR #1493. All three day plans were built on
+  dates that had passed (Dec 5, 10, 12) and two stops had ended, so the plans and their TouristTrip schema were rebuilt
+  around Dec 22 and 23 with stops that run then (check each stop's own dates, Lightscape and ZooLights skip some nights).
+  The "Plan the season" timeline (`li.rtt-plan__row`) kept rows whose `#ev-` anchor had no card any more: drop any row
+  whose anchor has no card. Five FAQ questions about the Sausalito boat parade survived removal because the card was
+  named "Sausalito 39th Annual Lighted Boat Parade and Fireworks": search the FAQ for the short name too. One SF Ballet
+  card had Event nodes only for its first three dates (all past): one node spanning the run is enough. The page
+  cross-linked to Philadelphia as "the biggest list in the area": cross-links must be nearby guides.
+  Card text also held past dates ("pair it with the tree lighting on November 30", "enter the lottery before
+  November 23"): `audit_guide.py` now lists these under `inside_cards`. `uniqueness.py` now skips the shared UI (card
+  fact lists, share buttons, the shop box, the email gate) and must not be given the guide itself as a comparison.
+  San Francisco: 86.7%.
+
+## Browser helpers (admin tab)
+
+To save tokens, the admin tab keeps two helpers in localStorage: `rttlib` (window.RTT: load, rep, rx, cut, trust,
+stamp, when, ld, dropEvent, save, geoNeed, geoRun, geoQ, geoSet, geoApply) and `rttremove` (window.__rttRemove, the
+removal script reading window.__C, __I, __IDS, __FREE). Load once per page with `if(!window.RTT)eval(localStorage.rttlib)`;
+evaluating it again starts a new RTT and loses any geocoding in progress. If localStorage was cleared, paste them again
+from this repo's `tools/guides/` copies.

@@ -126,7 +126,24 @@ def main():
             stale.append(s[:240])
     gone = json.load(open(a.gone)) if a.gone else []
     named = [s[:240] for s in sents if any(g and g.lower() in s.lower() for g in gone)]
-    R["stale"] = {"past_dates": stale, "names_removed_events": named}
+    # inside the cards too (Dec 19 2026, San Francisco): a card's own paragraphs can still point at a date that passed
+    # ("pair it with the tree lighting on November 30", "enter the lottery before November 23"). The When line and the
+    # fact list are skipped: a run's start date there is fine.
+    card_stale = []
+    for m in re.finditer(r'<section class="rtt-pe-ride[^"]*" id="(ev-[^"]+)"', post):
+        end = post.find('class="rtt-pe-ride__book"', m.start()); c = post[m.start():end if end > 0 else m.start() + 20000]
+        c = re.sub(r"<dl\b.*?</dl>|<script\b.*?</script>", " ", c, flags=re.S)
+        for para in re.findall(r"<p\b[^>]*>(.*?)</p>", c, re.S):
+            for s in re.split(r"(?<=[.!?])\s+", text(para)):
+                ds = []
+                for mo, dy in re.findall(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})\b", s):
+                    y = today.year if MONTHS[mo] >= 9 else today.year + 1
+                    if today.month < 9: y = today.year
+                    try: ds.append(date(y, MONTHS[mo], int(dy)))
+                    except ValueError: pass
+                if ds and max(ds) < today and not re.search(r"\b(was|were|ran|opened|began|started|held|lit|ended|closed|since|in (19|20)\d\d)\b", s):
+                    card_stale.append(m.group(1)[3:40] + " :: " + s[:200])
+    R["stale"] = {"past_dates": stale, "names_removed_events": named, "inside_cards": card_stale}
 
     R["trust"] = {"gate": len(re.findall(r'<section class="rtt-ul\b', prose)), "book_promo": plain.count("Look inside the book"),
                   "min_read": len(re.findall(r"\bmin read\b", post)), "designed_by_us": plain.lower().count("designed by us"),
