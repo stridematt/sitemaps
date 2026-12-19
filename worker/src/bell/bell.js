@@ -30,7 +30,7 @@
   // leaves rtl-bell-cd, and the countdown card now shows on the gifts hub. So the chain is: any page (Watch Christmas
   // Live), Christmas Live (trains), the trains hub (events), the events hub (gifts), the gifts hub (countdown).
   // STEPS: the card, the page it shows on, the mark that starts it there, its title (also the bell's label as it rings).
-  var LIVE = "/christmas-live-around-the-world", TRAINS = "/christmas-train-rides", EVENTS = "/christmas-events-for-kids", GIFTS = "/best-christmas-gifts-for-kids", next = "", SS = null,
+  var LIVE = "/christmas-live-around-the-world", TRAINS = "/christmas-train-rides", EVENTS = "/christmas-events-for-kids", GIFTS = "/best-christmas-gifts-for-kids", next = "", pend = "", SS = null,
     STEPS = { trains: [LIVE, "rtl-bell-go", "Christmas trains sell out fast"], events: [TRAINS, "rtl-bell-ev", "Have plans this weekend?"], gifts: [EVENTS, "rtl-bell-gf", "Still need a Christmas gift?"], countdown: [GIFTS, "rtl-bell-cd", "Join our Christmas countdown"] },
     AFTER = { trains: "events", events: "gifts", gifts: "countdown" };
   try {
@@ -242,9 +242,13 @@
     + "@keyframes rtb-shake{0%,32%,100%{transform:rotate(0)}4%{transform:rotate(20deg)}9%{transform:rotate(-18deg)}14%{transform:rotate(14deg)}19%{transform:rotate(-10deg)}24%{transform:rotate(6deg)}28%{transform:rotate(-3deg)}}"
     + "@keyframes rtb-pulse{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(1.75);opacity:0}}"
     + "@media (max-width:759px),(hover:none){.rtb,.rtb-b{width:58px;height:58px}.rtb-tip{left:68px}.rtn{bottom:68px}.rtb-b svg{width:37px;height:42px}.rtb-b{transition:opacity .2s}"
+    + "}"
+    // Dec 18 2026 (Matt: "update the bell to not auto open on the site. on desktop just have it shake same on mobile"):
+    // the shake and the pulsing gold ring are no longer for phones only. Every bell shakes every few seconds until it has
+    // been pressed once on the page (.seen); the pill-shaped bell in the header shakes without the round ring.
     + ".rtb-b:before{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:50%;border:2px solid " + GOLD + ";opacity:0;pointer-events:none}"
-    + ".rtb.in:not(.seen) .rtb-b:before{animation:rtb-pulse 1.9s ease-out 1s infinite}"
-    + ".rtb.in:not(.seen) .rtb-b svg{animation:rtb-shake 3.4s ease-in-out 1s infinite}}"
+    + ".rtb.in:not(.seen):not(.hd) .rtb-b:before{animation:rtb-pulse 1.9s ease-out 1s infinite}"
+    + ".rtb.in:not(.seen) .rtb-b svg{animation:rtb-shake 3.4s ease-in-out 1s infinite}"
     // the bell as a way to Christmas Live only (notifications on, a reminder saved, or "No thanks"): it stays, quietly
     + ".rtb.q.in .rtb-b,.rtb.q.in .rtb-b svg,.rtb.q.in .rtb-b:before{animation:none!important}"
     + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.ring .rtb-b svg,.rtb.in .rtb-b:before,.rtb.hd.in .rtb-b,.rtn-e i,.rtn-wt i,.rtb-pt{animation:none!important}}"
@@ -491,24 +495,23 @@
       return r.width > 40 && r.height > 40 && r.bottom > 0 && r.top < W.innerHeight && cs.visibility !== "hidden" && +cs.opacity > .1;
     });
   }
-  // The bell rings again and says it (its label, for a moment), then the card opens. It waits for a video to be closed.
+  // The bell rings again and says it (its label, for a moment). Dec 18 2026 (Matt: "update the bell to not auto open on
+  // the site"): the card no longer opens by itself. The follow-up waits in the bell (pend), and the next press on the bell
+  // opens that card, in full. It waits for a video to be closed.
   function ring(tries) {
     if (gone || !next) return;
     var ae = D.activeElement;   // never while the visitor is typing (the hubs' own search boxes)
     if (isOpen || D.hidden || busy() || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) { if ((tries || 0) < 180) setTimeout(function () { ring((tries || 0) + 1); }, 1e3); else endNext(); return; }
     var tip = wrap.querySelector(".rtb-tip");
-    tip.textContent = STEPS[next][2];
+    tip.textContent = STEPS[next][2]; pend = next;
     wrap.classList.remove("ring"); void wrap.offsetWidth; wrap.classList.add("ring", "tip");
+    if (via === "auto") {   // one automatic ring per visit, and each follow-up rung by itself twice at most
+      mark("rtl-bell-au", "1");
+      try { var c = JSON.parse(get("rtl-bell-c") || "{}"); c[next] = (c[next] || 0) + 1; set("rtl-bell-c", JSON.stringify(c)); } catch (e) {}
+    }
+    ev("live_bell_" + next + "_shake", { via: via });
     loadLive(function () {
-      setTimeout(function () {
-        wrap.classList.remove("tip"); tip.textContent = tipText();
-        if (gone || isOpen || !next) return;
-        if (via === "auto") {   // one automatic card per visit, and each card by itself twice at most
-          mark("rtl-bell-au", "1");
-          try { var c = JSON.parse(get("rtl-bell-c") || "{}"); c[next] = (c[next] || 0) + 1; set("rtl-bell-c", JSON.stringify(c)); } catch (e) {}
-        }
-        open(next);
-      }, 1700);
+      setTimeout(function () { if (!isOpen) { wrap.classList.remove("tip"); tip.textContent = tipText(); } }, 5e3);
     });
   }
   function endNext() { next = ""; }
@@ -606,7 +609,7 @@
       }
     });
   }
-  function open(by) {
+  function open(by, full) {
     if (gone) return;
     if (!card) {
       card = D.createElement("div");
@@ -623,12 +626,13 @@
     how = by; ub = 0; fill();
     // a press on the bell is the visitor reading it: no badge and no opening by itself for a while. A card that opened by
     // itself leaves the badge. On a phone that card is short (card.mini): the title and the buttons, not half the screen.
-    if (by === "bell") { set("rtl-bell-s", String(Date.now())); set("rtl-bell-t", String(Date.now())); badge(0); }
-    card.classList.toggle("mini", by !== "bell");
+    if (by === "bell" || full) { set("rtl-bell-s", String(Date.now())); set("rtl-bell-t", String(Date.now())); badge(0); }
+    card.classList.toggle("mini", by !== "bell" && !full);
     // never taller than the room above whatever is pinned to the bottom of the screen
     try { var wr = wrap.getBoundingClientRect(); card.style.maxHeight = Math.max(240, (head ? W.innerHeight - wr.bottom - 12 : W.innerWidth < 760 ? wr.bottom : wr.top - 10) - 12) + "px"; } catch (e) {}
     loadLive();
     isOpen = !0; wrap.classList.remove("tip"); wrap.classList.add("seen");
+    var tp = wrap.querySelector(".rtb-tip"); if (tp) tp.textContent = tipText();   // the bell's own label again
     watch();
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (isOpen) wrap.classList.add("open"); }); });
     bell.setAttribute("aria-expanded", "true");
@@ -679,6 +683,7 @@
   bell.addEventListener("click", function () {
     if (isOpen) return close("bell");
     ev("live_push_bell_click", { state: nav ? "nav" : state() });
+    if (pend) { var p = pend; pend = ""; return open(p, 1); }   // the follow-up the bell rang for
     open("bell");
   });
   D.addEventListener("keydown", function (e) {
@@ -772,7 +777,7 @@
     }
     // the follow-ups: five seconds into the Christmas Live page, ten into the trains hub (the script itself arrives a few seconds in)
     if (next) return void setTimeout(ring, Math.max(1500, (next === "trains" ? 5e3 : 1e4) - performance.now()));
-    // Dec 9 2026 (Matt: "the new version does not auto open the tool tip. make it auto open it so they can see it and
+    // (Superseded Dec 18 2026: it now shakes and shows its label instead of opening.) Dec 9 2026 (Matt: "the new version does not auto open the tool tip. make it auto open it so they can see it and
     // they can close it if they want"). The bell's own card opens by itself for every visitor, about two seconds after
     // the bell arrives (after the sleigh has landed, where it flies), at most once every twelve hours (rtl-bell-t; a
     // press on the bell counts too). It waits while a video or dialog is open or the visitor is typing. This replaces
@@ -795,8 +800,10 @@
       if (Date.now() - t0 < 1800 || D.hidden || busy() || D.querySelector(".rtb-fly") || /google_vignette/.test(location.hash) || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
       clearInterval(poll);
       set("rtl-bell-n", String((+get("rtl-bell-n") || 0) + 1)); set("rtl-bell-t", String(Date.now()));
-      ev("live_push_invite_view", { placement: "site_invite", state: nav ? "nav" : state() });
-      open("auto");
+      // Dec 18 2026 (Matt: "not auto open ... just have it shake"): the bell rings and says what it is; no card
+      ev("live_bell_shake", { placement: "site_invite", state: nav ? "nav" : state() });
+      wrap.classList.remove("ring"); void wrap.offsetWidth; wrap.classList.add("ring", "tip");
+      setTimeout(function () { wrap.classList.remove("tip"); }, 5e3);
     }, 500);
   }
   start();
