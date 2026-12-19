@@ -399,18 +399,16 @@
     var on = W.innerWidth < 760 || (W.innerHeight < 520 && W.innerWidth < 1000);
     if (!on) { if (tpOn) { tpOn = tpIh = !1; tpAt = -1; wrap.classList.remove("tp", "ih"); H.classList.remove("rtb-ih"); wrap.style.removeProperty("--rtb-top"); wrap.style.removeProperty("--rtb-left"); } return !1; }
     var y = 0, hh = W.innerHeight;
-    // in the header row, just left of the menu button
-    var bg = D.querySelector(".header-display-mobile .header-burger"), br = bg && bg.getBoundingClientRect(),
-      ih = !!(br && br.width > 20 && br.height > 20 && br.left > 120 && br.bottom > 20 && br.bottom < hh * .5 && !D.body.classList.contains("header--menu-open"));
-    // a phone on its side, 800px wide or more: there the header's search is a round button right beside the menu
-    // (src/headnav.js), not a box that can give way, so the bell goes to the left of that button
-    var wide = ih && W.innerWidth >= 800, sb = wide && [].filter.call(D.querySelectorAll(".header-display-mobile .rtt-ss-btn--m"), function (el) { return el.getBoundingClientRect().width > 20; })[0],
-      sr = sb && sb.getBoundingClientRect();
+    // in the header row, just left of the menu button. A phone on its side, 800px wide or more, has the computer's
+    // header (src/headnav.js): there the bell goes at the end of the menu row, right after "More".
+    var wide = W.innerWidth >= 800, bg = wide ? [].filter.call(D.querySelectorAll("#header .rtt-hn-more>button"), function (el) { return el.getBoundingClientRect().width > 20; })[0] : D.querySelector(".header-display-mobile .header-burger"),
+      br = bg && bg.getBoundingClientRect(),
+      ih = !!(br && br.width > 20 && br.height > 20 && br.left > 120 && br.bottom > 20 && br.bottom < hh * .5 && (!wide || br.right + 62 < W.innerWidth) && !D.body.classList.contains("header--menu-open"));
     if (ih !== tpIh) { tpIh = ih; tpAt = -1; wrap.classList.toggle("ih", ih); if (!ih) wrap.style.removeProperty("--rtb-left"); }
     H.classList.toggle("rtb-ih", ih && !wide);
     if (ih) {
       if (!tpOn) { tpOn = !0; wrap.classList.remove("hd", "ic"); wrap.style.left = wrap.style.top = wrap.style.bottom = ""; wrap.classList.add("tp"); }
-      var ky = Math.round(br.top + (br.height - 40) / 2), kx = Math.round((sr && sr.width < 80 && sr.right > br.left - 48 ? sr.left : br.left) - 48);
+      var ky = Math.round(br.top + (br.height - 40) / 2), kx = Math.round(wide ? br.right + 10 : br.left - 48);
       if (ky * 1e4 + kx !== tpAt) { tpAt = ky * 1e4 + kx; wrap.style.setProperty("--rtb-top", ky + "px"); wrap.style.setProperty("--rtb-left", kx + "px"); }
       return !0;
     }
@@ -699,7 +697,7 @@
       card.addEventListener("touchend", function (e) { if (y0 === null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null; card.style.transition = card.style.transform = ""; if (dy > 70) close("swipe"); }, opt);
       wrap.appendChild(card);
     }
-    how = by; ub = 0; fill();
+    how = by; ub = 0; fill(); setTimeout(fit, 380); setTimeout(fit, 1800);
     // a press on the bell is the visitor reading it: no badge and no opening by itself for a while. A card that opened by
     // itself leaves the badge. On a phone that card is short (card.mini): the title and the buttons, not half the screen.
     if (by === "bell" || full) { set("rtl-bell-s", String(Date.now())); set("rtl-bell-t", String(Date.now())); badge(0); }
@@ -712,6 +710,16 @@
     watch();
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (isOpen) wrap.classList.add("open"); }); });
     bell.setAttribute("aria-expanded", "true");
+  }
+  // On a phone the card must not run under something else pinned to the screen: Mediavine's small video player sits
+  // over the bottom left and covered the videos and the last line. The card ends just above the first thing that is
+  // over it (it scrolls inside), unless that would leave it under 200px.
+  function fit() {
+    if (!card || !isOpen || !tpOn) return;
+    card.style.removeProperty("max-height");
+    var r = card.getBoundingClientRect(), y, f, el, to = 0;
+    for (y = r.top + 200; y < r.bottom - 4 && !to; y += 12) for (f = 1; f < 8; f += 3) { el = D.elementFromPoint(r.left + r.width * f / 8, y); if (el && !wrap.contains(el)) to = y; }
+    if (to > r.top + 200) card.style.setProperty("max-height", Math.round(to - r.top - 10) + "px", "important");
   }
   function close(method) {
     if (!isOpen) return;
@@ -765,6 +773,8 @@
   // Dec 19 2026: on a phone the card hangs from the bell in the header, so a tap anywhere outside it puts it away, as
   // people expect of a menu. (The sheet it used to be was closed with a swipe down.)
   D.addEventListener("click", function (e) { if (isOpen && tpOn && !gone && !wrap.contains(e.target)) close("outside"); }, !0);
+  // a tap on an ad never reaches the page (the ad is its own frame): the page losing focus to a frame is the sign
+  W.addEventListener("blur", function () { setTimeout(function () { var a = D.activeElement; if (isOpen && tpOn && !gone && a && a.tagName === "IFRAME" && !wrap.contains(a)) close("outside"); }, 0); });
   D.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && isOpen && !gone) { close("esc"); bell.focus(); }
   });

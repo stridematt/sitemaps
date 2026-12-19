@@ -460,3 +460,22 @@ last word of the address typed in. That is the 404 page working as built.
 
 Still to look at, not changed here: on a phone on its side at 800px wide or more the header shows the computer's menu
 and the phone's logo and buttons at the same time, overlapping. It was like that before the bell moved.
+
+### Dec 19 2026, after PR 1482: Matt, "make it better"
+
+PR 1482 checked live first: the sideways fix and the California post (430 wide at 430) are out. A page's first
+request after a deploy can still be the copy from before it (`x-rtt-page: stale-deploy`); the next one is new.
+
+- Tablets and phones on their side, 800 to 1099px wide, touch screens only: Squarespace showed its phone header and a
+  second menu button on top of the computer header that `worker/src/headnav.js` puts there from 800px. Two logos, two
+  search buttons, menu links under the logo, a header 201px tall. Both are hidden from 800px now; the header is the
+  same 164px as on a computer of that width and "More" opens by a tap. This is an iPad held either way.
+- A phone on its side at 800px or more therefore has the computer header and no menu button to sit beside. The bell
+  goes at the end of the menu row, right after "More" (`wide` in `topMode()`), instead of under the header where the
+  bottom ad covered it.
+- The bell's card no longer runs under Mediavine's small video player (bottom left): `fit()` ends the card 10px above
+  the first thing pinned over it, and the card scrolls inside. If that would leave under 200px the card is left whole.
+- A tap on an ad never reaches the page, so the card stayed open. The page losing focus to a frame now closes it.
+
+Tried on the live site with the new script and style at 320, 390, 740x360, 844x390, 932x430 (phones), 820x1180,
+1024x768 and 1180x820 (touch tablets), and 820 and 1440 (computers, unchanged).

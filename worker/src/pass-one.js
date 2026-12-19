@@ -16,6 +16,7 @@
    Only on the paywall page (/ad-free for someone without a pass). The member page is not touched.
    Off switch: PASS_ONE_ON. Tests: test/passone.test.mjs. Notes: docs/pass-popup.md ("The pass page on one screen"). */
 import { PROMO } from "./pass-promo.js";
+import { PASS_BOOK } from "./pass-book.js";
 
 export const PASS_ONE_ON = true;
 export const PASS_NAME = "Christmas Event Lifetime Pass";
@@ -225,5 +226,5 @@ export function passOne(html) {
   if (at < 0) return out;
   let head = out.slice(0, h);
   try { head = passSeo(head); } catch (e) { head = out.slice(0, h); }
-  return head + PASS_ONE_CSS + PASS_ONE_HEAD + out.slice(h, at) + PASS_ONE_HTML + PASS_ONE_JS + out.slice(at);
+  return head + PASS_ONE_CSS + PASS_ONE_HEAD + out.slice(h, at) + PASS_ONE_HTML + PASS_ONE_JS + PASS_BOOK + out.slice(at);   // Dec 19 2026: the signed book section (pass-book.js)
 }

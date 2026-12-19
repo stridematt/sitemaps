@@ -388,3 +388,42 @@ every page links to it, which is enough for it to be found.
 canonical and Product data present, no robots tag, accessibility check clean, the buy button still opens the sign-up
 window after the Squarespace renames. The header button fits at 1600 and 1728 wide. The 200 answer itself can only be
 checked once this is deployed.
+
+## The signed book (Dec 19 2026)
+
+Matt: "i want the sales page for lifetime pass to have a preview of the book like the home page and have the cta at the
+end of the book be get the lifetime pass to get a signed copy $16.99 value. Have a section called get a signed copy of
+Rally Takes The Train signed by Author Kelsey Lizee Cecil make it look as high quality and flip like the home page.
+make it convert"
+
+`worker/src/pass-book.js` adds a second section, `#rp1b`, under the one screen pass page
+(https://www.rallytakesthetrain.com/ad-free, for someone without a pass):
+
+- A pill on the line between the two sections, "Look inside your signed book", so people know there is more below.
+- The heading "Get a signed copy of Rally Takes the Train", with "Signed by author Kelsey Lizee Cecil" under it and a
+  green tag "Included with your pass, a $16.99 value".
+- The page-turning book from the home page: cover, title page, the first seven pages, the same page curl, arrows,
+  swipe, keys and thumbnails. It opens itself when it scrolls into view. The styles, pages and engine are a copy of the
+  home page's Squarespace code block "HOME 03 | Look inside (v3)", taken on Dec 19 2026. That block is not in this
+  repo, so a later change to the home page's book does not reach this copy.
+- The last page of the book: "That's 7 of 25 pages", "Finish the ride in a signed copy", and one button, "Get the
+  lifetime pass" with the price. The home page's last page sells the book (shop and Amazon); this one has neither.
+- An offer card: the cover with a "Signed by the author" seal, $16.99 struck through, "Free with your pass", three
+  lines (signed by Kelsey Lizee Cecil; 25 watercolor pages for ages 0 to 8; you pay only shipping, within the United
+  States) and the button "Get my pass and signed copy" with the price.
+
+Both buttons press the pass page's own button, so there is still one sign-up path. The words promise only what the
+pass gives today (`PASS_FAQ` in `worker/src/pass-one.js`): one signed copy, free, the buyer pays shipping, United
+States only. $16.99 is the shop price of the signed copy.
+
+Also on the pass page only: the "Watch Christmas happen live" card (`.rtl`, from the RallyPromo script in Squarespace's
+footer) is hidden. On a phone it covered half the screen, over the book and the button.
+
+Counted in Google Analytics: `pass_book_peek_click` (the pill), `pass_book_open` (first page turned),
+`pass_book_end` (reached the last page), `pass_book_cta_click` with `cta` = `book_end` or `book_offer`. A press also
+counts as `pass_cta_click`, as every pass button does.
+
+Off switch: `PASS_BOOK_ON`. Tests: `worker/test/passbook.test.mjs`.
+
+Seen while testing, not changed: Squarespace's sign-up window is still headed "Your Lifetime Christmas Event Pass"
+(the old word order).
