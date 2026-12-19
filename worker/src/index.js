@@ -10142,6 +10142,7 @@ function guideSeasonSeo(html, city, day) {
   const m = cp.match(/\/((?:british-columbia|ontario|alberta)-events\/[a-z-]+)\//), um = cp.match(/\/united-kingdom-events\/([a-z-]+)\//);
   let hl = ((m && CA_SEO_HL[m[1]]) || (um && UK_SEO_HL[um[1]]) || []).filter((h) => h[2] >= day).map((h) => h[0]);
   if (!hl.length) { try { hl = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 40).picks.map((x) => mdSponsorless(mdText(x[1]))); } catch (e) { hl = []; } }
+  hl = guideTopsOrder(html, hl, day);   // Dec 19 2026: each name once, short-lived events last
   const lead = `All ${n} Christmas events ${uk ? "for kids " : ""}in and near ${city} for ${yr}${fr ? `, ${fr} free` : ""}`, list = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
   const ds = [];
   for (let k = Math.min(3, hl.length); k >= 1; k--) for (const t of [". Dates, prices and day plans.", "."]) ds.push(`${lead}, with ${list(hl.slice(0, k))}${t}`);
@@ -10151,6 +10152,26 @@ function guideSeasonSeo(html, city, day) {
   return seoSwap(out, { title, desc });
 }
 __name(guideSeasonSeo, "guideSeasonSeo");
+/* Dec 19 2026: each card's name (lower case, as mdText reads it) and its last date, from the card's data-cal
+   ("d": [[date, start, end, runEnd], ...]); used to keep short-lived events out of the lead of a guide's description */
+function guideCardEnds(html) {
+  const out = new Map();
+  for (const m of String(html).matchAll(/data-cal="(\{[^"]*\})"/g)) {
+    try { const j = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&"));
+      const last = (j.d || []).map((r) => (r[3] && r[3] > r[0] ? r[3] : r[0])).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "")).sort().pop();
+      if (j.n && last) { const k = mdText(j.n).toLowerCase(); if (!out.has(k) || out.get(k) < last) out.set(k, last); } } catch (e) { }
+  }
+  return out;
+}
+/* Dec 19 2026: the names a guide's description may use, each once, with the events ending within four days moved behind
+   the ones that run longer (order otherwise kept) */
+function guideTopsOrder(html, tops, day) {
+  const seen = new Set(), uniq = (tops || []).filter((t) => { const k = mdText(t).toLowerCase().replace(/\s+/g, " ").trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return uniq;
+  const ends = guideCardEnds(html), soon = new Date(Date.parse(day + "T12:00:00Z") + 4 * 864e5).toISOString().slice(0, 10);
+  const short = (t) => { const e = ends.get(mdText(t).toLowerCase()); return !!e && e < soon; };
+  return uniq.filter((t) => !short(t)).concat(uniq.filter(short));
+}
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
   if (!isFr && !isDe && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
@@ -10212,6 +10233,11 @@ function guideSeo(html) {
     if (S.demand) { const lm = (t) => (S.landmark && S.landmark.re && S.landmark.re.test(t) ? 1 : 0), dm = (t) => (S.demand.test(t) ? 1 : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || dm(b[0]) - dm(a[0]) || a[1] - b[1]).map((x) => x[0]); }
     // Dec 7 2026 (Columbus, Nashville): a one-word or quoted landmark card is named as the city file names it
     if (S.landmark && S.landmark.name) tops = tops.map((t) => (S.landmark.re.test(t) && (t.split(" ").length < 2 || t.length > S.landmark.name.replace(/^the /, "").length || /&quot;|["“”]/.test(t) || /[A-Z]{4,} [A-Z]{4,}/.test(t)) ? S.landmark.name.replace(/^the /, "") : t));
+    /* Dec 19 2026 (Matt: "is the seo title and description optimized"): a name is named once (Chicago's two
+       Christkindlmarket cards both became "Christkindlmarket", so the description read "Christkindlmarket,
+       Christkindlmarket and ZooLights"), and an event whose last date is within four days goes behind the ones that run
+       longer, so a search result shown for days does not lead with a one-day event (Los Angeles: Holiday Sing-Along). */
+    tops = guideTopsOrder(html, tops, day);
     tops = tops.slice(0, 6);
     /* Dec 8 2026 (Matt: "use super metrics to update the seo title, description, and h1 of all flagship pages").
        Search Console, flagship guides, Nov 24 to Dec 7, 27,353 impressions: "events" queries 10,425 (3.8% CTR),
@@ -14331,7 +14357,7 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdRealModified, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, healBg, healFg, HEAL_BG, segReplace, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdRealModified, guideCardEnds, guideTopsOrder, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, healBg, healFg, HEAL_BG, segReplace, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
 export { siteDietOnly, originDiet, ORIGIN_DIET_SIGS };
 export { RTT_REDIRECTS, RTT_REDIRECT_KEYS, redirectTargets, flagshipWarm, wkPoolCountsLoad, wkPoolOthers, wkPoolCardsKey, wkPoolKvKey, wkPoolPrevDay };   // Dec 13 2026: state guide build speed (stateperf.test.mjs)
 export { healed, afterPage, afterPageOpen, afterPageRun };   // Dec 14 2026: state guide recount after the page, as a background build (staterecount.test.mjs)
