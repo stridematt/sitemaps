@@ -373,3 +373,21 @@ phone-sized test browser on the live page.
 Fix (`worker/src/cmp-clear.js`, on every page): "inert" is taken off `#cmpwrapper` whenever a pop-up puts it on, and
 the gift guide pop-up now waits while Mediavine's box is showing. Checked on the live page with the fix applied: with
 our pop-up open, the box opens on top and "Save + Exit" closes it.
+
+## On phones the bell is at the top right (Dec 19 2026)
+
+Matt, the day after Mediavine's ads went live: "can we move the bell on mobile to the top right corner of the screen on
+mobile under the header (or under the rail tip on city guides) it is interfereing iwth the ads so I need to move it up".
+
+- Under 760px wide the bell (`.rtb`) gets the class `tp`: fixed at the top right, 48px, 8px under whatever is pinned to
+  the top of the screen. `topMode()` in `bell.js` takes the lowest bottom edge of the cookie bar, the site header, a
+  city guide's rail (`.rhj`) and the rail's tip while it shows (`.rhj__tip.is-on`), and follows them on a scroll.
+- Its card opens downward from the bell, across the screen, instead of as a sheet at the bottom.
+- Pages with the Invite a friend bar: the phone hub in Squarespace's header (rally-mobile-hub v12, not in this repo)
+  hides the bell there and shows a copy of it inside the bar at the bottom. The bell's own styles now keep the real
+  bell showing at the top and hide the copy, so no bell is left at the bottom. The hub script itself is unchanged.
+- The code that lifted the bell above Google's AdSense anchor ad is gone (AdSense came out on Dec 18). Tablets and
+  computers are unchanged: in the header on computers, bottom left and lifted above pinned bars in between.
+- Checked on the live site at phone size with the new script, on a city guide, Our Story, the train rides page and a
+  gift guide: top right under the header (under the rail on the guide), tappable, the card opens, no bell at the
+  bottom. Not checked on a real phone.
