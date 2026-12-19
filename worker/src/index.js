@@ -2514,10 +2514,10 @@ var FOLDS = [
 var FOLD_T = {
   de: { "Who this guide is for, and how to use it": "Für wen dieser Ratgeber ist und wie ihr ihn nutzt", "Read it": "Lesen", "What’s on today and this weekend": "Was heute und am Wochenende los ist",
     "See the list": "Zur Liste", "Our top picks this season": "Unsere Top-Tipps der Saison", "See the picks": "Zu den Tipps", "picks": "Tipps", "What’s on December 26 to 30": "Was vom 26. bis 30. Dezember los ist",
-    "The sensory-friendly list": "Die Liste für reizarme Ausflüge", "Towns near ": "Orte rund um ", "See towns": "Orte ansehen", "towns": "Orte", "Keep the Christmas magic going": "Noch mehr Weihnachten", "See more": "Mehr ansehen" },
+    "The sensory-friendly list": "Die Liste für reizarme Ausflüge", "Towns near ": "Orte rund um ", "See towns": "Orte ansehen", "towns": "Orte", "Keep Christmas going": "Noch mehr Weihnachten", "See more": "Mehr ansehen" },
   fr: { "Who this guide is for, and how to use it": "À qui s’adresse ce guide, et comment l’utiliser", "Read it": "Lire", "What’s on today and this weekend": "Aujourd’hui et ce week-end",
     "See the list": "Voir la liste", "Our top picks this season": "Nos incontournables de la saison", "See the picks": "Voir la sélection", "picks": "sorties", "What’s on December 26 to 30": "Du 26 au 30 décembre",
-    "The sensory-friendly list": "La liste des sorties au calme", "Towns near ": "Villes autour de ", "See towns": "Voir les villes", "towns": "villes", "Keep the Christmas magic going": "Encore plus de Noël", "See more": "Voir plus" },
+    "The sensory-friendly list": "La liste des sorties au calme", "Towns near ": "Villes autour de ", "See towns": "Voir les villes", "towns": "villes", "Keep Christmas going": "Encore plus de Noël", "See more": "Voir plus" },
 };
 function foldLang(html) { const m = /<html[^>]*\blang="(de|fr)/i.exec(String(html).slice(0, 4000)); return m ? m[1].toLowerCase() : MD_DE ? "de" : MD_FR ? "fr" : ""; }
 function foldT(t, lang) { if (!lang || !FOLD_T[lang] || !t) return t; const T = FOLD_T[lang]; if (T[t]) return T[t]; for (const k of Object.keys(T)) if (k.endsWith(" ") && t.startsWith(k)) return T[k] + t.slice(k.length); return t; }
@@ -2555,8 +2555,8 @@ function foldPage(html) {
   out = out.replace(/(id="weekly-emails"[^>]*>\s*<div class="rtt-alc__p">\s*)<h4>/, '$1<h4 role="heading" aria-level="2">');
   // the perfect-day plans all start closed
   out = out.replace(/(<details class="rtt-pl__d" data-plan="[a-z]+") open>/g, "$1>");
-  // the "keep the Christmas magic going" link list
-  out = out.replace(/<p class="rtt-more-links\b[^"]*">[\s\S]*?<\/p>/, (p) => p.includes("rtt-fold") ? p : foldBar(foldT("Keep the Christmas magic going", FL), foldT("See more", FL), p, 0, ""));
+  // the "keep Christmas going" link list (was "magic", which the voice rules ban; Dec 19 2026)
+  out = out.replace(/<p class="rtt-more-links\b[^"]*">[\s\S]*?<\/p>/, (p) => p.includes("rtt-fold") ? p : foldBar(foldT("Keep Christmas going", FL), foldT("See more", FL), p, 0, ""));
   return out;
 }
 function explorerPage(html) {
