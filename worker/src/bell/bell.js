@@ -257,7 +257,20 @@
     + ".rtb.tp{left:auto;right:calc(16px + env(safe-area-inset-right,0px));bottom:auto!important;top:var(--rtb-top,74px);width:48px;height:48px;z-index:99999990;transform:translateY(-12px) scale(.8);transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s,top .22s ease-out}.rtb.tp.in{transform:none}"
     + ".rtb.tp .rtb-b{width:48px;height:48px}.rtb.tp .rtb-b svg{width:30px;height:35px}"
     + ".rtb.tp.open .rtb-b{opacity:1;pointer-events:auto}"
-    + ".rtb.tp .rtb-tip{left:auto;right:58px;max-width:calc(100vw - 104px);overflow:hidden;text-overflow:ellipsis}"
+    // Dec 19 2026, 5:08 AM (Matt: "nothing should pop out on mobile it should just shake and make peope want to click
+    // it"): no label slides out beside the bell on a phone. It shakes; its name stays on the button for screen readers.
+    + ".rtb.tp .rtb-tip{display:none!important}"
+    // The same message ("Let's do it and see how it works", of the in-header option): on a phone the bell sits IN the
+    // header row, between the search box and the menu button (.ih; topMode() gives --rtb-left and --rtb-top). The room
+    // comes from the search box, which ends 46px sooner (html.rtb-ih), leaving 8px either side of the bell. Nothing
+    // on the page is covered. When the header's menu button cannot be found, the bell is under the header as before.
+    + ".rtb.tp.ih{right:auto;left:var(--rtb-left,0px);width:40px;height:40px;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s}"
+    + ".rtb.tp.ih .rtb-b{width:40px;height:40px}.rtb.tp.ih .rtb-b svg{width:25px;height:29px}"
+    + "@keyframes rtb-pulse2{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(1.35);opacity:0}}.rtb.tp.ih.in:not(.seen) .rtb-b:before{animation-name:rtb-pulse2}"
+    // (the phone header is a grid, src/headnav.js; the search box fills its cell, so it is its width that gives way)
+    + "html.rtb-ih #header .header-display-mobile .rtt-ss-btn--m{width:calc(100% - 46px)!important;padding:0 8px!important;gap:6px!important}"
+    // the word "Search" still fits beside the bell on most phones (a size smaller); on the narrowest the box is its icon
+    + "html.rtb-ih #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{font-size:15px!important}@media (max-width:374px){html.rtb-ih #header .header-display-mobile .rtt-ss-btn--m{justify-content:center!important}html.rtb-ih #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{display:none!important}}"
     + ".rtb.tp .rtn{position:fixed;left:10px;right:10px;width:auto;top:calc(var(--rtb-top,74px) + 56px);bottom:auto!important;max-height:calc(100vh - var(--rtb-top,74px) - 56px - 130px)!important;max-height:calc(100dvh - var(--rtb-top,74px) - 56px - 130px)!important}"
     + ".rtb.tp .rtn:before{display:none}"
     // On pages with the Invite a friend bar, the phone hub in Squarespace's header (rally-mobile-hub) hides this bell and
@@ -380,12 +393,22 @@
   // A phone (Dec 19 2026): the top right corner, under whatever is pinned to the top of the screen. The lowest bottom edge
   // of: the cookie bar, the site header (it slides away on the way down a page; then the bell rises with it), a city
   // guide's rail and the rail's tip while it shows. Only the top changes on a scroll.
-  var tpOn = !1, tpAt = -1, TOPS = "#rtt-cc,header#header,.rtl-ms,.rhj,.rhj__tip.is-on";
+  var tpOn = !1, tpIh = !1, tpAt = -1, TOPS = "#rtt-cc,header#header,.rtl-ms,.rhj,.rhj__tip.is-on";
   function topMode() {
     // a phone, upright or on its side (under 520px tall: there the bottom-left bell had nowhere to go but over the header)
     var on = W.innerWidth < 760 || (W.innerHeight < 520 && W.innerWidth < 1000);
-    if (!on) { if (tpOn) { tpOn = !1; tpAt = -1; wrap.classList.remove("tp"); wrap.style.removeProperty("--rtb-top"); } return !1; }
+    if (!on) { if (tpOn) { tpOn = tpIh = !1; tpAt = -1; wrap.classList.remove("tp", "ih"); H.classList.remove("rtb-ih"); wrap.style.removeProperty("--rtb-top"); wrap.style.removeProperty("--rtb-left"); } return !1; }
     var y = 0, hh = W.innerHeight;
+    // in the header row, just left of the menu button
+    var bg = D.querySelector(".header-display-mobile .header-burger"), br = bg && bg.getBoundingClientRect(),
+      ih = !!(br && br.width > 20 && br.height > 20 && br.left > 120 && br.bottom > 20 && br.bottom < hh * .5 && !D.body.classList.contains("header--menu-open"));
+    if (ih !== tpIh) { tpIh = ih; tpAt = -1; wrap.classList.toggle("ih", ih); H.classList.toggle("rtb-ih", ih); if (!ih) wrap.style.removeProperty("--rtb-left"); }
+    if (ih) {
+      if (!tpOn) { tpOn = !0; wrap.classList.remove("hd", "ic"); wrap.style.left = wrap.style.top = wrap.style.bottom = ""; wrap.classList.add("tp"); }
+      var ky = Math.round(br.top + (br.height - 40) / 2), kx = Math.round(br.left - 48);
+      if (ky * 1e4 + kx !== tpAt) { tpAt = ky * 1e4 + kx; wrap.style.setProperty("--rtb-top", ky + "px"); wrap.style.setProperty("--rtb-left", kx + "px"); }
+      return !0;
+    }
     try {
       [].forEach.call(D.querySelectorAll(TOPS), function (el) {
         var cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return;

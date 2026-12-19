@@ -15,6 +15,7 @@
 
 import { PICK_BY_ID } from "./experience-picks.js";
 import { BK_TRACK } from "./bktrack.js";
+import { stripAds } from "./topstrip.js";
 export const EXP_PATH = "/experiences";
 // Dec 10 2026: demo behind noindex; Matt reviewed it through the day and asked to "improve the seo of this page", so
 // it is indexable now. Query strings stay noindex, follow; /experiences.md stays noindex (a plain-text copy).
@@ -1107,6 +1108,9 @@ export async function expServe(request, env, ctx, deps) {
   page = page.replace(/<meta name="robots"[^>]*>/, "");
   if (!/<link rel="alternate" type="text\/markdown"/.test(page)) page = page.replace("</head>", `<link rel="alternate" type="text/markdown" href="${EXP_PATH}.md" title="Christmas experiences as plain text"></head>`);
   // Site chrome (menu, search, header, popups) the same way every other page gets it.
+  // Dec 19 2026 (Matt, of the phone strip that was still on this page: "strip it"): this page is built outside the main
+  // path, so the header's phone strip was never switched off here (src/topstrip.js; it still said "Free Christmas Live App").
+  try { page = stripAds(page); } catch (e) {}
   try { page = deps.siteDiet ? deps.siteDiet(page, EXP_PATH) : deps.ssInject ? deps.ssInject(page, EXP_PATH) : page; } catch (e) {}
   page = noChatWidget(page);
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "cache-control": "public, max-age=600" } })).catch(() => {}));

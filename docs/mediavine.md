@@ -414,3 +414,23 @@ Matt: "you are an expert mobile designer. improve the bell positioning so it is 
   bell sits under it there.
 
 The script is 44,986 characters; the test's limit is 45,000.
+
+### In the header on phones, and nothing pops out (Dec 19, 5:08 AM)
+
+Matt, three answers in one message:
+
+- Of the old phone strip still on Experiences: "strip it". `worker/src/experiences.js` now runs `stripAds` on its page
+  (that page is built outside the main path, so `STRIP_ON = false` never reached it).
+- "nothing should pop out on mobile it should just shake and make peope want to click it." On a phone no label slides
+  out beside the bell any more (`.rtb.tp .rtb-tip{display:none}`). It shakes and pulses; its name stays on the button
+  for screen readers. Cards have not opened by themselves since Dec 18.
+- Of putting the bell inside the header row: "Let's do it and see how it works". On a phone the bell (40px) now sits in
+  the header, between the search box and the menu button, 8px from each, level with the menu button (`.rtb.tp.ih`,
+  placed by `topMode()` from the menu button's box). The search box gives up 46px (`html.rtb-ih`); the word "Search"
+  still fits from 375px wide, and under that the box shows its icon only. Nothing on the page is covered, so the rules
+  about the snow button, the chat greeting and the rail only matter in the fallback: when the phone header's menu
+  button is not found, the bell is under the header as before. Its card opens just under the header.
+
+Checked on the live site with the new script at 320, 360, 375, 390, 414 and 430 wide and on a phone on its side: bell
+in the header, gaps of 8px (6px at 320), no sideways scroll, tappable, the card opens, no label. To undo the in-header
+place only: make `ih` false in `topMode()`.

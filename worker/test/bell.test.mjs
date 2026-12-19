@@ -17,7 +17,8 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
   // Dec 19 2026: to 44,500 for the bell's place at the top right on phones (Matt: it was in the way of the ads at the
   // bottom), after the watch on the old AdSense anchor ad came out
   // and to 45,000 the same day for its polish there (alignment, the glide, the chat greeting, a phone on its side)
-  assert.ok(BELL_JS.length < 45000, "the bell stays small: " + BELL_JS.length);
+  // and to 46,600 for the bell inside the phone header (Matt: "Let's do it and see how it works")
+  assert.ok(BELL_JS.length < 46600, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   // Dec 18 2026: the shake and the pulsing ring are for every screen now, not phones only (outside any @media)
@@ -654,6 +655,22 @@ const push = (perm, answer) => (w) => {
     assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "138px", "8px under the Pause the snow button");
     t.w.pageYOffset = 400; t.w.dispatchEvent(new t.w.Event("scroll")); await wait(60); assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "68px", "down the page it is back under the header, and does not hop as links pass under it");
     t.w.close();
+    // Dec 19 2026, 5:08 AM (Matt: "nothing should pop out on mobile it should just shake", and of the in-header option:
+    // "Let's do it and see how it works"). With the phone header's menu button on the page, the bell sits IN the header
+    // row just left of it, level with it, and the search box gives up the room. No label pops out on a phone.
+    {
+      const ihPage = topPage.replace('<header id="header"></header>', '<header id="header"><div class="header-display-mobile"><button class="rtt-ss-btn rtt-ss-btn--m"></button><div class="header-burger" id="bg"></div></div></header>');
+      t = await bell((w) => { phone({ h: [0, 115] })(w); const g = w.Element.prototype.getBoundingClientRect; w.Element.prototype.getBoundingClientRect = function () { return this.id === "bg" ? (w.__bg || { left: 329, top: 62, width: 44, height: 44, right: 373, bottom: 106 }) : g.call(this); }; }, "/our-story", ihPage);
+      const b2 = t.q(".rtb"), root = t.w.document.documentElement;
+      assert.ok(b2.classList.contains("tp") && b2.classList.contains("ih") && root.classList.contains("rtb-ih"), "in the header row");
+      assert.equal(b2.style.getPropertyValue("--rtb-left"), "281px", "8px left of the menu button (40px wide)"); assert.equal(b2.style.getPropertyValue("--rtb-top"), "64px", "level with the menu button");
+      t.w.__bg = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 }; t.w.dispatchEvent(new t.w.Event("scroll")); await wait(60);
+      assert.ok(!b2.classList.contains("ih") && !root.classList.contains("rtb-ih"), "no menu button to sit beside: back under the header, and the search box has its room again"); assert.equal(b2.style.getPropertyValue("--rtb-top"), "123px");
+      t.w.close();
+      assert.ok(BELL_JS.includes(".rtb.tp .rtb-tip{display:none!important}"), "nothing pops out beside the bell on a phone");
+      assert.ok(BELL_JS.includes("html.rtb-ih #header .header-display-mobile .rtt-ss-btn--m{width:calc(100% - 46px)!important;"), "the search box ends 46px sooner");
+      assert.ok(/\.rtb\.tp\.ih\{right:auto;left:var\(--rtb-left,0px\);width:40px;height:40px/.test(BELL_JS));
+    }
     // a phone on its side: wide but short. It is the top right corner there too (the bottom-left bell ended up over the header).
     t = await bell((w) => { phone({ h: [0, 60] })(w); w.innerWidth = 780; w.innerHeight = 360; }, "/our-story", topPage); assert.ok(t.q(".rtb").classList.contains("tp"), "on its side"); assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "68px"); t.w.close();
     assert.ok(BELL_JS.includes("html.rhub-dock .rtb.tp:not(.open){visibility:visible!important;pointer-events:auto!important}html.rhub-dock .rhub-bell{display:none!important}"), "on pages with the invite bar the bell is not left in the bar at the bottom");
