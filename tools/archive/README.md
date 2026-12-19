@@ -81,8 +81,12 @@ Each morning through Christmas, ended cards are archived and then taken off the 
    safe in git from here, and Matt loads them with wrangler after merging.
 4. Only after the PR exists: run `tools/archive/remove_ended_browser.js` in a signed-in Squarespace admin tab, with the
    post's collection and item ids, the ids and the free count filled in. It backs the post up, removes the cards with
-   their plan rows, links and schema, lowers the summary box counts, and saves.
-5. Check the live page (cache buster) after about 10 minutes: the cards are gone and the title count matches.
+   their plan rows, links and schema, lowers the summary box counts, and saves. It also drops every FAQ question that
+   names an ended event, from the visible FAQ and the FAQPage data together. Its result lists `faqRewrite` (questions
+   whose answer only mentions an ended event: rewrite each by hand, the visible answer and the FAQPage answer with the
+   same words) and `faqMismatch` (must be empty: every visible question is in the FAQPage data and the other way round).
+5. Check the live page (cache buster) after about 10 minutes: the cards are gone, the title count matches, and no FAQ
+   question or answer still talks about an ended event as coming up.
 
 Chicago: path `/illinois-events/chicago/best-christmas-activities`, collection `6b10e10b24f12b0ed4da73d4`,
 item `6b10e1b25f40fe21c6e814b8`.

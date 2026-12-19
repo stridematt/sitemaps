@@ -595,7 +595,7 @@ Moved to **section 0** at the top of this file: it is the first step for every f
 7. **Database and hubs**: `GET /api/city-page?path=<path>` is live; the hub, state guide, home page and sitemap link it.
 8. **Search Console** after 1 to 2 weeks: the city's queries, its train queries and its biggest event names.
 9. **Dates**: both `datePublished` values on the served page (Squarespace's own Article schema and our BlogPosting) are the launch day, and
-   `dateModified` is today (the Worker sets it). Check with `curl -s <url> | grep -o '"datePublished":"[^"]*'`.
+   `dateModified` is the post's last real save in Squarespace (the Worker copies it into every block, in city time). Check with `curl -s <url> | grep -o '"datePublished":"[^"]*'`.
    **Address and indexing**: old address 301s to the new one; canonical, `og:url` and breadcrumb use the new one; an
    `og:image` (1200×630) is present; the page is indexable and new event pages are noindexed until Matt reviews them.
 10. **Design against NYC** (3.4): "Who this guide is for", history, FAQ and sources collapsed; no banner image, no
@@ -937,8 +937,11 @@ What the Worker does now (`guideSeo`, `mdAudience`, `citySeo`, `ukCitySeo`):
 - Guides without a weekend page (23): on a weekday with events on today, the title says "Today & This Weekend", in the
   same way as the weekend pages. The UK guides use "Today and This Weekend". The English Frankfurt guide names
   "Christmas Market & Events", because 69% of its impressions are market searches.
-- Dates: every guide's byline says "Updated <today>". `mdFreshDates` now adds that line when the byline only showed
-  the reading time (Toronto, Paris and others), and the page's own schema `dateModified` is today.
+- Dates: every guide's byline says "Updated <date>". `mdFreshDates` now adds that line when the byline only showed
+  the reading time (Toronto, Paris and others). Since Dec 19 2026 (Matt: "make sure the page is not auto updating and
+  that we are only updating when we are actually updating") that date and every `dateModified` are the post's real last
+  save in Squarespace (`mdRealModified`), in the city's time, never the hour the page was built. The reading time
+  ("91 min read") is taken off the byline.
 
 Re-run the Search Console pull before the next change; refresh `GUIDE_PARADE` from the same query.
 

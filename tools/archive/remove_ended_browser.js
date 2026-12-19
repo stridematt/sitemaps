@@ -4,15 +4,45 @@
 // many of them were free ("free"). It backs the post up in IndexedDB (rtt-sqsp-sync, store backups, key item@updatedOn),
 // removes each card with its plan row, list entries, pills and schema nodes, repoints any prose link to the event's own
 // page, lowers the summary box counts ("N Christmas events for kids", "N free events"), checks the result and saves.
-// Returns JSON: put status, saved-same, cards before and after, and the new counts.
+// Dec 19 2026 (Matt: "removes or rewrites FAQ questions about events that have ended, keeping the visible FAQ and its
+// search data matched"): a question that names an ended event (visible <details> and its FAQPage Question) goes,
+// together. A question that only mentions one in its answer is listed in "faqRewrite" for a hand rewrite (both copies).
+// Returns JSON: put status, saved-same, cards before and after, the new counts, faq removed, faqRewrite, and faqMismatch
+// (questions in the visible FAQ but not the FAQPage data, or the other way round; empty when they match).
 await (async () => {
 const COL = "__COL__", ITEM = "__ITEM__", IDS = __IDS__, FREE_REMOVED = __FREE__;
+const NAMES = [];
+const txt = (h) => String(h).replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;|&rsquo;|&lsquo;/g, "\u2019").replace(/'/g, "\u2019").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const key = (t) => txt(t).toLowerCase().replace(/[^a-z0-9\u00e0-\u00ff\u2019 ]/g, " ").replace(/\s+/g, " ").trim();
+// the part of an event name a question would use: "Kohlights: A Holiday Lightacular" -> "kohlights"; short names stay whole
+const nameKeys = (n) => { const k = key(n), head = key(String(n).split(/[:(\u2013\u2014|]| - /)[0]); return [...new Set([k, head.length >= 8 ? head : k])]; };
+function cleanFaq(H, names) {
+  const ks = names.flatMap(nameKeys).filter((k) => k.length >= 6), hit = (t) => { const s = " " + key(t) + " "; return ks.some((k) => s.includes(" " + k + " ")); };
+  const removed = [], rewrite = [];
+  H = H.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g, (all, q, a) => {
+    if (hit(q)) { removed.push(txt(q)); return ""; } if (hit(a)) rewrite.push(txt(q)); return all; });
+  const gone = new Set(removed.map(key)), vis = [];
+  H.replace(/<div class="rtt-post__faq">([\s\S]*?)<\/div>/g, (all, x) => { x.replace(/<summary>([\s\S]*?)<\/summary>/g, (m, q) => (vis.push(key(q)), m)); return all; });
+  const ld = [];
+  H = H.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (all, a, body, b) => {
+    if (!body.includes('"FAQPage"')) return all; let j; try { j = JSON.parse(body); } catch (e) { return all; }
+    const walk = (o) => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== "object") return;
+      if (o["@type"] === "FAQPage" && Array.isArray(o.mainEntity)) { o.mainEntity = o.mainEntity.filter((q) => { const n = q && q.name;
+          if (gone.has(key(n)) || hit(n)) { if (!gone.has(key(n))) removed.push(txt(n)); return false; }
+          if (hit(JSON.stringify(q.acceptedAnswer || "")) && !rewrite.includes(txt(n))) rewrite.push(txt(n)); ld.push(key(n)); return true; }); }
+      for (const k of Object.keys(o)) walk(o[k]); };
+    walk(j); return a + JSON.stringify(j).replace(/</g, "\\u003c") + b; });
+  const vs = new Set(vis), ls = new Set(ld);
+  const mismatch = [...vis.filter((q) => !ls.has(q)).map((q) => "visible only: " + q), ...ld.filter((q) => !vs.has(q)).map((q) => "data only: " + q)];
+  return { H, removed: [...new Set(removed)], rewrite, mismatch };
+}
 function removeCards(H, ids) {
   const fail = (m) => { throw new Error(m); };
   const cardAt = (h, i) => { const rx = /<section\b|<\/section>/g; rx.lastIndex = i; let d = 0, x; while ((x = rx.exec(h))) { if (x[0][1] === "s") d++; else { d--; if (!d) return x.index + 10; } } };
   const slugs = new Map();
   for (const id of ids) { const i = H.indexOf('<section class="rtt-pe-ride" id="' + id + '"'); if (i < 0) fail("no card " + id); const e = cardAt(H, i);
-    slugs.set(id, (H.slice(i, e).match(/data-rtt-evp="([^"]+)"/) || [])[1]); let a = i; while (a > 0 && /\s/.test(H[a - 1])) a--; H = H.slice(0, a) + H.slice(e); }
+    slugs.set(id, (H.slice(i, e).match(/data-rtt-evp="([^"]+)"/) || [])[1]);
+    NAMES.push(txt((H.slice(i, e).match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "")); let a = i; while (a > 0 && /\s/.test(H[a - 1])) a--; H = H.slice(0, a) + H.slice(e); }
   for (const id of ids) {
     const re = new RegExp('<a\\b[^>]*href="#' + id + '"[^>]*>', "g"); let m;
     while ((m = re.exec(H))) { const s = m.index, aEnd = H.indexOf("</a>", s) + 4, before = H.slice(Math.max(0, s - 400), s);
@@ -38,6 +68,7 @@ await new Promise((res, rej) => { const o = indexedDB.open("rtt-sqsp-sync"); o.o
 let H = b.html; const n0 = (H.match(/<section class="rtt-pe-ride" id=/g) || []).length;
 H = removeCards(H, IDS);
 const n1 = (H.match(/<section class="rtt-pe-ride" id=/g) || []).length;
+const fq = cleanFaq(H, NAMES); H = fq.H;
 let events = null, free = null;
 H = H.replace(/<strong>\d+ Christmas events for kids<\/strong>/g, () => (events = n1, "<strong>" + n1 + " Christmas events for kids</strong>"));
 H = H.replace(/<strong>(\d+) free events<\/strong>/g, (m, k) => (free = Math.max(0, +k - FREE_REMOVED), "<strong>" + free + " free events</strong>"));
@@ -47,5 +78,5 @@ b.html = H; b.wysiwyg.source = H; if (!v.authorId) v.authorId = Static.SQUARESPA
 const crumb = decodeURIComponent((document.cookie.match(/(?:^|; )crumb=([^;]+)/) || [])[1] || "");
 const p = await fetch(URL, { method: "PUT", credentials: "include", headers: { "Content-Type": "application/json", "X-CSRF-Token": crumb }, body: JSON.stringify(v) });
 const back = await (await fetch(URL, { credentials: "include" })).json();
-return JSON.stringify({ put: p.status, same: back.body.layout.rows[0].columns[0].blocks[0].value.html === H, cards: [n0, n1], events, free });
+return JSON.stringify({ put: p.status, same: back.body.layout.rows[0].columns[0].blocks[0].value.html === H, cards: [n0, n1], events, free, faqRemoved: fq.removed, faqRewrite: fq.rewrite, faqMismatch: fq.mismatch });
 })()

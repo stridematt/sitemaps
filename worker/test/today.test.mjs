@@ -488,6 +488,22 @@ console.log(`${n} today-page tests passed`);
   console.log("ok fresh dates");
 }
 
+// Dec 19 2026: the page's modified date is the post's real last edit (Squarespace's own meta), in the city's time,
+// never the hour the page was built; the "min read" comes off the byline
+{
+  const h = '<head><link rel="canonical" href="https://www.rallytakesthetrain.com/illinois-events/chicago/best-christmas-activities"/><meta itemprop="dateModified" content="2026-12-18T23:56:00-0800"/></head><p class="rtt-post__meta"><span>Updated <time datetime="2026-12-03T15:00:00-08:00">December 3, 2026</time></span><span aria-hidden="true"> &middot; </span><span>91 min read</span></p>';
+  const r = M.mdRealModified(h, "-06:00");
+  if (!r || r.day !== "2026-12-19" || r.stamp !== "2026-12-19T01:56-06:00") throw new Error("real modified: " + JSON.stringify(r));
+  const r2 = M.mdRealModified(h, "");
+  if (!r2 || r2.day !== "2026-12-18" || r2.stamp !== "2026-12-18T23:56-08:00") throw new Error("real modified no off: " + JSON.stringify(r2));
+  if (M.mdRealModified("<head></head>", "-06:00") !== null) throw new Error("real modified none");
+  const o = M.mdFreshDates(h, r.day, r.stamp);
+  if (!o.includes('<p class="rtt-post__meta"><span>Updated <time datetime="2026-12-19T01:56-06:00">December 19, 2026</time></span></p>') || /min read/.test(o)) throw new Error("byline: " + o.slice(o.indexOf("rtt-post__meta") - 10));
+  const o2 = M.mdFreshDates('<p class="rtt-post__meta"><span>12 min read</span></p>', "2026-12-19", "2026-12-19T01:56-06:00");
+  if (/min read/.test(o2) || !o2.includes("Updated")) throw new Error("byline with only the reading time: " + o2);
+  console.log("ok real modified");
+}
+
 // A today page with events on is indexable; one with nothing on today or this weekend asks not to be indexed
 {
   if (/<meta name="robots" content="noindex/.test(wk)) throw new Error("today page with events must stay indexable");
