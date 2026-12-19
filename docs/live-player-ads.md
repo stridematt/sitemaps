@@ -115,3 +115,11 @@ Matt: "on the ad screen when it stops. if they do not do anything auto scroll to
 `LA_AUTO_MS = 2000`. The count starts when the ad is really in the card and runs along the bottom of Next video. A
 touch, click, key, wheel, the mouse over the ad, or a click into the ad stops it, and the card then waits as before. It
 does not count while the tab is in the background. GA4: `live_ad_continue` with `method: "auto"`.
+
+## Get the app in the player (Dec 18 2026)
+
+Matt: "how can we incldeu the download app butotn into the player". `src/liveapp.js` adds Get the app to each video's
+action row, after the event link. It presses the globe's own install button (`.rally-globe .keep .ki`): where the
+browser has an install window it opens over the video; elsewhere (iPhone) the player closes and the page goes to the
+globe's instructions. Hidden wherever the globe's button is hidden. GA4: `live_player_app_click` (`method`:
+`install_prompt` or `steps`). Tests: `test/liveapp.test.mjs`.
