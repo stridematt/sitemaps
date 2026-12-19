@@ -123,3 +123,11 @@ action row, after the event link. It presses the globe's own install button (`.r
 browser has an install window it opens over the video; elsewhere (iPhone) the player closes and the page goes to the
 globe's instructions. Hidden wherever the globe's button is hidden. GA4: `live_player_app_click` (`method`:
 `install_prompt` or `steps`). Tests: `test/liveapp.test.mjs`.
+
+## One row of buttons under a video on phones (Dec 18 2026)
+
+Matt: "some of the video is cut off with all the buttons improve layout on mobile of buttons". `src/liveacts.js`
+(added by `liveApp`): at 520px and narrower the action row does not wrap. Four buttons, one line, 44px tall, sliding
+sideways; the dark block over the video went from 356px to 268px on a 588px screen. A sideways drag on the row is kept
+from the player (which would change the video); an up or down swipe from the row still changes it.
+Tests: `test/liveacts.test.mjs`.

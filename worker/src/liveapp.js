@@ -16,6 +16,8 @@
 
    The globe and its player belong to the rally-social Worker's embed.js and are not changed: a button is added to
    the action row, the way Search events is (src/livesearch.js), and the globe's button is pressed, not replaced. */
+import { liveActs } from "./liveacts.js";
+
 export const LAPP_LABEL = "Get the app";
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 7.5v6.5m-2.6-2.4L12 14.2l2.6-2.6"/><path d="M10.4 18h3.2"/></svg>';
 
@@ -72,5 +74,6 @@ export function liveApp(html) {
   if (b < 0) return out;
   const h = out.indexOf("</head>");
   const head = h > 0 ? out.slice(0, h) + LAPP_CSS + out.slice(h, b) : out.slice(0, b);
-  return head + `<script data-cfasync="false" id="rtt-lapp-js">${LAPP_JS}</script>` + out.slice(b);
+  // liveActs (src/liveacts.js): on phones the action row, now four buttons long, is one line that slides
+  return liveActs(head + `<script data-cfasync="false" id="rtt-lapp-js">${LAPP_JS}</script>` + out.slice(b));
 }
