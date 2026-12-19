@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { JSDOM, VirtualConsole } from "jsdom";
 const quiet = () => { const v = new VirtualConsole(); v.on("jsdomError", (e) => { if (!/Not implemented/.test(e.message)) console.error(e); }); return v; };
 import { rallyEngineSvg } from "../src/group/index.js";
+import { BAR_PLACE } from "../src/group/index.js";
 import { GROUP_JS, GROUP_JS_PATH, GROUP_LOADER, groupInject, kindOf, groupLoader, groupApi, groupAsset, cleanName, isGroupPage, view, GROUP_MAX, JOIN_MAX_HOUR } from "../src/group/index.js";
 
 const SITE = "https://www.rallytakesthetrain.com";
@@ -42,7 +43,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   const a = groupInject(page, EV);
   assert.ok(a.includes('id="rtt-grp0"') && a.indexOf('id="rtt-grp0"') < a.indexOf("</head>"), "loader in head");
   assert.equal(groupInject(a, EV), a, "once");
-  assert.equal(groupInject(page, "/our-story"), page, "only on event pages and guides");
+  assert.ok(!groupInject(page, "/our-story").includes('id="rtt-grp0"'), "the loader only on event pages and guides (every page gets the small bar placer, Dec 18 2026)");
   assert.ok(GROUP_LOADER.includes(GROUP_JS_PATH), "loader points at the script");
   assert.ok(/\.rgi-land \.riw\{display:none!important\}/.test(GROUP_LOADER), "the old card is hidden from the first paint on a landing");
   const r = groupAsset(GROUP_JS_PATH, "GET");
@@ -536,6 +537,32 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
   assert.deepEqual([...h.querySelectorAll(".rgh-sh")].map((x) => x.textContent), ["Share Christmas Live", "They watch with you", "New videos every day"]);
   assert.ok(!/[\u2013\u2014!]/.test(h.textContent + sheet.textContent) && !/magical/i.test(h.textContent + sheet.textContent), "voice");
   console.log("ok christmas live");
+}
+
+// the bar sits right above what is really showing at the bottom on a computer (Mediavine's box is 400px around a 90px ad)
+{
+  const o = groupInject(`<html><head></head><body></body></html>`, "/our-story");
+  assert.ok(o.includes('id="rtt-grp-pl"') && !o.includes('id="rtt-grp0"'), "every page gets the placer; only invite pages get the loader");
+  assert.equal(groupInject(o, "/our-story"), o, "once");
+  const both = groupInject(`<html><head></head><body></body></html>`, EV);
+  assert.ok(both.includes('id="rtt-grp-pl"') && both.includes('id="rtt-grp0"'));
+  const run = async (wide, withPlan) => {
+    const dom = new JSDOM(`<!doctype html><html><head></head><body><div class="rib" style="bottom: 410px;"></div><div id="fixed_container_bottom"><div id="adhesion_desktop_wrapper" class="adhesion_wrapper"></div></div>${withPlan ? '<div class="rpl-bar"></div>' : ""}</body></html>`,
+      { url: SITE + "/our-story", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });
+    const W = dom.window, D = W.document;
+    W.innerHeight = 1148; W.matchMedia = () => ({ matches: wide });
+    const rect = (top, h) => () => ({ top, bottom: top + h, height: h, left: 0, width: 600 });
+    D.getElementById("fixed_container_bottom").getBoundingClientRect = rect(748, 400);
+    D.querySelector(".adhesion_wrapper").getBoundingClientRect = rect(1058, 90);
+    if (withPlan) D.querySelector(".rpl-bar").getBoundingClientRect = rect(977, 57);
+    W.eval(BAR_PLACE.replace(/^<script[^>]*>|<\/script>$/g, ""));
+    await new Promise((r) => setTimeout(r, 20));
+    const H = D.documentElement, out = [H.classList.contains("rgd"), H.style.getPropertyValue("--rgd-b")]; W.close(); return out;
+  };
+  assert.deepEqual(await run(true, false), [true, "100px"], "10px above the 90px ad, not above the 400px box");
+  assert.deepEqual(await run(true, true), [true, "181px"], "above the My Christmas plan bar when that is showing");
+  assert.deepEqual(await run(false, false), [false, ""], "phones are left to the mobile hub");
+  console.log("ok bar above the ad");
 }
 console.log("group tests passed");
 process.exit(0);   // the bar watcher keeps a timer in each test window
