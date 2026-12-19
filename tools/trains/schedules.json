@@ -5354,15 +5354,17 @@
 "source": "https://www.samshortline.com/cordeleholidaytrain",
 "status": "none",
 "from": "guide",
-"checked": "2026-12-09",
+"checked": "2026-12-18",
 "departures": 14,
 "sold_times": {
-"2026-12-12": [
-"15:30"
+"2026-12-18": [
+"17:00",
+"18:30"
 ],
 "2026-12-19": [
 "15:30",
-"17:00"
+"17:00",
+"18:30"
 ]
 }
 },
