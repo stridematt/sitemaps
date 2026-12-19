@@ -2,6 +2,7 @@ import { adSpot } from "./adspot.js";
 import { joinFlight, flightLive } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
 import { liveAds } from "./liveads.js";   // Dec 16 2026: an AdSense unit between videos in the Christmas Live player
 import { livePlayerBar } from "./playerbar.js";   // Dec 18 2026: Mediavine's bottom banner stays in view under the player
+import { liveWheels } from "./livewheels.js";   // Dec 18 2026: carriage wheels stop with the train
 import { liveQuiet } from "./livequiet.js";   // Dec 18 2026: the page goes quiet behind the player
 import { liveApp } from "./liveapp.js";   // Dec 18 2026: Get the app in the player
 import { liveCalm } from "./livecalm.js";
@@ -872,7 +873,7 @@ export function liveBelow(html) {
     if (liveSchema(J)) hit = true;
     return hit ? o + JSON.stringify(J).replace(/<\//g, "<\\/") + c : all;
   });
-  return liveQuiet(liveApp(liveCalm(liveSearch(livePlayerBar(liveAds(liveRails(out)))))));   // liveCalm, Dec 18 2026: fewer things floating over this page (src/livecalm.js) //   // Dec 18 2026: Search events in the player, in place of the Christmas plan (src/livesearch.js)
+  return liveWheels(liveQuiet(liveApp(liveCalm(liveSearch(livePlayerBar(liveAds(liveRails(out))))))));   // liveCalm, Dec 18 2026: fewer things floating over this page (src/livecalm.js) //   // Dec 18 2026: Search events in the player, in place of the Christmas plan (src/livesearch.js)
   // (Dec 16 2026: liveAds is the ad between videos in the player, src/liveads.js)
 }
 /* Structured data audit (Dec 12 2026, Matt: "audit the structured data for this page so that it ranks"). What was missing
