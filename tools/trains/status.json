@@ -812,7 +812,7 @@
   "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
   "checked": "2026-12-18",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged). price_high is the top seat fare, as on the Clewiston ride; the private car for up to 14 is $1,800.",
-  "tickets": "Last trains: on the morning of December 18 the 4:00 pm train had seats that day (the 10:00 am and 1:00 pm were gone), and all three trains (10:00 am, 1:00 pm and 4:00 pm) on December 19 and 20 had seats, the December 19 4:00 pm down to 2 spots (checked December 18, 2026)",
+  "tickets": "Last weekend: on the evening of December 18 the booking calendar had the 10:00 am and 1:00 pm trains on Saturday, December 19 (the 4:00 pm was waitlist only) and all three trains, 10:00 am, 1:00 pm and 4:00 pm, on Sunday, December 20, the last day of the season (checked December 18, 2026)",
   "price": "Deluxe Coach $60 ages 15 and up, $50 ages 4 to 14; Open Air Car $60; First Class Fort Mitchell $75 a seat or $300 a table for 4; Palmdale family table for 4 $340; Tavern (21+) $95; Observation (21+) $105; private car for up to 14 $1,800",
   "price_low": 50,
   "price_high": 105,
@@ -863,7 +863,8 @@
     "per person"
    ]
   ],
-  "few_left": true
+  "few_left": null,
+  "sold_dates": []
  },
  "md-walkersville-christmas-lights-train": {
   "status": "update",

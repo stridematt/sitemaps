@@ -4995,8 +4995,17 @@
 "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
-"departures": 12
+"checked": "2026-12-18",
+"departures": 12,
+"sold_times": {
+"2026-12-18": [
+"10:00",
+"13:00"
+],
+"2026-12-19": [
+"16:00"
+]
+}
 },
 "fl-williston": {
 "sched": {
