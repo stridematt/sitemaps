@@ -42426,6 +42426,14 @@
     "It is the holiday train for Albany and Saratoga families. Bigger groups can book a heated private lounge for up to 15 or rent the caboose outright, which makes a grandparent trip easy."
    ],
    "id": "ny-corinth",
+   "sold_times": {
+    "2026-12-19": [
+     "17:00"
+    ],
+    "2026-12-20": [
+     "15:00"
+    ]
+   },
    "anchor": "ride-corinth",
    "state": "new-york",
    "st": "NY",
@@ -42470,7 +42478,7 @@
    "price_low": 18,
    "price_high": 890,
    "free": false,
-   "tickets": "Last 4 days: on December 18 the 5:00 pm train that day had seats and the 7:00 pm 2 spots; December 19 had open seats at 1:00 pm and 1 to 3 spots at 3:00, 5:00 and 7:00 pm; December 20 had open seats at 1:00 and 7:00 pm and 1 to 3 spots at 3:00 and 5:00; December 23 had open seats at 5:00 and 7:00 pm (checked December 18, 2026)",
+   "tickets": "Last spots left: on the evening of December 18 the booking calendar had, for Saturday, December 19, First Class seats ($50 adults, $40 kids) at 1:00 pm, 2 spots at 3:00 pm and 3 spots at 7:00 pm, with only the $200 cab ride left at 5:00 pm; for Sunday, December 20, seats at 1:00 and 7:00 pm and 3 spots at 5:00 pm, with only the cab ride left at 3:00 pm; and for Wednesday, December 23, the last day, seats at 5:00 and 7:00 pm. Coach seats start at $40 adults and $30 kids (checked December 18, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages",
