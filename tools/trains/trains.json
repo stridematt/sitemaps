@@ -42539,7 +42539,7 @@
    "museum": "/museums/saratoga-corinth-and-hudson-railway-new-york",
    "lat": 43.24566,
    "lng": -73.83035,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-corinth-v2-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-corinth-v3-1-1280.jpg",
    "museum_address": {
     "name": "Saratoga Corinth & Hudson Railway",
     "streetAddress": "9 Railroad Place",
@@ -42782,6 +42782,20 @@
      "credit_url": "https://corinthtrain.com/",
      "social": "ny-corinth-v2-social",
      "photos": [
+      {
+       "file": "ny-corinth-v3-1",
+       "w": 2560,
+       "h": 1920,
+       "alt": "Santa leans over a table to talk with two young boys in a train car hung with candy canes, garland and red bows, with elves walking the aisle",
+       "cap": "Santa visits families at their table on the Candy Cane Express, with elves in the aisle."
+      },
+      {
+       "file": "ny-corinth-v3-2",
+       "w": 1522,
+       "h": 2000,
+       "alt": "A girl in a cream sweater sits beside Santa in a caboose decorated with string lights, garland, a stocking and a red lantern",
+       "cap": "A visit with Santa in a caboose trimmed with lights and garland."
+      },
       {
        "file": "ny-corinth-v2-1",
        "w": 1600,
