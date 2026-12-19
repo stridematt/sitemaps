@@ -1,5 +1,8 @@
 import { MV_PRIVACY } from "./mediavine-privacy.js";
 import { mvAnchor } from "./mv-anchor.js";
+/* Dec 19 2026 (Matt, San Diego audit: the first ad sat between the header drawing and the first paragraph, so readers
+   met an ad before any words): on a city guide, a Mediavine slot that ends up in front of the intro (p.rtt-post__lede)
+   is moved to just after it, and after any family notes that follow it (p.rtt-fam, e.g. "Our top pick this year"). */
 /* Dec 18 2026 (Matt: "make sure ... media vine is installed on all in the most engaging places? we go live with media vine on
    monday"): grief library posts (.rtt-post.flal) get the heading slots too, even though they already carry display ads; the
    spacing rule keeps every new slot a screen and a bit from those ads and from each other. No slot goes in front of a heading
@@ -105,10 +108,12 @@ if(!e||e===d.body)return;
 var W=w.innerWidth||0;if(W>=1100){for(var n=0;n<4&&e.parentElement&&e.parentElement!==d.body&&e.getBoundingClientRect().width<728;n++)e=e.parentElement;
 var bw=e.getBoundingClientRect().width;if(bw<728||bw>W-40)return}
 e.classList.add("mv-dual-edge")}
-var done=0;function place(){if(off()||done)return;done=1;if(!cards()||CITY)heads();edge()}
+function lede(){var L=d.querySelector("p.rtt-post__lede");if(!L||!L.parentElement)return;var q=L;while(q.nextElementSibling&&q.nextElementSibling.matches("p.rtt-fam"))q=q.nextElementSibling;
+var l=L.parentElement.querySelectorAll(":scope>aside.rtt-ad--mv");for(var i=l.length-1;i>=0;i--)if(L.compareDocumentPosition(l[i])&2)q.parentElement.insertBefore(l[i],q.nextSibling)}
+var done=0;function place(){if(off()||done)return;done=1;if(!cards()||CITY)heads();if(CITY)lede();edge()}
 function obs(){try{var mo=new MutationObserver(function(rs){if(off())return;for(var i=0;i<rs.length;i++)for(var j=0;j<rs[i].addedNodes.length;j++){var x=rs[i].addedNodes[j];if(x.nodeType===1)tag(x)}});
 mo.observe(d.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},45000)}catch(e){}}
-function start(){if(off())return;tag();edge();obs()}
+function start(){if(off())return;tag();if(CITY)lede();edge();obs()}
 function later(){setTimeout(function(){tag();place()},1200)}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start();
 if(d.readyState==="complete")later();else w.addEventListener("load",later);
