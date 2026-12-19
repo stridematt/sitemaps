@@ -123,3 +123,13 @@ action row, after the event link. It presses the globe's own install button (`.r
 browser has an install window it opens over the video; elsewhere (iPhone) the player closes and the page goes to the
 globe's instructions. Hidden wherever the globe's button is hidden. GA4: `live_player_app_click` (`method`:
 `install_prompt` or `steps`). Tests: `test/liveapp.test.mjs`.
+
+## The page goes quiet behind the player; the first ad waits for the video (Dec 18 2026)
+
+Matt: "make speed improvements to video player and mobile experience".
+- `src/livequiet.js`: while the player is open the globe is not drawn on phones (`html.rtt-pv-on`, 520px and narrower)
+  and its playing preview videos are paused. Busy time in the 9.5 s after a tap went from about 7 s to about 5 s (4x
+  slowed processor, six runs each). Time until the first video plays did not change reliably: that is the video file
+  coming from Instagram's servers through the globe's own code.
+- `src/liveads.js`: the hidden ad card is built once a video is playing (or after 5 s), not 400 ms after the player opens.
+Tests: `test/livequiet.test.mjs`, `test/liveads.test.mjs`.
