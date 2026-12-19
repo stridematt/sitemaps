@@ -40,8 +40,10 @@ def words(path):
     for d in DROP: h = re.sub(d, " ", h, flags=re.S)
     # template UI shared by every guide (Dec 19 2026): card fact lists (Host, Address, Confirmed), share buttons,
     # the Rally Shop box and the email gate. These are labels and data, not the guide's writing.
+    # Also the site navigation every guide carries (Dec 19, Sacramento): the per-card weekly email box (rtt-alc),
+    # the nearby-cities nav (rtt-nb), the "More for Christmas week at home" links and the area towns line (rb-n).
     h = re.sub(r"<dl\b.*?</dl>", " ", h, flags=re.S)
-    for cls in ("rtt-shc", "rtt-gift", "rtt-fq", "rtt-ul", "rtt-xb"):
+    for cls in ("rtt-shc", "rtt-gift", "rtt-fq", "rtt-ul", "rtt-xb", "rtt-alc", "rtt-nb", "rtt-more-links", "rb-n"):
         h = cut_class(h, cls)
     t = H.unescape(re.sub(r"<[^>]+>", " ", h)).lower().replace("’", "'")
     return re.findall(r"[a-z0-9']+", t), t

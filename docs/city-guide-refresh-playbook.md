@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -189,6 +189,18 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   weekday hours start at 4 pm. A card ZIP was wrong (Tulua Springfield at 1705 N Main St said 32233; the geocoder
   returned 32206): when the geocoder disagrees with a card's ZIP, check and fix the card. An FAQ question "When is
   Light-Up! Night" carried an exclamation mark from the event's own name: drop it from the question. Uniqueness 87.7%.
+
+- **Sacramento** (Dec 19): 34 of 66 cards had ended (32 left); archive PR #1498. All three day plans were on past
+  dates (Dec 5, 13 and 18) and two stops had ended; rebuilt for Dec 20, 22 and 23 from the hosts' own schedules
+  (Theatre of Lights: Sundays at 6:30, plus Dec 23 and 24; the Ballet's 7 pm shows on Dec 22 and 23), and the three
+  TouristTrip nodes were written fresh as JSON rather than patched. Eight event FAQs about past tree lightings (Fair
+  Oaks, Orangevale, Citrus Heights, Folsom) sat in the schema and three of them on the page: remove a past event's
+  FAQ from both (`RTT.ld` to filter `mainEntity`, and the matching `<details>`). Removing every item under "Calmer by
+  design" left an empty heading: delete the empty group. The "Looking further afield" list of every California city
+  was shared again; replaced with a sentence about the nearest guides. Uniqueness was 81.3% with the site navigation
+  counted; `uniqueness.py` now also skips the per-card weekly email box (`rtt-alc`), the nearby-cities nav (`rtt-nb`),
+  the "More for Christmas week at home" links and the area towns line (`rb-n`), which every guide carries. Measured
+  that way: Sacramento 91.1%, San Francisco 92.5%, Denver 94.5%, Jacksonville 93.6%.
 
 ## Browser helpers (admin tab)
 
