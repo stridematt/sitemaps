@@ -1,7 +1,7 @@
 // An ad between videos in the Christmas Live player (src/liveads.js, Dec 16 2026). Run: node test/liveads.test.mjs
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { liveAds, LA_JS, LA_CSS, LA_MV_SLOT, LA_MIN_STAGE, LA_GAPS, LA_ON } from '../src/liveads.js';
+import { liveAds, LA_JS, LA_CSS, LA_MV_SLOT, LA_MIN_STAGE, LA_GAPS, LA_AUTO_MS, LA_ON } from '../src/liveads.js';
 
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
@@ -158,6 +158,23 @@ await t('the third button, Search Christmas Events: closes the player, then open
   x.addEventListener('click', () => order.push('close'));
   b.click(); await sleep(140); assert.deepEqual(order, ['close', 'search']);
   assert.match(LA_CSS, /@media \(max-height:900px\)\{[^@]*\.rla__box\{margin:-36px 0\}[^@]*\.rla__find\{min-height:44px\}/);
+});
+await t('the card carries on by itself 2 seconds after its ad is in, unless the visitor does something', async () => {
+  assert.equal(LA_AUTO_MS, 2000); assert.ok(LA_JS.includes('AUTO=2000,'));
+  const fill = (w, card) => { const f = w.document.createElement('iframe'); Object.defineProperty(f, 'offsetHeight', { get: () => 250 }); card.querySelector('.mv-ad-slot').appendChild(f); };
+  const vis = (d) => Object.defineProperty(d, 'hidden', { configurable: true, get: () => false });   // the test page counts as on screen
+  let { w, d, open, next } = world(); vis(d); let pl = open(); await sleep(30); next(pl, 1); await sleep(120);
+  let card = d.querySelector('.rgm .stage > .rla'); assert.ok(!card.hidden);
+  await sleep(700); assert.ok(!card.hidden && !card.classList.contains('rla--auto'), 'no ad yet: the count has not started');
+  fill(w, card); await sleep(350); assert.ok(card.classList.contains('rla--auto'), 'counting'); assert.ok(!card.hidden);
+  await sleep(2100); assert.ok(card.hidden && !pl.m.classList.contains('rla-on'), 'gone after two seconds'); assert.ok(!pl.vs[1].paused, 'and the video plays');
+  w.close();
+  ({ w, d, open, next } = world()); vis(d); pl = open(); await sleep(30); next(pl, 1); await sleep(120);
+  card = d.querySelector('.rgm .stage > .rla'); fill(w, card); await sleep(400); assert.ok(card.classList.contains('rla--auto'));
+  w.dispatchEvent(new w.Event('pointerdown')); await sleep(2400);
+  assert.ok(!card.hidden && !card.classList.contains('rla--auto'), 'a touch or click: the card waits for them');
+  card.querySelector('.rla__go').click(); await sleep(40); assert.ok(card.hidden);
+  w.close();
 });
 await (async () => {
   // phones, second pass: the swipe hint is kept, the label clears the top bar, no ring for a focus the script made

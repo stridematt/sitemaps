@@ -48,6 +48,12 @@ export const LA_WARM_MS = 8000;     // give up warming after this long
 export const LA_MV_SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';   // the site's Mediavine slot (src/mediavine.js)
 export const LA_MIN_STAGE = 560;    // px of player needed for the card with a 300x250 in Mediavine's 350px frame
 export const LA_NOFILL_MS = 5000;
+/* Dec 18 2026 (Matt: "on the ad screen when it stops. if they do not do anything auto scroll to the next video after 2
+   seconds"). The card carries on by itself LA_AUTO_MS after its ad is on screen, unless the visitor does something
+   first: a touch, a click, a key, the wheel, the mouse over the ad, or a click into the ad (the window loses focus).
+   After any of those the card waits for them, as before. The count starts when the ad is really there (not while the
+   slot is still empty) and stops while the tab is in the background. Next video shows the two seconds running out. */
+export const LA_AUTO_MS = 2000;
 export const LA_PASS_IMG = "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_208,h_208/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";   // the same file the side banners use, so it is already downloaded
 export const LA_PASS_PRICE = PROMO.code ? PROMO.now : PROMO.was;
 
@@ -107,6 +113,8 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   // cropped), the buttons are a little shorter, and the "keep watching" line gives up its place to the search bar.
   // That adds up to 561px, and the card only shows when the stage is at least LA_MIN_STAGE (560) tall.
   "@media (max-height:900px){.rgm .rla{gap:8px;padding-top:68px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.rgm .rla .rla__box{margin:-36px 0}.rgm .rla .rla__k{position:relative;z-index:1;margin-top:0}.rgm .rla .rla__h{display:none}.rgm .rla .rla__go{min-height:48px;margin:0;position:relative;z-index:1}.rgm .rla .rla__pass{min-height:48px;padding:4px 12px 4px 4px}.rgm .rla .rla__find{min-height:44px}}",
+  // the two seconds running out along the bottom of Next video
+  ".rgm .rla .rla__go{position:relative;overflow:hidden}.rgm .rla--auto .rla__go::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(27,22,18,.5);transform-origin:left center;transform:scaleX(0);animation:rla-auto " + LA_AUTO_MS + "ms linear forwards}@keyframes rla-auto{to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){.rgm .rla--auto .rla__go::after{animation:none}}",
   ".rgm .rla.rla--warm{opacity:.01;pointer-events:none;z-index:0}",
   "html.rtt-adfree .rgm .rla,html.rtt-kids-mode .rgm .rla{display:none!important}",
 ].join("") + "</style>";
@@ -115,7 +123,7 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
 export const LA_JS = [
   "(function(w,d){",
   "if(w.__rttLa)return;w.__rttLa=1;",
-  'var H=d.documentElement,WARM=' + (LA_WARM ? 1 : 0) + ',GAPS=w.__rttLaGaps||' + JSON.stringify(LA_GAPS) + ',since=0,gi=0,NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
+  'var H=d.documentElement,WARM=' + (LA_WARM ? 1 : 0) + ',GAPS=w.__rttLaGaps||' + JSON.stringify(LA_GAPS) + ',since=0,gi=0,AUTO=' + LA_AUTO_MS + ',NOFILL=' + LA_NOFILL_MS + ',armed=0,moves=0,shown=0,misses=0,dead=0;',
   'function noAds(){try{if(w.rttNoAds||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}',
   'function ga(n,p){try{if(typeof w.gtag==="function")w.gtag("event",n,p)}catch(e){}}',
   // Mediavine's script must already be on the page (the site loads it for visitors who get ads); this file never loads it
@@ -127,8 +135,11 @@ export const LA_JS = [
   "function watch(m){",
   'if(m.__rla)return;m.__rla=1;var stage=m.querySelector(".stage");if(!stage||!m.querySelector("video.mv"))return;',
   "var first=1,card=null,box=null,v=null,wasMuted=false,t0=0,poll=0,nf=0,open=0;",
+  "var au=0;function stay(){if(!au)return;clearInterval(au);au=0;if(card)card.classList.remove(\"rla--auto\")}",
+  "function auto(){stay();var seen=0;au=setInterval(function(){if(!open){stay();return}if(d.hidden){seen=0;if(card)card.classList.remove(\"rla--auto\");return}var f=box&&box.querySelector(\"iframe\");if(!(f&&f.offsetHeight>40))return;if(!seen){seen=Date.now();card.classList.add(\"rla--auto\");return}if(Date.now()-seen>=AUTO){stay();shut(\"auto\")}},100)}",
+  "[\"pointerdown\",\"touchstart\",\"keydown\",\"wheel\",\"blur\"].forEach(function(n){w.addEventListener(n,function(e){if(open&&(n!==\"blur\"||e.target===w))stay()},{capture:true,passive:true})});",
   "function shut(how){",
-  "if(!open)return;open=0;clearInterval(poll);clearTimeout(nf);m.classList.remove(\"rla-on\");if(card){card.hidden=true}",
+  "if(!open)return;open=0;stay();clearInterval(poll);clearTimeout(nf);m.classList.remove(\"rla-on\");if(card){card.hidden=true}",
   'ga("live_ad_continue",{method:how,seconds:Math.round((Date.now()-t0)/1000)});',
   "var x=v;v=null;if(x&&m.isConnected&&x===cur(m)){try{x.muted=wasMuted;if(x.currentTime>0)x.currentTime=0;var pr=x.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}",
   'foc(m.querySelector(".x"));',
@@ -146,6 +157,7 @@ export const LA_JS = [
   // people to search. add a thrid button that says Search Christmas Events"): the third button, shaped like the
   // site's search bar. It closes the player (the search sheet sits under it) and opens the site-wide search.
   'card.querySelector(".rla__find").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();ga("live_ad_search_click",{ad_number:shown});var x=m.querySelector(".x");try{if(x)x.click()}catch(_){}setTimeout(function(){var a=d.getElementById("rls-open");if(a)a.click();else location.href="/christmas-events-for-kids"},80)});',
+  'card.querySelector(".rla__box").addEventListener("mouseenter",function(){stay()});',
   'card.querySelector(".rla__pass").addEventListener("click",function(e){e.stopPropagation();ga("live_ad_pass_click",{ad_number:shown,link_url:"/ad-free"})});',
   // the player listens for swipes and the wheel on its window: keep them on the card, and let a swipe up continue
   // (a swipe that starts on the ad itself never counts; the empty frame Mediavine leaves around it does, since on a
@@ -183,7 +195,7 @@ export const LA_JS = [
   "var mine=v;clearInterval(poll);poll=setInterval(function(){if(!open||!m.isConnected||mine!==cur(m)){clearInterval(poll);return}try{if(!mine.paused&&mine.currentTime>0.08){mine.pause();clearInterval(poll)}}catch(e){clearInterval(poll)}},80);",
   // nothing from Mediavine in time: get out of the way; twice in a row, stop showing cards on this page view
   'clearTimeout(nf);if(box.querySelector("iframe")){misses=0}else{nf=setTimeout(function(){if(!open)return;if(box.querySelector("iframe")){misses=0;return}misses++;if(misses>=2)dead=1;shut("no_fill")},NOFILL)}',
-  'foc(card.querySelector(".rla__go"));return 1;',
+  'foc(card.querySelector(".rla__go"));auto();return 1;',
   "}",
   // the player names its window after the video it is showing: a new name is a new video
   "new MutationObserver(function(){",

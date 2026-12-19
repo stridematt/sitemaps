@@ -108,3 +108,10 @@ a thrid button that says Search Christmas Events". The card between videos now e
 video and the pass. It closes the player and opens the site-wide search (the hidden `#rls-open` link from
 `src/livesearch.js`; the events hub if that is missing). GA4: `live_ad_search_click`. On screens up to 900px tall the
 card makes room by sitting 36px into the empty part of Mediavine's frame and dropping the "keep watching" line.
+
+## The card carries on by itself after two seconds (Dec 18 2026)
+
+Matt: "on the ad screen when it stops. if they do not do anything auto scroll to the next video after 2 seconds".
+`LA_AUTO_MS = 2000`. The count starts when the ad is really in the card and runs along the bottom of Next video. A
+touch, click, key, wheel, the mouse over the ad, or a click into the ad stops it, and the card then waits as before. It
+does not count while the tab is in the background. GA4: `live_ad_continue` with `method: "auto"`.
