@@ -5401,6 +5401,11 @@ ev("ride_email_submit",{optin_next_season:o?"yes":"no"});F.hidden=true;var ok=B.
 // on those days are already full (the "weekend" total is said whenever the weekend has trains left), so a ride that only ever runs one or two trains a day is not made to sound short, and only from a
 // fresh seat check. Opt-in per ride (cp_count), set only after the counts were read from the booking calendar
 function trSoonLeft(t, day) {
+  // Dec 19 2026 (Matt, Northern Lights Limited: "wednesday 3 seats left book monday or tuesday ... add this to the page
+  // too"): a story's cp_line {say, tag, until} is said word for word in the popup, hero and ticket bar until its date,
+  // from a seat check made today or yesterday
+  const cl = t.story && t.story.cp_line;
+  if (cl && cl.say && (!cl.until || day <= cl.until) && trCheckedAt(t) && trAgeDays(t, day) <= 1) return { say: cl.say, tag: cl.tag || cl.say, weekend: true, n: 0 };
   if (!(t.cp_count || (t.story && t.story.cp_count)) || !trCheckedAt(t) || trAgeDays(t, day) > 1) return null; // counts only from a seat check made today or yesterday
   const deps = trDeps(t).filter(([d]) => d >= day && d <= trAddDays(day, 3)), L = trLocal(t.tz), WDF = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const ds = [...new Set(deps.map(([d]) => d))].sort(), out = [];

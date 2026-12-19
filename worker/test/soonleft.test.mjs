@@ -42,4 +42,9 @@ const base = { id: "or-x", name: "Holiday Express", town: "Portland", railroad: 
   assert.equal(s.say, "1 train is left this weekend. Book now.");
   ok("weekend mode, one train left"); }
 
+{ const s = TR.trSoonLeft({ ...base, cp_count: undefined, status_checked: "2037-12-19", story: { cp_line: { say: "Last 3 nights. Book now.", tag: "Last 3 nights", until: "2037-12-23" } } }, "2037-12-19");
+  assert.equal(s.say, "Last 3 nights. Book now."); assert.equal(s.tag, "Last 3 nights");
+  assert.equal(TR.trSoonLeft({ ...base, cp_count: undefined, status_checked: "2037-12-24", story: { cp_line: { say: "x", until: "2037-12-23" } } }, "2037-12-24"), null);
+  ok("story cp_line is said word for word until its date"); }
+
 console.log(`${n} checks passed`);

@@ -12981,7 +12981,7 @@
    "price_low": 74.2,
    "price_high": 1696,
    "free": false,
-   "tickets": "Last nights: on December 18 the 5:00 pm train that night had 1 spot left, December 20 had 1 spot left at 7:15 pm, December 21 and 22 had seats on both trains, and December 23 had 3 spots left at 7:15 pm (checked December 18, 2026)",
+   "tickets": "Last 3 nights: on the morning of December 19 the booking calendar had seats on both trains, 5:00 and 7:15 pm, on Monday, December 21 and Tuesday, December 22, and only 3 spots left on the 7:15 pm train on Wednesday, December 23, the last night of the season; the 5:00 pm that night was gone (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages",
@@ -13113,7 +13113,7 @@
    "departures": 22,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "242 East Main Street, Thomaston, CT 06787",
    "cp_rec": {
     "text": "Book the Premium Coach seats for the most magical Christmas ride. The train is lit and decorated for the season inside and out. Kids sing along to Christmas carols, get a special toy and a bell from Santa, and visit Santa's Workshop."
@@ -13444,6 +13444,11 @@
       "Thomaston Christmas Train {year}: Northern Lights Limited"
      ],
      "lead": "Thomaston's after-dark Christmas train to Santa's Workshop, with Santa riding back."
+    },
+    "cp_line": {
+     "say": "Last 3 nights of 2026: Wednesday, Dec 23 has only 3 seats left, so book Monday or Tuesday at 5 or 7:15 pm. Book now.",
+     "tag": "Last 3 nights · Wed has 3 seats left",
+     "until": "2026-12-23"
     }
    },
    "notes": [
@@ -13457,6 +13462,14 @@
     "Woodbury",
     1,
     10
+   ],
+   "sold_times": {
+    "2026-12-23": [
+     "17:00"
+    ]
+   },
+   "sold_dates": [
+    "2026-12-20"
    ]
   },
   {
