@@ -18,6 +18,14 @@ const TAG = "tag=rallytakesthe-20";
 }
 // on every page, once
 {
+  // Dec 19 2026 (Matt: "turn off the get the book pop up and keep it in the bell only"): while it is off, no page gets
+  // the script, the script file is empty for pages cached with it, and the rest of this file does not apply.
+  if (!GIFTPOP_ON) {
+    const pg = "<html><head></head><body><p>x</p></body></html>";
+    assert.equal(giftpopInject(pg, "/our-story"), pg, "no page loads the pop-up");
+    assert.equal(await giftpopAsset(GIFTPOP_JS_PATH, "GET").text(), "", "pages cached with the loader get an empty file");
+    console.log("giftpop is off: no loader, empty script file"); process.exit(0);
+  }
   assert.ok(GIFTPOP_ON, "on");
   assert.ok(/^\/rtt\/giftpop\.[a-z0-9]+\.js$/.test(GIFTPOP_JS_PATH) && GIFTPOP_JS_PATH.startsWith(GIFTPOP_JS_PREFIX));
   assert.ok(/\bdefer\b/.test(GIFTPOP_LOADER) && GIFTPOP_LOADER.includes("data-rtt-inline"), "deferred, and it stays in the page");

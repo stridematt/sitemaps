@@ -337,3 +337,22 @@ with the page."
   (`window.__rgpAuto = 1`, set before the script, turns it on for one page view).
 - `?rgp=show` still opens the card at once for checking.
 - GA4: `giftpop_view` now always has `popup_trigger` `tab`, so views are people who chose to open it.
+
+## Off for now (Dec 19 2026)
+
+Matt, the day after Mediavine went live: "for now can we turn off the get the book pop up and keep it in the bell only?
+It is interfering with the media vine ads."
+
+`GIFTPOP_ON = false` in `worker/src/giftpop/index.js`. No page loads the pop-up's script, so there is no card and no
+"Get the book" tab in the bottom right corner, which sat where Mediavine's video player and bottom banner go. Pages
+already cached with the loader get an empty script file. The book stays in the Christmas Live bell (`src/bell/`), which
+has its own Amazon link and is counted as `giftpop_click` with placement `bell_book`. To bring the pop-up back:
+`GIFTPOP_ON = true`. It retires itself on Dec 26 either way.
+
+In the same change, the phone strip at the top of every page ("Remove Ads", `worker/src/topstrip.js`) is off:
+`STRIP_ON = false`. Matt: "on mobile can we remove the "remove ads" banner at the top. It is loading in slow on scroll."
+The header script now decides "no strip" before anything is painted, so nothing is drawn and the 40px it held at the
+top of the page is given back. The pass link in the header and the phone menu are unchanged.
+
+Checked on the live page with both changes applied, at phone and computer sizes: no strip, no space held for it, the
+header sits at the top, no book card or corner tab, the bell is still there, no page errors.

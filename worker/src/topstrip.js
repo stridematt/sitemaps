@@ -41,7 +41,16 @@ export var STRIP_ADS = [
   ["w.gtag('event','live_header_click',{placement:'mobile_strip'})",
    "w.gtag('event','nav_remove_ads_click',{where:'strip'})"]
 ];
-export function stripAds(html) {
+/* Dec 19 2026, Matt: "on mobile can we remove the "remove ads" banner at the top. It is loading in slow on scroll."
+   STRIP_ON = false: the header script decides "no strip" before anything is painted, so the strip is not drawn and no
+   room is held for it (the 40px at the top of the page and the header's 42px offset both hang off the class rtl-has-ms,
+   which is then never set). The header's own Remove Ads / pass link and the phone menu are untouched. To bring the strip
+   back: STRIP_ON = true. */
+export const STRIP_ON = false;
+const STRIP_OK = "ok=w.top===w&&";
+export function stripAds(html, on = STRIP_ON) {
   if (!html || !html.includes("ms.className='rtl-ms'")) return html;
-  return swapEach(html, STRIP_ADS);   // Dec 14 2026 (build CPU): one pass (src/onepass.js), same result
+  const out = swapEach(html, STRIP_ADS);   // Dec 14 2026 (build CPU): one pass (src/onepass.js), same result
+  if (on || out.split(STRIP_OK).length !== 2) return out;
+  return out.replace(STRIP_OK, "ok=false&&w.top===w&&");
 }

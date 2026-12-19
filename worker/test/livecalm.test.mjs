@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { liveCalm, LC_JS, LC_CSS, LC_COOKIE_MS } from '../src/livecalm.js';
-import { giftpopInject } from '../src/giftpop/index.js';
+import { giftpopInject, GIFTPOP_ON } from '../src/giftpop/index.js';
 
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
@@ -18,7 +18,7 @@ await t('"Get the book" is not loaded on Christmas Live, and still is elsewhere'
   const h = '<html><head></head><body></body></html>';
   assert.ok(!giftpopInject(h, '/christmas-live-around-the-world').includes('rtt-giftpop0'));
   assert.ok(!giftpopInject(h, '/christmas-live-around-the-world/').includes('rtt-giftpop0'));
-  assert.ok(giftpopInject(h, '/christmas-events-for-kids').includes('rtt-giftpop0'));
+  assert.equal(giftpopInject(h, '/christmas-events-for-kids').includes('rtt-giftpop0'), GIFTPOP_ON);   // Dec 19 2026: the pop-up is off everywhere for now
 });
 const world = (phone, fast) => {
   const dom = new JSDOM(liveCalm(page).replace('<' + LC_COOKIE_MS, '<' + fast), { runScripts: 'dangerously', pretendToBeVisual: true,
