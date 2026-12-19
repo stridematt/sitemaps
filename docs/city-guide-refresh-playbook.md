@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -166,6 +166,19 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - Also from Seattle: the Worker title and description count only events still ahead today, so a card ending tonight
   (San Francisco's San Rafael boat parade on Dec 19) can make the title say 31 while the page shows 32. It settles the
   next morning when the daily task archives it; no fix needed.
+
+- **Denver** (Dec 19): 36 of 70 cards had ended (34 left); archive PR #1496. Ten ended Event nodes were Polar Express
+  departures copied in from the train ride page (`#event-2026-12-03-1700` and so on) with no card of their own:
+  drop every dated departure node before today. Two of three day plans were built on past dates (the kids plan on a
+  Tattered Cover reindeer hour, Dec 13; the family plan on Dec 19 with a Parade of Lights footnote): rebuilt for
+  Dec 20 and Dec 22 around stops whose hosts list those days (Colorado Ballet's own calendar has a 1 pm matinee on
+  Dec 22). The "biggest", "free", "Santa", "shows" and "lights" FAQ answers in the schema still said 63 events and
+  named November events: recount them from the cards and name two events that are still ahead. A count of free cards
+  is `data-xf-fl` containing `free`, not the old summary minus the removed ones (the summary had been one short).
+  `RTT.stamp` matches on the start of a name, so "the nutcracker" also stamped two other Nutcracker cards that were
+  not rechecked: give stamp a name long enough to be unique, and put back any date it should not have changed.
+  The sensory and access list kept five sessions that had passed, and the trains list two rides: check those lists
+  line by line. Uniqueness 89.3%.
 
 ## Browser helpers (admin tab)
 
