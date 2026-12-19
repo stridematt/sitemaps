@@ -67,6 +67,18 @@ await t("a post's sections side by side: the element holding them all is the wra
   const w = await open("/blog/christmas-train-rides-by-state", `<div class="sqs-code-container" id="c"><div class="rtt-post"><div class="rtt-post"></div></div><section id="rtt-look-inside"></section><div class="rtt-post"></div></div>`);
   assert.equal(w.document.querySelector(".mv-dual-edge").id, "c");
 });
+await t("city guides (Dec 18 2026): slots between whole sections outside the event list, a screen apart from every ad", async () => {
+  const sec = (id, yy, inner) => `<section class="h" id="${id}" data-y="${yy}"><p class="k">Book ahead</p><h2>${id}</h2>${inner || ""}</section>`;
+  const cards = [0, 1, 2].map((i) => `<section class="rtt-pe-ride" id="ev-${i}" data-y="${3700 + i * 50}"><h3>e</h3></section>`).join("");
+  const body = `<main><div class="rtt-post" data-y="0"><aside class="rtt-ad rtt-ad--mv mv-ad-slot" data-y="300"></aside>${sec("intro", 0)}${sec("plan", 600)}${sec("perfect", 1500)}${sec("trains", 2100)}${sec("tours", 2700)}<div id="list" data-y="3600"><h2>Events</h2>${cards}</div>${sec("faq", 6000)}</div></main>`;
+  const w = await open("/illinois-events/chicago/best-christmas-activities", body, (win) => {
+    win.HTMLElement.prototype.getBoundingClientRect = function () { return { top: +(this.getAttribute("data-y") || 0), width: 800, height: 10 }; };
+  });
+  const d = w.document, post = d.querySelector(".rtt-post");
+  const seq = [...post.children].map((x) => x.matches("aside.rtt-ad--mv") ? "M" : x.id).join(" ");
+  assert.equal(seq, "M intro plan M perfect trains M tours M list M faq");
+  assert.equal(d.querySelectorAll("section.h aside, #list aside").length, 0, "never inside a section or the event list");
+});
 await t("event cards: a Mediavine slot 3 cards after each house card when the cards carry no display ad", async () => {
   const c = (i) => `<section class="rtt-pe-ride" id="e${i}">e</section>`;
   let body = ""; for (let i = 0; i < 18; i++) { body += c(i); if (i % 6 === 5 && i < 17) body += BOOK; }
