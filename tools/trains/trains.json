@@ -2396,7 +2396,7 @@
    "sold_dates": [],
    "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "235 North Grand Canyon Boulevard, Williams, AZ 86046",
    "cp_rec": {
     "text": "Grand Canyon Railway has run The Polar Express from Williams for 25 years. The train rolls through the dark wilderness to the North Pole, where Santa and his reindeer wait for every child. Sip hot chocolate, share cookies and watch their faces light up."
@@ -5982,7 +5982,7 @@
    "departures": 32,
    "status_note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "400 Beach St, Santa Cruz, CA 95060",
    "cp_rec": {
     "text": "Book the whole family together in the Standard Class canopy cars. They glow with holiday decorations as the train rolls through the streets of Santa Cruz."
@@ -10467,7 +10467,7 @@
    "price_low": 71.6,
    "price_high": 98.1,
    "free": false,
-   "tickets": "On sale through January 11, 2027; on the night of December 18 the booking calendar had 3 trains left this weekend: Saturday, December 19 at 10:30 am (44 spots) and 7:15 pm (31 spots), and Sunday, December 20 at 7:15 pm only. December 21, 22 and 27 had seats at 7:15 pm only, December 23 and 26 were sold out, December 28 had 10:30 am only, and December 29 to 31 and the January dates had open trains (checked December 18, 2026)",
+   "tickets": "On sale through January 11, 2027; on the morning of December 19 the booking calendar had 4 trains left this weekend: Saturday, December 19 at 10:30 am (28 spots), 1:30 pm (2 spots) and 7:15 pm (26 spots), and Sunday, December 20 at 7:15 pm only. December 21, 22 and 27 had seats at 7:15 pm only, December 23 and 26 were sold out, December 28 had 10:30 am only, and December 29 to 31 and the January dates had open trains (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Seats for ages 4 and up; 3 and under on a lap",
@@ -10669,7 +10669,6 @@
    ],
    "sold_times": {
     "2026-12-19": [
-     "13:30",
      "16:30"
     ],
     "2026-12-20": [
@@ -10724,7 +10723,7 @@
    "departures": 92,
    "status_note": "Read from the Leadville Railroad's FareHarbor calendar on December 14, 2026. Holiday Coach $71.60, 1007 Coach $87.50 and Lounge Car $98.10 confirmed on the December 19 booking page.",
    "status_source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "326 E 7th St, Leadville, CO 80461",
    "cp_rec": {
     "text": "Book the Lounge Car seats. Your family settles into its own booth for a 2-hour ride through Colorado’s snow-covered Rocky Mountains, with holiday cheer the whole way."
@@ -12532,7 +12531,7 @@
    "departures": 20,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "242 East Main Street, Thomaston, CT 06787",
    "cp_rec": {
     "text": "For the ultimate Christmas magic, book the Premium Coach seats. Every child gets a gift from Santa's toy bag and a bell from Santa. Before you board, grab hot chocolate and cookies from the Nutmeg Fudge Company at Thomaston Station."
@@ -16368,7 +16367,7 @@
    "price_low": 50,
    "price_high": 105,
    "free": false,
-   "tickets": "Last weekend: on the evening of December 18 the booking calendar had the 10:00 am and 1:00 pm trains on Saturday, December 19 (the 4:00 pm was waitlist only) and all three trains, 10:00 am, 1:00 pm and 4:00 pm, on Sunday, December 20, the last day of the season (checked December 18, 2026)",
+   "tickets": "Last weekend: on the morning of December 19 the booking calendar had the 1:00 pm train left on Saturday, December 19 (the 4:00 pm was waitlist only) and all three trains, 10:00 am, 1:00 pm and 4:00 pm, on Sunday, December 20, the last day of the season (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; First Class tavern and observation seats are 21 and over",
@@ -16470,7 +16469,7 @@
    "departures": 12,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged). price_high is the top seat fare, as on the Clewiston ride; the private car for up to 14 is $1,800.",
    "status_source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "100 Blue Streak Boulevard, Sebring, FL 33870",
    "cp_rec": {
     "text": "Book a First Class table for four in the dining car, open to all ages, so the whole family rides together for the 2-hour trip with Santa."
@@ -41149,7 +41148,7 @@
    "departures": 53,
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/skyrailway/items/300218/calendar/2026/12/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "152 Old Lamy Trail, Lamy, NM 87540",
    "cp_rec": {
     "text": "New Mexico residents save with local rates, so bring a photo ID to check in. Kids under 2 can ride on a lap with an adult ticket on this one-hour holiday ride from Lamy."
@@ -42751,7 +42750,7 @@
    "departures": 36,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026. Dec 13 2026: FareHarbor calendar lists a December 23 evening (5:00 and 7:00 pm).",
    "status_source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "9 Railroad Place, Corinth, NY 12822",
    "cp_rec": {
     "name": "Private Lounge Adirondack Lodge",
@@ -49105,7 +49104,7 @@
    "departures": 36,
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing (December 7) and the railroad's Santa Train page (December 9, 2026).",
    "status_source": "https://fareharbor.com/embeds/book/zwsr/items/539852/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_rec": {
     "text": "Pick indoor or open-air seats for this 40-minute ride with Santa, who hands out treats and gifts. Bring a new toy or food donation for a discount, and dress warmly."
    },
@@ -50594,7 +50593,7 @@
    "price_low": 25,
    "price_high": 105,
    "free": false,
-   "tickets": "Last trains: on the evening of December 18 the booking calendar had 1 train left on Saturday, December 19, at 1:00 pm, and 2 on Sunday, December 20, at 1:00 and 2:30 pm; December 21, 22 and 23 had only the 7:00 pm train; December 26 had 11:30 am, 1:00 and 2:30 pm, and December 27 had 11:30 am, 1:00, 2:30 and 4:00 pm (checked December 18, 2026)",
+   "tickets": "Last trains: on the morning of December 19 the booking calendar had 2 trains with seats on Saturday, December 19, at 1:00 pm and 7:00 pm (1 spot), and 3 on Sunday, December 20, at 1:00, 2:30 and 7:00 pm; December 21, 22 and 23 had only the 7:00 pm train; December 26 had 11:30 am, 1:00 and 2:30 pm, and December 27 had 11:30 am, 1:00, 2:30 and 4:00 pm (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 3 free on a lap",
@@ -50768,15 +50767,13 @@
      "11:30",
      "14:30",
      "16:00",
-     "17:30",
-     "19:00"
+     "17:30"
     ],
     "2026-12-20": [
      "10:00",
      "11:30",
      "16:00",
-     "17:30",
-     "19:00"
+     "17:30"
     ],
     "2026-12-21": [
      "16:00",
@@ -50836,7 +50833,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9.",
    "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "2250 SE Water Ave, Portland, OR 97214",
    "cp_rec": {
     "text": "Ride behind a real steam locomotive, the Polson #2, decked out in holiday lights. Santa and his elves join you for a 45-minute round trip beside the wintry Willamette River, with free parking at the Oregon Rail Heritage Center."
@@ -51200,7 +51197,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "306 American Ave, Garibaldi, OR 97118",
    "cp_rec": {
     "text": "Hot cocoa and locally baked cookies come right to your seat on this steam train along the Oregon coast. Kids write letters to Santa before he visits, and a live musician leads Christmas carols."
@@ -62320,7 +62317,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "Delano Station, 9406 Highway 411, Delano, TN 37325",
    "cp_rec": {
     "text": "Book a Dome seat to see the Hiwassee River Gorge from above. Every child gets a chocolate chip cookie, chocolate milk, a holiday bell, a boarding pass and a letter kit, plus a visit from Santa."
@@ -70748,7 +70745,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "4400 Crystal Springs Dr, Los Angeles, CA 90027",
    "cp_rec": {
     "text": "Ride past thousands of holiday lights, then stop at the open-air photo area for your family’s Christmas picture. It’s the photo you’ll keep coming back to."
@@ -71718,7 +71715,7 @@
    "departures": 15,
    "status_note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "Williamsport Lumber Yards, 2 Rose Street, Williamsport, PA 17701",
    "cp_rec": {
     "text": "Santa and his friends ride along on this one-hour trip from the Williamsport Lumber Yards. Arrive 15 to 20 minutes early and check in as a family with your QR code ready."
@@ -72725,7 +72722,7 @@
    "departures": 13,
    "status_note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
    "status_source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "1875 Mabery Ranch Rd, Cottonwood, AZ 86326",
    "cp_rec": {
     "text": "Book the VIP Family 4-Pack for dinner, the live holiday musical comedy, the North Pole Christmas train and a visit with Santa for the whole family."
