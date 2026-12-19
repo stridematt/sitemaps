@@ -89,7 +89,10 @@ Each morning through Christmas, ended cards are archived and then taken off the 
 5. Check the live page (cache buster) after about 10 minutes: the cards are gone, the title count matches, and no FAQ
    question or answer still talks about an ended event as coming up.
 
-Los Angeles: path `/california-events/los-angeles/best-christmas-activities`, ids in the next section's notes once found.
+Verified cards (`class="rtt-pe-ride rtt-pe-ride--verified rvc"`) are matched too (Dec 19 2026, Los Angeles has three).
+The summary box counts can be stale on a page: check the free count against the cards that stay before running.
+
+Los Angeles: path `/california-events/los-angeles/best-christmas-activities` (get its collection and item ids from `<path>?format=json-pretty` in the admin tab).
 
 Chicago: path `/illinois-events/chicago/best-christmas-activities`, collection `6b10e10b24f12b0ed4da73d4`,
 item `6b10e1b25f40fe21c6e814b8`.
