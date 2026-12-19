@@ -486,7 +486,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
 {
   const LP = "/christmas-live-around-the-world";
   assert.equal(kindOf(LP), "live"); assert.ok(!isGroupPage(LP), "no group there");
-  assert.ok(groupInject(`<html><head></head><body></body></html>`, LP).includes('data-kind="live"'));
+  assert.ok(!groupInject(`<html><head></head><body></body></html>`, LP).includes('rtt-grp0'), "Dec 18 2026: the share bar is off on Christmas Live, so its script is not loaded there");
   const loader = groupLoader("live").replace(/^<script[^>]*>|<\/script>$/g, "");
   const dom = new JSDOM(`<!doctype html><html><head></head><body><h1>Watch Christmas Live Around the World (2026)</h1><div class="stats"><b data-k="p" data-v="4167">4,167</b><b data-k="c" data-v="742">742</b></div><button class="ksh">Share</button></body></html>`,
     { url: SITE + LP + "?utm_source=whatsapp#inv=Matt", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet() });

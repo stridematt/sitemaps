@@ -97,9 +97,14 @@ export function groupLoader(kind) {
   return `<script id="rtt-grp0" data-rtt-inline data-kind="${kind || "event"}">(function(){try{var d=document,w=window,h=location.hash||"";if(w.top!==w)return;var go=function(){if(w.__rgi0)return;w.__rgi0=1;var s=d.createElement("script");s.src="${GROUP_JS_PATH}";s.async=!0;d.head.appendChild(s)};${k ? "var K=" + JSON.stringify(k) + ";" + RELABEL : "var fix=function(){};"}${TAB}var all=function(){fix();tab()};var st=function(){all();try{new MutationObserver(all).observe(d.body,{childList:true,subtree:true,characterData:true})}catch(e){}};d.body?st():d.addEventListener("DOMContentLoaded",st);var land=/(^|[#&])(inv|grp)=/.test(h);if(land){d.documentElement.classList.add("rgi-land");var c=d.createElement("style");c.textContent=".rgi-land .riw{display:none!important}";d.head.appendChild(c)}if(land)d.readyState!="loading"?go():d.addEventListener("DOMContentLoaded",go);else{var l=function(){setTimeout(go,1200)};d.readyState=="complete"?l():w.addEventListener("load",l)}}catch(e){}})();</script>`;
 }
 export const GROUP_LOADER = groupLoader("event");
+export const GROUP_LIVE_OFF = true;
 export function groupInject(html, path) {
   const kind = kindOf(path);
   if (!html || !kind || html.includes('id="rtt-grp0"')) return html;
+  // Dec 18 2026: Christmas Live no longer shows the share bar (Matt: "turn ... share with afmily ... off this page
+  // only", src/livecalm.js), and the bar was the only way into this script there (Christmas Live has no landing card),
+  // so its 117 KB is not loaded on that page any more. GROUP_LIVE_OFF = false brings the script back.
+  if (GROUP_LIVE_OFF && kind === "live") return html;
   const h = html.indexOf("</head>");
   return h < 0 ? html : html.slice(0, h) + groupLoader(kind) + html.slice(h);
 }
