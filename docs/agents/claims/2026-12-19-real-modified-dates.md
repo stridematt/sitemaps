@@ -5,4 +5,4 @@
 - Scope: every flagship city guide (byline date, dateModified), the Chicago ended-event cleanup script
 - Files I will change: worker/src/index.js, worker/test/today.test.mjs, worker/test/ukseo.test.mjs, tools/archive/remove_ended_browser.js, tools/archive/README.md
 - Files I will regenerate: none
-- Status: working
+- Status: PR #1463
