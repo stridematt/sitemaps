@@ -68,3 +68,21 @@ the edit with `--only`).
 ## Read it back
 
 `cd ~/sitemaps && npx wrangler d1 execute rally-events --remote --command "SELECT name, status, first_date, last_date, venue_name, price_low, price_high FROM guide_card_archive WHERE city='Chicago' AND season=2026 ORDER BY first_date"`
+
+## Daily cleanup of ended events (Dec 2026)
+
+Each morning through Christmas, ended cards are archived and then taken off the guide:
+
+1. Fetch the stored page from the admin origin (`https://rally-takes-the-train-site.squarespace.com<path>`, add a cache buster).
+2. `python3 tools/archive/ended_cards.py PAGE.html --path <path> --city <City> --state <ST> --season 2026 --today <YYYY-MM-DD>`
+   lists the ended card ids, how many were free, and their names. Nothing ended: stop.
+3. `archive_guide.py ... --today <date> --only <id> ... --append --out tools/archive/out/<city>-<st>-2026-<mmdd>.sql`
+   writes their rows with status past. Commit it on a `data/` branch and open a PR (agents never merge); the rows are
+   safe in git from here, and Matt loads them with wrangler after merging.
+4. Only after the PR exists: run `tools/archive/remove_ended_browser.js` in a signed-in Squarespace admin tab, with the
+   post's collection and item ids, the ids and the free count filled in. It backs the post up, removes the cards with
+   their plan rows, links and schema, lowers the summary box counts, and saves.
+5. Check the live page (cache buster) after about 10 minutes: the cards are gone and the title count matches.
+
+Chicago: path `/illinois-events/chicago/best-christmas-activities`, collection `6b10e10b24f12b0ed4da73d4`,
+item `6b10e1b25f40fe21c6e814b8`.
