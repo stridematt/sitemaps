@@ -3,7 +3,8 @@
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import { JSDOM } from "jsdom";
-import { stripAds, STRIP_ADS } from "../src/topstrip.js";
+import { stripAds as stripAdsNow, STRIP_ADS, STRIP_ON } from "../src/topstrip.js";
+const stripAds = (h) => stripAdsNow(h, true);   // the strip as built; the off switch (Dec 19 2026) has its own test at the end
 import * as M from "../src/index.js";
 
 let passed = 0;
@@ -117,3 +118,16 @@ await t("a browser that blocks storage still gets the strip", async () => {
   assert.ok(w.document.querySelector("a.rtl-ms")); w.close();
 });
 console.log(`topstrip: ${passed} passed`);
+
+
+// Dec 19 2026 (Matt: "on mobile can we remove the "remove ads" banner at the top"): off, the script decides "no strip"
+// before anything is painted, so nothing is drawn and no room is held.
+{
+  assert.equal(STRIP_ON, false, "the strip is off for now");
+  const off = stripAdsNow(page(LIVE));
+  assert.ok(off.includes("ok=false&&w.top===w&&p0!=='/christmas-live-around-the-world'"), "decided off before paint");
+  assert.equal(off.split("ok=false&&").length, 2);
+  assert.ok(off.includes("ms.href='/ad-free';"), "the rest of the script is as before, so turning it back on is one switch");
+  new Function(off.match(/<script>([\s\S]*?)<\/script>/)[1]);
+  console.log("ok   the phone strip is off: not drawn, no room held");
+}

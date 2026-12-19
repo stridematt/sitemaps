@@ -18,7 +18,10 @@
 import { GIFTPOP_JS } from "./giftpop-assets.js";
 export { GIFTPOP_JS };
 
-export const GIFTPOP_ON = true;   // false: no page loads the script (pages already cached with it get an empty file)
+// Dec 19 2026, Matt: "for now can we turn off the get the book pop up and keep it in the bell only? It is interfering
+// with the media vine ads." Off: no card and no "Get the book" corner tab on any page. The book stays in the Christmas
+// Live bell (src/bell/, its own Amazon link, counted as giftpop_click with placement bell_book). To bring it back: true.
+export const GIFTPOP_ON = false;   // false: no page loads the script (pages already cached with it get an empty file)
 
 function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 export const GIFTPOP_JS_PREFIX = "/rtt/giftpop.";
