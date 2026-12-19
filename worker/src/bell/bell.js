@@ -248,11 +248,17 @@
     // I need to move it up"). A phone: the bell sits in the top right corner, just under whatever is pinned to the top of
     // the screen (the cookie bar, the header, a city guide's rail and its tip): .tp, with --rtb-top set by topMode().
     // Its card opens downward from it, across the screen, so nothing of the bell is at the bottom where the ads are.
-    + ".rtb.tp{left:auto;right:10px;bottom:auto!important;top:var(--rtb-top,74px);width:48px;height:48px}"
+    // Dec 19 2026, later (Matt: "improve the bell positioning so it is perfect"):
+    // - 16px from the right edge (plus the notch's inset when the phone is on its side), so it lines up with the menu
+    //   button above it instead of sitting 10px from the edge;
+    // - it comes in from above, and glides when what is pinned over it changes (a city guide's rail appearing);
+    // - under the chat greeting (z-index 99999999) rather than over it: on a short phone the greeting reaches up to
+    //   here, and the bell sat on its close button. Its own card still opens above everything (the phone hub's .open).
+    + ".rtb.tp{left:auto;right:calc(16px + env(safe-area-inset-right,0px));bottom:auto!important;top:var(--rtb-top,74px);width:48px;height:48px;z-index:99999990;transform:translateY(-12px) scale(.8);transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s,top .22s ease-out}.rtb.tp.in{transform:none}"
     + ".rtb.tp .rtb-b{width:48px;height:48px}.rtb.tp .rtb-b svg{width:30px;height:35px}"
     + ".rtb.tp.open .rtb-b{opacity:1;pointer-events:auto}"
-    + ".rtb.tp .rtb-tip{left:auto;right:58px}"
-    + ".rtb.tp .rtn{position:fixed;left:10px;right:10px;width:auto;top:calc(var(--rtb-top,74px) + 56px);bottom:auto!important;max-height:calc(100vh - var(--rtb-top,74px) - 56px - 130px)!important}"
+    + ".rtb.tp .rtb-tip{left:auto;right:58px;max-width:calc(100vw - 104px);overflow:hidden;text-overflow:ellipsis}"
+    + ".rtb.tp .rtn{position:fixed;left:10px;right:10px;width:auto;top:calc(var(--rtb-top,74px) + 56px);bottom:auto!important;max-height:calc(100vh - var(--rtb-top,74px) - 56px - 130px)!important;max-height:calc(100dvh - var(--rtb-top,74px) - 56px - 130px)!important}"
     + ".rtb.tp .rtn:before{display:none}"
     // On pages with the Invite a friend bar, the phone hub in Squarespace's header (rally-mobile-hub) hides this bell and
     // shows a copy of it inside the bar at the bottom of the screen (html.rhub-dock, .rhub-bell). At the top the bell is
@@ -374,9 +380,10 @@
   // A phone (Dec 19 2026): the top right corner, under whatever is pinned to the top of the screen. The lowest bottom edge
   // of: the cookie bar, the site header (it slides away on the way down a page; then the bell rises with it), a city
   // guide's rail and the rail's tip while it shows. Only the top changes on a scroll.
-  var tpOn = !1, tpAt = -1, TOPS = "#rtt-cc,header#header,.rhj,.rhj__tip.is-on";
+  var tpOn = !1, tpAt = -1, TOPS = "#rtt-cc,header#header,.rtl-ms,.rhj,.rhj__tip.is-on";
   function topMode() {
-    var on = W.innerWidth < 760;
+    // a phone, upright or on its side (under 520px tall: there the bottom-left bell had nowhere to go but over the header)
+    var on = W.innerWidth < 760 || (W.innerHeight < 520 && W.innerWidth < 1000);
     if (!on) { if (tpOn) { tpOn = !1; tpAt = -1; wrap.classList.remove("tp"); wrap.style.removeProperty("--rtb-top"); } return !1; }
     var y = 0, hh = W.innerHeight;
     try {
@@ -388,6 +395,22 @@
       });
     } catch (e) {}
     y = Math.max(8, Math.min(Math.round(y) + 8, Math.round(hh * .5)));
+    // At the very top of a page, never on top of a control that is already in that corner (the "Pause the snow" button
+    // on the events hub and the train finder): the bell sits just under it. Only at the top of the page, so the bell
+    // does not hop about as links scroll past underneath it.
+    if ((W.pageYOffset || 0) < 30) try {
+      var pe = wrap.style.pointerEvents, x1 = W.innerWidth - 60, x2 = W.innerWidth - 22; wrap.style.pointerEvents = "none";
+      for (var k = 0; k < 3; k++) {
+        var hitB = 0;
+        [[x1, y + 6], [x2, y + 6], [x1, y + 42], [x2, y + 42]].forEach(function (pt) {
+          var n = D.elementFromPoint(pt[0], pt[1]), c = n && n.closest && n.closest("button,a[href],[role=button]"), q = c && c.getBoundingClientRect();
+          if (q && q.height < 90 && q.bottom > hitB) hitB = q.bottom;
+        });
+        if (!hitB || hitB + 8 > hh * .5) break;
+        y = Math.round(hitB) + 8;
+      }
+      wrap.style.pointerEvents = pe;
+    } catch (e) { wrap.style.pointerEvents = ""; }
     if (!tpOn) { tpOn = !0; wrap.classList.remove("hd", "ic"); wrap.style.left = wrap.style.top = wrap.style.bottom = ""; wrap.classList.add("tp"); }
     if (y !== tpAt) { tpAt = y; wrap.style.setProperty("--rtb-top", y + "px"); }
     return !0;

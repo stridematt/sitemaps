@@ -16,7 +16,8 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
   // then to 41,000 for the slim card on phones (a card that opens by itself is one line; about 300 bytes compressed)
   // Dec 19 2026: to 44,500 for the bell's place at the top right on phones (Matt: it was in the way of the ads at the
   // bottom), after the watch on the old AdSense anchor ad came out
-  assert.ok(BELL_JS.length < 44500, "the bell stays small: " + BELL_JS.length);
+  // and to 45,000 the same day for its polish there (alignment, the glide, the chat greeting, a phone on its side)
+  assert.ok(BELL_JS.length < 45000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   // Dec 18 2026: the shake and the pulsing ring are for every screen now, not phones only (outside any @media)
@@ -642,8 +643,19 @@ const push = (perm, answer) => (w) => {
     t.w.close();
     t = await bell(phone({ h: [0, 60], rail: [60, 48] }), "/california-events/los-angeles/best-christmas-activities", topPage); assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "116px", "a city guide: under the rail"); t.w.close();
     t = await bell(phone({ h: [0, 60], rail: [60, 48], tip: [120, 130] }), "/california-events/los-angeles/best-christmas-activities", topPage); assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "258px", "and under the rail's tip while it shows"); t.w.close();
-    assert.ok(/\.rtb\.tp\{left:auto;right:10px;bottom:auto!important;top:var\(--rtb-top,74px\)/.test(BELL_JS) && /\.rtb\.tp \.rtn\{position:fixed;left:10px;right:10px;width:auto;top:calc\(var\(--rtb-top,74px\) \+ 56px\);bottom:auto!important/.test(BELL_JS), "its card opens downward from it, not at the bottom");
+    assert.ok(/\.rtb\.tp\{left:auto;right:calc\(16px \+ env\(safe-area-inset-right,0px\)\);bottom:auto!important;top:var\(--rtb-top,74px\);width:48px;height:48px;z-index:99999990;/.test(BELL_JS), "lined up with the menu button, and under the chat greeting (99999999)");
+    assert.ok(/top \.22s ease-out\}\.rtb\.tp\.in\{transform:none\}/.test(BELL_JS), "it glides when the rail appears");
+    assert.ok(/\.rtb\.tp\{left:auto;right:calc\(16px/.test(BELL_JS) && /\.rtb\.tp \.rtn\{position:fixed;left:10px;right:10px;width:auto;top:calc\(var\(--rtb-top,74px\) \+ 56px\);bottom:auto!important/.test(BELL_JS), "its card opens downward from it, not at the bottom");
     assert.ok(!/adsbygoogle/.test(BELL_JS), "the watch on the old AdSense anchor ad is gone");
+    // at the top of a page it never sits on a control that is already in that corner ("Pause the snow"): just under it
+    t = await bell((w) => { phone({ h: [0, 60] })(w);
+      const g = w.Element.prototype.getBoundingClientRect; w.Element.prototype.getBoundingClientRect = function () { return this.id === "snow" ? { left: 330, top: 90, width: 40, height: 40, right: 370, bottom: 130 } : g.call(this); };
+      w.document.elementFromPoint = (x, y) => (x >= 330 && x <= 370 && y >= 90 && y <= 130 ? w.document.getElementById("snow") : null); }, "/christmas-events-for-kids", topPage.replace("<main>x</main>", '<main>x</main><button id="snow"></button>'));
+    assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "138px", "8px under the Pause the snow button");
+    t.w.pageYOffset = 400; t.w.dispatchEvent(new t.w.Event("scroll")); await wait(60); assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "68px", "down the page it is back under the header, and does not hop as links pass under it");
+    t.w.close();
+    // a phone on its side: wide but short. It is the top right corner there too (the bottom-left bell ended up over the header).
+    t = await bell((w) => { phone({ h: [0, 60] })(w); w.innerWidth = 780; w.innerHeight = 360; }, "/our-story", topPage); assert.ok(t.q(".rtb").classList.contains("tp"), "on its side"); assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "68px"); t.w.close();
     assert.ok(BELL_JS.includes("html.rhub-dock .rtb.tp:not(.open){visibility:visible!important;pointer-events:auto!important}html.rhub-dock .rhub-bell{display:none!important}"), "on pages with the invite bar the bell is not left in the bar at the bottom");
   }
   // Dec 9 2026: the phone menu's own "Get notifications" button (src/menu.js). It shows while the bell is asking
