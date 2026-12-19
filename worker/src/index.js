@@ -10889,8 +10889,13 @@ function mdCardCta(html, today) {
     const w = isPast ? null : mdCtaWhen(cal, today), sh = mdCtaShort(name);
     const facts = [sh ? mdEsc(sh) : "", w && w.t ? (w.k ? `<b>${mdEsc(w.t)}</b>` : mdEsc(w.t)) : "", free ? F("Free", "Gratuit", "Kostenlos", "Gratis", "Gratis", "Gratis", "Grátis") : F("Photos, prices and directions", "Photos, tarifs et accès", "Fotos, Preise und Anfahrt", "Foto’s, prijzen en route", "Foto, prezzi e come arrivare", "Fotos, precios y cómo llegar", "Fotos, preços e como chegar")].filter(Boolean).join(" · ");
     const badge = w && w.b ? `<span class="rtt-cta__b rtt-cta__b--${w.k || "next"}">${mdEsc(w.b)}</span>` : free && !isPast ? `<span class="rtt-cta__b rtt-cta__b--free">${F("Free", "Gratuit", "Kostenlos", "Gratis", "Gratis", "Gratis", "Grátis")}</span>` : "";
-    const inner = `${badge}<span class="rtt-cta__t"><span class="rtt-cta__h">${mdEsc(head)}</span><span class="rtt-cta__s">${facts}</span></span><span class="rtt-cta__a" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>`;
-    const card2 = card.replace(/<a class="rtt-pe-ride__book"([^>]*)>[\s\S]*?<\/a>/, (all, at) => { n++; return `<a class="rtt-pe-ride__book rtt-cta"${at} data-cta-k="${mdEsc(head)}" data-cta-w="${w ? w.k || "next" : ""}" style="--cta-d:${((n * 0.7) % 4.8).toFixed(1)}s">${inner}</a>`; });
+    /* Dec 19 2026 (Matt: the Pershing Square card's button goes straight to the FareHarbor referral checkout): a
+       sponsored booking button keeps the card's own wording ("Book skate tickets") and its own small line, which carries
+       the commission note, instead of "Plan your skate ... Photos, prices and directions" */
+    const bk = card.match(/<a class="rtt-pe-ride__book"[^>]*\brel="[^"]*\bsponsored\b[^"]*"[^>]*>[\s\S]*?<span class="rtt-xb"><span>([^<]+)<\/span>(?:<small>([^<]+)<\/small>)?/);
+    const head2 = bk && !isPast ? mdText(bk[1]).trim() : head, facts2 = bk && !isPast ? [sh ? mdEsc(sh) : "", w && w.t ? (w.k ? `<b>${mdEsc(w.t)}</b>` : mdEsc(w.t)) : "", bk[2] ? mdEsc(mdText(bk[2]).trim()) : ""].filter(Boolean).join(" · ") : facts;
+    const inner = `${badge}<span class="rtt-cta__t"><span class="rtt-cta__h">${mdEsc(head2)}</span><span class="rtt-cta__s">${facts2}</span></span><span class="rtt-cta__a" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>`;
+    const card2 = card.replace(/<a class="rtt-pe-ride__book"([^>]*)>[\s\S]*?<\/a>/, (all, at) => { n++; return `<a class="rtt-pe-ride__book rtt-cta"${at} data-cta-k="${mdEsc(head2)}" data-cta-w="${w ? w.k || "next" : ""}" style="--cta-d:${((n * 0.7) % 4.8).toFixed(1)}s">${inner}</a>`; });
     out += html.slice(last, m.index) + card2; last = end;
   }
   out += html.slice(last);
