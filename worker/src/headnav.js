@@ -45,6 +45,10 @@
    header link whose address contains "christmas" at those widths, to fit the old one-row menu; with the search layout
    that removed Christmas Train Rides, Christmas Events, Rally's Christmas Countdown and the Christmas Live button.
    They are shown again there (the row is 695px with a 14px gap and fits from 800px).
+   Dec 19 2026: on a touch screen 800 to 1099px wide (an iPad held upright or on its side, a big phone on its side)
+   Squarespace also showed its phone header and a menu button, on top of this one: two logos, two search buttons, the
+   menu links running under the logo. Every earlier check at these widths was on a computer, where Squarespace hides
+   them. From 800px the phone header and that menu button are hidden; "More" opens by a tap.
    The More button takes its colour from a link that is not the current page, so it is no longer red on the page of
    the first link (Christmas Train Rides).
    STEADY_CSS and STEADY_JS hold this and are shared with hnSteady, which gives the same behaviour to a page that does
@@ -174,6 +178,7 @@ html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d:hover{backg
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d svg{width:20px;height:20px;color:#b8443a}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d .rtt-ss-btn__t{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:0;color:#55607a;font-weight:500}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d kbd{display:inline-block}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile,html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-burger{display:none!important}
 }
 @media (min-width:800px) and (max-width:1099px){
 html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]{height:42px!important;padding:0 18px 0 15px!important}
