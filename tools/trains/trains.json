@@ -2235,7 +2235,7 @@
    "price_low": 69.99,
    "price_high": 84.99,
    "free": false,
-   "tickets": "On sale: every remaining December night, December 17 to 30 except Christmas Day, had seats on both evening trains on the booking calendar (checked December 17, 2026)",
+   "tickets": "On sale: on the afternoon of December 19 the booking calendar had seats on both evening trains, 5:30 and 7:30 pm, every night from December 19 to 27 except Christmas Day (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -5836,7 +5836,7 @@
    "price_low": 38.11,
    "price_high": 74.15,
    "free": false,
-   "tickets": "Last nights: on the morning of December 18 the Standard Class calendar had 5:00 pm on December 18, 21 and 22, and 8:00 pm on December 19, 20 and 23; the 5:00 pm on December 20 and the 6:30 pm on December 21 were gone (checked December 18, 2026)",
+   "tickets": "Last nights: on the afternoon of December 19 the booking calendar had 6:30 pm (1 spot) and 8:00 pm on Saturday, December 19, 5:00, 6:30 and 8:00 pm on Sunday, December 20, 5:00 and 6:30 pm on December 21, and 8:00 pm only on December 22 and 23 (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 2 ride free",
@@ -5918,7 +5918,8 @@
     ],
     "2026-12-22": [
      "17:00",
-     "18:30"
+     "18:30",
+     "20:00"
     ],
     "2026-12-23": [
      "17:00",
@@ -5939,15 +5940,16 @@
     "2026-12-17": [
      "17:00"
     ],
-    "2026-12-20": [
-     "18:30"
-    ],
     "2026-12-22": [
+     "17:00",
      "18:30"
     ],
     "2026-12-23": [
      "17:00",
      "18:30"
+    ],
+    "2026-12-19": [
+     "17:00"
     ]
    },
    "tiers": [
@@ -5979,7 +5981,7 @@
    ],
    "sched_src": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
    "sched_checked": "2026-12-14",
-   "departures": 32,
+   "departures": 33,
    "status_note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
    "status_checked": "2026-12-19",
@@ -10467,7 +10469,7 @@
    "price_low": 71.6,
    "price_high": 98.1,
    "free": false,
-   "tickets": "On sale through January 11, 2027; on the morning of December 19 the booking calendar had 4 trains left this weekend: Saturday, December 19 at 10:30 am (28 spots), 1:30 pm (2 spots) and 7:15 pm (26 spots), and Sunday, December 20 at 7:15 pm only. December 21, 22 and 27 had seats at 7:15 pm only, December 23 and 26 were sold out, December 28 had 10:30 am only, and December 29 to 31 and the January dates had open trains (checked December 19, 2026)",
+   "tickets": "On sale through January 11, 2027; on the afternoon of December 19 the booking calendar had Saturday, December 19 sold out and 2 trains left on Sunday, December 20: 1:30 pm (1 spot) and 7:15 pm. December 21, 22 and 27 had seats at 7:15 pm only, December 23 and 26 were sold out, and later dates had open trains (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Seats for ages 4 and up; 3 and under on a lap",
@@ -10664,16 +10666,19 @@
     ]
    },
    "sold_dates": [
+    "2026-12-19",
     "2026-12-23",
     "2026-12-26"
    ],
    "sold_times": {
     "2026-12-19": [
-     "16:30"
+     "10:30",
+     "13:30",
+     "16:30",
+     "19:15"
     ],
     "2026-12-20": [
      "10:30",
-     "13:30",
      "16:30"
     ],
     "2026-12-21": [
@@ -10694,6 +10699,18 @@
     "2026-12-28": [
      "13:30",
      "16:30"
+    ],
+    "2026-12-23": [
+     "10:30",
+     "13:30",
+     "16:30",
+     "19:15"
+    ],
+    "2026-12-26": [
+     "10:30",
+     "13:30",
+     "16:30",
+     "19:15"
     ]
    },
    "tiers": [
@@ -12407,7 +12424,7 @@
    "price_low": 74.2,
    "price_high": 1696,
    "free": false,
-   "tickets": "On sale: on December 18 the booking calendar had seats at 2:15 pm on December 18, noon on December 19, and noon and 2:15 pm on December 20 and 23; the noon train on December 18 was gone (checked December 18, 2026)",
+   "tickets": "Last 2 days: on the afternoon of December 19 the booking calendar had both trains, noon and 2:15 pm, open on Sunday, December 20 and on Wednesday, December 23, the last day (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 free on a lap; no car seats or strollers on board",
@@ -12927,9 +12944,13 @@
    ],
    "sold_times": {
     "2026-12-19": [
+     "12:00",
      "14:15"
     ]
-   }
+   },
+   "sold_dates": [
+    "2026-12-19"
+   ]
   },
   {
    "about": [
@@ -16367,7 +16388,7 @@
    "price_low": 50,
    "price_high": 105,
    "free": false,
-   "tickets": "Last weekend: on the morning of December 19 the booking calendar had the 1:00 pm train left on Saturday, December 19 (the 4:00 pm was waitlist only) and all three trains, 10:00 am, 1:00 pm and 4:00 pm, on Sunday, December 20, the last day of the season (checked December 19, 2026)",
+   "tickets": "Last day Sunday: on the afternoon of December 19 the booking calendar had 2 trains left on Sunday, December 20, the last day of the season, at 10:00 am and 1:00 pm; the 4:00 pm was waitlist only (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; First Class tavern and observation seats are 21 and over",
@@ -16776,13 +16797,20 @@
     "cp_count": "weekend"
    },
    "notes": [],
-   "sold_dates": [],
+   "sold_dates": [
+    "2026-12-19"
+   ],
    "sold_times": {
     "2026-12-18": [
      "10:00",
      "13:00"
     ],
     "2026-12-19": [
+     "10:00",
+     "13:00",
+     "16:00"
+    ],
+    "2026-12-20": [
      "16:00"
     ]
    }
@@ -33236,7 +33264,7 @@
    "price_low": 12.84,
    "price_high": 58.85,
    "free": false,
-   "tickets": "On sale: Saturday, December 19 (1:00, 1:30, 2:00 and 2:30 pm open) and Sunday, December 20 (12:00, 1:00, 1:30 and 2:00 pm open) on the booking calendar (checked December 17, 2026)",
+   "tickets": "Last day Sunday: on the afternoon of December 19 the booking calendar had caboose ride times on Sunday, December 20 at 10:30 am (1 spot), 1:00, 1:30, 2:00, 2:30, 3:00 and 3:30 pm; admission runs 10:00 am to 4:00 pm (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -33363,7 +33391,7 @@
    ],
    "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026; prices and caboose ride times checked again on FareHarbor December 9, 2026 (rides every half hour from 10:30 am to 3:30 pm, none at 12:30).",
    "status_source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "193 Pennsylvania Avenue East, Saint Paul, MN 55130",
    "cp_rec": {
     "text": "Book the Family of 4 Bundle for all-day admission and a Christmas caboose ride, plus pictures with Santa aboard the North Pole Mail Train."
@@ -33544,14 +33572,12 @@
      "15:30"
     ],
     "2026-12-20": [
-     "10:30",
      "11:00",
      "11:30",
-     "12:00",
-     "15:00",
-     "15:30"
+     "12:00"
     ]
-   }
+   },
+   "sold_dates": []
   },
   {
    "about": [
@@ -40081,7 +40107,7 @@
    "price_low": 36.95,
    "price_high": 40.95,
    "free": false,
-   "tickets": "Last weekend from Tuckahoe: on the morning of December 19 the booking calendar had coach seats on all 4 Tuckahoe trains on Saturday, December 19 (10:45 am, 1:30, 4:10 and 6:30 pm), with the lounge cars and family suites mostly sold out; Sunday, December 20 had coach seats on all 3 trains from Richland (10:45 am, 1:30 and 4:10 pm), and Wednesday, December 23 had Tuckahoe trains at 4:00 and 6:30 pm (checked December 19, 2026)",
+   "tickets": "Last weekend: on the afternoon of December 19 the booking calendar had 1 train left from Tuckahoe on Saturday, December 19, at 6:30 pm (coach only), coach seats on all 3 trains from Richland on Sunday, December 20 (10:45 am, 1:30 and 4:10 pm), and Tuckahoe trains at 4:00 and 6:30 pm on Wednesday, December 23, the last day (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -40361,9 +40387,9 @@
     "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser",
     "cp_count": "weekend",
     "cp_line": {
-     "say": "Only 4 Tuckahoe trains are left this weekend, all on Saturday at 10:45 am, 1:30, 4:10 and 6:30 pm. Sunday's 3 trains leave from Richland. Book now.",
-     "tag": "4 Tuckahoe trains left this weekend",
-     "until": "2026-12-20"
+     "say": "Tonight's 6:30 pm train is the last one from Tuckahoe this weekend. Sunday's 3 trains leave from Richland at 10:45 am, 1:30 and 4:10 pm. Book now.",
+     "tag": "Last Tuckahoe train: 6:30 pm tonight",
+     "until": "2026-12-19"
     }
    },
    "notes": [
@@ -41685,7 +41711,7 @@
    "price_low": 39,
    "price_high": 72,
    "free": false,
-   "tickets": "Last night: on the night of December 18 the booking calendar had nothing left on December 19 and 20 and only Monday, December 21: First Class at 4:30 pm (3 spots, $68 adults, $58 kids 2 to 12) and 7:00 pm (42 spots), plus 1 coach spot at 7:00 pm; the 4:30 pm coach was call to book (checked December 18, 2026)",
+   "tickets": "Last night: on the afternoon of December 19 the booking calendar had only Monday, December 21 left: First Class at 4:30 pm (2 spots, $68 adults, $58 kids 2 to 12) and 7:00 pm (14 spots), plus 1 coach spot at 7:00 pm; the 4:30 pm coach was call to book (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 9",
@@ -41827,7 +41853,7 @@
    "departures": 57,
    "status_note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501",
    "cp_rec": {
     "text": "Book a First Class table for four so your family sits together, and wear your pajamas for hot chocolate and cookies on the way to the North Pole. Santa gives every passenger a silver bell, just like in the book."
@@ -42562,7 +42588,7 @@
    "price_low": 18,
    "price_high": 890,
    "free": false,
-   "tickets": "Last spots left: on the evening of December 18 the booking calendar had, for Saturday, December 19, First Class seats ($50 adults, $40 kids) at 1:00 pm, 2 spots at 3:00 pm and 3 spots at 7:00 pm, with only the $200 cab ride left at 5:00 pm; for Sunday, December 20, seats at 1:00 and 7:00 pm and 3 spots at 5:00 pm, with only the cab ride left at 3:00 pm; and for Wednesday, December 23, the last day, seats at 5:00 and 7:00 pm. Coach seats start at $40 adults and $30 kids (checked December 18, 2026)",
+   "tickets": "Last spots left: on the afternoon of December 19 the booking calendar had, for Saturday, December 19, 3 spots on the 7:00 pm train (5:00 pm had only the $200 cab ride); for Sunday, December 20, seats at 1:00 and 7:00 pm and 3 spots at 5:00 pm (3:00 pm had only the cab ride); and for Wednesday, December 23, the last day, seats at 5:00 and 7:00 pm. First Class is $50 adults and $40 kids, coach $40 adults and $30 kids (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages",
@@ -43000,7 +43026,8 @@
     "Queensbury",
     1,
     12
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
@@ -48988,7 +49015,7 @@
    "price_low": 7,
    "price_high": 10,
    "free": false,
-   "tickets": "On sale: Saturday, December 19 and Sunday, December 20, trains every hour from 1:00 to 4:00 pm with open seats, indoor and open air (checked December 17, 2026)",
+   "tickets": "Last weekend: on the afternoon of December 19 the booking calendar had the 5:00 and 6:00 pm Santa trains left on Saturday, December 19, and every hourly Santa train from 1:00 to 6:00 pm on Sunday, December 20, the last day (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 2 and under free",
@@ -49311,7 +49338,8 @@
     1,
     20
    ],
-   "sold_times": {}
+   "sold_times": {},
+   "sold_dates": []
   },
   {
    "about": [
@@ -50593,7 +50621,7 @@
    "price_low": 25,
    "price_high": 105,
    "free": false,
-   "tickets": "Last trains: on the morning of December 19 the booking calendar had 2 trains with seats on Saturday, December 19, at 1:00 pm and 7:00 pm (1 spot), and 3 on Sunday, December 20, at 1:00, 2:30 and 7:00 pm; December 21, 22 and 23 had only the 7:00 pm train; December 26 had 11:30 am, 1:00 and 2:30 pm, and December 27 had 11:30 am, 1:00, 2:30 and 4:00 pm (checked December 19, 2026)",
+   "tickets": "Last trains: on the afternoon of December 19 the booking calendar had Saturday, December 19 sold out and 3 trains left on Sunday, December 20, at 1:00 pm, 2:30 pm (2 spots) and 7:00 pm. Monday, December 21 had 7:00 pm, Tuesday, December 22 had 5:30 and 7:00 pm, Wednesday, December 23 was sold out, December 26 had 11:30 am, 1:00, 2:30, 5:30 and 7:00 pm, and December 27 had every train open (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 3 free on a lap",
@@ -50765,9 +50793,11 @@
     "2026-12-19": [
      "10:00",
      "11:30",
+     "13:00",
      "14:30",
      "16:00",
-     "17:30"
+     "17:30",
+     "19:00"
     ],
     "2026-12-20": [
      "10:00",
@@ -50781,22 +50811,16 @@
     ],
     "2026-12-22": [
      "14:30",
-     "16:00",
-     "17:30"
+     "16:00"
     ],
     "2026-12-23": [
      "14:30",
      "16:00",
-     "17:30"
+     "17:30",
+     "19:00"
     ],
     "2026-12-26": [
-     "16:00",
-     "17:30",
-     "19:00"
-    ],
-    "2026-12-27": [
-     "17:30",
-     "19:00"
+     "16:00"
     ]
    },
    "tiers": [
@@ -50830,7 +50854,10 @@
    "sched_src": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 95,
-   "sold_dates": [],
+   "sold_dates": [
+    "2026-12-19",
+    "2026-12-23"
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9.",
    "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
    "status_checked": "2026-12-19",
@@ -51073,7 +51100,7 @@
    "price_low": 23,
    "price_high": 48,
    "free": false,
-   "tickets": "On sale December 18 to 23; on December 17 every remaining train still had seats (checked December 17, 2026)",
+   "tickets": "Last days: on the afternoon of December 19 the booking calendar had seats at 2:00, 4:00 and 6:00 pm on Saturday, December 19, noon, 2:00 and 4:00 pm on Sunday, December 20, and 2:00 and 4:00 pm on December 21, 22 and 23, the last day (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 2 and under free on a lap",
@@ -62204,7 +62231,7 @@
    "price_low": 30,
    "price_high": 45,
    "free": false,
-   "tickets": "On sale: on December 17 every train on the last four days, December 19 to 22, had seats (checked December 17, 2026)",
+   "tickets": "Last days: on the afternoon of December 19 the booking calendar had the 5:00 pm train left on Saturday, December 19 (14 spots), 1:00, 3:00 and 5:00 pm on Sunday, December 20, and all four trains, 11:00 am, 1:00, 3:00 and 5:00 pm, on December 21 and 22, the last day (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -70513,7 +70540,7 @@
    "price_low": 17.17,
    "price_high": 17.17,
    "free": false,
-   "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the morning of December 18 the 5:00 pm entry that night was full, the 5:00 and 6:00 pm entries were full on December 19 and 20, and the 7:00 pm entry on December 19 was down to 1 spot; every other entry time through December 30 had space (checked December 18, 2026)",
+   "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the afternoon of December 19 the booking calendar had every entry time full on Saturday, December 19, and on Sunday, December 20 only 7:00 pm (1 spot) and 8:00 pm left. December 21 and 22 had 5:00, 6:00 and 7:00 pm, December 23 had 6:00 and 7:00 pm, and December 26 and 27 had every entry time open (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 18 months and under free with a paid adult",
@@ -70717,16 +70744,22 @@
     "2026-12-19": [
      "17:00",
      "18:00",
-     "19:00"
+     "19:00",
+     "20:00"
     ],
     "2026-12-20": [
      "17:00",
      "18:00"
+    ],
+    "2026-12-23": [
+     "17:00"
     ]
    },
    "sold_dates": [
+    "2026-12-14",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-19"
    ],
    "sched_src": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
    "sched_checked": "2026-12-14",
@@ -71650,7 +71683,7 @@
    "price": "$14 a person, ages 3 and up; children 2 and under free on a lap with a lap ticket",
    "price_low": 14,
    "price_high": 14,
-   "tickets": "On sale: on December 15, 2026 the 10:00 am, 11:45 am and 1:30 pm trains on December 19 and 20 had seats; the 3:15 pm trains were gone",
+   "tickets": "Sold out online: on the afternoon of December 19 the booking calendar had every remaining train on December 19 and 20, the last weekend, marked call to book (checked December 19, 2026)",
    "best_ages": "All ages",
    "book": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
    "santa": true,
@@ -71880,10 +71913,16 @@
      "15:15"
     ],
     "2026-12-20": [
+     "10:00",
+     "11:45",
      "13:30",
      "15:15"
     ]
-   }
+   },
+   "sold_dates": [
+    "2026-12-19",
+    "2026-12-20"
+   ]
   },
   {
    "licensed": false,
@@ -72618,7 +72657,7 @@
    "price": "General admission $99 (13 to 64); seniors, military, veterans, teachers and first responders $89; kids 2 to 12 $49; VIP $125; VIP Family 4-Pack $420; under 2 free on a lap. Prices include all taxes and fees.",
    "price_low": 49,
    "price_high": 420,
-   "tickets": "On sale: 11 nights left, December 18 to 23 and 26 to 30, all with seats on Blazin' M Ranch's FareHarbor booking calendar (checked December 17, 2026)",
+   "tickets": "On sale: on the afternoon of December 19 the booking calendar had seats for the 5:00 pm show every night from December 19 to 23 and on December 26 and 27 (checked December 19, 2026)",
    "best_ages": "All ages; under 2 free on a lap, with no seat or plate of their own",
    "book": "https://fareharbor.com/embeds/book/blazinm/items/767828/",
    "santa": true,
@@ -72923,7 +72962,8 @@
      "No refunds"
     ]
    ],
-   "sold_times": {}
+   "sold_times": {},
+   "sold_dates": []
   },
   {
    "id": "ny-utica-return-santa",
