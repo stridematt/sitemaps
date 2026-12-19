@@ -5408,7 +5408,15 @@ function trSoonLeft(t, day) {
     if (out.length === 2) break;
   }
   if (!out.length || !out.some((o) => o.short)) return null;
-  const one = (o, first) => `${o.wd} has ${o.n} ${o.n === 1 ? "train" : "trains"} left`;
+  // Dec 18 2026 (Matt: "say x trains are left this weekend book now"): a story with cp_count "weekend" adds up the trains
+  // left on Saturday and Sunday of this weekend instead of naming each day; on weekdays it names the days as above
+  const sun = trAddDays(day, (7 - trWd(day)) % 7), wk = out.filter((o) => [6, 0].includes(trWd(o.d)) && o.d <= sun);
+  const mode = t.cp_count || (t.story && t.story.cp_count);
+  if (mode === "weekend" && wk.length && wk[0] === out[0]) {
+    const n = wk.reduce((a, o) => a + o.n, 0);
+    return { say: `${n} ${n === 1 ? "train is" : "trains are"} left this weekend. Book now.`, days: wk, weekend: true };
+  }
+  const one = (o) => `${o.wd} has ${o.n} ${o.n === 1 ? "train" : "trains"} left`;
   const say = out.length === 2 ? `${one(out[0])} and ${out[1].wd} has ${out[1].n}` : one(out[0]);
   return { say: `${say}. Book now.`, days: out };
 }
