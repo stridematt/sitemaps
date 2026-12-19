@@ -18,7 +18,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
   // bottom), after the watch on the old AdSense anchor ad came out
   // and to 45,000 the same day for its polish there (alignment, the glide, the chat greeting, a phone on its side)
   // and to 46,600 for the bell inside the phone header (Matt: "Let's do it and see how it works")
-  assert.ok(BELL_JS.length < 46600, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 47200, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   // Dec 18 2026: the shake and the pulsing ring are for every screen now, not phones only (outside any @media)
@@ -666,9 +666,19 @@ const push = (perm, answer) => (w) => {
       assert.equal(b2.style.getPropertyValue("--rtb-left"), "281px", "8px left of the menu button (40px wide)"); assert.equal(b2.style.getPropertyValue("--rtb-top"), "64px", "level with the menu button");
       t.w.__bg = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 }; t.w.dispatchEvent(new t.w.Event("scroll")); await wait(60);
       assert.ok(!b2.classList.contains("ih") && !root.classList.contains("rtb-ih"), "no menu button to sit beside: back under the header, and the search box has its room again"); assert.equal(b2.style.getPropertyValue("--rtb-top"), "123px");
+      // its card hangs from it: a tap anywhere else on the page puts it away
+      t.w.__bg = null; t.w.dispatchEvent(new t.w.Event("scroll")); await wait(60); t.click(".rtb-b"); await wait(60); assert.ok(b2.classList.contains("open"), "open");
+      t.q(".rtn").dispatchEvent(new t.w.MouseEvent("click", { bubbles: true })); await wait(30); assert.ok(b2.classList.contains("open"), "a tap inside the card keeps it");
+      t.w.document.querySelector("main").dispatchEvent(new t.w.MouseEvent("click", { bubbles: true })); await wait(60); assert.ok(!b2.classList.contains("open"), "a tap outside closes it");
       t.w.close();
       assert.ok(BELL_JS.includes(".rtb.tp .rtb-tip{display:none!important}"), "nothing pops out beside the bell on a phone");
       assert.ok(BELL_JS.includes("html.rtb-ih #header .header-display-mobile .rtt-ss-btn--m{width:calc(100% - 46px)!important;"), "the search box ends 46px sooner");
+      // a phone on its side, 800px wide or more: search is a round button beside the menu; the bell goes left of it and
+      // the search button is left alone
+      t = await bell((w) => { phone({ h: [0, 150] })(w); w.innerWidth = 844; w.innerHeight = 390; const g = w.Element.prototype.getBoundingClientRect; w.Element.prototype.getBoundingClientRect = function () { return this.id === "bg" ? { left: 743, top: 109, width: 50, height: 37, right: 793, bottom: 146 } : this.classList && this.classList.contains("rtt-ss-btn--m") ? { left: 697, top: 105, width: 44, height: 44, right: 741, bottom: 149 } : g.call(this); }; }, "/our-story", ihPage);
+      t.w.dispatchEvent(new t.w.Event("scroll")); await wait(60);
+      const b3 = t.q(".rtb"); assert.ok(b3.classList.contains("ih"), "in the header on its side"); assert.equal(b3.style.getPropertyValue("--rtb-left"), "649px", "left of the search button"); assert.equal(b3.style.getPropertyValue("--rtb-top"), "108px");
+      assert.ok(!t.w.document.documentElement.classList.contains("rtb-ih"), "the round search button keeps its size"); t.w.close();
       assert.ok(/\.rtb\.tp\.ih\{right:auto;left:var\(--rtb-left,0px\);width:40px;height:40px/.test(BELL_JS));
     }
     // a phone on its side: wide but short. It is the top right corner there too (the bottom-left bell ended up over the header).

@@ -402,10 +402,15 @@
     // in the header row, just left of the menu button
     var bg = D.querySelector(".header-display-mobile .header-burger"), br = bg && bg.getBoundingClientRect(),
       ih = !!(br && br.width > 20 && br.height > 20 && br.left > 120 && br.bottom > 20 && br.bottom < hh * .5 && !D.body.classList.contains("header--menu-open"));
-    if (ih !== tpIh) { tpIh = ih; tpAt = -1; wrap.classList.toggle("ih", ih); H.classList.toggle("rtb-ih", ih); if (!ih) wrap.style.removeProperty("--rtb-left"); }
+    // a phone on its side, 800px wide or more: there the header's search is a round button right beside the menu
+    // (src/headnav.js), not a box that can give way, so the bell goes to the left of that button
+    var wide = ih && W.innerWidth >= 800, sb = wide && [].filter.call(D.querySelectorAll(".header-display-mobile .rtt-ss-btn--m"), function (el) { return el.getBoundingClientRect().width > 20; })[0],
+      sr = sb && sb.getBoundingClientRect();
+    if (ih !== tpIh) { tpIh = ih; tpAt = -1; wrap.classList.toggle("ih", ih); if (!ih) wrap.style.removeProperty("--rtb-left"); }
+    H.classList.toggle("rtb-ih", ih && !wide);
     if (ih) {
       if (!tpOn) { tpOn = !0; wrap.classList.remove("hd", "ic"); wrap.style.left = wrap.style.top = wrap.style.bottom = ""; wrap.classList.add("tp"); }
-      var ky = Math.round(br.top + (br.height - 40) / 2), kx = Math.round(br.left - 48);
+      var ky = Math.round(br.top + (br.height - 40) / 2), kx = Math.round((sr && sr.width < 80 && sr.right > br.left - 48 ? sr.left : br.left) - 48);
       if (ky * 1e4 + kx !== tpAt) { tpAt = ky * 1e4 + kx; wrap.style.setProperty("--rtb-top", ky + "px"); wrap.style.setProperty("--rtb-left", kx + "px"); }
       return !0;
     }
@@ -689,7 +694,7 @@
       card.addEventListener("click", onCard);
       // a phone: a swipe down on the sheet closes it
       var y0 = null, opt = { passive: !0 };
-      card.addEventListener("touchstart", function (e) { y0 = card.scrollTop <= 0 && W.innerWidth < 760 ? e.touches[0].clientY : null; }, opt);
+      card.addEventListener("touchstart", function (e) { y0 = card.scrollTop <= 0 && W.innerWidth < 760 && !tpOn ? e.touches[0].clientY : null; }, opt);   // (not when the card hangs from the header: there a swipe scrolls it)
       card.addEventListener("touchmove", function (e) { var dy = y0 === null ? 0 : e.touches[0].clientY - y0; if (dy > 0) { card.style.transition = "none"; card.style.transform = "translateY(" + dy + "px)"; } }, opt);
       card.addEventListener("touchend", function (e) { if (y0 === null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null; card.style.transition = card.style.transform = ""; if (dy > 70) close("swipe"); }, opt);
       wrap.appendChild(card);
@@ -757,6 +762,9 @@
     if (pend) { var p = pend; pend = ""; return open(p, 1); }   // the follow-up the bell rang for
     open("bell");
   });
+  // Dec 19 2026: on a phone the card hangs from the bell in the header, so a tap anywhere outside it puts it away, as
+  // people expect of a menu. (The sheet it used to be was closed with a swipe down.)
+  D.addEventListener("click", function (e) { if (isOpen && tpOn && !gone && !wrap.contains(e.target)) close("outside"); }, !0);
   D.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && isOpen && !gone) { close("esc"); bell.focus(); }
   });
