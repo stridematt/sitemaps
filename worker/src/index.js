@@ -41,6 +41,7 @@ import { hubFeatured } from "./featured.js";
 import { sharedRows } from "./dbcache.js";
 import { rescue404 } from "./rescue.js";
 import { FLAGSHIP_PAGES } from "./flagship-pages.js";
+import { pageGeoShare } from "./pagegeo.js";   // Dec 19 2026: page coordinates on every page node
 import { placeholderRedirect } from "./placeholder.js";
 import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
@@ -14212,7 +14213,7 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
           try { out = adsenseOff(out); } catch (e) { console.log("adsense off", e && e.message); }   // Dec 18 2026: Mediavine launch day, AdSense off on every page (src/adsense-off.js)
           try { out = giftPerf(out, new URL(req.url).pathname); } catch (e) {}   // Dec 13 2026: the gift hub and guides on phones (src/giftperf.js)
           // the hub and the flagship guides: fetch a flagship guide as soon as a reader is about to open it
-          { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }
+          { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} try { out = pageGeoShare(out); } catch (e) {} } }
           // Dec 13 2026: every page: fetch any page of the site as soon as a reader is about to open it (sitePrefetch)
           try { out = sitePrefetch(out); } catch (e) {}
           // Dec 13 2026: the footer's cookie banner translator without a full page layout on every change (cookieL10nLean)
