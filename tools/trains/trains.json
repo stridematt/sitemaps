@@ -17969,7 +17969,7 @@
    "price_low": 19.0,
    "price_high": 39.0,
    "free": false,
-   "tickets": "Last trains: on the morning of December 18 the booking calendar had the 8:00 pm trains on Friday, December 18 and Saturday, December 19; the 6:30 pm train on December 18 was call to book and the 5:00 pm train was gone (checked December 18, 2026)",
+   "tickets": "Last train: on the evening of December 18 the booking calendar had only the 8:00 pm train on Saturday, December 19 left; the 3:30, 5:00 and 6:30 pm trains that day were gone (checked December 18, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages",
@@ -18022,16 +18022,18 @@
     ]
    },
    "sold_times": {
-    "2026-12-12": [
-     "15:30"
+    "2026-12-18": [
+     "17:00",
+     "18:30"
     ],
     "2026-12-19": [
      "15:30",
-     "17:00"
+     "17:00",
+     "18:30"
     ]
    },
    "sched_src": "https://www.samshortline.com/cordeleholidaytrain",
-   "sched_checked": "2026-12-09",
+   "sched_checked": "2026-12-18",
    "departures": 14,
    "tiers": [
     [
@@ -18256,7 +18258,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
