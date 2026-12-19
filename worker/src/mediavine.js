@@ -86,13 +86,15 @@ while(r&&r!==d.body&&r.querySelectorAll("h2").length<need)r=r.parentElement;
 if(!r||r===d.body)return null;
 if(/\\brtt-post\\b/.test(r.className||"")&&r.parentElement&&r.parentElement.querySelectorAll(":scope > .rtt-post").length>1)r=r.parentElement;
 return {r:r,h:h.filter(function(x){return r.contains(x)})}}
-function heads(){if(!(LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&(!display()||d.querySelector(".rtt-post.flal")))))return 0;
-var o=root();if(!o)return 0;var r=o.r,GAP=Math.max(900,Math.round((w.innerHeight||800)*1.1)),top=y(r),last=top,made=0;
+var CITY=!!d.querySelector("section.rtt-pe-ride");
+function heads(){if(!(CITY||LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&(!display()||d.querySelector(".rtt-post.flal")))))return 0;
+var o=root();if(!o)return 0;var r=o.r,GAP=Math.max(900,Math.round((w.innerHeight||800)*1.1)),top=y(r),last=top,made=0,NEAR=CITY?GAP:GAP/2,MAX=CITY?6:10;
 var ads=[].map.call(d.querySelectorAll("aside.rtt-ad,aside.rtt-vb"),y);
-for(var i=0;i<o.h.length&&made<10;i++){var a=o.h[i];if(a.closest("[data-mv-skip],.rtt-post__box--support,.rtt-lc")||/\\b(988|crisis)\\b|more than a hard day/i.test(a.textContent))continue;
-while(a.parentElement&&a.parentElement!==r&&a.parentElement.firstElementChild===a&&!a.parentElement.matches("aside,nav,a,button,li,details"))a=a.parentElement;
+for(var i=0;i<o.h.length&&made<MAX;i++){var a=o.h[i];if(a.closest("[data-mv-skip],.rtt-post__box--support,.rtt-lc")||/\\b(988|crisis)\\b|more than a hard day/i.test(a.textContent))continue;
+if(CITY){while(a.parentElement&&a.parentElement!==r)a=a.parentElement;if(a.matches("section.rtt-pe-ride"))continue}
+else while(a.parentElement&&a.parentElement!==r&&a.parentElement.firstElementChild===a&&!a.parentElement.matches("aside,nav,a,button,li,details"))a=a.parentElement;
 var t=y(a);if(t-top<500||t-last<GAP||isAd(a.previousElementSibling))continue;
-var near=false;for(var k=0;k<ads.length;k++)if(Math.abs(ads[k]-t)<GAP/2){near=true;break}
+var near=false;for(var k=0;k<ads.length;k++)if(Math.abs(ads[k]-t)<NEAR){near=true;break}
 if(near)continue;a.parentElement.insertBefore(mk(),a);last=t;made++}
 return made}
 function edge(){if(d.querySelector(".mv-dual-edge"))return;var e=d.querySelector("article.rtt-lp");
@@ -103,7 +105,7 @@ if(!e||e===d.body)return;
 var W=w.innerWidth||0;if(W>=1100){for(var n=0;n<4&&e.parentElement&&e.parentElement!==d.body&&e.getBoundingClientRect().width<728;n++)e=e.parentElement;
 var bw=e.getBoundingClientRect().width;if(bw<728||bw>W-40)return}
 e.classList.add("mv-dual-edge")}
-var done=0;function place(){if(off()||done)return;done=1;if(!cards())heads();edge()}
+var done=0;function place(){if(off()||done)return;done=1;if(!cards()||CITY)heads();edge()}
 function obs(){try{var mo=new MutationObserver(function(rs){if(off())return;for(var i=0;i<rs.length;i++)for(var j=0;j<rs[i].addedNodes.length;j++){var x=rs[i].addedNodes[j];if(x.nodeType===1)tag(x)}});
 mo.observe(d.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},45000)}catch(e){}}
 function start(){if(off())return;tag();edge();obs()}
