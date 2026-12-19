@@ -4220,7 +4220,9 @@
 "19:15"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-20"
+],
 "tiers": [
 [
 "Coach seat (group of 2)",
@@ -4266,7 +4268,12 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-04",
-"departures": 22
+"departures": 22,
+"sold_times": {
+"2026-12-23": [
+"17:00"
+]
+}
 },
 "ct-easthaven": {
 "sched": {
