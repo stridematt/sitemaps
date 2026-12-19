@@ -31,10 +31,14 @@ const SKIP = /^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt|s
 // is in giftpop.js for pages cached with the loader. Train museum guides are not train ride pages and keep it.
 // and the train pages in other languages (Dec 13 2026, when the card went onto every language).
 export const GIFTPOP_TRAINS = /^\/(christmas-train-rides|christmas-trains-europe|santa-trains[a-z-]*|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale)(\/|$)|^\/blog\/christmas-train-ride/;
+export const GIFTPOP_NOT_LIVE = "/christmas-live-around-the-world";
 export function giftpopInject(html, path) {
   if (!GIFTPOP_ON || !html || html.includes('id="rtt-giftpop0"')) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (SKIP.test(p) || GIFTPOP_TRAINS.test(p)) return html;
+  // Dec 18 2026 (Matt: "turn live new views strip, share with afmily, and ge tbook off this page only"): no "Get the
+  // book" corner tab on Christmas Live, so the script is not loaded there at all. The page has its own gift card.
+  if (p === GIFTPOP_NOT_LIVE) return html;
   const h = html.indexOf("</head>");
   return h < 0 ? html : html.slice(0, h) + GIFTPOP_LOADER + html.slice(h);
 }
