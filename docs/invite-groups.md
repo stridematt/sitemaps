@@ -272,3 +272,13 @@ sheet gets the reward note, "How this works" and Nextdoor first, and a share unl
   (`invite_land`, `inv_role` friend). Still no pop-up over the page.
 - The page's own Share button (`.ksh`) opens this same share, so it earns the same reward.
 - The computer sheet also has Pinterest, Threads, Reddit, LinkedIn, Bluesky and Telegram.
+
+## The bar and Mediavine's bottom ad on computers (Dec 18 2026)
+
+Matt, with Mediavine live: "this is broken can you fix it so it sits right above this ad." The footer script lifted the
+bar by the height of `#fixed_container_bottom`, Mediavine's 400px see-through box around a 90px ad, so the bar floated
+mid-page (`bottom: 410px`). `BAR_PLACE` in `worker/src/group/index.js` is a small inline script that `groupInject` now
+adds to **every** page: from 760px wide it measures what is really showing at the bottom (`.adhesion_wrapper`, Google's
+anchor, the "My Christmas plan" bar) every 0.8 s and sets `--rgd-b` so the bar sits 10px above it (ad, then the plan
+bar, then the invite bar). A stylesheet rule with `!important` wins over the footer script's inline style. Phones are
+left to the mobile hub.

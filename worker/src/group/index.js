@@ -98,15 +98,30 @@ export function groupLoader(kind) {
 }
 export const GROUP_LOADER = groupLoader("event");
 export const GROUP_LIVE_OFF = true;
+// Dec 18 2026 (Matt, with Mediavine live: "this is broken can you fix it so it sits right above this ad"): on a computer
+// the footer script lifts the bar by the height of Mediavine's #fixed_container_bottom, which is a 400px see-through box
+// around a 90px ad, so the bar floated in the middle of the page. This small script, on every page, measures what is
+// really showing at the bottom (the ad strip itself, Google's anchor, the My Christmas plan bar) and sits the bar 10px
+// above it; a stylesheet rule with !important wins over the footer script's inline style. Phones are left to the mobile
+// hub, which finds ads by hit testing.
+export const BAR_PLACE = `<script id="rtt-grp-pl" data-rtt-inline>(function(){try{var d=document,w=window,H=d.documentElement;if(w.top!==w||w.__rgpl)return;w.__rgpl=1;var mq=w.matchMedia("(min-width:760px)");
+var top=function(e,near){var c=w.getComputedStyle(e),x=e.getBoundingClientRect();return c.display!=="none"&&c.visibility!=="hidden"&&(c.opacity===""||+c.opacity>.05)&&x.height>20&&x.top<w.innerHeight&&x.bottom>w.innerHeight-near?x.top:0};
+var css=0,last="",run=function(){var r=d.querySelector(".rib");if(!r||!mq.matches){if(last){H.classList.remove("rgd");last=""}return}
+var t=w.innerHeight,box=d.getElementById("fixed_container_bottom"),a=d.querySelectorAll('.adhesion_wrapper,[id^="adhesion_"][id$="_wrapper"],ins.adsbygoogle[data-anchor-status="displayed"]'),i,v;
+for(i=0;i<a.length;i++){v=top(a[i],8);if(v&&v<t)t=v}a=d.querySelectorAll(".rpl-bar");for(i=0;i<a.length;i++){v=top(a[i],260);if(v&&v<t)t=v}
+var lift=Math.round(w.innerHeight-t);if(!lift&&!box){if(last){H.classList.remove("rgd");last=""}return}
+if(!css){css=1;var s=d.createElement("style");s.id="rtt-grp-pl-css";s.textContent="@media (min-width:760px){html.rgd .rib{bottom:var(--rgd-b)!important}}";d.head.appendChild(s)}
+v=(lift+(lift?10:16))+"px";if(v!==last){last=v;H.style.setProperty("--rgd-b",v);H.classList.add("rgd")}};
+var go=function(){run();setInterval(run,800);w.addEventListener("resize",run)};d.readyState==="loading"?d.addEventListener("DOMContentLoaded",go):go()}catch(e){}})();</script>`;
 export function groupInject(html, path) {
-  const kind = kindOf(path);
-  if (!html || !kind || html.includes('id="rtt-grp0"')) return html;
+  if (!html) return html;
+  const h = html.indexOf("</head>"); if (h < 0) return html;
+  const kind = kindOf(path), place = html.includes('id="rtt-grp-pl"') ? "" : BAR_PLACE;
   // Dec 18 2026: Christmas Live no longer shows the share bar (Matt: "turn ... share with afmily ... off this page
   // only", src/livecalm.js), and the bar was the only way into this script there (Christmas Live has no landing card),
   // so its 117 KB is not loaded on that page any more. GROUP_LIVE_OFF = false brings the script back.
-  if (GROUP_LIVE_OFF && kind === "live") return html;
-  const h = html.indexOf("</head>");
-  return h < 0 ? html : html.slice(0, h) + groupLoader(kind) + html.slice(h);
+  const loader = kind && !(GROUP_LIVE_OFF && kind === "live") && !html.includes('id="rtt-grp0"') ? groupLoader(kind) : "";
+  return place || loader ? html.slice(0, h) + place + loader + html.slice(h) : html;
 }
 export function groupAsset(pathname, method) {
   return new Response(method === "HEAD" ? null : GROUP_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": pathname === GROUP_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });
