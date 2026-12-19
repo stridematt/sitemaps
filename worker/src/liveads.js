@@ -97,6 +97,16 @@ export const LA_CSS = '<style id="rtt-la-css">' + [
   "@media (max-width:640px) and (min-height:650px) and (max-height:780px),(pointer:coarse) and (min-height:650px) and (max-height:780px){.rgm .rla{padding-top:68px}.rgm .rla .rla__box{margin:-24px 0}.rgm .rla .rla__k,.rgm .rla .rla__h{position:relative;z-index:1}.rgm .rla .rla__h{display:block;margin:0;font-size:13.5px}}",
   "@media (pointer:coarse){.rgm .rla-auto:focus-visible,.rgm .rla .rla-auto:focus-visible{outline:none}}",
   // (Mediavine leaves a slot at opacity:0 empty; at .01 it fills, and nothing can be seen of it)
+  // the third button: a white search bar under the pass
+  ".rgm .rla__find{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:0 14px 0 16px;border:0;border-radius:999px;background:#fff;color:#14213d;font:800 16px/1.2 Nunito,system-ui,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 12px 22px -14px rgba(0,0,0,.9)}",
+  ".rgm .rla__find svg{flex:none;width:20px;height:20px;color:#55607a}.rgm .rla__find span{flex:1 1 auto;min-width:0}.rgm .rla__find i{flex:none;font:800 22px/1 system-ui,sans-serif;font-style:normal;color:#b3202a}",
+  ".rgm .rla__find:hover{background:#f6f8fb}.rgm .rla__find:active{transform:translateY(1px)}.rgm .rla__find:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}",
+  "@media (prefers-reduced-motion:reduce){.rgm .rla__find:active{transform:none}}@media (forced-colors:active){.rgm .rla__find{border:2px solid ButtonText}}",
+  // Room for it on any screen up to 900px tall (every phone, most laptops): the card's neighbours sit 36px into the
+  // empty part of Mediavine's 350px frame (50px above and below a 250px ad; the ad and frame are not resized or
+  // cropped), the buttons are a little shorter, and the "keep watching" line gives up its place to the search bar.
+  // That adds up to 561px, and the card only shows when the stage is at least LA_MIN_STAGE (560) tall.
+  "@media (max-height:900px){.rgm .rla{gap:8px;padding-top:68px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.rgm .rla .rla__box{margin:-36px 0}.rgm .rla .rla__k{position:relative;z-index:1;margin-top:0}.rgm .rla .rla__h{display:none}.rgm .rla .rla__go{min-height:48px;margin:0;position:relative;z-index:1}.rgm .rla .rla__pass{min-height:48px;padding:4px 12px 4px 4px}.rgm .rla .rla__find{min-height:44px}}",
   ".rgm .rla.rla--warm{opacity:.01;pointer-events:none;z-index:0}",
   "html.rtt-adfree .rgm .rla,html.rtt-kids-mode .rgm .rla{display:none!important}",
 ].join("") + "</style>";
@@ -125,13 +135,17 @@ export const LA_JS = [
   "}",
   "function build(){",
   "if(!card){card=d.createElement(\"div\");card.className=\"rla\";card.setAttribute(\"role\",\"group\");card.setAttribute(\"aria-label\",\"Advertisement\");",
-  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">Scroll, press an arrow or click Next video to keep watching</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Event Lifetime Pass \u00b7 ' + LA_PASS_PRICE + '</small></span><i aria-hidden="true">\u203a</i></a>\';',
+  'card.innerHTML=\'<p class="rla__k">Advertisement</p><div class="rla__box"></div><p class="rla__h"><span class="rla__h1">Scroll, press an arrow or click Next video to keep watching</span><span class="rla__h2"><i aria-hidden="true">\u2303</i> Swipe up to keep watching</span></p><button type="button" class="rla__go">Next video <span aria-hidden="true">\u203a</span></button><a class="rla__pass" href="/ad-free?from=live" data-google-vignette="false"><img src="' + LA_PASS_IMG + '" width="40" height="40" alt="" decoding="async"><span class="rla__pt"><b>Remove ads for life</b><small>Christmas Event Lifetime Pass \u00b7 ' + LA_PASS_PRICE + '</small></span><i aria-hidden="true">\u203a</i></a><button type="button" class="rla__find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Search Christmas Events</span><i aria-hidden="true">\u203a</i></button>\';',
   "stage.appendChild(card);",
   'card.querySelector(".rla__go").addEventListener("click",function(e){e.stopPropagation();shut("button")});',
   // Matt: "add remove ads with christmas lifetime pass button to it ... below next video", then "make the remove ads
   // button better when they click it make it faster to get to that page. make it more mobile optimized": the wreath,
   // two short lines and the price; it opens in the same tab (a new tab is slower to appear on a phone), and the pass
   // page itself now draws as its HTML arrives (pass-one.js).
+  // Dec 18 2026 (Matt: "can we integrate the site wide search bar in the ad spot on christmas live so we can driev
+  // people to search. add a thrid button that says Search Christmas Events"): the third button, shaped like the
+  // site's search bar. It closes the player (the search sheet sits under it) and opens the site-wide search.
+  'card.querySelector(".rla__find").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();ga("live_ad_search_click",{ad_number:shown});var x=m.querySelector(".x");try{if(x)x.click()}catch(_){}setTimeout(function(){var a=d.getElementById("rls-open");if(a)a.click();else location.href="/christmas-events-for-kids"},80)});',
   'card.querySelector(".rla__pass").addEventListener("click",function(e){e.stopPropagation();ga("live_ad_pass_click",{ad_number:shown,link_url:"/ad-free"})});',
   // the player listens for swipes and the wheel on its window: keep them on the card, and let a swipe up continue
   // (a swipe that starts on the ad itself never counts; the empty frame Mediavine leaves around it does, since on a

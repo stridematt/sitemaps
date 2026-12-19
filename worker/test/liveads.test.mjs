@@ -75,9 +75,9 @@ await t('phones: the button is last and thumb sized, the card says to swipe up, 
   assert.ok(LA_CSS.includes('.rgm .rla__h1{display:none}.rgm .rla__h2{display:inline}'));
   const { w, d, open, next } = world(); const pl = open(); let reached = 0; ['touchstart', 'touchmove', 'touchend'].forEach((e) => pl.m.addEventListener(e, () => reached++));
   await sleep(30); next(pl, 1); await sleep(200); const card = d.querySelector('.rla');
-  assert.ok(card.lastElementChild.previousElementSibling.classList.contains('rla__go'), 'Next video sits at the thumb');
+  assert.deepEqual([...card.children].slice(-3).map((e) => e.className.split(' ')[0]), ['rla__go', 'rla__pass', 'rla__find'], 'Next video, the pass, then the search bar');
   // Matt: "add remove ads with christmas lifetime pass button to it ... below next video"
-  const pass = card.lastElementChild; assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free?from=live');
+  const pass = card.querySelector('.rla__pass'); assert.equal(pass.className, 'rla__pass'); assert.equal(pass.getAttribute('href'), '/ad-free?from=live');
   assert.equal(pass.getAttribute('target'), null, 'same tab: quicker to appear on a phone than a new tab');
   assert.equal(pass.querySelector('b').textContent, 'Remove ads for life'); assert.equal(pass.querySelector('small').textContent, 'Christmas Event Lifetime Pass \u00b7 $29.99');
   assert.match(pass.querySelector('img').getAttribute('src'), /Rally_Takes_The_Train_Christmas\.png$/); assert.equal(pass.querySelector('img').getAttribute('alt'), '');
@@ -147,6 +147,17 @@ await t('the first ad is loaded while the first video plays: card built out of s
 });
 await t('pass holders: nothing is loaded early', async () => {
   const { d, open } = world({ real: true, pass: true }); open(); await sleep(520); assert.equal(d.querySelector('.rla'), null);
+});
+await t('the third button, Search Christmas Events: closes the player, then opens the site search', async () => {
+  const { w, d, open, next } = world(); const pl = open(); await sleep(30); next(pl, 1); await sleep(120);
+  const card = d.querySelector('.rgm .stage > .rla'), b = card.querySelector('.rla__find');
+  assert.ok(b && b.type === 'button' && b.textContent.replace(/\u203a/, '').trim() === 'Search Christmas Events');
+  const a = d.createElement('a'); a.id = 'rls-open'; a.href = '/christmas-events-for-kids'; d.body.appendChild(a);
+  const order = []; a.addEventListener('click', (e) => { e.preventDefault(); order.push('search'); });
+  let x = pl.m.querySelector('.x'); if (!x) { x = d.createElement('button'); x.className = 'x'; pl.m.appendChild(x); }
+  x.addEventListener('click', () => order.push('close'));
+  b.click(); await sleep(140); assert.deepEqual(order, ['close', 'search']);
+  assert.match(LA_CSS, /@media \(max-height:900px\)\{[^@]*\.rla__box\{margin:-36px 0\}[^@]*\.rla__find\{min-height:44px\}/);
 });
 await (async () => {
   // phones, second pass: the swipe hint is kept, the label clears the top bar, no ring for a focus the script made

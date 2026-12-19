@@ -100,3 +100,11 @@ the plan on for every visitor to this page: a 239 KB script, the plan bar, "My p
 one small request per video. It now stops first thing on this page. `src/livesearch.js` adds one button, Search events,
 to each video's action row; it closes the player and opens the site-wide search (`[data-rtt-ss-open]`). The dates line
 the plan added under each video is gone with it. Tests: `test/livesearch.test.mjs`, `test/plannav.test.mjs`.
+
+## The ad card's third button: Search Christmas Events (Dec 18 2026)
+
+Matt: "can we integrate the site wide search bar in the ad spot on christmas live so we can driev people to search. add
+a thrid button that says Search Christmas Events". The card between videos now ends with a white search bar under Next
+video and the pass. It closes the player and opens the site-wide search (the hidden `#rls-open` link from
+`src/livesearch.js`; the events hub if that is missing). GA4: `live_ad_search_click`. On screens up to 900px tall the
+card makes room by sitting 36px into the empty part of Mediavine's frame and dropping the "keep watching" line.
