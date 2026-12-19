@@ -373,7 +373,12 @@ export function liveMobile(html) {
    - line icons drawn in SVG (Matt: "remove all emojis"), hidden from screen readers
    The words are Matt's own and are not changed here. The photos are in R2 (TR_PHOTOS, rally-event-images) under
    extra/, served at /rtt/img/extra/, with EXIF and GPS stripped; Holden and Clara are named as Matt asked, never aged. */
-const LIVE_IMG = (name, w, h, alt, cap) => `<figure class="rlg-story__f"><img src="/rtt/img/extra/live-story-${name}-1200.webp" srcset="/rtt/img/extra/live-story-${name}-640.webp 640w, /rtt/img/extra/live-story-${name}-1200.webp 1200w" sizes="(max-width: 760px) 74vw, 260px" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
+/* Dec 18 2026 (Matt: "lets speed up the experienec and contineu to mobile optimize"). On a phone the photos are drawn
+   at 74% of the screen (about 289px), and with sizes saying 74vw a 3x screen asked for 866px and took the 1200px files:
+   690 KB for the four, two of them fetched in the first two seconds because the page is still short before the globe
+   arrives. sizes now says 40vw on phones, so every phone takes the 640px files (292 KB for the four), still more than
+   two image pixels for each screen pixel. Computers are unchanged (260px: the 640px file). */
+const LIVE_IMG = (name, w, h, alt, cap) => `<figure class="rlg-story__f"><img src="/rtt/img/extra/live-story-${name}-1200.webp" srcset="/rtt/img/extra/live-story-${name}-640.webp 640w, /rtt/img/extra/live-story-${name}-1200.webp 1200w" sizes="(max-width: 760px) 40vw, 260px" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
 const SVG = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
 const ICON = {
   check: SVG('<path d="M5 12.5l4.2 4.2L19 7"/>'),
