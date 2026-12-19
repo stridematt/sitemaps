@@ -1081,6 +1081,7 @@
     "Portland Christmas Train {year}: Holiday Express"
    ],
    "lead": "A 45-minute steam train ride along the Willamette River in Portland, with Santa aboard."
-  }
+  },
+  "cp_count": true
  }
 }
