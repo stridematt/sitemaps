@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -150,6 +150,22 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   November 23"): `audit_guide.py` now lists these under `inside_cards`. `uniqueness.py` now skips the shared UI (card
   fact lists, share buttons, the shop box, the email gate) and must not be given the guide itself as a comparison.
   San Francisco: 86.7%.
+
+- **Seattle** (Dec 19): 29 of 71 cards had ended (42 left); archive PR #1495. Two cards were the same event
+  ("Winterfest" and "Seattle Center Winterfest": same Armory train, same dates), which also put "Winterfest" twice in
+  the Worker's meta description. One came off (41 left) and every count in the FAQ, summary and schema moved with it:
+  `audit_guide.py` now lists `duplicates` (cards with the same street number, ZIP and dates; review each, some are
+  separate events at one venue). The date-night plan sent couples to a Christmas Ship sailing from Pier 55, but the
+  ship's last week leaves Kirkland (Dec 19 to 22) and Lake Union Park (Dec 23): when a stop moves dock or venue by
+  night, check the host's schedule for the plan's own date. In-card leftovers were mostly parent tips tied to a past
+  date (a $5 night before Dec 14, a Dec 6 sensory dive); a tip that only works on a past date comes out whole
+  (`<p class="rtt-ev__tip">`). A linked name splits a sentence across tags ("Occidental Square rink</a> returns"),
+  so a plain text replace finds nothing: look at the raw HTML first. Coordinates: 35 events by address, four by
+  landmark (Tulalip Amphitheatre, Bellevue Square for Snowflake Lane, Redmond Downtown Park, Meydenbauer Center).
+  Seattle: 88.7%.
+- Also from Seattle: the Worker title and description count only events still ahead today, so a card ending tonight
+  (San Francisco's San Rafael boat parade on Dec 19) can make the title say 31 while the page shows 32. It settles the
+  next morning when the daily task archives it; no fix needed.
 
 ## Browser helpers (admin tab)
 

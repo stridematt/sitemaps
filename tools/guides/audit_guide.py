@@ -57,8 +57,19 @@ def main():
                 last = max(ds) if ds else None
             except Exception: pass
         chk = re.search(r'checked <time datetime="(\d{4}-\d\d-\d\d)"', c)
-        cards.append({"id": m.group(1), "name": name, "last": last, "checked": chk.group(1) if chk else None, "html": c})
+        cal_d = {}
+        if cal:
+            try: cal_d = json.loads(H.unescape(cal.group(1)))
+            except Exception: pass
+        cards.append({"id": m.group(1), "name": name, "last": last, "checked": chk.group(1) if chk else None, "html": c,
+                      "dup": ("-".join((lambda n: n[:1] + n[-1:])(re.findall(r"\b\d+\b", cal_d.get("l") or "")))
+                              + "|" + json.dumps([x[0::3] for x in (cal_d.get("d") or []) if x]))})
+    # Two cards for one event: same street number and the same dates (Seattle had "Winterfest" and "Seattle Center Winterfest").
+    seen = {}
+    for c in cards:
+        if c["dup"].split("|")[0]: seen.setdefault(c["dup"], []).append(c["name"])
     R["cards"] = {"count": len(cards),
+                  "duplicates": [" + ".join(v) for v in seen.values() if len(v) > 1],
                   "ended": [c["name"] for c in cards if c["last"] and c["last"] < a.today],
                   "old_check": [f'{c["name"]} ({c["checked"]})' for c in cards if not c["checked"] or (today - date.fromisoformat(c["checked"])).days > a.stale_days]}
 
