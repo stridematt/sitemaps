@@ -106,3 +106,12 @@ await t("a stored copy with an earlier guard gets this one, once", () => {
 });
 
 console.log(n + " passed");
+
+// Dec 19 2026: inside a grid (a state post's ride list) the old "margin:34px auto" shrank the slot to 0px wide and
+// Mediavine's ad hung off the right edge of a phone. The slot has no side margins and stretches.
+{
+  const { AS_OFF } = await import("../src/adsense-off.js");
+  const rule = AS_OFF.slice(AS_OFF.indexOf("aside.rtt-ad.rtt-as-off:not("), AS_OFF.indexOf("}", AS_OFF.indexOf("aside.rtt-ad.rtt-as-off:not(")));
+  for (const k of ["margin-left:0!important", "margin-right:0!important", "justify-self:stretch!important", "max-width:100%!important"]) if (!rule.includes(k)) throw new Error("the ad slot rule lost " + k);
+  console.log("ok ad slot fills its column inside a grid");
+}

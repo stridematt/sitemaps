@@ -434,3 +434,29 @@ Matt, three answers in one message:
 Checked on the live site with the new script at 320, 360, 375, 390, 414 and 430 wide and on a phone on its side: bell
 in the header, gaps of 8px (6px at 320), no sideways scroll, tappable, the card opens, no label. To undo the in-header
 place only: make `ih` false in `topMode()`.
+
+### Dec 19 2026, later: QA of the bell in the header (Matt: "qa it and make it perfect")
+
+Checked on the live site after PR 1476 went out: 320, 360, 375, 390, 414 and 430 wide on the home page, a city guide,
+the ride finder, Christmas Live, the events hub, a state post and the pass page; scrolled down and back up; the cookie
+bar accepted (the header moves up 53px and the bell follows, still level with the menu button); the menu open (bell
+hidden) and closed; the search panel open (it covers the bell); the bell's card opened and closed; a tablet (768) and a
+computer (1440), which are unchanged. Three things were wrong and are fixed here:
+
+- A tap outside the bell's card did nothing. The card now hangs from the bell like a menu, so a tap anywhere else on
+  the page closes it (`close("outside")`); the X, the bell and Escape still do. The old swipe down to close is off while
+  the card hangs from the header, because there a swipe scrolls the card.
+- A phone on its side, 800px wide or more: the header's search is a round button right beside the menu there, and the
+  bell sat on top of it. The bell now goes to the left of that button and the button keeps its size (`wide` in
+  `topMode()`; `html.rtb-ih` is not set there).
+- https://www.rallytakesthetrain.com/blog/christmas-train-ride-california was 515px wide on a 430px phone and scrolled
+  sideways (so the bell sat partly off the screen). Nothing to do with the bell: the in-post ad slot inside the ride
+  list (a grid) came out 0px wide because of the old ad style's `margin:34px auto`, and Mediavine's 300px ad hung off
+  the right edge. The slot rule in `worker/src/adsense-off.js` now has no side margins and stretches. With it the page
+  is 430 wide at 430, 390 at 390 and 320 at 320, and the ads sit inside the column.
+
+Not a fault, for the next reader: an address that does not exist (a 404) opens the search panel by itself with the
+last word of the address typed in. That is the 404 page working as built.
+
+Still to look at, not changed here: on a phone on its side at 800px wide or more the header shows the computer's menu
+and the phone's logo and buttons at the same time, overlapping. It was like that before the bell moved.

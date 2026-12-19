@@ -82,7 +82,7 @@ if(r.querySelectorAll){var q=r.querySelectorAll("aside.rtt-ad");for(k=0;k<q.leng
 try{new MutationObserver(function(m){for(var x=0;x<m.length;x++){var n=m[x].addedNodes;for(var y=0;y<n.length;y++)scan(n[y])}}).observe(d.documentElement,{childList:true,subtree:true})}catch(e){}
 function all(){scan(d.documentElement)}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",all);else all();
-})(window,document)</script><style id="rtt-as-off-css">ins.rttslot,ins[class*="dsbygoog"],.rtt-rp__feed,.rtt-rp__ad{display:none!important}aside.rtt-ad.rtt-as-off:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf){min-height:0!important;height:auto!important;width:auto!important;max-width:100%!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}aside.rtt-ad:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf):not(:has(*)){min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>`;
+})(window,document)</script><style id="rtt-as-off-css">ins.rttslot,ins[class*="dsbygoog"],.rtt-rp__feed,.rtt-rp__ad{display:none!important}aside.rtt-ad.rtt-as-off:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf){min-height:0!important;height:auto!important;width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;justify-self:stretch!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}aside.rtt-ad:not(.rtt-ad--book):not(.rtt-ad--gg):not(.rtt-ad--lf):not(:has(*)){min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>`;
 
 /* Dec 18 2026, 12:11 PM. Keyanna at Mediavine, with a screenshot of the page source (the header's "RTT AdSense v3"
    block): "Can you also remove any additional remnants of Adsense scripts as well ... please make sure to remove this
@@ -110,6 +110,11 @@ export function asScrub(html) {
   return out;
 }
 
+// Dec 19 2026: the slot's side margins are 0 and it stretches. The old in-post ad style gave it "margin:34px auto", and
+// inside a grid (the ride list of a state post, .rtt-gl2__list) an item with auto side margins shrinks to its content:
+// the slot came out 0px wide in the middle of the column and Mediavine's 300px ad hung off the right edge, so
+// https://www.rallytakesthetrain.com/blog/christmas-train-ride-california was 515px wide on a 430px phone and scrolled
+// sideways. In an ordinary column the slot fills the width either way, so nothing changes there.
 export function adsenseOff(html) {
   let out = String(html);
   if (!ADSENSE_OFF) return out;
