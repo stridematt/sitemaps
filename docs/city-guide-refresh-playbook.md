@@ -70,6 +70,30 @@ computed, rewrite the sentence without it.
   (`tools/guides/audit_guide.py` lists them: holiday magic, elevate, nestled, vibrant, unforgettable ...).
 - `&#x27;` inside JSON-LD breaks matching. Replace with `'`.
 
+## 4b. Coordinates (every event and the page)
+
+Matt, Dec 19 2026: every event's place has latitude and longitude, and the page's schema has the city's coordinates.
+
+1. On the live page in Chrome, list every Event node whose location has no `geo` (name, street, town, ZIP).
+2. Look each address up on OpenStreetMap from that tab (Nominatim, `format=jsonv2`, `countrycodes=us`, one request a
+   second): first `street=` + `city=` + `state=` + `postalcode=`, then without the ZIP, then the venue name with the
+   town. Accept a result only when the ZIP or town matches and, for a street hit, the house number is in the result.
+   A wrong ZIP on our card with the right house number is fine (the Athenaeum, Macy's State Street).
+3. What is left (no house number, intersections, "1200 block of", a name in the street field) goes by its landmark:
+   "The Rink at Rockefeller Center", "Greeley Square", "Metropolitan Opera House". Never guess a number. An event with no
+   single place (the CTA Holiday Train across Chicago) takes the city's coordinates.
+4. Check every result is within about 100 km of the city (Campo at 66 km is real), then write
+   `geo: {"@type":"GeoCoordinates", latitude, longitude}` into each Event's `location` Place in the stored post.
+5. Give the page's Article, BlogPosting and WebPage nodes a `contentLocation` Place with the city's coordinates
+   (rally-events D1 `places`, e.g. `US-CA/san-jose` 37.3394, -121.895).
+6. `audit_guide.py` reports `events_without_coordinates` (must be 0) and `page_location` (every node "geo"); the live
+   audit reports `noCoordinates` and `pageLocation`. Cards the Worker adds from D1 (NYC's Wollman Rink) take their
+   coordinates from D1, so check the live page too.
+7. Moving data between Chrome tabs: window variables reset on a new origin. Carry the results in the URL hash to the
+   admin tab, keep them in localStorage there while saving, then clear both.
+
+Done Dec 19 for Chicago (39 added), Los Angeles (27), San Diego (31), New York City (30) and San Jose (15): 142 events.
+
 ## 5. Ads (Mediavine)
 
 - First ad after the intro: PR #1483 (`lede()` in `worker/src/mediavine.js`) moves any `aside.rtt-ad--mv` before
@@ -90,7 +114,7 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 
 1. Stored: `python3 tools/guides/audit_guide.py page.html --today YYYY-MM-DD --gone gone.json`.
 2. Live (after the ~10 minute Worker cache): run `tools/guides/audit_live.js` in the guide's tab. Expect 0 bad
-   schema, 0 ended, 0 stopsMissing, no schemaOnly FAQ that is stale, no stale sentences, gate 0, book false.
+   schema, 0 ended, 0 stopsMissing, 0 noCoordinates, every pageLocation "geo", no schemaOnly FAQ that is stale, no stale sentences, gate 0, book false.
 3. Add the city to the morning archive task so ended events keep coming off every day.
 4. Give Matt the URL with 5 keywords. Agents never request indexing; Matt decides whether to.
 
