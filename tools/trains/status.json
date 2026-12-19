@@ -531,7 +531,7 @@
   "source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
   "checked": "2026-12-18",
   "note": "Read from the Leadville Railroad's FareHarbor calendar on December 14, 2026. Holiday Coach $71.60, 1007 Coach $87.50 and Lounge Car $98.10 confirmed on the December 19 booking page.",
-  "tickets": "On sale through January 11, 2027; on the morning of December 18 December 23 and 26 were sold out; December 18 had seats at 1:30 pm (the 4:30 pm full), December 19 at 10:30 am and 7:15 pm, December 20 at 10:30 am (7 spots) and 7:15 pm, December 21, 22 and 27 at 7:15 pm only, December 28 at 10:30 am only, December 29 at 10:30 am, 1:30 pm (59 spots) and 4:30 pm (35 spots), and December 30 and 31 had open trains (checked December 18, 2026)",
+  "tickets": "On sale through January 11, 2027; on the night of December 18 the booking calendar had 3 trains left this weekend: Saturday, December 19 at 10:30 am (44 spots) and 7:15 pm (31 spots), and Sunday, December 20 at 7:15 pm only. December 21, 22 and 27 had seats at 7:15 pm only, December 23 and 26 were sold out, December 28 had 10:30 am only, and December 29 to 31 and the January dates had open trains (checked December 18, 2026)",
   "price": "Lounge Car booths $98.10; 1007 Coach $87.50; Holiday Coach $71.60; children 3 and under free on a lap. Prices include fees.",
   "price_low": 71.6,
   "price_high": 98.1,
@@ -3833,8 +3833,8 @@
   "status": "update",
   "price": "$64 adults, $34 children 3 to 12 ($59 and $29 for New Mexico residents with photo ID); December 20 to 24 $74 and $44 ($69 and $39 for residents); 2 and under free on a lap",
   "price_high": 74.0,
-  "tickets": "On sale December 18 to 24; on the evening of December 17 every December 19 train was on a waitlist, as was the 4:15 pm train on December 24, and the late afternoon trains on December 18 and 20 to 23 were down to 1 to 7 spots (checked December 17, 2026)",
-  "checked": "2026-12-17",
+  "tickets": "On sale December 19 to 24; on the night of December 18 the booking calendar had 6 trains left this weekend: on Saturday, December 19 only the 6:00 pm Twilight Twinkle train (1 spot), and on Sunday, December 20 all five, at 10:15 am, noon, 2:30 pm (2 spots), 4:15 pm (1 spot) and 6:00 pm. December 21 to 24 had most trains open, with the 4:15 pm on a waitlist December 22 to 24 (checked December 18, 2026)",
+  "checked": "2026-12-18",
   "tiers": [
    [
     "Lap child (2 and under)",

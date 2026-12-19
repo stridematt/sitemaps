@@ -1006,7 +1006,8 @@
     "Leadville Holiday Express Train {year}: {from}"
    ],
    "lead": "A two-hour Christmas train round trip from Leadville into the snowy Colorado Rockies."
-  }
+  },
+  "cp_count": "weekend"
  },
  "co-royalgorge": {
   "lede": "The Royal Gorge Route's Santa Express leaves the Santa Fe Depot at 401 Water St. in Cañon City and rolls into the Royal Gorge to the railroad's North Pole, where Santa and his elves board and give every ticketed child a Christmas bell. It runs November 19 to December 30, 2026, and the railroad warns that most dates sell out weeks or months ahead, so check the calendar before you plan the drive.",
