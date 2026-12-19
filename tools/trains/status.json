@@ -1314,7 +1314,7 @@
   "source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
   "checked": "2026-12-19",
   "note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the afternoon of December 19 the booking calendar had every entry time full on Saturday, December 19, and on Sunday, December 20 only 7:00 pm (1 spot) and 8:00 pm left. December 21 and 22 had 5:00, 6:00 and 7:00 pm, December 23 had 6:00 and 7:00 pm, and December 26 and 27 had every entry time open (checked December 19, 2026)",
+  "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the afternoon of December 19 the booking calendar had the 8:00 pm entry open on Saturday, December 19, 7:00 pm (1 spot) and 8:00 pm on Sunday, December 20, 5:00, 6:00 and 7:00 pm on December 21 and 22, 6:00 and 7:00 pm on December 23, and every entry time on December 26 and 27 (checked December 19, 2026)",
   "price": "General Entry $17.17 per person including fees (December 7 price); babies 18 months and younger free",
   "price_low": 17.17,
   "price_high": 17.17,
@@ -1933,7 +1933,7 @@
  "ny-utica": {
   "status": "update",
   "season": "December 4 to 21, 2026; opening shows in Union Station at 4:30 and 7:00 pm, and 1:30 pm on select weekends, with the train leaving half an hour later",
-  "tickets": "Last night: on the afternoon of December 19 the booking calendar had only Monday, December 21 left: First Class at 4:30 pm (2 spots, $68 adults, $58 kids 2 to 12) and 7:00 pm (14 spots), plus 1 coach spot at 7:00 pm; the 4:30 pm coach was call to book (checked December 19, 2026)",
+  "tickets": "Last night: on the afternoon of December 19 the booking calendar had only Monday, December 21 left, and only the 7:00 pm train: First Class ($68 adults, $58 kids 2 to 12) and 1 coach spot; the 4:30 pm First Class was sold out and the 4:30 pm coach was call to book (checked December 19, 2026)",
   "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
   "checked": "2026-12-19",
@@ -2392,7 +2392,7 @@
  },
  "az-cottonwood-holiday-hoedown": {
   "status": "update",
-  "tickets": "On sale: on the afternoon of December 19 the booking calendar had seats for the 5:00 pm show every night from December 19 to 23 and on December 26 and 27 (checked December 19, 2026)",
+  "tickets": "On sale: on the afternoon of December 19 the Saturday, December 19 show was call to book only, and the booking calendar had seats for the 5:00 pm show every night from December 20 to 23 and on December 26 and 27 (checked December 19, 2026)",
   "note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
   "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
   "checked": "2026-12-19",
