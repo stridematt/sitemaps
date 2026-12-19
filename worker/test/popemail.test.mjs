@@ -197,7 +197,7 @@ const names = (evs) => evs.map((e) => e[0]);
   assert.ok(ins({ ...ride, fh_open: 9 }) && TR.trCheckPop({ ...ride, fh_open: 9 }, day).includes("This train experience is trending and will sell out. Book now."), "every ride gets the trending line");
   const h = TR.trCheckPop({ ...ride, story: { cp_insight: true }, few_left: true }, day);
   const tip = (h.match(/<p class="rtt-cp__inst">([^<]*)<\/p>/) || [])[1] || "", nm = (h.match(/data-name="([^"]*)"/) || [])[1] || "";
-  assert.equal(tip, `Seats on the ${nm} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of the ${nm}.`, tip);
+  assert.equal(tip, `Seats on the ${nm} are going fast. Book your whole family in one reservation now so that you can all sit together for the ride.`, tip);
   assert.ok(!/Blue Ridge\b/.test(tip) || /Blue Ridge/.test(nm), "train name, not the town");
   assert.ok(h.lastIndexOf("rtt-cp__ins\"") > h.indexOf("class=\"rtt-cp__go\""), "after the checks, under the booking button");
   const w = h.slice(h.indexOf("data-cp-wait"), h.indexOf("data-cp-done"));

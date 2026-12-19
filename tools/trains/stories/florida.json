@@ -495,7 +495,7 @@
   }
  },
  "fl-sebring-santa-express": {
-  "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring; the days still to come are December 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child.",
+  "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring; the last two days are Saturday, December 19 and Sunday, December 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child.",
   "sections": [
    {
     "h": "A new train for Sebring",
@@ -525,7 +525,7 @@
    {
     "h": "Which Sebring date",
     "p": [
-     "December 6 is a Sunday, the steam day and the only Sebring date before mid-month. December 18 is a Friday, a good choice for families who can leave work early and want to avoid the weekend; December 19 and 20 are the Saturday and Sunday before Christmas week, which are likely to be the busiest. With three trains on each date, a family that finds the 1:00 pm train full can usually look at the 10:00 am or 4:00 pm on the same day before changing dates."
+     "December 6 is a Sunday, the steam day and the only Sebring date before mid-month. December 18 was a Friday. The last two dates, Saturday, December 19 and Sunday, December 20, are the weekend before Christmas week and the busiest of the season. If a Saturday train is full, Sunday, the final day, has the same three departures."
     ]
    },
    {
@@ -550,7 +550,7 @@
   "qa": [
    [
     "When is the Santa Express in Sebring in 2026?",
-    "Still to come: December 18, 19 and 20, 2026, at 10:00 am, 1:00 pm and 4:00 pm (December 6 has run)."
+    "The last two days are Saturday, December 19 and Sunday, December 20, 2026, with trains at 10:00 am, 1:00 pm and 4:00 pm. Sunday is the last day of the season."
    ],
    [
     "How much is the Sebring Santa Express?",
@@ -558,7 +558,7 @@
    ],
    [
     "Is the Sebring Santa Express pulled by a steam engine?",
-    "Not on the days still to come: the railroad lists the December 18 to 20 trains with a diesel. Its steam day was December 6."
+    "Not on the last two days: the railroad lists the December 19 and 20 trains with a diesel. Its steam day was December 6."
    ],
    [
     "Can we bring food on the Sugar Express?",
@@ -573,7 +573,7 @@
     "It is the same ride with the same tickets and prices; the town, the dates and the departure times differ."
    ]
   ],
-  "teaser": "A two-hour Santa train from Sebring on December 6 and 18 to 20, with cookies and a gift for every child. All four dates still bookable.",
+  "teaser": "A two-hour Santa train from Sebring with cookies and a gift for every child. The last trains run Saturday, December 19 and Sunday, December 20.",
   "sources": [
    "https://sugarexpress.com/santa-express-sebring/",
    "https://sugarexpress.com/faq/",
@@ -649,7 +649,7 @@
   },
   "seats": {
    "title": "Which tickets to book",
-   "note": "Seat types and prices on Sugar Express's FareHarbor booking page (checked December 7, 2026, for the 10:00 am train on Friday, December 18).",
+   "note": "Seat types and prices on Sugar Express's FareHarbor booking page (checked December 18, 2026, for the 10:00 am train on Saturday, December 19).",
    "lap": "The booking page lists no ticket for children under 4; check with the railroad before you book for a baby or toddler.",
    "cards": [
     {

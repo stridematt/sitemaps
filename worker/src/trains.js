@@ -4675,16 +4675,18 @@ function trDayRanges(ds) {
   return txt.length > 1 ? txt.slice(0, -1).join(", ") + " and " + txt[txt.length - 1] : txt[0] || "";
 }
 function trRunSummary(t, runDays, sold, day) {
-  const past = runDays.filter((d) => d < day), soon = runDays.filter((d) => d >= day && !sold.has(d)), so = runDays.filter((d) => d >= day && sold.has(d));
+  // Dec 18 2026 (Sebring QA): a day whose trains have all left counts as run, not "still to come" or "runs today"
+  const gone = (d) => d < day || !trLeft(t, d, day);
+  const past = runDays.filter(gone), soon = runDays.filter((d) => !gone(d) && !sold.has(d)), so = runDays.filter((d) => !gone(d) && sold.has(d));
   const parts = [`${t.railroad ? t.railroad + " runs " + trBodyName(t) : trCap(trBodyName(t)) + " runs"} on ${trPlural(runDays.length, "day")} in ${TR_YEAR}`];
   if (soon.length) parts.push(`trains still to come on ${trDayRanges(soon)}`);
   if (so.length) parts.push(`sold out on ${trDayRanges(so)}`);
   if (past.length) parts.push(`already ran on ${trDayRanges(past)}`);
-  if (runDays.includes(day)) parts.push("and runs today");
+  if (runDays.includes(day) && trLeft(t, day, day)) parts.push("and runs today");
   return parts.join("; ") + ".";
 }
 function trSeasonNow(t, day) {
-  const left = trDeps(t).filter(([d]) => d >= day), days = [...new Set(left.map(([d]) => d))], open = days.filter((d) => !(t.sold_dates || []).includes(d));
+  const left = trDeps(t).filter(([d]) => d >= day && trLeft(t, d, day)), days = [...new Set(left.map(([d]) => d))], open = days.filter((d) => !(t.sold_dates || []).includes(d));
   if (t.sold_out) return `Every ${TR_YEAR} date in ${t.town || "this town"} shows sold out for now.`;
   if (!days.length) return t.end && t.end < day ? `The ${TR_YEAR} season in ${t.town || "this town"} is over.` : `Dates in ${t.town || "this town"} are on ${t.railroad || "the railroad"}'s calendar.`;
   return `${trPlural(days.length, t.day_noun || "running day")} left in ${t.town || "this town"}${open.length < days.length ? `, ${open.length} not yet sold out` : ""}; the next is ${trDateLong(days[0])}.`;
@@ -5449,7 +5451,7 @@ function trCheckPop(t, day) {
   // Dec 15 2026 (Matt: "push like for corinth"): the family tip (still only while seats are short), Santa's pick (picks.json)
   // and Text a friend now show on every ride's popup; a story can turn the tip or the text off with cp_insight or cp_text false
   const tn = /^(the\s|[^\s]+['’]s\s)/i.test(nm) ? nm : `the ${nm}`;
-  const insight = !(t.story && t.story.cp_insight === false) ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cc-w" d="M8 22V9a4 4 0 0 1 8 0v1"/><path class="cc-r" d="M8 22V9a4 4 0 0 1 8 0v1"/></svg>Family tip</p><p class="rtt-cp__inst">Seats on ${trEsc(tn)} are going fast. Book your whole family in one reservation now so that you can all sit together to experience the magic of ${trEsc(tn)}.</p></div>` : "";
+  const insight = !(t.story && t.story.cp_insight === false) ? `<div class="rtt-cp__ins" role="note"><p class="rtt-cp__insl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cc-w" d="M8 22V9a4 4 0 0 1 8 0v1"/><path class="cc-r" d="M8 22V9a4 4 0 0 1 8 0v1"/></svg>Family tip</p><p class="rtt-cp__inst">Seats on ${trEsc(tn)} are going fast. Book your whole family in one reservation now so that you can all sit together for the ride.</p></div>` : "";
   // Dec 14 2026 (Matt, Seashore Lines): a ride booked by day (book_days) lists each open day under the main button,
   // each opening that day's FareHarbor listing
   const so = new Set(t.sold_dates || []), bdays = t.book_days ? Object.keys(t.book_days).sort().filter((d) => d >= day && !so.has(d) && trLeft(t, d, day)) : [];
