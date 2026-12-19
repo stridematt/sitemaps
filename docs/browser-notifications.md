@@ -23,6 +23,24 @@ How a notification is built: pushes carry no payload. When one arrives, the serv
 skips cities it already announced (cache `rtl-notify`, key `/rtl-last`), names up to 3, and links to Christmas Live with
 `utm_source=push&utm_medium=notification&utm_campaign=christmas-live` plus `&city=` for the first city.
 
+## The bell never opens by itself (Dec 18 2026)
+
+Matt: "update the bell to not auto open on the site. on desktop just have it shake same on mobile".
+
+- **No card opens by itself, anywhere.** The first-visit card (Dec 9) and the follow-up cards on the hubs (trains,
+  events, gifts, countdown) used to open on their own. Now, at the same moment, the bell only rings and shows its label
+  for 5 seconds. The card opens only when the visitor presses the bell.
+- **Follow-ups wait in the bell.** When the bell rings for a follow-up ("Christmas trains sell out fast" and so on), the
+  next press on the bell opens that follow-up card, in full (no slim phone version). The one-per-visit and twice-per-card
+  limits now count rings.
+- **Desktop shakes like phones.** The shake every few seconds and the pulsing gold ring, until the bell is pressed once
+  on the page, are no longer phone-only. The pill bell in the header shakes without the round ring. Sizes are unchanged.
+- **Still opens on its own in one case:** a visitor who pressed "Turn on notifications", changed the browser setting and
+  reloaded (Chrome asks for that) gets the card back to finish turning notifications on. That is their own action, not
+  an automatic invite.
+- GA4: `live_bell_shake` (first visit) and `live_bell_<step>_shake` replace `live_push_invite_view` for the automatic
+  moment; the card views (`live_bell_<step>_view`) now only fire after a press.
+
 ## The bell (Dec 8 2026)
 
 Problem (Matt: "the notification feature on the site is not working. it is just popping up and disappearing"): the
