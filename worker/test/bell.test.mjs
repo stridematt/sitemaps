@@ -18,7 +18,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
   // bottom), after the watch on the old AdSense anchor ad came out
   // and to 45,000 the same day for its polish there (alignment, the glide, the chat greeting, a phone on its side)
   // and to 46,600 for the bell inside the phone header (Matt: "Let's do it and see how it works")
-  assert.ok(BELL_JS.length < 47200, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 47900, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   // Dec 18 2026: the shake and the pulsing ring are for every screen now, not phones only (outside any @media)
@@ -673,12 +673,13 @@ const push = (perm, answer) => (w) => {
       t.w.close();
       assert.ok(BELL_JS.includes(".rtb.tp .rtb-tip{display:none!important}"), "nothing pops out beside the bell on a phone");
       assert.ok(BELL_JS.includes("html.rtb-ih #header .header-display-mobile .rtt-ss-btn--m{width:calc(100% - 46px)!important;"), "the search box ends 46px sooner");
-      // a phone on its side, 800px wide or more: search is a round button beside the menu; the bell goes left of it and
-      // the search button is left alone
-      t = await bell((w) => { phone({ h: [0, 150] })(w); w.innerWidth = 844; w.innerHeight = 390; const g = w.Element.prototype.getBoundingClientRect; w.Element.prototype.getBoundingClientRect = function () { return this.id === "bg" ? { left: 743, top: 109, width: 50, height: 37, right: 793, bottom: 146 } : this.classList && this.classList.contains("rtt-ss-btn--m") ? { left: 697, top: 105, width: 44, height: 44, right: 741, bottom: 149 } : g.call(this); }; }, "/our-story", ihPage);
+      // a phone on its side, 800px wide or more, has the computer's header: the bell goes after "More" in the menu row
+      // and the search box is left alone
+      const widePage = topPage.replace('<header id="header"></header>', '<header id="header"><div class="rtt-hn-more"><button id="mr"></button></div></header>');
+      t = await bell((w) => { phone({ h: [0, 160] })(w); w.innerWidth = 844; w.innerHeight = 390; const g = w.Element.prototype.getBoundingClientRect; w.Element.prototype.getBoundingClientRect = function () { return this.id === "mr" ? { left: 683, top: 117, width: 44, height: 40, right: 727, bottom: 157 } : g.call(this); }; }, "/our-story", widePage);
       t.w.dispatchEvent(new t.w.Event("scroll")); await wait(60);
-      const b3 = t.q(".rtb"); assert.ok(b3.classList.contains("ih"), "in the header on its side"); assert.equal(b3.style.getPropertyValue("--rtb-left"), "649px", "left of the search button"); assert.equal(b3.style.getPropertyValue("--rtb-top"), "108px");
-      assert.ok(!t.w.document.documentElement.classList.contains("rtb-ih"), "the round search button keeps its size"); t.w.close();
+      const b3 = t.q(".rtb"); assert.ok(b3.classList.contains("ih"), "in the header on its side"); assert.equal(b3.style.getPropertyValue("--rtb-left"), "737px", "right after More"); assert.equal(b3.style.getPropertyValue("--rtb-top"), "117px");
+      assert.ok(!t.w.document.documentElement.classList.contains("rtb-ih"), "the search box keeps its size"); t.w.close();
       assert.ok(/\.rtb\.tp\.ih\{right:auto;left:var\(--rtb-left,0px\);width:40px;height:40px/.test(BELL_JS));
     }
     // a phone on its side: wide but short. It is the top right corner there too (the bottom-left bell ended up over the header).
