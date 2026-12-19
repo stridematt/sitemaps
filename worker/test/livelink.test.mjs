@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml, homeFind, homeLine, LIVE_AD_HTML, LIVE_AD_GIFTS } from "../src/livelink.js";
+import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, LIVE_GIFTS_ON, LIVE_GIFTS_OFF_HTML, findRowHtml, homeFind, homeLine, LIVE_AD_HTML, LIVE_AD_GIFTS } from "../src/livelink.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const G = globeIndex({ cities: [
   { hub: "encinitas-ca", city: "Encinitas", lat: 33.04, lng: -117.29, n: 3 }, { hub: "del-mar-ca", city: "Del Mar", lat: 32.96, lng: -117.27, n: 5 },
@@ -72,14 +72,14 @@ t("home page: the find band at the start of the first section's content, once, w
 });
 t("Christmas Live: the gift guide card takes the top ad slot, once, in the page's HTML", () => {
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
-  const o = liveGifts(pg);
+  const o = liveGifts(pg, true);
   assert.match(o, /<\/header>\n<style id="rtt-live-gifts-css">[\s\S]*<aside id="rtt-live-gifts"[\s\S]*<\/script>\n\n<div class="rally-globe"/, "between the header and the globe");
   assert.match(o, /aside\.rtt-ad\.rtt-ad--top,#rtt-live-gifts-js\+:not\(\.rally-globe\),[^{]*\{display:none!important\}/, "the top ad slot is hidden on this page, by class and by position");
   assert.equal((o.match(/data-lg="\d+"/g) || []).length, 10, "an age button for 1 to 10");
   assert.ok(o.includes('href="/best-christmas-gifts-for-kids?q=gifts&amp;age=7" data-lg="7"') && o.includes('href="/best-christmas-gifts-for-kids" data-lg="all"'));
   assert.match(o, /html\.rtt-adfree #rtt-live-gifts\{display:none\}/, "pass holders do not see it");
-  assert.equal(liveGifts(o), o, "once");
-  assert.equal(liveGifts("<html><body><p>x</p></body></html>"), "<html><body><p>x</p></body></html>", "no header: untouched");
+  assert.equal(liveGifts(o, true), o, "once");
+  assert.equal(liveGifts("<html><body><p>x</p></body></html>", true), "<html><body><p>x</p></body></html>", "no header: untouched");
 });
 // Dec 11 2026 (Matt): the guides' Audible card. Dec 12 2026 (Matt: "take the two ads at top and put them between the two
 // main sections"): liveGifts no longer adds it at the top; liveBelow puts it after Matt's story (test/livebelow.test.mjs).
@@ -88,9 +88,9 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
   const { JSDOM } = await import("jsdom");
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
-  assert.ok(!liveGifts(pg).includes('id="rtt-live-ad"'), "no longer at the top of the page");
+  assert.ok(!liveGifts(pg, true).includes('id="rtt-live-ad"'), "no longer at the top of the page");
   // the Amazon cards are tested on their own here; the Google spot after the gift card has its test in livebelow.test.mjs
-  const o = liveGifts(pg).replace(LIVE_AD_GIFTS, "").replace("</body>", LIVE_AD_HTML + "</body>");
+  const o = liveGifts(pg, true).replace(LIVE_AD_GIFTS, "").replace("</body>", LIVE_AD_HTML + "</body>");
   t("Christmas Live: the Audible and Prime cards, one block, named by their visible words", () => {
     assert.match(o, /<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Amazon deals: Audible and a free Prime trial"><a class="rtt-au" data-book-ad="audible" href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">/);
     assert.equal(o.split('id="rtt-live-ad"').length, 2, "once");
@@ -124,5 +124,16 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
     assert.deepEqual(w.__ev.slice(2), [["amazon_ad_click", "audible", "live"], ["amazon_ad_click", "prime_trial", "live"]]);
     assert.equal(w.__io.threshold, 0.5);
   });
+}
+{
+  // Dec 18 2026: the gift card above the globe is off for now; the banner rule, the ad slot and the marker stay
+  assert.equal(LIVE_GIFTS_ON, false);
+  const pg = '<html><body><header id="rlg-top"><h1>x</h1></header><div class="rally-globe"></div></body></html>';
+  const o = liveGifts(pg);
+  assert.ok(!o.includes('id="rtt-live-gifts"') && !o.includes('How old are they?'), 'no gift card');
+  assert.ok(o.includes(LIVE_GIFTS_OFF_HTML) && o.indexOf('id="rtt-live-ad1"') < o.indexOf('id="rtt-live-gifts-js"') && o.indexOf('id="rtt-live-gifts-js"') < o.indexOf('class="rally-globe"'));
+  assert.ok(o.includes('aside.rtt-ad.rtt-ad--top,#rtt-live-gifts-js+:not(.rally-globe)'), 'the old banner above the globe stays hidden');
+  assert.equal(liveGifts(o), o, 'once'); assert.equal(liveGifts(liveGifts(pg, true)), liveGifts(pg, true), 'and never both');
+  console.log('ok   Christmas Live: the gift card above the globe is off');
 }
 console.log(n, "live link tests passed");

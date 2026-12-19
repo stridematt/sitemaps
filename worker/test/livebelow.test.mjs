@@ -192,7 +192,7 @@ t('structured data: the page graph gains Matt, the two videos and the links betw
 });
 t('the two Google ad spots: one after the gift card, one right under the globe, each once and gated', () => {
   assert.equal(out.split('id="rtt-live-ad2"').length, 2);
-  const g = liveGifts('<html><body><header id="rlg-top"><h1>x</h1></header>' + globe + '</body></html>');
+  const g = liveGifts('<html><body><header id="rlg-top"><h1>x</h1></header>' + globe + '</body></html>', true);
   assert.equal(g.split('id="rtt-live-ad1"').length, 2);
   assert.ok(g.indexOf('id="rtt-live-gifts"') < g.indexOf('id="rtt-live-ad1"') && g.indexOf('id="rtt-live-ad1"') < g.indexOf('id="rtt-live-gifts-js"') && g.indexOf('id="rtt-live-gifts-js"') < g.indexOf('class="rally-globe"'));
   for (const ad of [LIVE_AD_GIFTS, LIVE_AD_GLOBE]) {
