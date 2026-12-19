@@ -40,7 +40,7 @@ function removeCards(H, ids) {
   const fail = (m) => { throw new Error(m); };
   const cardAt = (h, i) => { const rx = /<section\b|<\/section>/g; rx.lastIndex = i; let d = 0, x; while ((x = rx.exec(h))) { if (x[0][1] === "s") d++; else { d--; if (!d) return x.index + 10; } } };
   const slugs = new Map();
-  for (const id of ids) { const i = H.indexOf('<section class="rtt-pe-ride" id="' + id + '"'); if (i < 0) fail("no card " + id); const e = cardAt(H, i);
+  for (const id of ids) { const i = H.search(new RegExp('<section class="rtt-pe-ride\\b[^"]*" id="' + id + '"')); if (i < 0) fail("no card " + id); const e = cardAt(H, i);
     slugs.set(id, (H.slice(i, e).match(/data-rtt-evp="([^"]+)"/) || [])[1]);
     NAMES.push(txt((H.slice(i, e).match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "")); let a = i; while (a > 0 && /\s/.test(H[a - 1])) a--; H = H.slice(0, a) + H.slice(e); }
   for (const id of ids) {
@@ -65,9 +65,9 @@ const URL = `/api/content/blogs/${COL}/text-posts/${ITEM}`;
 const v = await (await fetch(URL, { credentials: "include" })).json();
 const b = v.body.layout.rows[0].columns[0].blocks[0].value; if (b.html !== b.wysiwyg.source) throw new Error("html and source differ");
 await new Promise((res, rej) => { const o = indexedDB.open("rtt-sqsp-sync"); o.onsuccess = () => { const tx = o.result.transaction("backups", "readwrite"); tx.objectStore("backups").put(JSON.parse(JSON.stringify(v)), ITEM + "@" + v.updatedOn); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }; o.onerror = () => rej(o.error); });
-let H = b.html; const n0 = (H.match(/<section class="rtt-pe-ride" id=/g) || []).length;
+let H = b.html; const n0 = (H.match(/<section class="rtt-pe-ride\b[^"]*" id=/g) || []).length;
 H = removeCards(H, IDS);
-const n1 = (H.match(/<section class="rtt-pe-ride" id=/g) || []).length;
+const n1 = (H.match(/<section class="rtt-pe-ride\b[^"]*" id=/g) || []).length;
 const fq = cleanFaq(H, NAMES); H = fq.H;
 let events = null, free = null;
 H = H.replace(/<strong>\d+ Christmas events for kids<\/strong>/g, () => (events = n1, "<strong>" + n1 + " Christmas events for kids</strong>"));
