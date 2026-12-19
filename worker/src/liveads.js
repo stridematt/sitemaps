@@ -45,6 +45,7 @@ export const LA_ON = true;
 export const LA_GAPS = [2, 3];
 export const LA_WARM = true;        // load the first ad while the first video plays (see warm() below)
 export const LA_WARM_MS = 8000;     // give up warming after this long
+export const LA_WARM_WAIT_MS = 5000; // start loading the first ad this long after the player opens if no video has started playing
 export const LA_MV_SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';   // the site's Mediavine slot (src/mediavine.js)
 export const LA_MIN_STAGE = 560;    // px of player needed for the card with a 300x250 in Mediavine's 350px frame
 export const LA_NOFILL_MS = 5000;
@@ -204,7 +205,13 @@ export const LA_JS = [
   "moves++;since++;if(since>=GAPS[gi%GAPS.length]&&show()){since=0;gi++}",
   '}).observe(m,{attributes:true,attributeFilter:["aria-label"]});',
   'if(!m.getAttribute("aria-label"))first=1;else first=0;',
-  "setTimeout(warm,400);setTimeout(warm,2500);",
+  // Dec 18 2026 (Matt: "make speed improvements to video player"): the video comes first. The card used to be built
+  // 400 ms after the player opened, which set Mediavine's auction running at the very moment the first video was
+  // trying to start. Now it waits until a video in the player is actually playing (a little after, so the first
+  // frames are not shared with it), or LA_WARM_WAIT_MS at the latest. It is needed two swipes later at the earliest.
+  "var wd=0;function w1(){if(wd)return;wd=1;setTimeout(warm,300);setTimeout(warm,2500)}",
+  "m.addEventListener(\"playing\",w1,true);setTimeout(w1," + LA_WARM_WAIT_MS + ");",
+  "var v0=cur(m);if(v0&&!v0.paused&&v0.readyState>2)w1();",
   // On a computer people move on with the side arrows, the wheel or a two finger swipe on the trackpad. While the card
   // is up each of those continues (puts the card away and plays the video) instead of skipping the video underneath.
   'm.addEventListener("click",function(e){if(!open)return;var a=e.target.closest&&e.target.closest(".nav");if(!a)return;e.preventDefault();e.stopImmediatePropagation();shut("arrow")},true);',

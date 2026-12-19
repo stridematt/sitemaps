@@ -134,7 +134,9 @@ await t('the cadence: 2 swipes, ad, 3 swipes, ad, 2 swipes, ad, 3 swipes, ad', a
 });
 await t('the first ad is loaded while the first video plays: card built out of sight, put away once filled, then shown as usual', async () => {
   assert.ok(LA_CSS.includes('.rgm .rla.rla--warm{opacity:.01;pointer-events:none;z-index:0}'));
-  const { w, d, open, next } = world({ real: true }); const pl = open(); await sleep(520);
+  const { w, d, open, next } = world({ real: true }); const pl = open(); await sleep(450);
+  assert.equal(d.querySelector('.rgm .stage > .rla'), null, 'Dec 18 2026: not before the first video is playing');
+  pl.vs[0].dispatchEvent(new w.Event('playing')); await sleep(420);
   const card = d.querySelector('.rgm .stage > .rla'); assert.ok(card, 'built while video 1 plays');
   assert.ok(card.classList.contains('rla--warm') && !card.hidden && card.getAttribute('aria-hidden') === 'true');
   assert.ok(!pl.m.classList.contains('rla-on') && !pl.vs[0].paused, 'video 1 is not touched');
