@@ -133,3 +133,11 @@ Matt: "make speed improvements to video player and mobile experience".
   coming from Instagram's servers through the globe's own code.
 - `src/liveads.js`: the hidden ad card is built once a video is playing (or after 5 s), not 400 ms after the player opens.
 Tests: `test/livequiet.test.mjs`, `test/liveads.test.mjs`.
+
+## One row of buttons under a video on phones (Dec 18 2026)
+
+Matt: "some of the video is cut off with all the buttons improve layout on mobile of buttons". `src/liveacts.js`
+(added by `liveApp`): at 520px and narrower the action row does not wrap. Four buttons, one line, 44px tall, sliding
+sideways; the dark block over the video went from 356px to 268px on a 588px screen. A sideways drag on the row is kept
+from the player (which would change the video); an up or down swipe from the row still changes it.
+Tests: `test/liveacts.test.mjs`.
