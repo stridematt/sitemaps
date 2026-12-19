@@ -16385,7 +16385,7 @@
    "museum": "/museums/sugar-express-clewiston-florida",
    "lat": 27.4714,
    "lng": -81.45157,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-sebring-santa-express-v2-1-800.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-sebring-santa-express-v3-1-640.jpg",
    "museum_address": {
     "name": "Sugar Express",
     "streetAddress": "165 Basilan Crescent",
@@ -16569,6 +16569,22 @@
      "credit_url": "https://sugarexpress.com/",
      "social": "fl-sebring-santa-express-v2-social",
      "photos": [
+      {
+       "file": "fl-sebring-santa-express-v3-1",
+       "w": 640,
+       "h": 697,
+       "max": 640,
+       "alt": "Santa in a red velvet suit leans over a table to greet smiling children in a train car decorated with garland and red bows",
+       "cap": "Santa stops to visit families at their seats on the Santa Express."
+      },
+      {
+       "file": "fl-sebring-santa-express-v3-2",
+       "w": 640,
+       "h": 504,
+       "max": 640,
+       "alt": "A lounge car with leather armchairs and small tables under Christmas garland and strings of white lights",
+       "cap": "A lounge car dressed in garland and lights for the Santa Express."
+      },
       {
        "file": "fl-sebring-santa-express-v2-1",
        "w": 800,
@@ -41685,7 +41701,7 @@
    "museum": "/museums/adirondack-railroad-utica-new-york",
    "lat": 43.09638,
    "lng": -75.22598,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-utica-v2-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-utica-v3-1-1280.jpg",
    "ev_name": "THE POLAR EXPRESS™ Train Ride at Adirondack Railroad",
    "ev_start": "2026-12-04T19:00:00-05:00",
    "ev_end": "2026-12-21",
@@ -42011,6 +42027,13 @@
      "credit_url": "https://adirondackrr.com/",
      "social": "ny-utica-v2-social",
      "photos": [
+      {
+       "file": "ny-utica-v3-1",
+       "w": 2048,
+       "h": 1077,
+       "alt": "Santa in a red suit hands a small gift to a girl in pajamas sitting on her father's lap in a decorated train car",
+       "cap": "Santa visits a family at their seats aboard an Adirondack Railroad holiday train."
+      },
       {
        "file": "ny-utica-v2-1",
        "w": 1500,

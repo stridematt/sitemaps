@@ -64,6 +64,7 @@ the edit with `--only`).
 | Guide | Season | Cards | File |
 |---|---|---|---|
 | Chicago (`/illinois-events/chicago/best-christmas-activities`) | 2026 | 115 cards, 371 dates: 51 live, 62 past, 1 cancelled (Winter Wonderland at Green Briar Park), 1 removed (Christmas Indoor Snow Foam Party, no host page found) | `out/chicago-il-2026.sql` |
+| Los Angeles (`/california-events/los-angeles/best-christmas-activities`) | 2026 | 87 cards, 139 dates: 35 live, 52 past (captured Dec 19 before the 52 ended cards came off) | `out/los-angeles-ca-2026.sql` |
 
 ## Read it back
 
@@ -90,6 +91,8 @@ Each morning through Christmas, ended cards are archived and then taken off the 
 
 Verified cards (`class="rtt-pe-ride rtt-pe-ride--verified rvc"`) are matched too (Dec 19 2026, Los Angeles has three).
 The summary box counts can be stale on a page: check the free count against the cards that stay before running.
+
+Los Angeles: path `/california-events/los-angeles/best-christmas-activities` (get its collection and item ids from `<path>?format=json-pretty` in the admin tab).
 
 Chicago: path `/illinois-events/chicago/best-christmas-activities`, collection `6b10e10b24f12b0ed4da73d4`,
 item `6b10e1b25f40fe21c6e814b8`.

@@ -14,7 +14,9 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
   new Function(BELL_JS);
   // Dec 9 2026: 39,000 to 40,000 for the anchor ad watch (lift follows the ad the moment it moves; about 400 bytes compressed),
   // then to 41,000 for the slim card on phones (a card that opens by itself is one line; about 300 bytes compressed)
-  assert.ok(BELL_JS.length < 44000, "the bell stays small: " + BELL_JS.length);
+  // Dec 19 2026: to 44,500 for the bell's place at the top right on phones (Matt: it was in the way of the ads at the
+  // bottom), after the watch on the old AdSense anchor ad came out
+  assert.ok(BELL_JS.length < 44500, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   // Dec 18 2026: the shake and the pulsing ring are for every screen now, not phones only (outside any @media)
@@ -611,12 +613,12 @@ const push = (perm, answer) => (w) => {
   // whether the tab has a box of its own or not (then it steps up until nothing pinned is under it).
   const adPage = page.replace("<main>x</main>", '<main>x</main><ins id="ad" style="position:fixed"><div id="tab"></div></ins>');
   const anchor = (tabBox, shown = true) => (w) => {
-    push("default", "default")(w); w.innerWidth = 390; w.innerHeight = 800;
+    push("default", "default")(w); w.innerWidth = 780; w.innerHeight = 800;   // Dec 19 2026: a small tablet. On a phone the bell is at the top now (below).
     const box = (l, tp, wd, h) => ({ left: l, top: tp, width: wd, height: h, right: l + wd, bottom: tp + h });
     w.Element.prototype.getBoundingClientRect = function () {
       if (this.id === "ad") return box(0, 775, 390, 25);
       if (this.id === "tab") return tabBox ? box(0, 750, 57, 25) : box(0, 0, 0, 0);
-      if (this.classList.contains("rtb")) { const b = parseFloat(this.style.bottom) || 10; return box(10, 800 - b - 58, 58, 58); }
+      if (this.classList.contains("rtb")) { const b = parseFloat(this.style.bottom) || 16; return box(16, 800 - b - 58, 58, 58); }
       return box(0, 0, 0, 0);
     };
     w.document.elementFromPoint = (x, y) => !shown ? null : y >= 750 && y < 775 && x <= 57 ? w.document.getElementById("tab") : y >= 775 ? w.document.getElementById("ad") : null;
@@ -624,6 +626,26 @@ const push = (perm, answer) => (w) => {
   t = await bell(anchor(true), "/our-story", adPage); assert.equal(t.q(".rtb").style.bottom, "60px", "10px above the tab"); t.w.close();
   t = await bell(anchor(false), "/our-story", adPage); assert.equal(t.q(".rtb").style.bottom, "63px", "stepped up clear of a tab with no box"); t.w.close();
   t = await bell(anchor(true, false), "/our-story", adPage); assert.equal(t.q(".rtb").style.bottom, "", "nothing pinned: where it was"); t.w.close();
+  // Dec 19 2026 (Matt: "can we move the bell on mobile to the top right corner of the screen on mobile under the header
+  // (or under the rail tip on city guides) it is interfereing iwth the ads"). A phone: top right, 8px under whatever is
+  // pinned to the top (the header; on a city guide the rail and its tip), never at the bottom, and it follows the
+  // header when that slides away on a scroll.
+  {
+    const topPage = page.replace("<main>x</main>", '<header id="header"></header><div class="rhj" style="position:fixed"></div><div class="rhj__tip is-on" style="position:fixed"></div><main>x</main>');
+    const phone = (rects) => (w) => { push("default", "default")(w); w.innerWidth = 390; w.innerHeight = 800; w.__rects = rects;
+      const box = (l, tp, wd, h) => ({ left: l, top: tp, width: wd, height: h, right: l + wd, bottom: tp + h });
+      w.Element.prototype.getBoundingClientRect = function () { const r = w.__rects; if (this.id === "header") return box(0, r.h[0], 390, r.h[1]); if (this.classList.contains("rhj__tip")) return r.tip ? box(12, r.tip[0], 366, r.tip[1]) : box(0, 0, 0, 0); if (this.classList.contains("rhj")) return r.rail ? box(0, r.rail[0], 390, r.rail[1]) : box(0, 0, 0, 0); return box(0, 0, 0, 0); };
+      w.document.elementFromPoint = () => null; };
+    t = await bell(phone({ h: [0, 60] }), "/our-story", topPage); let b = t.q(".rtb");
+    assert.ok(b.classList.contains("tp") && !b.classList.contains("hd"), "a phone: the top right corner"); assert.equal(b.style.getPropertyValue("--rtb-top"), "68px", "8px under the header"); assert.equal(b.style.bottom, "", "nothing of it is set at the bottom");
+    t.w.__rects = { h: [-60, 60] }; t.w.dispatchEvent(new t.w.Event("scroll")); await wait(60); assert.equal(b.style.getPropertyValue("--rtb-top"), "8px", "the header slid away: the bell rises with it");
+    t.w.close();
+    t = await bell(phone({ h: [0, 60], rail: [60, 48] }), "/california-events/los-angeles/best-christmas-activities", topPage); assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "116px", "a city guide: under the rail"); t.w.close();
+    t = await bell(phone({ h: [0, 60], rail: [60, 48], tip: [120, 130] }), "/california-events/los-angeles/best-christmas-activities", topPage); assert.equal(t.q(".rtb").style.getPropertyValue("--rtb-top"), "258px", "and under the rail's tip while it shows"); t.w.close();
+    assert.ok(/\.rtb\.tp\{left:auto;right:10px;bottom:auto!important;top:var\(--rtb-top,74px\)/.test(BELL_JS) && /\.rtb\.tp \.rtn\{position:fixed;left:10px;right:10px;width:auto;top:calc\(var\(--rtb-top,74px\) \+ 56px\);bottom:auto!important/.test(BELL_JS), "its card opens downward from it, not at the bottom");
+    assert.ok(!/adsbygoogle/.test(BELL_JS), "the watch on the old AdSense anchor ad is gone");
+    assert.ok(BELL_JS.includes("html.rhub-dock .rtb.tp:not(.open){visibility:visible!important;pointer-events:auto!important}html.rhub-dock .rhub-bell{display:none!important}"), "on pages with the invite bar the bell is not left in the bar at the bottom");
+  }
   // Dec 9 2026: the phone menu's own "Get notifications" button (src/menu.js). It shows while the bell is asking
   // (html.rtb-ask) and opens the card through the rtl-bell-open event, once the menu has closed.
   t = await bell(push("default", "default"));
