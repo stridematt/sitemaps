@@ -412,7 +412,8 @@
     "Santa Express, Tuckahoe"
    ]
   },
-  "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser"
+  "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser",
+  "cp_count": "weekend"
  },
  "nj-flemington": {
   "lede": "The Black River and Western Santa Express from Flemington is almost sold out: when this page was checked, the booking calendar showed seats only on Friday, December 18, 2026, at 11:45 am, 2:00, 4:15 and 6:30 pm, and the two later trains were down to their last few spots. Every other remaining date was full. If December 18 works, book now.",

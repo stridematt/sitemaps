@@ -2396,7 +2396,7 @@
    "sold_dates": [],
    "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "status_checked": "2026-12-17",
+   "status_checked": "2026-12-18",
    "cp_addr": "235 North Grand Canyon Boulevard, Williams, AZ 86046",
    "cp_rec": {
     "text": "Grand Canyon Railway has run The Polar Express from Williams for 25 years. The train rolls through the dark wilderness to the North Pole, where Santa and his reindeer wait for every child. Sip hot chocolate, share cookies and watch their faces light up."
@@ -2628,14 +2628,16 @@
       "Polar Express Train Ride {year}: Williams, Arizona"
      ],
      "lead": "Polar Express Arizona: Grand Canyon Railway's 1-hour night train from Williams to the North Pole."
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [
     [
      "stroller_no",
      "No strollers on board"
     ]
-   ]
+   ],
+   "sold_times": {}
   },
   {
    "about": [
@@ -5937,8 +5939,8 @@
     "2026-12-17": [
      "17:00"
     ],
-    "2026-12-19": [
-     "17:00"
+    "2026-12-20": [
+     "18:30"
     ],
     "2026-12-22": [
      "18:30"
@@ -6170,7 +6172,8 @@
       "Santa Cruz Holiday Lights Train {year}: {from}"
      ],
      "lead": "The Santa Cruz Christmas train: an hour from the Boardwalk on a train strung with lights."
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [],
    "near_city": [
@@ -12900,7 +12903,8 @@
       "Thomaston Santa Train {year}: Railroad Museum of New England"
      ],
      "lead": "A 90-minute Christmas train from Thomaston Station with Santa, Mrs. Claus and gifts."
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [
     [
@@ -12921,7 +12925,12 @@
     "Woodbury",
     1,
     10
-   ]
+   ],
+   "sold_times": {
+    "2026-12-19": [
+     "14:15"
+    ]
+   }
   },
   {
    "about": [
@@ -16735,7 +16744,8 @@
       "Sebring Christmas Train {year}: Sugar Express Santa Express"
      ],
      "lead": "A two-hour Sugar Express round trip from Sebring, with carols, cookies and Santa on board."
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [],
    "sold_dates": [],
@@ -33325,7 +33335,7 @@
    ],
    "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026; prices and caboose ride times checked again on FareHarbor December 9, 2026 (rides every half hour from 10:30 am to 3:30 pm, none at 12:30).",
    "status_source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
-   "status_checked": "2026-12-17",
+   "status_checked": "2026-12-18",
    "cp_addr": "193 Pennsylvania Avenue East, Saint Paul, MN 55130",
    "cp_rec": {
     "text": "Book the Family of 4 Bundle for all-day admission and a Christmas caboose ride, plus pictures with Santa aboard the North Pole Mail Train."
@@ -33486,7 +33496,8 @@
        "cap": "Santa meets families outside."
       }
      ]
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [],
    "near_city": [
@@ -33494,7 +33505,25 @@
     "Saint Paul",
     15,
     0
-   ]
+   ],
+   "sold_times": {
+    "2026-12-19": [
+     "10:30",
+     "11:00",
+     "11:30",
+     "12:00",
+     "15:00",
+     "15:30"
+    ],
+    "2026-12-20": [
+     "10:30",
+     "11:00",
+     "11:30",
+     "12:00",
+     "15:00",
+     "15:30"
+    ]
+   }
   },
   {
    "about": [
@@ -40114,7 +40143,7 @@
    "sold_dates": [],
    "status_note": "Read from all three FareHarbor listings: Starlight Richland (564841), Tuckahoe (171112) and Richland (171108).",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-   "status_checked": "2026-12-15",
+   "status_checked": "2026-12-18",
    "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)",
    "cp_rec": {
     "text": "Each day boards from its own station, Tuckahoe or Richland, so check yours before you go. Santa rides along on the 85-minute round trip, and the Starlight Express runs after dark."
@@ -40301,7 +40330,8 @@
       "Santa Express, Tuckahoe"
      ]
     },
-    "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser"
+    "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser",
+    "cp_count": "weekend"
    },
    "notes": [
     [
@@ -40322,7 +40352,8 @@
     "Vineland",
     2,
     6
-   ]
+   ],
+   "sold_times": {}
   },
   {
    "about": [
@@ -42899,7 +42930,8 @@
      "lead": "A 60-minute Santa train from Corinth through the Southern Adirondacks and back."
     },
     "cp_insight": true,
-    "cp_text": true
+    "cp_text": true,
+    "cp_count": "weekend"
    },
    "notes": [
     [
@@ -49020,7 +49052,7 @@
    "departures": 36,
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing (December 7) and the railroad's Santa Train page (December 9, 2026).",
    "status_source": "https://fareharbor.com/embeds/book/zwsr/items/539852/calendar/",
-   "status_checked": "2026-12-17",
+   "status_checked": "2026-12-18",
    "cp_rec": {
     "text": "Pick indoor or open-air seats for this 40-minute ride with Santa, who hands out treats and gifts. Bring a new toy or food donation for a discount, and dress warmly."
    },
@@ -49212,7 +49244,8 @@
       "Mount Perry Christmas Train {year}: ZWSR Santa Train"
      ],
      "lead": "A 40-minute Santa train ride from Mount Perry, Ohio, with treats and gifts for kids."
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [
     [
@@ -49225,7 +49258,8 @@
     "Granville",
     1,
     20
-   ]
+   ],
+   "sold_times": {}
   },
   {
    "about": [
@@ -50923,7 +50957,7 @@
      ],
      "lead": "A 45-minute steam train ride along the Willamette River in Portland, with Santa aboard."
     },
-    "cp_count": true
+    "cp_count": "weekend"
    },
    "notes": [
     [
@@ -51113,7 +51147,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
-   "status_checked": "2026-12-17",
+   "status_checked": "2026-12-18",
    "cp_addr": "306 American Ave, Garibaldi, OR 97118",
    "cp_rec": {
     "text": "Hot cocoa and locally baked cookies come right to your seat on this steam train along the Oregon coast. Kids write letters to Santa before he visits, and a live musician leads Christmas carols."
@@ -51390,9 +51424,11 @@
       "Garibaldi Christmas Train {year}: Candy Cane Express"
      ],
      "lead": "A one-hour steam Christmas train from Garibaldi to Rockaway Beach and back on the coast."
-    }
+    },
+    "cp_count": "weekend"
    },
-   "notes": []
+   "notes": [],
+   "sold_times": {}
   },
   {
    "about": [
@@ -62231,7 +62267,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-   "status_checked": "2026-12-17",
+   "status_checked": "2026-12-18",
    "cp_addr": "Delano Station, 9406 Highway 411, Delano, TN 37325",
    "cp_rec": {
     "text": "Book a Dome seat to see the Hiwassee River Gorge from above. Every child gets a chocolate chip cookie, chocolate milk, a holiday bell, a boarding pass and a letter kit, plus a visit from Santa."
@@ -62465,9 +62501,11 @@
       "Delano Christmas Train {year}: Santa's Hiwassee Holiday"
      ],
      "lead": "An hour-long Santa train from Delano Depot through the Hiwassee River Gorge."
-    }
+    },
+    "cp_count": "weekend"
    },
-   "notes": []
+   "notes": [],
+   "sold_times": {}
   },
   {
    "about": [
@@ -70627,10 +70665,13 @@
      "19:00"
     ],
     "2026-12-19": [
-     "17:00"
+     "17:00",
+     "18:00",
+     "19:00"
     ],
     "2026-12-20": [
-     "17:00"
+     "17:00",
+     "18:00"
     ]
    },
    "sold_dates": [
@@ -70821,7 +70862,8 @@
       "Los Angeles Christmas Train {year}: Griffith Park Lights"
      ],
      "lead": "Griffith Park's Christmas lights train in LA: a 10-minute night loop past thousands of lights."
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [
     [
@@ -71623,7 +71665,7 @@
    "departures": 15,
    "status_note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-   "status_checked": "2026-12-15",
+   "status_checked": "2026-12-18",
    "cp_addr": "Williamsport Lumber Yards, 2 Rose Street, Williamsport, PA 17701",
    "cp_rec": {
     "text": "Santa and his friends ride along on this one-hour trip from the Williamsport Lumber Yards. Arrive 15 to 20 minutes early and check in as a family with your QR code ready."
@@ -71770,7 +71812,8 @@
        ]
       }
      ]
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [],
    "near_city": [
@@ -71778,7 +71821,19 @@
     "Lock Haven",
     2,
     24
-   ]
+   ],
+   "sold_times": {
+    "2026-12-19": [
+     "10:00",
+     "11:45",
+     "13:30",
+     "15:15"
+    ],
+    "2026-12-20": [
+     "13:30",
+     "15:15"
+    ]
+   }
   },
   {
    "licensed": false,
@@ -72617,7 +72672,7 @@
    "departures": 13,
    "status_note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
    "status_source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-   "status_checked": "2026-12-17",
+   "status_checked": "2026-12-18",
    "cp_addr": "1875 Mabery Ranch Rd, Cottonwood, AZ 86326",
    "cp_rec": {
     "text": "Book the VIP Family 4-Pack for dinner, the live holiday musical comedy, the North Pole Christmas train and a visit with Santa for the whole family."
@@ -72809,14 +72864,16 @@
      ],
      "lead": "A Christmas train ride, Santa visit, BBQ dinner and holiday comedy show at Blazin' M Ranch, Cottonwood, AZ.",
      "count": "night"
-    }
+    },
+    "cp_count": "weekend"
    },
    "notes": [
     [
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "sold_times": {}
   },
   {
    "id": "ny-utica-return-santa",

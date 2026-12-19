@@ -540,7 +540,8 @@
     "Los Angeles Christmas Train {year}: Griffith Park Lights"
    ],
    "lead": "Griffith Park's Christmas lights train in LA: a 10-minute night loop past thousands of lights."
-  }
+  },
+  "cp_count": "weekend"
  },
  "ca-irvine": {
   "lede": "Irvine Park Railroad's Christmas Train is sold out for 2026. It runs from the station in Irvine Regional Park to the North Pole, where children meet Santa and get a photo, then back through the Tunnel of Lights to Santa's Village. If you missed it, two things are still open: Santa's Village, free to enter without a ticket, and the railroad's Train of Lights from December 26 to 30, with tickets on sale December 7.",
@@ -1163,7 +1164,8 @@
     "Santa Cruz Holiday Lights Train {year}: {from}"
    ],
    "lead": "The Santa Cruz Christmas train: an hour from the Boardwalk on a train strung with lights."
-  }
+  },
+  "cp_count": "weekend"
  },
  "ca-travel-town-north-pole-railway": {
   "lede": "North Pole Railway is a ticketed Christmas evening at Travel Town in Griffith Park, 5200 Zoo Drive, Los Angeles, built around a short simulated train trip to the North Pole. You sit in a real train car that stays put while window effects, lighting, sound and live characters make the journey, then explore the lit-up Historic Train Pavilion, food and craft booths, Santa's workshop and s'mores pits. Know what is included before you go, because most extras cost more.",

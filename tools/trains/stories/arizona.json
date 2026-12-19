@@ -226,7 +226,8 @@
     "Polar Express Train Ride {year}: Williams, Arizona"
    ],
    "lead": "Polar Express Arizona: Grand Canyon Railway's 1-hour night train from Williams to the North Pole."
-  }
+  },
+  "cp_count": "weekend"
  },
  "az-clarkdale": {
   "lede": "Verde Canyon Railroad's The Magical Christmas Journey is a one-hour evening round trip from the depot at 300 N. Broadway, Clarkdale, through a lit tunnel onto Santa's Secret Tracks to a life-size North Pole village, where Santa boards for the ride back and gives every child a memento. It runs on select dates from November 27 to December 24, 2026; adults are $60 and children 2 to 10 are $40, or $70 and $50 on Christmas Eve.",
@@ -657,6 +658,7 @@
    ],
    "lead": "A Christmas train ride, Santa visit, BBQ dinner and holiday comedy show at Blazin' M Ranch, Cottonwood, AZ.",
    "count": "night"
-  }
+  },
+  "cp_count": "weekend"
  }
 }

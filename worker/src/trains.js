@@ -5395,8 +5395,8 @@ try{localStorage.setItem("ke-unlocked-v1","email");localStorage.setItem("rta-sub
 ev("ride_email_submit",{optin_next_season:o?"yes":"no"});F.hidden=true;var ok=B.querySelector(".rtt-eb__ok");ok.hidden=false;ok.setAttribute("tabindex","-1");try{ok.focus()}catch(x){}});
 })();</script>`;
 // Dec 18 2026 (Matt, Portland: "say 1 train left on saturday and 2 on sunday. book now"): the trains still open on the
-// next two running days (within three days), counted from the seat check; said only when some departures on those days
-// are already full, so a ride that only ever runs one or two trains a day is not made to sound short, and only from a
+// next two running days (within three days), counted from the seat check; the per-day wording only when some departures
+// on those days are already full (the "weekend" total is said whenever the weekend has trains left), so a ride that only ever runs one or two trains a day is not made to sound short, and only from a
 // fresh seat check. Opt-in per ride (cp_count), set only after the counts were read from the booking calendar
 function trSoonLeft(t, day) {
   if (!(t.cp_count || (t.story && t.story.cp_count)) || !trCheckedAt(t) || trAgeDays(t, day) > 1) return null; // counts only from a seat check made today or yesterday
@@ -5407,11 +5407,11 @@ function trSoonLeft(t, day) {
     if (open.length) out.push({ d, n: open.length, short: open.length < all.length, wd: d === L.day ? "Today" : WDF[trWd(d)] });
     if (out.length === 2) break;
   }
-  if (!out.length || !out.some((o) => o.short)) return null;
+  const mode = t.cp_count || (t.story && t.story.cp_count);
+  if (!out.length || (mode !== "weekend" && !out.some((o) => o.short))) return null;
   // Dec 18 2026 (Matt: "say x trains are left this weekend book now"): a story with cp_count "weekend" adds up the trains
   // left on Saturday and Sunday of this weekend instead of naming each day; on weekdays it names the days as above
   const sun = trAddDays(day, (7 - trWd(day)) % 7), wk = out.filter((o) => [6, 0].includes(trWd(o.d)) && o.d <= sun);
-  const mode = t.cp_count || (t.story && t.story.cp_count);
   if (mode === "weekend" && wk.length && wk[0] === out[0]) {
     const n = wk.reduce((a, o) => a + o.n, 0);
     return { say: `${n} ${n === 1 ? "train is" : "trains are"} left this weekend. Book now.`, days: wk, weekend: true };
