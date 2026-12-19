@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -101,3 +101,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **New York City** (Dec 19): source/html mismatch; 24 ended cards removed; Bryant Park, A Christmas Carol and Stella 34
   rewritten; Club Santa leftovers in the Bryant Park card; second FAQ counts were 53/43/23 from an older build; the
   Family Party stop stayed in the train ItemList; two shared boxes removed for uniqueness (85.6%).
+- **San Jose** (Dec 19): 52 of 73 cards had ended (21 left); archive PR #1488. The removal script missed the Holiday
+  Spectacular Event node because its card id (`ev-holiday-spectacular-san-jose-ca`) and schema id
+  (`#event-san-jose-holiday-spectacular`) differ: always rerun audit_guide.py after removal and clear `events_without_card`.
+  Stale text sat in the "Our perfect day" plan footnote (`p.rtt-pl__x`) and the sensory list, and the first FAQ said
+  Christmas in the Park runs to Jan 3 when the host says Jan 1. The long "Looking further afield" list of every
+  California city is shared word for word across the state's guides; replacing it with the nearest guides took
+  uniqueness from 84.6% to 85.3%.
