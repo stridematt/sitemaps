@@ -1,0 +1,103 @@
+# City guide refresh playbook (Christmas events guides)
+
+Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
+accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
+flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
+New York City. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+Jacksonville, ...).
+
+Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
+
+## 0. Before you start
+
+- Claim file in `docs/agents/claims/` (`YYYY-MM-DD-<city>-refresh.md`).
+- Find the post ids in the admin tab: `fetch('<path>?format=json-pretty')` gives `.collection.id` and `.item.id`.
+  Keep them in window variables, never print them.
+- Fetch the stored page from the shell (no Worker):
+  `curl -s -o page.html "https://rally-takes-the-train-site.squarespace.com/<path>?nc=$RANDOM"`.
+  The shell cannot reach www (403). Check the live page in Chrome.
+- **Check `wysiwyg.source` equals `body...blocks[0].value.html`.** On NYC they differed (the published html had a
+  $15 snow slide, the source $7). The live page renders `html`. Set source = html before any edit, with a backup.
+
+## 1. Archive, then remove ended cards
+
+1. `tools/archive/archive_guide.py` writes the SQL of every card (PR, Matt loads it). `--status` is `id=removed:note`.
+2. `remove_ended_browser.js` removes cards whose last date is before today. `FREE_REMOVED` = stored free count minus
+   live free count from the archive.
+3. The removal script misses a visible FAQ `<details>` that has attributes. Use `<details\b[^>]*>`.
+
+## 2. Recheck every card that is still on the page
+
+- Search the host's own page for each card (web search is fine for dates, then open the host when results disagree).
+- Rewrite "When" lines that list old single dates (NYC Bryant Park listed Oct 28, Club Santa Nov 28 and a Dec 1
+  lighting). Say what runs now and until when.
+- Stamp each confirmed card `checked <time datetime="YYYY-MM-DD">Month D, YYYY</time>`. Leave older stamps alone if you
+  could not confirm the card again. Do not invent a check.
+- Cost lines: when a host shows tiered or changing prices (Stella 34 Breakfast with Santa), say the tier depends on
+  the booking page instead of quoting a stale number.
+
+## 3. Stale prose outside the cards (where ended events hide)
+
+Every guide had stale text in the same places. Check all of them:
+
+| Place | What went stale |
+|---|---|
+| Intro lede | "coming up" events that already happened |
+| Quick answers box | Club Santa, parade, tree lighting |
+| "What Rally found" summary | counts and "rechecked Dec N" date |
+| How we'd plan + `#rtt-days` day plans | ended stops; update the matching TouristTrip schema (ids like `trip-family`) |
+| Sensory section | single dates that passed |
+| History and traditions | "opens Nov 14" in future tense |
+| Train notes | "only seats left Dec 18" style lines |
+| **Second FAQ (stored "questions parents ask")** | Counts like "53 events, 23 free" and past dates. The Worker hides it visually but **keeps it in FAQPage schema**, so Google still reads it. Fix both copies. |
+| ItemList schemas | stops for removed cards, including the train list (NYC kept the Dec 4 NYBG Family Party) |
+| `seoData.seoDescription` | "60 events, fact-checked Dec 3" (Worker rewrites the live meta, but keep stored honest) |
+| Share script strings | "There are 53 Christmas events ... 23 of them are free" |
+
+Count claims: recompute from the cards (Event nodes): total, free (from the live title), Christmas Eve or later
+(endDate >= Dec 24), Santa (name or description mentions Santa), ticketed = total minus free. When a number cannot be
+computed, rewrite the sentence without it.
+
+## 4. Trust and spam checks
+
+- Remove: email gate, "Look inside the book" flipbook, "min read", "Rally's promise to parents" (`aside.rtt-vf`) and
+  "Meet Rally / The corgi behind this list" (`aside.rtt-meet`). The Worker hides the last two anyway; they were 100%
+  shared across guides and pulled uniqueness down. Keep the Rally Shop gift box.
+- "We last checked every listing on November 4" style lines claim a site-wide check. Say each listing shows its own
+  check date.
+- Voice: no dashes, no exclamations in prose (¡Buen Día! is a title), never "magic" or "magical" outside an event's
+  own name (NYC had "Keep the Christmas magic going"), no stock AI phrases
+  (`tools/guides/audit_guide.py` lists them: holiday magic, elevate, nestled, vibrant, unforgettable ...).
+- `&#x27;` inside JSON-LD breaks matching. Replace with `'`.
+
+## 5. Ads (Mediavine)
+
+- First ad after the intro: PR #1483 (`lede()` in `worker/src/mediavine.js`) moves any `aside.rtt-ad--mv` before
+  `p.rtt-post__lede` to after the lede and its `p.rtt-fam` notes. `audit_live.js` reports `ads.beforeLede`.
+
+## 6. Uniqueness (target 85%)
+
+`python3 tools/guides/uniqueness.py page.html other1.html ...` (8-word phrases, against other stored guides). It prints
+the most shared sentences. NYC: 84.7% before, 85.6% after removing the two shared boxes. Most of what stays shared is
+card labels (Host, Address, sign-up lines) and the shop and footer, which are template UI, not prose.
+
+## 7. Save safely
+
+Back up to IndexedDB `rtt-sqsp-sync` / `backups` before each PUT, set `authorId` if missing, PUT with `X-CSRF-Token`
+from the crumb cookie, check card count and that every JSON-LD block parses before saving, re-read after.
+
+## 8. Final audit before moving on
+
+1. Stored: `python3 tools/guides/audit_guide.py page.html --today YYYY-MM-DD --gone gone.json`.
+2. Live (after the ~10 minute Worker cache): run `tools/guides/audit_live.js` in the guide's tab. Expect 0 bad
+   schema, 0 ended, 0 stopsMissing, no schemaOnly FAQ that is stale, no stale sentences, gate 0, book false.
+3. Add the city to the morning archive task so ended events keep coming off every day.
+4. Give Matt the URL with 5 keywords. Agents never request indexing; Matt decides whether to.
+
+## Per-city learnings
+
+- **San Diego** (Dec 19): family notes from Matt; Lakehouse card copied from North County; Polar Express Immersive
+  removed (could not confirm); intro, FAQ, summary, plans rebuilt.
+- **New York City** (Dec 19): source/html mismatch; 24 ended cards removed; Bryant Park, A Christmas Carol and Stella 34
+  rewritten; Club Santa leftovers in the Bryant Park card; second FAQ counts were 53/43/23 from an older build; the
+  Family Party stop stayed in the train ItemList; two shared boxes removed for uniqueness (85.6%).

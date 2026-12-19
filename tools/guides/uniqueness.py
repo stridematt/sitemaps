@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""How unique is a city guide's wording against the other guides? (target: 85% or more, Matt, Dec 19 2026)
+
+    python3 tools/guides/uniqueness.py PAGE.html OTHER1.html OTHER2.html ... [--n 8] [--show 20]
+
+Each file is a stored guide as the admin origin serves it
+(curl -s -o x.html "https://rally-takes-the-train-site.squarespace.com/<guide path>?nc=$RANDOM").
+Reads the visible text of the post (div.rtt-post, without scripts, styles, the gate, the book promo, the corgi and
+"earn its spot" boxes, which the Worker hides), splits it into overlapping N-word phrases (default 8) and reports the
+share of the guide's phrases that appear in none of the other guides. Prints the most repeated shared sentences so they
+can be rewritten in the city's own words. Event names and addresses are naturally unique; shared section intros and
+template sentences are what pull the number down."""
+import argparse, html as H, re
+from collections import Counter
+
+DROP = [r'<section class="rtt-ul\b.*?</section>', r'<section class="rtt-s1"[^>]*id="rtt-look-inside".*?</section>',
+        r'<(script|style|noscript|svg)\b[^>]*>.*?</\1>']
+
+def words(path):
+    h = open(path, encoding="utf8").read()
+    i = h.find('<div class="rtt-post"'); h = h[i:] if i >= 0 else h
+    j = h.find("<footer"); h = h[:j] if j > 0 else h
+    for d in DROP: h = re.sub(d, " ", h, flags=re.S)
+    t = H.unescape(re.sub(r"<[^>]+>", " ", h)).lower().replace("’", "'")
+    return re.findall(r"[a-z0-9']+", t), t
+
+def shingles(w, n): return [" ".join(w[k:k + n]) for k in range(len(w) - n + 1)]
+
+ap = argparse.ArgumentParser(); ap.add_argument("page"); ap.add_argument("others", nargs="+")
+ap.add_argument("--n", type=int, default=8); ap.add_argument("--show", type=int, default=20)
+a = ap.parse_args()
+w, text = words(a.page); mine = shingles(w, a.n)
+seen = Counter()
+for o in a.others:
+    for s in set(shingles(words(o)[0], a.n)): seen[s] += 1
+shared = [s for s in mine if s in seen]
+pct = 100 * (1 - len(shared) / max(1, len(mine)))
+print(f"{a.page}: {len(w)} words, {len(mine)} phrases, {pct:.1f}% unique against {len(a.others)} guides")
+# group shared phrases back into sentences for rewriting
+sents = re.split(r"(?<=[.?!])\s+", re.sub(r"\s+", " ", text))
+hits = Counter()
+sh = set(shared)
+for s in sents:
+    ws = re.findall(r"[a-z0-9']+", s)
+    k = sum(1 for x in shingles(ws, a.n) if x in sh)
+    if k: hits[s.strip()[:200]] = k
+for s, k in hits.most_common(a.show): print(f"  {k:4d}  {s}")
