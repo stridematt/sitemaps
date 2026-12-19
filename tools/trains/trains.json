@@ -40082,7 +40082,7 @@
    "price_low": 36.95,
    "price_high": 40.95,
    "free": false,
-   "tickets": "On sale: Fri Dec 18 (6:30 pm Santa Starlight Express from Richland), Sat Dec 19 (10:45, 1:30, 4:10 and 6:30 from Tuckahoe), Sun Dec 20 (10:45, 1:30 and 4:10 from Richland) and Wed Dec 23 (4:00 and 6:30 from Tuckahoe), all with seats on the booking calendar (checked December 15, 2026)",
+   "tickets": "Last weekend from Tuckahoe: on the morning of December 19 the booking calendar had coach seats on all 4 Tuckahoe trains on Saturday, December 19 (10:45 am, 1:30, 4:10 and 6:30 pm), with the lounge cars and family suites mostly sold out; Sunday, December 20 had coach seats on all 3 trains from Richland (10:45 am, 1:30 and 4:10 pm), and Wednesday, December 23 had Tuckahoe trains at 4:00 and 6:30 pm (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -40172,7 +40172,7 @@
    "sold_dates": [],
    "status_note": "Read from all three FareHarbor listings: Starlight Richland (564841), Tuckahoe (171112) and Richland (171108).",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-19",
    "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)",
    "cp_rec": {
     "text": "Each day boards from its own station, Tuckahoe or Richland, so check yours before you go. Santa rides along on the 85-minute round trip, and the Starlight Express runs after dark."
@@ -40360,7 +40360,12 @@
      ]
     },
     "book_days_note": "Dec 14 2026 (Matt): each FareHarbor listing sells different days (read Dec 14: Starlight Richland Dec 18; Tuckahoe Dec 19 and 23; Richland Dec 20), so every booking link opens the listing for the day picked, not the three-tile chooser",
-    "cp_count": "weekend"
+    "cp_count": "weekend",
+    "cp_line": {
+     "say": "Only 4 Tuckahoe trains are left this weekend, all on Saturday at 10:45 am, 1:30, 4:10 and 6:30 pm. Sunday's 3 trains leave from Richland. Book now.",
+     "tag": "4 Tuckahoe trains left this weekend",
+     "until": "2026-12-20"
+    }
    },
    "notes": [
     [
