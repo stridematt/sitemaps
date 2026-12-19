@@ -32,12 +32,17 @@ export const LC_JS = [
   "if(Date.now()-seen<" + LC_COOKIE_MS + ")return;",
   "if(b.contains(d.activeElement))return;",                       // someone is on its buttons with a keyboard
   // The header gets shorter and, once the site's own header code has measured it again, the page moves up 53px with
-  // it. If they have scrolled, what they are reading (the first section of the page that is on screen) is kept where it was,
+  // it. If they have scrolled, what they are reading (the first part of the page that is on screen: the intro and the search bar count too. Found in QA of the
+  // search bar, Dec 18 2026: near the top of the page nothing was being held, so the bar jumped 53px up eight seconds
+  // in, just as someone would be reaching for it) is kept where it was,
   // measured after the header code has run.
-  "clearInterval(iv);var m=null,cs=d.querySelectorAll(\"section[id^=rlg-],.rally-globe\");for(var i=0;i<cs.length;i++){var cr=cs[i].getBoundingClientRect();if(cr.height>40&&cr.bottom>120&&cr.top<w.innerHeight){m=cs[i];break}}m=m||d.body;var t0=m.getBoundingClientRect().top;H.classList.add(\"rtt-cc-away\");",
+  "clearInterval(iv);var m=null,cs=d.querySelectorAll(\"#rlg-top,#rlg-find,section[id^=rlg-],.rally-globe\");for(var i=0;i<cs.length;i++){var cr=cs[i].getBoundingClientRect();if(cr.height>40&&cr.bottom>60&&cr.top<w.innerHeight){m=cs[i];break}}m=m||d.body;var t0=m.getBoundingClientRect().top;H.classList.add(\"rtt-cc-away\");",
   "try{w.dispatchEvent(new Event(\"resize\"))}catch(e){}",
-  "function keep(){var dy=m.getBoundingClientRect().top-t0;if(dy&&w.scrollY>4){try{w.scrollBy(0,dy)}catch(e){}}}",
-  "setTimeout(keep,60);setTimeout(keep,400);",
+  // behavior:"instant": the page has smooth scrolling on, and a smooth correction restarted on every frame never arrives
+  "function keep(){var dy=m.getBoundingClientRect().top-t0;if(dy&&w.scrollY>4){try{w.scrollBy({top:dy,left:0,behavior:\"instant\"})}catch(e){try{w.scrollBy(0,dy)}catch(_){}}}}",
+  // The move comes a frame or so later, from the site's own header code, and a busy phone ran a 60 ms timer 300 ms late
+  // (the bar sat 53px out of place for a third of a second). So it is checked on every frame for half a second.
+  "keep();var n2=0;(function f(){keep();if(++n2<30&&w.requestAnimationFrame)w.requestAnimationFrame(f)})();setTimeout(keep,600);",
   "try{if(typeof w.gtag===\"function\")w.gtag(\"event\",\"cookie_bar_auto_hide\")}catch(e){}",
   "},1000);",
   "})(window,document);",

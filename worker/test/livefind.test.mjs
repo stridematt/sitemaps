@@ -11,6 +11,8 @@ assert.match(LIVE_FIND_HTML, /<form class="rlg-find-f" action="\/christmas-event
 assert.ok(!/<a\b/.test(LIVE_FIND_HTML), 'a button, not a link (see the note in livelink.js)');
 assert.ok(LIVE_FIND_HTML.includes('role="search" aria-labelledby="rlg-find-l"'));
 assert.ok(!/[\u2013\u2014!]|magic/i.test(LIVE_FIND_HTML), 'site voice');
+assert.ok(LIVE_FIND_HTML.includes('<span class="rlg-find__t" aria-hidden="true">Search a city or event</span>') && !LIVE_FIND_HTML.includes('rtt-find__t'), "this page's own words: the search's typing effect ([data-rtt-ss-q=\"\"] .rtt-find__t) does not replace them");
+assert.ok(LIVE_FIND_CSS.includes('@media (max-width:360px){') && LIVE_FIND_CSS.includes('.rlg-find-w .rlg-find__t{font-size:15px}'), 'fits a 320px screen');
 const both = liveFind(liveGifts(page));   // the order the Worker runs them in
 assert.ok(both.includes('id="rtt-live-ad1"') && both.indexOf('id="rlg-find"') < both.indexOf('id="rtt-live-ad1"') && both.indexOf('id="rlg-find"') < both.indexOf('id="rtt-live-gifts-js"'), 'search first, then the ad slot, then the globe');
 assert.equal(liveFind('<html><head></head><body><p>no intro</p></body></html>').includes('rlg-find'), false);

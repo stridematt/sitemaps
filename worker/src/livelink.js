@@ -137,15 +137,22 @@ export const LIVE_FIND_CSS = '<style id="rlg-find-css">'
   + ".rlg-find-w .rtt-find{margin:0 auto;text-align:left;border:1.5px solid #d6dcea;box-shadow:0 12px 28px rgba(11,21,48,.12)}"
   + ".rlg-find-w .rlg-find-f{display:flex;flex:1;min-width:0;margin:0}"
   + ".rlg-find-w button.rtt-find__q{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}"
+  // The words in the field are this page's own (.rlg-find__t, not the shared .rtt-find__t), so the search's typing
+  // effect leaves them alone: its first typed line is "Ready for some Christmas magic?", and this page does not use
+  // that word; the typed lines are also longer than a phone's field and were cut off. QA, Dec 18 2026.
+  + ".rlg-find-w .rlg-find__t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:18px;line-height:1.2;font-weight:600;color:#3f475a}"
+  + ".rlg-find-w .rtt-find__q:hover .rlg-find__t{color:#14213d}"
   + ".rlg-find-w .rlg-find__go{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#0b1530;color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif}"
   + ".rlg-find-w .rtt-find__q:hover .rlg-find__go{background:#16254d}"
-  + "@media (max-width:640px){.rlg-find-w{padding:2px 16px 22px}.rlg-find-w .rlg-find-l{font-size:1rem}.rlg-find-w .rtt-find__q{padding-right:5px}.rlg-find-w .rlg-find__go{min-height:42px;padding:0 16px;font-size:14px}}"
+  + "@media (max-width:640px){.rlg-find-w{padding:2px 16px 22px}.rlg-find-w .rlg-find-l{font-size:1rem}.rlg-find-w .rtt-find__q{padding-right:5px}.rlg-find-w .rlg-find__t{font-size:17px}.rlg-find-w .rlg-find__go{min-height:42px;padding:0 16px;font-size:14px}}"
+  // the narrowest phones (320 to 360px): at 17px "Search a city or event" was cut to "Search a city or ev..." on a 320px screen
+  + "@media (max-width:360px){.rlg-find-w .rtt-find__q{gap:8px;padding-left:12px}.rlg-find-w .rtt-find__i{width:20px;height:20px}.rlg-find-w .rlg-find__t{font-size:15px}.rlg-find-w .rlg-find__go{padding:0 13px;font-size:13.5px}}"
   + "@media print{.rlg-find-w{display:none}}"
   + "</style>";
 export const LIVE_FIND_HTML = '<div class="rlg-find-w" id="rlg-find"><p class="rlg-find-l" id="rlg-find-l">' + LIVE_FIND_LABEL + '</p>'
   + '<div class="rtt-find" role="search" aria-labelledby="rlg-find-l">'
   + '<form class="rlg-find-f" action="/christmas-events-for-kids" method="get"><button type="submit" class="rtt-find__q" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="live_top" aria-label="' + LIVE_FIND_LABEL + '">'
-  + SEARCH_ICON + '<span class="rtt-find__t" aria-hidden="true">Search a city or event</span><span class="rlg-find__go" aria-hidden="true">Search</span></button></form></div></div>';
+  + SEARCH_ICON + '<span class="rlg-find__t" aria-hidden="true">Search a city or event</span><span class="rlg-find__go" aria-hidden="true">Search</span></button></form></div></div>';
 export function liveFind(html) {
   const out = String(html);
   if (out.includes('id="rlg-find"')) return out;
