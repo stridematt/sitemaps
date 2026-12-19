@@ -9192,7 +9192,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});
   if(stops.length<3)return;
   var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this guide');
-  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><button class="rhj__q" type="button" hidden aria-expanded="false" aria-label="Tip for this part of the guide">?</button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
     +'<div class="rhj__tip" role="status" aria-live="polite"><p class="rhj__tk"><span></span><i><b></b></i></p><p class="rhj__th"></p><p class="rhj__tt"></p><div class="rhj__ta"><button class="rhj__ok" type="button">Got it</button><button class="rhj__off" type="button">Hide tips</button></div></div>';
   /* owner request (Nov 30 2026): the filters are always one tap away from the bar */
   var fx=document.getElementById('find');
@@ -9213,17 +9213,27 @@ var MD_RAIL = `<style id="rtt-rail-css">
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
   if(window.innerWidth<=860)off=true;   /* phones (Nov 30 2026): the tips covered half the screen while reading; the rail itself stays */
   function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
+  /* Dec 18 2026 (Matt: "remove the tool tip from auto opening. put something like a question mark when a new one would
+     appear and they can open it if they want"): tips no longer open by themselves. A ? button on the bar opens the tip for
+     the part you are in, with a dot on it when that tip is new to you. A tip stays open until Got it, ? again, or you move
+     on to another part. "Hide tips" takes the ? away. Phones still get no tips. GA4: rail_tip_open. */
+  var q=rail.querySelector('.rhj__q'),qFor=-2;
+  function qPos(){if(q.hidden)return;var R=rail.getBoundingClientRect(),F=rail.querySelector('.rhj__f'),r=F&&F.offsetWidth?Math.round(R.right-F.getBoundingClientRect().left+8):18;q.style.right=r+'px';btn.style.paddingRight=(r+q.offsetWidth+12)+'px'}
+  function offer(h){qFor=h;var k=h<0?'_intro':(stops[h]&&stops[h].name);if(off||!k){q.hidden=true;btn.style.paddingRight='';return}q.hidden=false;q.classList.toggle('is-new',!seen[k]);qPos()}
+  q.addEventListener('click',function(){if(tip.classList.contains('is-on'))hideTip();else{showTip(qFor);ev('rail_tip_open',{tip:qFor<0?'intro':stops[qFor].name})}});
+  window.addEventListener('resize',function(){qPos()});
+  if(!document.getElementById('rhj-q-css')){var qs=document.createElement('style');qs.id='rhj-q-css';qs.textContent='.rhj__q{position:absolute;top:9px;z-index:1;display:grid;place-items:center;width:30px;height:30px;padding:0;border:2px solid #2b2622;border-radius:50%;background:#fffdf8;color:#2b2622;font:800 15px/1 "Nunito",sans-serif;cursor:pointer}.rhj__q[hidden]{display:none}.rhj__q:hover,.rhj__q[aria-expanded="true"]{background:#2b2622;color:#fffdf8}.rhj__q:focus-visible{outline:3px solid #b8443a;outline-offset:2px}.rhj__q.is-new::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#ee7b6c;box-shadow:0 0 0 2px #fffdf8}@keyframes rhjQ{0%{box-shadow:0 0 0 0 rgba(238,123,108,.55)}100%{box-shadow:0 0 0 10px rgba(238,123,108,0)}}.rhj__q.is-new{animation:rhjQ 1.6s ease-out 2}@media (prefers-reduced-motion:reduce){.rhj__q.is-new{animation:none}}';document.head.appendChild(qs)}
   function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
   /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
-  function hideTip(){clearTimeout(tipTimer);if(tipFor>-2&&Date.now()-shownAt<1500){delete seen[tipFor<0?'_intro':stops[tipFor].name];save()}tip.classList.remove('is-on');tipFor=-2}
+  function hideTip(){clearTimeout(tipTimer);tip.classList.remove('is-on');tipFor=-2;q.setAttribute('aria-expanded','false');if(off){q.hidden=true;btn.style.paddingRight=''}}
   function placeTip(i){if(innerWidth<=860){var r=rail.getBoundingClientRect(),dx=i<0?24:dots[i].getBoundingClientRect().left+5-r.left-12;tip.style.setProperty('--tip-a',Math.max(18,Math.min(r.width-42,dx))+'px');return}
     var rr=rail.getBoundingClientRect(),x=i<0?rr.width/2:dots[i].getBoundingClientRect().left+5.5-rr.left,cx=Math.max(170,Math.min(rr.width-170,x));
     tip.style.setProperty('--tip-x',cx+'px');tip.style.setProperty('--tip-a',(170+x-cx)+'px')}
-  function showTip(i){if(off)return;var k=i<0?'_intro':stops[i].name;if(seen[k])return;seen[k]=1;save();
+  function showTip(i){if(off||(i>=0&&!stops[i]))return;var k=i<0?'_intro':stops[i].name;seen[k]=1;save();offer(i);
     if(i<0){tK.textContent='How this guide works';tP.style.width='0%';tH.textContent='Your guide to this page';tT.textContent=innerWidth>860?'Each dot is a part of this guide. Click Go for the next part, or any dot to jump straight there. We\u2019ll share a tip as you reach each one.':'The line shows how far you are through the guide. Tap Go to jump to the next part. We\u2019ll share a tip as you reach each one.'}
     else{tK.textContent='Tip '+(i+1)+' of '+stops.length;tP.style.width=((i+1)/stops.length*100)+'%';tH.textContent=stops[i].name;tT.textContent=stops[i].tip}
     tipFor=i;shownAt=Date.now();placeTip(i);tip.classList.add('is-on');ev('city_rail_tip',{tip:i<0?'intro':stops[i].name});
-    clearTimeout(tipTimer);(function wait(){tipTimer=setTimeout(function(){if(hoverTip)return wait();hideTip()},i<0?9000:7000)})()}
+    clearTimeout(tipTimer);q.setAttribute('aria-expanded','true')}
   tip.addEventListener('mouseenter',function(){hoverTip=true});tip.addEventListener('mouseleave',function(){hoverTip=false});
   tip.querySelector('.rhj__ok').addEventListener('click',function(){hideTip()});
   tip.querySelector('.rhj__off').addEventListener('click',function(){off=true;save();hideTip();ev('city_rail_tips_off')});
@@ -9253,7 +9263,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
     var ct=(h+1)+' of '+stops.length;if(ct!==lastC){lastC=ct;cEl.textContent=ct}
     /* offer a section's tip once you have settled in it (not while racing past) */
     if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
-    if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
+    if(h!==pend){pend=h;clearTimeout(pendT);offer(h)}
     if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
     var on=y>pos.start&&(y+vh)<pos.foot+120;
     if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?72:58))+'px':''}
@@ -9554,7 +9564,7 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
   planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});
   if(stops.length<3)return;
   var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this event page');
-  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><button class="rhj__q" type="button" hidden aria-expanded="false" aria-label="Tip for this part of the guide">?</button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
     +'<div class="rhj__tip" role="status" aria-live="polite"><p class="rhj__tk"><span></span><i><b></b></i></p><p class="rhj__th"></p><p class="rhj__tt"></p><div class="rhj__ta"><button class="rhj__ok" type="button">Got it</button><button class="rhj__off" type="button">Hide tips</button></div></div>';
   /* owner request (Nov 30 2026): the filters are always one tap away from the bar */
   var fx=document.getElementById('find');
@@ -9575,17 +9585,27 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
   if(window.innerWidth<=860)off=true;   /* phones (Nov 30 2026): the tips covered half the screen while reading; the rail itself stays */
   function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
+  /* Dec 18 2026 (Matt: "remove the tool tip from auto opening. put something like a question mark when a new one would
+     appear and they can open it if they want"): tips no longer open by themselves. A ? button on the bar opens the tip for
+     the part you are in, with a dot on it when that tip is new to you. A tip stays open until Got it, ? again, or you move
+     on to another part. "Hide tips" takes the ? away. Phones still get no tips. GA4: rail_tip_open. */
+  var q=rail.querySelector('.rhj__q'),qFor=-2;
+  function qPos(){if(q.hidden)return;var R=rail.getBoundingClientRect(),F=rail.querySelector('.rhj__f'),r=F&&F.offsetWidth?Math.round(R.right-F.getBoundingClientRect().left+8):18;q.style.right=r+'px';btn.style.paddingRight=(r+q.offsetWidth+12)+'px'}
+  function offer(h){qFor=h;var k=h<0?'_intro':(stops[h]&&stops[h].name);if(off||!k){q.hidden=true;btn.style.paddingRight='';return}q.hidden=false;q.classList.toggle('is-new',!seen[k]);qPos()}
+  q.addEventListener('click',function(){if(tip.classList.contains('is-on'))hideTip();else{showTip(qFor);ev('rail_tip_open',{tip:qFor<0?'intro':stops[qFor].name})}});
+  window.addEventListener('resize',function(){qPos()});
+  if(!document.getElementById('rhj-q-css')){var qs=document.createElement('style');qs.id='rhj-q-css';qs.textContent='.rhj__q{position:absolute;top:9px;z-index:1;display:grid;place-items:center;width:30px;height:30px;padding:0;border:2px solid #2b2622;border-radius:50%;background:#fffdf8;color:#2b2622;font:800 15px/1 "Nunito",sans-serif;cursor:pointer}.rhj__q[hidden]{display:none}.rhj__q:hover,.rhj__q[aria-expanded="true"]{background:#2b2622;color:#fffdf8}.rhj__q:focus-visible{outline:3px solid #b8443a;outline-offset:2px}.rhj__q.is-new::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#ee7b6c;box-shadow:0 0 0 2px #fffdf8}@keyframes rhjQ{0%{box-shadow:0 0 0 0 rgba(238,123,108,.55)}100%{box-shadow:0 0 0 10px rgba(238,123,108,0)}}.rhj__q.is-new{animation:rhjQ 1.6s ease-out 2}@media (prefers-reduced-motion:reduce){.rhj__q.is-new{animation:none}}';document.head.appendChild(qs)}
   function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
   /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
-  function hideTip(){clearTimeout(tipTimer);if(tipFor>-2&&Date.now()-shownAt<1500){delete seen[tipFor<0?'_intro':stops[tipFor].name];save()}tip.classList.remove('is-on');tipFor=-2}
+  function hideTip(){clearTimeout(tipTimer);tip.classList.remove('is-on');tipFor=-2;q.setAttribute('aria-expanded','false');if(off){q.hidden=true;btn.style.paddingRight=''}}
   function placeTip(i){if(innerWidth<=860){var r=rail.getBoundingClientRect(),dx=i<0?24:dots[i].getBoundingClientRect().left+5-r.left-12;tip.style.setProperty('--tip-a',Math.max(18,Math.min(r.width-42,dx))+'px');return}
     var rr=rail.getBoundingClientRect(),x=i<0?rr.width/2:dots[i].getBoundingClientRect().left+5.5-rr.left,cx=Math.max(170,Math.min(rr.width-170,x));
     tip.style.setProperty('--tip-x',cx+'px');tip.style.setProperty('--tip-a',(170+x-cx)+'px')}
-  function showTip(i){if(off)return;var k=i<0?'_intro':stops[i].name;if(seen[k])return;seen[k]=1;save();
+  function showTip(i){if(off||(i>=0&&!stops[i]))return;var k=i<0?'_intro':stops[i].name;seen[k]=1;save();offer(i);
     if(i<0){tK.textContent='How this page works';tP.style.width='0%';tH.textContent='Your guide to this event';tT.textContent=innerWidth>860?'Each dot is a part of this page. Click Go for the next part, or any dot to jump straight there. We\u2019ll share a tip as you reach each one.':'The line shows how far you are through this page. Tap Go to jump to the next part. We\u2019ll share a tip as you reach each one.'}
     else{tK.textContent='Tip '+(i+1)+' of '+stops.length;tP.style.width=((i+1)/stops.length*100)+'%';tH.textContent=stops[i].name;tT.textContent=stops[i].tip}
     tipFor=i;shownAt=Date.now();placeTip(i);tip.classList.add('is-on');ev('event_rail_tip',{tip:i<0?'intro':stops[i].name});
-    clearTimeout(tipTimer);(function wait(){tipTimer=setTimeout(function(){if(hoverTip)return wait();hideTip()},i<0?9000:7000)})()}
+    clearTimeout(tipTimer);q.setAttribute('aria-expanded','true')}
   tip.addEventListener('mouseenter',function(){hoverTip=true});tip.addEventListener('mouseleave',function(){hoverTip=false});
   tip.querySelector('.rhj__ok').addEventListener('click',function(){hideTip()});
   tip.querySelector('.rhj__off').addEventListener('click',function(){off=true;save();hideTip();ev('event_rail_tips_off')});
@@ -9615,7 +9635,7 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
     var ct=(h+1)+' of '+stops.length;if(ct!==lastC){lastC=ct;cEl.textContent=ct}
     /* offer a section's tip once you have settled in it (not while racing past) */
     if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
-    if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
+    if(h!==pend){pend=h;clearTimeout(pendT);offer(h)}
     if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
     var on=y>pos.start&&(y+vh)<pos.foot+120;
     if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?72:58))+'px':''}
@@ -9913,7 +9933,7 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
   planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});
   if(stops.length<3)return;
   var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this page');
-  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><button class="rhj__q" type="button" hidden aria-expanded="false" aria-label="Tip for this part of the guide">?</button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
     +'<div class="rhj__tip" role="status" aria-live="polite"><p class="rhj__tk"><span></span><i><b></b></i></p><p class="rhj__th"></p><p class="rhj__tt"></p><div class="rhj__ta"><button class="rhj__ok" type="button">Got it</button><button class="rhj__off" type="button">Hide tips</button></div></div>';
   /* owner request (Nov 30 2026): the filters are always one tap away from the bar */
   var fx=document.getElementById('find');
@@ -9934,17 +9954,27 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
   if(window.innerWidth<=860)off=true;   /* phones (Nov 30 2026): the tips covered half the screen while reading; the rail itself stays */
   function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
+  /* Dec 18 2026 (Matt: "remove the tool tip from auto opening. put something like a question mark when a new one would
+     appear and they can open it if they want"): tips no longer open by themselves. A ? button on the bar opens the tip for
+     the part you are in, with a dot on it when that tip is new to you. A tip stays open until Got it, ? again, or you move
+     on to another part. "Hide tips" takes the ? away. Phones still get no tips. GA4: rail_tip_open. */
+  var q=rail.querySelector('.rhj__q'),qFor=-2;
+  function qPos(){if(q.hidden)return;var R=rail.getBoundingClientRect(),F=rail.querySelector('.rhj__f'),r=F&&F.offsetWidth?Math.round(R.right-F.getBoundingClientRect().left+8):18;q.style.right=r+'px';btn.style.paddingRight=(r+q.offsetWidth+12)+'px'}
+  function offer(h){qFor=h;var k=h<0?'_intro':(stops[h]&&stops[h].name);if(off||!k){q.hidden=true;btn.style.paddingRight='';return}q.hidden=false;q.classList.toggle('is-new',!seen[k]);qPos()}
+  q.addEventListener('click',function(){if(tip.classList.contains('is-on'))hideTip();else{showTip(qFor);ev('rail_tip_open',{tip:qFor<0?'intro':stops[qFor].name})}});
+  window.addEventListener('resize',function(){qPos()});
+  if(!document.getElementById('rhj-q-css')){var qs=document.createElement('style');qs.id='rhj-q-css';qs.textContent='.rhj__q{position:absolute;top:9px;z-index:1;display:grid;place-items:center;width:30px;height:30px;padding:0;border:2px solid #2b2622;border-radius:50%;background:#fffdf8;color:#2b2622;font:800 15px/1 "Nunito",sans-serif;cursor:pointer}.rhj__q[hidden]{display:none}.rhj__q:hover,.rhj__q[aria-expanded="true"]{background:#2b2622;color:#fffdf8}.rhj__q:focus-visible{outline:3px solid #b8443a;outline-offset:2px}.rhj__q.is-new::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#ee7b6c;box-shadow:0 0 0 2px #fffdf8}@keyframes rhjQ{0%{box-shadow:0 0 0 0 rgba(238,123,108,.55)}100%{box-shadow:0 0 0 10px rgba(238,123,108,0)}}.rhj__q.is-new{animation:rhjQ 1.6s ease-out 2}@media (prefers-reduced-motion:reduce){.rhj__q.is-new{animation:none}}';document.head.appendChild(qs)}
   function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
   /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
-  function hideTip(){clearTimeout(tipTimer);if(tipFor>-2&&Date.now()-shownAt<1500){delete seen[tipFor<0?'_intro':stops[tipFor].name];save()}tip.classList.remove('is-on');tipFor=-2}
+  function hideTip(){clearTimeout(tipTimer);tip.classList.remove('is-on');tipFor=-2;q.setAttribute('aria-expanded','false');if(off){q.hidden=true;btn.style.paddingRight=''}}
   function placeTip(i){if(innerWidth<=860){var r=rail.getBoundingClientRect(),dx=i<0?24:dots[i].getBoundingClientRect().left+5-r.left-12;tip.style.setProperty('--tip-a',Math.max(18,Math.min(r.width-42,dx))+'px');return}
     var rr=rail.getBoundingClientRect(),x=i<0?rr.width/2:dots[i].getBoundingClientRect().left+5.5-rr.left,cx=Math.max(170,Math.min(rr.width-170,x));
     tip.style.setProperty('--tip-x',cx+'px');tip.style.setProperty('--tip-a',(170+x-cx)+'px')}
-  function showTip(i){if(off)return;var k=i<0?'_intro':stops[i].name;if(seen[k])return;seen[k]=1;save();
+  function showTip(i){if(off||(i>=0&&!stops[i]))return;var k=i<0?'_intro':stops[i].name;seen[k]=1;save();offer(i);
     if(i<0){tK.textContent='How this page works';tP.style.width='0%';tH.textContent='Your guide to Christmas events';tT.textContent=innerWidth>860?'Each dot is a part of this page. Click Go for the next part, or any dot to jump straight there. We\u2019ll share a tip as you reach each one.':'The line shows how far you are through this page. Tap Go to jump to the next part. We\u2019ll share a tip as you reach each one.'}
     else{tK.textContent='Tip '+(i+1)+' of '+stops.length;tP.style.width=((i+1)/stops.length*100)+'%';tH.textContent=stops[i].name;tT.textContent=stops[i].tip}
     tipFor=i;shownAt=Date.now();placeTip(i);tip.classList.add('is-on');ev('hub_rail_tip',{tip:i<0?'intro':stops[i].name});
-    clearTimeout(tipTimer);(function wait(){tipTimer=setTimeout(function(){if(hoverTip)return wait();hideTip()},i<0?9000:7000)})()}
+    clearTimeout(tipTimer);q.setAttribute('aria-expanded','true')}
   tip.addEventListener('mouseenter',function(){hoverTip=true});tip.addEventListener('mouseleave',function(){hoverTip=false});
   tip.querySelector('.rhj__ok').addEventListener('click',function(){hideTip()});
   tip.querySelector('.rhj__off').addEventListener('click',function(){off=true;save();hideTip();ev('hub_rail_tips_off')});
@@ -9974,7 +10004,7 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
     var ct=(h+1)+' of '+stops.length;if(ct!==lastC){lastC=ct;cEl.textContent=ct}
     /* offer a section's tip once you have settled in it (not while racing past) */
     if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
-    if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
+    if(h!==pend){pend=h;clearTimeout(pendT);offer(h)}
     if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
     var on=y>pos.start&&(y+vh)<pos.foot+120;
     if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?72:58))+'px':''}
