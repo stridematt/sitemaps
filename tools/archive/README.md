@@ -145,6 +145,7 @@ the edit with `--only`).
 | Syracuse (`/new-york-events/syracuse/best-christmas-activities`) | 2026 | 31 cards, 47 dates: 8 live, 23 past | `out/syracuse-ny-2026.sql` |
 | Des Moines (`/iowa-events/des-moines/best-christmas-activities`) | 2026 | 31 cards, 51 dates: 5 live, 26 past | `out/des-moines-ia-2026.sql` |
 | Scottsdale (`/arizona-events/scottsdale/best-christmas-activities`) | 2026 | 30 cards, 39 dates: 6 live, 24 past | `out/scottsdale-az-2026.sql` |
+| Gainesville (`/florida-events/gainesville/best-christmas-activities`) | 2026 | 29 cards, 55 dates: 2 live, 27 past | `out/gainesville-fl-2026.sql` |
 
 ## Read it back
 
