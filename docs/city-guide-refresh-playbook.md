@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -586,6 +586,14 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Fort Worth** (Dec 20): 24 of 32 cards ended (8 left, none free). Lessons:
   - **Recheck evergreen claims while writing new copy.** The lede and history said Santa's North Pole Express runs "behind a steam engine the locals call Puffy". The railroad's own page lists Puffy (1896 Cooke 4-6-0) as out of service for restoration, with the 1953 diesel Vinny pulling the coaches. Both places were rewritten and a sourced FAQ added; it also lifted the page from 84.4% to over 85% unique.
   - When nothing free is left, point readers to what costs nothing that the page already documents (the Fort Worth Herd cattle drive at 11:30 am and 4 pm daily).
+
+- **Lansing** (Dec 20): 32 of 33 cards ended (1 left, none free). Lessons:
+  - **The filter bar stores its own counts.** "What are you looking for?" kept All 29, Santa 2 and every old town in the page HTML. The Worker trims towns at runtime, but crawlers read the stored numbers. New helper `__fixXF(path)` recounts the chips from `data-xf-ty`, drops empty chips and towns, and resets the count line ("1 event" when one is left). Run it after `__fixJump` on every guide from now on, and sweep the guides already refreshed.
+  - **A card's own day names can be last year's.** The Wonderland of Lights card said "extra nights on Monday, Dec 22 and Tuesday, Dec 23", copied from 2025; in 2026 those dates are a Tuesday and Wednesday. Check weekday names against the calendar year in every card that survives.
+  - **Santa schedules end before the event does.** Santa came to the zoo on Fridays and Saturdays only, so after Dec 19 the card, the Santa FAQ, the top picks Santa row and the `santa` filter type all had to go, even though the lights run to Dec 23.
+  - `__seo` wrote "1 Events Still Ahead"; it is patched to say "1 Event Still Ahead" for a single card.
+  - `__fixJump` takes the page path as its argument.
+  - A one-card page reached 85.0% only with three checked local FAQs (Durand's peak traffic, Amtrak's Blue Water stops in East Lansing and Durand, Pere Marquette 1225 parked near Spartan Stadium from 1957 to 1985). Reported to Matt with Stockton as a thin page.
 
 ## Browser helpers (admin tab)
 

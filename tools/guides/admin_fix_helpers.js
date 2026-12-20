@@ -115,3 +115,12 @@ window.__fixJump = async (p) => {
   if (j.textContent === before && f > 0) return p + ' same';
   RTT.S.H = d.innerHTML; const r = await RTT.save(n); return p + ' ' + before.replace(/\s+/g, ' ').trim() + ' -> f' + f + '/p' + (n - f) + ' ' + JSON.stringify(r).slice(0, 40);
 };
+
+// __fixXF(path): the filter bar ("What are you looking for?") stores chip counts, town options and "All N events"
+// in the page. After removing ended cards they are stale (Lansing showed All 29 with 1 card left). Recount the
+// chips from the cards' data-xf-ty, drop chips with 0 and towns with no card, and reset the count line.
+window.__fixXF=async(p)=>{await RTT.load(p);const d=document.createElement('div');d.innerHTML=RTT.S.H;const f=d.querySelector('.rtt-xf');if(!f)return p+' noxf';const cards=[...d.querySelectorAll('[id^="ev-"][data-cal]')];const before=f.textContent.replace(/\s+/g,' ');
+f.querySelectorAll('[data-xf-type]').forEach(c=>{const t=c.getAttribute('data-xf-type');const b=c.querySelector('b');const n=t?cards.filter(x=>(' '+(x.getAttribute('data-xf-ty')||'')+' ').includes(' '+t+' ')).length:cards.length;if(b)b.textContent=String(n);if(t&&n===0)c.remove()});
+f.querySelectorAll('select[data-xf-town] option').forEach(o=>{if(o.value&&!cards.some(x=>x.getAttribute('data-xf-town')===o.value))o.remove()});
+const cnt=f.querySelector('[data-xf-count]');try{const I=JSON.parse(f.getAttribute('data-xf-i18n'));if(cnt&&I.all)cnt.textContent=cards.length===1?'1 event':I.all.replace('{t}',cards.length)}catch(e){}
+const after=f.textContent.replace(/\s+/g,' ');if(after===before)return p+' same';RTT.S.H=d.innerHTML;const r=await RTT.save(cards.length);return p.split('/')[2]+' '+JSON.stringify(r).slice(0,25)};
