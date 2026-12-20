@@ -135,6 +135,7 @@ the edit with `--only`).
 | Chula Vista (`/california-events/chula-vista/best-christmas-activities`) | 2026 | 33 cards, 98 dates: 10 live, 23 past | `out/chula-vista-ca-2026.sql` |
 | Fort Worth (`/texas-events/fort-worth/best-christmas-activities`) | 2026 | 32 cards, 49 dates: 8 live, 24 past | `out/fort-worth-tx-2026.sql` |
 | Lansing (`/michigan-events/lansing/best-christmas-activities`) | 2026 | 33 cards, 45 dates: 1 live, 32 past | `out/lansing-mi-2026.sql` |
+| Port Saint Lucie (`/florida-events/port-saint-lucie/best-christmas-activities`) | 2026 | 32 cards, 140 dates: 9 live, 23 past | `out/port-saint-lucie-fl-2026.sql` |
 
 ## Read it back
 
