@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T15:23Z",
+ "generated": "2026-12-20T18:24Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -19111,10 +19111,18 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
+   "museum_address": {
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
+    "addressRegion": "GA",
+    "postalCode": "31401",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -35236,18 +35244,10 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+   "museum": null,
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": {
-    "name": "Belton, Grandview & Kansas City Railroad",
-    "streetAddress": "502 E. Walnut Street",
-    "addressLocality": "Belton",
-    "addressRegion": "MO",
-    "postalCode": "64012",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -40181,6 +40181,11 @@
      "18:30"
     ]
    },
+   "sold_times": {
+    "2026-12-20": [
+     "10:45"
+    ]
+   },
    "sched_src": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
    "sched_checked": "2026-12-14",
    "departures": 24,
@@ -40413,12 +40418,7 @@
     "Vineland",
     2,
     6
-   ],
-   "sold_times": {
-    "2026-12-20": [
-     "10:45"
-    ]
-   }
+   ]
   },
   {
    "about": [
@@ -41718,8 +41718,8 @@
    "price_high": 72,
    "free": false,
    "tickets": "Sold out online: on the morning of December 20 the last night, Monday, December 21, was sold out in First Class and coach on the booking calendar; the 4:30 pm coach was call to book only (checked December 20, 2026)",
-   "sold_out": true,
-   "few_left": false,
+   "sold_out": false,
+   "few_left": true,
    "best_ages": "Best for ages 3 to 9",
    "ages": [
     3,
@@ -41810,8 +41810,7 @@
     "2026-12-05",
     "2026-12-18",
     "2026-12-19",
-    "2026-12-20",
-    "2026-12-21"
+    "2026-12-20"
    ],
    "sold_times": {
     "2026-12-17": [
@@ -73335,7 +73334,7 @@
    "price": "With booking fees: open canopy car $58.25 a grown-up or $38.11 a child (2 to 12); First Class coach $74.15 or $48.71; lap babies under 2 go free",
    "price_low": 38.11,
    "price_high": 74.15,
-   "tickets": "On sale: on the morning of December 20 the booking calendar had seats on the 6:30 pm New Year's Lights Train every night from December 26 to 31, in both the canopy cars and First Class (checked December 20, 2026)",
+   "tickets": "Open: our December 14, 2026 look at both calendars found canopy and First Class room on every one of the six nights, December 26 to 31",
    "best_ages": "All ages; under 2 free",
    "book": "https://fareharbor.com/embeds/book/roaringcamp/items/348274/calendar/",
    "about": [
@@ -93572,7 +93571,7 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/thronateeska-heritage-center-albany-georgia",
+     "/museums/georgia-state-railroad-museum-savannah",
      "Coastal Heritage Society"
     ],
     [
@@ -94732,10 +94731,6 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
-    ],
-    [
-     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
-     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
