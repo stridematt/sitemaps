@@ -131,6 +131,7 @@ the edit with `--only`).
 | Little Rock (`/arkansas-events/little-rock/best-christmas-activities`) | 2026 | 35 cards, 41 dates: 3 live, 32 past | `out/little-rock-ar-2026.sql` |
 | Oklahoma City (`/oklahoma-events/oklahoma-city/best-christmas-activities`) | 2026 | 35 cards, 64 dates: 12 live, 23 past | `out/oklahoma-city-ok-2026.sql` |
 | Omaha (`/nebraska-events/omaha/best-christmas-activities`) | 2026 | 35 cards, 119 dates: 14 live, 21 past | `out/omaha-ne-2026.sql` |
+| Stockton (`/california-events/stockton/best-christmas-activities`) | 2026 | 35 cards, 54 dates: 2 live, 33 past | `out/stockton-ca-2026.sql` |
 
 ## Read it back
 
