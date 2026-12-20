@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -212,6 +212,16 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   Palm Beach's history. Write the full text, or pass a function. After any `rx` with groups, grep the stored page for
   `\$[0-9]`. When building ids from a page with a regex, anchor the id's closing quote: one lookup returned
   `holiday-in-paradise" aria-labelledby=` and it went into three TouristTrip stops until fixed.
+
+- **Atlanta** (Dec 19): 32 of 65 cards had ended (33 left); archive PR #1500. **Load the post again after the removal
+  script saves**: `__rttRemove` saves on its own, and edits made on the copy loaded before it would put the removed
+  cards back. `RTT.save` refused (65 cards found, 33 expected), which is what the card count check is for; the edits
+  were redone on a fresh load, keeping the geocoding results (`S.geo`) across the reload. The "Christmas events in
+  towns near Atlanta" section named two dated events per town, all of them past: keep the town links and drop the
+  event names. Geocoding a bare place name can land in the wrong state or county ("Decatur, Georgia" returned
+  Decatur County, 300 km away); `geoSet` skips the distance check, so give the county or a street, and look at the
+  result. The Holiday Ride-on Train card had no Event node at all; one was written from the card's own data.
+  Uniqueness 94.3%.
 
 ## Browser helpers (admin tab)
 
