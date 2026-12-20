@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -265,6 +265,20 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
     README table never conflicts after a merge. Give Matt the SQL command with `git pull` first.
   - Live QA: card FAQs in a card's `<dl>` count as visible. A card FAQ that exists only in the FAQPage data (San Jose,
     San Francisco, Baltimore had them) is hidden markup: drop it from the schema.
+
+- **Nashville** (Dec 19): 35 of 59 cards ended (24 left). Lessons:
+  - Multi-date cards carry one Event node per performance, so `event_nodes` (49) runs far above the card count (24).
+    That is normal; trust `cards_without_event` and `events_without_card`.
+  - The train section (`#rtt-trains`) lists rides and shows that are not cards and not in any ItemList. Read it for ended
+    rides by hand: drop each ended `<li>`, drop a whole `data-tr` group that empties, and rewrite the section lede.
+  - The "Reserve early for the big ones" step in How we'd plan and the history block's "New lights" and "Traditions
+    today" lines name events too. The audit's past_dates catches them; rewrite or put them in the past tense.
+  - Fact check the plan text against its card: the old plan said Glow Wild charges kids under 2, and the card says they
+    are free. The card wins.
+  - A venue on a private road (199 Terrapin Pvt Run, Gallatin) has no OpenStreetMap match by name or address. With no
+    landmark to fall back on, use the town's own coordinates and say so here; never a street-only hit.
+  - `RTT.geoRun` on 20 or more events runs past Chrome's 45 second limit. Start it without `await`
+    (`window.__gp=RTT.geoRun(...)`), then poll `RTT.S.geoDone` in later calls.
 
 ## Browser helpers (admin tab)
 
