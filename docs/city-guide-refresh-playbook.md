@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka, Madison. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka, Madison, Green Bay. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -692,6 +692,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - `__geo` only matches slug fragments against `RTT.S.need`, so call `RTT.geoNeed()` after any `RTT.load`. Slugs are cut at about 50 characters ("...memories-at-enchante"), so use a fragment from the middle of the slug.
 - Geocoding twelve venues in one JS call times out the tab (45 s). Split into batches of about five, or read `window.__C` after a short wait.
 - A bad address ("Cabela's Sun Prairie, Sun Prairie, Sun Prairie, WI") left 12 events with no geo. Fix it in the card text, data-cal and the Event location before geocoding.
+
+### Green Bay, WI (Dec 20): 6 of 23 left, 1 free
+- The Garden of Lights card was marked ended because its data-cal stopped at Dec 19, while its own When line listed nights to Dec 30 and the garden's page has a Dec 27 party. Same lesson as Madison: compare data-cal's last date with the When line on every ended card.
+- New helper `__fixChips(path, today)` in admin_fix_helpers.js resets the date chips in each card and in the top picks list from data-cal, counting only dates from today. Run it after any data-cal edit. It also showed stale chips on pages done earlier today ("Dec 10" starts), so run it on every refreshed guide.
+- Check that data-cal still parses after an edit. A regex edit on Topeka left `"d":[[[...]]}`, which is invalid JSON, so the calendar button and the chip helper skipped that card. Build data-cal with JSON.parse and JSON.stringify, not string replace.
+- If the only free event left is a drive-thru, replace the free-row link text ("Lights walk with Santa, then drive-thru") and the "See all 1 free events" link by hand.
+- Nominatim refused requests after about 10 in a row from the admin tab ("Failed to fetch"). Wait 20 seconds and retry with a single query.
 
 ## Browser helpers (admin tab)
 

@@ -124,3 +124,11 @@ f.querySelectorAll('[data-xf-type]').forEach(c=>{const t=c.getAttribute('data-xf
 f.querySelectorAll('select[data-xf-town] option').forEach(o=>{if(o.value&&!cards.some(x=>x.getAttribute('data-xf-town')===o.value))o.remove()});
 const cnt=f.querySelector('[data-xf-count]');try{const I=JSON.parse(f.getAttribute('data-xf-i18n'));if(cnt&&I.all)cnt.textContent=cards.length===1?'1 event':I.all.replace('{t}',cards.length)}catch(e){}
 const after=f.textContent.replace(/\s+/g,' ');if(after===before)return p+' same';RTT.S.H=d.innerHTML;const r=await RTT.save(cards.length);return p.split('/')[2]+' '+JSON.stringify(r).slice(0,25)};
+
+// __fixChips(path, today): reset the date chips in each card (.rtt-xt) and in the top picks list (#rtt-big .rb-d)
+// from the card's data-cal, counting only dates on or after today. Added Dec 20, 2026 (Green Bay).
+window.__fixChips=async(path,today)=>{await RTT.load(path);const d=document.createElement('div');d.innerHTML=RTT.S.H;const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const out=[];
+d.querySelectorAll('section[id^="ev-"][data-cal]').forEach(c=>{let o;try{o=JSON.parse(c.getAttribute('data-cal'))}catch(e){return}const L=(o.d||[]).filter(x=>(x[3]||x[0])>=today);if(!L.length)return;let s=L[0][0];if(s<today)s=today;const dt=new Date(s+'T12:00:00');let a=M[dt.getMonth()],b=String(dt.getDate()),e;if(L.length===1&&L[0][3]&&L[0][3]>s){const z=new Date(L[0][3]+'T12:00:00');e='to '+M[z.getMonth()]+' '+z.getDate()}else if(L.length>1){const z=L[L.length-1];const zz=new Date((z[3]||z[0])+'T12:00:00');e=L.every(x=>!x[3])?L.length+' dates':'to '+M[zz.getMonth()]+' '+zz.getDate()}else e=W[dt.getDay()];
+c.querySelectorAll('.rtt-xt').forEach(x=>{const p=x.querySelector('[class$="__m"]'),q=x.querySelector('[class$="__d"]'),r=x.querySelector('[class$="__s"]');if(p)p.textContent=a;if(q)q.textContent=b;if(r)r.textContent=e});
+d.querySelectorAll('#rtt-big a[href="#'+c.id+'"] .rb-d').forEach(x=>{const p=x.querySelector('i'),q=x.querySelector('b'),r=x.querySelector('em');if(p)p.textContent=a;if(q)q.textContent=b;if(r)r.textContent=e});out.push(c.id.slice(3,20)+':'+a+b+' '+e)});
+RTT.S.H=d.innerHTML;const n=d.querySelectorAll('section[id^="ev-"]').length;await RTT.save(n);return out.join(' | ')};
