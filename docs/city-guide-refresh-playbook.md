@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -559,6 +559,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Savannah** (Dec 20): 26 of 36 cards ended (10 left, 6 free). Lessons:
   - Weekend-only light trails (Wild Lights at Oatland Island, Saturdays and Sundays to Dec 20) end on the refresh weekend; check the When line, not just `data-cal`, before deciding a lights card is wrongly ended. This one was right.
   - Plan-group items that list two dates where one has passed ("Wednesdays, December 16 and 30") are rewritten to the date left, and a card with several programs (Ships of the Sea) gets its list item pointed at the one that is still ahead.
+
+- **Little Rock** (Dec 20): 32 of 35 cards ended (3 left, 1 free). Lessons:
+  - With 3 cards the page started at 80.1% unique. Rewriting the template FAQs, summary and lede from the cards that are left brought it to 85.6%, because the generated answers ("Rally Takes the Train has confirmed 30 events ...") were the most shared text. Measure uniqueness again after the text pass before adding anything new.
+  - The top picks glance list can hold a per-event question ("When is the Little Rock Holiday Parade in 2026?") for an ended event. Remove that `dt`/`dd` pair with its wrapper.
+  - The long history FAQs (the 1938 Capitol lights, the disco dome, The Jackson 5 as grand marshals) are what keep a thin page worth reading; keep them all.
 
 ## Browser helpers (admin tab)
 
