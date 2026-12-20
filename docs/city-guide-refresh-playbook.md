@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -306,6 +306,14 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Update the post's "Updated" date in `rtt-post__meta` to the refresh day.
   - Venues OpenStreetMap only knows by street (Baker Theater, 5938 Skillman St): a postal-code lookup
     (`postalcode=75231`) is a ZIP match and is acceptable when nothing better exists.
+
+- **Fort Myers** (Dec 19): 47 of 57 cards ended (10 left). Lessons:
+  - With one free card left, rewrite the "N free events" link and FAQ in the singular ("1 free event", "See the free
+    event") instead of a count that reads oddly.
+  - The How we'd plan step ("Watch the bridges and the weekends") and a plan-section footnote ("A warning about
+    Saturday, December 5") both named a date that has passed. Grep for the weekday-plus-date pattern after the plans.
+  - A marina known only by its dead-end road (Port Sanibel Marina, Port Comfort Rd, 33908) can take the road's point
+    when the ZIP and the area (Punta Rassa) match; note it here.
 
 ## Browser helpers (admin tab)
 
