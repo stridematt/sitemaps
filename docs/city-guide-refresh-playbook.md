@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -478,6 +478,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **St. Louis** (Dec 20): 32 of 45 cards ended. White Christmas was kept and a duplicate was dropped, leaving 13. Lessons:
   - **`data-cal` can be truncated.** White Christmas at the Rep listed 17 dates in its When line, but `data-cal` stopped at Dec 19, leaving out Dec 20, 22 and 23. `encore.py` flagged it. Add the missing dates to `data-cal` and the node endDate, then keep the card. A D1 search of all earlier archives found one more real case: Holiday Magic at Brookfield Zoo on the Chicago page, whose When line runs to Jan 3. It is on the restore list.
   - Two cards for one festival (St. Charles Christmas Traditions, under two slugs) can pass the duplicate check. Keep the one with the free flag and remove the other through the remover by adding it to `__IDS`.
+
+- **Lancaster** (Dec 20): 30 of 44 cards ended (14 left). Lessons:
+  - **Zero free events left.** Do not write "0 free events" anywhere. Drop the "Free Christmas events" quick row and the free count from the summary. Have the free FAQs name what is still free inside paid events (free Santa photos at the ballpark, kids free at Wheatland). For the SEO title, use `<n> Events Still Ahead` instead of `0 Free`.
+  - FAQ questions with straight apostrophes (`Santa's`) need the regex to accept `'`, `’` and `&#x27;`, or the visible answer stays stale while the schema copy updates. `answers_differ` in the audit catches this.
 
 ## Browser helpers (admin tab)
 
