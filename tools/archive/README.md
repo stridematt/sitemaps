@@ -105,6 +105,7 @@ the edit with `--only`).
 | Detroit (`/michigan-events/detroit/best-christmas-activities`) | 2026 | 47 cards, 160 dates: 20 live, 27 past | `out/detroit-mi-2026.sql` |
 | Grand Rapids (`/michigan-events/grand-rapids/best-christmas-activities`) | 2026 | 47 cards, 147 dates: 14 live, 33 past | `out/grand-rapids-mi-2026.sql` |
 | Naperville (`/illinois-events/naperville/best-christmas-activities`) | 2026 | 47 cards, 86 dates: 18 live, 29 past | `out/naperville-il-2026.sql` |
+| Raleigh (`/north-carolina-events/raleigh/best-christmas-activities`) | 2026 | 47 cards, 104 dates: 8 live, 39 past | `out/raleigh-nc-2026.sql` |
 
 ## Read it back
 
