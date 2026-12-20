@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -229,6 +229,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   `-YYYYMMDD` suffix, so match the start of the id). The kids plan's evening stop (a free Polar Express movie on
   Dec 12) had ended; the plan moved to Tuesday Dec 22 with a weekday Grinch show and the Ballantyne lights, whose
   closed nights the card lists. Uniqueness 92.6%.
+
+- **Fresno** (Dec 19): 38 of 61 cards had ended (23 left); archive PR #1502. Every plan was built on Dec 11 to 13
+  (parade, fairgrounds, LAF Nutcracker, art museum day, all ended); rebuilt for Dec 20, 21 and 26 from the cards'
+  own schedules (ZooLights lists Dec 26 as an open night). Four more Event nodes ended on their first date while
+  their cards ran on; the same `endDate` fix as Charlotte. Five schema FAQs for a Kingsburg library craft that had
+  come off were still in the FAQPage: after the removal script, filter the schema FAQ by the removed names too.
+  Replaced the California city list again. Uniqueness 88.9% before that swap.
 
 ## Browser helpers (admin tab)
 
