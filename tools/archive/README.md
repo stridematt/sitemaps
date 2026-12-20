@@ -68,6 +68,7 @@ the edit with `--only`).
 | San Diego (`/california-events/san-diego/best-christmas-activities`) | 2026 | 83 cards, 185 dates: 34 live, 49 past (captured Dec 19 before the 49 ended cards came off) | `out/san-diego-ca-2026.sql` |
 | New York City (`/new-york-events/new-york-city/best-christmas-activities`) | 2026 | 60 cards, 205 dates: 36 live, 24 past (captured Dec 19 before the 24 ended cards came off) | `out/new-york-city-ny-2026.sql` |
 | San Jose (`/california-events/san-jose/best-christmas-activities`) | 2026 | 73 cards, 153 dates: 21 live, 52 past (captured Dec 19 before the 52 ended cards came off) | `out/san-jose-ca-2026.sql` |
+| Fresno (`/california-events/fresno/best-christmas-activities`) | 2026 | 61 cards, 91 dates: 23 live, 38 past (captured Dec 19 before the 38 ended cards came off) | `out/fresno-ca-2026.sql` |
 
 ## Read it back
 
