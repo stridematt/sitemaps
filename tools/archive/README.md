@@ -88,6 +88,7 @@ the edit with `--only`).
 | Fort Myers (`/florida-events/fort-myers/best-christmas-activities`) | 2026 | 57 cards, 128 dates: 10 live, 47 past | `out/fort-myers-fl-2026.sql` |
 | Boston (`/massachusetts-events/boston/best-christmas-activities`) | 2026 | 56 cards, 149 dates: 18 live, 38 past | `out/boston-ma-2026.sql` |
 | Louisville (`/kentucky-events/louisville/best-christmas-activities`) | 2026 | 56 cards, 124 dates: 19 live, 37 past | `out/louisville-ky-2026.sql` |
+| New Orleans (`/louisiana-events/new-orleans/best-christmas-activities`) | 2026 | 55 cards, 100 dates: 20 live, 35 past | `out/new-orleans-la-2026.sql` |
 
 ## Read it back
 
