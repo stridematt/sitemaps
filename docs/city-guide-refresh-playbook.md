@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -486,6 +486,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Memphis** (Dec 20): 31 of 44 cards ended. A Christmas Carol at Theatre Memphis was kept with its run extended to Dec 23, leaving 13. Lessons:
   - A card whose `data-cal` is one range across select nights (Holiday Wonders: "Nov 27 to Dec 30") lets `__fixPastNodes` retarget the node to tomorrow, which is a night the garden is closed. When the When line lists the real nights, set `data-cal` and the node to the actual remaining night (Dec 26). Never trust a range for a select-nights event.
   - "Later dates through December 23 are listed generally" style notes are what `encore.py` catches. Add a range entry `["2026-12-13","","","2026-12-23"]` to `data-cal` rather than inventing showtimes.
+
+- **Winston-Salem** (Dec 20): 35 of 44 cards ended (9 left, 5 free). Lessons:
+  - **The "Top picks" box (`#rtt-big`) has its own counts that the usual stale-text pass missed.** Its intro says "The 8 events <City> families look for first" and its glance list repeats the season-wide free count ("Yes. 12 of the 34 events on this page are free") and "The first event on this page is ... on November 12". After the remover these no longer match the cards. Drop the number from the intro, set the free line from the cards' `data-xf-fl`, and make the season line "The events still on this page run through <last data-cal date>". A sweep on Dec 20 found 46 guides where that free line disagreed with the card count and fixed the stored copy with `__fixBig2(path)`. The free sentence sometimes continues (", and the ..."), so match it without the final period.
+  - Moravian background sections (lovefeasts, Candle Tea, the Moravian star) sit outside the cards and keep dated sentences ("The 2026 Lovefeast is Sunday, December 6"). They do not link a removed id, so the purge leaves them; the audit's `past_dates` list is what catches them. Rewrite them in the past tense and keep the history.
+  - A schema-only FAQ for an event that is still running (Tanglewood dates) should be dropped from the FAQPage when the visible copy is gone; the card already carries the dates.
+  - Nominatim had no house number for a rural road address (3420 Shiloh Church Rd). Use the road's own point from a street search in the right county and note that it is the road, not the house.
 
 ## Browser helpers (admin tab)
 
