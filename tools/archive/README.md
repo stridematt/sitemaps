@@ -121,6 +121,7 @@ the edit with `--only`).
 | Baton Rouge (`/louisiana-events/baton-rouge/best-christmas-activities`) | 2026 | 40 cards, 52 dates: 9 live, 31 past | `out/baton-rouge-la-2026.sql` |
 | Corpus Christi (`/texas-events/corpus-christi/best-christmas-activities`) | 2026 | 39 cards, 61 dates: 11 live, 28 past | `out/corpus-christi-tx-2026.sql` |
 | Durham (`/north-carolina-events/durham/best-christmas-activities`) | 2026 | 39 cards, 76 dates: 8 live, 31 past | `out/durham-nc-2026.sql` |
+| Phoenix (`/arizona-events/phoenix/best-christmas-activities`) | 2026 | 39 cards, 90 dates: 12 live, 27 past | `out/phoenix-az-2026.sql` |
 
 ## Read it back
 
