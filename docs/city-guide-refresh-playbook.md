@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -572,6 +572,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Omaha** (Dec 20): 21 of 35 cards ended (14 left, 4 free). Lessons:
   - Another orphan Event node and ItemList stop for an event that never had a card on this page (`council-bluffs-holiday-greenscreen-photos`); remove by slug fragment as with Baton Rouge and Aurora.
   - Cards that list several special dates inside one sentence ("Monday and Tuesday nights on December 14, 15, 21, 22, 28 and 29", "live reindeer from December 16 to 20") need the past dates cut from the sentence, not the whole sentence.
+
+- **Stockton** (Dec 20): 33 of 35 cards ended (2 left, none free). Lessons:
+  - **Two cards cannot reach 85% unique honestly.** After the text pass the page was 78.7%; four checked evergreen FAQs (the Bob Hope Theatre's history, the Haggin Museum, why the parade is on the water, rail stops within an hour) brought it to 81.5%. The largest shared block is the statewide California paragraph that links every California city guide (67 shared phrases), which is template the guide should keep. Reported to Matt with options (noindex or fold into a regional page until next season, or accept the lower score) instead of padding further.
+  - An orphan node and its five schema FAQs survived for a film screening (`white-christmas-classic-film`); drop them by slug fragment and name pattern.
+  - "Show all N picks" in the top picks box is another stored count (Stockton said 12); it now reads "Show all picks".
 
 ## Browser helpers (admin tab)
 
