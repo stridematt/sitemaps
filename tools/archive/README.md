@@ -146,6 +146,7 @@ the edit with `--only`).
 | Des Moines (`/iowa-events/des-moines/best-christmas-activities`) | 2026 | 31 cards, 51 dates: 5 live, 26 past | `out/des-moines-ia-2026.sql` |
 | Scottsdale (`/arizona-events/scottsdale/best-christmas-activities`) | 2026 | 30 cards, 39 dates: 6 live, 24 past | `out/scottsdale-az-2026.sql` |
 | Gainesville (`/florida-events/gainesville/best-christmas-activities`) | 2026 | 29 cards, 55 dates: 2 live, 27 past | `out/gainesville-fl-2026.sql` |
+| Virginia Beach (`/virginia-events/virginia-beach/best-christmas-activities`) | 2026 | 29 cards, 50 dates: 9 live, 20 past | `out/virginia-beach-va-2026.sql` |
 
 ## Read it back
 
