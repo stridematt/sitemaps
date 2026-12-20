@@ -4,7 +4,7 @@
  "city_pages": 4737,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 24680,
+ "event_pages_listed": 24645,
  "count_mismatch": [
   [
    "/christmas-events/aalborg-dk",
@@ -149,7 +149,7 @@
   [
    "/christmas-events/allendale-mi",
    2,
-   14
+   12
   ],
   [
    "/christmas-events/allentown-pa",
@@ -3874,7 +3874,7 @@
   [
    "/christmas-events/grand-rapids-mi",
    27,
-   14
+   12
   ],
   [
    "/christmas-events/granite-falls-nc",
@@ -4394,7 +4394,7 @@
   [
    "/christmas-events/holland-mi",
    2,
-   14
+   12
   ],
   [
    "/christmas-events/hollister-ca",
@@ -7554,7 +7554,7 @@
   [
    "/christmas-events/muskegon-mi",
    3,
-   14
+   12
   ],
   [
    "/christmas-events/muskogee-ok",
@@ -7594,7 +7594,7 @@
   [
    "/christmas-events/naperville-il",
    16,
-   22
+   18
   ],
   [
    "/christmas-events/nashua-nh",
@@ -10194,7 +10194,7 @@
   [
    "/christmas-events/oswego-il",
    2,
-   22
+   18
   ],
   [
    "/christmas-events/oswego-ny",
@@ -14199,7 +14199,7 @@
   [
    "/christmas-events/wyoming-mi",
    1,
-   14
+   12
   ],
   [
    "/christmas-events/yacolt-wa",
@@ -14264,7 +14264,7 @@
   [
    "/christmas-events/yorkville-il",
    4,
-   22
+   18
   ],
   [
    "/christmas-events/yoshkar-ola-ru",
