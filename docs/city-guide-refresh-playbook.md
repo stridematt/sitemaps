@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -325,6 +325,16 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - `/tmp/corpus` already holds an older copy of some guides (massachusetts-events_boston.html), which drags the
     uniqueness score to 15%. Leave the guide's own older copies out of the comparison set.
   - Apostrophes in stored HTML can be `&#x27;` in one place and `'` in another; match both in regex.
+
+- **Louisville** (Dec 19): 37 of 56 cards ended (19 left). Lessons:
+  - The remover dropped three evergreen Light Up Louisville history FAQs (how long it has run, why it moved off the
+    Friday after Thanksgiving, how to explain the tree to kids) along with the dated one. Restore history questions
+    from p0.html with `restoreq.py`; leave out only the ones about this year's date.
+  - Multi-date cards often end today or tomorrow while their per-date Event nodes are already past. The page helper
+    `__fixNodes(today)` groups nodes by card, drops past per-date nodes when a later one stays, and otherwise
+    stretches `endDate` to the card's last data-cal date. Run it on every guide before saving.
+  - Train-section items can link to a removed card's page by URL (Gingerbread Junction, Jolly Jingle Express): check
+    each `rtt-pl__t` date label in `#rtt-trains`, not only the `#ev-` anchors.
 
 ## Browser helpers (admin tab)
 
