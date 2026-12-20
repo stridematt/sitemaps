@@ -80,7 +80,7 @@ the edit with `--only`).
 | Salt Lake City (`/utah-events/salt-lake-city/best-christmas-activities`) | 2026 | 63 cards, 148 dates: 22 live, 41 past (captured Dec 19 before the 41 ended cards came off) | `out/salt-lake-city-ut-2026.sql` |
 | Baltimore (`/maryland-events/baltimore/best-christmas-activities`) | 2026 | 61 cards, 146 dates: 31 live, 30 past (captured Dec 19 before the 30 ended cards came off) | `out/baltimore-md-2026.sql` |
 | Kansas City (`/missouri-events/kansas-city/best-christmas-activities`) | 2026 | 60 cards, 131 dates: 28 live, 32 past (captured Dec 19 before the 32 ended cards came off) | `out/kansas-city-mo-2026.sql` |
-| Kansas City (`/missouri-events/kansas-city/best-christmas-activities`) | 2026 | 0 cards, 0 dates: 0 live, 0 past | `out/kansas-city-mo-2026-1220.sql` |
+| Kansas City (`/missouri-events/kansas-city/best-christmas-activities`) | 2026 | 2 cards, 2 dates: 0 live, 2 past | `out/kansas-city-mo-2026-1220.sql` |
 
 ## Read it back
 
