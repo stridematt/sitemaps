@@ -118,6 +118,7 @@ the edit with `--only`).
 | Winston-Salem (`/north-carolina-events/winston-salem/best-christmas-activities`) | 2026 | 44 cards, 82 dates: 9 live, 35 past | `out/winston-salem-nc-2026.sql` |
 | Cincinnati (`/ohio-events/cincinnati/best-christmas-activities`) | 2026 | 43 cards, 87 dates: 15 live, 28 past | `out/cincinnati-oh-2026.sql` |
 | Riverside (`/california-events/riverside/best-christmas-activities`) | 2026 | 43 cards, 73 dates: 8 live, 35 past | `out/riverside-ca-2026.sql` |
+| Baton Rouge (`/louisiana-events/baton-rouge/best-christmas-activities`) | 2026 | 40 cards, 52 dates: 9 live, 31 past | `out/baton-rouge-la-2026.sql` |
 
 ## Read it back
 
