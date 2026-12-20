@@ -402,7 +402,7 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 
 - **Tucson** (Dec 19): 38 of 50 cards ended (12 left). Lessons, the second of which went back over the batch:
   - History paragraphs can tell a removed event's 2026 date in the present tense ("The 32nd parade steps off at 6:30 pm on Saturday, December 5"). Cut the sentence; keep the older history around it.
-  - The December calendar inside "See every event on a December calendar" (`li.rtt-plan__row`) keeps rows for events with no card on the page, so the remover leaves them. `window.__fixPlanner()` drops every row whose last date is before the day we refresh and rewrites "The last event runs to ..." from the rows that remain. Houston had 13 such rows and Portland 10; all ten pages from this session were cleaned.
+  - The December calendar inside "See every event on a December calendar" (`li.rtt-plan__row`) keeps rows for events with no card on the page, so the remover leaves them. `window.__fixPlanner()` drops every row whose last date is before the day we refresh and rewrites "The last event runs to ..." from the rows that remain. Houston had 13 such rows and Portland 10; all ten pages from this session were cleaned, and on Dec 19 it also ran on every earlier guide that has the calendar (San Jose through San Diego, plus Kansas City through New Orleans): Denver dropped 17 past rows, San Diego 24, Boston 15. New York City and Los Angeles have no rows to drop.
   - Its intro could also name the wrong end date (Tucson said December 26 while LightsUp runs to January 10). `__fixPlanner` computes it from the rows.
 
 ## Browser helpers (admin tab)
