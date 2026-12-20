@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -431,6 +431,16 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Check the "Lock in the ticketed nights early" step in the how-to list. It names specific ticketed and free events and goes stale like the who list.
   - A host calendar drawn as a colored table (Meijer Gardens ENLIGHTEN) can be read by each cell's computed background color. This gave the exact nights still ahead, including the Value Pricing nights.
   - #1511 was merged, so new learnings go on `docs/guide-playbook-batch4`.
+
+- **Naperville** (Dec 20): 29 of 47 cards ended (18 left). Lessons:
+  - **SEO fields were stale on every refreshed guide.** `RTT.save` only writes the body, so `seoData.seoTitle` and `seoDescription` still showed the original counts ("21 Events, 5 Free", "fact-checked Dec 5", events long gone). The BlogPosting `description` in the stored JSON-LD did too. On Dec 20 all 40 refreshed guides were fixed in one sweep:
+    - Title: `Christmas Events in <City> 2026: <n> Events, <free> Free`.
+    - Description: `<n> Christmas events in <City> still ahead, rechecked <date>: <A>, <B> and <C>. <free> are free.` Names come from the plan cards first. Skip names with dashes, a pipe or "Activity:".
+    - Free count comes from `data-xf-fl` containing `free`. Strip ", KS" style suffixes from the city name.
+    - Write it with GET, then PUT `/api/content/blogs/<collectionId>/text-posts/<id>` (full item, `X-CSRF-Token` set to the crumb cookie). Then set the JSON-LD BlogPosting description to the same text with `RTT.ld` and save. Make this part of step 5 for every city.
+  - A lede can hold inline links (`<a>Santa’s Naperville Workshop</a> takes reservations`), so a plain text replace misses it. Match it with a regex that allows the anchor.
+  - Ticketed host calendars (Morton Arboretum) show the real entry times and prices once a date is clicked. Clicking a date is fine; never add anything to a cart.
+  - `wrangler d1 execute --remote --file` asks to confirm each file, so a loop stalls after the first one. Every SQL command given to Matt now includes `-y`. The archive files use plain INSERT, so never rerun a city that is already loaded.
 
 ## Browser helpers (admin tab)
 
