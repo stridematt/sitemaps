@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -528,6 +528,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - The admin geocoder answered nothing all afternoon, so every node needed Nominatim. Call `RTT.geoNeed()` first; it fills `RTT.S.need`, which `__geo` reads. Check each Nominatim hit: "Mesa City Center" came back in Arkansas, "Camelback Ranch" in Scottsdale and a Surprise street address 5 miles west. Query the street address instead, and for a grid address Nominatim cannot place, estimate from the street grid and note it.
   - Count free cards from `data-xf-fl` before writing the summary and free FAQ. A card that holds two things (a party and a light display) is still one free event.
   - History FAQs that repeat this year's date in the present tense ("The 39th parade starts at 7 pm on Saturday, December 5") need a tense change, not a removal.
+
+- **Knoxville** (Dec 20): 31 of 39 cards ended (8 left, none free). Lessons:
+  - **The "Free / Ticketed and paid" jump bar (`p.rtt-fp__jump`) keeps its own counts** and nothing in the pipeline updated it. A scan on Dec 20 found 94 guides where it disagreed with the cards, refreshed and not refreshed alike (Phoenix said Free 22 with 3 free cards). `__fixJump(path)` sets both numbers from the cards' `data-xf-fl`; with no free cards it removes the Free link and the `h2.rtt-fp__h--free` heading rather than print 0. 89 guides were fixed; Belfast, Cardiff, Glasgow, Sheffield and London refuse the save ("html and source differ").
+  - With no free events, also drop the "Free Christmas events in <City>" quick row and "See all N free events" link in the top picks box, and make the free FAQs say plainly that nothing left is free, then name what costs nothing nearby (watching the Market Square rink, the city tree).
+  - The email gate panel (`section.rtt-ul--open`, `data-al-src="gate_panel"`) is still in the stored HTML of every refreshed guide, NYC and Boston included, and its teaser shows dates and counts of events that have ended ("Dec 1 Tue, Dec 4 Fri ... Rally has 35 more Knoxville events"). Section 4 of this playbook says to remove the gate; that step was never run in the batch work. Waiting on Matt before removing it across the site.
 
 ## Browser helpers (admin tab)
 
