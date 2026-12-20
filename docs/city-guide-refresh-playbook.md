@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -492,6 +492,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Moravian background sections (lovefeasts, Candle Tea, the Moravian star) sit outside the cards and keep dated sentences ("The 2026 Lovefeast is Sunday, December 6"). They do not link a removed id, so the purge leaves them; the audit's `past_dates` list is what catches them. Rewrite them in the past tense and keep the history.
   - A schema-only FAQ for an event that is still running (Tanglewood dates) should be dropped from the FAQPage when the visible copy is gone; the card already carries the dates.
   - Nominatim had no house number for a rural road address (3420 Shiloh Church Rd). Use the road's own point from a street search in the right county and note that it is the road, not the house.
+
+- **Cincinnati** (Dec 20): 28 of 43 cards were marked ended, but two were still running, so 26 came off and 17 stay (4 free). Lessons:
+  - **A card can hold only its opening date.** WinterFest at Kings Island had a `data-cal` of just Nov 27 and a When line of "Friday, November 27", but the park runs it on select dates to Dec 31. `encore.py` cannot catch this because nothing in the card says it continues. Before removing an ended card for a big seasonal attraction (theme park, zoo, garden, nature center light walk), open the host page. Light in the Forest had the same problem: its When line said "Select dates Dec 4 to 29", but `data-cal` held only opening weekend.
+  - When the host gives "select dates" and no list, add a range entry that ends on the last date and set the node endDate to match. Do not invent single nights.
+  - The admin geocoder returned nothing for all 13 cards this time. Nominatim with the venue name (not the house number) worked for most; for a farm on a rural road, use the road's own point.
+  - Dropping a duplicate FAQ from the visible list by question text can catch the wrong container if you remove `dt.parentElement`. Remove the `details` element for summary-style FAQs.
 
 ## Browser helpers (admin tab)
 
