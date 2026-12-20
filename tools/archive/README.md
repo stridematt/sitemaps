@@ -110,6 +110,7 @@ the edit with `--only`).
 | Richmond (`/virginia-events/richmond/best-christmas-activities`) | 2026 | 47 cards, 102 dates: 11 live, 36 past | `out/richmond-va-2026.sql` |
 | Shreveport (`/louisiana-events/shreveport/best-christmas-activities`) | 2026 | 46 cards, 68 dates: 13 live, 33 past | `out/shreveport-la-2026.sql` |
 | Philadelphia (`/pennsylvania-events/philadelphia/best-christmas-activities`) | 2026 | 45 cards, 98 dates: 21 live, 24 past | `out/philadelphia-pa-2026.sql` |
+| Pittsburgh (`/pennsylvania-events/pittsburgh/best-christmas-activities`) | 2026 | 45 cards, 132 dates: 15 live, 30 past | `out/pittsburgh-pa-2026.sql` |
 
 ## Read it back
 
