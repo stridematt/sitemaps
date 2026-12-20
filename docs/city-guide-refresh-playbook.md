@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka, Madison, Green Bay, Long Beach, Tulsa. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka, Madison, Green Bay, Long Beach, Tulsa, Janesville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -711,6 +711,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - A corpus scan found more pages where the "lead the list above" answer may name ended events (Chula Vista, Birmingham, Port Saint Lucie, Saint Paul, Oklahoma City and others). Many hits are short names for live cards, so each needs a look. That is a sweep for after the batch.
 - `__fixChips` now shows nightly runs listed one date at a time (Rhema, 13 dates) as "to Jan 1".
 - If a card body is split across two paragraphs, overwriting the first one leaves old dates in the second (the Botanic Garden's Dec 2 sensory night and Dec 17 opera). Check `inside_cards` after every card rewrite.
+
+### Janesville, WI (Dec 20): 7 of 17 left, 2 free, 85.2% unique
+- Card bodies often point to companions that are gone ("pairs well with the Tour of Lights and Breakfast with Santa", "combine it with the November 28 parade"). Read the parent tip as well as the body of every live card; tips carry dates too.
+- When a parent tip has to change, replace the whole `.rtt-ev__tip` (keep the bold label) rather than a phrase inside it.
+- Nominatim gave a street centroid for "341 South Fremont Street, Whitewater". The park's name returned the park itself. Try the venue name when a house number returns only the street.
+- Uniqueness came in at 85.2% with the standard text pass; the plans, lede, card rewrites and the custom FAQ answers were enough.
 
 ## Browser helpers (admin tab)
 
