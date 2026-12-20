@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -364,6 +364,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - The ItemList had a stop for a card that no longer exists (Medina Candlelight Walk). Filter `itemListElement` by card slug and renumber `position`.
   - Edits to an Event `description` in the JSON-LD do not always match the card text word for word (curly vs straight apostrophe). After the visible edit, grep the stored page for the old phrase and fix the schema copy separately.
   - A card whose When line listed only its first two dates (A Christmas Carol) was rewritten to the full run, matching the FAQ and the card body.
+
+- **Milwaukee** (Dec 19): 37 of 53 cards ended (16 left). Lessons:
+  - The remover's `faqRewrite` list can name a day plan or a card tip, not only FAQs. Diff the remaining cards against p0 (dump both and compare by slug) to be sure no card text was cut.
+  - Candy Cane Lane's data-cal dates end December 19 while its own text says nightly through December 25. The card stayed on the page; the morning task will decide it. Do not build a plan stop on a card whose dates and text disagree.
+  - Official titles ending in "!" (Dr. Seuss's How the Grinch Stole Christmas!) appear in the card title, the When line and the schema name. Strip the mark everywhere in one pass so the page has none.
+  - A plan stop that is not its own card (the Jingle Bus) gets no `data-card` attribute; only `#ev-` links carry it.
 
 ## Browser helpers (admin tab)
 
