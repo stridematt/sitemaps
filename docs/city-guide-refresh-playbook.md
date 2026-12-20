@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -265,6 +265,164 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
     README table never conflicts after a merge. Give Matt the SQL command with `git pull` first.
   - Live QA: card FAQs in a card's `<dl>` count as visible. A card FAQ that exists only in the FAQPage data (San Jose,
     San Francisco, Baltimore had them) is hidden markup: drop it from the schema.
+
+- **Nashville** (Dec 19): 35 of 59 cards ended (24 left). Lessons:
+  - Multi-date cards carry one Event node per performance, so `event_nodes` (49) runs far above the card count (24).
+    That is normal; trust `cards_without_event` and `events_without_card`.
+  - The train section (`#rtt-trains`) lists rides and shows that are not cards and not in any ItemList. Read it for ended
+    rides by hand: drop each ended `<li>`, drop a whole `data-tr` group that empties, and rewrite the section lede.
+  - The "Reserve early for the big ones" step in How we'd plan and the history block's "New lights" and "Traditions
+    today" lines name events too. The audit's past_dates catches them; rewrite or put them in the past tense.
+  - Fact check the plan text against its card: the old plan said Glow Wild charges kids under 2, and the card says they
+    are free. The card wins.
+  - A venue on a private road (199 Terrapin Pvt Run, Gallatin) has no OpenStreetMap match by name or address. With no
+    landmark to fall back on, use the town's own coordinates and say so here; never a street-only hit.
+  - `RTT.geoRun` on 20 or more events runs past Chrome's 45 second limit. Start it without `await`
+    (`window.__gp=RTT.geoRun(...)`), then poll `RTT.S.geoDone` in later calls.
+
+- **Santa Rosa** (Dec 19): 41 of 59 cards ended (18 left, several more ending Dec 20). Lessons:
+  - With most of the season gone, build the plans from what runs after Christmas: museum camps, rinks, self guided
+    hunts and driving tours. A plan with two good stops beats three thin ones.
+  - The remover can leave an Event node whose slug differs from the card id (`...-at-petaluma` against
+    `...-in-petaluma`), plus its ItemList stop and card FAQs that only live in the FAQPage. Remove all three.
+  - Empty plan groups (`<h3>Workshops</h3><ul></ul>`) are left behind when every linked card goes. Drop the group div.
+  - `RTT.geoRun` works only on the list that `RTT.geoNeed()` builds. Call `geoNeed()` first, every page.
+  - Quoted host copy counts as our text: "whimsical" in a card's paraphrase of the host was reworded.
+
+- **Greensboro** (Dec 19): 47 of 59 cards ended (12 left). Lessons:
+  - The remover's name match is loose: removing "Festival of Lights" (downtown, Dec 4) also dropped two Tanglewood
+    Festival of Lights FAQs. Here nothing kept named Tanglewood, but always diff the FAQ list against the cards that stay.
+  - The history block's "Traditions today" list links ended events by URL, not by card anchor, so the anchor check
+    misses them. Grep it for `/christmas-events/` links and check each one against the cards that stay.
+  - Search OpenStreetMap by the venue name alone ("McLaurin Farms") before adding the city: the city can stop a good
+    match when the venue sits outside city limits with only a ZIP.
+
+- **Dallas** (Dec 19): 37 of 57 cards ended (20 left). Lessons:
+  - The remover treats any `<details>` with a summary that names a removed event as a FAQ. It dropped a whole train
+    group ("Worth the drive: Santa by train in Denison, and The Polar Express in the pines") that still held the Texas
+    State Railroad Polar Express through Dec 28, and two parade history FAQs (first parade in 1988, the 2025 parade)
+    that stay true. Read `faqRemoved` every time; restore groups and history questions from the pre-removal page
+    (p0.html), minus the ended item.
+  - Update the post's "Updated" date in `rtt-post__meta` to the refresh day.
+  - Venues OpenStreetMap only knows by street (Baker Theater, 5938 Skillman St): a postal-code lookup
+    (`postalcode=75231`) is a ZIP match and is acceptable when nothing better exists.
+
+- **Fort Myers** (Dec 19): 47 of 57 cards ended (10 left). Lessons:
+  - With one free card left, rewrite the "N free events" link and FAQ in the singular ("1 free event", "See the free
+    event") instead of a count that reads oddly.
+  - The How we'd plan step ("Watch the bridges and the weekends") and a plan-section footnote ("A warning about
+    Saturday, December 5") both named a date that has passed. Grep for the weekday-plus-date pattern after the plans.
+  - A marina known only by its dead-end road (Port Sanibel Marina, Port Comfort Rd, 33908) can take the road's point
+    when the ZIP and the area (Punta Rassa) match; note it here.
+
+- **Boston** (Dec 19): 38 of 56 cards ended (18 left). Lessons:
+  - Shows with one Event node per performance can have nodes only for the first few dates (Urban Nutcracker had Dec
+    12, 13 and 17, none for Dec 18 to 20). Dropping the past nodes left the card with none. Before removing per-date
+    nodes, count the ones that stay; if none would, copy one, set it to a remaining date and give it the date suffix,
+    and point its ItemList stop at it.
+  - `RTT.ld` runs on every JSON-LD block. When inserting a node into `@graph`, guard on the block (the one holding
+    BlogPosting), or it lands twice: once next to the TouristTrips too.
+  - `/tmp/corpus` already holds an older copy of some guides (massachusetts-events_boston.html), which drags the
+    uniqueness score to 15%. Leave the guide's own older copies out of the comparison set.
+  - Apostrophes in stored HTML can be `&#x27;` in one place and `'` in another; match both in regex.
+
+- **Louisville** (Dec 19): 37 of 56 cards ended (19 left). Lessons:
+  - The remover dropped three evergreen Light Up Louisville history FAQs (how long it has run, why it moved off the
+    Friday after Thanksgiving, how to explain the tree to kids) along with the dated one. Restore history questions
+    from p0.html with `restoreq.py`; leave out only the ones about this year's date.
+  - Multi-date cards often end today or tomorrow while their per-date Event nodes are already past. The page helper
+    `__fixNodes(today)` groups nodes by card, drops past per-date nodes when a later one stays, and otherwise
+    stretches `endDate` to the card's last data-cal date. Run it on every guide before saving.
+  - Train-section items can link to a removed card's page by URL (Gingerbread Junction, Jolly Jingle Express): check
+    each `rtt-pl__t` date label in `#rtt-trains`, not only the `#ev-` anchors.
+
+- **New Orleans** (Dec 19): 35 of 55 cards ended (20 left). Lessons:
+  - When every item in a plan group has passed (both sensory sessions here), drop the whole `rtt-plan__g` div rather
+    than leave a heading over an empty list.
+  - ItemList stops can name an event that is neither a card nor a node (`metairie-santa-s-arrival-celebration-at-
+    lakeside`); `stops_missing_card` catches it, and the stop comes out of the list.
+  - TouristTrip `name` can carry the old day ("A Christmas Sunday ..."); update the name along with the description.
+
+- **Houston** (Dec 19): 32 of 54 cards ended (22 left). Lessons:
+  - `curl` on the www host now returns a bot block ("Boop"). Always fetch the stored page from the `squarespace.com` host for audits.
+  - `RTT.geoApply` changes the page in memory only. Call `RTT.save(n)` after it, then re-audit; the first audit after geoApply still showed 22 events without coordinates.
+  - The street geocoder missed 16 of 22 Houston addresses. Landmark coordinates (zoo, museum, park, theater, mall) were set by hand with `geoSet`; none rest on a street-only hit.
+  - Count "ticketed or paid" from the Cost line, not from the card total. Cards that say "Price not listed" or "No admission price listed" are not counted as paid (Houston: 18, not 21).
+  - Official titles with an exclamation mark (Junie B. in Jingle Bells, Batman Smells!) go into our own prose without it, matching the card title.
+  - When a plan's swap line pointed at a past free event, swap it for a still running free or low cost one nearby (Snow Flurry next to Hermann Park, Market Street in Lights) instead of deleting the line.
+
+- **Wichita** (Dec 19): 37 of 56 cards ended (19 left). Lessons:
+  - All three day plans pointed at ended or about to end events, so each was rebuilt with the same `<details data-plan>` markup from a small template function, using only facts already on the remaining cards.
+  - When many cards end on the next day (here five end Dec 20), keep their cards and FAQs, but build the plans, who list and lede on events that run past it. The morning task then has less prose to fix.
+  - The Worker had written a second "When is Illuminations at Botanica in 2026?" FAQ with an old "pricing to be announced" answer. Remove a Worker FAQ whose answer contradicts the card, in both the visible list and the schema.
+  - A card whose Santa nights have all passed (Somewhere in Winter) loses its spot in the "Where to see Santa" list even though its card flag stays.
+  - Fulton Valley Farms only geocoded to the town; Towanda town coordinates are used for both of its cards.
+
+- **Cleveland** (Dec 19): 26 of 53 cards ended (27 left). Lessons:
+  - A calm list group can end up empty (`<h3>Library afternoons</h3><ul></ul>`) after the remover runs. Search for `<ul></ul>` and refill the group with free, still running events or remove it.
+  - Train groups with only expired rides (Wellington, Orrville) keep their "All year" museum link; retitle the group instead of leaving a heading for rides that are over.
+  - The ItemList had a stop for a card that no longer exists (Medina Candlelight Walk). Filter `itemListElement` by card slug and renumber `position`.
+  - Edits to an Event `description` in the JSON-LD do not always match the card text word for word (curly vs straight apostrophe). After the visible edit, grep the stored page for the old phrase and fix the schema copy separately.
+  - A card whose When line listed only its first two dates (A Christmas Carol) was rewritten to the full run, matching the FAQ and the card body.
+
+- **Milwaukee** (Dec 19): 37 of 53 cards ended (16 left). Lessons:
+  - The remover's `faqRewrite` list can name a day plan or a card tip, not only FAQs. Diff the remaining cards against p0 (dump both and compare by slug) to be sure no card text was cut.
+  - Candy Cane Lane's data-cal dates end December 19 while its own text says nightly through December 25. The card stayed on the page; the morning task will decide it. Do not build a plan stop on a card whose dates and text disagree.
+  - Official titles ending in "!" (Dr. Seuss's How the Grinch Stole Christmas!) appear in the card title, the When line and the schema name. Strip the mark everywhere in one pass so the page has none.
+  - A plan stop that is not its own card (the Jingle Bus) gets no `data-card` attribute; only `#ev-` links carry it.
+
+- **Sarasota** (Dec 19): 26 of 53 cards ended (27 left). Lessons:
+  - The "how to use this guide" list can hold a dated tip ("Watch the two big Saturdays"). Search the whole page for each removed date, not only the sections the audit names.
+  - History paragraphs link to removed events with `/christmas-events/...` URLs, not `#ev-` anchors, so the remover does not see them. Grep the stored page for the removed slugs and rewrite those sentences.
+  - The North Pole Express ride card carries five FAQs inside its own details block. The audit counts them as schema-only; they were that way before the refresh and are visible on expand, so they stay.
+  - Cost lines can carry a past date too ("registration opens November 16"). Check the When, Cost and Ages lines along with the card body.
+
+- **Tampa** (Dec 19): 33 of 52 cards ended (19 left). Lessons:
+  - An Event node can outlive its card when the card was never on the page (Santa Fest had only a schema node and an ItemList stop). `__fixNodes` keeps it because it groups by card; remove such a node by its `@id` and drop its ItemList stop.
+  - When trimming a clause with a regex that ends in a period, check what comes before it. Cutting "has been nominated ... November 30." after "presented by Manthey Hospitality and" left "and." on the page; re-read the edited sentence in the stored page.
+  - "every day from December 19 to 24" still trips the past-date check once the 19th has gone. Write "every day through December 24".
+  - Don't reload the post with `RTT.load` while `geoRun` is still polling; it finished here, but finish geocoding first to be safe.
+
+- **Akron** (Dec 19): 32 of 52 cards ended (20 left). Lessons:
+  - Train sections hold dated rides that are not cards on the page (Dennison, Sugarcreek, Wellington, Orrville). The remover never sees them; drop every train item whose time label ("To Dec 13", "Dec 11 and 12") is past and keep the "All year" museum links, then retitle the group to match what is left.
+  - Value Night and sensory night prices sit in four places on one card: the When line, the Cost line, the body and the schema description. Fix all four.
+  - A "past date" hit on the "Christmas events for kids in nearby cities" block came from script text after it, not page copy. Read the block before chasing it.
+
+- **Albuquerque** (Dec 19): 38 of 51 cards ended (13 left). Lessons, including one that sent me back over the whole batch:
+  - The day plans have their own JSON-LD block, `<script type="application/ld+json" id="rtt-plan-ld">`, with three TouristTrip nodes and a Christmas break ItemList. A regex for `<script type="application/ld+json">` with no attributes misses it, and the audit's stale check does not read it. Houston through Akron had kept the old plan dates there until I caught it here.
+  - `window.__fixTrips2(city)` (defined in the admin tab) rebuilds each TouristTrip from its `details[data-plan]` block: name by audience, description from the stop names and the lede's day and date, itinerary from the `#ev-` links that have an Event node. It also drops ItemList entries whose Event node is gone. Run it after any plan rewrite, before `save`.
+  - The calendar intro "The first is X on November N" names a removed card when the first card ended. Replace it with "The last event runs to ..." (the regex must allow `&#x27;` inside the name).
+  - The glance block's "The first event on this page is ..." can name a removed card too.
+
+- **Portland** (Dec 19): 24 of 50 cards ended (26 left). Lessons:
+  - Chicago, Los Angeles and San Diego are already under "Done so far" and are kept current by the morning task. Check that list before running prep; I ran prep on Chicago by mistake and reverted the archive commit on the shared branch.
+  - Five schema-only FAQs about the Pioneer Courthouse Square tree lighting (November 27) sat in the FAQPage with no visible copy. Drop schema-only FAQs about an ended event; keep the one the Worker hides on purpose.
+  - Sold-out notes ("the November 28 sailing is already sold out") are past-date facts too. Remove them from the When line and the card body.
+  - A who line or plan that leaned on a car-free night that has passed (Peacock Lane, December 15 and 16) now points to the nights still ahead, when cars roll through slowly.
+
+- **Tucson** (Dec 19): 38 of 50 cards ended (12 left). Lessons, the second of which went back over the batch:
+  - History paragraphs can tell a removed event's 2026 date in the present tense ("The 32nd parade steps off at 6:30 pm on Saturday, December 5"). Cut the sentence; keep the older history around it.
+  - The December calendar inside "See every event on a December calendar" (`li.rtt-plan__row`) keeps rows for events with no card on the page, so the remover leaves them. `window.__fixPlanner()` drops every row whose last date is before the day we refresh and rewrites "The last event runs to ..." from the rows that remain. Houston had 13 such rows and Portland 10; all ten pages from this session were cleaned, and on Dec 19 it also ran on every earlier guide that has the calendar (San Jose through San Diego, plus Kansas City through New Orleans): Denver dropped 17 past rows, San Diego 24, Boston 15. New York City and Los Angeles have no rows to drop.
+  - Its intro could also name the wrong end date (Tucson said December 26 while LightsUp runs to January 10). `__fixPlanner` computes it from the rows.
+
+- **Columbus** (Dec 19): 40 of 50 cards ended (10 left). Lessons:
+  - The "Where to see Santa" quick list can hold plain text for events with no card ("Holiday Tree Lighting at The Joseph · Nov 18 · Free") and a card label for a Santa night that has ended (Wander Nights). Rebuild that `<p class="rb-n rb-c">` from cards whose Santa dates are still ahead.
+  - With only 10 cards left, day plans lean on what runs past Christmas (the library train, Conservatory Aglow, Wanderlights). Plans for the week after Christmas are fine as long as the hours quoted are for that week.
+  - The run order for a page is now: remover, prose and FAQ edits, `__fixTrips2(city)`, `__fixPlanner()`, `__fixNodes`, `trust()`, `save`, geocode, audit.
+
+- **Las Vegas** (Dec 19): 30 of 49 cards ended (19 left). Lessons:
+  - Price tiers keyed to past dates ("$42.99 from November 27 to December 10 and $49.99 from December 11 to 24") become one price "through December 24", and a tip like "book early because the price rises on December 11" goes too.
+  - "Sold out when we checked on December 3" is a dated claim. Say "listed as sold out" with no check date, or drop it.
+  - A busy-night warning ("skip December 18 to 23") turns stale the morning after the 19th; describe the nights ("the ones just before Christmas") instead of listing dates that start in the past.
+
+- **Waukegan** (Dec 19): 39 of 49 cards ended (10 left). Lessons:
+  - `__rttRemove` reloads the post from Squarespace and refuses to run while any link still points at a card it is removing ("still linked ev-..."). With that many ended cards, first rewrite the plans and who list, drop list items and calendar rows that link to removed ids (`__fixPlanner()` handles the rows), save with the old card count, then run the remover.
+  - A page this thin (4,400 words) still clears 91% uniqueness, but its light and story time FAQs have nothing left to point at. Say so plainly and point to what is left instead of naming ended events.
+
+- **Detroit** (Dec 19): 27 of 47 cards ended (20 left). Lessons:
+  - Some pages carry orphan Event nodes from an older suburb slug (`dearborn-supper-with-santa-20261204`, `royal-oak-wild-lights-20261122`) next to the current card's nodes. They show up as "ended nodes" and "stops missing card". Remove them by `@id` pattern and drop their ItemList entries in the same `RTT.ld` pass.
+  - The remover dropped an evergreen parade FAQ ("Who are the clowns in America’s Thanksgiving Parade?") because it named a removed event. Restore it from p0 into both the visible list and the FAQPage, in the same place.
+  - A free-day note on a museum ("free on the Sundays of December 6, 13 and 20") keeps only the Sundays still ahead.
 
 ## Browser helpers (admin tab)
 
