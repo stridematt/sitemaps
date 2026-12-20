@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -222,6 +222,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   Decatur County, 300 km away); `geoSet` skips the distance check, so give the county or a street, and look at the
   result. The Holiday Ride-on Train card had no Event node at all; one was written from the card's own data.
   Uniqueness 94.3%.
+
+- **Charlotte** (Dec 19): 42 of 63 cards had ended (21 left); archive PR #1501. Three runs (the Grinch musical, the
+  Nutcracker, Doggie on My Doorstep) each had one Event node dated to their first performance, so the live audit
+  would call them ended while the cards ran to Dec 23: stretch `endDate` to the run's last date (node ids carry a
+  `-YYYYMMDD` suffix, so match the start of the id). The kids plan's evening stop (a free Polar Express movie on
+  Dec 12) had ended; the plan moved to Tuesday Dec 22 with a weekday Grinch show and the Ballantyne lights, whose
+  closed nights the card lists. Uniqueness 92.6%.
 
 ## Browser helpers (admin tab)
 
