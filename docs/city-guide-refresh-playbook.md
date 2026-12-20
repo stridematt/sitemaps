@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -628,6 +628,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - A Thursday-to-Saturday market that ends on a Wednesday (December 23) has no nights left after December 19; remove it as ended.
   - The week-by-week calendar (`section.rtt-weeks`) and the parades section (`aria-labelledby="parades-h"`) are stored lists. Rebuild the weeks from the cards still ahead, and when every parade has passed, replace the list with one past-tense line.
   - **Page geo needs `geoApply` even when every event already has coordinates.** When `RTT.S.need` is empty, I skipped `__geo`, and Montgomery and Lansing were left with `BlogPosting:none`. Always run `__geo(city, st, lat, lng, n, {})` and check `page_location` in the post audit.
+
+- **South Bend** (Dec 20): 27 of 31 cards ended (4 left, 1 free). Lessons:
+  - "Season opening" cards for ice rinks (Howard Park, Ironworks) end on opening day, though the rinks run into March. They came off as ended. Next season, list a rink as a season card ("Skating at Howard Park, Nov 27 to March") so it stays useful all winter.
+  - A Santa house open only on scattered weekends plus December 23 and 24 keeps its card. Its FAQ and the "how to plan" tip should name only those two days.
 
 ## Browser helpers (admin tab)
 
