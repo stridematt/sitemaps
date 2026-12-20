@@ -101,6 +101,7 @@ the edit with `--only`).
 | Tucson (`/arizona-events/tucson/best-christmas-activities`) | 2026 | 50 cards, 123 dates: 12 live, 38 past | `out/tucson-az-2026.sql` |
 | Columbus (`/ohio-events/columbus/best-christmas-activities`) | 2026 | 50 cards, 66 dates: 10 live, 40 past | `out/columbus-oh-2026.sql` |
 | Las Vegas (`/nevada-events/las-vegas/best-christmas-activities`) | 2026 | 49 cards, 92 dates: 19 live, 30 past | `out/las-vegas-nv-2026.sql` |
+| Waukegan (`/illinois-events/waukegan/best-christmas-activities`) | 2026 | 49 cards, 70 dates: 10 live, 39 past | `out/waukegan-il-2026.sql` |
 
 ## Read it back
 
