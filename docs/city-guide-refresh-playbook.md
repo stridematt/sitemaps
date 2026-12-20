@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -661,6 +661,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Athens** (Dec 20): 20 of 27 cards ended (7 left, 6 free). Lessons:
   - **Check library card addresses against the library system's own page.** Three Bogart Library cards gave "2065 Monroe Rd", and the Lexington cards gave "861 Athens Rd". The Athens Regional Library System lists 200 South Burson Avenue and 858 Athens Road. Fixed the text, map links and schema, then geocoded the real buildings. A wrong address is easy to miss when Nominatim returns the library by name.
   - A seasonal sentence like "closes to daytime visitors at 4 pm each day from November 10" reads as stale once that date has passed; say "during the season".
+
+- **Minneapolis** (Dec 20): 22 of 27 cards ended (5 left, none free). Lessons:
+  - **The guide carried generated FAQs for events with no card on the page** (Mall of America, Excelsior, the Union Depot North Pole Express, the CPKC Holiday Train, the Union Depot tree lighting), left over from an earlier merge. Drop the past ones and keep the one still running (Mall of America's Santa Experience to December 24).
+  - A schema question with a straight apostrophe ("Santa's Arrival") can slip past `drop`; remove it by pattern, visible and schema.
+  - Shows with accessibility performances list them in the card ("sensory friendly performance on Wednesday, December 2"). Cut the sentence once those dates pass.
 
 ## Browser helpers (admin tab)
 
