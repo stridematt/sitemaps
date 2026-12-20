@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -249,6 +249,22 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   to point the one stop at the node. Check `cards_without_event` and `events_without_card` first: rename the card
   only when the card itself has no node. Removing a dated sentence can orphan the next one ("with a 7 p.m." ended
   one sentence and "departure from the Marriott" began the next): read the card after a cut. Uniqueness 93.9%.
+
+- **Kansas City** (Dec 19): 34 of 60 cards ended (24 left after two more ended on the UTC rollover). New lessons:
+  - Cards copied in from a neighboring guide (here Overland Park) bring that city's email box ("New Overland Park events
+    every week") and `data-xf-town`. Grep the stored page for every other city name in a `rtt-alc` block, and set
+    `data-xf-town` from the card's real town, not blindly to the guide city (the two real Overland Park cards had to go back).
+  - The remover drops every FAQ that names a removed card's event. When the duplicate you remove shares a name with the
+    card you keep (Holiday Reflections), it takes the kept card's FAQ too: diff the FAQ list before and after and restore.
+  - The Worker title counts only cards whose last date is on or after the UTC day, so after 4 pm Pacific the title
+    already drops the cards ending today. Use the next day as `--today` for evening work, archive those cards too
+    (`archive_guide.py --only ev-a --only ev-b`, one flag per id), and remove them in the same pass.
+  - A series card whose earlier stops ended (three library branches) keeps only the last stop: rewrite When, Where, the
+    data-cal dates and address, and the Event node's dates and location, then geocode the new address.
+  - Archive SQL for the rest of the run goes on one shared branch, `data/guide-archives-batch2`, with one PR, so the
+    README table never conflicts after a merge. Give Matt the SQL command with `git pull` first.
+  - Live QA: card FAQs in a card's `<dl>` count as visible. A card FAQ that exists only in the FAQPage data (San Jose,
+    San Francisco, Baltimore had them) is hidden markup: drop it from the schema.
 
 ## Browser helpers (admin tab)
 
