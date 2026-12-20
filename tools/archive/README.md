@@ -70,6 +70,16 @@ the edit with `--only`).
 | San Jose (`/california-events/san-jose/best-christmas-activities`) | 2026 | 73 cards, 153 dates: 21 live, 52 past (captured Dec 19 before the 52 ended cards came off) | `out/san-jose-ca-2026.sql` |
 | San Francisco (`/california-events/san-francisco/best-christmas-activities`) | 2026 | 71 cards, 209 dates: 32 live, 39 past (captured Dec 19 before the 39 ended cards came off) | `out/san-francisco-ca-2026.sql` |
 | Seattle (`/washington-events/seattle/best-christmas-activities`) | 2026 | 71 cards, 186 dates: 42 live, 29 past (captured Dec 19 before the 29 ended cards came off) | `out/seattle-wa-2026.sql` |
+| Denver (`/colorado-events/denver/best-christmas-activities`) | 2026 | 70 cards, 152 dates: 34 live, 36 past (captured Dec 19 before the 36 ended cards came off) | `out/denver-co-2026.sql` |
+| Jacksonville (`/florida-events/jacksonville/best-christmas-activities`) | 2026 | 70 cards, 87 dates: 32 live, 38 past (captured Dec 19 before the 38 ended cards came off) | `out/jacksonville-fl-2026.sql` |
+| Sacramento (`/california-events/sacramento/best-christmas-activities`) | 2026 | 66 cards, 157 dates: 32 live, 34 past (captured Dec 19 before the 34 ended cards came off) | `out/sacramento-ca-2026.sql` |
+| West Palm Beach (`/florida-events/west-palm-beach/best-christmas-activities`) | 2026 | 65 cards, 191 dates: 28 live, 37 past (captured Dec 19 before the 37 ended cards came off) | `out/west-palm-beach-fl-2026.sql` |
+| Atlanta (`/georgia-events/atlanta/best-christmas-activities`) | 2026 | 65 cards, 120 dates: 33 live, 32 past (captured Dec 19 before the 32 ended cards came off) | `out/atlanta-ga-2026.sql` |
+| Charlotte (`/north-carolina-events/charlotte/best-christmas-activities`) | 2026 | 63 cards, 157 dates: 21 live, 42 past (captured Dec 19 before the 42 ended cards came off) | `out/charlotte-nc-2026.sql` |
+| Fresno (`/california-events/fresno/best-christmas-activities`) | 2026 | 61 cards, 91 dates: 23 live, 38 past (captured Dec 19 before the 38 ended cards came off) | `out/fresno-ca-2026.sql` |
+| Salt Lake City (`/utah-events/salt-lake-city/best-christmas-activities`) | 2026 | 63 cards, 148 dates: 22 live, 41 past (captured Dec 19 before the 41 ended cards came off) | `out/salt-lake-city-ut-2026.sql` |
+| Baltimore (`/maryland-events/baltimore/best-christmas-activities`) | 2026 | 61 cards, 146 dates: 31 live, 30 past (captured Dec 19 before the 30 ended cards came off) | `out/baltimore-md-2026.sql` |
+| Kansas City (`/missouri-events/kansas-city/best-christmas-activities`) | 2026 | 60 cards, 131 dates: 28 live, 32 past (captured Dec 19 before the 32 ended cards came off) | `out/kansas-city-mo-2026.sql` |
 
 ## Read it back
 
