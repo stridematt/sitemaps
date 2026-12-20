@@ -143,6 +143,7 @@ the edit with `--only`).
 | Montgomery (`/alabama-events/montgomery/best-christmas-activities`) | 2026 | 31 cards, 47 dates: 5 live, 26 past | `out/montgomery-al-2026.sql` |
 | South Bend (`/indiana-events/south-bend/best-christmas-activities`) | 2026 | 31 cards, 70 dates: 4 live, 27 past | `out/south-bend-in-2026.sql` |
 | Syracuse (`/new-york-events/syracuse/best-christmas-activities`) | 2026 | 31 cards, 47 dates: 8 live, 23 past | `out/syracuse-ny-2026.sql` |
+| Des Moines (`/iowa-events/des-moines/best-christmas-activities`) | 2026 | 31 cards, 51 dates: 5 live, 26 past | `out/des-moines-ia-2026.sql` |
 
 ## Read it back
 
