@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -409,6 +409,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - The "Where to see Santa" quick list can hold plain text for events with no card ("Holiday Tree Lighting at The Joseph · Nov 18 · Free") and a card label for a Santa night that has ended (Wander Nights). Rebuild that `<p class="rb-n rb-c">` from cards whose Santa dates are still ahead.
   - With only 10 cards left, day plans lean on what runs past Christmas (the library train, Conservatory Aglow, Wanderlights). Plans for the week after Christmas are fine as long as the hours quoted are for that week.
   - The run order for a page is now: remover, prose and FAQ edits, `__fixTrips2(city)`, `__fixPlanner()`, `__fixNodes`, `trust()`, `save`, geocode, audit.
+
+- **Las Vegas** (Dec 19): 30 of 49 cards ended (19 left). Lessons:
+  - Price tiers keyed to past dates ("$42.99 from November 27 to December 10 and $49.99 from December 11 to 24") become one price "through December 24", and a tip like "book early because the price rises on December 11" goes too.
+  - "Sold out when we checked on December 3" is a dated claim. Say "listed as sold out" with no check date, or drop it.
+  - A busy-night warning ("skip December 18 to 23") turns stale the morning after the 19th; describe the nights ("the ones just before Christmas") instead of listing dates that start in the past.
 
 ## Browser helpers (admin tab)
 
