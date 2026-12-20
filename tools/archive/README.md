@@ -75,6 +75,7 @@ the edit with `--only`).
 | Sacramento (`/california-events/sacramento/best-christmas-activities`) | 2026 | 66 cards, 157 dates: 32 live, 34 past (captured Dec 19 before the 34 ended cards came off) | `out/sacramento-ca-2026.sql` |
 | West Palm Beach (`/florida-events/west-palm-beach/best-christmas-activities`) | 2026 | 65 cards, 191 dates: 28 live, 37 past (captured Dec 19 before the 37 ended cards came off) | `out/west-palm-beach-fl-2026.sql` |
 | Atlanta (`/georgia-events/atlanta/best-christmas-activities`) | 2026 | 65 cards, 120 dates: 33 live, 32 past (captured Dec 19 before the 32 ended cards came off) | `out/atlanta-ga-2026.sql` |
+| Charlotte (`/north-carolina-events/charlotte/best-christmas-activities`) | 2026 | 63 cards, 157 dates: 21 live, 42 past (captured Dec 19 before the 42 ended cards came off) | `out/charlotte-nc-2026.sql` |
 
 ## Read it back
 
