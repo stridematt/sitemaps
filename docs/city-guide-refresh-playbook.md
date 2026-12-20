@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -599,6 +599,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - **Train groups in the trains section are `details.rtt-pl__d`, not lists with headings.** Removing the Sebring Santa Express left an empty "About 90 minutes, Sebring" group; drop the whole `details` when it has no `li` left, and change "trains run ... from Clewiston and from Sebring" to the one origin still running.
   - A light walk with Santa "on select nights" keeps that wording, but say to check the host for the remaining dates and take it out of the top picks Santa row.
   - Nominatim found the fairgrounds only as "St. Lucie County Fair Grounds" (with "Fair Grounds" as two words); the street search put it miles east.
+
+- **Springfield MO** (Dec 20): 24 of 32 cards removed (8 left, 3 free). Lessons:
+  - **Remove a card that is "live" only on paper.** Santa and Mrs. Claus on Park Central Square visit on Friday and Saturday evenings "during December". The stored end date was December 26, but no Friday or Saturday falls between December 21 and 24, so the card came off with the ended ones. `archive_guide.py` archives every card, so it is still in the SQL as `live`.
+  - **When a multi-program card keeps only its last date, move its place too.** The library crafts card kept Winter Crafternoon (December 30), which meets at The Library Station on North Kansas Expressway, not The Library Center on Campbell where the card pointed. Change the When line, badge (`.rtt-xt` day and weekday), `data-cal` dates, location and map link, the schema node's location, geo and dates, and the planner lines.
+  - `__seo` takes the city name as the title shows it; pass "Springfield, MO", not "Springfield".
 
 ## Browser helpers (admin tab)
 
