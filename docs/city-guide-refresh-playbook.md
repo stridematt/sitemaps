@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -461,6 +461,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Shreveport** (Dec 20): 32 of 46 cards ended (14 left). Lessons:
   - **The ended list can be wrong.** `ended_cards.py` reads only `data-cal`, and Christmas in Roseland's `data-cal` stopped at Dec 20 while its own When line listed encore nights on Dec 21 to 23, 26 and 27, confirmed on the tourism calendar. Before running the remover, read the When line of every "ended" card that is a big seasonal event, and look for "encore", "extended", "plus" or "also". If a card is still running, take it out of `__IDS`, extend its `data-cal` `d` ranges, the `.rtt-xt__s` badge and the Event node's endDate, then use it in the plans. The D1 archive row will say `past`, which is harmless because the data is kept either way.
   - Card body sentences are sometimes duplicated in a second paragraph, and a schema description can carry a third copy. Count the matches (`2x`, `3x`) and confirm each one is the stale copy before replacing it everywhere.
+
+- **Philadelphia** (Dec 20): 24 of 45 cards ended (21 left). Lessons:
+  - When most cards are still live, the old plans often need only new dates. Here the kids day moved to Dec 23, the last late Wednesday on Germantown Avenue; the family day moved to the Dec 22 matinee; and the date night moved to Dec 26. Only the swap lines that named ended events were rewritten.
+  - New helper `__fixPastNodes(today)` (saved as `localStorage.rttpast`; load it with `eval(localStorage.rttpast)`). For each live card, it drops Event nodes dated before today if the card has later nodes. If not, it moves the last node to the card's next `data-cal` date and renames the id in the HTML. Run it after `__fixNodes` on every page, because the audit kept finding single-node shows dated on opening night.
+  - `tools/archive` D1 check, Dec 20: five cards in earlier batches were archived as `past` even though their When line runs to Dec 24. They are mall Santa cards in Milwaukee (3) and Greensboro, plus Brewsters in Petaluma (Santa Rosa). Their `data-cal` held only special sub-dates. Find them with `when_text LIKE '%through December 2%'` and similar patterns. Restoring them is a separate task.
 
 ## Browser helpers (admin tab)
 
