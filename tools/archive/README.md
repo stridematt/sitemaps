@@ -157,6 +157,7 @@ the edit with `--only`).
 | Long Beach (`/california-events/long-beach/best-christmas-activities`) | 2026 | 21 cards, 56 dates: 1 live, 20 past | `out/long-beach-ca-2026.sql` |
 | Tulsa (`/oklahoma-events/tulsa/best-christmas-activities`) | 2026 | 19 cards, 60 dates: 10 live, 9 past | `out/tulsa-ok-2026.sql` |
 | Janesville (`/wisconsin-events/janesville/best-christmas-activities`) | 2026 | 17 cards, 36 dates: 7 live, 10 past | `out/janesville-wi-2026.sql` |
+| El Paso (`/texas-events/el-paso/best-christmas-activities`) | 2026 | 16 cards, 32 dates: 5 live, 11 past | `out/el-paso-tx-2026.sql` |
 
 ## Read it back
 
