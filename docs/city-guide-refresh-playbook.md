@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -504,6 +504,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Tiered prices inside a card ("$15 before December 18, $20 after") go stale once the cheap tier has passed. Rewrite them to the price that is left, and fix the parent tip that told readers to pick the cheap nights.
   - Parent tips sit inside `<strong>Parent tip:</strong>`, so match the sentence after the label, not the label and sentence together.
   - `RTT.geoMiss()` returns an empty list when `geoRun` has not finished. Check `RTT.geoNeed()` too before you call `geoApply`; otherwise the save reports `geoAdd: 0` and the audit still shows events without coordinates.
+
+- **Baton Rouge** (Dec 20): 31 of 40 cards ended (9 left, 2 free). Lessons:
+  - An event node can survive the remover when its `@id` slug differs from the card id (card `ev-santas-jingle-bell-brunch-at-the-hilton-capitol-center-baton-rouge-la`, node `#event-baton-rouge-santas-jingle-bell-brunch-...`). The audit shows it as `ended_nodes: 1` plus a `stops_missing_card` entry. Remove the node and its ListItem by slug fragment inside `RTT.ld`, then renumber the ItemList positions.
+  - Its five event FAQs also stayed in the FAQPage after the visible ones went. Drop schema FAQs by name pattern for every removed event that had its own FAQ set.
+  - Guides with long history FAQs (Goudchaux's, the old depot, Papa Noel) keep most of their uniqueness after a big cut; Baton Rouge stayed at 92.5% with 9 cards. The history answers only need edits where they quote a 2026 date that has passed (Barks and Bright nights, the Lutcher festival).
+  - A "regex across the whole page" for one list item (`<li>[^]*?Polar Express[^]*?</li>`) can match from the first `<li>` on the page. Find the item through the DOM under its h3 instead.
 
 ## Browser helpers (admin tab)
 
