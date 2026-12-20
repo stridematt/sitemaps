@@ -4,7 +4,7 @@
  "city_pages": 4737,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 23250,
+ "event_pages_listed": 23195,
  "count_mismatch": [
   [
    "/christmas-events/aalborg-dk",
@@ -539,7 +539,7 @@
   [
    "/christmas-events/bartlesville-ok",
    3,
-   12
+   10
   ],
   [
    "/christmas-events/bartlett-il",
@@ -1094,7 +1094,7 @@
   [
    "/christmas-events/broken-arrow-ok",
    1,
-   12
+   10
   ],
   [
    "/christmas-events/bronx-ny",
@@ -1414,7 +1414,7 @@
   [
    "/christmas-events/carson-ca",
    0,
-   4
+   1
   ],
   [
    "/christmas-events/carson-city-nv",
@@ -3045,6 +3045,11 @@
    "/christmas-events/el-dorado-hills-ca",
    3,
    24
+  ],
+  [
+   "/christmas-events/el-paso-tx",
+   7,
+   5
   ],
   [
    "/christmas-events/el-reno-ok",
@@ -6519,7 +6524,7 @@
   [
    "/christmas-events/lincoln-ne",
    14,
-   6
+   4
   ],
   [
    "/christmas-events/linkoping-se",
