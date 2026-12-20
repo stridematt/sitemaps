@@ -125,6 +125,7 @@ the edit with `--only`).
 | Knoxville (`/tennessee-events/knoxville/best-christmas-activities`) | 2026 | 39 cards, 69 dates: 8 live, 31 past | `out/knoxville-tn-2026.sql` |
 | Saint Paul (`/minnesota-events/saint-paul/best-christmas-activities`) | 2026 | 37 cards, 81 dates: 7 live, 30 past | `out/saint-paul-mn-2026.sql` |
 | Aurora (`/colorado-events/aurora/best-christmas-activities`) | 2026 | 36 cards, 44 dates: 8 live, 28 past | `out/aurora-co-2026.sql` |
+| Port Orange (`/florida-events/port-orange/best-christmas-activities`) | 2026 | 36 cards, 43 dates: 4 live, 32 past | `out/port-orange-fl-2026.sql` |
 
 ## Read it back
 
