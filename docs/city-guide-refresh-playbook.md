@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -382,6 +382,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - When trimming a clause with a regex that ends in a period, check what comes before it. Cutting "has been nominated ... November 30." after "presented by Manthey Hospitality and" left "and." on the page; re-read the edited sentence in the stored page.
   - "every day from December 19 to 24" still trips the past-date check once the 19th has gone. Write "every day through December 24".
   - Don't reload the post with `RTT.load` while `geoRun` is still polling; it finished here, but finish geocoding first to be safe.
+
+- **Akron** (Dec 19): 32 of 52 cards ended (20 left). Lessons:
+  - Train sections hold dated rides that are not cards on the page (Dennison, Sugarcreek, Wellington, Orrville). The remover never sees them; drop every train item whose time label ("To Dec 13", "Dec 11 and 12") is past and keep the "All year" museum links, then retitle the group to match what is left.
+  - Value Night and sensory night prices sit in four places on one card: the When line, the Cost line, the body and the schema description. Fix all four.
+  - A "past date" hit on the "Christmas events for kids in nearby cities" block came from script text after it, not page copy. Read the block before chasing it.
 
 ## Browser helpers (admin tab)
 
