@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka, Madison, Green Bay. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka, Madison, Green Bay, Long Beach. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -699,6 +699,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - Check that data-cal still parses after an edit. A regex edit on Topeka left `"d":[[[...]]}`, which is invalid JSON, so the calendar button and the chip helper skipped that card. Build data-cal with JSON.parse and JSON.stringify, not string replace.
 - If the only free event left is a drive-thru, replace the free-row link text ("Lights walk with Santa, then drive-thru") and the "See all 1 free events" link by hand.
 - Nominatim refused requests after about 10 in a row from the admin tab ("Failed to fetch"). Wait 20 seconds and retry with a single query.
+
+### Long Beach, CA (Dec 20): 1 of 21 left, 76.9% unique
+- Twenty of 21 cards had ended (the South Bay season peaks Dec 12 to 20). Only Santa at Lakewood Center is left, to Dec 24. The page is now about 1,760 words, and 76.9% unique, because the template blocks (calendar intro, signup boxes, disclaimer) are a bigger share of a short page.
+- With one card, `__plans` cannot fill three plans. Write the kids plan with `__pl`, remove the family and date `details` by hand, and set the plan intro, h2 and who list to match.
+- Put past events in the history section in the past tense with the year ("hosted ... on December 19 and 20, 2026") instead of deleting the history; it is what is left of the page's own voice.
+- Do not pad a one-card page to reach 85%. Report it to Matt with the Stockton options: noindex until next season, fold it into the Los Angeles guide, or accept the lower score.
 
 ## Browser helpers (admin tab)
 
