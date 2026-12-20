@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -404,6 +404,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - History paragraphs can tell a removed event's 2026 date in the present tense ("The 32nd parade steps off at 6:30 pm on Saturday, December 5"). Cut the sentence; keep the older history around it.
   - The December calendar inside "See every event on a December calendar" (`li.rtt-plan__row`) keeps rows for events with no card on the page, so the remover leaves them. `window.__fixPlanner()` drops every row whose last date is before the day we refresh and rewrites "The last event runs to ..." from the rows that remain. Houston had 13 such rows and Portland 10; all ten pages from this session were cleaned, and on Dec 19 it also ran on every earlier guide that has the calendar (San Jose through San Diego, plus Kansas City through New Orleans): Denver dropped 17 past rows, San Diego 24, Boston 15. New York City and Los Angeles have no rows to drop.
   - Its intro could also name the wrong end date (Tucson said December 26 while LightsUp runs to January 10). `__fixPlanner` computes it from the rows.
+
+- **Columbus** (Dec 19): 40 of 50 cards ended (10 left). Lessons:
+  - The "Where to see Santa" quick list can hold plain text for events with no card ("Holiday Tree Lighting at The Joseph · Nov 18 · Free") and a card label for a Santa night that has ended (Wander Nights). Rebuild that `<p class="rb-n rb-c">` from cards whose Santa dates are still ahead.
+  - With only 10 cards left, day plans lean on what runs past Christmas (the library train, Conservatory Aglow, Wanderlights). Plans for the week after Christmas are fine as long as the hours quoted are for that week.
+  - The run order for a page is now: remover, prose and FAQ edits, `__fixTrips2(city)`, `__fixPlanner()`, `__fixNodes`, `trust()`, `save`, geocode, audit.
 
 ## Browser helpers (admin tab)
 
