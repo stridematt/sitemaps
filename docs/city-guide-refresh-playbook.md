@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -236,6 +236,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   their cards ran on; the same `endDate` fix as Charlotte. Five schema FAQs for a Kingsburg library craft that had
   come off were still in the FAQPage: after the removal script, filter the schema FAQ by the removed names too.
   Replaced the California city list again. Uniqueness 88.9% before that swap.
+
+- **Salt Lake City** (Dec 19): 41 of 63 cards had ended (22 left); archive PR #1503. The family plan was built on a
+  one-day Utah Symphony concert on Dec 19; rebuilt for Dec 21 around Asher Adams (Santa photos and a free Polar
+  Express screening Dec 21 to 23), the Macy's candy windows and the Temple Square lights. The "How we'd plan" list
+  pointed to library Mrs. Claus visits that had all ended and to sold-out breakfasts that came off: check the
+  `rtt-how` lists, not just the FAQ, against the cards that remain. Uniqueness 93.2%.
 
 ## Browser helpers (admin tab)
 
