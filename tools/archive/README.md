@@ -104,6 +104,61 @@ the edit with `--only`).
 | Waukegan (`/illinois-events/waukegan/best-christmas-activities`) | 2026 | 49 cards, 70 dates: 10 live, 39 past | `out/waukegan-il-2026.sql` |
 | Detroit (`/michigan-events/detroit/best-christmas-activities`) | 2026 | 47 cards, 160 dates: 20 live, 27 past | `out/detroit-mi-2026.sql` |
 | Grand Rapids (`/michigan-events/grand-rapids/best-christmas-activities`) | 2026 | 47 cards, 147 dates: 14 live, 33 past | `out/grand-rapids-mi-2026.sql` |
+| Naperville (`/illinois-events/naperville/best-christmas-activities`) | 2026 | 47 cards, 86 dates: 18 live, 29 past | `out/naperville-il-2026.sql` |
+| Raleigh (`/north-carolina-events/raleigh/best-christmas-activities`) | 2026 | 47 cards, 104 dates: 8 live, 39 past | `out/raleigh-nc-2026.sql` |
+| Tacoma (`/washington-events/tacoma/best-christmas-activities`) | 2026 | 47 cards, 84 dates: 15 live, 32 past | `out/tacoma-wa-2026.sql` |
+| Richmond (`/virginia-events/richmond/best-christmas-activities`) | 2026 | 47 cards, 102 dates: 11 live, 36 past | `out/richmond-va-2026.sql` |
+| Shreveport (`/louisiana-events/shreveport/best-christmas-activities`) | 2026 | 46 cards, 68 dates: 13 live, 33 past | `out/shreveport-la-2026.sql` |
+| Philadelphia (`/pennsylvania-events/philadelphia/best-christmas-activities`) | 2026 | 45 cards, 98 dates: 21 live, 24 past | `out/philadelphia-pa-2026.sql` |
+| Pittsburgh (`/pennsylvania-events/pittsburgh/best-christmas-activities`) | 2026 | 45 cards, 132 dates: 15 live, 30 past | `out/pittsburgh-pa-2026.sql` |
+| Plano (`/texas-events/plano/best-christmas-activities`) | 2026 | 45 cards, 133 dates: 16 live, 29 past | `out/plano-tx-2026.sql` |
+| St. Louis (`/missouri-events/st-louis/best-christmas-activities`) | 2026 | 45 cards, 131 dates: 13 live, 32 past | `out/st-louis-mo-2026.sql` |
+| Lancaster (`/pennsylvania-events/lancaster/best-christmas-activities`) | 2026 | 44 cards, 105 dates: 14 live, 30 past | `out/lancaster-pa-2026.sql` |
+| Memphis (`/tennessee-events/memphis/best-christmas-activities`) | 2026 | 44 cards, 74 dates: 12 live, 32 past | `out/memphis-tn-2026.sql` |
+| Winston-Salem (`/north-carolina-events/winston-salem/best-christmas-activities`) | 2026 | 44 cards, 82 dates: 9 live, 35 past | `out/winston-salem-nc-2026.sql` |
+| Cincinnati (`/ohio-events/cincinnati/best-christmas-activities`) | 2026 | 43 cards, 87 dates: 15 live, 28 past | `out/cincinnati-oh-2026.sql` |
+| Riverside (`/california-events/riverside/best-christmas-activities`) | 2026 | 43 cards, 73 dates: 8 live, 35 past | `out/riverside-ca-2026.sql` |
+| Baton Rouge (`/louisiana-events/baton-rouge/best-christmas-activities`) | 2026 | 40 cards, 52 dates: 9 live, 31 past | `out/baton-rouge-la-2026.sql` |
+| Corpus Christi (`/texas-events/corpus-christi/best-christmas-activities`) | 2026 | 39 cards, 61 dates: 11 live, 28 past | `out/corpus-christi-tx-2026.sql` |
+| Durham (`/north-carolina-events/durham/best-christmas-activities`) | 2026 | 39 cards, 76 dates: 8 live, 31 past | `out/durham-nc-2026.sql` |
+| Phoenix (`/arizona-events/phoenix/best-christmas-activities`) | 2026 | 39 cards, 90 dates: 12 live, 27 past | `out/phoenix-az-2026.sql` |
+| Knoxville (`/tennessee-events/knoxville/best-christmas-activities`) | 2026 | 39 cards, 69 dates: 8 live, 31 past | `out/knoxville-tn-2026.sql` |
+| Saint Paul (`/minnesota-events/saint-paul/best-christmas-activities`) | 2026 | 37 cards, 81 dates: 7 live, 30 past | `out/saint-paul-mn-2026.sql` |
+| Aurora (`/colorado-events/aurora/best-christmas-activities`) | 2026 | 36 cards, 44 dates: 8 live, 28 past | `out/aurora-co-2026.sql` |
+| Port Orange (`/florida-events/port-orange/best-christmas-activities`) | 2026 | 36 cards, 43 dates: 4 live, 32 past | `out/port-orange-fl-2026.sql` |
+| Reno (`/nevada-events/reno/best-christmas-activities`) | 2026 | 36 cards, 104 dates: 4 live, 32 past | `out/reno-nv-2026.sql` |
+| Savannah (`/georgia-events/savannah/best-christmas-activities`) | 2026 | 36 cards, 123 dates: 10 live, 26 past | `out/savannah-ga-2026.sql` |
+| Little Rock (`/arkansas-events/little-rock/best-christmas-activities`) | 2026 | 35 cards, 41 dates: 3 live, 32 past | `out/little-rock-ar-2026.sql` |
+| Oklahoma City (`/oklahoma-events/oklahoma-city/best-christmas-activities`) | 2026 | 35 cards, 64 dates: 12 live, 23 past | `out/oklahoma-city-ok-2026.sql` |
+| Omaha (`/nebraska-events/omaha/best-christmas-activities`) | 2026 | 35 cards, 119 dates: 14 live, 21 past | `out/omaha-ne-2026.sql` |
+| Stockton (`/california-events/stockton/best-christmas-activities`) | 2026 | 35 cards, 54 dates: 2 live, 33 past | `out/stockton-ca-2026.sql` |
+| Chula Vista (`/california-events/chula-vista/best-christmas-activities`) | 2026 | 33 cards, 98 dates: 10 live, 23 past | `out/chula-vista-ca-2026.sql` |
+| Fort Worth (`/texas-events/fort-worth/best-christmas-activities`) | 2026 | 32 cards, 49 dates: 8 live, 24 past | `out/fort-worth-tx-2026.sql` |
+| Lansing (`/michigan-events/lansing/best-christmas-activities`) | 2026 | 33 cards, 45 dates: 1 live, 32 past | `out/lansing-mi-2026.sql` |
+| Port Saint Lucie (`/florida-events/port-saint-lucie/best-christmas-activities`) | 2026 | 32 cards, 140 dates: 9 live, 23 past | `out/port-saint-lucie-fl-2026.sql` |
+| Springfield (`/missouri-events/springfield/best-christmas-activities`) | 2026 | 32 cards, 68 dates: 9 live, 23 past | `out/springfield-mo-2026.sql` |
+| Birmingham (`/alabama-events/birmingham/best-christmas-activities`) | 2026 | 31 cards, 100 dates: 4 live, 27 past | `out/birmingham-al-2026.sql` |
+| Buffalo (`/new-york-events/buffalo/best-christmas-activities`) | 2026 | 31 cards, 52 dates: 4 live, 27 past | `out/buffalo-ny-2026.sql` |
+| Hartford (`/connecticut-events/hartford/best-christmas-activities`) | 2026 | 31 cards, 53 dates: 7 live, 24 past | `out/hartford-ct-2026.sql` |
+| Montgomery (`/alabama-events/montgomery/best-christmas-activities`) | 2026 | 31 cards, 47 dates: 5 live, 26 past | `out/montgomery-al-2026.sql` |
+| South Bend (`/indiana-events/south-bend/best-christmas-activities`) | 2026 | 31 cards, 70 dates: 4 live, 27 past | `out/south-bend-in-2026.sql` |
+| Syracuse (`/new-york-events/syracuse/best-christmas-activities`) | 2026 | 31 cards, 47 dates: 8 live, 23 past | `out/syracuse-ny-2026.sql` |
+| Des Moines (`/iowa-events/des-moines/best-christmas-activities`) | 2026 | 31 cards, 51 dates: 5 live, 26 past | `out/des-moines-ia-2026.sql` |
+| Scottsdale (`/arizona-events/scottsdale/best-christmas-activities`) | 2026 | 30 cards, 39 dates: 6 live, 24 past | `out/scottsdale-az-2026.sql` |
+| Gainesville (`/florida-events/gainesville/best-christmas-activities`) | 2026 | 29 cards, 55 dates: 2 live, 27 past | `out/gainesville-fl-2026.sql` |
+| Virginia Beach (`/virginia-events/virginia-beach/best-christmas-activities`) | 2026 | 29 cards, 50 dates: 9 live, 20 past | `out/virginia-beach-va-2026.sql` |
+| Athens (`/georgia-events/athens/best-christmas-activities`) | 2026 | 27 cards, 33 dates: 7 live, 20 past | `out/athens-ga-2026.sql` |
+| Minneapolis (`/minnesota-events/minneapolis/best-christmas-activities`) | 2026 | 27 cards, 72 dates: 5 live, 22 past | `out/minneapolis-mn-2026.sql` |
+| Mesa (`/arizona-events/mesa/best-christmas-activities`) | 2026 | 26 cards, 53 dates: 7 live, 19 past | `out/mesa-az-2026.sql` |
+| Norfolk (`/virginia-events/norfolk/best-christmas-activities`) | 2026 | 26 cards, 28 dates: 5 live, 21 past | `out/norfolk-va-2026.sql` |
+| Topeka (`/kansas-events/topeka/best-christmas-activities`) | 2026 | 25 cards, 48 dates: 5 live, 20 past | `out/topeka-ks-2026.sql` |
+| Madison (`/wisconsin-events/madison/best-christmas-activities`) | 2026 | 24 cards, 64 dates: 9 live, 15 past | `out/madison-wi-2026.sql` |
+| Green Bay (`/wisconsin-events/green-bay/best-christmas-activities`) | 2026 | 23 cards, 58 dates: 5 live, 18 past | `out/green-bay-wi-2026.sql` |
+| Long Beach (`/california-events/long-beach/best-christmas-activities`) | 2026 | 21 cards, 56 dates: 1 live, 20 past | `out/long-beach-ca-2026.sql` |
+| Tulsa (`/oklahoma-events/tulsa/best-christmas-activities`) | 2026 | 19 cards, 60 dates: 10 live, 9 past | `out/tulsa-ok-2026.sql` |
+| Janesville (`/wisconsin-events/janesville/best-christmas-activities`) | 2026 | 17 cards, 36 dates: 7 live, 10 past | `out/janesville-wi-2026.sql` |
+| El Paso (`/texas-events/el-paso/best-christmas-activities`) | 2026 | 16 cards, 32 dates: 5 live, 11 past | `out/el-paso-tx-2026.sql` |
+| Lincoln (`/nebraska-events/lincoln/best-christmas-activities`) | 2026 | 14 cards, 23 dates: 4 live, 10 past | `out/lincoln-ne-2026.sql` |
 
 ## Read it back
 
