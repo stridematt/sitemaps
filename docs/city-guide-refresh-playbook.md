@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -549,6 +549,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - **Four cards put the page at 84.6% unique**, under the 85% bar, because the shared template is a larger share of a short page. Two new evergreen FAQs fixed it (85.3%): a free quiet-day stop and the story behind it (Dunlawton Sugar Mill Gardens and the Bongoland dinosaurs), each checked against at least two sources before writing. Add facts like these only when a search confirms them, and add them to the FAQPage too.
   - `__purge` threw on a save that returned `{"unchanged":true}` (the second pass had nothing new to unlink). It now accepts `unchanged` and goes on to the remover.
   - `city.sh` no longer prints the id list, which got cut off in tool output twice; read `ids.json` instead.
+
+- **Reno** (Dec 20): 31 of 36 cards came off; Home for the Holidays was kept, leaving 5 (2 free). Lessons:
+  - `encore.py` caught a ballpark light show whose `data-cal` stopped at Dec 18 while its When line ran to Dec 23. Add the missing nights and set the node endDate.
+  - A live card had no Event node at all (Write a Letter to Santa), so the audit showed one fewer node than cards. Build the node from a sibling node on the same page (copy, then set `@id`, name, description, dates, place and a free offer) and drop the card's schema-only FAQ set.
+  - Summary headings can use the bare city name ("What Rally found in Reno") even when the FAQs say "Reno, NV"; check which one the page uses before running `__text`.
+  - A text edit made with `__text` in visible HTML does not reach a schema answer that is not in the FAQ map; when `answers_differ` shows it, patch the schema answer with the same replacement inside `RTT.ld`.
 
 ## Browser helpers (admin tab)
 
