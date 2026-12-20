@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -242,6 +242,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   Express screening Dec 21 to 23), the Macy's candy windows and the Temple Square lights. The "How we'd plan" list
   pointed to library Mrs. Claus visits that had all ended and to sold-out breakfasts that came off: check the
   `rtt-how` lists, not just the FAQ, against the cards that remain. Uniqueness 93.2%.
+
+- **Baltimore** (Dec 19): 30 of 61 cards had ended (31 left); archive PR #1504. A `stops_missing_card` entry is not
+  always a card with the wrong id: here the card and its Event node agreed (`maryland-holiday-light-spectacular-
+  timonium-md`) and only one ItemList stop used another slug. Renaming the card broke seven references; the fix was
+  to point the one stop at the node. Check `cards_without_event` and `events_without_card` first: rename the card
+  only when the card itself has no node. Removing a dated sentence can orphan the next one ("with a 7 p.m." ended
+  one sentence and "departure from the Marriott" began the next): read the card after a cut. Uniqueness 93.9%.
 
 ## Browser helpers (admin tab)
 
