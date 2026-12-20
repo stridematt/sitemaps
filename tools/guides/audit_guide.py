@@ -57,8 +57,19 @@ def main():
                 last = max(ds) if ds else None
             except Exception: pass
         chk = re.search(r'checked <time datetime="(\d{4}-\d\d-\d\d)"', c)
-        cards.append({"id": m.group(1), "name": name, "last": last, "checked": chk.group(1) if chk else None, "html": c})
+        cal_d = {}
+        if cal:
+            try: cal_d = json.loads(H.unescape(cal.group(1)))
+            except Exception: pass
+        cards.append({"id": m.group(1), "name": name, "last": last, "checked": chk.group(1) if chk else None, "html": c,
+                      "dup": ("-".join((lambda n: n[:1] + n[-1:])(re.findall(r"\b\d+\b", cal_d.get("l") or "")))
+                              + "|" + json.dumps([x[0::3] for x in (cal_d.get("d") or []) if x]))})
+    # Two cards for one event: same street number and the same dates (Seattle had "Winterfest" and "Seattle Center Winterfest").
+    seen = {}
+    for c in cards:
+        if c["dup"].split("|")[0]: seen.setdefault(c["dup"], []).append(c["name"])
     R["cards"] = {"count": len(cards),
+                  "duplicates": [" + ".join(v) for v in seen.values() if len(v) > 1],
                   "ended": [c["name"] for c in cards if c["last"] and c["last"] < a.today],
                   "old_check": [f'{c["name"]} ({c["checked"]})' for c in cards if not c["checked"] or (today - date.fromisoformat(c["checked"])).days > a.stale_days]}
 
@@ -71,12 +82,18 @@ def main():
     # schema
     blocks = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', post, re.S)
     bad, events, lists, refs, faq_ld = 0, {}, [], [], []
+    nogeo, pagegeo = set(), []  # Matt, Dec 19 2026: every event and the page itself carry coordinates
     def walk(o):
         if isinstance(o, list): [walk(x) for x in o]; return
         if not isinstance(o, dict): return
         t = o.get("@type")
         if t == "Event" and "#event-" in str(o.get("@id", "")):
             k = re.sub(r"-\d{8,12}$", "", o["@id"].split("#event-")[1]); events.setdefault(k, []).append(str(o.get("endDate") or o.get("startDate") or ""))
+            locs = [l for l in (o.get("location") if isinstance(o.get("location"), list) else [o.get("location")]) if isinstance(l, dict) and l.get("@type") != "VirtualLocation"]
+            if not any(isinstance(l.get("geo"), dict) and l["geo"].get("latitude") is not None for l in locs): nogeo.add(k)
+        if t in ("Article", "BlogPosting", "WebPage", "CollectionPage"):
+            cl = o.get("contentLocation")
+            pagegeo.append(f'{t}:{"geo" if isinstance(cl, dict) and isinstance(cl.get("geo"), dict) else "none"}')
         if t == "ItemList" and isinstance(o.get("itemListElement"), list):
             lists.append((o.get("name") or "", o.get("numberOfItems"), len(o["itemListElement"])))
             for li in o["itemListElement"]:
@@ -92,7 +109,8 @@ def main():
                    "ended_nodes": sorted({k for k, v in events.items() if v and max(x[:10] for x in v) < a.today}),
                    "cards_without_event": sorted(ids - set(events)), "events_without_card": sorted(set(events) - ids),
                    "list_count_mismatch": [l for l in lists if l[1] is not None and l[1] != l[2]],
-                   "stops_missing_card": sorted({f"{n}: {k}" for n, k in refs if k not in ids})}
+                   "stops_missing_card": sorted({f"{n}: {k}" for n, k in refs if k not in ids}),
+                   "events_without_coordinates": sorted(nogeo), "page_location": pagegeo}
 
     # FAQ: visible <details> whose summary is a question, against FAQPage
     vis = []
@@ -126,7 +144,24 @@ def main():
             stale.append(s[:240])
     gone = json.load(open(a.gone)) if a.gone else []
     named = [s[:240] for s in sents if any(g and g.lower() in s.lower() for g in gone)]
-    R["stale"] = {"past_dates": stale, "names_removed_events": named}
+    # inside the cards too (Dec 19 2026, San Francisco): a card's own paragraphs can still point at a date that passed
+    # ("pair it with the tree lighting on November 30", "enter the lottery before November 23"). The When line and the
+    # fact list are skipped: a run's start date there is fine.
+    card_stale = []
+    for m in re.finditer(r'<section class="rtt-pe-ride[^"]*" id="(ev-[^"]+)"', post):
+        end = post.find('class="rtt-pe-ride__book"', m.start()); c = post[m.start():end if end > 0 else m.start() + 20000]
+        c = re.sub(r"<dl\b.*?</dl>|<script\b.*?</script>", " ", c, flags=re.S)
+        for para in re.findall(r"<p\b[^>]*>(.*?)</p>", c, re.S):
+            for s in re.split(r"(?<=[.!?])\s+", text(para)):
+                ds = []
+                for mo, dy in re.findall(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})\b", s):
+                    y = today.year if MONTHS[mo] >= 9 else today.year + 1
+                    if today.month < 9: y = today.year
+                    try: ds.append(date(y, MONTHS[mo], int(dy)))
+                    except ValueError: pass
+                if ds and max(ds) < today and not re.search(r"\b(was|were|ran|opened|began|started|held|lit|ended|closed|since|in (19|20)\d\d)\b", s):
+                    card_stale.append(m.group(1)[3:40] + " :: " + s[:200])
+    R["stale"] = {"past_dates": stale, "names_removed_events": named, "inside_cards": card_stale}
 
     R["trust"] = {"gate": len(re.findall(r'<section class="rtt-ul\b', prose)), "book_promo": plain.count("Look inside the book"),
                   "min_read": len(re.findall(r"\bmin read\b", post)), "designed_by_us": plain.lower().count("designed by us"),
