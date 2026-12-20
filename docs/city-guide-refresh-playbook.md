@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -510,6 +510,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Its five event FAQs also stayed in the FAQPage after the visible ones went. Drop schema FAQs by name pattern for every removed event that had its own FAQ set.
   - Guides with long history FAQs (Goudchaux's, the old depot, Papa Noel) keep most of their uniqueness after a big cut; Baton Rouge stayed at 92.5% with 9 cards. The history answers only need edits where they quote a 2026 date that has passed (Barks and Bright nights, the Lutcher festival).
   - A "regex across the whole page" for one list item (`<li>[^]*?Polar Express[^]*?</li>`) can match from the first `<li>` on the page. Find the item through the DOM under its h3 instead.
+
+- **Corpus Christi** (Dec 20): 28 of 39 cards ended (11 left, 4 free). Lessons:
+  - **Do not wait inside the admin tab's JavaScript.** Twice a `setTimeout` of 35 to 45 seconds inside one `javascript_tool` call froze Chrome's connection, and once it restarted Chrome and dropped the tab group. Start `RTT.geoRun` and return straight away, sleep in Bash, then call `RTT.geoMiss()` in a second call.
+  - After a Chrome restart the admin tab has a new id. Open `/config/` in the new group and run `eval(localStorage.rttlib); eval(localStorage.rttremove); eval(localStorage.rttpast); eval(localStorage.rttcity)`. `rttcity` holds the per-city helpers `__plans`, `__purge`, `__text`, `__std`, `__finish`, `__geo` and `__seo`.
+  - Nominatim answers fetches from the admin tab directly, so a second research tab is not needed for geocoding. For a street segment ("Chaparral St between Taylor and Lomax") or a town square address it cannot find, use the street or town point and say so in the PR notes.
+  - Lede sentences that promise a dated highlight ("Our kids would ask first for the Illuminated Boat Parade on December 5") need a rewrite toward what is still on, even when the lede has no link to a removed card.
 
 ## Browser helpers (admin tab)
 
