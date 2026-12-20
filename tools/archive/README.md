@@ -129,6 +129,7 @@ the edit with `--only`).
 | Reno (`/nevada-events/reno/best-christmas-activities`) | 2026 | 36 cards, 104 dates: 4 live, 32 past | `out/reno-nv-2026.sql` |
 | Savannah (`/georgia-events/savannah/best-christmas-activities`) | 2026 | 36 cards, 123 dates: 10 live, 26 past | `out/savannah-ga-2026.sql` |
 | Little Rock (`/arkansas-events/little-rock/best-christmas-activities`) | 2026 | 35 cards, 41 dates: 3 live, 32 past | `out/little-rock-ar-2026.sql` |
+| Oklahoma City (`/oklahoma-events/oklahoma-city/best-christmas-activities`) | 2026 | 35 cards, 64 dates: 12 live, 23 past | `out/oklahoma-city-ok-2026.sql` |
 
 ## Read it back
 
