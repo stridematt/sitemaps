@@ -115,6 +115,7 @@ the edit with `--only`).
 | St. Louis (`/missouri-events/st-louis/best-christmas-activities`) | 2026 | 45 cards, 131 dates: 13 live, 32 past | `out/st-louis-mo-2026.sql` |
 | Lancaster (`/pennsylvania-events/lancaster/best-christmas-activities`) | 2026 | 44 cards, 105 dates: 14 live, 30 past | `out/lancaster-pa-2026.sql` |
 | Memphis (`/tennessee-events/memphis/best-christmas-activities`) | 2026 | 44 cards, 74 dates: 12 live, 32 past | `out/memphis-tn-2026.sql` |
+| Winston-Salem (`/north-carolina-events/winston-salem/best-christmas-activities`) | 2026 | 44 cards, 82 dates: 9 live, 35 past | `out/winston-salem-nc-2026.sql` |
 
 ## Read it back
 
