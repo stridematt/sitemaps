@@ -84,6 +84,7 @@ the edit with `--only`).
 | Nashville (`/tennessee-events/nashville/best-christmas-activities`) | 2026 | 59 cards, 123 dates: 24 live, 35 past | `out/nashville-tn-2026.sql` |
 | Santa Rosa (`/california-events/santa-rosa/best-christmas-activities`) | 2026 | 59 cards, 129 dates: 18 live, 41 past | `out/santa-rosa-ca-2026.sql` |
 | Greensboro (`/north-carolina-events/greensboro/best-christmas-activities`) | 2026 | 59 cards, 135 dates: 12 live, 47 past | `out/greensboro-nc-2026.sql` |
+| Dallas (`/texas-events/dallas/best-christmas-activities`) | 2026 | 57 cards, 103 dates: 20 live, 37 past | `out/dallas-tx-2026.sql` |
 
 ## Read it back
 
