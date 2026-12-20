@@ -139,6 +139,7 @@ the edit with `--only`).
 | Springfield (`/missouri-events/springfield/best-christmas-activities`) | 2026 | 32 cards, 68 dates: 9 live, 23 past | `out/springfield-mo-2026.sql` |
 | Birmingham (`/alabama-events/birmingham/best-christmas-activities`) | 2026 | 31 cards, 100 dates: 4 live, 27 past | `out/birmingham-al-2026.sql` |
 | Buffalo (`/new-york-events/buffalo/best-christmas-activities`) | 2026 | 31 cards, 52 dates: 4 live, 27 past | `out/buffalo-ny-2026.sql` |
+| Hartford (`/connecticut-events/hartford/best-christmas-activities`) | 2026 | 31 cards, 53 dates: 7 live, 24 past | `out/hartford-ct-2026.sql` |
 
 ## Read it back
 
