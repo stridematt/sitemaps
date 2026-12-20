@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -314,6 +314,17 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
     Saturday, December 5") both named a date that has passed. Grep for the weekday-plus-date pattern after the plans.
   - A marina known only by its dead-end road (Port Sanibel Marina, Port Comfort Rd, 33908) can take the road's point
     when the ZIP and the area (Punta Rassa) match; note it here.
+
+- **Boston** (Dec 19): 38 of 56 cards ended (18 left). Lessons:
+  - Shows with one Event node per performance can have nodes only for the first few dates (Urban Nutcracker had Dec
+    12, 13 and 17, none for Dec 18 to 20). Dropping the past nodes left the card with none. Before removing per-date
+    nodes, count the ones that stay; if none would, copy one, set it to a remaining date and give it the date suffix,
+    and point its ItemList stop at it.
+  - `RTT.ld` runs on every JSON-LD block. When inserting a node into `@graph`, guard on the block (the one holding
+    BlogPosting), or it lands twice: once next to the TouristTrips too.
+  - `/tmp/corpus` already holds an older copy of some guides (massachusetts-events_boston.html), which drags the
+    uniqueness score to 15%. Leave the guide's own older copies out of the comparison set.
+  - Apostrophes in stored HTML can be `&#x27;` in one place and `'` in another; match both in regex.
 
 ## Browser helpers (admin tab)
 
