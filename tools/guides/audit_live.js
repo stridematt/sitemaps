@@ -10,9 +10,11 @@ const R = { title: d.title, h1: T(d.querySelector("h1")), description: (d.queryS
 const cards = [...d.querySelectorAll("section.rtt-pe-ride")];
 R.cards = cards.length;
 // schema
-let bad = 0, ev = {}, faq = [], lists = [], refs = [];
+let bad = 0, ev = {}, faq = [], lists = [], refs = [], noGeo = new Set(), pageGeo = [];
 const walk = (o) => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== "object") return;
-  if (o["@type"] === "Event" && /#event-/.test(o["@id"] || "")) { const k = o["@id"].split("#event-")[1].replace(/-\d{8,12}$/, ""); (ev[k] = ev[k] || []).push(String(o.endDate || o.startDate || "").slice(0, 10)); }
+  if (o["@type"] === "Event" && /#event-/.test(o["@id"] || "")) { const k = o["@id"].split("#event-")[1].replace(/-\d{8,12}$/, ""); (ev[k] = ev[k] || []).push(String(o.endDate || o.startDate || "").slice(0, 10));
+    if (![].concat(o.location || []).some((l) => l && l.geo && l.geo.latitude != null)) noGeo.add(k); }
+  if (/^(Article|BlogPosting|WebPage|CollectionPage)$/.test([].concat(o["@type"]).join())) pageGeo.push(o["@type"] + ":" + (o.contentLocation && o.contentLocation.geo ? "geo" : "none"));
   if (o["@type"] === "FAQPage") faq.push(...(o.mainEntity || []).map((q) => [String(q.name).trim(), String((q.acceptedAnswer || {}).text || "")]));
   if (o["@type"] === "ItemList" && Array.isArray(o.itemListElement)) { lists.push([o.name, o.numberOfItems, o.itemListElement.length]);
     o.itemListElement.forEach((li) => { const id = li && li.item && li.item["@id"]; if (id && /#event-/.test(id)) refs.push([o.name, id.split("#event-")[1].replace(/-\d{8,12}$/, "")]); }); }
@@ -21,7 +23,8 @@ d.querySelectorAll('script[type="application/ld+json"]').forEach((s) => { try { 
 const ids = new Set(cards.map((c) => c.id.slice(3)));
 R.schema = { bad, events: Object.keys(ev).length, ended: Object.keys(ev).filter((k) => ev[k].length && ev[k].sort().pop() < today),
   cardsNoEvent: [...ids].filter((k) => !ev[k]), eventsNoCard: Object.keys(ev).filter((k) => !ids.has(k)),
-  listMismatch: lists.filter((l) => l[1] != null && l[1] !== l[2]), stopsMissing: [...new Set(refs.filter((r) => !ids.has(r[1])).map((r) => r[0] + ": " + r[1]))] };
+  listMismatch: lists.filter((l) => l[1] != null && l[1] !== l[2]), stopsMissing: [...new Set(refs.filter((r) => !ids.has(r[1])).map((r) => r[0] + ": " + r[1]))],
+  noCoordinates: [...noGeo], pageLocation: pageGeo };
 // FAQ
 const vis = [...d.querySelectorAll("details > summary")].map((s) => T(s)).filter((q) => q.endsWith("?"));
 const n = (s) => s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]/g, "");

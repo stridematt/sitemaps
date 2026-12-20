@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -70,6 +70,31 @@ computed, rewrite the sentence without it.
   (`tools/guides/audit_guide.py` lists them: holiday magic, elevate, nestled, vibrant, unforgettable ...).
 - `&#x27;` inside JSON-LD breaks matching. Replace with `'`.
 
+## 4b. Coordinates (every event and the page)
+
+Matt, Dec 19 2026: every event's place has latitude and longitude, and the page's schema has the city's coordinates.
+
+1. On the live page in Chrome, list every Event node whose location has no `geo` (name, street, town, ZIP).
+2. Look each address up on OpenStreetMap from that tab (Nominatim, `format=jsonv2`, `countrycodes=us`, one request a
+   second): first `street=` + `city=` + `state=` + `postalcode=`, then without the ZIP, then the venue name with the
+   town. Accept a result only when the ZIP or town matches and, for a street hit, the house number is in the result.
+   A wrong ZIP on our card with the right house number is fine (the Athenaeum, Macy's State Street).
+3. What is left (no house number, intersections, "1200 block of", a name in the street field) goes by its landmark:
+   "The Rink at Rockefeller Center", "Greeley Square", "Metropolitan Opera House". Never guess a number. An event with no
+   single place (the CTA Holiday Train across Chicago) takes the city's coordinates.
+4. Check every result is within about 100 km of the city (Campo at 66 km is real), then write
+   `geo: {"@type":"GeoCoordinates", latitude, longitude}` into each Event's `location` Place in the stored post.
+5. Give the page's BlogPosting and WebPage nodes in the stored post a `contentLocation` Place with the city's
+   coordinates (rally-events D1 `places`, e.g. `US-CA/san-jose` 37.3394, -121.895). Squarespace's own small Article node
+   can't be edited from the post: the Worker copies the page's contentLocation onto it (`pagegeo.js`, PR #1491).
+6. `audit_guide.py` reports `events_without_coordinates` (must be 0) and `page_location` (every node "geo"); the live
+   audit reports `noCoordinates` and `pageLocation`. Cards the Worker adds from D1 (NYC's Wollman Rink) take their
+   coordinates from D1, so check the live page too.
+7. Moving data between Chrome tabs: window variables reset on a new origin. Carry the results in the URL hash to the
+   admin tab, keep them in localStorage there while saving, then clear both.
+
+Done Dec 19 for Chicago (39 added), Los Angeles (27), San Diego (31), New York City (30) and San Jose (15): 142 events.
+
 ## 5. Ads (Mediavine)
 
 - First ad after the intro: PR #1483 (`lede()` in `worker/src/mediavine.js`) moves any `aside.rtt-ad--mv` before
@@ -90,7 +115,7 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 
 1. Stored: `python3 tools/guides/audit_guide.py page.html --today YYYY-MM-DD --gone gone.json`.
 2. Live (after the ~10 minute Worker cache): run `tools/guides/audit_live.js` in the guide's tab. Expect 0 bad
-   schema, 0 ended, 0 stopsMissing, no schemaOnly FAQ that is stale, no stale sentences, gate 0, book false.
+   schema, 0 ended, 0 stopsMissing, 0 noCoordinates, every pageLocation "geo", no schemaOnly FAQ that is stale, no stale sentences, gate 0, book false.
 3. Add the city to the morning archive task so ended events keep coming off every day.
 4. Give Matt the URL with 5 keywords. Agents never request indexing; Matt decides whether to.
 
@@ -113,3 +138,122 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   card. `audit_guide.py` now flags sentences whose dates, with or without a year, are all in the past unless written in
   the past tense. Removed-event names can hide behind a different apostrophe (Children’s vs Children's): search both.
   NYC follow-up the same day: two event FAQs still said Bryant Park "opens October 28" and Santaland "opens November 27".
+- **San Francisco** (Dec 19): 39 of 71 cards had ended (32 left); archive PR #1493. All three day plans were built on
+  dates that had passed (Dec 5, 10, 12) and two stops had ended, so the plans and their TouristTrip schema were rebuilt
+  around Dec 22 and 23 with stops that run then (check each stop's own dates, Lightscape and ZooLights skip some nights).
+  The "Plan the season" timeline (`li.rtt-plan__row`) kept rows whose `#ev-` anchor had no card any more: drop any row
+  whose anchor has no card. Five FAQ questions about the Sausalito boat parade survived removal because the card was
+  named "Sausalito 39th Annual Lighted Boat Parade and Fireworks": search the FAQ for the short name too. One SF Ballet
+  card had Event nodes only for its first three dates (all past): one node spanning the run is enough. The page
+  cross-linked to Philadelphia as "the biggest list in the area": cross-links must be nearby guides.
+  Card text also held past dates ("pair it with the tree lighting on November 30", "enter the lottery before
+  November 23"): `audit_guide.py` now lists these under `inside_cards`. `uniqueness.py` now skips the shared UI (card
+  fact lists, share buttons, the shop box, the email gate) and must not be given the guide itself as a comparison.
+  San Francisco: 86.7%.
+
+- **Seattle** (Dec 19): 29 of 71 cards had ended (42 left); archive PR #1495. Two cards were the same event
+  ("Winterfest" and "Seattle Center Winterfest": same Armory train, same dates), which also put "Winterfest" twice in
+  the Worker's meta description. One came off (41 left) and every count in the FAQ, summary and schema moved with it:
+  `audit_guide.py` now lists `duplicates` (cards with the same street number, ZIP and dates; review each, some are
+  separate events at one venue). The date-night plan sent couples to a Christmas Ship sailing from Pier 55, but the
+  ship's last week leaves Kirkland (Dec 19 to 22) and Lake Union Park (Dec 23): when a stop moves dock or venue by
+  night, check the host's schedule for the plan's own date. In-card leftovers were mostly parent tips tied to a past
+  date (a $5 night before Dec 14, a Dec 6 sensory dive); a tip that only works on a past date comes out whole
+  (`<p class="rtt-ev__tip">`). A linked name splits a sentence across tags ("Occidental Square rink</a> returns"),
+  so a plain text replace finds nothing: look at the raw HTML first. Coordinates: 35 events by address, four by
+  landmark (Tulalip Amphitheatre, Bellevue Square for Snowflake Lane, Redmond Downtown Park, Meydenbauer Center).
+  Seattle: 88.7%.
+- Also from Seattle: the Worker title and description count only events still ahead today, so a card ending tonight
+  (San Francisco's San Rafael boat parade on Dec 19) can make the title say 31 while the page shows 32. It settles the
+  next morning when the daily task archives it; no fix needed.
+
+- **Denver** (Dec 19): 36 of 70 cards had ended (34 left); archive PR #1496. Ten ended Event nodes were Polar Express
+  departures copied in from the train ride page (`#event-2026-12-03-1700` and so on) with no card of their own:
+  drop every dated departure node before today. Two of three day plans were built on past dates (the kids plan on a
+  Tattered Cover reindeer hour, Dec 13; the family plan on Dec 19 with a Parade of Lights footnote): rebuilt for
+  Dec 20 and Dec 22 around stops whose hosts list those days (Colorado Ballet's own calendar has a 1 pm matinee on
+  Dec 22). The "biggest", "free", "Santa", "shows" and "lights" FAQ answers in the schema still said 63 events and
+  named November events: recount them from the cards and name two events that are still ahead. A count of free cards
+  is `data-xf-fl` containing `free`, not the old summary minus the removed ones (the summary had been one short).
+  `RTT.stamp` matches on the start of a name, so "the nutcracker" also stamped two other Nutcracker cards that were
+  not rechecked: give stamp a name long enough to be unique, and put back any date it should not have changed.
+  The sensory and access list kept five sessions that had passed, and the trains list two rides: check those lists
+  line by line. Uniqueness 89.3%.
+
+- **Jacksonville** (Dec 19): 38 of 70 cards had ended (32 left); archive PR #1497. The summary said "1 free events"
+  because it had claimed 20 when 27 cards were free: always recount free from the cards. The Glowing Gardens card id
+  (`ev-glowing-gardens-jacksonville-fl`) did not match its Event node (`#event-jacksonville-glowing-gardens`), so the
+  audit showed a card with no event and an ItemList stop with no card: rename the card id (and its `-h` heading id,
+  and any `#event-` reference to the old slug) to the node's, never the `/christmas-events/` page slug. The kids
+  plan (Dec 5) was rebuilt for Monday Dec 21 around a free library gingerbread hour and the Riverside rink, whose
+  weekday hours start at 4 pm. A card ZIP was wrong (Tulua Springfield at 1705 N Main St said 32233; the geocoder
+  returned 32206): when the geocoder disagrees with a card's ZIP, check and fix the card. An FAQ question "When is
+  Light-Up! Night" carried an exclamation mark from the event's own name: drop it from the question. Uniqueness 87.7%.
+
+- **Sacramento** (Dec 19): 34 of 66 cards had ended (32 left); archive PR #1498. All three day plans were on past
+  dates (Dec 5, 13 and 18) and two stops had ended; rebuilt for Dec 20, 22 and 23 from the hosts' own schedules
+  (Theatre of Lights: Sundays at 6:30, plus Dec 23 and 24; the Ballet's 7 pm shows on Dec 22 and 23), and the three
+  TouristTrip nodes were written fresh as JSON rather than patched. Eight event FAQs about past tree lightings (Fair
+  Oaks, Orangevale, Citrus Heights, Folsom) sat in the schema and three of them on the page: remove a past event's
+  FAQ from both (`RTT.ld` to filter `mainEntity`, and the matching `<details>`). Removing every item under "Calmer by
+  design" left an empty heading: delete the empty group. The "Looking further afield" list of every California city
+  was shared again; replaced with a sentence about the nearest guides. Uniqueness was 81.3% with the site navigation
+  counted; `uniqueness.py` now also skips the per-card weekly email box (`rtt-alc`), the nearby-cities nav (`rtt-nb`),
+  the "More for Christmas week at home" links and the area towns line (`rb-n`), which every guide carries. Measured
+  that way: Sacramento 91.1%, San Francisco 92.5%, Denver 94.5%, Jacksonville 93.6%.
+
+- **West Palm Beach** (Dec 19): 37 of 65 cards had ended (28 left), then two duplicates came off (26 left); archive PR
+  #1499 marks them `removed`. The CityPlace snowfall had two cards (one free with a vague address, one with the
+  street), and the Cox Science Center Noon Year's Eve had two. All three day plans were rebuilt (Dec 21, 22 and 23);
+  the date plan's fallback named two Kravis concerts that had already played. A "Built for sensory needs" group held
+  only a Dec 5 session: removing it leaves an empty group, so delete the group and fix the sentence that counted it.
+  **`RTT.rx` does not expand `$1` in a replacement string** (it passes the string through a function): a `$1`
+  replacement wrote a literal "$1, then the $3" into Sacramento's "How we'd plan" list and "$1 sailed" into West
+  Palm Beach's history. Write the full text, or pass a function. After any `rx` with groups, grep the stored page for
+  `\$[0-9]`. When building ids from a page with a regex, anchor the id's closing quote: one lookup returned
+  `holiday-in-paradise" aria-labelledby=` and it went into three TouristTrip stops until fixed.
+
+- **Atlanta** (Dec 19): 32 of 65 cards had ended (33 left); archive PR #1500. **Load the post again after the removal
+  script saves**: `__rttRemove` saves on its own, and edits made on the copy loaded before it would put the removed
+  cards back. `RTT.save` refused (65 cards found, 33 expected), which is what the card count check is for; the edits
+  were redone on a fresh load, keeping the geocoding results (`S.geo`) across the reload. The "Christmas events in
+  towns near Atlanta" section named two dated events per town, all of them past: keep the town links and drop the
+  event names. Geocoding a bare place name can land in the wrong state or county ("Decatur, Georgia" returned
+  Decatur County, 300 km away); `geoSet` skips the distance check, so give the county or a street, and look at the
+  result. The Holiday Ride-on Train card had no Event node at all; one was written from the card's own data.
+  Uniqueness 94.3%.
+
+- **Charlotte** (Dec 19): 42 of 63 cards had ended (21 left); archive PR #1501. Three runs (the Grinch musical, the
+  Nutcracker, Doggie on My Doorstep) each had one Event node dated to their first performance, so the live audit
+  would call them ended while the cards ran to Dec 23: stretch `endDate` to the run's last date (node ids carry a
+  `-YYYYMMDD` suffix, so match the start of the id). The kids plan's evening stop (a free Polar Express movie on
+  Dec 12) had ended; the plan moved to Tuesday Dec 22 with a weekday Grinch show and the Ballantyne lights, whose
+  closed nights the card lists. Uniqueness 92.6%.
+
+- **Fresno** (Dec 19): 38 of 61 cards had ended (23 left); archive PR #1502. Every plan was built on Dec 11 to 13
+  (parade, fairgrounds, LAF Nutcracker, art museum day, all ended); rebuilt for Dec 20, 21 and 26 from the cards'
+  own schedules (ZooLights lists Dec 26 as an open night). Four more Event nodes ended on their first date while
+  their cards ran on; the same `endDate` fix as Charlotte. Five schema FAQs for a Kingsburg library craft that had
+  come off were still in the FAQPage: after the removal script, filter the schema FAQ by the removed names too.
+  Replaced the California city list again. Uniqueness 88.9% before that swap.
+
+- **Salt Lake City** (Dec 19): 41 of 63 cards had ended (22 left); archive PR #1503. The family plan was built on a
+  one-day Utah Symphony concert on Dec 19; rebuilt for Dec 21 around Asher Adams (Santa photos and a free Polar
+  Express screening Dec 21 to 23), the Macy's candy windows and the Temple Square lights. The "How we'd plan" list
+  pointed to library Mrs. Claus visits that had all ended and to sold-out breakfasts that came off: check the
+  `rtt-how` lists, not just the FAQ, against the cards that remain. Uniqueness 93.2%.
+
+- **Baltimore** (Dec 19): 30 of 61 cards had ended (31 left); archive PR #1504. A `stops_missing_card` entry is not
+  always a card with the wrong id: here the card and its Event node agreed (`maryland-holiday-light-spectacular-
+  timonium-md`) and only one ItemList stop used another slug. Renaming the card broke seven references; the fix was
+  to point the one stop at the node. Check `cards_without_event` and `events_without_card` first: rename the card
+  only when the card itself has no node. Removing a dated sentence can orphan the next one ("with a 7 p.m." ended
+  one sentence and "departure from the Marriott" began the next): read the card after a cut. Uniqueness 93.9%.
+
+## Browser helpers (admin tab)
+
+To save tokens, the admin tab keeps two helpers in localStorage: `rttlib` (window.RTT: load, rep, rx, cut, trust,
+stamp, when, ld, dropEvent, save, geoNeed, geoRun, geoQ, geoSet, geoApply) and `rttremove` (window.__rttRemove, the
+removal script reading window.__C, __I, __IDS, __FREE). Load once per page with `if(!window.RTT)eval(localStorage.rttlib)`;
+evaluating it again starts a new RTT and loses any geocoding in progress. If localStorage was cleared, paste them again
+from this repo's `tools/guides/` copies.
