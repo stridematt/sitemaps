@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -544,6 +544,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - When the remaining events sit at one venue, write the plans as a day inside it (breakfast, ICE, tubing, Mrs. Claus) and say so in the summary instead of padding with ended events.
   - Another orphan node survived from a card whose id differs from its node (`ev-santas-grand-arrival-aurora-co` and `#event-aurora-santa-s-grand-arrival`), with its own FAQ set in the schema. Remove both by slug fragment and drop the FAQs by name pattern (`Town Center at Aurora|Santa on the Trolley`).
   - Run `__fixJump` on every page after its SEO update: with no free cards it now removes the Free link and still sets the paid count (Aurora said 18 paid for 8 cards).
+
+- **Port Orange** (Dec 20): 32 of 36 cards ended (4 left, none free). Lessons:
+  - **Four cards put the page at 84.6% unique**, under the 85% bar, because the shared template is a larger share of a short page. Two new evergreen FAQs fixed it (85.3%): a free quiet-day stop and the story behind it (Dunlawton Sugar Mill Gardens and the Bongoland dinosaurs), each checked against at least two sources before writing. Add facts like these only when a search confirms them, and add them to the FAQPage too.
+  - `__purge` threw on a save that returned `{"unchanged":true}` (the second pass had nothing new to unlink). It now accepts `unchanged` and goes on to the remover.
+  - `city.sh` no longer prints the id list, which got cut off in tool output twice; read `ids.json` instead.
 
 ## Browser helpers (admin tab)
 
