@@ -91,6 +91,7 @@ the edit with `--only`).
 | New Orleans (`/louisiana-events/new-orleans/best-christmas-activities`) | 2026 | 55 cards, 100 dates: 20 live, 35 past | `out/new-orleans-la-2026.sql` |
 | Houston (`/texas-events/houston/best-christmas-activities`) | 2026 | 54 cards, 146 dates: 22 live, 32 past | `out/houston-tx-2026.sql` |
 | Wichita (`/kansas-events/wichita/best-christmas-activities`) | 2026 | 56 cards, 153 dates: 19 live, 37 past | `out/wichita-ks-2026.sql` |
+| Cleveland (`/ohio-events/cleveland/best-christmas-activities`) | 2026 | 53 cards, 138 dates: 27 live, 26 past | `out/cleveland-oh-2026.sql` |
 
 ## Read it back
 
