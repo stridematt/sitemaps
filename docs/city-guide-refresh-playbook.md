@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -564,6 +564,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - With 3 cards the page started at 80.1% unique. Rewriting the template FAQs, summary and lede from the cards that are left brought it to 85.6%, because the generated answers ("Rally Takes the Train has confirmed 30 events ...") were the most shared text. Measure uniqueness again after the text pass before adding anything new.
   - The top picks glance list can hold a per-event question ("When is the Little Rock Holiday Parade in 2026?") for an ended event. Remove that `dt`/`dd` pair with its wrapper.
   - The long history FAQs (the 1938 Capitol lights, the disco dome, The Jackson 5 as grand marshals) are what keep a thin page worth reading; keep them all.
+
+- **Oklahoma City** (Dec 20): 23 of 35 cards ended (12 left, 4 free). Lessons:
+  - The guide calls itself "OKC" in the summary heading ("What Rally found in OKC") but "Oklahoma City" in the FAQs; run `__text` twice, once per name, when they differ.
+  - When the only sensory option left is a different event (the ballet's sensory-friendly Nutcracker on Dec 21 instead of the sensory Polar Express on Dec 13), swap the plan-group item and the trains note to it rather than leaving the group empty.
 
 ## Browser helpers (admin tab)
 
