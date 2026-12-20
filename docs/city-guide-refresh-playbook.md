@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -393,6 +393,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - `window.__fixTrips2(city)` (defined in the admin tab) rebuilds each TouristTrip from its `details[data-plan]` block: name by audience, description from the stop names and the lede's day and date, itinerary from the `#ev-` links that have an Event node. It also drops ItemList entries whose Event node is gone. Run it after any plan rewrite, before `save`.
   - The calendar intro "The first is X on November N" names a removed card when the first card ended. Replace it with "The last event runs to ..." (the regex must allow `&#x27;` inside the name).
   - The glance block's "The first event on this page is ..." can name a removed card too.
+
+- **Portland** (Dec 19): 24 of 50 cards ended (26 left). Lessons:
+  - Chicago, Los Angeles and San Diego are already under "Done so far" and are kept current by the morning task. Check that list before running prep; I ran prep on Chicago by mistake and reverted the archive commit on the shared branch.
+  - Five schema-only FAQs about the Pioneer Courthouse Square tree lighting (November 27) sat in the FAQPage with no visible copy. Drop schema-only FAQs about an ended event; keep the one the Worker hides on purpose.
+  - Sold-out notes ("the November 28 sailing is already sold out") are past-date facts too. Remove them from the When line and the card body.
+  - A who line or plan that leaned on a car-free night that has passed (Peacock Lane, December 15 and 16) now points to the nights still ahead, when cars roll through slowly.
 
 ## Browser helpers (admin tab)
 
