@@ -111,6 +111,7 @@ the edit with `--only`).
 | Shreveport (`/louisiana-events/shreveport/best-christmas-activities`) | 2026 | 46 cards, 68 dates: 13 live, 33 past | `out/shreveport-la-2026.sql` |
 | Philadelphia (`/pennsylvania-events/philadelphia/best-christmas-activities`) | 2026 | 45 cards, 98 dates: 21 live, 24 past | `out/philadelphia-pa-2026.sql` |
 | Pittsburgh (`/pennsylvania-events/pittsburgh/best-christmas-activities`) | 2026 | 45 cards, 132 dates: 15 live, 30 past | `out/pittsburgh-pa-2026.sql` |
+| Plano (`/texas-events/plano/best-christmas-activities`) | 2026 | 45 cards, 133 dates: 16 live, 29 past | `out/plano-tx-2026.sql` |
 
 ## Read it back
 
