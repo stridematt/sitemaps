@@ -4,7 +4,7 @@
  "city_pages": 4737,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 24747,
+ "event_pages_listed": 24680,
  "count_mismatch": [
   [
    "/christmas-events/aalborg-dk",
@@ -2704,7 +2704,7 @@
   [
    "/christmas-events/detroit-mi",
    25,
-   23
+   20
   ],
   [
    "/christmas-events/diekirch-lu",
@@ -3919,7 +3919,7 @@
   [
    "/christmas-events/gurnee-il",
    4,
-   17
+   10
   ],
   [
    "/christmas-events/gyor-hu",
@@ -7199,7 +7199,7 @@
   [
    "/christmas-events/mundelein-il",
    4,
-   17
+   10
   ],
   [
    "/christmas-events/murfreesboro-tn",
