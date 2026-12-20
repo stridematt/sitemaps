@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -342,6 +342,14 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - ItemList stops can name an event that is neither a card nor a node (`metairie-santa-s-arrival-celebration-at-
     lakeside`); `stops_missing_card` catches it, and the stop comes out of the list.
   - TouristTrip `name` can carry the old day ("A Christmas Sunday ..."); update the name along with the description.
+
+- **Houston** (Dec 19): 32 of 54 cards ended (22 left). Lessons:
+  - `curl` on the www host now returns a bot block ("Boop"). Always fetch the stored page from the `squarespace.com` host for audits.
+  - `RTT.geoApply` changes the page in memory only. Call `RTT.save(n)` after it, then re-audit; the first audit after geoApply still showed 22 events without coordinates.
+  - The street geocoder missed 16 of 22 Houston addresses. Landmark coordinates (zoo, museum, park, theater, mall) were set by hand with `geoSet`; none rest on a street-only hit.
+  - Count "ticketed or paid" from the Cost line, not from the card total. Cards that say "Price not listed" or "No admission price listed" are not counted as paid (Houston: 18, not 21).
+  - Official titles with an exclamation mark (Junie B. in Jingle Bells, Batman Smells!) go into our own prose without it, matching the card title.
+  - When a plan's swap line pointed at a past free event, swap it for a still running free or low cost one nearby (Snow Flurry next to Hermann Park, Market Street in Lights) instead of deleting the line.
 
 ## Browser helpers (admin tab)
 
