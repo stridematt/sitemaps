@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T19:53Z",
+ "generated": "2026-12-20T05:22Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -2636,8 +2636,7 @@
      "stroller_no",
      "No strollers on board"
     ]
-   ],
-   "sold_times": {}
+   ]
   },
   {
    "about": [
@@ -5981,7 +5980,7 @@
    ],
    "sched_src": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
    "sched_checked": "2026-12-14",
-   "departures": 33,
+   "departures": 32,
    "status_note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
    "status_checked": "2026-12-19",
@@ -10666,7 +10665,6 @@
     ]
    },
    "sold_dates": [
-    "2026-12-19",
     "2026-12-23",
     "2026-12-26"
    ],
@@ -12486,6 +12484,15 @@
      "14:15"
     ]
    },
+   "sold_times": {
+    "2026-12-19": [
+     "12:00",
+     "14:15"
+    ]
+   },
+   "sold_dates": [
+    "2026-12-19"
+   ],
    "tiers": [
     [
      "Naugatuck Lounge Seats",
@@ -12941,15 +12948,6 @@
     "Woodbury",
     1,
     10
-   ],
-   "sold_times": {
-    "2026-12-19": [
-     "12:00",
-     "14:15"
-    ]
-   },
-   "sold_dates": [
-    "2026-12-19"
    ]
   },
   {
@@ -13069,6 +13067,14 @@
     "2026-12-23": [
      "17:00",
      "19:15"
+    ]
+   },
+   "sold_dates": [
+    "2026-12-20"
+   ],
+   "sold_times": {
+    "2026-12-23": [
+     "17:00"
     ]
    },
    "tiers": [
@@ -13482,14 +13488,6 @@
     "Woodbury",
     1,
     10
-   ],
-   "sold_times": {
-    "2026-12-23": [
-     "17:00"
-    ]
-   },
-   "sold_dates": [
-    "2026-12-20"
    ]
   },
   {
@@ -14046,16 +14044,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -14352,16 +14350,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -16438,6 +16436,21 @@
      "16:00"
     ]
    },
+   "sold_times": {
+    "2026-12-18": [
+     "10:00",
+     "13:00"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "13:00",
+     "16:00"
+    ],
+    "2026-12-20": [
+     "16:00"
+    ]
+   },
+   "sold_dates": [],
    "tiers": [
     [
      "Open Air Car 2374",
@@ -16496,7 +16509,7 @@
     "text": "Book a First Class table for four in the dining car, open to all ages, so the whole family rides together for the 2-hour trip with Santa."
    },
    "story": {
-    "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring; the days still to come are December 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child.",
+    "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring; the last two days are Saturday, December 19 and Sunday, December 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child.",
     "sections": [
      {
       "h": "A new train for Sebring",
@@ -16526,7 +16539,7 @@
      {
       "h": "Which Sebring date",
       "p": [
-       "December 6 is a Sunday, the steam day and the only Sebring date before mid-month. December 18 is a Friday, a good choice for families who can leave work early and want to avoid the weekend; December 19 and 20 are the Saturday and Sunday before Christmas week, which are likely to be the busiest. With three trains on each date, a family that finds the 1:00 pm train full can usually look at the 10:00 am or 4:00 pm on the same day before changing dates."
+       "December 6 is a Sunday, the steam day and the only Sebring date before mid-month. December 18 was a Friday. The last two dates, Saturday, December 19 and Sunday, December 20, are the weekend before Christmas week and the busiest of the season. If a Saturday train is full, Sunday, the final day, has the same three departures."
       ]
      },
      {
@@ -16551,7 +16564,7 @@
     "qa": [
      [
       "When is the Santa Express in Sebring in 2026?",
-      "Still to come: December 18, 19 and 20, 2026, at 10:00 am, 1:00 pm and 4:00 pm (December 6 has run)."
+      "The last two days are Saturday, December 19 and Sunday, December 20, 2026, with trains at 10:00 am, 1:00 pm and 4:00 pm. Sunday is the last day of the season."
      ],
      [
       "How much is the Sebring Santa Express?",
@@ -16559,7 +16572,7 @@
      ],
      [
       "Is the Sebring Santa Express pulled by a steam engine?",
-      "Not on the days still to come: the railroad lists the December 18 to 20 trains with a diesel. Its steam day was December 6."
+      "Not on the last two days: the railroad lists the December 19 and 20 trains with a diesel. Its steam day was December 6."
      ],
      [
       "Can we bring food on the Sugar Express?",
@@ -16574,7 +16587,7 @@
       "It is the same ride with the same tickets and prices; the town, the dates and the departure times differ."
      ]
     ],
-    "teaser": "A two-hour Santa train from Sebring on December 6 and 18 to 20, with cookies and a gift for every child. All four dates still bookable.",
+    "teaser": "A two-hour Santa train from Sebring with cookies and a gift for every child. The last trains run Saturday, December 19 and Sunday, December 20.",
     "sources": [
      "https://sugarexpress.com/santa-express-sebring/",
      "https://sugarexpress.com/faq/",
@@ -16796,24 +16809,7 @@
     },
     "cp_count": "weekend"
    },
-   "notes": [],
-   "sold_dates": [
-    "2026-12-19"
-   ],
-   "sold_times": {
-    "2026-12-18": [
-     "10:00",
-     "13:00"
-    ],
-    "2026-12-19": [
-     "10:00",
-     "13:00",
-     "16:00"
-    ],
-    "2026-12-20": [
-     "16:00"
-    ]
-   }
+   "notes": []
   },
   {
    "about": [
@@ -18138,6 +18134,7 @@
      ""
     ]
    ],
+   "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar and booking page on December 9, 2026: Fridays have no 3:30 pm train (5:00, 6:30 and 8:00 pm, as samshortline.com lists them); coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap, Deluxe $39 any age, plus tax and handling.",
    "status_source": "https://fareharbor.com/embeds/book/samshortline/items/664226/calendar/",
    "status_checked": "2026-12-18",
@@ -18344,8 +18341,7 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -33366,6 +33362,21 @@
      "15:30"
     ]
    },
+   "sold_times": {
+    "2026-12-19": [
+     "10:30",
+     "11:00",
+     "11:30",
+     "12:00",
+     "15:00",
+     "15:30"
+    ],
+    "2026-12-20": [
+     "11:00",
+     "11:30",
+     "12:00"
+    ]
+   },
    "departures": 60,
    "tiers": [
     [
@@ -33561,23 +33572,7 @@
     "Saint Paul",
     15,
     0
-   ],
-   "sold_times": {
-    "2026-12-19": [
-     "10:30",
-     "11:00",
-     "11:30",
-     "12:00",
-     "15:00",
-     "15:30"
-    ],
-    "2026-12-20": [
-     "11:00",
-     "11:30",
-     "12:00"
-    ]
-   },
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -35234,18 +35229,10 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+   "museum": "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": {
-    "name": "Belton, Grandview & Kansas City Railroad",
-    "streetAddress": "502 E. Walnut Street",
-    "addressLocality": "Belton",
-    "addressRegion": "MO",
-    "postalCode": "64012",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -40411,8 +40398,7 @@
     "Vineland",
     2,
     6
-   ],
-   "sold_times": {}
+   ]
   },
   {
    "about": [
@@ -42539,14 +42525,6 @@
     "It is the holiday train for Albany and Saratoga families. Bigger groups can book a heated private lounge for up to 15 or rent the caboose outright, which makes a grandparent trip easy."
    ],
    "id": "ny-corinth",
-   "sold_times": {
-    "2026-12-19": [
-     "17:00"
-    ],
-    "2026-12-20": [
-     "15:00"
-    ]
-   },
    "anchor": "ride-corinth",
    "state": "new-york",
    "st": "NY",
@@ -42679,6 +42657,14 @@
     "2026-12-23": [
      "17:00",
      "19:00"
+    ]
+   },
+   "sold_times": {
+    "2026-12-19": [
+     "17:00"
+    ],
+    "2026-12-20": [
+     "15:00"
     ]
    },
    "tiers": [
@@ -43029,8 +43015,7 @@
     "Queensbury",
     1,
     12
-   ],
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -49340,9 +49325,7 @@
     "Granville",
     1,
     20
-   ],
-   "sold_times": {},
-   "sold_dates": []
+   ]
   },
   {
    "about": [
@@ -50783,6 +50766,7 @@
      "19:00"
     ]
    },
+   "sold_dates": [],
    "sold_times": {
     "2026-12-12": [
      "10:00",
@@ -50857,10 +50841,6 @@
    "sched_src": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
    "sched_checked": "2026-12-13",
    "departures": 95,
-   "sold_dates": [
-    "2026-12-19",
-    "2026-12-23"
-   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9.",
    "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
    "status_checked": "2026-12-19",
@@ -51507,8 +51487,7 @@
     },
     "cp_count": "weekend"
    },
-   "notes": [],
-   "sold_times": {}
+   "notes": []
   },
   {
    "about": [
@@ -60919,7 +60898,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-v2-1-1280.jpg",
@@ -60928,7 +60907,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -61498,12 +61477,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-v2-1-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -61891,12 +61870,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-2-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -62248,12 +62227,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-v2-1-1093.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -62584,8 +62563,7 @@
     },
     "cp_count": "weekend"
    },
-   "notes": [],
-   "sold_times": {}
+   "notes": []
   },
   {
    "about": [
@@ -70403,10 +70381,19 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
-   "lat": null,
-   "lng": null,
+   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
+   "lat": 41.78513,
+   "lng": -107.22465,
    "image": null,
+   "museum_address": {
+    "name": "Historic Rawlins Union Pacific Depot",
+    "streetAddress": "400 W. Front Street",
+    "addressLocality": "Rawlins",
+    "addressRegion": "WY",
+    "postalCode": "82301",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -70758,7 +70745,6 @@
     ]
    },
    "sold_dates": [
-    "2026-12-14",
     "2026-12-16",
     "2026-12-17"
    ],
@@ -71650,7 +71636,7 @@
    "exact": true,
    "dated": true,
    "free": false,
-   "sold_out": false,
+   "sold_out": true,
    "few_left": false,
    "ages": null,
    "steam": false,
@@ -71719,6 +71705,24 @@
      "13:30",
      "15:15"
     ],
+    "2026-12-19": [
+     "10:00",
+     "11:45",
+     "13:30",
+     "15:15"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "11:45",
+     "13:30",
+     "15:15"
+    ]
+   },
+   "sold_dates": [
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "sold_times": {
     "2026-12-19": [
      "10:00",
      "11:45",
@@ -71905,24 +71909,6 @@
     "Lock Haven",
     2,
     24
-   ],
-   "sold_times": {
-    "2026-12-19": [
-     "10:00",
-     "11:45",
-     "13:30",
-     "15:15"
-    ],
-    "2026-12-20": [
-     "10:00",
-     "11:45",
-     "13:30",
-     "15:15"
-    ]
-   },
-   "sold_dates": [
-    "2026-12-19",
-    "2026-12-20"
    ]
   },
   {
@@ -72725,6 +72711,14 @@
      "17:00"
     ]
    },
+   "sold_times": {
+    "2026-12-19": [
+     "17:00"
+    ]
+   },
+   "sold_dates": [
+    "2026-12-19"
+   ],
    "tiers": [
     [
      "General Admission (13 to 64)",
@@ -72962,14 +72956,6 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "sold_times": {
-    "2026-12-19": [
-     "17:00"
-    ]
-   },
-   "sold_dates": [
-    "2026-12-19"
    ]
   },
   {
@@ -75953,6 +75939,12 @@
    [
     "az-scottsdale",
     54
+   ]
+  ],
+  "/christmas-events/casper-wy": [
+   [
+    "wy-cheyenne",
+    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -81387,11 +81379,11 @@
     87
    ],
    [
-    "co-golden",
-    110
+    "wy-cheyenne",
+    90
    ],
    [
-    "co-georgetown-day",
+    "co-golden",
     110
    ]
   ],
@@ -86071,6 +86063,12 @@
    [
     "nc-spencer",
     63
+   ]
+  ],
+  "/christmas-events/rock-springs-wy": [
+   [
+    "wy-cheyenne",
+    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -93307,10 +93305,6 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
-    ],
-    [
-     "/museums/connecticut-trolley-museum-east-windsor",
-     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -94707,7 +94701,7 @@
      "Arkansas & Missouri Railroad"
     ],
     [
-     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+     "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
      "Union Station Kansas City"
     ]
    ],
@@ -95979,7 +95973,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-chattanooga",
+     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
      "Tennessee Valley Railroad Museum"
     ],
     [
@@ -96520,11 +96514,6 @@
      13
     ],
     [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
-    ],
-    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -96533,12 +96522,17 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
+    ],
+    [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/historic-rawlins-union-pacific-depot-wyoming",
      "Union Pacific Railroad"
     ]
    ],
