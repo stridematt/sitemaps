@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -636,6 +636,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Syracuse** (Dec 20): 23 of 31 cards ended (8 left, 3 free). Lessons:
   - When a planner group empties ("Small library programs") but matching cards are still ahead (the Manlius story times), refill its list from those cards instead of deleting the group.
   - Ledes often link the event name in the middle of a sentence ("The zoo opens for <a>Holiday Nights</a>"), so search for the words before the link.
+
+- **Des Moines** (Dec 20): 26 of 31 cards ended (5 left, 4 free). Lessons:
+  - **A Museum Verified card can leave pieces behind under a different slug.** Tinseltown's card id was `ev-tinseltown-in-water-works-park-des-moines-ia`, but the top picks linked `#ev-des-moines-tinseltown-in-water-works`, and its event node, ItemList stop and four in-card FAQs (now in the page FAQPage) used that second slug. `__purge` matched none of them. The dead-anchor check found the links. Remove the schema pieces by name pattern, then renumber the ItemList positions.
+  - When no Santa is left, drop the whole "Where to see Santa" row in the top picks rather than leave an empty heading.
 
 ## Browser helpers (admin tab)
 
