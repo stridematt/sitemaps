@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -414,6 +414,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Price tiers keyed to past dates ("$42.99 from November 27 to December 10 and $49.99 from December 11 to 24") become one price "through December 24", and a tip like "book early because the price rises on December 11" goes too.
   - "Sold out when we checked on December 3" is a dated claim. Say "listed as sold out" with no check date, or drop it.
   - A busy-night warning ("skip December 18 to 23") turns stale the morning after the 19th; describe the nights ("the ones just before Christmas") instead of listing dates that start in the past.
+
+- **Waukegan** (Dec 19): 39 of 49 cards ended (10 left). Lessons:
+  - `__rttRemove` reloads the post from Squarespace and refuses to run while any link still points at a card it is removing ("still linked ev-..."). With that many ended cards, first rewrite the plans and who list, drop list items and calendar rows that link to removed ids (`__fixPlanner()` handles the rows), save with the old card count, then run the remover.
+  - A page this thin (4,400 words) still clears 91% uniqueness, but its light and story time FAQs have nothing left to point at. Say so plainly and point to what is left instead of naming ended events.
 
 ## Browser helpers (admin tab)
 
