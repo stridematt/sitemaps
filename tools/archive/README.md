@@ -120,6 +120,7 @@ the edit with `--only`).
 | Riverside (`/california-events/riverside/best-christmas-activities`) | 2026 | 43 cards, 73 dates: 8 live, 35 past | `out/riverside-ca-2026.sql` |
 | Baton Rouge (`/louisiana-events/baton-rouge/best-christmas-activities`) | 2026 | 40 cards, 52 dates: 9 live, 31 past | `out/baton-rouge-la-2026.sql` |
 | Corpus Christi (`/texas-events/corpus-christi/best-christmas-activities`) | 2026 | 39 cards, 61 dates: 11 live, 28 past | `out/corpus-christi-tx-2026.sql` |
+| Durham (`/north-carolina-events/durham/best-christmas-activities`) | 2026 | 39 cards, 76 dates: 8 live, 31 past | `out/durham-nc-2026.sql` |
 
 ## Read it back
 
