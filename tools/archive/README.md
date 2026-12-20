@@ -132,6 +132,7 @@ the edit with `--only`).
 | Oklahoma City (`/oklahoma-events/oklahoma-city/best-christmas-activities`) | 2026 | 35 cards, 64 dates: 12 live, 23 past | `out/oklahoma-city-ok-2026.sql` |
 | Omaha (`/nebraska-events/omaha/best-christmas-activities`) | 2026 | 35 cards, 119 dates: 14 live, 21 past | `out/omaha-ne-2026.sql` |
 | Stockton (`/california-events/stockton/best-christmas-activities`) | 2026 | 35 cards, 54 dates: 2 live, 33 past | `out/stockton-ca-2026.sql` |
+| Chula Vista (`/california-events/chula-vista/best-christmas-activities`) | 2026 | 33 cards, 98 dates: 10 live, 23 past | `out/chula-vista-ca-2026.sql` |
 
 ## Read it back
 
