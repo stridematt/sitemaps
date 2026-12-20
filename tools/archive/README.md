@@ -97,7 +97,6 @@ the edit with `--only`).
 | Tampa (`/florida-events/tampa/best-christmas-activities`) | 2026 | 52 cards, 186 dates: 19 live, 33 past | `out/tampa-fl-2026.sql` |
 | Akron (`/ohio-events/akron/best-christmas-activities`) | 2026 | 52 cards, 127 dates: 20 live, 32 past | `out/akron-oh-2026.sql` |
 | Albuquerque (`/new-mexico-events/albuquerque/best-christmas-activities`) | 2026 | 51 cards, 137 dates: 13 live, 38 past | `out/albuquerque-nm-2026.sql` |
-| Chicago (`/illinois-events/chicago/best-christmas-activities`) | 2026 | 49 cards, 292 dates: 41 live, 8 past | `out/chicago-il-2026-1220.sql` |
 
 ## Read it back
 
