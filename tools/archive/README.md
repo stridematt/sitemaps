@@ -86,6 +86,7 @@ the edit with `--only`).
 | Greensboro (`/north-carolina-events/greensboro/best-christmas-activities`) | 2026 | 59 cards, 135 dates: 12 live, 47 past | `out/greensboro-nc-2026.sql` |
 | Dallas (`/texas-events/dallas/best-christmas-activities`) | 2026 | 57 cards, 103 dates: 20 live, 37 past | `out/dallas-tx-2026.sql` |
 | Fort Myers (`/florida-events/fort-myers/best-christmas-activities`) | 2026 | 57 cards, 128 dates: 10 live, 47 past | `out/fort-myers-fl-2026.sql` |
+| Boston (`/massachusetts-events/boston/best-christmas-activities`) | 2026 | 56 cards, 149 dates: 18 live, 38 past | `out/boston-ma-2026.sql` |
 
 ## Read it back
 
