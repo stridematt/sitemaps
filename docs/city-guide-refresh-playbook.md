@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -610,6 +610,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - **The same FAQ question can appear twice** (the hand-written Glow Wild answer and the generated one). `__text` reports `faq2`; keep the first and remove the second from the visible list and the schema.
   - The summary heading uses the plain city name ("What Rally found in Birmingham") while the template FAQs use "Birmingham, AL"; run `__text` once per name. For the SEO title use "Birmingham, AL", since there is also a Birmingham, UK guide.
   - Glow Wild's Santa dates sat inside the card text (Nov 27 to Dec 23 nights); keep only the nights still ahead and drop the passed sensory and adults-only nights.
+
+- **Buffalo** (Dec 20): 27 of 31 cards ended (4 left, 2 free). Lessons:
+  - **Ledes with linked shows need the DOM, not a plain string replace.** "Shea’s 710 has Frozen on stage, and the Philharmonic plays Holiday Pops" held links, so the string replace missed silently while the second sentence changed. Slice the lede's innerHTML between two text markers instead, and reread the lede in the post check.
+  - When the trains section loses two of three trains, rewrite its intro to name the one still running and say the others are worth booking next season, and rename the group ("Medina, Arcade and Gowanda" to "Medina").
+  - Mall Santa cards carry side programs with their own end dates (Pet Photo Nights to December 15); cut those sentences.
 
 ## Browser helpers (admin tab)
 
