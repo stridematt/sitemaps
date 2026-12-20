@@ -95,6 +95,7 @@ the edit with `--only`).
 | Milwaukee (`/wisconsin-events/milwaukee/best-christmas-activities`) | 2026 | 53 cards, 126 dates: 16 live, 37 past | `out/milwaukee-wi-2026.sql` |
 | Sarasota (`/florida-events/sarasota/best-christmas-activities`) | 2026 | 53 cards, 98 dates: 27 live, 26 past | `out/sarasota-fl-2026.sql` |
 | Tampa (`/florida-events/tampa/best-christmas-activities`) | 2026 | 52 cards, 186 dates: 19 live, 33 past | `out/tampa-fl-2026.sql` |
+| Akron (`/ohio-events/akron/best-christmas-activities`) | 2026 | 52 cards, 127 dates: 20 live, 32 past | `out/akron-oh-2026.sql` |
 
 ## Read it back
 
