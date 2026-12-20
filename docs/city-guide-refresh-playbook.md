@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -452,6 +452,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - A card with dates in the future can have Event nodes only for past dates. Creation Stations had nodes for Dec 6, 13 and 20 but none for Dec 27. Dropping the ended nodes then leaves `cards_without_event: 1`. Clone the last node, move its id and dates to the next real date, and insert it next to the card's other nodes.
   - Glance list links (`<b>Model Train Festival:</b> ... <a>from December 18</a>`) put the date inside the anchor. Rewrite the anchor text, not just the sentence around it.
   - A museum's own visit page can carry a live notice, such as the History Museum's elevator repair and the door to use instead. A notice like that makes a strong, specific plan detail for stroller families.
+
+- **Richmond** (Dec 20): 36 of 47 cards ended (11 left). Lessons:
+  - A live show can have only one Event node, dated on its opening day (the Nutcracker, Dec 5). It reads as ended even while shows remain. Move the node's id suffix, startDate and endDate to the remaining run, and rename the id everywhere it is referenced, including plan stop links and `@id` refs.
+  - Check card notes for adults-only nights before you place a light show in a family plan. GardenFest's Dec 30 is a Grownups night, so the family plan warns about it.
+  - Hotel lobbies with visiting hours (the Jefferson) make good no-ticket stops. Match the plan's day and time to the posted no-reservation window: Sunday from 5 pm through Friday at 4 pm.
 
 ## Browser helpers (admin tab)
 
