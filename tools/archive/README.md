@@ -114,6 +114,7 @@ the edit with `--only`).
 | Plano (`/texas-events/plano/best-christmas-activities`) | 2026 | 45 cards, 133 dates: 16 live, 29 past | `out/plano-tx-2026.sql` |
 | St. Louis (`/missouri-events/st-louis/best-christmas-activities`) | 2026 | 45 cards, 131 dates: 13 live, 32 past | `out/st-louis-mo-2026.sql` |
 | Lancaster (`/pennsylvania-events/lancaster/best-christmas-activities`) | 2026 | 44 cards, 105 dates: 14 live, 30 past | `out/lancaster-pa-2026.sql` |
+| Memphis (`/tennessee-events/memphis/best-christmas-activities`) | 2026 | 44 cards, 74 dates: 12 live, 32 past | `out/memphis-tn-2026.sql` |
 
 ## Read it back
 
