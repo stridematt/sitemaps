@@ -137,6 +137,7 @@ the edit with `--only`).
 | Lansing (`/michigan-events/lansing/best-christmas-activities`) | 2026 | 33 cards, 45 dates: 1 live, 32 past | `out/lansing-mi-2026.sql` |
 | Port Saint Lucie (`/florida-events/port-saint-lucie/best-christmas-activities`) | 2026 | 32 cards, 140 dates: 9 live, 23 past | `out/port-saint-lucie-fl-2026.sql` |
 | Springfield (`/missouri-events/springfield/best-christmas-activities`) | 2026 | 32 cards, 68 dates: 9 live, 23 past | `out/springfield-mo-2026.sql` |
+| Birmingham (`/alabama-events/birmingham/best-christmas-activities`) | 2026 | 31 cards, 100 dates: 4 live, 27 past | `out/birmingham-al-2026.sql` |
 
 ## Read it back
 
