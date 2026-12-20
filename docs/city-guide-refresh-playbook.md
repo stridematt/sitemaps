@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -423,6 +423,14 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Some pages carry orphan Event nodes from an older suburb slug (`dearborn-supper-with-santa-20261204`, `royal-oak-wild-lights-20261122`) next to the current card's nodes. They show up as "ended nodes" and "stops missing card". Remove them by `@id` pattern and drop their ItemList entries in the same `RTT.ld` pass.
   - The remover dropped an evergreen parade FAQ ("Who are the clowns in America’s Thanksgiving Parade?") because it named a removed event. Restore it from p0 into both the visible list and the FAQPage, in the same place.
   - A free-day note on a museum ("free on the Sundays of December 6, 13 and 20") keeps only the Sundays still ahead.
+
+- **Grand Rapids** (Dec 20): 35 of 47 cards ended (12 left). Lessons:
+  - Prep runs with a `--today` date. When you work a page on that same day, check for cards whose last date is today (the Coopersville Santa Train and the Ballet Nutcracker both ended Dec 20). Add them to `__IDS` before the remover so the page is not stale by tomorrow. The archive keeps every card anyway.
+  - Quick-link rows (`p.rb-n`) hold plain `<a>` tags, not `<li>`, so the list purge misses them. Remove those anchors too, then drop any row that has no links left, along with its `h3`.
+  - The remover can leave a FAQ answer that is only a trailing tip ("Bring your own camera; most visits allow photos."). Search for very short FAQ answers after the remover and rewrite them from the live cards.
+  - Check the "Lock in the ticketed nights early" step in the how-to list. It names specific ticketed and free events and goes stale like the who list.
+  - A host calendar drawn as a colored table (Meijer Gardens ENLIGHTEN) can be read by each cell's computed background color. This gave the exact nights still ahead, including the Value Pricing nights.
+  - #1511 was merged, so new learnings go on `docs/guide-playbook-batch4`.
 
 ## Browser helpers (admin tab)
 
