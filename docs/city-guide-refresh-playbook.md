@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -441,6 +441,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - A lede can hold inline links (`<a>Santa’s Naperville Workshop</a> takes reservations`), so a plain text replace misses it. Match it with a regex that allows the anchor.
   - Ticketed host calendars (Morton Arboretum) show the real entry times and prices once a date is clicked. Clicking a date is fine; never add anything to a cart.
   - `wrangler d1 execute --remote --file` asks to confirm each file, so a loop stalls after the first one. Every SQL command given to Matt now includes `-y`. The archive files use plain INSERT, so never rerun a city that is already loaded.
+
+- **Raleigh** (Dec 20): 39 of 47 cards ended (8 left). Lessons:
+  - The remover can leave the "Biggest Christmas events" nav (`#rtt-big`) with an empty `<ul></ul>`. Rebuild it from the live cards using the same `rb-d` / `rb-t` markup, and rewrite its intro count.
+  - When most cards are gone, the glance FAQ "When does the Christmas season start" points to a removed event. Turn it into "When does the season end" and answer from the live cards.
+  - A host site can be compromised. lightsontheneuse.com was showing injected casino spam on Dec 20. Do not use it as a source, keep its event out of the plans, and tell Matt.
+  - Schema-only FAQs about an ended train (the five Santa Express questions) are not caught by the remover. Drop them in the same `RTT.ld` pass as the visible FAQ fixes.
 
 ## Browser helpers (admin tab)
 
