@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -516,6 +516,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - After a Chrome restart the admin tab has a new id. Open `/config/` in the new group and run `eval(localStorage.rttlib); eval(localStorage.rttremove); eval(localStorage.rttpast); eval(localStorage.rttcity)`. `rttcity` holds the per-city helpers `__plans`, `__purge`, `__text`, `__std`, `__finish`, `__geo` and `__seo`.
   - Nominatim answers fetches from the admin tab directly, so a second research tab is not needed for geocoding. For a street segment ("Chaparral St between Taylor and Lomax") or a town square address it cannot find, use the street or town point and say so in the PR notes.
   - Lede sentences that promise a dated highlight ("Our kids would ask first for the Illuminated Boat Parade on December 5") need a rewrite toward what is still on, even when the lede has no link to a removed card.
+
+- **Durham** (Dec 20): 31 of 39 cards ended (8 left, 1 free). Lessons:
+  - **`__fixPlanner`, `__fixTrips2` and `__fixNodes` lived only in the admin tab's memory.** Chrome restarted and they were gone, and localStorage on the admin origin is full (old header, footer and SEO backups), so they cannot be stored there. They are rebuilt in `tools/guides/admin_fix_helpers.js`; paste that file into the admin tab after the `eval(localStorage...)` lines.
+  - `RTT.geoMiss()` lists only nodes the geocoder tried and missed. When the geocoder never answers, it returns `[]` while `RTT.geoNeed()` still counts the gaps. The new `__geo` walks `RTT.S.need` directly and sets every node that has no coordinates yet.
+  - Plan groups that lose every item ("Short library programs", "Outdoors and unhurried") leave an empty `ul`. Remove each `.rtt-plan__g` whose list is empty.
+  - Train sections list rides that end on the refresh day (Carolina Christmas Train to Dec 20); they go with the cards, by the same cutoff.
 
 ## Browser helpers (admin tab)
 
