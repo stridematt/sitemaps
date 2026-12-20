@@ -128,6 +128,7 @@ the edit with `--only`).
 | Port Orange (`/florida-events/port-orange/best-christmas-activities`) | 2026 | 36 cards, 43 dates: 4 live, 32 past | `out/port-orange-fl-2026.sql` |
 | Reno (`/nevada-events/reno/best-christmas-activities`) | 2026 | 36 cards, 104 dates: 4 live, 32 past | `out/reno-nv-2026.sql` |
 | Savannah (`/georgia-events/savannah/best-christmas-activities`) | 2026 | 36 cards, 123 dates: 10 live, 26 past | `out/savannah-ga-2026.sql` |
+| Little Rock (`/arkansas-events/little-rock/best-christmas-activities`) | 2026 | 35 cards, 41 dates: 3 live, 32 past | `out/little-rock-ar-2026.sql` |
 
 ## Read it back
 
