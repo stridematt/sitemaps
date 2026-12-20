@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -296,6 +296,16 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
     misses them. Grep it for `/christmas-events/` links and check each one against the cards that stay.
   - Search OpenStreetMap by the venue name alone ("McLaurin Farms") before adding the city: the city can stop a good
     match when the venue sits outside city limits with only a ZIP.
+
+- **Dallas** (Dec 19): 37 of 57 cards ended (20 left). Lessons:
+  - The remover treats any `<details>` with a summary that names a removed event as a FAQ. It dropped a whole train
+    group ("Worth the drive: Santa by train in Denison, and The Polar Express in the pines") that still held the Texas
+    State Railroad Polar Express through Dec 28, and two parade history FAQs (first parade in 1988, the 2025 parade)
+    that stay true. Read `faqRemoved` every time; restore groups and history questions from the pre-removal page
+    (p0.html), minus the ended item.
+  - Update the post's "Updated" date in `rtt-post__meta` to the refresh day.
+  - Venues OpenStreetMap only knows by street (Baker Theater, 5938 Skillman St): a postal-code lookup
+    (`postalcode=75231`) is a ZIP match and is acceptable when nothing better exists.
 
 ## Browser helpers (admin tab)
 
