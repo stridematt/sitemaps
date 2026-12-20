@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -376,6 +376,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - History paragraphs link to removed events with `/christmas-events/...` URLs, not `#ev-` anchors, so the remover does not see them. Grep the stored page for the removed slugs and rewrite those sentences.
   - The North Pole Express ride card carries five FAQs inside its own details block. The audit counts them as schema-only; they were that way before the refresh and are visible on expand, so they stay.
   - Cost lines can carry a past date too ("registration opens November 16"). Check the When, Cost and Ages lines along with the card body.
+
+- **Tampa** (Dec 19): 33 of 52 cards ended (19 left). Lessons:
+  - An Event node can outlive its card when the card was never on the page (Santa Fest had only a schema node and an ItemList stop). `__fixNodes` keeps it because it groups by card; remove such a node by its `@id` and drop its ItemList stop.
+  - When trimming a clause with a regex that ends in a period, check what comes before it. Cutting "has been nominated ... November 30." after "presented by Manthey Hospitality and" left "and." on the page; re-read the edited sentence in the stored page.
+  - "every day from December 19 to 24" still trips the past-date check once the 19th has gone. Write "every day through December 24".
+  - Don't reload the post with `RTT.load` while `geoRun` is still polling; it finished here, but finish geocoding first to be safe.
 
 ## Browser helpers (admin tab)
 
