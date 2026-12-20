@@ -153,6 +153,7 @@ the edit with `--only`).
 | Norfolk (`/virginia-events/norfolk/best-christmas-activities`) | 2026 | 26 cards, 28 dates: 5 live, 21 past | `out/norfolk-va-2026.sql` |
 | Topeka (`/kansas-events/topeka/best-christmas-activities`) | 2026 | 25 cards, 48 dates: 5 live, 20 past | `out/topeka-ks-2026.sql` |
 | Madison (`/wisconsin-events/madison/best-christmas-activities`) | 2026 | 24 cards, 64 dates: 9 live, 15 past | `out/madison-wi-2026.sql` |
+| Green Bay (`/wisconsin-events/green-bay/best-christmas-activities`) | 2026 | 23 cards, 58 dates: 5 live, 18 past | `out/green-bay-wi-2026.sql` |
 
 ## Read it back
 
