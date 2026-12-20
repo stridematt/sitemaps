@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -522,6 +522,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - `RTT.geoMiss()` lists only nodes the geocoder tried and missed. When the geocoder never answers, it returns `[]` while `RTT.geoNeed()` still counts the gaps. The new `__geo` walks `RTT.S.need` directly and sets every node that has no coordinates yet.
   - Plan groups that lose every item ("Short library programs", "Outdoors and unhurried") leave an empty `ul`. Remove each `.rtt-plan__g` whose list is empty.
   - Train sections list rides that end on the refresh day (Carolina Christmas Train to Dec 20); they go with the cards, by the same cutoff.
+
+- **Phoenix** (Dec 20): 26 of 39 cards came off; Sparkling Surprise was kept and extended, leaving 13 (3 free). Lessons:
+  - `encore.py` caught a card that pairs a two-night party with a month of lights ("Surprise Party Dec 4 and 5. Sparkling Surprise lights nightly Dec 4 to 27"). Keep it, add a range entry to `data-cal`, and set the badge and node endDate to the lights' last night.
+  - The admin geocoder answered nothing all afternoon, so every node needed Nominatim. Call `RTT.geoNeed()` first; it fills `RTT.S.need`, which `__geo` reads. Check each Nominatim hit: "Mesa City Center" came back in Arkansas, "Camelback Ranch" in Scottsdale and a Surprise street address 5 miles west. Query the street address instead, and for a grid address Nominatim cannot place, estimate from the street grid and note it.
+  - Count free cards from `data-xf-fl` before writing the summary and free FAQ. A card that holds two things (a party and a light display) is still one free event.
+  - History FAQs that repeat this year's date in the present tense ("The 39th parade starts at 7 pm on Saturday, December 5") need a tense change, not a removal.
 
 ## Browser helpers (admin tab)
 
