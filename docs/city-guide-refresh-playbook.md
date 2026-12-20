@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -671,6 +671,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - **`endrev.py` flagged a third Museum Verified card that was not finished.** Holiday Movies on the Plaza had `data-cal` with only November 27, but its last showing is January 1, 2027. Keep it, add the January date to `data-cal` and the node `endDate`, and rewrite the in-card FAQ answers (they hold the full lineup) so the remaining date leads.
   - A Santa card whose only date left is Christmas Eve gets its When line, `data-cal` and badge cut down to that one date, and its body says the weekend visits are over.
   - The lede named the light-rail Santa Express inside a sentence with a link, so the first replace missed. Check every lede in the final post output.
+
+### Norfolk, VA (Dec 20): 5 of 26 left, all ticketed
+- 21 of 26 cards had ended, including every free one, so the page went from 17 free to 0. When free drops to zero, rewrite the free, Santa and story time FAQs to say so plainly rather than deleting them; parents still search those questions.
+- An accessibility group in the plan ("Made for access needs") pointed at a sensory night that had passed. Refill it with the gentlest live option (here a matinee) instead of deleting the group.
+- The Grand Illumination Parade still had an ItemList stop and an Event node after its card was gone. Search the schema by slug for any removed card, not only the ids printed by the purge.
+- A schema only FAQ (Garden of Lights dates) survived from an earlier run. Remove schema only questions; Google wants FAQ markup to match visible text.
+- A train section whose only Santa train has ended: keep the museum stops and say the ride finished, so the section still answers "is there a Christmas train near Norfolk".
 
 ## Browser helpers (admin tab)
 
