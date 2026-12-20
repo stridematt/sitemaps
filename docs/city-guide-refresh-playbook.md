@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -594,6 +594,11 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - `__seo` wrote "1 Events Still Ahead"; it is patched to say "1 Event Still Ahead" for a single card.
   - `__fixJump` takes the page path as its argument.
   - A one-card page reached 85.0% only with three checked local FAQs (Durand's peak traffic, Amtrak's Blue Water stops in East Lansing and Durand, Pere Marquette 1225 parked near Spartan Stadium from 1957 to 1985). Reported to Matt with Stockton as a thin page.
+
+- **Port Saint Lucie** (Dec 20): 23 of 32 cards ended (9 left, 2 free). Lessons:
+  - **Train groups in the trains section are `details.rtt-pl__d`, not lists with headings.** Removing the Sebring Santa Express left an empty "About 90 minutes, Sebring" group; drop the whole `details` when it has no `li` left, and change "trains run ... from Clewiston and from Sebring" to the one origin still running.
+  - A light walk with Santa "on select nights" keeps that wording, but say to check the host for the remaining dates and take it out of the top picks Santa row.
+  - Nominatim found the fairgrounds only as "St. Lucie County Fair Grounds" (with "Fair Grounds" as two words); the street search put it miles east.
 
 ## Browser helpers (admin tab)
 
