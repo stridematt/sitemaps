@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -457,6 +457,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - A live show can have only one Event node, dated on its opening day (the Nutcracker, Dec 5). It reads as ended even while shows remain. Move the node's id suffix, startDate and endDate to the remaining run, and rename the id everywhere it is referenced, including plan stop links and `@id` refs.
   - Check card notes for adults-only nights before you place a light show in a family plan. GardenFest's Dec 30 is a Grownups night, so the family plan warns about it.
   - Hotel lobbies with visiting hours (the Jefferson) make good no-ticket stops. Match the plan's day and time to the posted no-reservation window: Sunday from 5 pm through Friday at 4 pm.
+
+- **Shreveport** (Dec 20): 32 of 46 cards ended (14 left). Lessons:
+  - **The ended list can be wrong.** `ended_cards.py` reads only `data-cal`, and Christmas in Roseland's `data-cal` stopped at Dec 20 while its own When line listed encore nights on Dec 21 to 23, 26 and 27, confirmed on the tourism calendar. Before running the remover, read the When line of every "ended" card that is a big seasonal event, and look for "encore", "extended", "plus" or "also". If a card is still running, take it out of `__IDS`, extend its `data-cal` `d` ranges, the `.rtt-xt__s` badge and the Event node's endDate, then use it in the plans. The D1 archive row will say `past`, which is harmless because the data is kept either way.
+  - Card body sentences are sometimes duplicated in a second paragraph, and a schema description can carry a third copy. Count the matches (`2x`, `3x`) and confirm each one is the stale copy before replacing it everywhere.
 
 ## Browser helpers (admin tab)
 
