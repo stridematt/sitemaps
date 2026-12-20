@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -604,6 +604,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - **Remove a card that is "live" only on paper.** Santa and Mrs. Claus on Park Central Square visit on Friday and Saturday evenings "during December". The stored end date was December 26, but no Friday or Saturday falls between December 21 and 24, so the card came off with the ended ones. `archive_guide.py` archives every card, so it is still in the SQL as `live`.
   - **When a multi-program card keeps only its last date, move its place too.** The library crafts card kept Winter Crafternoon (December 30), which meets at The Library Station on North Kansas Expressway, not The Library Center on Campbell where the card pointed. Change the When line, badge (`.rtt-xt` day and weekday), `data-cal` dates, location and map link, the schema node's location, geo and dates, and the planner lines.
   - `__seo` takes the city name as the title shows it; pass "Springfield, MO", not "Springfield".
+
+- **Birmingham** (Dec 20): 27 of 31 cards ended (4 left, 2 free). Lessons:
+  - **Check the top picks free row for dead anchors.** It linked "Holiday in the Hills Tree Lighting · Nov 19" to a card id that no longer exists on the page, so `__purge` never saw it. Rebuild the row from the free cards that are left, and list every `a[href^="#ev-"]` whose target id is missing before saving.
+  - **The same FAQ question can appear twice** (the hand-written Glow Wild answer and the generated one). `__text` reports `faq2`; keep the first and remove the second from the visible list and the schema.
+  - The summary heading uses the plain city name ("What Rally found in Birmingham") while the template FAQs use "Birmingham, AL"; run `__text` once per name. For the SEO title use "Birmingham, AL", since there is also a Birmingham, UK guide.
+  - Glow Wild's Santa dates sat inside the card text (Nov 27 to Dec 23 nights); keep only the nights still ahead and drop the passed sensory and adults-only nights.
 
 ## Browser helpers (admin tab)
 
