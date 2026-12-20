@@ -107,6 +107,7 @@ the edit with `--only`).
 | Naperville (`/illinois-events/naperville/best-christmas-activities`) | 2026 | 47 cards, 86 dates: 18 live, 29 past | `out/naperville-il-2026.sql` |
 | Raleigh (`/north-carolina-events/raleigh/best-christmas-activities`) | 2026 | 47 cards, 104 dates: 8 live, 39 past | `out/raleigh-nc-2026.sql` |
 | Tacoma (`/washington-events/tacoma/best-christmas-activities`) | 2026 | 47 cards, 84 dates: 15 live, 32 past | `out/tacoma-wa-2026.sql` |
+| Richmond (`/virginia-events/richmond/best-christmas-activities`) | 2026 | 47 cards, 102 dates: 11 live, 36 past | `out/richmond-va-2026.sql` |
 
 ## Read it back
 
