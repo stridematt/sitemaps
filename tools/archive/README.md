@@ -99,6 +99,7 @@ the edit with `--only`).
 | Albuquerque (`/new-mexico-events/albuquerque/best-christmas-activities`) | 2026 | 51 cards, 137 dates: 13 live, 38 past | `out/albuquerque-nm-2026.sql` |
 | Portland (`/oregon-events/portland/best-christmas-activities`) | 2026 | 50 cards, 232 dates: 26 live, 24 past | `out/portland-or-2026.sql` |
 | Tucson (`/arizona-events/tucson/best-christmas-activities`) | 2026 | 50 cards, 123 dates: 12 live, 38 past | `out/tucson-az-2026.sql` |
+| Columbus (`/ohio-events/columbus/best-christmas-activities`) | 2026 | 50 cards, 66 dates: 10 live, 40 past | `out/columbus-oh-2026.sql` |
 
 ## Read it back
 
