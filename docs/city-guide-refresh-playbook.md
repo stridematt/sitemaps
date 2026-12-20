@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -335,6 +335,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
     stretches `endDate` to the card's last data-cal date. Run it on every guide before saving.
   - Train-section items can link to a removed card's page by URL (Gingerbread Junction, Jolly Jingle Express): check
     each `rtt-pl__t` date label in `#rtt-trains`, not only the `#ev-` anchors.
+
+- **New Orleans** (Dec 19): 35 of 55 cards ended (20 left). Lessons:
+  - When every item in a plan group has passed (both sensory sessions here), drop the whole `rtt-plan__g` div rather
+    than leave a heading over an empty list.
+  - ItemList stops can name an event that is neither a card nor a node (`metairie-santa-s-arrival-celebration-at-
+    lakeside`); `stops_missing_card` catches it, and the stop comes out of the list.
+  - TouristTrip `name` can carry the old day ("A Christmas Sunday ..."); update the name along with the description.
 
 ## Browser helpers (admin tab)
 
