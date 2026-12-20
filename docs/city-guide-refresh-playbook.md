@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka, Madison. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -685,6 +685,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - If you must rebuild an Event node by cloning a neighbour, replace every field that came from the neighbour: alternateName, sameAs, organizer, performer, mainEntityOfPage, offers and geo. Geocode the address; do not type coordinates from memory.
 - Official event names with exclamation marks ("Brrr! It's cold!") break the no exclamation rule. Use a comma and title case in the card title, plans and schema.
 - For the date plan, a car only evening (two light displays on Christmas night) works when nothing ticketed is left for adults.
+
+### Madison, WI (Dec 20): 12 of 24 left, 2 free
+- Three cards that the data marked as ended were still running: Henry Vilas Zoo Lights (bonus nights Dec 21 to 23 on the ticket page), West Towne Santa and Cabela's Santa (both daily to Dec 24). The clue was in each card's own When line ("the zoo lists the season to December 23", "Through December 24"). Read every ended card's When line, not just the endrev flags, before you purge.
+- For a kept card, update four things together: the When line, data-cal, the date chip (in the card and in the top picks list) and the Event node dates. Delete the extra per-date Event nodes and their ListItems.
+- `__geo` only matches slug fragments against `RTT.S.need`, so call `RTT.geoNeed()` after any `RTT.load`. Slugs are cut at about 50 characters ("...memories-at-enchante"), so use a fragment from the middle of the slug.
+- Geocoding twelve venues in one JS call times out the tab (45 s). Split into batches of about five, or read `window.__C` after a short wait.
+- A bad address ("Cabela's Sun Prairie, Sun Prairie, Sun Prairie, WI") left 12 events with no geo. Fix it in the card text, data-cal and the Event location before geocoding.
 
 ## Browser helpers (admin tab)
 
