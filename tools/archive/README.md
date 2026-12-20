@@ -72,6 +72,7 @@ the edit with `--only`).
 | Seattle (`/washington-events/seattle/best-christmas-activities`) | 2026 | 71 cards, 186 dates: 42 live, 29 past (captured Dec 19 before the 29 ended cards came off) | `out/seattle-wa-2026.sql` |
 | Denver (`/colorado-events/denver/best-christmas-activities`) | 2026 | 70 cards, 152 dates: 34 live, 36 past (captured Dec 19 before the 36 ended cards came off) | `out/denver-co-2026.sql` |
 | Jacksonville (`/florida-events/jacksonville/best-christmas-activities`) | 2026 | 70 cards, 87 dates: 32 live, 38 past (captured Dec 19 before the 38 ended cards came off) | `out/jacksonville-fl-2026.sql` |
+| Sacramento (`/california-events/sacramento/best-christmas-activities`) | 2026 | 66 cards, 157 dates: 32 live, 34 past (captured Dec 19 before the 34 ended cards came off) | `out/sacramento-ca-2026.sql` |
 
 ## Read it back
 
