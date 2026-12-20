@@ -100,3 +100,18 @@ window.__geo = async (city, st, lat, lng, n, C) => {
   await RTT.geoApply(city, st, lat, lng); const r = await RTT.save(n);
   return 'set ' + k + ' un ' + un.join(',') + ' ' + (JSON.stringify(r).match(/geoAdd[^,}]*/) || [''])[0];
 };
+
+// "Free / Ticketed and paid" jump bar: set both counts from the cards; with no free cards drop the Free link and heading.
+window.__fixJump = async (p) => {
+  await RTT.load(p); const d = document.createElement('div'); d.innerHTML = RTT.S.H;
+  const cards = [...d.querySelectorAll('[id^="ev-"][data-cal]')]; const n = cards.length;
+  const f = cards.filter(c => (c.getAttribute('data-xf-fl') || '').includes('free')).length;
+  const j = d.querySelector('.rtt-fp__jump'); if (!j) return p + ' nojump';
+  const a = [...j.querySelectorAll('a')]; const fa = a.find(x => x.getAttribute('href') === '#free-events'); const pa = a.find(x => x.getAttribute('href') === '#paid-events');
+  const before = j.textContent;
+  if (f === 0) { if (fa) fa.remove(); const h = d.querySelector('h2.rtt-fp__h--free'); if (h) h.remove(); }
+  else if (fa && fa.querySelector('b')) fa.querySelector('b').textContent = String(f);
+  if (pa && pa.querySelector('b')) pa.querySelector('b').textContent = String(n - f);
+  if (j.textContent === before && f > 0) return p + ' same';
+  RTT.S.H = d.innerHTML; const r = await RTT.save(n); return p + ' ' + before.replace(/\s+/g, ' ').trim() + ' -> f' + f + '/p' + (n - f) + ' ' + JSON.stringify(r).slice(0, 40);
+};

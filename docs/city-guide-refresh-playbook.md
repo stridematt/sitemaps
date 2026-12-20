@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -533,6 +533,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - **The "Free / Ticketed and paid" jump bar (`p.rtt-fp__jump`) keeps its own counts** and nothing in the pipeline updated it. A scan on Dec 20 found 94 guides where it disagreed with the cards, refreshed and not refreshed alike (Phoenix said Free 22 with 3 free cards). `__fixJump(path)` sets both numbers from the cards' `data-xf-fl`; with no free cards it removes the Free link and the `h2.rtt-fp__h--free` heading rather than print 0. 89 guides were fixed; Belfast, Cardiff, Glasgow, Sheffield and London refuse the save ("html and source differ").
   - With no free events, also drop the "Free Christmas events in <City>" quick row and "See all N free events" link in the top picks box, and make the free FAQs say plainly that nothing left is free, then name what costs nothing nearby (watching the Market Square rink, the city tree).
   - The email gate panel (`section.rtt-ul--open`, `data-al-src="gate_panel"`) is still in the stored HTML of every refreshed guide, NYC and Boston included, and its teaser shows dates and counts of events that have ended ("Dec 1 Tue, Dec 4 Fri ... Rally has 35 more Knoxville events"). Section 4 of this playbook says to remove the gate; that step was never run in the batch work. Waiting on Matt before removing it across the site.
+
+- **Saint Paul** (Dec 20): 30 of 37 cards ended (7 left, 2 free). Lessons:
+  - **Pass the whole id list to `__purge`.** A list copied from truncated tool output held 6 of the 30 ids, so the remover took off only those. Nothing broke: running it again with the other 24 and the new card count finished the job. Read the full list from `ids.json` before calling.
+  - When the lede tells the city's story through events that have all ended (North Pole Express, CPKC Holiday Train, the European Christmas Market), rewrite it around what is left rather than deleting sentences, and keep the train history in past tense; that is what keeps the page's voice.
+  - Guides with their own FAQ wording ("What is the best Christmas event for kids in Saint Paul to start with?", "Which Saint Paul Christmas events need tickets or sign-up?") do not match `__std`; pass those questions by their exact text.
+  - Some guides have no jump bar; `__fixJump` returns `nojump` and changes nothing.
 
 ## Browser helpers (admin tab)
 
