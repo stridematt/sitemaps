@@ -147,6 +147,7 @@ the edit with `--only`).
 | Scottsdale (`/arizona-events/scottsdale/best-christmas-activities`) | 2026 | 30 cards, 39 dates: 6 live, 24 past | `out/scottsdale-az-2026.sql` |
 | Gainesville (`/florida-events/gainesville/best-christmas-activities`) | 2026 | 29 cards, 55 dates: 2 live, 27 past | `out/gainesville-fl-2026.sql` |
 | Virginia Beach (`/virginia-events/virginia-beach/best-christmas-activities`) | 2026 | 29 cards, 50 dates: 9 live, 20 past | `out/virginia-beach-va-2026.sql` |
+| Athens (`/georgia-events/athens/best-christmas-activities`) | 2026 | 27 cards, 33 dates: 7 live, 20 past | `out/athens-ga-2026.sql` |
 
 ## Read it back
 
