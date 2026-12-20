@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -498,6 +498,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - When the host gives "select dates" and no list, add a range entry that ends on the last date and set the node endDate to match. Do not invent single nights.
   - The admin geocoder returned nothing for all 13 cards this time. Nominatim with the venue name (not the house number) worked for most; for a farm on a rural road, use the road's own point.
   - Dropping a duplicate FAQ from the visible list by question text can catch the wrong container if you remove `dt.parentElement`. Remove the `details` element for summary-style FAQs.
+
+- **Riverside** (Dec 20): 35 of 43 cards ended (8 left, 2 free). Lessons:
+  - Two cards can cover one festival from two hosts (the Mission Inn's own lights to Jan 3, and the city's Main Street displays, Santa's House and rink to Dec 31). Keep both when they differ in dates or what is free, and make the FAQ that asks how long the festival runs give both end dates.
+  - Tiered prices inside a card ("$15 before December 18, $20 after") go stale once the cheap tier has passed. Rewrite them to the price that is left, and fix the parent tip that told readers to pick the cheap nights.
+  - Parent tips sit inside `<strong>Parent tip:</strong>`, so match the sentence after the label, not the label and sentence together.
+  - `RTT.geoMiss()` returns an empty list when `geoRun` has not finished. Check `RTT.geoNeed()` too before you call `geoApply`; otherwise the save reports `geoAdd: 0` and the audit still shows events without coordinates.
 
 ## Browser helpers (admin tab)
 
