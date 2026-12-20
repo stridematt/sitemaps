@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -470,6 +470,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Pittsburgh** (Dec 20): 30 of 45 cards ended (15 left). Lessons:
   - When every real train ride in the trains section has ended, put the one still running, often a model layout that is a live card, at the top of the near group. Then drop the far group entirely rather than leaving it empty.
   - Schema-only FAQ sets for ended events (National Aviary, Northland library) came in blocks of five, so drop them by name pattern.
+
+- **Plano** (Dec 20): 29 of 45 cards ended (16 left). Lessons:
+  - A retargeted node must keep the card's full remaining run. Moving a multi-night show's node to its next date only (Nutcracker, Lights on the Farmstead) made it look ended again the next day. `__fixPastNodes` now sets endDate to the card's last `data-cal` date. `__fixEnd(path, n)` repairs single-node cards whose endDate is earlier than the card's last date. On Dec 20 it was swept across all 46 refreshed guides. Remember that `RTT.ld` serializes when its callback returns, so every node change has to happen inside the callback.
+  - Two FAQs with the same question can survive the remover. After rewriting, de-duplicate by name in both the visible FAQ and the FAQPage.
 
 ## Browser helpers (admin tab)
 
