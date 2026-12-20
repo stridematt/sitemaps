@@ -77,6 +77,7 @@ the edit with `--only`).
 | Atlanta (`/georgia-events/atlanta/best-christmas-activities`) | 2026 | 65 cards, 120 dates: 33 live, 32 past (captured Dec 19 before the 32 ended cards came off) | `out/atlanta-ga-2026.sql` |
 | Charlotte (`/north-carolina-events/charlotte/best-christmas-activities`) | 2026 | 63 cards, 157 dates: 21 live, 42 past (captured Dec 19 before the 42 ended cards came off) | `out/charlotte-nc-2026.sql` |
 | Fresno (`/california-events/fresno/best-christmas-activities`) | 2026 | 61 cards, 91 dates: 23 live, 38 past (captured Dec 19 before the 38 ended cards came off) | `out/fresno-ca-2026.sql` |
+| Salt Lake City (`/utah-events/salt-lake-city/best-christmas-activities`) | 2026 | 63 cards, 148 dates: 22 live, 41 past (captured Dec 19 before the 41 ended cards came off) | `out/salt-lake-city-ut-2026.sql` |
 
 ## Read it back
 
