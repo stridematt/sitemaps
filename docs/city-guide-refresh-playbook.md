@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -582,6 +582,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Newer regional guides ("Chula Vista and East County") use a different template: the date plan is `data-plan="couple"`, the summary heading uses the regional name, the history block is a short "Traditions today" list, and there is a "busy day" tip in the how-to list. `__plans` now accepts `couple` as the third plan key; pass the regional name to `__text` for the summary.
   - Mall Santa cards often carry sensory-session and pet-night sentences with their own past dates; cut those sentences and the matching "Sensory friendly" plan items rather than leave a calm-visit promise that has passed.
   - Nominatim has no point for a named residential street display (Starlight Circle); use the town point and say so.
+
+- **Fort Worth** (Dec 20): 24 of 32 cards ended (8 left, none free). Lessons:
+  - **Recheck evergreen claims while writing new copy.** The lede and history said Santa's North Pole Express runs "behind a steam engine the locals call Puffy". The railroad's own page lists Puffy (1896 Cooke 4-6-0) as out of service for restoration, with the 1953 diesel Vinny pulling the coaches. Both places were rewritten and a sourced FAQ added; it also lifted the page from 84.4% to over 85% unique.
+  - When nothing free is left, point readers to what costs nothing that the page already documents (the Fort Worth Herd cattle drive at 11:30 am and 4 pm daily).
 
 ## Browser helpers (admin tab)
 
