@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -621,6 +621,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - **New rule:** in the ended-list review, any card with an empty When, and every Museum Verified (`rvc`) card, gets its text read before removal. Run the audit's `stops_missing_card` before *and* after the purge; a new entry after the purge means a live card was removed.
   - Cards whose Santa dates have passed but whose event runs on (Holiday Enchantment) keep the card. Cut the Santa sentences, shorten the When line to the season, reduce `data-cal` to the range, and take them out of the top picks Santa row.
   - Top picks dt/dd answers ("When does Winterfest Hartford open in 2026? November 27, 2026.") are not in the schema; fix them in the HTML.
+
+- **Montgomery** (Dec 20): 26 of 31 cards removed (5 left, 1 free). Lessons:
+  - **`tools/guides/endrev.py dir` caught a second Museum Verified card on its first run.** Elf The Musical at ASF had `data-cal` with only opening night (Nov 25) but runs to December 27. Keep it out of the purge, set `data-cal` to the range, fix the node `endDate` and the `.rtt-xt` badge ("2 dates" to "to Dec 27").
+  - **Check the trains section against the host, not only dates.** The page sold the zoo train at $4 a ride, but the city's own festival page says the train ride is not operating this season because of maintenance repairs. The card had this right. Fixed the lede, trains section and FAQ.
+  - A Thursday-to-Saturday market that ends on a Wednesday (December 23) has no nights left after December 19; remove it as ended.
+  - The week-by-week calendar (`section.rtt-weeks`) and the parades section (`aria-labelledby="parades-h"`) are stored lists. Rebuild the weeks from the cards still ahead, and when every parade has passed, replace the list with one past-tense line.
+  - **Page geo needs `geoApply` even when every event already has coordinates.** When `RTT.S.need` is empty, I skipped `__geo`, and Montgomery and Lansing were left with `BlogPosting:none`. Always run `__geo(city, st, lat, lng, n, {})` and check `page_location` in the post audit.
 
 ## Browser helpers (admin tab)
 
