@@ -2235,7 +2235,7 @@
    "price_low": 69.99,
    "price_high": 84.99,
    "free": false,
-   "tickets": "On sale: on the afternoon of December 19 the booking calendar had seats on both evening trains, 5:30 and 7:30 pm, every night from December 19 to 27 except Christmas Day (checked December 19, 2026)",
+   "tickets": "On sale: on the morning of December 20 the booking calendar had seats on both evening trains, 5:30 and 7:30 pm, every night from December 20 to 27 except Christmas Day (checked December 20, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -2396,7 +2396,7 @@
    "sold_dates": [],
    "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 25 and 31 or January 1 among the nights left. Every remaining departure had seats and the prices were the same when we read the FareHarbor listing on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "235 North Grand Canyon Boulevard, Williams, AZ 86046",
    "cp_rec": {
     "text": "Grand Canyon Railway has run The Polar Express from Williams for 25 years. The train rolls through the dark wilderness to the North Pole, where Santa and his reindeer wait for every child. Sip hot chocolate, share cookies and watch their faces light up."
@@ -5835,7 +5835,7 @@
    "price_low": 38.11,
    "price_high": 74.15,
    "free": false,
-   "tickets": "Last nights: on the night of December 19 the booking calendar had 5:00 pm (1 seat) and 8:00 pm on Sunday, December 20, 5:00 pm only on December 21, and 8:00 pm only on December 22 and 23, the last night (checked December 19, 2026)",
+   "tickets": "Last nights: on the morning of December 20 the booking calendar had 5:00 pm (1 seat) and 8:00 pm on Sunday, December 20, 5:00 pm only on December 21 (1 seat), and 8:00 pm only on December 22 and 23, the last night (checked December 20, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 2 ride free",
@@ -5989,7 +5989,7 @@
    "departures": 32,
    "status_note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "400 Beach St, Santa Cruz, CA 95060",
    "cp_rec": {
     "text": "Book the whole family together in the Standard Class canopy cars. They glow with holiday decorations as the train rolls through the streets of Santa Cruz."
@@ -12429,7 +12429,7 @@
    "price_low": 74.2,
    "price_high": 1696,
    "free": false,
-   "tickets": "Last 2 days: on the afternoon of December 19 the booking calendar had both trains, noon and 2:15 pm, open on Sunday, December 20 and on Wednesday, December 23, the last day (checked December 19, 2026)",
+   "tickets": "Last 2 days: on the morning of December 20 the booking calendar had both trains, noon and 2:15 pm, open on Sunday, December 20 and on Wednesday, December 23, the last day (checked December 20, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 free on a lap; no car seats or strollers on board",
@@ -12562,7 +12562,7 @@
    "departures": 20,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "242 East Main Street, Thomaston, CT 06787",
    "cp_rec": {
     "text": "For the ultimate Christmas magic, book the Premium Coach seats. Every child gets a gift from Santa's toy bag and a bell from Santa. Before you board, grab hot chocolate and cookies from the Nutmeg Fudge Company at Thomaston Station."
@@ -13006,7 +13006,7 @@
    "price_low": 74.2,
    "price_high": 1696,
    "free": false,
-   "tickets": "Last 3 nights: on the morning of December 19 the booking calendar had seats on both trains, 5:00 and 7:15 pm, on Monday, December 21 and Tuesday, December 22, and only 3 spots left on the 7:15 pm train on Wednesday, December 23, the last night of the season; the 5:00 pm that night was gone (checked December 19, 2026)",
+   "tickets": "Last 3 nights: on the morning of December 20 the booking calendar had 5:00 pm (1 spot) and 7:15 pm on Monday, December 21, both trains on Tuesday, December 22, and only the 7:15 pm (3 spots) on Wednesday, December 23, the last night (checked December 20, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages",
@@ -13146,7 +13146,7 @@
    "departures": 22,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "242 East Main Street, Thomaston, CT 06787",
    "cp_rec": {
     "text": "Book the Premium Coach seats for the most magical Christmas ride. The train is lit and decorated for the season inside and out. Kids sing along to Christmas carols, get a special toy and a bell from Santa, and visit Santa's Workshop."
@@ -40109,7 +40109,7 @@
    "price_low": 36.95,
    "price_high": 40.95,
    "free": false,
-   "tickets": "Last weekend: on the afternoon of December 19 the booking calendar had 1 train left from Tuckahoe on Saturday, December 19, at 6:30 pm (coach only), coach seats on all 3 trains from Richland on Sunday, December 20 (10:45 am, 1:30 and 4:10 pm), and Tuckahoe trains at 4:00 and 6:30 pm on Wednesday, December 23, the last day (checked December 19, 2026)",
+   "tickets": "Last days: on the morning of December 20 the booking calendar had coach seats on the 1:30 and 4:10 pm trains from Richland on Sunday, December 20, and Tuckahoe trains at 4:00 and 6:30 pm on Wednesday, December 23, the last day (checked December 20, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -40199,7 +40199,7 @@
    "sold_dates": [],
    "status_note": "Read from all three FareHarbor listings: Starlight Richland (564841), Tuckahoe (171112) and Richland (171108).",
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "Richland Train Station, 1272 Harding Hwy, Richland, NJ 08350 (Dec 18 and 20) or Tuckahoe, 31 Mill Road, Woodbine, NJ 08270 (Dec 19 and 23)",
    "cp_rec": {
     "text": "Each day boards from its own station, Tuckahoe or Richland, so check yours before you go. Santa rides along on the 85-minute round trip, and the Starlight Express runs after dark."
@@ -40413,7 +40413,12 @@
     "Vineland",
     2,
     6
-   ]
+   ],
+   "sold_times": {
+    "2026-12-20": [
+     "10:45"
+    ]
+   }
   },
   {
    "about": [
@@ -41712,9 +41717,9 @@
    "price_low": 39,
    "price_high": 72,
    "free": false,
-   "tickets": "Last night: on the afternoon of December 19 the booking calendar had only Monday, December 21 left, and only the 7:00 pm train: First Class ($68 adults, $58 kids 2 to 12) and 1 coach spot; the 4:30 pm First Class was sold out and the 4:30 pm coach was call to book (checked December 19, 2026)",
-   "sold_out": false,
-   "few_left": true,
+   "tickets": "Sold out online: on the morning of December 20 the last night, Monday, December 21, was sold out in First Class and coach on the booking calendar; the 4:30 pm coach was call to book only (checked December 20, 2026)",
+   "sold_out": true,
+   "few_left": false,
    "best_ages": "Best for ages 3 to 9",
    "ages": [
     3,
@@ -41805,14 +41810,16 @@
     "2026-12-05",
     "2026-12-18",
     "2026-12-19",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-21"
    ],
    "sold_times": {
     "2026-12-17": [
      "16:30"
     ],
     "2026-12-21": [
-     "16:30"
+     "16:30",
+     "19:00"
     ]
    },
    "tiers": [
@@ -41857,7 +41864,7 @@
    "departures": 57,
    "status_note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "Union Station, 321 Main Street, Utica, NY 13501",
    "cp_rec": {
     "text": "Book a First Class table for four so your family sits together, and wear your pajamas for hot chocolate and cookies on the way to the North Pole. Santa gives every passenger a silver bell, just like in the book."
@@ -50622,7 +50629,7 @@
    "price_low": 25,
    "price_high": 105,
    "free": false,
-   "tickets": "Last trains: on the afternoon of December 19 the booking calendar had Saturday, December 19 sold out and 3 trains left on Sunday, December 20, at 1:00 pm, 2:30 pm (2 spots) and 7:00 pm. Monday, December 21 had 7:00 pm, Tuesday, December 22 had 5:30 and 7:00 pm, Wednesday, December 23 was sold out, December 26 had 11:30 am, 1:00, 2:30, 5:30 and 7:00 pm, and December 27 had every train open (checked December 19, 2026)",
+   "tickets": "Last seats: on the morning of December 20 the booking calendar had seats on just 1 train left Sunday, December 20, the 2:30 pm (1 spot); Monday, December 21 and Tuesday, December 22 had the 7:00 pm train; Wednesday, December 23 was full; December 26 had 11:30 am, 1:00, 2:30, 5:30 and 7:00 pm, and December 27 had every train open (checked December 20, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 3 free on a lap",
@@ -50804,8 +50811,10 @@
     "2026-12-20": [
      "10:00",
      "11:30",
+     "13:00",
      "16:00",
-     "17:30"
+     "17:30",
+     "19:00"
     ],
     "2026-12-21": [
      "16:00",
@@ -50813,7 +50822,8 @@
     ],
     "2026-12-22": [
      "14:30",
-     "16:00"
+     "16:00",
+     "17:30"
     ],
     "2026-12-23": [
      "14:30",
@@ -50858,7 +50868,7 @@
    "departures": 95,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9.",
    "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "2250 SE Water Ave, Portland, OR 97214",
    "cp_rec": {
     "text": "Ride behind a real steam locomotive, the Polson #2, decked out in holiday lights. Santa and his elves join you for a 45-minute round trip beside the wintry Willamette River, with free parking at the Oregon Rail Heritage Center."
@@ -51098,7 +51108,7 @@
    "price_low": 23,
    "price_high": 48,
    "free": false,
-   "tickets": "Last days: on the night of December 19 the booking calendar had noon, 2:00 and 4:00 pm on Sunday, December 20, and 2:00 and 4:00 pm on December 21, 22 and 23, the last day (checked December 19, 2026)",
+   "tickets": "Last days: on the morning of December 20 the booking calendar had noon, 2:00 and 4:00 pm on Sunday, December 20, 2:00 and 4:00 pm on December 21 and 22, and on December 23, the last day, 2:00 pm (2 spots) and 4:00 pm (checked December 20, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 2 and under free on a lap",
@@ -51222,7 +51232,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "306 American Ave, Garibaldi, OR 97118",
    "cp_rec": {
     "text": "Hot cocoa and locally baked cookies come right to your seat on this steam train along the Oregon coast. Kids write letters to Santa before he visits, and a live musician leads Christmas carols."
@@ -62228,7 +62238,7 @@
    "price_low": 30,
    "price_high": 45,
    "free": false,
-   "tickets": "Last days: on the afternoon of December 19 the booking calendar had the 5:00 pm train left on Saturday, December 19 (14 spots), 1:00, 3:00 and 5:00 pm on Sunday, December 20, and all four trains, 11:00 am, 1:00, 3:00 and 5:00 pm, on December 21 and 22, the last day (checked December 19, 2026)",
+   "tickets": "Last days: on the morning of December 20 the booking calendar had the 1:00, 3:00 and 5:00 pm trains on Sunday, December 20, and all four trains, 11:00 am, 1:00, 3:00 and 5:00 pm, on December 21 and 22, the last day (checked December 20, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -62341,7 +62351,7 @@
    "sold_dates": [],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "Delano Station, 9406 Highway 411, Delano, TN 37325",
    "cp_rec": {
     "text": "Book a Dome seat to see the Hiwassee River Gorge from above. Every child gets a chocolate chip cookie, chocolate milk, a holiday bell, a boarding pass and a letter kit, plus a visit from Santa."
@@ -70545,7 +70555,7 @@
    "price_low": 17.17,
    "price_high": 17.17,
    "free": false,
-   "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the night of December 19 the booking calendar had 6:00 pm (2 spots), 7:00 pm (1 spot) and 8:00 pm on Sunday, December 20, 6:00 and 7:00 pm on December 21, 5:00, 6:00 and 7:00 pm on December 22, 6:00 and 7:00 pm on December 23, and every entry time on December 26 (checked December 19, 2026)",
+   "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the morning of December 20 the booking calendar had only the 8:00 pm entry left on Sunday, December 20 (1 spot), 6:00 and 7:00 pm on December 21, 5:00 pm (1 spot), 6:00 and 7:00 pm on December 22, 6:00 and 7:00 pm on December 23, and every entry time on December 26 and 27 (checked December 20, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 18 months and under free with a paid adult",
@@ -70752,7 +70762,9 @@
      "19:00"
     ],
     "2026-12-20": [
-     "17:00"
+     "17:00",
+     "18:00",
+     "19:00"
     ],
     "2026-12-23": [
      "17:00"
@@ -70782,7 +70794,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "4400 Crystal Springs Dr, Los Angeles, CA 90027",
    "cp_rec": {
     "text": "Ride past thousands of holiday lights, then stop at the open-air photo area for your family’s Christmas picture. It’s the photo you’ll keep coming back to."
@@ -72661,7 +72673,7 @@
    "price": "General admission $99 (13 to 64); seniors, military, veterans, teachers and first responders $89; kids 2 to 12 $49; VIP $125; VIP Family 4-Pack $420; under 2 free on a lap. Prices include all taxes and fees.",
    "price_low": 49,
    "price_high": 420,
-   "tickets": "On sale: on the afternoon of December 19 the Saturday, December 19 show was call to book only, and the booking calendar had seats for the 5:00 pm show every night from December 20 to 23 and on December 26 and 27 (checked December 19, 2026)",
+   "tickets": "On sale: on the morning of December 20 the booking calendar had seats for the 5:00 pm show every night from December 20 to 23 and from December 26 to 30 (checked December 20, 2026)",
    "best_ages": "All ages; under 2 free on a lap, with no seat or plate of their own",
    "book": "https://fareharbor.com/embeds/book/blazinm/items/767828/",
    "santa": true,
@@ -72773,7 +72785,7 @@
    "departures": 13,
    "status_note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
    "status_source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-   "status_checked": "2026-12-19",
+   "status_checked": "2026-12-20",
    "cp_addr": "1875 Mabery Ranch Rd, Cottonwood, AZ 86326",
    "cp_rec": {
     "text": "Book the VIP Family 4-Pack for dinner, the live holiday musical comedy, the North Pole Christmas train and a visit with Santa for the whole family."
@@ -73323,7 +73335,7 @@
    "price": "With booking fees: open canopy car $58.25 a grown-up or $38.11 a child (2 to 12); First Class coach $74.15 or $48.71; lap babies under 2 go free",
    "price_low": 38.11,
    "price_high": 74.15,
-   "tickets": "Open: our December 14, 2026 look at both calendars found canopy and First Class room on every one of the six nights, December 26 to 31",
+   "tickets": "On sale: on the morning of December 20 the booking calendar had seats on the 6:30 pm New Year's Lights Train every night from December 26 to 31, in both the canopy cars and First Class (checked December 20, 2026)",
    "best_ages": "All ages; under 2 free",
    "book": "https://fareharbor.com/embeds/book/roaringcamp/items/348274/calendar/",
    "about": [
