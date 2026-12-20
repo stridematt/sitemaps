@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -288,6 +288,14 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Empty plan groups (`<h3>Workshops</h3><ul></ul>`) are left behind when every linked card goes. Drop the group div.
   - `RTT.geoRun` works only on the list that `RTT.geoNeed()` builds. Call `geoNeed()` first, every page.
   - Quoted host copy counts as our text: "whimsical" in a card's paraphrase of the host was reworded.
+
+- **Greensboro** (Dec 19): 47 of 59 cards ended (12 left). Lessons:
+  - The remover's name match is loose: removing "Festival of Lights" (downtown, Dec 4) also dropped two Tanglewood
+    Festival of Lights FAQs. Here nothing kept named Tanglewood, but always diff the FAQ list against the cards that stay.
+  - The history block's "Traditions today" list links ended events by URL, not by card anchor, so the anchor check
+    misses them. Grep it for `/christmas-events/` links and check each one against the cards that stay.
+  - Search OpenStreetMap by the venue name alone ("McLaurin Farms") before adding the city: the city can stop a good
+    match when the venue sits outside city limits with only a ZIP.
 
 ## Browser helpers (admin tab)
 
