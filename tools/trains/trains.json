@@ -5835,7 +5835,7 @@
    "price_low": 38.11,
    "price_high": 74.15,
    "free": false,
-   "tickets": "Last nights: on the afternoon of December 19 the booking calendar had 6:30 pm (1 spot) and 8:00 pm on Saturday, December 19, 5:00, 6:30 and 8:00 pm on Sunday, December 20, 5:00 and 6:30 pm on December 21, and 8:00 pm only on December 22 and 23 (checked December 19, 2026)",
+   "tickets": "Last nights: on the night of December 19 the booking calendar had 5:00 pm (1 seat) and 8:00 pm on Sunday, December 20, 5:00 pm only on December 21, and 8:00 pm only on December 22 and 23, the last night (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 2 ride free",
@@ -5949,6 +5949,12 @@
     ],
     "2026-12-19": [
      "17:00"
+    ],
+    "2026-12-20": [
+     "18:30"
+    ],
+    "2026-12-21": [
+     "18:30"
     ]
    },
    "tiers": [
@@ -10468,7 +10474,7 @@
    "price_low": 71.6,
    "price_high": 98.1,
    "free": false,
-   "tickets": "On sale through January 11, 2027; on the afternoon of December 19 the booking calendar had Saturday, December 19 sold out and 2 trains left on Sunday, December 20: 1:30 pm (1 spot) and 7:15 pm. December 21, 22 and 27 had seats at 7:15 pm only, December 23 and 26 were sold out, and later dates had open trains (checked December 19, 2026)",
+   "tickets": "On sale through January 11, 2027; on the night of December 19 the booking calendar had only the 7:15 pm train with seats on Sunday, December 20, Monday, December 21, Tuesday, December 22 and Sunday, December 27; December 23 and 26 were sold out, and later dates had open trains (checked December 19, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Seats for ages 4 and up; 3 and under on a lap",
@@ -10677,6 +10683,7 @@
     ],
     "2026-12-20": [
      "10:30",
+     "13:30",
      "16:30"
     ],
     "2026-12-21": [
@@ -51083,7 +51090,7 @@
    "price_low": 23,
    "price_high": 48,
    "free": false,
-   "tickets": "Last days: on the afternoon of December 19 the booking calendar had seats at 2:00, 4:00 and 6:00 pm on Saturday, December 19, noon, 2:00 and 4:00 pm on Sunday, December 20, and 2:00 and 4:00 pm on December 21, 22 and 23, the last day (checked December 19, 2026)",
+   "tickets": "Last days: on the night of December 19 the booking calendar had noon, 2:00 and 4:00 pm on Sunday, December 20, and 2:00 and 4:00 pm on December 21, 22 and 23, the last day (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 2 and under free on a lap",
@@ -51487,7 +51494,8 @@
     },
     "cp_count": "weekend"
    },
-   "notes": []
+   "notes": [],
+   "sold_times": {}
   },
   {
    "about": [
@@ -70530,7 +70538,7 @@
    "price_low": 17.17,
    "price_high": 17.17,
    "free": false,
-   "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the afternoon of December 19 the booking calendar had the 8:00 pm entry open on Saturday, December 19, 7:00 pm (1 spot) and 8:00 pm on Sunday, December 20, 5:00, 6:00 and 7:00 pm on December 21 and 22, 6:00 and 7:00 pm on December 23, and every entry time on December 26 and 27 (checked December 19, 2026)",
+   "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the night of December 19 the booking calendar had 6:00 pm (2 spots), 7:00 pm (1 spot) and 8:00 pm on Sunday, December 20, 6:00 and 7:00 pm on December 21, 5:00, 6:00 and 7:00 pm on December 22, 6:00 and 7:00 pm on December 23, and every entry time on December 26 (checked December 19, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 18 months and under free with a paid adult",
@@ -70737,10 +70745,12 @@
      "19:00"
     ],
     "2026-12-20": [
-     "17:00",
-     "18:00"
+     "17:00"
     ],
     "2026-12-23": [
+     "17:00"
+    ],
+    "2026-12-21": [
      "17:00"
     ]
    },
