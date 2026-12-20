@@ -123,6 +123,7 @@ the edit with `--only`).
 | Durham (`/north-carolina-events/durham/best-christmas-activities`) | 2026 | 39 cards, 76 dates: 8 live, 31 past | `out/durham-nc-2026.sql` |
 | Phoenix (`/arizona-events/phoenix/best-christmas-activities`) | 2026 | 39 cards, 90 dates: 12 live, 27 past | `out/phoenix-az-2026.sql` |
 | Knoxville (`/tennessee-events/knoxville/best-christmas-activities`) | 2026 | 39 cards, 69 dates: 8 live, 31 past | `out/knoxville-tn-2026.sql` |
+| Saint Paul (`/minnesota-events/saint-paul/best-christmas-activities`) | 2026 | 37 cards, 81 dates: 7 live, 30 past | `out/saint-paul-mn-2026.sql` |
 
 ## Read it back
 
