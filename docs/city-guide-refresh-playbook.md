@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -350,6 +350,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Count "ticketed or paid" from the Cost line, not from the card total. Cards that say "Price not listed" or "No admission price listed" are not counted as paid (Houston: 18, not 21).
   - Official titles with an exclamation mark (Junie B. in Jingle Bells, Batman Smells!) go into our own prose without it, matching the card title.
   - When a plan's swap line pointed at a past free event, swap it for a still running free or low cost one nearby (Snow Flurry next to Hermann Park, Market Street in Lights) instead of deleting the line.
+
+- **Wichita** (Dec 19): 37 of 56 cards ended (19 left). Lessons:
+  - All three day plans pointed at ended or about to end events, so each was rebuilt with the same `<details data-plan>` markup from a small template function, using only facts already on the remaining cards.
+  - When many cards end on the next day (here five end Dec 20), keep their cards and FAQs, but build the plans, who list and lede on events that run past it. The morning task then has less prose to fix.
+  - The Worker had written a second "When is Illuminations at Botanica in 2026?" FAQ with an old "pricing to be announced" answer. Remove a Worker FAQ whose answer contradicts the card, in both the visible list and the schema.
+  - A card whose Santa nights have all passed (Somewhere in Winter) loses its spot in the "Where to see Santa" list even though its card flag stays.
+  - Fulton Valley Farms only geocoded to the town; Towanda town coordinates are used for both of its cards.
 
 ## Browser helpers (admin tab)
 
