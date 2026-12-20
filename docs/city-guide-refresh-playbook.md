@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis, Winston-Salem, Cincinnati, Riverside, Baton Rouge, Corpus Christi, Durham, Phoenix, Knoxville, Saint Paul, Aurora, Port Orange, Reno, Savannah, Little Rock, Oklahoma City, Omaha, Stockton, Chula Vista, Fort Worth, Lansing, Port Saint Lucie, Springfield MO, Birmingham, Buffalo, Hartford, Montgomery, South Bend, Syracuse, Des Moines, Scottsdale, Gainesville, Virginia Beach, Athens, Minneapolis, Mesa, Norfolk, Topeka. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -678,6 +678,13 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - The Grand Illumination Parade still had an ItemList stop and an Event node after its card was gone. Search the schema by slug for any removed card, not only the ids printed by the purge.
 - A schema only FAQ (Garden of Lights dates) survived from an earlier run. Remove schema only questions; Google wants FAQ markup to match visible text.
 - A train section whose only Santa train has ended: keep the museum stops and say the ride finished, so the section still answers "is there a Christmas train near Norfolk".
+
+### Topeka, KS (Dec 20): 5 of 25 left, 2 free
+- Read the host page for every multi-night card again. Winter Wonderland was stored as open Sunday to Thursday and closed December 21; the host says nightly 6 to 9 pm, closed only Nov 30, Dec 1, 7 and 14. Its event calendar also had a Santa visit (Dec 22, 6 to 8 pm) that made the Santa FAQ answerable again.
+- Cards with one entry per date (Topeka Bible Church: live shows Dec 11 to 13, automated shows Dec 18 to 31) get an Event node per date. Removing the past dates by slug pattern also took the live node, so the card lost its Event. Remove only the dated ids (bible-church-...-20261211), then check cards_without_event.
+- If you must rebuild an Event node by cloning a neighbour, replace every field that came from the neighbour: alternateName, sameAs, organizer, performer, mainEntityOfPage, offers and geo. Geocode the address; do not type coordinates from memory.
+- Official event names with exclamation marks ("Brrr! It's cold!") break the no exclamation rule. Use a comma and title case in the card title, plans and schema.
+- For the date plan, a car only evening (two light displays on Christmas night) works when nothing ticketed is left for adults.
 
 ## Browser helpers (admin tab)
 
