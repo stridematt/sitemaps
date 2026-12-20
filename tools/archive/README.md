@@ -103,6 +103,7 @@ the edit with `--only`).
 | Las Vegas (`/nevada-events/las-vegas/best-christmas-activities`) | 2026 | 49 cards, 92 dates: 19 live, 30 past | `out/las-vegas-nv-2026.sql` |
 | Waukegan (`/illinois-events/waukegan/best-christmas-activities`) | 2026 | 49 cards, 70 dates: 10 live, 39 past | `out/waukegan-il-2026.sql` |
 | Detroit (`/michigan-events/detroit/best-christmas-activities`) | 2026 | 47 cards, 160 dates: 20 live, 27 past | `out/detroit-mi-2026.sql` |
+| Grand Rapids (`/michigan-events/grand-rapids/best-christmas-activities`) | 2026 | 47 cards, 147 dates: 14 live, 33 past | `out/grand-rapids-mi-2026.sql` |
 
 ## Read it back
 
