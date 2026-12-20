@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque, Portland, Tucson, Columbus, Las Vegas, Waukegan, Detroit, Grand Rapids, Naperville, Raleigh, Tacoma, Richmond, Shreveport, Philadelphia, Pittsburgh, Plano, St. Louis, Lancaster, Memphis. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -482,6 +482,10 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
 - **Lancaster** (Dec 20): 30 of 44 cards ended (14 left). Lessons:
   - **Zero free events left.** Do not write "0 free events" anywhere. Drop the "Free Christmas events" quick row and the free count from the summary. Have the free FAQs name what is still free inside paid events (free Santa photos at the ballpark, kids free at Wheatland). For the SEO title, use `<n> Events Still Ahead` instead of `0 Free`.
   - FAQ questions with straight apostrophes (`Santa's`) need the regex to accept `'`, `’` and `&#x27;`, or the visible answer stays stale while the schema copy updates. `answers_differ` in the audit catches this.
+
+- **Memphis** (Dec 20): 31 of 44 cards ended. A Christmas Carol at Theatre Memphis was kept with its run extended to Dec 23, leaving 13. Lessons:
+  - A card whose `data-cal` is one range across select nights (Holiday Wonders: "Nov 27 to Dec 30") lets `__fixPastNodes` retarget the node to tomorrow, which is a night the garden is closed. When the When line lists the real nights, set `data-cal` and the node to the actual remaining night (Dec 26). Never trust a range for a select-nights event.
+  - "Later dates through December 23 are listed generally" style notes are what `encore.py` catches. Add a range entry `["2026-12-13","","","2026-12-23"]` to `data-cal` rather than inventing showtimes.
 
 ## Browser helpers (admin tab)
 
