@@ -141,6 +141,7 @@ the edit with `--only`).
 | Buffalo (`/new-york-events/buffalo/best-christmas-activities`) | 2026 | 31 cards, 52 dates: 4 live, 27 past | `out/buffalo-ny-2026.sql` |
 | Hartford (`/connecticut-events/hartford/best-christmas-activities`) | 2026 | 31 cards, 53 dates: 7 live, 24 past | `out/hartford-ct-2026.sql` |
 | Montgomery (`/alabama-events/montgomery/best-christmas-activities`) | 2026 | 31 cards, 47 dates: 5 live, 26 past | `out/montgomery-al-2026.sql` |
+| South Bend (`/indiana-events/south-bend/best-christmas-activities`) | 2026 | 31 cards, 70 dates: 4 live, 27 past | `out/south-bend-in-2026.sql` |
 
 ## Read it back
 
