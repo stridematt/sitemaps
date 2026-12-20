@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach, Atlanta, Charlotte, Fresno, Salt Lake City, Baltimore, Kansas City, Nashville, Santa Rosa, Greensboro, Dallas, Fort Myers, Boston, Louisville, New Orleans, Houston, Wichita, Cleveland, Milwaukee, Sarasota, Tampa, Akron, Albuquerque. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -387,6 +387,12 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   - Train sections hold dated rides that are not cards on the page (Dennison, Sugarcreek, Wellington, Orrville). The remover never sees them; drop every train item whose time label ("To Dec 13", "Dec 11 and 12") is past and keep the "All year" museum links, then retitle the group to match what is left.
   - Value Night and sensory night prices sit in four places on one card: the When line, the Cost line, the body and the schema description. Fix all four.
   - A "past date" hit on the "Christmas events for kids in nearby cities" block came from script text after it, not page copy. Read the block before chasing it.
+
+- **Albuquerque** (Dec 19): 38 of 51 cards ended (13 left). Lessons, including one that sent me back over the whole batch:
+  - The day plans have their own JSON-LD block, `<script type="application/ld+json" id="rtt-plan-ld">`, with three TouristTrip nodes and a Christmas break ItemList. A regex for `<script type="application/ld+json">` with no attributes misses it, and the audit's stale check does not read it. Houston through Akron had kept the old plan dates there until I caught it here.
+  - `window.__fixTrips2(city)` (defined in the admin tab) rebuilds each TouristTrip from its `details[data-plan]` block: name by audience, description from the stop names and the lede's day and date, itinerary from the `#ev-` links that have an Event node. It also drops ItemList entries whose Event node is gone. Run it after any plan rewrite, before `save`.
+  - The calendar intro "The first is X on November N" names a removed card when the first card ended. Replace it with "The last event runs to ..." (the regex must allow `&#x27;` inside the name).
+  - The glance block's "The first event on this page is ..." can name a removed card too.
 
 ## Browser helpers (admin tab)
 
