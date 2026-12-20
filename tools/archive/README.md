@@ -93,6 +93,7 @@ the edit with `--only`).
 | Wichita (`/kansas-events/wichita/best-christmas-activities`) | 2026 | 56 cards, 153 dates: 19 live, 37 past | `out/wichita-ks-2026.sql` |
 | Cleveland (`/ohio-events/cleveland/best-christmas-activities`) | 2026 | 53 cards, 138 dates: 27 live, 26 past | `out/cleveland-oh-2026.sql` |
 | Milwaukee (`/wisconsin-events/milwaukee/best-christmas-activities`) | 2026 | 53 cards, 126 dates: 16 live, 37 past | `out/milwaukee-wi-2026.sql` |
+| Sarasota (`/florida-events/sarasota/best-christmas-activities`) | 2026 | 53 cards, 98 dates: 27 live, 26 past | `out/sarasota-fl-2026.sql` |
 
 ## Read it back
 
