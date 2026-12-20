@@ -3,7 +3,7 @@
 Matt, Dec 19 2026: refresh every `/<state>-events/<city>/best-christmas-activities` guide one at a time so each is
 accurate for Christmas week, written in a real family voice, at least 85% unique, and safe from spam or manual action
 flags. After each guide, add what you learned here in a PR and move on. Done so far: Chicago, Los Angeles, San Diego,
-New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
+New York City, San Jose, San Francisco, Seattle, Denver, Jacksonville, Sacramento, West Palm Beach. Next: the list Matt sent on Dec 19, largest first (San Jose, San Francisco, Seattle, Denver,
 Jacksonville, ...).
 
 Personal "From our family" notes are only for places Matt and Kelsey have been. Never write one for another city.
@@ -201,6 +201,17 @@ from the crumb cookie, check card count and that every JSON-LD block parses befo
   counted; `uniqueness.py` now also skips the per-card weekly email box (`rtt-alc`), the nearby-cities nav (`rtt-nb`),
   the "More for Christmas week at home" links and the area towns line (`rb-n`), which every guide carries. Measured
   that way: Sacramento 91.1%, San Francisco 92.5%, Denver 94.5%, Jacksonville 93.6%.
+
+- **West Palm Beach** (Dec 19): 37 of 65 cards had ended (28 left), then two duplicates came off (26 left); archive PR
+  #1499 marks them `removed`. The CityPlace snowfall had two cards (one free with a vague address, one with the
+  street), and the Cox Science Center Noon Year's Eve had two. All three day plans were rebuilt (Dec 21, 22 and 23);
+  the date plan's fallback named two Kravis concerts that had already played. A "Built for sensory needs" group held
+  only a Dec 5 session: removing it leaves an empty group, so delete the group and fix the sentence that counted it.
+  **`RTT.rx` does not expand `$1` in a replacement string** (it passes the string through a function): a `$1`
+  replacement wrote a literal "$1, then the $3" into Sacramento's "How we'd plan" list and "$1 sailed" into West
+  Palm Beach's history. Write the full text, or pass a function. After any `rx` with groups, grep the stored page for
+  `\$[0-9]`. When building ids from a page with a regex, anchor the id's closing quote: one lookup returned
+  `holiday-in-paradise" aria-labelledby=` and it went into three TouristTrip stops until fixed.
 
 ## Browser helpers (admin tab)
 
