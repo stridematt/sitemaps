@@ -49,6 +49,17 @@ Every page is a Squarespace page that the Cloudflare Worker `rtt-hreflang` chang
 | City | A hand-built guide: highlights, full table of times, church cards, map, JSON-LD | For a city with `guide_sync` on: drops churches and times the database no longer has, adds verified ones, recounts every number, fixes the schema | `worker/src/city-guide-edge.js` |
 | Church | A blog post (only its URL and the site frame are used) | Replaces the whole post body with a page built from database rows | `worker/src/church-edge.js` (loads rows, swaps the body) and `worker/src/church-page.js` (HTML, CSS, JS, JSON-LD) |
 
+**Every other US city and church page (Dec 21 2026).** A page with no database design is read from its own Squarespace body
+by `worker/src/eve-from-page.js` (cards, times table, notes, JSON-LD) and drawn by the same `renderGuide` / `renderChurch` as
+New York. The database layer always runs first. Response headers: `x-rtt-guide: page-edge <confirmed>/<listed>` and
+`x-rtt-church: page-edge`. A page the reader does not fully understand is served unchanged, so nothing is guessed.
+
+- See the old design of one page: add `?rtt-old=1`. Turn it all off: `EVE_PAGE_DESIGN = false` in `city-guide-edge.js` (guides).
+- To correct a time, edit the Squarespace page as before: the new design reads it from there.
+- Not covered yet: country and state pages (New York state has its own), and the other countries' sections (their pages
+  print times and dates in local formats).
+- The Google hold (`EVE_FOLDERS`) is untouched. These are the same URLs with the same facts, not new pages.
+
 Rules for Worker code on these pages:
 
 - **No site-wide code as a shortcut.** A church-page feature lives in `church-page.js`. It does not reuse or edit

@@ -1,0 +1,64 @@
+// City guides, tradition pages and church pages read from their own Squarespace body and drawn in the New York design.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readCityPage, readChurchPage, guideFromPage, churchFromPage } from "../src/eve-from-page.js";
+import { applyChurchPage } from "../src/church-edge.js";
+const O = "https://www.rallytakesthetrain.com";
+const wrap = (b, h1 = "x") => `<html><head><title>Old</title><meta name="description" content="old"></head><body><div class="blog-item-top-wrapper"><div class="blog-item-title"><h1 class="entry-title entry-title--large p-name">${h1}</h1></div></div><div class="blog-item-content e-content">${b}</div><section class="blog-item-comments"></section></body></html>`;
+const crumbs = (a) => ({ "@type": "BreadcrumbList", itemListElement: a.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item: O + item })) });
+const ld = (g) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": g })}</script>`;
+const trail = [["Home", "/"], ["Christmas Eve services", "/christmas-eve-services-near-me"], ["United States", "/christmas-eve-services/united-states"], ["Illinois", "/christmas-eve-services/illinois"], ["Aurora", "/christmas-eve-services/aurora-il"]];
+const card = (n, flags, name, meta, st, tm) => `<article class="c2-card" id="c${n}" data-f="${flags}" aria-labelledby="c${n}h"><div class="c2q-c1"><h3 id="c${n}h">${name}</h3><p class="c2q-meta">${meta}</p><p class="c2q-st ${st}">x, <time datetime="2026-11-16">Nov 16</time></p></div><div class="c2q-c2"><p class="c2q-tm">${tm}</p><a href="https://c${n}.org/" target="_blank" data-ke-skip data-c2-out="church_site">Church website</a></div></article>`;
+const row = (iso, l, name, title, note) => `<tr><td class="tm"><time datetime="${iso}">${l}</time></td><th scope="row">${name}</th><td>${title}</td><td>Aurora</td><td class="n">${note}</td></tr>`;
+const city = (rows) => wrap(ld([crumbs(trail)]) +
+  card(1, "family t-methodist times", '<a href="/churches/first-aurora-il">First United Methodist Church</a>', "United Methodist · Downtown · 1 Main Street, Aurora, IL 60505", "ok", "5:00 PM") +
+  card(2, "t-catholic times", "St. Rita&#x27;s", "Catholic · 2 Oak Ave, Aurora, IL 60506", "ok", "Midnight") +
+  card(3, "dir", "曉市頓華人浸信會", "3 Elm St, Aurora, IL 60506", "uv", "Contact the church for Christmas Eve times.") +
+  `<details class="c2q-all"><table><tbody>${rows}</tbody></table></details><ul class="c2q-near"><li><a href="/christmas-eve-services/chicago-il"><b>Chicago</b><small>40 mi · IL</small></a></li></ul>`);
+const rows = row("2026-12-24T17:00:00-06:00", "5:00 PM", '<a href="/churches/first-aurora-il">First United Methodist Church</a>', "Christmas Eve Service", "family service; no childcare") + row("2026-12-25T00:00:00-06:00", "12:00 AM", "St. Rita&#x27;s", "Midnight Mass", "In en+");
+
+test("a city guide is read exactly as the page states it", () => {
+  const p = readCityPage(city(rows), "/christmas-eve-services/aurora-il");
+  assert.equal(p.churches.length, 3); assert.equal(p.services.length, 2);
+  assert.deepEqual([p.off, p.tzLabel, p.checked], ["-06:00", "Central", "2026-11-16"]);
+  assert.equal(p.churches[0].page_path, "/churches/first-aurora-il"); assert.equal(p.churches[0].area, "Downtown");
+  assert.equal(p.services[0].family, 1); assert.equal(p.services[0].venue_note, "no childcare");
+  assert.equal(p.services[1].venue_note, "", "a broken language code is not printed");
+  assert.equal(p.churches[2].prof.tradition, "", "no tradition is claimed when the page gives none");
+});
+test("the guide has the New York parts, the state in its title, midnight last, and no New York words", async () => {
+  const html = city(rows), r = await guideFromPage(html, "/christmas-eve-services/aurora-il", {}), out = applyChurchPage(html, r, "");
+  assert.match(r.head.title, /Aurora, IL 2026/); assert.ok(r.head.title.length <= 60);
+  assert.match(out, /Christmas Eve at a glance/); assert.match(out, /data-tz="Central"/); assert.match(out, /cg-more/); assert.match(out, /\/christmas-eve-services\/chicago-il/);
+  const body = r.block.replace(/<(script|style)[\s\S]*?<\/\1>/g, "");
+  assert.doesNotMatch(body, /Manhattan|Brooklyn|NYC|New York|neighborhood|undefined|NaN/);
+  assert.ok(body.indexOf("5:00 PM") < body.lastIndexOf("Midnight"));
+  assert.equal((out.match(/<h1/g) || []).length, 1);
+  JSON.parse(r.head.jsonld.replace(/\\u003c/g, "<"));
+});
+test("a city with no 2026 times says so and never claims a confirmed service", async () => {
+  const html = city("").replace(/c2q-st ok/g, "c2q-st lk"), r = await guideFromPage(html, "/christmas-eve-services/aurora-il", {});
+  assert.match(r.head.description, /No 2026 times found/); assert.doesNotMatch(r.block, /id="cg-t"/); assert.match(r.block, /3 churches/);
+});
+test("a time for a church that is not on the page, a confirmed card with no times, or another shape: the old page is kept", () => {
+  assert.equal(readCityPage(city(rows + row("2026-12-24T18:00:00-06:00", "6:00 PM", "Unknown Church", "Service", "")), "/christmas-eve-services/aurora-il"), null);
+  assert.equal(readCityPage(city(""), "/christmas-eve-services/aurora-il"), null);
+  assert.equal(readCityPage(wrap("<p>state page</p>"), "/christmas-eve-services/illinois"), null);
+});
+const church = (addr, extra = "") => wrap(ld([{ "@type": "WebPage", dateModified: "2026-11-19" }, crumbs([["Aurora", "/christmas-eve-services/aurora-il"], ["First Church", "/churches/first-aurora-il"]]), { "@type": "Church", name: "First Church", url: "https://first.org/christmas", telephone: "(630) 555-0100", address: { "@type": "PostalAddress", addressCountry: "US", ...addr }, sameAs: ["https://facebook.com/first"] }]) +
+  `<div class="cev2" data-church="First Church"><p class="sub">Aurora</p><table class="times"><tbody><tr><th scope="row"><time datetime="2026-12-24T16:00:00-06:00">4:00 PM</time></th><td>Family Candlelight Service</td><td>Family service; Ends 5:00 PM</td></tr>${extra}</tbody></table><p class="src" id="ch-source">Source: <a href="https://first.org/christmas">x</a>, checked <time datetime="2026-11-19">November 19, 2026</time>.</p><div class="near"><a href="/churches/two-aurora-il" data-church="Two"><b>Two</b><span><time datetime="2026-12-24T18:00:00-06:00">6:00 PM</time></span></a></div></div>`);
+const full = { streetAddress: "1 Main Street", addressLocality: "Aurora", addressRegion: "IL", postalCode: "60505" };
+test("a church page keeps its times, contact and nearby churches, and claims no sunset without a map position", async () => {
+  const html = church(full, `<tr><th scope="row"><time datetime="2026-12-25T00:00:00-06:00">12:00 AM</time></th><td>Midnight Mass</td><td></td></tr>`);
+  const i = readChurchPage(html, "first-aurora-il");
+  assert.equal(i.ov.services.length, 1); assert.equal(i.ov.services[0].end, "17:00");
+  const r = await churchFromPage(html, "first-aurora-il", {}), body = r.block.replace(/<(script|style)[\s\S]*?<\/\1>/g, "");
+  assert.match(body, /\(630\) 555-0100/); assert.match(body, /Two/); assert.match(body, /midnight/i); assert.match(body, /href="\/christmas-eve-services\/aurora-il"/);
+  assert.doesNotMatch(body, /sunset|Daylight|After dark|undefined|NaN|\bnull\b/i);
+  assert.doesNotMatch(r.head.jsonld, /GeoCoordinates/);
+});
+test("a church address with no state field is read only when it is unambiguous", () => {
+  const i = readChurchPage(church({ streetAddress: "2655 Fifth Street NW, New Brighton, Illinois 55112", addressLocality: "Aurora" }), "first-aurora-il");
+  assert.deepEqual([i.ch.street, i.ch.locality, i.ch.region, i.ch.postal], ["2655 Fifth Street NW", "New Brighton", "IL", "55112"]);
+  assert.equal(readChurchPage(church({ streetAddress: "First Church, 1502, Walnut Drive, Aurora, 60505, United States", addressLocality: "Aurora" }), "first-aurora-il"), null);
+});

@@ -57,6 +57,14 @@ the work as if you had been in the conversation. Newest last. Add a short entry 
     `AGENTS.md`, `CLAUDE.md`, `docs/agents/christmas-eve-handoff.md`, `docs/agents/parallel-work.md`,
     `docs/agents/claims/`, and the audit tools moved from `/tmp` into `tools/ce/audit/` with a README.
 
+## December 21, 2026
+
+11. **"optimize the pages to look like new-york-ny" and "the church pages to be like that"**, after asking where the church
+    traffic comes from. Analytics, Dec 17 to 20, all `christmas-eve-services` pages: 3,215 views; Bing, Yahoo, DuckDuckGo and
+    Ecosia together 61%, direct 32%, Google 5% (held). Every US city guide, tradition page and church page now gets the New
+    York design, read from its own body (`eve-from-page.js`). The hub got tradition and popular city links under the
+    search box. The Google hold was left as is.
+
 ## How Matt works (so you can match it)
 
 - He writes short messages, often with a screenshot of the live page. Treat a screenshot as "look at every page like
