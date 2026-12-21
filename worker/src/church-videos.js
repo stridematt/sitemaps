@@ -7,6 +7,7 @@
 // service that starts at the same moment is marked as streamed.
 // `by` names the person or body that made a video when it is not the church itself.
 // To add a church: copy one entry, keyed by the last part of its page address. Nothing is loaded into the database.
+import { LISTED } from "./church-videos-list.js";
 const V = (id, kind, published, seconds, title, note, x = {}) => ({ id, kind, published, seconds, title, note, description: x.description || title + ".", year: x.year || null, ...(x.by ? { by: x.by } : {}) });
 const EVE = "christmas_eve_service";
 export const CHECKED = "2026-12-21";
@@ -80,23 +81,31 @@ export const CHURCH_VIDEOS = {
   ] },
 };
 
+// The entries above were written by hand; church-videos-list.js holds the batches found church by church (tools/ce/church-videos).
+export const videosFor = (id) => CHURCH_VIDEOS[id] || LISTED[id] || null;
+
 // Puts a church's videos into the page input (from the database or from the page itself). File entries come first, then any
 // the database already has; the same video is never listed twice.
 export function withVideos(input) {
-  const e = input && CHURCH_VIDEOS[input.churchId];
+  const e = input && videosFor(input.churchId);
   if (!e) return input;
   const p = input.prof, seen = new Set(e.videos.map((v) => v.id));
   const all = e.videos.concat((p.videos || []).filter((v) => !seen.has(v.id)));
   // the newest full Christmas Eve service plays first, as on every church page; the rest keep their order
   const best = all.filter((v) => v.kind === EVE).sort((a, b) => (b.year || 0) - (a.year || 0))[0];
-  p.videos = (best ? [best].concat(all.filter((v) => v !== best)) : all).slice(0, 8);
+  p.videos = (best ? [best].concat(all.filter((v) => v !== best)) : all).slice(0, 14);
   if (e.channel && !(p.stream && p.stream.channel_id)) {
     const old = p.stream || {}, site = old.videos_url && !/youtu/.test(old.videos_url) ? old.videos_url : "";
     p.stream = { services: old.services || [], basis: old.basis || "", regular: old.regular || "", channel_id: e.channel[0], channel_url: e.channel[1], channel_name: e.channel[2], videos_url: site || e.channel[1], ...(site ? { videos_label: "Watch page on the church site" } : {}) };
   }
-  const live = new Set(e.videos.filter((v) => v.kind === "livestream").map((v) => new Date(v.published).getTime()));
+  // a broadcast often opens a little before its service: it belongs to the first service that starts within the hour after it
+  const at = (x) => new Date(x.date + "T" + x.time + ":00" + p.tz_offset).getTime(), byTime = input.ov.services.slice().sort((x, y) => at(x) - at(y));
   let any = false;
-  for (const s of input.ov.services) if (live.has(new Date(s.date + "T" + s.time + ":00" + p.tz_offset).getTime())) { s.online = true; any = true; }
+  for (const v of p.videos) {
+    if (v.kind !== "livestream") continue;
+    const t = new Date(v.published).getTime(), s = byTime.find((x) => at(x) >= t - 300000 && at(x) <= t + 3600000);
+    if (s) { s.online = true; any = true; }
+  }
   if (any && p.stream && !p.stream.basis) p.stream.basis = input.ch.name + " has scheduled its Christmas Eve livestream on YouTube.";
   return input;
 }

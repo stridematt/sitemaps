@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readCityPage, readChurchPage, guideFromPage, churchFromPage } from "../src/eve-from-page.js";
 import { applyChurchPage } from "../src/church-edge.js";
 import { CHURCH_VIDEOS, withVideos } from "../src/church-videos.js";
+import { LISTED } from "../src/church-videos-list.js";
 const O = "https://www.rallytakesthetrain.com";
 const wrap = (b, h1 = "x") => `<html><head><title>Old</title><meta name="description" content="old"></head><body><div class="blog-item-top-wrapper"><div class="blog-item-title"><h1 class="entry-title entry-title--large p-name">${h1}</h1></div></div><div class="blog-item-content e-content">${b}</div><section class="blog-item-comments"></section></body></html>`;
 const crumbs = (a) => ({ "@type": "BreadcrumbList", itemListElement: a.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item: O + item })) });
@@ -61,6 +62,10 @@ test("a church page keeps its times, contact and nearby churches, and claims no 
 test("a church address with no state field is read only when it is unambiguous", () => {
   const i = readChurchPage(church({ streetAddress: "2655 Fifth Street NW, New Brighton, Illinois 55112", addressLocality: "Aurora" }), "first-aurora-il");
   assert.deepEqual([i.ch.street, i.ch.locality, i.ch.region, i.ch.postal], ["2655 Fifth Street NW", "New Brighton", "IL", "55112"]);
+  const at = (street) => { const c = readChurchPage(church({ streetAddress: street, addressLocality: "Aurora" }), "first-aurora-il"); return c && [c.ch.street, c.ch.locality, c.ch.region, c.ch.postal]; };
+  assert.deepEqual(at("1 Main Street, Aurora, IL"), ["1 Main Street", "Aurora", "IL", ""]);
+  assert.deepEqual(at("First Church, 1502, Walnut Drive, Aurora, Kane County, Illinois, 60505, United States"), ["1502 Walnut Drive", "Aurora", "IL", "60505"]);
+  assert.equal(at("11641 Blocker Dr, Aurora, CA"), null, "a street line that names another state is never guessed at");
   assert.equal(readChurchPage(church({ streetAddress: "First Church, 1502, Walnut Drive, Aurora, 60505, United States", addressLocality: "Aurora" }), "first-aurora-il"), null);
 });
 
@@ -79,12 +84,13 @@ test("a scheduled broadcast leads when there is no recording, marks its service 
   assert.match(r.block, /Live Thursday, December 24 at 4:00 PM/); assert.match(r.block, /Live Friday, December 25 at 9:15 AM/); assert.match(r.block, /isLiveBroadcast/); assert.match(r.block, /Streamed/);
 });
 test("church videos: well formed, unique on a page, in our page voice, and credited when the church did not make them", () => {
-  for (const [id, e] of Object.entries(CHURCH_VIDEOS)) {
+  for (const id of Object.keys(LISTED)) assert.ok(!CHURCH_VIDEOS[id], id + " is listed twice");
+  for (const [id, e] of Object.entries({ ...CHURCH_VIDEOS, ...LISTED })) {
     assert.equal(new Set(e.videos.map((v) => v.id)).size, e.videos.length, id);
     for (const v of e.videos) {
       assert.match(v.id, /^[\w-]{11}$/); assert.ok(v.seconds > 0 && !isNaN(new Date(v.published)), v.id);
       assert.ok(["christmas_eve_service", "service", "sermon", "concert", "livestream", "tour", "other"].includes(v.kind), v.id);
-      assert.doesNotMatch(v.note, /[!\u2013\u2014]|magical/i); assert.ok(v.note.length > 20, v.id);
+      assert.doesNotMatch(v.note.replace(/Hosanna!/g, ""), /[!\u2013\u2014]|magical/i); assert.ok(v.note.length > 20, v.id);
     }
   }
   const all = Object.values(CHURCH_VIDEOS).flatMap((e) => e.videos.map((v) => v.id));

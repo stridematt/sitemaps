@@ -179,6 +179,10 @@ entry keyed by the last part of the page address, run `node worker/test/evefromp
 YouTube allows the video to be embedded. A video Matt chose from outside the church's channel carries `by`, which credits
 its maker. A broadcast scheduled for Christmas Eve goes in as `livestream`; the matching service is then marked as streamed.
 
+**Batches:** videos found church by church go in `tools/ce/church-videos/<date>-batch-<n>.json` (one row per video, checked on
+YouTube), then `python3 tools/ce/church_videos_build.py` writes `worker/src/church-videos-list.js`. Churches written by hand in
+`church-videos.js` are refused there, so nothing is listed twice.
+
 **Every field comes from YouTube, not from memory:** title, description (first lines), `published_at` with its
 offset, `duration_sec`, `channel_id`. With the Firecrawl connector that is provider `youtube-com`, capability
 `videos/video_details` (one video) and `videos/channel_videos` (list a channel). `note` is our own one line saying

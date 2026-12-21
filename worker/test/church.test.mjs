@@ -206,10 +206,10 @@ await t('a church with no videos in the database gets no video block and no Vide
 await t('a church that streams twice hands every scheduled broadcast to the player, which picks the one on now', async () => {
   const r = await renderChurchPage(env, BART);
   const D = JSON.parse(r.block.match(/id="cp-data">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
-  assert.deepEqual(D.live.l.map((x) => x.v).sort(), ['-VW90V1NFOA', 'Ejp6EWts71w']);
+  assert.deepEqual(D.live.l.map((x) => x.v).sort(), ['-VW90V1NFOA', 'Ejp6EWts71w', 'KrH6i9Rv3Vo']);
   assert.match(CHURCH_JS, /function pickLive\(\)/);
   const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
-  assert.equal(ld['@graph'].filter((n) => n.publication && n.publication['@type'] === 'BroadcastEvent').length, 2);
+  assert.equal(ld['@graph'].filter((n) => n.publication && n.publication['@type'] === 'BroadcastEvent').length, 3);
 });
 
 await t('a church that does not post on YouTube still gets a player: its own BoxCast player, or its sermon audio', async () => {
