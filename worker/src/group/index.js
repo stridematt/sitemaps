@@ -104,14 +104,17 @@ export const GROUP_LIVE_OFF = true;
 // really showing at the bottom (the ad strip itself, Google's anchor, the My Christmas plan bar) and sits the bar 10px
 // above it; a stylesheet rule with !important wins over the footer script's inline style. Phones are left to the mobile
 // hub, which finds ads by hit testing.
+// Dec 21 2026: the class it puts on <html> is rtt-grp-up. It was "rgd", which is also the name of a full-screen overlay in
+// rally-social's embed.js (.rgd{position:fixed;overflow:hidden;pointer-events:none}, on event pages with the live strip), so
+// once the bottom ad showed, the whole page was fixed in place: no scrolling and no clicks on computers.
 export const BAR_PLACE = `<script id="rtt-grp-pl" data-rtt-inline>(function(){try{var d=document,w=window,H=d.documentElement;if(w.top!==w||w.__rgpl)return;w.__rgpl=1;var mq=w.matchMedia("(min-width:760px)");
 var top=function(e,near){var c=w.getComputedStyle(e),x=e.getBoundingClientRect();return c.display!=="none"&&c.visibility!=="hidden"&&(c.opacity===""||+c.opacity>.05)&&x.height>20&&x.top<w.innerHeight&&x.bottom>w.innerHeight-near?x.top:0};
-var css=0,last="",run=function(){var r=d.querySelector(".rib");if(!r||!mq.matches){if(last){H.classList.remove("rgd");last=""}return}
+var css=0,last="",run=function(){var r=d.querySelector(".rib");if(!r||!mq.matches){if(last){H.classList.remove("rtt-grp-up");last=""}return}
 var t=w.innerHeight,box=d.getElementById("fixed_container_bottom"),a=d.querySelectorAll('.adhesion_wrapper,[id^="adhesion_"][id$="_wrapper"],ins.adsbygoogle[data-anchor-status="displayed"]'),i,v;
 for(i=0;i<a.length;i++){v=top(a[i],8);if(v&&v<t)t=v}a=d.querySelectorAll(".rpl-bar");for(i=0;i<a.length;i++){v=top(a[i],260);if(v&&v<t)t=v}
-var lift=Math.round(w.innerHeight-t);if(!lift&&!box){if(last){H.classList.remove("rgd");last=""}return}
-if(!css){css=1;var s=d.createElement("style");s.id="rtt-grp-pl-css";s.textContent="@media (min-width:760px){html.rgd .rib{bottom:var(--rgd-b)!important}}";d.head.appendChild(s)}
-v=(lift+(lift?10:16))+"px";if(v!==last){last=v;H.style.setProperty("--rgd-b",v);H.classList.add("rgd")}};
+var lift=Math.round(w.innerHeight-t);if(!lift&&!box){if(last){H.classList.remove("rtt-grp-up");last=""}return}
+if(!css){css=1;var s=d.createElement("style");s.id="rtt-grp-pl-css";s.textContent="@media (min-width:760px){html.rtt-grp-up .rib{bottom:var(--rgd-b)!important}}";d.head.appendChild(s)}
+v=(lift+(lift?10:16))+"px";if(v!==last){last=v;H.style.setProperty("--rgd-b",v);H.classList.add("rtt-grp-up")}};
 var go=function(){run();setInterval(run,800);w.addEventListener("resize",run)};d.readyState==="loading"?d.addEventListener("DOMContentLoaded",go):go()}catch(e){}})();</script>`;
 export function groupInject(html, path) {
   if (!html) return html;
