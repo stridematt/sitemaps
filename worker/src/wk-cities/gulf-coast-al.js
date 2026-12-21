@@ -12,7 +12,7 @@ export default {
   descTpl: ["{n} Christmas events in Mobile, Daphne, Saraland and Foley for {yr}{fr}, from Christmas Nights in Lights to Bellingrath Gardens. Dates and prices.", "{n} Christmas events in Mobile, Daphne, Saraland and Foley for {yr}{fr}, with dates and prices."],
   h1Things: "Activities and Things to Do from Mobile to Foley",
   foundLive: true,
-  ogImage: { url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,g_auto,w_1200,h_630/f_jpg,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1200, h: 630, alt: "Rally the corgi on his Christmas train" },
+  ogImage: { url: "https://www.rallytakesthetrain.com/img/book/image/upload/c_fill,g_auto,w_1200,h_630/f_jpg,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1200, h: 630, alt: "Rally the corgi on his Christmas train" },
   stay22: { lat: "30.6913", lng: "-88.0437", v: "Mobile, Gulf Coast", c: "gulf-coast-this-weekend-map" },
   short: "Mobile",              // FAQ questions: "in Mobile this weekend" (Mobile is how the area is searched)
   seo: "Mobile",               // titles: "Mobile" is how people search the area, and the full name leaves no room for the count

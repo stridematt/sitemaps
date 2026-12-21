@@ -104,7 +104,7 @@ function browser(path, opt = {}) {
   assert.equal(leaves.length, 9, "title page, seven pages, the last page");
   { const tp = leaves[0].querySelector(".rgp-front img"); assert.ok((tp.getAttribute("src") || "").includes("TitlePage.png") && /^Title page of Rally Takes the Train/.test(tp.alt), "the homepage's title page comes first"); }
   const pg = leaves.slice(1, 8).map((l) => l.querySelector(".rgp-front img"));
-  pg.forEach((im, i) => { const u = im.getAttribute("src") || im.getAttribute("data-src"); assert.ok(u.includes("Page%2B" + (i + 1) + ".png") && u.startsWith("https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_1000/"), "page " + (i + 1) + ", the homepage's own file"); assert.match(im.alt, new RegExp("^Page " + (i + 1) + ": .+ Text: "), "alt says what the page says"); });
+  pg.forEach((im, i) => { const u = im.getAttribute("src") || im.getAttribute("data-src"); assert.ok(u.includes("Page%2B" + (i + 1) + ".png") && u.startsWith("https://www.rallytakesthetrain.com/img/book/image/fetch/f_auto,q_auto,c_limit,w_1000/"), "page " + (i + 1) + ", the homepage's own file"); assert.match(im.alt, new RegExp("^Page " + (i + 1) + ": .+ Text: "), "alt says what the page says"); });
   assert.ok(pg[0].getAttribute("src") && !pg[4].getAttribute("src") && pg[4].getAttribute("data-src"), "only the pages about to be seen are loaded");
   assert.equal(root.querySelector("[data-rgp-label]").textContent, "Title page", "it opens on the title page");
   assert.ok(!leaves[0].hasAttribute("aria-hidden") && leaves[1].getAttribute("aria-hidden") === "true" && !leaves[0].classList.contains("is-flipped"), "one page showing");

@@ -8,10 +8,10 @@
     book: 'https://www.amazon.com/dp/B0BLJG8VKL',  // paperback
     kindle: 'https://www.amazon.com/dp/B0HN8Z34LP',
     ku: 'https://www.amazon.com/gp/kindle/ku/gift_landing',
-    cover: 'https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_360/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png',
+    cover: 'https://www.rallytakesthetrain.com/img/book/image/fetch/f_auto,q_auto,c_limit,w_360/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png',
     // the homepage's "Turn a few pages with Rally": the first 7 of 25 pages (Squarespace image ids), with what each says
     // w_1000 is the exact address the homepage uses (same file, already in the browser's cache from there); w_640 for small, plain screens
-    img: ['https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_', '/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F'],
+    img: ['https://www.rallytakesthetrain.com/img/book/image/fetch/f_auto,q_auto,c_limit,w_', '/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F'],
     pages: [
       ['0551a307-5c32-4379-8cf6-a94bdd4b60ca', 'Rally the corgi stretched out on the floor beside his dog bed and a packed suitcase, early in the morning. Text: It was quite early to be out of bed, but Rally the Corgi had a big journey ahead.'],
       ['30651d11-7c89-4ec4-b0c5-ef84d0a41633', 'Rally from behind as he imagines his turtle toy, green bone and ball. Text: A suitcase must mean they are going away! So he packed his favorite things to make sure they could play.'],

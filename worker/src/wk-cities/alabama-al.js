@@ -20,7 +20,7 @@ export default {
   h1Things: "Activities and Things to Do from Huntsville to Mobile",
   foundTop: true,
   // the shared-link picture (guideOgImage): Rally's Christmas train, the image the guide's structured data already uses
-  ogImage: { url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,g_auto,w_1200,h_630/f_jpg,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1200, h: 630, alt: "Rally the corgi on his Christmas train" },
+  ogImage: { url: "https://www.rallytakesthetrain.com/img/book/image/upload/c_fill,g_auto,w_1200,h_630/f_jpg,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1200, h: 630, alt: "Rally the corgi on his Christmas train" },
   footer: {
     stayH: "Coming to Alabama for a Christmas weekend? Where we'd stay",
     // Dec 10 2026 (Matt: "more authentic", about the best Christmas events for kids, couples and families). Names only

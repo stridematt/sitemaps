@@ -18,7 +18,7 @@ assert.ok(desc.length <= 158);
 assert.match((g.match(/<title>([^<]*)/) || [])[1], /^Alabama Christmas Events 2026: 75 /);
 assert.match((g.match(/<h1[^>]*>([^<]*)/) || [])[1], /: 75 Activities and Things to Do from Huntsville to Mobile, 17 Free$/);
 assert.ok(g.includes(">2 of Alabama’s biggest Christmas events, researched and confirmed"), "the confirmed box explains its smaller number");
-assert.ok(g.includes('<meta property="og:image" content="https://res.cloudinary.com/hxoymedx/image/upload/c_fill,g_auto,w_1200,h_630/'), "shared links get a picture");
+assert.ok(g.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/img/book/image/upload/c_fill,g_auto,w_1200,h_630/'), "shared links get a picture");
 assert.equal((g.match(/property="og:image"/g) || []).length, 1);
 assert.ok(g.includes('<meta name="twitter:image"'));
 // another state guide is untouched

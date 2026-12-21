@@ -55,7 +55,7 @@ export const LA_NOFILL_MS = 5000;
    After any of those the card waits for them, as before. The count starts when the ad is really there (not while the
    slot is still empty) and stops while the tab is in the background. Next video shows the two seconds running out. */
 export const LA_AUTO_MS = 2000;
-export const LA_PASS_IMG = "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_208,h_208/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";   // the same file the side banners use, so it is already downloaded
+export const LA_PASS_IMG = "https://www.rallytakesthetrain.com/img/book/image/upload/c_fill,w_208,h_208/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";   // the same file the side banners use, so it is already downloaded
 export const LA_PASS_PRICE = PROMO.code ? PROMO.now : PROMO.was;
 
 export const LA_CSS = '<style id="rtt-la-css">' + [

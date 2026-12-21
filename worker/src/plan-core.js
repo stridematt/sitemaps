@@ -1158,7 +1158,7 @@ var w = nc * 50 + 68, h = '<svg class="rpl-train" viewBox="' + (-(nc * 50) - 27)
 for (var i = nc; i >= 1; i--) h += '<use href="#rpl-a-c' + ((i - 1) % a.cars.length) + '" transform="translate(' + (-i * 50) + ' 0)"/>';
 return h + '<use href="#rpl-a-eng"/></svg>';
 }
-var FACE = CFG.face || 'https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_fill,ar_1:1,g_face,w_160/v1791475839/Screenshot_2026-10-08_at_9.10.00_AM.png', faceOk = false;
+var FACE = CFG.face || 'https://www.rallytakesthetrain.com/img/book/image/upload/f_auto,q_auto,c_fill,ar_1:1,g_face,w_160/v1791475839/Screenshot_2026-10-08_at_9.10.00_AM.png', faceOk = false;
 (function () { var im = new Image(); im.onload = function () { faceOk = true; if (bar) refresh(); }; im.src = FACE; })();
 function faceSvg() {
 var a = art();
