@@ -1,5 +1,9 @@
 import { MV_PRIVACY } from "./mediavine-privacy.js";
 import { mvAnchor } from "./mv-anchor.js";
+/* Dec 21 2026 (Matt: "make sure media vine is installed with at least 5 ad placements on every christmas eve church page"):
+   church pages and Christmas Eve guides in the New York design carry their slots in the page (MV_SLOT in church-page.js). Every
+   other /churches and /christmas-eve-services page (EVE) gets slots before its headings here: about 700px apart, then closer
+   if that gives fewer than five. */
 /* Dec 19 2026 (Matt, San Diego audit: the first ad sat between the header drawing and the first paragraph, so readers
    met an ad before any words): on a city guide, a Mediavine slot that ends up in front of the intro (p.rtt-post__lede)
    is moved to just after it, and after any family notes that follow it (p.rtt-fam, e.g. "Our top pick this year"). */
@@ -90,8 +94,11 @@ if(!r||r===d.body)return null;
 if(/\\brtt-post\\b/.test(r.className||"")&&r.parentElement&&r.parentElement.querySelectorAll(":scope > .rtt-post").length>1)r=r.parentElement;
 return {r:r,h:h.filter(function(x){return r.contains(x)})}}
 var CITY=!!d.querySelector("section.rtt-pe-ride");
-function heads(){if(!(CITY||LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&(!display()||d.querySelector(".rtt-post.flal")))))return 0;
-var o=root();if(!o)return 0;var r=o.r,GAP=Math.max(900,Math.round((w.innerHeight||800)*1.1)),top=y(r),last=top,made=0,NEAR=CITY?GAP:GAP/2,MAX=CITY?6:10;
+var EVE=/^\\/(churches|christmas-eve-services)[a-z-]*(\\/.+)?$/.test(P)&&!d.querySelector(".cp.mv-dual-edge");
+function heads(){if(EVE){var n=headsIn(700,8);return n<5?n+headsIn(320,5-n):n}
+return headsIn()}
+function headsIn(gap,max){if(!(EVE||CITY||LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&(!display()||d.querySelector(".rtt-post.flal")))))return 0;
+var o=root();if(!o)return 0;var r=o.r,GAP=gap||Math.max(900,Math.round((w.innerHeight||800)*1.1)),top=y(r),last=top,made=0,NEAR=CITY?GAP:gap?gap-20:GAP/2,MAX=max||(CITY?6:10);
 var ads=[].map.call(d.querySelectorAll("aside.rtt-ad,aside.rtt-vb"),y);
 for(var i=0;i<o.h.length&&made<MAX;i++){var a=o.h[i];if(a.closest("[data-mv-skip],.rtt-post__box--support,.rtt-lc")||/\\b(988|crisis)\\b|more than a hard day/i.test(a.textContent))continue;
 if(CITY){while(a.parentElement&&a.parentElement!==r)a=a.parentElement;if(a.matches("section.rtt-pe-ride"))continue}

@@ -148,7 +148,9 @@ await t('removed: bingo, the book-selling train section and the bottom picture; 
   assert.ok(secs.length >= 8);
   assert.equal(secs.filter((m) => m[1]).length, 1, 'only "Pick your service" starts open');
   assert.equal((r.block.match(/class="cp-tease"/g) || []).length, secs.length - 1, 'every collapsed section has a teaser');
-  assert.ok((r.block.match(/class="cp-ad"/g) || []).length >= 3, 'ads sit between the collapsed sections');
+  assert.ok((r.block.match(/<aside class="rtt-ad rtt-ad--mv mv-ad-slot"/g) || []).length >= 5, 'at least five Mediavine slots');
+  assert.doesNotMatch(r.block, /<\/aside>\s*<aside/, 'never two slots side by side');
+  assert.doesNotMatch(r.block.replace(/<details class="cp-sec"[\s\S]*?<\/details>/g, ''), /googlesyndication/, 'no AdSense on the page');
   assert.doesNotMatch(r.block, /id="cp-print"|id="cp-exp"/, 'no Print / Expand all row (repeated on every page; browsers print)');
 });
 
@@ -318,7 +320,7 @@ await t('titles: church name first, 60 characters at most, never cut; a name tha
 await t('phone layout: nothing can push the page wider than the screen, and sticky bars respect the site header and the site bottom bar', async () => {
   assert.match(CHURCH_CSS, /\.cp-hero>\*,[^{]*\{min-width:0\}/, 'the visually hidden one-line heading must not set the width of the hero column');
   assert.match(CHURCH_CSS, /\.cp-next\{position:sticky;top:var\(--cp-top,0px\)/);
-  assert.match(CHURCH_CSS, /\.cp-bar\{[^}]*bottom:var\(--cp-bot,0px\)/);
+  assert.match(CHURCH_CSS, /\.cp-bar\{[^}]*bottom:calc\(var\(--cp-bot,0px\) \+ var\(--rtt-anch,0px\)\)/);
   assert.match(CHURCH_JS, /--cp-top/);
   assert.match(CHURCH_JS, /--cp-bot/);
   assert.match(CHURCH_CSS, /@media\(max-width:759px\)\{[^@]*min-height:44px/, 'touch targets are at least 44px on phones');

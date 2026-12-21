@@ -479,3 +479,23 @@ request after a deploy can still be the copy from before it (`x-rtt-page: stale-
 
 Tried on the live site with the new script and style at 320, 390, 740x360, 844x390, 932x430 (phones), 820x1180,
 1024x768 and 1180x820 (touch tablets), and 820 and 1440 (computers, unchanged).
+
+
+## Christmas Eve church pages and guides (Dec 21 2026)
+
+Matt: "make sure media vine is installed with at least 5 ad placements on every christmas eve church page".
+
+Until now these pages had no in-content slot at all: their boxes were `.cp-ad` (the New York design) or `.c2q-ad` (older pages),
+which only held AdSense, and `adsense-off.js` hides both.
+
+- **New York design** (church pages, city guides, the New York state page): `MV_SLOT` in `church-page.js`, an empty
+  `aside.rtt-ad.rtt-ad--mv.mv-ad-slot`, placed by the server between sections. Church pages carry 5 to 7: after the video, after
+  the times, after the story, after the notes, then around the checklist, directions and questions. Guides carry 5 to 10, one
+  between each part of the day. Never two side by side, never inside a card or a closed section. The page's own box is the
+  `mv-dual-edge` wrapper (900px).
+- **Every other /churches and /christmas-eve-services page** (`EVE` in `MV_JS`): slots before headings, about 700px apart, then
+  closer when that gives fewer than five.
+- The phone's bar at the bottom of a church page now sits above Mediavine's bottom banner (`--rtt-anch`).
+
+Slots are places Mediavine may use. How many it fills at once depends on its own density rules and the length of the page.
+Check any page with `?test=placeholders`. Tests: `evefrompage.test.mjs`, `church.test.mjs`.

@@ -2,7 +2,7 @@
 // /christmas-eve-services/<city> and its tradition pages (/christmas-eve-services/<city>-catholic ...) replace the hand-built
 // Squarespace body: every confirmed service by time with filters, live streams, every church by borough, the churches that
 // have not posted yet, traditions, FAQ, and a full schema graph (CollectionPage, ItemList, Event per service, FAQPage).
-import { CHURCH_CSS, fm, esc, miles, ORIGIN, shortName } from "./church-page.js";
+import { CHURCH_CSS, fm, esc, miles, ORIGIN, shortName, MV_SLOT } from "./church-page.js";
 
 export const GUIDE_TRADITIONS = { catholic: "Catholic", episcopal: "Episcopal", baptist: "Baptist", lutheran: "Lutheran", methodist: "Methodist", presbyterian: "Presbyterian", orthodox: "Orthodox" };
 const BOROUGH = (loc) => /^(brooklyn)$/i.test(loc || "") ? "Brooklyn" : /^(bronx|the bronx)$/i.test(loc || "") ? "Bronx" : /^(queens|flushing|cambria heights|jamaica|astoria|forest hills|long island city|bayside)$/i.test(loc || "") ? "Queens" : /^(staten island)$/i.test(loc || "") ? "Staten Island" : "Manhattan";
@@ -11,8 +11,7 @@ const fmT = (t) => (t === "24:00" ? "Midnight" : fm(t));
 const fmS = (t) => (t === "24:00" ? "midnight" : fm(t));   // inside a sentence
 const list = (a) => a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, "") + "…"; };
-const AD = { c: "ca-pub-9969492367151468", s: "8923300643", k: "-hh+z+68-1u-8p" };
-const adUnit = (first, n) => '<aside class="cp-ad" aria-label="Advertisement ' + n + '"><small>Advertisement</small>' + (first ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + AD.c + '" crossorigin="anonymous"></' + 'script>' : "") + '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="' + AD.k + '" data-ad-client="' + AD.c + '" data-ad-slot="' + AD.s + '"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</' + "script></aside>";
+const adUnit = () => MV_SLOT;   // Mediavine slot (docs/mediavine.md)
 
 export const GUIDE_CSS = `.cg .cg-more,.cg .cg-go{margin:34px 0 0;padding:0 var(--gut,22px)}.cg .cg-go{margin-top:22px}.cg .cg-more h2{font-size:26px;margin:0 0 14px}.cg .cg-bl{margin:-4px 0 10px;font-size:15px}.cg .cg-bl a{color:var(--red);font-weight:700}.cg .cg-glance[hidden],.cg .cg-soon[hidden],.cg .cg-next[hidden]{display:none}.cg .cg-next{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;margin:20px 0 4px;box-shadow:0 2px 0 #e8dccb;scroll-margin-top:90px}.cg .cg-next h2{font-size:clamp(21px,4.4vw,26px);margin:0 0 4px}.cg .cg-next-sub{color:var(--mut);font-size:15px;margin:0 0 12px}.cg .cg-glance{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.cg .cg-glance li{margin:0}.cg .cg-glance a{display:block;min-height:44px;padding:10px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none}.cg .cg-glance a:hover,.cg .cg-glance a:focus-visible{border-color:var(--red)}.cg .cg-glance b{display:block;font-size:16px}.cg .cg-glance span{display:block;font-size:13.5px;color:var(--mut)}.cg .cg-soon ol{list-style:none;margin:0;padding:0}.cg .cg-soon li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px dashed var(--line);margin:0}.cg .cg-soon li:first-child{border-top:0}.cg .cg-soon .t{font:700 19px/1.2 Fraunces,Georgia,serif;color:var(--red);white-space:nowrap}.cg .cg-soon .w{display:block;font:800 12.5px/1.3 Nunito,sans-serif;color:var(--green);margin-top:3px}.cg .cg-soon .n{font-weight:700}.cg .cg-soon .n a{color:var(--ink)}.cg .cg-soon .d{display:block;color:var(--mut);font-size:14.5px}.cg .cg-soon .all{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:800;color:var(--red)}.cg .cg-part{scroll-margin-top:90px}.cg .cp-hero{grid-template-columns:1fr}.cg .cp-answer{max-width:62ch}.cg .cg-slots,.cg .cg-day{list-style:none;margin:0;padding:0}.cg .cg-slot{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 18px;padding:16px 0;border-bottom:1px solid var(--line);margin:0}.cg .cg-slot[hidden]{display:none}.cg .cg-day li{margin:0;padding:0 0 14px}.cg .cg-day li+li{padding-top:14px;border-top:1px dashed var(--line)}.cg .cg-day li:last-child{padding-bottom:0}.cg .cg-n{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:var(--mut);margin-top:4px;white-space:normal}
 .cg .cg-day li[hidden]{display:none}.cg .cg-t{font:700 19px/1.2 Fraunces,Georgia,serif;color:var(--red);white-space:nowrap;padding-top:1px}.cg .cg-t time{display:block}
@@ -119,7 +118,7 @@ export function renderGuide(input) {
   const glance = S ? '<section class="cg-next" id="cg-next" aria-labelledby="cg-next-h"' + (pg ? ' data-tz="' + esc(tz) + '"' : "") + ' data-from="2026-12-24T06:00:00' + off + '" data-to="2026-12-25T01:30:00' + off + '"><h2 id="cg-next-h">Christmas Eve at a glance</h2><p class="cg-next-sub">' + S + " " + noun + ", " + fmS(first.start_time) + " to " + fmS(last.start_time) + ". Tap a time of day to jump to it.</p>" +
     '<ul class="cg-glance">' + partOf.filter((x) => x[2].length).map(([lab, i, r]) => '<li><a href="#cg-p' + i + '"><b>' + lab + "</b><span>" + r.length + " " + (r.length === 1 ? noun1 : noun) + " · from " + fmS(r[0].start_time) + "</span></a></li>").join("") + "</ul>" +
     '<div class="cg-soon" aria-live="polite" hidden></div></section>' : "";
-  const schedule = partOf.map(([lab, i, r]) => { return r.length ? '<h3 class="cg-part" id="cg-p' + i + '">' + lab + "</h3>" + slots(r) : ""; }).join("");
+  const schedule = partOf.map(([lab, i, r]) => { return r.length ? '<h3 class="cg-part" id="cg-p' + i + '">' + lab + "</h3>" + slots(r) : ""; }).filter(Boolean).join(MV_SLOT);
   const has = (f) => eve.some((s) => flags(s).includes(f));
   const boroughs = pg ? Object.keys(bCount).sort((x, y) => bCount[y] - bCount[x]).slice(0, 5) : [...new Set(eve.map((s) => placeOfC((byId.get(s.church_id) || {}).locality)))];
   const chipDefs = [["all", "All " + S], has("family") ? ["family", "Families"] : null, has("candle") ? ["candle", "Candlelight"] : null, has("late") ? ["late", "10 PM or later"] : null, !isMassPage && has("mass") ? ["mass", "Mass"] : null, has("live") ? ["live", "Streamed"] : null, has("lang") ? ["lang", "Not in English"] : null, ...(boroughs.length > 1 ? boroughs.map((b) => ["b-" + b.toLowerCase().replace(/\s+/g, "-"), b]) : [])].filter(Boolean);
@@ -179,32 +178,36 @@ export function renderGuide(input) {
   const tr = (cp.trains || []).slice(0, 2).map((t) => '<li><a href="' + esc(t.url) + '"><span class="cp-pill t">Train</span><b>' + esc(t.title) + "</b></a></li>").join("");
   const hubs = (cp.hubs || []).map((h) => '<a class="cp-link" href="' + esc(h.url) + '">' + esc(h.label) + "</a>").join("");
   const otherVariants = Object.entries(tPages).filter(([, p]) => p !== path).map(([k, p]) => '<a class="cp-link" href="' + esc(p) + '">' + esc(GUIDE_TRADITIONS[k]) + " services in " + esc(place) + "</a>").join("") + (variant ? '<a class="cp-link" href="' + esc(city.guide_path) + '">Every church in ' + esc(place) + "</a>" : "");
-  const block = '<script type="application/ld+json">' + ld + "</script>" +
+  let block = '<script type="application/ld+json">' + ld + "</script>" +
     (assets && assets.css ? '<link rel="stylesheet" href="' + assets.css + '">' : "<style>" + CHURCH_CSS + "</style>") + "<style>" + GUIDE_CSS + "</style>" +
-    '<div class="cp cg" id="c3v2"><header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><ol>' + crumbs.map((x, i) => i === crumbs.length - 1 ? '<li><span aria-current="page">' + esc(x[0]) + "</span></li>" : '<li><a href="' + esc(x[1].replace(ORIGIN, "")) + '">' + esc(x[0] === "Christmas Eve services" ? "Christmas Eve" : x[0]) + "</a></li>").join("") + "</ol></nav>" +
+    '<div class="cp cg mv-dual-edge" id="c3v2"><header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><ol>' + crumbs.map((x, i) => i === crumbs.length - 1 ? '<li><span aria-current="page">' + esc(x[0]) + "</span></li>" : '<li><a href="' + esc(x[1].replace(ORIGIN, "")) + '">' + esc(x[0] === "Christmas Eve services" ? "Christmas Eve" : x[0]) + "</a></li>").join("") + "</ol></nav>" +
     '<p class="cp-eye" style="margin-top:14px">Thu, Dec 24, 2026 · ' + (pg && !N ? esc(listed) + " listed" : N + " " + esc(scope) + " confirmed") + "</p>" +
     '<p class="cp-h1 cp-vh" aria-hidden="true">' + esc(h1) + "</p>" +
     (pg && !N ? '<p class="cp-answer"><b>' + esc(listed) + "</b> in " + esc(cityName) + ", with addresses and websites. We found no 2026 Christmas Eve times on their own sites when we last checked, so call or look before you go.</p>" : '<p class="cp-answer"><b>' + N + " " + esc(scope) + "</b> in " + esc(cityName) + (N === 1 ? " has" : " have") + " confirmed 2026 Christmas Eve times: <b>" + S + " " + noun + "</b>" + (first ? " from " + fmS(first.start_time) + " to " + fmS(last.start_time) + " " + esc(tz) : "") + "." + (notYet.length ? " " + notYet.length + (pg && notYet.length === 1 ? " more has not posted yet and is listed below." : " more have not posted yet and are listed below.") : "") + "</p>") +
     '<p class="cp-verify">' + (pg && !N ? "Church websites checked " : "Every time is from the church's own site · checked ") + esc(checkedLabel) + "</p>" +
     '<div class="cp-cta">' + (pg && !N ? '<a class="cp-link p" href="#cg-n">See the churches</a>' : '<a class="cp-link p" href="#cg-t">See every ' + noun1 + " by time</a>") + (input.watch ? '<a class="cp-link" href="#c2w">Watch live on Christmas Eve</a>' : "") + (pg ? (N ? '<a class="cp-link" href="#cg-c">Churches and directions</a>' : "") + (pg.near.length ? '<a class="cp-link" href="#cg-m">Nearby cities</a>' : "") : '<a class="cp-link" href="#cg-c">Churches by neighborhood</a>') + '</div></div></header>' +
     '<nav class="cp-jump" aria-label="On this page">' + (pg && !N ? "" : '<a href="#cg-t">Times</a>') + (input.watch ? '<a href="#c2w">Watch</a>' : "") + (day.length ? '<a href="#cg-d">Christmas Day</a>' : "") + (pg && !N ? "" : '<a href="#cg-c">Churches</a>') + (notYet.length ? '<a href="#cg-n">' + (pg && !N ? "Churches" : "Not posted yet") + '</a>' : "") + (pg && pg.near.length ? '<a href="#cg-m">Nearby</a>' : "") + '<a href="#cg-f">FAQ</a></nav>' +
-    '<div class="cp-main">' + glance +
+    '<div class="cp-main">' + glance + MV_SLOT +
     (pg && !N ? "" : sec("cg-t", "Every Christmas Eve " + noun1 + " in " + place + ", by time", chips + schedule + '<p class="cg-none">No ' + noun + " match that filter.</p>", "Thursday, December 24, 2026, in " + esc(tz) + " time. Tap a filter to narrow the list.", "", true)) +
-    (pg && !N ? "" : adUnit(true, 1)) +
+    (pg && !N ? "" : adUnit()) +
     (input.watch ? input.watch.html : "") +
     (day.length ? sec("cg-d", "Christmas Day " + noun + " in " + place, slots(day), "", "Friday, December 25: " + day.length + " listed") : "") +
     (pg && !N ? "" : sec("cg-c", (variant ? variant.label + " churches" : "Churches") + " in " + place + (pg ? (byB(confirmed).length > 1 ? " and nearby towns" : "") : " by neighborhood"), dir, pg ? "Tap an address for directions, or a linked church for its own page." : "Tap a church for its page: every service, how to get there, and what to expect.", confirmed.length + " with confirmed times")) +
-    (pg && !N ? "" : adUnit(false, 2)) +
-    (pend ? sec("cg-n", pg && !N ? (variant ? variant.label + " churches in " : "Churches in ") + place : "Not posted yet", pend, pg ? "We found no 2026 times on these churches' own sites. Check with them before you go." : "These churches usually hold Christmas Eve services but have not published 2026 times. Their own sites are the place to check.", notYet.length + (notYet.length === 1 ? " church" : " churches"), !!(pg && !N)) : "") +
-    (trads && !variant ? sec("cg-s", "By tradition", '<ul class="cg-tr">' + trads + "</ul>", "", Object.keys(tCount).length + " traditions") : "") +
+    (pg && !N ? "" : adUnit()) +
+    (pend ? sec("cg-n", pg && !N ? (variant ? variant.label + " churches in " : "Churches in ") + place : "Not posted yet", pend, pg ? "We found no 2026 times on these churches' own sites. Check with them before you go." : "These churches usually hold Christmas Eve services but have not published 2026 times. Their own sites are the place to check.", notYet.length + (notYet.length === 1 ? " church" : " churches"), !!(pg && !N)) + MV_SLOT : "") +
+    (trads && !variant ? sec("cg-s", "By tradition", '<ul class="cg-tr">' + trads + "</ul>", "", Object.keys(tCount).length + " traditions") + MV_SLOT : "") +
     ((ev || tr) ? sec("cg-e", "Christmas in " + place + " beyond church", '<div class="cp-two cp-more">' + (ev ? '<div><ul class="cp-near cp-evl">' + ev + "</ul></div>" : "") + (tr ? '<div><ul class="cp-near cp-evl">' + tr + "</ul></div>" : "") + '</div><p class="cp-links" style="margin-top:14px">' + hubs + "</p>", "", "") : "") +
     sec("cg-f", "Questions about Christmas Eve in " + place, faq.map((q) => "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join(""), "", clip(faq[1] ? faq[1][0] : faq[0][0], 80)) +
-    adUnit(!!(pg && !N), 3) +
-    (pg && pg.near.length ? '<section class="cg-more" aria-labelledby="cg-m"><h2 id="cg-m">More Christmas Eve services near ' + esc(place) + '</h2><ul class="cg-tr">' + pg.near.map((x) => '<li><a href="' + esc(x.path) + '">' + esc(x.name) + (x.note ? "<span>" + esc(x.note) + "</span>" : "") + "</a></li>").join("") + "</ul></section>" : "") +
+    adUnit() +
+    (pg && pg.near.length ? '<section class="cg-more" aria-labelledby="cg-m"><h2 id="cg-m">More Christmas Eve services near ' + esc(place) + '</h2><ul class="cg-tr">' + pg.near.map((x) => '<li><a href="' + esc(x.path) + '">' + esc(x.name) + (x.note ? "<span>" + esc(x.note) + "</span>" : "") + "</a></li>").join("") + "</ul></section>" + MV_SLOT : "") +
     (pg ? '<p class="cp-links cg-go"><a class="cp-link p" href="/christmas-eve-services-near-me">Find a service near you</a><a class="cp-link" href="' + esc(pg.state.path) + '">All of ' + esc(pg.state.name) + "</a>" + (pg.events ? '<a class="cp-link" href="' + esc(pg.events) + '">Christmas events for kids in ' + esc(place) + "</a>" : "") + "</p>" : "") +
     (otherVariants ? '<p class="cp-links" style="margin:22px 0 0">' + otherVariants + "</p>" : "") +
     '</div><p class="cp-fine">Rally lists every church for free and endorses none. Spotted a change? <a href="/update-christmas-eve-service?city=' + esc(city.city_id) + '">Tell us</a>.' + (pg ? ' Is this your church? <a href="/add-christmas-eve-service?city=' + esc(city.city_id) + '">Add your times</a>.' : "") + "</p></div>" +
     "<script>" + GUIDE_JS + "</" + "script>";
+  // a short guide still offers five slots: after the closing links, then before them
+  const nSlots = () => block.split(MV_SLOT).length - 1;
+  if (nSlots() < 5 && !block.includes(MV_SLOT + '</div><p class="cp-fine">')) block = block.replace('</div><p class="cp-fine">', () => MV_SLOT + '</div><p class="cp-fine">');
+  if (nSlots() < 5) block = block.replace('<nav class="cp-jump"', () => MV_SLOT + '<nav class="cp-jump"');
   return { block, head: { title, description, canonical: url, jsonld: ld, image: img }, h1, count: { churches: churches.length, confirmed: N, services: S } };
 }
 
@@ -252,20 +255,20 @@ export function renderState(input) {
   const assets = input.assets;
   const block = '<script type="application/ld+json">' + ld + "</script>" +
     (assets && assets.css ? '<link rel="stylesheet" href="' + assets.css + '">' : "<style>" + CHURCH_CSS + "</style>") + "<style>" + GUIDE_CSS + ".cg .cg-tr b{display:block}.cg .cg-cities a{flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 16px}.cg .cg-cities span{margin:0;font-size:13.5px}</style>" +
-    '<div class="cp cg" id="c3v2"><header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/christmas-eve-services-near-me">Christmas Eve</a></li><li><a href="/christmas-eve-services/united-states">United States</a></li><li><span aria-current="page">New York</span></li></ol></nav>' +
+    '<div class="cp cg mv-dual-edge" id="c3v2"><header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/christmas-eve-services-near-me">Christmas Eve</a></li><li><a href="/christmas-eve-services/united-states">United States</a></li><li><span aria-current="page">New York</span></li></ol></nav>' +
     '<p class="cp-eye" style="margin-top:14px">Thu, Dec 24, 2026 · ' + N + " New York City churches confirmed</p>" +
     '<p class="cp-h1 cp-vh" aria-hidden="true">' + esc(h1) + "</p>" +
     '<p class="cp-answer"><b>' + N + " churches</b> in New York City have confirmed 2026 Christmas Eve times: <b>" + S + " services</b>" + (first ? " from " + fmS(first.start_time) + " to " + fmS(last.start_time) + " Eastern" : "") + ". Rally also lists <b>" + listedAll + " churches</b> in " + (p.cities || []).length + " New York cities, with times as each church posts them.</p>" +
     '<p class="cp-verify">Every time is from the church\'s own site · checked ' + esc(checkedLabel) + "</p>" +
     '<div class="cp-cta"><a class="cp-link p" href="/christmas-eve-services/new-york-ny">New York City guide</a>' + (mid.length ? '<a class="cp-link" href="#st-m">Midnight Mass in NYC</a>' : "") + '<a class="cp-link" href="#st-c">Every New York city</a></div></div></header>' +
     '<nav class="cp-jump" aria-label="On this page"><a href="#st-b">Boroughs</a>' + (mid.length ? '<a href="#st-m">Midnight Mass</a>' : "") + '<a href="#st-c">Cities</a><a href="#st-f">FAQ</a></nav>' +
-    '<div class="cp-main">' +
+    '<div class="cp-main">' + MV_SLOT +
     sec("st-b", "New York City by borough", '<ul class="cg-cards">' + boroCards + "</ul>", "Each borough's guide lists every service by time, with filters for families, candlelight and late night.", N + " churches confirmed") +
-    adUnit(true, 1) +
-    (mid.length ? sec("st-m", "Midnight Mass and late services in New York City", '<ul class="cg-day">' + midList + "</ul>", "Services that start at 11 PM or later on Christmas Eve, or are called midnight Mass.", mid.length + " late services") : "") +
+    adUnit() +
+    (mid.length ? sec("st-m", "Midnight Mass and late services in New York City", '<ul class="cg-day">' + midList + "</ul>", "Services that start at 11 PM or later on Christmas Eve, or are called midnight Mass.", mid.length + " late services") + MV_SLOT : "") +
     sec("st-c", "Christmas Eve services in every New York city", '<ul class="cg-tr cg-cities">' + cityList + "</ul>", esc(p.cities_note || "") + ".", cities.length + " more cities") +
-    adUnit(false, 2) +
-    sec("st-f", "Questions about Christmas Eve in New York", faq.map((q) => "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join(""), "", "") +
+    adUnit() +
+    sec("st-f", "Questions about Christmas Eve in New York", faq.map((q) => "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join(""), "", "") + MV_SLOT +
     '</div><p class="cp-fine">Rally lists every church for free and endorses none. Spotted a change? <a href="/update-christmas-eve-service">Tell us</a>.</p></div>';
   return { block, head: { title, description, canonical: url, jsonld: ld, image: null }, h1, count: { churches: N, services: S } };
 }

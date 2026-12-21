@@ -102,3 +102,10 @@ test("the newest Christmas Eve service plays first, and database videos stay on 
   const i = withVideos({ churchId: "saint-peters-church-new-york-ny", ch: { name: "x" }, ov: { services: [] }, prof: { tz_offset: "-05:00", videos: [{ id: "OP-gNEMgQO4", kind: "christmas_eve_service", year: 2025 }, { id: "zz", kind: "sermon" }, { id: "IwyF48c9dZE" }], stream: { channel_id: "UC1" } } });
   assert.deepEqual(i.prof.videos.map((v) => v.id), ["OP-gNEMgQO4", "IwyF48c9dZE", "zz"]); assert.equal(i.prof.stream.channel_id, "UC1");
 });
+
+test("Mediavine: at least five slots on every church page and city guide, never two side by side, and no AdSense", async () => {
+  const slots = (b) => (b.match(/<aside class="rtt-ad rtt-ad--mv mv-ad-slot"/g) || []).length;
+  for (const b of [(await churchFromPage(church(full), "first-aurora-il", {})).block, (await churchFromPage(dublin(), DUB, {}, "churches-ireland")).block, (await guideFromPage(city(rows), "/christmas-eve-services/aurora-il", {})).block, (await guideFromPage(city("").replace(/c2q-st ok/g, "c2q-st lk"), "/christmas-eve-services/aurora-il", {})).block]) {
+    assert.ok(slots(b) >= 5, String(slots(b))); assert.doesNotMatch(b, /<\/aside>\s*<aside/); assert.match(b, /class="cp[^"]*mv-dual-edge"/); assert.doesNotMatch(b.replace(/<script>[\s\S]*?<\/script>/g, ""), /adsbygoogle|googlesyndication/);
+  }
+});
