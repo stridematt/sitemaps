@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readCityPage, readChurchPage, guideFromPage, churchFromPage } from "../src/eve-from-page.js";
 import { applyChurchPage } from "../src/church-edge.js";
+import { CHURCH_VIDEOS, withVideos } from "../src/church-videos.js";
 const O = "https://www.rallytakesthetrain.com";
 const wrap = (b, h1 = "x") => `<html><head><title>Old</title><meta name="description" content="old"></head><body><div class="blog-item-top-wrapper"><div class="blog-item-title"><h1 class="entry-title entry-title--large p-name">${h1}</h1></div></div><div class="blog-item-content e-content">${b}</div><section class="blog-item-comments"></section></body></html>`;
 const crumbs = (a) => ({ "@type": "BreadcrumbList", itemListElement: a.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item: O + item })) });
@@ -61,4 +62,36 @@ test("a church address with no state field is read only when it is unambiguous",
   const i = readChurchPage(church({ streetAddress: "2655 Fifth Street NW, New Brighton, Illinois 55112", addressLocality: "Aurora" }), "first-aurora-il");
   assert.deepEqual([i.ch.street, i.ch.locality, i.ch.region, i.ch.postal], ["2655 Fifth Street NW", "New Brighton", "IL", "55112"]);
   assert.equal(readChurchPage(church({ streetAddress: "First Church, 1502, Walnut Drive, Aurora, 60505, United States", addressLocality: "Aurora" }), "first-aurora-il"), null);
+});
+
+const DUB = "saint-patricks-cathedral-dublin-ie";
+const dublin = () => wrap(ld([crumbs([["Dublin", "/christmas-eve-services-in-ireland/dublin-ie"], ["Saint Patrick's Cathedral", "/churches-ireland/" + DUB]]), { "@type": "Church", name: "Saint Patrick's Cathedral", url: "https://www.stpatrickscathedral.ie/christmas26", address: { "@type": "PostalAddress", addressCountry: "IE", streetAddress: "Patrick Street", addressLocality: "Dublin 8", postalCode: "D08 H6X3" } }]) +
+  `<div class="cev2" data-cev-church="dublin-ie" data-church="Saint Patrick&#x27;s Cathedral"><p class="sub">Anglican · The Liberties, Dublin 8, Dublin</p><table><tr><th scope="row">Where</th><td>Patrick Street, Dublin 8, D08 H6X3</td></tr></table><table class="times"><caption>Thursday 24 December 2026. Times from the church&#x27;s own page, in Irish time (GMT).</caption><tbody><tr><th scope="row"><time datetime="2026-12-24T16:00:00+00:00">4pm</time></th><td>Nine Lessons and Carols</td><td>Carols</td></tr></tbody></table><p class="src" id="ch-source">Source: <a href="https://www.stpatrickscathedral.ie/christmas26">x</a>, checked <time datetime="2026-11-17">17 November 2026</time>.</p><div class="near"><a href="/churches-ireland/two-dublin-ie"><b>Two</b><span><time datetime="2026-12-24T23:00:00+00:00">11pm</time></span></a></div></div>`);
+test("a church outside the United States keeps its own address, country, zone and web address", async () => {
+  const r = await churchFromPage(dublin(), DUB, {}, "churches-ireland");
+  assert.equal(r.head.canonical, O + "/churches-ireland/" + DUB);
+  assert.match(r.block, /Patrick Street, Dublin 8, D08 H6X3/); assert.match(r.block, /"addressCountry":"IE"/); assert.match(r.block, /Irish time \(GMT\)/); assert.match(r.block, /11:00 PM/);
+  assert.doesNotMatch(r.block.replace(/<(script|style)[\s\S]*?<\/\1>/g, ""), /undefined|NaN|United States/);
+  assert.equal(readChurchPage(dublin(), DUB), null, "an Irish address is never read as an American church");
+});
+test("a scheduled broadcast leads when there is no recording, marks its service as streamed, and says when it is live", async () => {
+  const r = await churchFromPage(dublin(), DUB, {}, "churches-ireland");
+  assert.match(r.block, /Live Thursday, December 24 at 4:00 PM/); assert.match(r.block, /Live Friday, December 25 at 9:15 AM/); assert.match(r.block, /isLiveBroadcast/); assert.match(r.block, /Streamed/);
+});
+test("church videos: well formed, unique on a page, in our page voice, and credited when the church did not make them", () => {
+  for (const [id, e] of Object.entries(CHURCH_VIDEOS)) {
+    assert.equal(new Set(e.videos.map((v) => v.id)).size, e.videos.length, id);
+    for (const v of e.videos) {
+      assert.match(v.id, /^[\w-]{11}$/); assert.ok(v.seconds > 0 && !isNaN(new Date(v.published)), v.id);
+      assert.ok(["christmas_eve_service", "service", "sermon", "concert", "livestream", "tour", "other"].includes(v.kind), v.id);
+      assert.doesNotMatch(v.note, /[!\u2013\u2014]|magical/i); assert.ok(v.note.length > 20, v.id);
+    }
+  }
+  const all = Object.values(CHURCH_VIDEOS).flatMap((e) => e.videos.map((v) => v.id));
+  assert.equal(new Set(all).size, all.length, "one video never sits on two churches");
+  assert.equal(CHURCH_VIDEOS["st-josephs-basilica-edmonton-ab"].videos[0].by, "Andrew Bennett");
+});
+test("the newest Christmas Eve service plays first, and database videos stay on the page", () => {
+  const i = withVideos({ churchId: "saint-peters-church-new-york-ny", ch: { name: "x" }, ov: { services: [] }, prof: { tz_offset: "-05:00", videos: [{ id: "OP-gNEMgQO4", kind: "christmas_eve_service", year: 2025 }, { id: "zz", kind: "sermon" }, { id: "IwyF48c9dZE" }], stream: { channel_id: "UC1" } } });
+  assert.deepEqual(i.prof.videos.map((v) => v.id), ["OP-gNEMgQO4", "IwyF48c9dZE", "zz"]); assert.equal(i.prof.stream.channel_id, "UC1");
 });

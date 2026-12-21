@@ -52,7 +52,8 @@ Every page is a Squarespace page that the Cloudflare Worker `rtt-hreflang` chang
 **Every other US city and church page (Dec 21 2026).** A page with no database design is read from its own Squarespace body
 by `worker/src/eve-from-page.js` (cards, times table, notes, JSON-LD) and drawn by the same `renderGuide` / `renderChurch` as
 New York. The database layer always runs first. Response headers: `x-rtt-guide: page-edge <confirmed>/<listed>` and
-`x-rtt-church: page-edge`. A page the reader does not fully understand is served unchanged, so nothing is guessed.
+`x-rtt-church: page-edge`. Church pages abroad are read the same way (`ABROAD`), with their own country, zone and
+address line. A page the reader does not fully understand is served unchanged, so nothing is guessed.
 
 - See the old design of one page: add `?rtt-old=1`. Turn it all off: `EVE_PAGE_DESIGN = false` in `city-guide-edge.js` (guides).
 - To correct a time, edit the Squarespace page as before: the new design reads it from there.
@@ -171,6 +172,12 @@ FAQ all come from rows). Each of these adds a section, and each is optional:
 replay from the most recent year available, (2) a Christmas concert or lessons and carols, (3) a short Christmas Eve
 sermon. Never a video from another church or a third-party upload. A livestream that has not happened yet is not
 added until it is a replay.
+
+**No database load needed:** `worker/src/church-videos.js` holds videos and channels for any church page, including those
+with no database rows and the ones under `/churches-ireland`, `-uk`, `-canada`, `-australia` and `-new-zealand`. Add an
+entry keyed by the last part of the page address, run `node worker/test/evefrompage.test.mjs`, and open a PR. Check that
+YouTube allows the video to be embedded. A video Matt chose from outside the church's channel carries `by`, which credits
+its maker. A broadcast scheduled for Christmas Eve goes in as `livestream`; the matching service is then marked as streamed.
 
 **Every field comes from YouTube, not from memory:** title, description (first lines), `published_at` with its
 offset, `duration_sec`, `channel_id`. With the Firecrawl connector that is provider `youtube-com`, capability

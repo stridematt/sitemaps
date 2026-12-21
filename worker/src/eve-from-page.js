@@ -7,6 +7,7 @@
 import { renderGuide, GUIDE_TRADITIONS } from "./guide-page.js";
 import { renderChurch } from "./church-page.js";
 import { churchAssets, crumbsFor, US_STATES } from "./church-edge.js";
+import { withVideos } from "./church-videos.js";
 
 const ORIGIN = "https://www.rallytakesthetrain.com";
 const EVE = "2026-12-24", DAY = "2026-12-25";
@@ -19,6 +20,8 @@ const one = (re, h) => (re.exec(h) || [])[1] || "";
 const MONTH = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
 const isoDate = (t) => { const m = /([A-Z][a-z]+) (\d{1,2}), (\d{4})/.exec(t || ""); return m && MONTH[m[1].toLowerCase()] ? m[3] + "-" + String(MONTH[m[1].toLowerCase()]).padStart(2, "0") + "-" + m[2].padStart(2, "0") : ""; };
 const hhmm = (t) => { if (/^noon$/i.test(t)) return "12:00"; if (/^midnight$/i.test(t)) return "00:00"; const m = /^(\d{1,2}):(\d{2})\s*([AP])M$/i.exec(t); if (!m) return null; let h = +m[1] % 12; if (/p/i.test(m[3])) h += 12; return String(h).padStart(2, "0") + ":" + m[2]; };
+// "4pm", "8.30pm", "7:30 p.m." as the pages outside the United States print them -> "4:00 PM", like the rest of the design
+const clock = (t) => { const m = /^(\d{1,2})(?:[.:](\d{2}))?\s*([ap])\.?m\.?$/i.exec(t); return m ? m[1] + ":" + (m[2] || "00") + " " + m[3].toUpperCase() + "M" : t; };
 const web = (u) => (/^https?:\/\//.test(u || "") ? u : "");
 
 // The post body, between Squarespace's content div and its comments section (the same markers applyChurchPage uses).
@@ -170,17 +173,29 @@ export async function guideFromPage(html, path, env) {
 }
 
 // ---------- a church page ----------
-export function readChurchPage(html, churchId) {
+// The church sections outside the United States: country, distance unit and the zones a page's own offset can mean there.
+const ABROAD = {
+  "churches-ireland": { country: "IE", tz: () => "Europe/Dublin" },
+  "churches-uk": { country: "GB", tz: () => "Europe/London" },
+  "churches-new-zealand": { country: "NZ", tz: () => "Pacific/Auckland" },
+  "churches-canada": { country: "CA", tz: (st) => ({ bc: "America/Vancouver", ab: "America/Edmonton", sk: "America/Regina", mb: "America/Winnipeg", on: "America/Toronto", qc: "America/Toronto", nb: "America/Moncton", ns: "America/Halifax", pe: "America/Halifax", nl: "America/St_Johns", yt: "America/Whitehorse", nt: "America/Yellowknife" })[st] },
+  "churches-australia": { country: "AU", tz: (st) => ({ nsw: "Australia/Sydney", act: "Australia/Sydney", vic: "Australia/Melbourne", tas: "Australia/Hobart", qld: "Australia/Brisbane", sa: "Australia/Adelaide", nt: "Australia/Darwin", wa: "Australia/Perth" })[st] },
+};
+export const CHURCH_PATH = /^\/(churches(?:-ireland|-uk|-new-zealand|-canada|-australia)?)\/([a-z0-9-]+)\/?$/;
+const offHours = (o) => { const m = /^([+-])(\d{2}):(\d{2})$/.exec(o); return m ? (m[1] === "-" ? -1 : 1) * (+m[2] + +m[3] / 60) : 0; };
+export function readChurchPage(html, churchId, folder = "churches") {
+  const abroad = ABROAD[folder] || null;
   const body = pageBody(html);
   if (!body || !body.includes("data-church=") || !/<table class="times"/.test(body)) return null;
   const g = graphOf(body), ch = g && g.find((n) => n["@type"] === "Church"), page = g && g.find((n) => n["@type"] === "WebPage");
   const a = (ch && ch.address) || {}, bc = g && ((g.find((n) => n["@type"] === "BreadcrumbList") || {}).itemListElement || []);
-  if (!ch || !a.streetAddress || !a.addressLocality || (a.addressCountry && a.addressCountry !== "US")) return null;
-  const city = bc.map((c) => [c.name, pathOf(c.item && c.item["@id"] || c.item)]).find((c) => /^\/christmas-eve-services\/[a-z0-9-]+-[a-z]{2}$/.test(c[1]));
+  if (!ch || !a.streetAddress || !a.addressLocality || (a.addressCountry ? a.addressCountry !== (abroad ? abroad.country : "US") : abroad)) return null;
+  const city = bc.map((c) => [c.name, pathOf(c.item && c.item["@id"] || c.item)]).find((c) => abroad ? /^\/(christmas-eve-services-[a-z-]+\/[a-z0-9-]+-[a-z]{2,3}|churches-[a-z-]+\/smaller-towns-[a-z0-9-]+)$/.test(c[1]) : /^\/christmas-eve-services\/[a-z0-9-]+-[a-z]{2}$/.test(c[1]));
   if (!city) return null;
-  const cityId = city[1].replace(/^.*\//, ""), cityState = cityId.slice(-2).toUpperCase();
-  if (!US_STATES[cityState]) return null;
-  if (!US_STATES[a.addressRegion]) {
+  const cityId = abroad ? one(/data-cev-church="([a-z0-9-]+)"/, body) || city[1].replace(/^.*\//, "") : city[1].replace(/^.*\//, ""), cityState = cityId.slice(-2).toUpperCase();
+  city[0] = String(city[0]).replace(/^.*smaller towns: /i, "");
+  if (!abroad && !US_STATES[cityState]) return null;
+  if (!abroad && !US_STATES[a.addressRegion]) {
     // one address line with no state field: "2655 Fifth Street NW, New Brighton, Minnesota 55112". Read only when it starts with a
     // street number and ends with a ZIP; anything else stays on the old page
     const m = /^(\d[^,]*),\s*(?:([^,\d]+),\s*)?(?:[A-Z][A-Za-z. ]+\s)?(\d{5})$/.exec(decode(a.streetAddress).trim());
@@ -203,7 +218,8 @@ export function readChurchPage(html, churchId) {
     }
   }
   if (!services.length) return null;
-  const zone = zoneByOffset(off);
+  // abroad, the zone's name is the one the page prints under its times ("in Irish time (GMT).")
+  const tzid = abroad ? abroad.tz(one(/-([a-z]+)$/, churchId)) : "", zone = abroad ? tzid && text(one(/<table class="times"[^>]*><caption>[\s\S]*?, in ([^<]*?)\.?<\/caption>/, body)) : zoneByOffset(off);
   if (!zone) return null;
   const checked = one(/<p class="src" id="ch-source">[\s\S]*?checked <time datetime="(\d{4}-\d{2}-\d{2})"/, body) || String((page && page.dateModified) || "").slice(0, 10);
   if (!checked) return null;
@@ -215,8 +231,8 @@ export function readChurchPage(html, churchId) {
   for (const q of (faqNode && faqNode.mainEntity) || []) { const n = text(q.name), t = text(q.acceptedAnswer && q.acceptedAnswer.text); if (n && t && !SKIP.test(n)) extra.push([n, t]); }
   const facts = [...one(/<ul class="facts">([\s\S]*?)<\/ul>/, body).matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])).filter(Boolean);
   const near = [];
-  for (const m of one(/<div class="near">([\s\S]*?)<\/div>/, body).matchAll(/<a href="(\/churches\/[a-z0-9-]+)"[^>]*><b>([\s\S]*?)<\/b>([\s\S]*?)<\/a>/g)) {
-    const km = /([\d.]+) km away/.exec(m[3]), times = [...new Set([...m[3].matchAll(/<time datetime="2026-12-24T[^"]*">([^<]*)<\/time>/g)].map((x) => text(x[1])))];
+  for (const m of one(/<div class="near">([\s\S]*?)<\/div>/, body).matchAll(/<a href="(\/churches(?:-[a-z-]+)?\/[a-z0-9-]+)"[^>]*><b>([\s\S]*?)<\/b>([\s\S]*?)<\/a>/g)) {
+    const km = /([\d.]+) km away/.exec(m[3]), times = [...new Set([...m[3].matchAll(/<time datetime="2026-12-24T[^"]*">([^<]*)<\/time>/g)].map((x) => abroad ? clock(text(x[1])) : text(x[1])))];
     near.push({ slug: m[1].replace(/^.*\//, ""), name: text(m[2]), page: m[1], km: km ? +km[1] : null, times });
   }
   const sub = text(one(/<p class="sub">([\s\S]*?)<\/p>/, body)).split(" · "), trad = text(one(/<th scope="row">Tradition<\/th><td>([\s\S]*?)<\/td>/, body));
@@ -226,20 +242,21 @@ export function readChurchPage(html, churchId) {
   const name = decode(ch.name);
   const prof = {
     from_page: true, city_id: cityId, city_name: city[0], city_path: city[1], tradition: trad || "", area,
-    tzid: ZONE[zone][1], tz_label: zone, tz_hours: parseInt(off, 10), tz_offset: off,
+    tzid: abroad ? tzid : ZONE[zone][1], tz_label: zone, tz_hours: offHours(off), tz_offset: off,
+    ...(abroad ? { base_path: "/" + folder + "/", country: abroad.country, address_line: text(one(/<th scope="row">Where<\/th><td>([\s\S]*?)<\/td>/, body)) || [a.streetAddress, a.addressLocality, a.postalCode].filter(Boolean).join(", ") } : {}),
     languages: ["English"].concat(services.some((s) => s.lang) ? ["Spanish"] : []), church_page: site, website_label: label,
-    crumbs: crumbsFor({ name: city[0], guide_path: city[1], region: cityState, country: "US" }), nearby_events: [], trains: [], hubs: [],
+    crumbs: abroad ? [{ name: "Christmas Eve services", path: "/christmas-eve-services-near-me" }].concat(bc.map((c) => ({ name: c.name, path: pathOf(c.item && c.item["@id"] || c.item) })).filter((c, i) => c.path !== "/" && c.path !== "/christmas-eve-services-near-me" && i < bc.length - 1)) : crumbsFor({ name: city[0], guide_path: city[1], region: cityState, country: "US" }), nearby_events: [], trains: [], hubs: [],
     faq_extra: extra.slice(0, 6), notes: facts, also,
     contact: { phone: ch.telephone || "", email: ch.email || "", social: (Array.isArray(ch.sameAs) ? ch.sameAs : ch.sameAs ? [ch.sameAs] : []).filter(web) },
   };
   if (watch) prof.stream = { channel_url: yt ? watch.replace(/\/(streams|live|videos)\/?$/, "") : watch, videos_url: watch, videos_label: yt ? "Past livestreams" : undefined, services: services.filter((s) => s.stream).map((s) => s.time), basis: "", regular: "" };
   for (const s of services) { s.online = !!(s.stream && prof.stream); delete s.stream; }
   const geo = ch.geo && ch.geo.latitude != null ? ch.geo : null;
-  return { churchId, prof, checked, near: near.slice(0, 4), ch: { name, short_name: null, phone: ch.telephone || undefined, street: decode(a.streetAddress), locality: decode(a.addressLocality), region: a.addressRegion, postal: a.postalCode || "", lat: geo ? +geo.latitude : null, lng: geo ? +geo.longitude : null, slug: churchId }, ov: { services } };
+  return { churchId, prof, checked, near: near.slice(0, 4), ch: { name, short_name: null, phone: ch.telephone || undefined, street: decode(a.streetAddress), locality: decode(a.addressLocality), region: abroad ? "" : a.addressRegion, postal: a.postalCode || "", lat: geo ? +geo.latitude : null, lng: geo ? +geo.longitude : null, slug: churchId }, ov: { services } };
 }
 
-export async function churchFromPage(html, churchId, env) {
-  const input = readChurchPage(html, churchId);
+export async function churchFromPage(html, churchId, env, folder) {
+  const input = withVideos(readChurchPage(html, churchId, folder));
   if (!input) return null;
   const assets = await churchAssets(env && env.RTT_ASSETS);
   return renderChurch(Object.assign(input, { assets }));

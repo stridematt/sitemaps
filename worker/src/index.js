@@ -14204,7 +14204,7 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
           let out = mdRobots(slimStyles(html));
           // Dec 4 2026: church pages built from the database (src/church-edge.js), only for churches flagged design='edge1' (or ?rtt-edge=1 to preview)
           let churchHow = null, churchPrev = false;
-          try { if (/^\/churches\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const cl = await churchLayer(out, new URL(req.url), env, ctx, env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id); out = cl.html; churchHow = cl.how; churchPrev = !!cl.preview; var churchErr = cl.err || null; } } catch (e) { console.log("church layer", e && e.message); }
+          try { if (/^\/churches(-ireland|-uk|-new-zealand|-canada|-australia)?\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const cl = await churchLayer(out, new URL(req.url), env, ctx, env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id); out = cl.html; churchHow = cl.how; churchPrev = !!cl.preview; var churchErr = cl.err || null; } } catch (e) { console.log("church layer", e && e.message); }
           // Dec 4 2026: city guides kept in step with the database for cities that opt in (src/city-guide-edge.js)
           let guideHow = null;
           try { if (/^\/christmas-eve-services\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const gl = await cityGuideLayer(out, new URL(req.url), env, ctx); out = gl.html; guideHow = gl.how; if (gl.preview) churchPrev = true; }

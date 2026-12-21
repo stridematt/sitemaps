@@ -7,7 +7,8 @@
 // preview, which is served noindex). Anything that goes wrong, or a page without the expected markup, returns the
 // original Squarespace page untouched.
 import { renderChurch, renderPending, CHURCH_CSS, CHURCH_JS, fm, hav, miles } from "./church-page.js";
-import { churchFromPage } from "./eve-from-page.js";
+import { churchFromPage, CHURCH_PATH } from "./eve-from-page.js";
+import { withVideos } from "./church-videos.js";
 
 export const EDGE_DESIGN = "edge1";
 export const EVE = "2026-12-24";
@@ -144,7 +145,7 @@ export async function loadChurchInput(db, churchId, opt = {}) {
 
 // The rendered content for one church: { block, head, svc } or null. Cached at the edge for 5 minutes.
 export async function renderChurchPage(env, churchId, opt = {}) {
-  const input = await loadChurchInput(env.EVENTS_DB, churchId, { pending: true });
+  const input = withVideos(await loadChurchInput(env.EVENTS_DB, churchId, { pending: true }));
   if (!input) return null;
   const assets = await churchAssets(env.RTT_ASSETS);
   // no confirmed times this year: the same design, saying so, and never indexed (see churchLayer)
@@ -263,15 +264,15 @@ const CACHE_TTL = 300;
 // A church the database does not build is read from its own page body and rendered in the same design (eve-from-page.js).
 export async function churchLayer(html, du, env, ctx, version) {
   const r = await dbChurchLayer(html, du, env, ctx, version);
-  const m = /^\/churches\/([a-z0-9-]+)\/?$/.exec(du.pathname);
+  const m = CHURCH_PATH.exec(du.pathname);
   if (!m || r.how !== "skip" || du.searchParams.get("rtt-old") === "1") return r;
   try {
-    const p = await churchFromPage(html, m[1], env);
+    const p = await churchFromPage(html, m[2], env, m[1]);
     if (!p) return r;
     let cache = null; try { cache = caches.default; } catch (e) { }
     const out = applyChurchPage(html, p, await bannerCode(du, cache, ctx));
     return out ? { html: out, how: "page-edge" } : r;
-  } catch (e) { console.log("church from page", m[1], e && e.message); return r; }
+  } catch (e) { console.log("church from page", m[2], e && e.message); return r; }
 }
 async function dbChurchLayer(html, du, env, ctx, version) {
   const m = /^\/churches\/([a-z0-9-]+)\/?$/.exec(du.pathname);
