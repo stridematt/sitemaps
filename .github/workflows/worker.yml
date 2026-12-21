@@ -106,6 +106,7 @@ jobs:
           node --no-warnings test/guidepage.test.mjs || rc=1
           node --no-warnings test/church.test.mjs || rc=1
           node --no-warnings test/guidewatch.test.mjs || rc=1
+          node --no-warnings test/evefrompage.test.mjs || rc=1   # Dec 21 2026: city guides and church pages read from their own body, New York design
           exit $rc
 
       - name: Full tests (Miniflare, the bundle as deployed)

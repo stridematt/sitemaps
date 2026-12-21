@@ -7,6 +7,8 @@
 // preview, which is served noindex). Anything that goes wrong, or a page without the expected markup, returns the
 // original Squarespace page untouched.
 import { renderChurch, renderPending, CHURCH_CSS, CHURCH_JS, fm, hav, miles } from "./church-page.js";
+import { churchFromPage, CHURCH_PATH } from "./eve-from-page.js";
+import { withVideos } from "./church-videos.js";
 
 export const EDGE_DESIGN = "edge1";
 export const EVE = "2026-12-24";
@@ -24,7 +26,7 @@ const DENOMINATION = {
 
 // The hierarchy above a church, built from ce_cities (region, country) so every city gets it without a per-church list:
 // hub > United States > state > city. The state page is /christmas-eve-services/<state-name>. Outside the US only the hub and the city are listed.
-const US_STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+export const US_STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
 export function crumbsFor(city) {
   const out = [{ name: "Christmas Eve services", path: "/christmas-eve-services-near-me" }];
   if (!city.country || city.country === "US") {
@@ -143,7 +145,7 @@ export async function loadChurchInput(db, churchId, opt = {}) {
 
 // The rendered content for one church: { block, head, svc } or null. Cached at the edge for 5 minutes.
 export async function renderChurchPage(env, churchId, opt = {}) {
-  const input = await loadChurchInput(env.EVENTS_DB, churchId, { pending: true });
+  const input = withVideos(await loadChurchInput(env.EVENTS_DB, churchId, { pending: true }));
   if (!input) return null;
   const assets = await churchAssets(env.RTT_ASSETS);
   // no confirmed times this year: the same design, saying so, and never indexed (see churchLayer)
@@ -258,8 +260,21 @@ export async function bannerCode(du, cache, ctx) {
   return "";
 }
 const CACHE_TTL = 300;
-// The pipeline entry: html is the Squarespace page; returns { html, how } (how: edge | skip | error).
+// The pipeline entry: html is the Squarespace page; returns { html, how } (how: edge | page-edge | skip | error).
+// A church the database does not build is read from its own page body and rendered in the same design (eve-from-page.js).
 export async function churchLayer(html, du, env, ctx, version) {
+  const r = await dbChurchLayer(html, du, env, ctx, version);
+  const m = CHURCH_PATH.exec(du.pathname);
+  if (!m || r.how !== "skip" || du.searchParams.get("rtt-old") === "1") return r;
+  try {
+    const p = await churchFromPage(html, m[2], env, m[1]);
+    if (!p) return r;
+    let cache = null; try { cache = caches.default; } catch (e) { }
+    const out = applyChurchPage(html, p, await bannerCode(du, cache, ctx));
+    return out ? { html: out, how: "page-edge" } : r;
+  } catch (e) { console.log("church from page", m[2], e && e.message); return r; }
+}
+async function dbChurchLayer(html, du, env, ctx, version) {
   const m = /^\/churches\/([a-z0-9-]+)\/?$/.exec(du.pathname);
   if (!m || !env || !env.EVENTS_DB) return { html, how: "skip" };
   const id = m[1], preview = du.searchParams.get("rtt-edge") === "1";

@@ -182,18 +182,19 @@ await t('videos come from the database: player, ad while watching, subscribe but
   assert.match(r.block, /class="cp-vad" id="cp-vad" hidden>/, 'ad slot waits for play');
   assert.doesNotMatch(r.block, /id="cp-vad"[^>]*>[^<]*<ins/, 'no ad element until the video plays (a hidden slot would break ads)');
   assert.match(r.block, /youtube\.com\/@trinitychurchnyc\?sub_confirmation=1[^>]*>Subscribe to [^<]+</);
-  assert.equal((r.block.match(/class="cp-vi"/g) || []).length, 3);
+  // three from the database, plus the one listed for Trinity in src/church-videos.js
+  assert.equal((r.block.match(/class="cp-vi"/g) || []).length, 4);
   assert.match(CHURCH_JS, /youtube-nocookie\.com\/embed\//);
   const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
   const vs = ld['@graph'].filter((n) => n['@type'] === 'VideoObject');
-  assert.equal(vs.length, 3);
+  assert.equal(vs.length, 4);
   for (const v of vs) {
     assert.ok(v.name && v.description && v.thumbnailUrl[0].startsWith('https://i.ytimg.com/vi/') && v.uploadDate && /^PT/.test(v.duration) && v.embedUrl.startsWith('https://www.youtube.com/embed/'));
   }
   assert.equal(vs[0].duration, 'PT1H36M40S');
   assert.equal(vs[0].uploadDate, '2022-12-25T07:38:32-08:00');
   const page = ld['@graph'].find((n) => n['@type'] === 'WebPage');
-  assert.equal(page.video.length, 3);
+  assert.equal(page.video.length, 4);
 });
 
 await t('a church with no videos in the database gets no video block and no VideoObject', async () => {
@@ -205,10 +206,10 @@ await t('a church with no videos in the database gets no video block and no Vide
 await t('a church that streams twice hands every scheduled broadcast to the player, which picks the one on now', async () => {
   const r = await renderChurchPage(env, BART);
   const D = JSON.parse(r.block.match(/id="cp-data">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
-  assert.deepEqual(D.live.l.map((x) => x.v).sort(), ['-VW90V1NFOA', 'Ejp6EWts71w']);
+  assert.deepEqual(D.live.l.map((x) => x.v).sort(), ['-VW90V1NFOA', 'Ejp6EWts71w', 'KrH6i9Rv3Vo']);
   assert.match(CHURCH_JS, /function pickLive\(\)/);
   const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
-  assert.equal(ld['@graph'].filter((n) => n.publication && n.publication['@type'] === 'BroadcastEvent').length, 2);
+  assert.equal(ld['@graph'].filter((n) => n.publication && n.publication['@type'] === 'BroadcastEvent').length, 3);
 });
 
 await t('a church that does not post on YouTube still gets a player: its own BoxCast player, or its sermon audio', async () => {

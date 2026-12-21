@@ -1603,6 +1603,10 @@ function healServicesHub(html, sv) {
       "((x.t === 'c' ? x.sv : x.events) ? plural(x.t === 'c' ? x.sv : x.events, 'service', 'services') : plural(n, 'city', 'cities')), 'xn-cta--place')"
     );
     rep(/'church with Christmas Eve services', 'churches with Christmas Eve services'/g, "'Christmas Eve service posted', 'Christmas Eve services posted'");
+    // a tradition row (Catholic, Lutheran ...) counts churches, not services; a city with no times yet has a church list, not events (Dec 21 2026)
+    rep(/plural\(p\.n, 'Christmas Eve service posted', 'Christmas Eve services posted'\)/g, "(p.trad ? plural(p.n, 'church listed', 'churches listed') : plural(p.n, 'Christmas Eve service posted', 'Christmas Eve services posted'))");
+    rep(/plural\(p\.n, 'service', 'services'\)/g, "(p.trad ? plural(p.n, 'church', 'churches') : plural(p.n, 'service', 'services'))");
+    rep(/'Events are being confirmed\. Christmas history and email alerts are ready now'/g, "'Every church in town, with addresses and websites. No 2026 times posted yet'");
     rep(/Cities with the most churches listed/g, "Cities with the most services posted");
     rep(new RegExp(N + "( Christmas Eve lights)", "g"), () => `${n(nsv)} Christmas Eve services`);
     rep(/Every light is a city with its own Christmas Eve services page\./g, `Every light is a city: ${n(ci)} cities, each with its own Christmas Eve services page.`);
@@ -1630,6 +1634,19 @@ function healServicesHub(html, sv) {
   rep(new RegExp(N + "( of our )" + N + "( cities)", "g"), (all, a, b, c, d) => fmtLike2(a, cw) + b + fmtLike2(c, ci) + d);
   rep(new RegExp(N + "( churches have posted)", "g"), (all, n2, b) => fmtLike2(n2, tm) + b);
   out = m ? t.replace("\0XN\0", () => keep) : t;
+  // the links people come for, right under the search box (Dec 21 2026): the tradition lists sat 12,000 px down the page and are
+  // its most visited children, with the cities that lead in Analytics. Hidden while someone is typing, so results stay close.
+  if (out.indexOf('class="xn-quick"') < 0) {
+    const nQ = (x) => Number(x || 0).toLocaleString("en-US");
+    const li = ([lab, p2, note]) => `<li><a href="/christmas-eve-services/${p2}">${lab}${note ? `<span>${note}</span>` : ""}</a></li>`;
+    const has = (p2) => m && keep.indexOf(p2) > 0;
+    const trads = [["Catholic Mass times", "catholic"], ["Lutheran", "lutheran"], ["Methodist", "methodist"], ["Episcopal", "episcopal"], ["Baptist", "baptist"], ["Presbyterian", "presbyterian"]].map(([l, k]) => [l, k + "-christmas-eve-services", ""]).filter((x) => has(x[1]));
+    const cities = [["New York", "new-york-ny"], ["Chicago", "chicago-il"], ["Houston", "houston-tx"], ["Seattle", "seattle-wa"], ["Louisville", "louisville-ky"], ["Boston", "boston-ma"], ["Denver", "denver-co"], ["Dallas", "dallas-tx"], ["Nashville", "nashville-tn"], ["Grand Rapids", "grand-rapids-mi"]].filter((x) => has(x[1])).map(([l, p2]) => { const c = C["/christmas-eve-services/" + p2]; return [l, p2, c && c[3] ? nQ(c[3]) : ""]; });
+    if (trads.length && cities.length) {
+      const nav = `<style>.xn-quick{margin:26px 0 0}.xn-quick h2{font-size:20px;line-height:1.25;margin:0 0 10px}.xn-quick h2+ul+h2{margin-top:18px}.xn-quick ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.xn-quick li{margin:0;padding:0}.xn-quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #e3d8c6;background:#fff;color:#2b2622;font-weight:700;font-size:16px;text-decoration:none}.xn-quick a:hover,.xn-quick a:focus-visible{border-color:#b8433a;color:#b8433a}.xn-quick span{margin-left:7px;font-weight:400;color:#6b6157}.xn-ticket:has(#xn-q:not(:placeholder-shown))~.xn-quick{display:none}</style><nav class="xn-quick" aria-label="Popular Christmas Eve pages"><h2>Find your church tradition</h2><ul role="list">${trads.map(li).join("")}</ul><h2>Popular cities, with services posted</h2><ul role="list">${cities.map(li).join("")}</ul></nav>`;
+      out = out.replace('<section class="xn-res" id="xn-results"', () => nav + '<section class="xn-res" id="xn-results"');
+    }
+  }
   // hub -> country link (Dec 4 2026 audit): the United States block lists its states by region but had no row for the country
   // guide itself, so the hub never linked to /christmas-eve-services/united-states while the UK, Canada and Australia lists
   // start with an "All of ..." row. Added from the live counts; skipped when the page already links to the guide.
@@ -14187,7 +14204,7 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
           let out = mdRobots(slimStyles(html));
           // Dec 4 2026: church pages built from the database (src/church-edge.js), only for churches flagged design='edge1' (or ?rtt-edge=1 to preview)
           let churchHow = null, churchPrev = false;
-          try { if (/^\/churches\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const cl = await churchLayer(out, new URL(req.url), env, ctx, env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id); out = cl.html; churchHow = cl.how; churchPrev = !!cl.preview; var churchErr = cl.err || null; } } catch (e) { console.log("church layer", e && e.message); }
+          try { if (/^\/churches(-ireland|-uk|-new-zealand|-canada|-australia)?\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const cl = await churchLayer(out, new URL(req.url), env, ctx, env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id); out = cl.html; churchHow = cl.how; churchPrev = !!cl.preview; var churchErr = cl.err || null; } } catch (e) { console.log("church layer", e && e.message); }
           // Dec 4 2026: city guides kept in step with the database for cities that opt in (src/city-guide-edge.js)
           let guideHow = null;
           try { if (/^\/christmas-eve-services\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const gl = await cityGuideLayer(out, new URL(req.url), env, ctx); out = gl.html; guideHow = gl.how; if (gl.preview) churchPrev = true; }

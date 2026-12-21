@@ -9,6 +9,7 @@ import { fm, esc } from "./church-page.js";
 import { EVE, tzOffsetMinutes, TZ_LABEL, applyChurchPage, churchAssets, dropPostHeader, bannerCode } from "./church-edge.js";
 import { renderGuide, renderState, GUIDE_TRADITIONS } from "./guide-page.js";
 import { guideWatch, injectGuideWatch } from "./guide-watch.js";
+import { guideFromPage } from "./eve-from-page.js";
 
 const SEASON = 2026;
 const hhmm = (t) => { t = String(t || "").trim(); if (/^noon$/i.test(t)) return "12:00"; if (/^midnight$/i.test(t)) return "00:00"; const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(t); if (!m) return null; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return String(h).padStart(2, "0") + ":" + m[2]; };
@@ -283,7 +284,25 @@ export async function renderStatePage(env, sp) {
   return renderState({ prof: sp, churches: cr.results || [], services, checked, assets });
 }
 
+// Every other US city guide and tradition page (Dec 21 2026, Matt: "optimize the pages to look like new-york-ny"): the database
+// layer runs first; a page it does not build is read from its own body and rendered in the same design. EVE_PAGE_DESIGN = false
+// turns this off everywhere; ?rtt-old=1 shows one page in its old design.
+export const EVE_PAGE_DESIGN = true;
 export async function cityGuideLayer(html, du, env, ctx) {
+  const r = await dbGuideLayer(html, du, env, ctx);
+  if (!EVE_PAGE_DESIGN || /^(guide-edge|error)/.test(r.how) || du.searchParams.get("rtt-old") === "1") return r;
+  const path = du.pathname.replace(/\/+$/, "");
+  if (!/^\/christmas-eve-services\/[a-z0-9-]+$/.test(path)) return r;
+  try {
+    const g = await guideFromPage(r.html, path, env);
+    if (!g) return r;
+    let xh = ""; if (!/<style id="rtt-xh-css"/.test(r.html)) try { xh = await bannerCode(du, typeof caches !== "undefined" ? caches.default : null, ctx); } catch (e) { }
+    const out = applyChurchPage(r.html, g, xh);
+    return out ? { html: out, how: "page-edge " + g.count.confirmed + "/" + g.count.churches } : r;
+  } catch (e) { console.log("guide from page", path, e && e.message); return r; }
+}
+
+async function dbGuideLayer(html, du, env, ctx) {
   const path = du.pathname.replace(/\/+$/, "");
   if (!/^\/christmas-eve-services\/[a-z0-9-]+$/.test(path) || !env || !env.EVENTS_DB) return { html, how: "skip" };
   try {
