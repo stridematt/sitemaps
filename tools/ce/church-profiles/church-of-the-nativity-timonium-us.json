@@ -1,0 +1,131 @@
+{
+ "slug": "church-of-the-nativity-timonium-us",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.churchnativity.com/christmas/",
+  "quote": "December 24, 2026 3pm & 5:15pm ET Maryland State Fairgrounds: Cow Palace",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "At the Maryland State Fairgrounds; prelude 2:40 PM",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:15",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "At the Maryland State Fairgrounds; prelude 4:55 PM",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Christmas Mass in the Cow Palace",
+  "paras": [
+   "On Christmas Eve this parish leaves its own church empty and goes to the fair. Both Masses are in the Cow Palace at the Maryland State Fairgrounds, with a prelude, a children's program and a broadcast. The parish even cancels part of its Sunday schedule beforehand to get the hall ready.",
+   "Nativity was founded in 1968 and first met at Ridgely Middle School. In recent decades Father Michael White and Tom Corcoran set out to reach Catholics who had stopped going, and told the story in their book Rebuilt. The parish outgrew its 500 seats and built a sanctuary for 1,500. Christmas outgrew that one too."
+  ],
+  "source": {
+   "label": "Church of the Nativity, our history",
+   "url": "https://www.churchnativity.com/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Christmas at Nativity",
+    "url": "https://www.churchnativity.com/christmas/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Where to go",
+   "p": "The Cow Palace, Maryland State Fairgrounds, 2200 York Road, Timonium. Not the church on Ridgely Road.",
+   "src": {
+    "label": "https://www.churchnativity.com/christmas/",
+    "url": "https://www.churchnativity.com/christmas/"
+   }
+  },
+  {
+   "h": "Babies and toddlers",
+   "p": "Family Friendly Seating is for families with children 6 months to 5 years. You can still see and hear everything.",
+   "src": {
+    "label": "https://www.churchnativity.com/christmas/",
+    "url": "https://www.churchnativity.com/christmas/"
+   }
+  },
+  {
+   "h": "Watching",
+   "p": "Both Masses go out live on YouTube, and again at 11 PM on Catholic TV.",
+   "src": {
+    "label": "https://www.churchnativity.com/christmas/",
+    "url": "https://www.churchnativity.com/christmas/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is Christmas Eve Mass at the church?",
+   "No. Both Masses are at the Maryland State Fairgrounds. Christmas Day Mass, at 11 AM, is at the church."
+  ],
+  [
+   "What is Jingle Jam?",
+   "A high energy program for children ages 6 and up that tells the Christmas story during Mass."
+  ],
+  [
+   "When does the music start?",
+   "The prelude begins 20 minutes before each Mass, at 2:40 and 4:55 PM."
+  ],
+  [
+   "Is Christmas Day Mass streamed?",
+   "No, it is in person only."
+  ]
+ ],
+ "tradition": "Catholic",
+ "place": {
+  "street": "2200 York Rd",
+  "locality": "Timonium",
+  "region": "MD",
+  "postal": "21093",
+  "lat": null,
+  "lng": null
+ },
+ "transit": "Go to the State Fairgrounds at York and Timonium Roads. The parish posts a logistics handout on its Christmas page.",
+ "svc_notes": {
+  "15:00": "In the Cow Palace, with Jingle Jam for children 6 and up.",
+  "17:15": "The same Mass, with the same children's program."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children aged 6 and up can go to Jingle Jam. Families with children from 6 months to 5 years have their own seating area inside the hall."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Nativity",
+    "url": "https://www.churchnativity.com/christmas/"
+   }
+  ]
+ },
+ "ready": [
+  "Set your map to the State Fairgrounds, not the church"
+ ],
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "Main sanctuary, 20 East Ridgely Road",
+   "note": "In person only",
+   "url": "https://www.churchnativity.com/christmas/"
+  }
+ ],
+ "fixes": "Our page gave the church address; Christmas Eve Mass is at the State Fairgrounds.",
+ "checked": "2026-12-21"
+}

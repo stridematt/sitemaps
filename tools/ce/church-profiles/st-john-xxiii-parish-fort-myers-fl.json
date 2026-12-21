@@ -1,0 +1,94 @@
+{
+ "slug": "st-john-xxiii-parish-fort-myers-fl",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://johnxxiii.net/",
+  "quote": "December 24 Thursday 4:00 PM; 6:30 PM; 9:00 PM",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Music prelude from 8:30 PM",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "A parish that started in a school gym",
+  "paras": [
+   "St. John XXIII is young. Bishop John Nevins planned the parish in the fall of 2001 and chose Father Charles Sullivan to lead it. Joseph and Roberta Noonan lent the gymnasium of their school, and the first Mass was said there on January 12, 2002. Father Sullivan told his 350 parishioners that the money for a church existed, but it was still in their pockets.",
+   "They found it. When a study showed up to 30,000 homes coming to south Fort Myers, the plans grew to a church with 1,350 seats and 300 more in the chapel area. Today the parish worships in English, Spanish and Vietnamese, and its concerts this month included a multicultural one."
+  ],
+  "source": {
+   "label": "St. John XXIII, parish history",
+   "url": "https://johnxxiii.net/parish-history/"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Christmas Day",
+   "p": "Masses at 7:15, 9:15 and 11:15 AM in English, 1:30 PM in Spanish and 5 PM in Vietnamese.",
+   "src": {
+    "label": "https://johnxxiii.net/",
+    "url": "https://johnxxiii.net/"
+   }
+  },
+  {
+   "h": "From home",
+   "p": "The parish streams Mass, and links to it from its home page.",
+   "src": {
+    "label": "https://johnxxiii.net/",
+    "url": "https://johnxxiii.net/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Spanish Mass at Christmas?",
+   "Yes, on Christmas Day at 1:30 PM. There is a Vietnamese Mass that day at 5 PM."
+  ],
+  [
+   "Which Christmas Eve Mass has music beforehand?",
+   "The 9 PM Mass. The prelude begins at 8:30 PM."
+  ]
+ ],
+ "svc_notes": {
+  "21:00": "The last Mass of the night. Music begins half an hour before."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 1:30 PM",
+   "what": "Christmas Mass in Spanish",
+   "where": "",
+   "note": "",
+   "url": "https://johnxxiii.net/"
+  },
+  {
+   "when": "Fri, Dec 25 · 5:00 PM",
+   "what": "Christmas Mass in Vietnamese",
+   "where": "",
+   "note": "",
+   "url": "https://johnxxiii.net/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

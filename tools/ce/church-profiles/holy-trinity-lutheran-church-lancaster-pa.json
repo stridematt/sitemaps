@@ -1,0 +1,104 @@
+{
+ "slug": "holy-trinity-lutheran-church-lancaster-pa",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://trinitylancaster.org/upcoming-events/",
+  "quote": "Holy Trinity's Candlelight Christmas Eve Service begins at 7:00pm",
+  "services": [
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Candlelight Christmas Eve Service",
+    "note": "Music from 6:40 PM",
+    "tags": [
+     "family",
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Older than the country it stands in",
+  "paras": [
+   "Holy Trinity was organized in 1730, and its first baptism was recorded that May 4, two years before George Washington was born. It is the oldest church in Lancaster. The congregation outgrew a small stone building, began this one in 1761 and dedicated it in 1766, with Henry Melchior Muhlenberg, the patriarch of American Lutherans, leading the service.",
+   "Many of its members took part in the American Revolution, and the church's archivist has listed them. The church is open about the fact that some also held people in slavery. Its work today includes a free hot breakfast every week. The candlelight service brings string players into that 1766 sanctuary."
+  ],
+  "source": {
+   "label": "Holy Trinity, history",
+   "url": "https://trinitylancaster.org/about/history/"
+  },
+  "sources": [
+   {
+    "label": "Upcoming events",
+    "url": "https://trinitylancaster.org/upcoming-events/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Enter Mifflin Street from Duke Street. The church lot is on the right, behind the Parish House, and the East King Garage is farther up on the left.",
+   "src": {
+    "label": "https://trinitylancaster.org/directions-parking/",
+    "url": "https://trinitylancaster.org/directions-parking/"
+   }
+  },
+  {
+   "h": "Step free entrance",
+   "p": "Go through the gates of the Memorial Garden on Mifflin Street to the side door. An usher will help with seats for wheelchairs, walkers and scooters.",
+   "src": {
+    "label": "https://trinitylancaster.org/directions-parking/",
+    "url": "https://trinitylancaster.org/directions-parking/"
+   }
+  },
+  {
+   "h": "Restrooms",
+   "p": "A church from the 1760s has only one, in the foyer. There are more in the Parish House across Mifflin Street.",
+   "src": {
+    "label": "https://trinitylancaster.org/directions-parking/",
+    "url": "https://trinitylancaster.org/directions-parking/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "When should we arrive?",
+   "The music starts at 6:40 PM, 20 minutes before the service."
+  ],
+  [
+   "Is there anything for children?",
+   "Yes, the service includes a children's message."
+  ],
+  [
+   "Is there a Christmas Day service?",
+   "Yes, at 9:30 AM in the Chapel, with communion."
+  ],
+  [
+   "Is there a lessons and carols service?",
+   "Yes, on Sunday, December 27, followed by a brunch in Fondersmith Auditorium."
+  ]
+ ],
+ "transit": "Use the lot behind the Parish House on Mifflin Street, or the East King Garage.",
+ "svc_notes": {
+  "19:00": "Carols with string instruments, a homily, a message for children, communion and candles."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9:30 AM",
+   "what": "Christmas Day worship",
+   "where": "Chapel",
+   "note": "With communion",
+   "url": "https://trinitylancaster.org/upcoming-events/"
+  },
+  {
+   "when": "Sun, Dec 27 · 9:30 AM",
+   "what": "Lessons and Carols",
+   "where": "",
+   "note": "Brunch afterward",
+   "url": "https://trinitylancaster.org/upcoming-events/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

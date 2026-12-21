@@ -1,0 +1,114 @@
+{
+ "slug": "st-swithuns-bath-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.batheastonbathford.church/benefice-services",
+  "quote": "5pm. Crib Service in St Swithun's Church",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Crib Service",
+    "note": "Come dressed as a nativity character",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "23:00",
+    "name": "Midnight Mass",
+    "note": "An earlier Midnight Mass",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Nelson's sister lies in the churchyard",
+  "paras": [
+   "St Swithun's looks Victorian, and mostly is. The church has Romanesque origins, but it was largely rebuilt between 1870 and 1880, and a Lady Chapel was added early in the 20th century. It has a nave and chancel, with aisles and transepts on both sides.",
+   "The best known grave outside belongs to Ann Nelson, sister of Admiral Horatio Nelson, who died in 1783. Bathford shares its clergy with the churches of Batheaston, a mile or so away, and the villages spread Christmas between them, so nobody has to stay up late unless they want to."
+  ],
+  "source": {
+   "label": "History of St Swithun's",
+   "url": "https://www.batheastonbathford.church/about-us/history-of-st-swithuns-church"
+  },
+  "sources": [
+   {
+    "label": "Christmas services",
+    "url": "https://www.batheastonbathford.church/benefice-services"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Fancy dress",
+   "p": "Children are invited to come to the Crib Service as someone from the nativity story.",
+   "src": {
+    "label": "https://www.achurchnearyou.com/church/11079/service-and-events/advent-christmas/",
+    "url": "https://www.achurchnearyou.com/church/11079/service-and-events/advent-christmas/"
+   }
+  },
+  {
+   "h": "The words",
+   "p": "Hymns, prayers and responses are shown on a screen, so there are no books to juggle.",
+   "src": {
+    "label": "https://www.batheastonbathford.church/st-swithuns-church-bathford",
+    "url": "https://www.batheastonbathford.church/st-swithuns-church-bathford"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is Midnight Mass really at 10 PM?",
+   "Yes. The church describes it as a slightly earlier service for those wishing to welcome Christmas. St John's in Batheaston has one at 11:30 PM."
+  ],
+  [
+   "What if we cannot make the 5 PM Crib Service?",
+   "St John's in Batheaston has a Crib Service at 3 PM."
+  ],
+  [
+   "Is there a service on Christmas Day?",
+   "Yes, Holy Communion for all ages at 10 AM."
+  ]
+ ],
+ "area": "Bathford",
+ "address_line": "Church Street, Bathford, Bath",
+ "svc_notes": {
+  "17:00": "An hour for all ages, with children dressed as nativity characters.",
+  "22:00": "One hour, ending before midnight."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Holy Communion",
+   "where": "St Swithun's",
+   "note": "For all ages",
+   "url": "https://www.batheastonbathford.church/benefice-services"
+  },
+  {
+   "when": "Sun, Dec 27 · 10:00 AM",
+   "what": "Favourite carols and hymns",
+   "where": "St Swithun's",
+   "note": "The villages together",
+   "url": "https://www.achurchnearyou.com/church/11079/service-and-events/advent-christmas/"
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 5 PM Crib Service is the one for children, and costumes are encouraged."
+  ],
+  "links": [
+   {
+    "label": "Christmas services",
+    "url": "https://www.batheastonbathford.church/benefice-services"
+   }
+  ]
+ },
+ "checked": "2026-12-21"
+}

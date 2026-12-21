@@ -1,0 +1,100 @@
+{
+ "slug": "mt-washington-presbyterian-church-cincinnati-oh",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://mwpc-church.org/",
+  "quote": "December 24 Family Christmas Eve Service 4pm, Candlelight Service 9pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Family Christmas Eve Service",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Candlelight Service",
+    "note": "",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Jeans or a suit, coffee or bourbon",
+  "paras": [
+   "Mt. Washington Presbyterian is a neighborhood church on Beechmont Avenue, about 20 minutes east of downtown Cincinnati. It says its aim is to be a place where someone with no church background can walk in and feel comfortable, and it means it: come in jeans or a suit, it says, drink coffee or bourbon, vote either way.",
+   "Many members live in Mt. Washington, Anderson Township and western Clermont County. The church runs a preschool in the building, welcomes LGBTQ people by name, and takes its motto from the prophet Micah: do justice, love kindness, walk humbly."
+  ],
+  "source": {
+   "label": "Mt. Washington Presbyterian, our story",
+   "url": "https://mwpc-church.org/our-history"
+  },
+  "sources": [
+   {
+    "label": "Visit us",
+    "url": "https://mwpc-church.org/visit-us"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "With a baby",
+   "p": "There is a cry room just outside the sanctuary with a screen showing the service, a bottle warmer and comfortable chairs.",
+   "src": {
+    "label": "https://mwpc-church.org/visit-us",
+    "url": "https://mwpc-church.org/visit-us"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "The church has what it calls a zero dress code.",
+   "src": {
+    "label": "https://mwpc-church.org/visit-us",
+    "url": "https://mwpc-church.org/visit-us"
+   }
+  },
+  {
+   "h": "Coffee",
+   "p": "Free in the Gathering Area.",
+   "src": {
+    "label": "https://mwpc-church.org/visit-us",
+    "url": "https://mwpc-church.org/visit-us"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which service should we bring children to?",
+   "The 4 PM Family Christmas Eve Service."
+  ],
+  [
+   "Which one has candles?",
+   "The church lists 9 PM as its Candlelight Service."
+  ],
+  [
+   "Is the church open on Christmas Day?",
+   "No, the building is closed on December 25."
+  ]
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "On Sundays the church looks after children aged 2 and younger in its nursery. For Christmas Eve, the cry room outside the sanctuary is the place to know about."
+  ],
+  "links": [
+   {
+    "label": "Visit us",
+    "url": "https://mwpc-church.org/visit-us"
+   }
+  ]
+ },
+ "checked": "2026-12-21"
+}

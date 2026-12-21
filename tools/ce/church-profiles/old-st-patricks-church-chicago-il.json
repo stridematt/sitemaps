@@ -1,0 +1,134 @@
+{
+ "slug": "old-st-patricks-church-chicago-il",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.oldstpats.org/adventandchristmas.html",
+  "quote": "3:00 PM | Old St. Patrick's Church | Pageant & Youth Choir Ensemble",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Mass with Pageant and Youth Choir",
+    "note": "Main church; doors open at 2 PM",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Mass with Choir",
+    "note": "Fellowship Hall, 625 W. Adams; ASL interpreter",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Mass with Pageant and Youth Choir",
+    "note": "Main church",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Founded by Irish immigrants on Easter morning, 1846",
+  "paras": [
+   "Old St. Patrick's began on Easter morning in 1846, when Irish immigrants founded a parish in Chicago. The neighborhood around it is now the West Loop, and the parish counts member households well beyond the city.",
+   "Since 2015 it has welcomed people online as well. The church says more than five million minutes of its Masses were streamed last year, to all 50 states and other countries. On Christmas Eve the crowd is real, not virtual: the parish opens its doors an hour early and sends people to a second Mass across the street when the church fills."
+  ],
+  "source": {
+   "label": "Old St. Patrick's",
+   "url": "https://www.oldstpats.org/osppodcast.html"
+  },
+  "sources": [
+   {
+    "label": "Christmas schedule",
+    "url": "https://www.oldstpats.org/adventandchristmas.html"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Doors and seats",
+   "p": "Doors open at 2 PM for the 3 PM Masses. When a room is full, the parish directs you to another of its Mass locations, and seats cannot be held once that happens.",
+   "src": {
+    "label": "https://www.oldstpats.org/",
+    "url": "https://www.oldstpats.org/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "Free in the garage at 625 W. Adams, entered from Des Plaines Street. If the gate is down, take a ticket from the Old St. Pat's box at the top of the ramp. The surface lots charge.",
+   "src": {
+    "label": "https://www.oldstpats.org/adventandchristmas.html",
+    "url": "https://www.oldstpats.org/adventandchristmas.html"
+   }
+  },
+  {
+   "h": "Elevator",
+   "p": "Just north of the church steps, before the courtyard.",
+   "src": {
+    "label": "https://www.oldstpats.org/",
+    "url": "https://www.oldstpats.org/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which Masses have the Christmas pageant?",
+   "The 3 PM and 5 PM Masses in the church, both with the Youth Choir Ensemble."
+  ],
+  [
+   "Is there sign language on Christmas Eve?",
+   "Yes, at the 3 PM Mass in Fellowship Hall. The parish has a form to reserve seats for ASL users and their families."
+  ],
+  [
+   "What time does the music start before Midnight Mass?",
+   "A prelude concert begins at 11:15 PM, and a choir and chamber orchestra play for the Mass."
+  ],
+  [
+   "Is there an evening Mass on Christmas Day?",
+   "No. Christmas Day Masses are at 7, 9 and 11 AM, and there is no 5 PM or 8 PM Mass."
+  ]
+ ],
+ "transit": "The parish garage is at 625 W. Adams, with its ramp on Des Plaines Street. Parking there is free for Mass.",
+ "svc_notes": {
+  "15:00": "Two Masses at once: the pageant with the Youth Choir Ensemble in the church, and a Mass with choir and ASL in Fellowship Hall at 625 W. Adams.",
+  "17:00": "The pageant and Youth Choir Ensemble again, in the church."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children act out the Christmas story at the 3 PM and 5 PM Masses in the church. These are the Masses that fill first, so plan on the 2 PM door time for the earlier one."
+  ],
+  "links": [
+   {
+    "label": "Christmas schedule",
+    "url": "https://www.oldstpats.org/adventandchristmas.html"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass with choir and chamber orchestra",
+   "where": "Old St. Patrick's Church",
+   "note": "Prelude concert from 11:15 PM",
+   "url": "https://www.oldstpats.org/adventandchristmas.html"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "Livestreamed; also 7 and 11 AM",
+   "url": "https://www.oldstpats.org/adventandchristmas.html"
+  }
+ ],
+ "fixes": "Our page had two extra Masses and an ASL link from 2025.",
+ "checked": "2026-12-21"
+}

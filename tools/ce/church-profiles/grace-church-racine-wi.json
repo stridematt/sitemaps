@@ -1,0 +1,59 @@
+{
+ "slug": "grace-church-racine-wi",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.graceinracine.com/",
+  "quote": "Christmas Eve Service December 24th // 3:00 pm",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Seventeen German speakers in 1854",
+  "paras": [
+   "Grace Church began on December 5, 1854, with 17 German speaking members. They called it First German Baptist Church and met in one another's homes for two years, until they could buy a small chapel on Villa Street. In the 170 years since, the church has moved and changed its name more than once.",
+   "The purpose has hardly moved. In the early 1900s its aim was to lead every person to accept Jesus Christ. Today it says it wants to know Christ and make him known. Children are part of that: they are welcome in the main service, where follow-along sheets and crayons are kept for them."
+  ],
+  "source": {
+   "label": "Grace Church, our history",
+   "url": "https://www.graceinracine.com/aboutus"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "One service",
+   "p": "There is a single Christmas Eve service, at 3 PM.",
+   "src": {
+    "label": "https://www.graceinracine.com/",
+    "url": "https://www.graceinracine.com/"
+   }
+  },
+  {
+   "h": "Where",
+   "p": "3626 Highway 31, on the west side of Racine.",
+   "src": {
+    "label": "https://www.graceinracine.com/",
+    "url": "https://www.graceinracine.com/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there an evening service on Christmas Eve?",
+   "The church lists only the 3 PM service."
+  ],
+  [
+   "Are children welcome in the service?",
+   "Yes. On Sundays Grace gives them crayons and sheets to follow along, and likes them to take part."
+  ]
+ ],
+ "checked": "2026-12-21"
+}

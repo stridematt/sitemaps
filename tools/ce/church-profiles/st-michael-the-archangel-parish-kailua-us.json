@@ -1,0 +1,132 @@
+{
+ "slug": "st-michael-the-archangel-parish-kailua-us",
+ "times": {
+  "status": "changed",
+  "source_url": "https://smapgh.org/documents/2026/12/Christmas%20Mass%20Schedule%202026.png",
+  "quote": "4pm Our Lady of Grace, 4pm Saint Bernard, 6pm Saint Bernard",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "St. Bernard Church",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Clairvaux Hall, St. Bernard",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Our Lady of Grace Church",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "St. Bernard Church",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Two Pittsburgh churches, one parish",
+  "paras": [
+   "St. Michael the Archangel is the Catholic parish that joins St. Bernard and Our Lady of Grace, two churches in the South Hills of Pittsburgh. Masses move between them through the week, and adoration has a chapel of its own, Fontenay, where people keep watch all night on the second Tuesday of the month.",
+   "Christmas Eve begins with three Masses at once. At 4 PM there is one at Our Lady of Grace, one in St. Bernard and one in Clairvaux Hall. The night ends at St. Bernard with a musical prelude at 11:15 PM and a Solemn Mass at midnight, which the parish streams."
+  ],
+  "source": {
+   "label": "St. Michael the Archangel Parish",
+   "url": "https://smapgh.org/"
+  },
+  "sources": [
+   {
+    "label": "Christmas Mass schedule 2026",
+    "url": "https://smapgh.org/documents/2026/12/Christmas%20Mass%20Schedule%202026.png"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Pick the building",
+   "p": "Three Masses start at 4 PM, in two churches and a hall. The 6 PM and midnight Masses are at St. Bernard.",
+   "src": {
+    "label": "https://smapgh.org/documents/2026/12/Christmas%20Mass%20Schedule%202026.png",
+    "url": "https://smapgh.org/documents/2026/12/Christmas%20Mass%20Schedule%202026.png"
+   }
+  },
+  {
+   "h": "From home",
+   "p": "The Midnight Mass is streamed. The broadcast opens at 10:45 PM.",
+   "src": {
+    "label": "https://smapgh.org/",
+    "url": "https://smapgh.org/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Where is Midnight Mass?",
+   "At St. Bernard Church. The prelude starts at 11:15 PM."
+  ],
+  [
+   "Is this the St. Michael's in Kailua Kona, Hawaii?",
+   "No. This page is about St. Michael the Archangel Parish in Pittsburgh, Pennsylvania."
+  ],
+  [
+   "Which Christmas Day Masses are there?",
+   "7 and 11 AM at St. Bernard and 9 AM at Our Lady of Grace."
+  ]
+ ],
+ "tradition": "Catholic",
+ "area": "South Hills",
+ "place": {
+  "street": "311 Washington Road",
+  "locality": "Pittsburgh",
+  "region": "PA",
+  "postal": "15216",
+  "lat": null,
+  "lng": null
+ },
+ "address_line": "St. Bernard Church, 311 Washington Road, Pittsburgh, PA 15216",
+ "svc_notes": {
+  "16:00": "Three Masses at the same hour: St. Bernard Church, Clairvaux Hall beside it, and Our Lady of Grace.",
+  "18:00": "At St. Bernard Church."
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Solemn Midnight Mass",
+   "where": "St. Bernard Church",
+   "note": "Prelude from 11:15 PM; livestreamed",
+   "url": "https://smapgh.org/documents/2026/12/Christmas%20Mass%20Schedule%202026.png"
+  },
+  {
+   "when": "Fri, Dec 25 · 7:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "St. Bernard Church",
+   "note": "Also at 11 AM",
+   "url": "https://smapgh.org/documents/2026/12/Christmas%20Mass%20Schedule%202026.png"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "Our Lady of Grace Church",
+   "note": "",
+   "url": "https://smapgh.org/documents/2026/12/Christmas%20Mass%20Schedule%202026.png"
+  }
+ ],
+ "fixes": "Our page gave the address of a parish with the same name in Kailua Kona, Hawaii. The times and website were always the Pittsburgh parish.",
+ "checked": "2026-12-21",
+ "contact": {}
+}

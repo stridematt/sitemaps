@@ -1,0 +1,118 @@
+{
+ "slug": "all-saints-anglican-church-whitby-on",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://allsaintswhitby.org/",
+  "quote": "All-Ages Christmas Eve Service with Eucharist and Pageant, December 24, 4:00 pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "All-Ages Service with Eucharist and Pageant",
+    "note": "",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "20:30",
+    "name": "Christmas Eve Choral Service",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Candlelight Christmas Eve Service",
+    "note": "",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Older than Canada, with seven bells",
+  "paras": [
+   "The land at Dundas and Centre was a sheep pasture when the parish bought it in 1862 for $700. The cornerstone went down in June 1865, and the doors opened on November 4, 1866, a year before Confederation. The first Sunday's offering, $465.43, wiped out more than half of what was still owed.",
+   "The spire came in 1870, covered in coloured slate, and surveyors once used it as a reference point. Five bells cast in West Troy, New York, were hung a few years later, one in memory of a five year old boy. For years they rang slowly at midnight on December 31, then broke into a merry peal. Two more bells joined them in 2013."
+  ],
+  "source": {
+   "label": "All Saints', our building's history",
+   "url": "https://allsaintswhitby.org/about-us/our-buildings-history/"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Three moods",
+   "p": "4 PM has the pageant, 7 PM is the choir's service and 10 PM is by candlelight.",
+   "src": {
+    "label": "https://allsaintswhitby.org/",
+    "url": "https://allsaintswhitby.org/"
+   }
+  },
+  {
+   "h": "Driving",
+   "p": "The parking lot is north of the church on Centre Street, which is one way southbound.",
+   "src": {
+    "label": "https://allsaintswhitby.org/",
+    "url": "https://allsaintswhitby.org/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which service has the pageant?",
+   "The 4 PM service for all ages, which also includes communion."
+  ],
+  [
+   "How long is the choral service?",
+   "The church lists it from 7 to 8:30 PM."
+  ],
+  [
+   "Is there a gentler service before Christmas?",
+   "Yes. A quiet service for people who find the season hard is on Monday, December 21, at 7 PM."
+  ]
+ ],
+ "transit": "There is a parking lot north of the church on Centre Street. Centre Street is one way, southbound.",
+ "svc_notes": {
+  "16:00": "Children act out the story, and the service ends with communion.",
+  "19:00": "The choir leads this one, for about an hour and a half.",
+  "22:00": "The quiet late service, by candlelight."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 7:00 PM",
+   "what": "Quiet service for a hard season",
+   "where": "",
+   "note": "",
+   "url": "https://allsaintswhitby.org/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day service",
+   "where": "",
+   "note": "",
+   "url": "https://allsaintswhitby.org/event/christmas-day-service/"
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Bring children at 4 PM, when the pageant is part of the service."
+  ],
+  "links": [
+   {
+    "label": "Pageant service",
+    "url": "https://allsaintswhitby.org/event/all-ages-christmas-eve-service-with-eucharist-and-pageant/"
+   }
+  ]
+ },
+ "checked": "2026-12-21"
+}

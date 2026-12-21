@@ -1,0 +1,159 @@
+{
+ "slug": "saint-johns-cathedral-denver-co",
+ "times": {
+  "status": "changed",
+  "source_url": "https://sjcathedral.org/event/christmas-eve-family-services/",
+  "quote": "Thursday, December 24, 2026, 1:00 - 2:00 pm",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "14:00",
+    "name": "Christmas Eve Family Service",
+    "note": "Nursery care",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Christmas Eve Family Service",
+    "note": "Nursery care; livestreamed",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Christmas Eve Family Service",
+    "note": "Nursery care",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve Choral Eucharist",
+    "note": "ASL interpreter; livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Christmas Eve Choral Eucharist",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "It started on Christmas Eve, 1860",
+  "paras": [
+   "Denver was a scatter of mining camps in 1860 when Father John Kehler arrived from Maryland as an Army chaplain. He founded the first Episcopal church in Colorado and held its first service on Christmas Eve that year, so the night you come is also the cathedral's birthday.",
+   "Saint John's Church in the Wilderness became the cathedral parish in 1879. Its first cathedral, at 20th and Welton, was struck by fire in 1903. An architects' competition chose the design for a new one, the cornerstone was laid on January 24, 1909, and the building opened in 1911. Inside are carvings from Oberammergau and stained glass from Edward Frampton's London studio. The parish also helped found the United Way."
+  ],
+  "source": {
+   "label": "Saint John's Cathedral, history",
+   "url": "https://sjcathedral.org/about/history/"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Christmas Eve dinner",
+   "p": "A community dinner in Dagwell Hall, cooked by Carl Schmidt of the Capitol Hill Mansion with his family and cathedral volunteers. It begins after the 5 PM service and goes until the food runs out.",
+   "src": {
+    "label": "https://sjcathedral.org/event/christmas-eve-community-dinner/",
+    "url": "https://sjcathedral.org/event/christmas-eve-community-dinner/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The main entrances have ramps, and the nave has places set aside for wheelchairs. Ask an usher to show you.",
+   "src": {
+    "label": "https://sjcathedral.org/visit/",
+    "url": "https://sjcathedral.org/visit/"
+   }
+  },
+  {
+   "h": "Captions and large text",
+   "p": "Scan a code at the door for live captions on your phone, or for a leaflet with text you can enlarge.",
+   "src": {
+    "label": "https://sjcathedral.org/visit/",
+    "url": "https://sjcathedral.org/visit/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which Saint John's service is best with small children?",
+   "One of the three family services. They mix carols with Godly Play storytelling and end with communion, and nursery care is offered at all three."
+  ],
+  [
+   "Can we watch from home?",
+   "The 3 PM family service and the 8 PM Choral Eucharist are livestreamed at sjcathedral.org."
+  ],
+  [
+   "Is there sign language?",
+   "Yes, an ASL interpreter is at the 8 PM Choral Eucharist."
+  ],
+  [
+   "Is there a service on Christmas Day?",
+   "Yes, Holy Eucharist at 10:30 AM on December 25, in person or online."
+  ]
+ ],
+ "tradition": "Episcopal",
+ "area": "Capitol Hill",
+ "transit": "Park in the lots at 1350 N. Washington Street and 1421 N. Clarkson Street. For special events the cathedral also uses the lot at Morey Middle School.",
+ "svc_notes": {
+  "13:00": "Carols and Godly Play storytelling, ending with communion.",
+  "15:00": "The same family service, and the one to watch online.",
+  "17:00": "The last family service of the day. The community dinner follows in Dagwell Hall.",
+  "20:00": "The cathedral's choral Christmas Eucharist, with an ASL interpreter.",
+  "23:00": "The late Choral Eucharist, closing the night."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 6:00 PM",
+   "what": "Christmas Eve Community Dinner",
+   "where": "Dagwell Hall",
+   "note": "After the 5 PM service, until the food runs out",
+   "url": "https://sjcathedral.org/event/christmas-eve-community-dinner/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Holy Eucharist",
+   "where": "",
+   "note": "In person or livestreamed",
+   "url": "https://sjcathedral.org/event/christmas-day-holy-eucharist/"
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Three family services in a row, at 1, 3 and 5 PM, let you plan around a nap. Each has carols, a story told in the Godly Play way and nursery care."
+  ],
+  "links": [
+   {
+    "label": "Children and youth",
+    "url": "https://sjcathedral.org/"
+   }
+  ]
+ },
+ "fixes": "Our page listed only 1 PM and 8 PM.",
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "st-lukes-hampstead-london-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.achurchnearyou.com/church/15587/service-and-events/advent-christmas/",
+  "quote": "Christmas Eve Service 24 Dec 2026, 3 p.m. for 1 hour",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Christmas Eve Service",
+    "note": "One hour",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Verse by verse in Hampstead",
+  "paras": [
+   "St Luke's is an Anglican evangelical church on Kidderpore Avenue, in West Hampstead. It describes itself as friendly and growing, and puts its weight on teaching from the Bible. Its aim fits in one line: to know Christ and to make him known.",
+   "There is plenty for families through the year, with a creche for babies and toddlers, Sunday school from age 2 to 11 and a group called Pathfinders for 11 to 14. On Christmas Eve there is one service, an hour long, over before most people start dinner."
+  ],
+  "source": {
+   "label": "St Luke's, about us",
+   "url": "https://www.achurchnearyou.com/church/15587/about-us/"
+  },
+  "sources": [
+   {
+    "label": "Christmas services",
+    "url": "https://www.achurchnearyou.com/church/15587/service-and-events/advent-christmas/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "One service",
+   "p": "A single hour from 3 PM. The parish lists no late service on Christmas Eve.",
+   "src": {
+    "label": "https://www.achurchnearyou.com/church/15587/service-and-events/advent-christmas/",
+    "url": "https://www.achurchnearyou.com/church/15587/service-and-events/advent-christmas/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Midnight service at St Luke's?",
+   "None is listed. The Christmas Eve service is at 3 PM."
+  ],
+  [
+   "What time is Christmas Day?",
+   "10:30 AM, for about an hour."
+  ]
+ ],
+ "area": "Hampstead",
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Service",
+   "where": "",
+   "note": "One hour",
+   "url": "https://www.achurchnearyou.com/church/15587/service-and-events/advent-christmas/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

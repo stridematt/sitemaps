@@ -1,0 +1,69 @@
+{
+ "slug": "st-edithas-tamworth-uk",
+ "times": {
+  "status": "not_found",
+  "source_url": "",
+  "quote": "",
+  "services": []
+ },
+ "story": {
+  "title": "A royal saint, a great fire and a double staircase",
+  "paras": [
+   "There has been a church here for more than a thousand years. King Edgar refounded it around 963, and it took the name of Editha, probably his aunt, who was made a saint soon after her death. Fire destroyed the town and the church in 1345. Dean Baldwin de Witney began rebuilding in 1350, through war and plague, and finished in 1369. That is the building you walk into.",
+   "Look for the St George's Chapel, the 12th century crypt, the Norman arches and the Pre-Raphaelite stained glass. The tower hides something rare: a double winding staircase, two flights twisting around each other with separate entrances. More than 20,000 people a year come to see it all."
+  ],
+  "source": {
+   "label": "St Editha's, a brief history",
+   "url": "https://www.stedithatamworth.co.uk/about"
+  },
+  "sources": [
+   {
+    "label": "Visit us",
+    "url": "https://www.stedithatamworth.co.uk/visit-us"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Two pay and display car parks are less than 100 metres away, at B79 7BD (300 spaces) and B79 7EB (60 spaces). Some disabled spaces are directly opposite the church.",
+   "src": {
+    "label": "https://www.stedithatamworth.co.uk/visit-us",
+    "url": "https://www.stedithatamworth.co.uk/visit-us"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Most of the church is accessible to wheelchair users, but a few areas are not. Ring before you come if you need help.",
+   "src": {
+    "label": "https://www.stedithatamworth.co.uk/visit-us",
+    "url": "https://www.stedithatamworth.co.uk/visit-us"
+   }
+  },
+  {
+   "h": "Photographs",
+   "p": "Generally not allowed inside the church.",
+   "src": {
+    "label": "https://www.stedithatamworth.co.uk/visit-us",
+    "url": "https://www.stedithatamworth.co.uk/visit-us"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "How far is the church from Tamworth station?",
+   "About five minutes on foot."
+  ],
+  [
+   "Can we climb the tower with the double staircase?",
+   "Only by arrangement made in advance."
+  ],
+  [
+   "Is there a cafe?",
+   "Yes, the church has a new cafe and what it calls Tamworth's only Christian bookshop."
+  ]
+ ],
+ "transit": "Tamworth station is a 5 minute walk. The church suggests the two public car parks nearby, because the area right outside gets very busy.",
+ "fixes": "The church site lists no Dec 24, 2026 times today; the ones on our page are from November.",
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,97 @@
+{
+ "slug": "st-charles-borromeo-catholic-church-fort-wayne-in",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.stcharlesfortwayne.org/resources/events/current-events/christmas-mass-schedule-2026",
+  "quote": "Dec 24 - 4:00pm Dec 24 - 6:30pm Dec 25 - 12:00 midnight",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Mass",
+    "note": "Livestreamed",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "",
+    "name": "Christmas Mass",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "The new church opened at midnight on Christmas Eve",
+  "paras": [
+   "St. Charles began on June 7, 1957, with 252 families and Father Edward Hession, who stayed 29 years. Its first church caught fire at midnight on December 28, 1963. Parishioners restored it, and they kept the charred crucifix, which still hangs at the main entrance.",
+   "As the parish grew it needed something bigger. The first Mass in the present church was at midnight on Christmas Eve 1975. The building seats 1,400, and 2,000 people came that night. So the midnight Mass here is more than a date on the schedule. It is the church's birthday."
+  ],
+  "source": {
+   "label": "St. Charles, a brief history",
+   "url": "https://www.stcharlesfortwayne.org/history"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "From home",
+   "p": "The 4 PM Mass on Christmas Eve and the 11 AM Mass on Christmas Day are livestreamed.",
+   "src": {
+    "label": "https://www.stcharlesfortwayne.org/resources/events/current-events/christmas-mass-schedule-2026",
+    "url": "https://www.stcharlesfortwayne.org/resources/events/current-events/christmas-mass-schedule-2026"
+   }
+  },
+  {
+   "h": "The entrance",
+   "p": "A Gathering Space with a nursery was added in 2015.",
+   "src": {
+    "label": "https://www.stcharlesfortwayne.org/history",
+    "url": "https://www.stcharlesfortwayne.org/history"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a real Midnight Mass?",
+   "Yes, at 12 midnight, as Christmas Day begins."
+  ],
+  [
+   "What is the crucifix by the door?",
+   "It survived the fire of December 1963, and the parish kept it as a reminder."
+  ],
+  [
+   "How big is the church?",
+   "It seats about 1,400."
+  ]
+ ],
+ "svc_notes": {
+  "16:00": "The first Mass of Christmas, and the one that is streamed."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 6:30 PM",
+   "what": "Christmas caroling around the neighborhood",
+   "where": "St. Charles Youth Center, 4904 Trier Rd",
+   "note": "Sign up; ends 8:30 PM",
+   "url": "https://www.stcharlesfortwayne.org/resources/events/current-events/christmas-caroling-2026"
+  },
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.stcharlesfortwayne.org/resources/events/current-events/christmas-mass-schedule-2026"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "Also at 11 AM, livestreamed",
+   "url": "https://www.stcharlesfortwayne.org/resources/events/current-events/christmas-mass-schedule-2026"
+  }
+ ],
+ "checked": "2026-12-21"
+}

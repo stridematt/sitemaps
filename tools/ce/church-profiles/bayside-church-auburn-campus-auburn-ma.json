@@ -1,0 +1,132 @@
+{
+ "slug": "bayside-church-auburn-campus-auburn-ma",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://auburn.baysideonline.com/christmas/",
+  "quote": "Thursday December 24th 2:00pm Kids Ministry Provided",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Candlelight Christmas Eve Service",
+    "note": "Free tickets; kids ministry for 2 months to 5 years",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Candlelight Christmas Eve Service",
+    "note": "Free tickets; kids ministry for 2 months to 5 years",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Candlelight Christmas Eve Service",
+    "note": "Free tickets; kids ministry for 2 months to 5 years",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Carols and a children's reading in the Sierra foothills",
+  "paras": [
+   "Bayside Auburn is one of ten Bayside locations in Northern and Southern California, in the Gold Country town of Auburn, northeast of Sacramento. Together they planned more than 40 candlelight services between December 17 and 24.",
+   "Auburn's own services are built for a family evening. The campus promises laughter, children reading the Christmas story and everyone singing carols together. There are six, three on December 23 and three on Christmas Eve, and the first two on December 23 had already filled when we looked on December 21."
+  ],
+  "source": {
+   "label": "Bayside Auburn Christmas",
+   "url": "https://auburn.baysideonline.com/christmas/"
+  },
+  "sources": [
+   {
+    "label": "Bayside Christmas services",
+    "url": "https://www.baysideonline.com/christmas/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Tickets",
+   "p": "Book a free ticket on the Auburn Christmas page. Two of the December 23 services are already at capacity.",
+   "src": {
+    "label": "https://auburn.baysideonline.com/christmas/",
+    "url": "https://auburn.baysideonline.com/christmas/"
+   }
+  },
+  {
+   "h": "Kids ministry",
+   "p": "Offered at every service for ages 2 months to 5 years. Older children stay in the service.",
+   "src": {
+    "label": "https://auburn.baysideonline.com/christmas/",
+    "url": "https://auburn.baysideonline.com/christmas/"
+   }
+  },
+  {
+   "h": "The day before",
+   "p": "December 23 has services at 4, 6 and 8 PM. Only 8 PM was open on December 21.",
+   "src": {
+    "label": "https://auburn.baysideonline.com/christmas/",
+    "url": "https://auburn.baysideonline.com/christmas/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Do I need a ticket for Bayside Auburn?",
+   "The church asks you to RSVP for a free ticket. The Christmas Eve times still had tickets on December 21."
+  ],
+  [
+   "Is this the church in Auburn, Massachusetts?",
+   "No. Bayside Auburn is at 11641 Blocker Drive in Auburn, California."
+  ],
+  [
+   "What happens at the service?",
+   "Children read the Christmas story, everyone sings carols and there is candlelight."
+  ]
+ ],
+ "place": {
+  "street": "11641 Blocker Dr",
+  "locality": "Auburn",
+  "region": "CA",
+  "postal": "95603",
+  "lat": null,
+  "lng": null
+ },
+ "city": {
+  "name": "Smaller California towns",
+  "path": "/churches/smaller-towns-ca"
+ },
+ "zone": {
+  "label": "Pacific",
+  "tzid": "America/Los_Angeles",
+  "off": "-08:00"
+ },
+ "transit": "The church is at 11641 Blocker Drive in Auburn, California.",
+ "ready": [
+  "Book your free ticket before you drive over"
+ ],
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 8:00 PM",
+   "what": "Christmas service",
+   "where": "",
+   "note": "Free ticket",
+   "url": "https://auburn.baysideonline.com/christmas/"
+  }
+ ],
+ "fixes": "Our page filed this church under Auburn, Massachusetts, in Eastern Time. It is in Auburn, California.",
+ "checked": "2026-12-21"
+}

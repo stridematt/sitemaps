@@ -1,0 +1,156 @@
+{
+ "slug": "trinity-church-in-the-city-of-boston-ma",
+ "times": {
+  "status": "changed",
+  "source_url": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/",
+  "quote": "Children's Christmas Pageant, December 24 at 2:00 pm",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "15:00",
+    "name": "Children's Christmas Pageant",
+    "note": "Costumes from 1:15 PM; childcare available",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:30",
+    "end": "18:00",
+    "name": "Festival Holy Eucharist",
+    "note": "Organ and choir; childcare available",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "21:30",
+    "name": "Festival Holy Eucharist",
+    "note": "Organ, choir and brass; livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "23:59",
+    "name": "Festival Choral Eucharist",
+    "note": "Organ, choir and brass",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "The finest building in America, twice",
+  "paras": [
+   "The parish dates from 1733. Its rector Phillips Brooks, one of the most famous preachers of his day, persuaded it to leave Summer Street for the new Back Bay, land that had been a salt marsh. The old church was lost around the time of the Great Fire of 1872, and the new one rose on Copley Square.",
+   "In 1885 American architects voted it the finest building in the country. When they were asked again in 1986, it was the only one of the original ten still on the list. Come early enough to look up at the murals and stained glass inside. Christmas has been a Boston habit here since 1909, when the choir first sang Candlelight Carols."
+  ],
+  "source": {
+   "label": "Trinity Church, history",
+   "url": "https://trinitychurchboston.org/history/"
+  },
+  "sources": [
+   {
+    "label": "Candlelight Carols",
+    "url": "https://trinitychurchboston.org/music/candlelight-carols/"
+   },
+   {
+    "label": "Christmas 2026",
+    "url": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Pageant costumes",
+   "p": "Arrive at 1:15 PM at the Copley Square entrance, where children pick a costume: star, angel, shepherd or sheep.",
+   "src": {
+    "label": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/",
+    "url": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/"
+   }
+  },
+  {
+   "h": "Childcare",
+   "p": "Offered at the pageant and at the 4:30 PM service.",
+   "src": {
+    "label": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/",
+    "url": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/"
+   }
+  },
+  {
+   "h": "From home",
+   "p": "The 8 PM service is livestreamed.",
+   "src": {
+    "label": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/",
+    "url": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/"
+   }
+  },
+  {
+   "h": "How big it is",
+   "p": "The church seats about 1,350.",
+   "src": {
+    "label": "https://trinitychurchboston.org/history/",
+    "url": "https://trinitychurchboston.org/history/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Can my child be in the Trinity pageant?",
+   "Yes. All children who attend are invited to come forward during the service and take a place in the manger scene. Come at 1:15 PM to choose a costume."
+  ],
+  [
+   "Which service has brass?",
+   "The 8 PM and the 11 PM services."
+  ],
+  [
+   "Is there a service on Christmas Day?",
+   "Yes, a Festival Holy Eucharist with organ and choir at 10 AM."
+  ],
+  [
+   "Which entrance do we use for the pageant?",
+   "The one on Copley Square. It leads straight into the narthex, where the costumes are."
+  ]
+ ],
+ "tradition": "Episcopal",
+ "svc_notes": {
+  "14:00": "Children become stars, angels, shepherds and sheep and step into the manger scene when they are called.",
+  "16:30": "Communion with organ and choir, and the easiest evening service with a baby.",
+  "20:00": "Organ, choir and brass, and the one to stream.",
+  "23:00": "The late service, with organ, choir and brass again."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 2 PM pageant is for any child who comes. Costumes are handed out from 1:15 PM at the Copley Square entrance, and childcare is there for little ones who would rather not."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Trinity",
+    "url": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/"
+   }
+  ]
+ },
+ "ready": [
+  "Be at the Copley Square doors by 1:15 PM if your child wants a costume"
+ ],
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Festival Holy Eucharist",
+   "where": "",
+   "note": "Organ and choir",
+   "url": "https://trinitychurchboston.org/christmas-at-trinity-church-in-the-city-of-boston-2026/"
+  }
+ ],
+ "fixes": "Our page said the pageant time was not posted. It is 2 PM.",
+ "checked": "2026-12-21"
+}

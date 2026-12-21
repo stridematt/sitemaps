@@ -1,0 +1,117 @@
+{
+ "slug": "central-christian-church-mesa-campus-mesa-az",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.centralaz.com/christmas",
+  "quote": "Christmas at Central, Mesa, December 24",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Christmas at Central",
+    "note": "No registration",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:30",
+    "end": "17:30",
+    "name": "Christmas at Central (ASL interpreted)",
+    "note": "No registration",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "19:00",
+    "name": "Christmas at Central",
+    "note": "No registration",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Christmas under a star on Lindsay Road",
+  "paras": [
+   "Mesa is one of five Central campuses around the Phoenix valley, with Gilbert, Glendale, Queen Creek and Tempe. The church is known for energetic, modern music and for keeping things to about an hour. This year's theme is that the light was never meant to stay with you.",
+   "Central plans its Christmas for first timers. There is no registration, the campus sets aside parking spaces for new people, and a tent on the patio is staffed by people whose job is to answer questions. An Advent guide ran alongside from the end of November."
+  ],
+  "source": {
+   "label": "Christmas at Central",
+   "url": "https://www.centralaz.com/christmas"
+  },
+  "sources": [
+   {
+    "label": "I'm new",
+    "url": "https://www.centralaz.com/im-new"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Free. First timers can follow the blue flags to the New Here spaces.",
+   "src": {
+    "label": "https://www.centralaz.com/im-new",
+    "url": "https://www.centralaz.com/im-new"
+   }
+  },
+  {
+   "h": "Sign language",
+   "p": "The 4:30 PM service is ASL interpreted.",
+   "src": {
+    "label": "https://www.centralaz.com/christmas",
+    "url": "https://www.centralaz.com/christmas"
+   }
+  },
+  {
+   "h": "Where to ask",
+   "p": "The New Here tent on the patio.",
+   "src": {
+    "label": "https://www.centralaz.com/im-new",
+    "url": "https://www.centralaz.com/im-new"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Do we need to register?",
+   "No. Christmas at Central is free and needs no registration."
+  ],
+  [
+   "How long is it?",
+   "Each service is listed for one hour."
+  ],
+  [
+   "Is there a service on December 23?",
+   "Yes, at 6 PM at the Mesa campus."
+  ],
+  [
+   "Which service is interpreted in ASL?",
+   "4:30 PM on Christmas Eve."
+  ]
+ ],
+ "transit": "Parking is free. Blue flags lead first time visitors to reserved spaces.",
+ "svc_notes": {
+  "15:00": "One hour of music and a message.",
+  "16:30": "The same service with ASL interpretation.",
+  "18:00": "The last one of the day."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas at Central",
+   "where": "Mesa campus",
+   "note": "",
+   "url": "https://www.centralaz.com/christmas"
+  }
+ ],
+ "checked": "2026-12-21"
+}

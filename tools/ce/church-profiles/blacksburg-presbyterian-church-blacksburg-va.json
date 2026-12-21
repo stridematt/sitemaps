@@ -1,0 +1,60 @@
+{
+ "slug": "blacksburg-presbyterian-church-blacksburg-va",
+ "times": {
+  "status": "not_found",
+  "source_url": "",
+  "quote": "",
+  "services": []
+ },
+ "story": {
+  "title": "The college town's Presbyterians since 1832",
+  "paras": [
+   "Blacksburg Presbyterian was founded in 1832, mostly by Scotch Irish families. The church tells its history plainly: its first building downtown was made by enslaved people led by the mason Jake Deyerle, whose family shaped every brick by hand on Brush Mountain. The congregation has published a fuller account of its relationship to race.",
+   "In 1872 Virginia chose this village for its land grant college, now Virginia Tech, and the church grew with it. Congregations across the state chipped in for a new building at the end of that century, because so many students came. In 1961 its elders voted that everyone who came to worship be seated without discrimination."
+  ],
+  "source": {
+   "label": "Blacksburg Presbyterian, our story",
+   "url": "https://www.blacksburgpres.org/our-story"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Easiest in the lot at Church Street and Hemlock Drive. Go in by the parking lot door and up one flight of stairs, or take the elevator. There is street parking on every side.",
+   "src": {
+    "label": "https://www.blacksburgpres.org/what-to-expect",
+    "url": "https://www.blacksburgpres.org/what-to-expect"
+   }
+  },
+  {
+   "h": "Doors",
+   "p": "Entrances are on Penn, Eakin and Church Streets.",
+   "src": {
+    "label": "https://www.blacksburgpres.org/what-to-expect",
+    "url": "https://www.blacksburgpres.org/what-to-expect"
+   }
+  },
+  {
+   "h": "Large print",
+   "p": "Large print bulletins are available.",
+   "src": {
+    "label": "https://www.blacksburgpres.org/what-to-expect",
+    "url": "https://www.blacksburgpres.org/what-to-expect"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "What is worship like?",
+   "The church describes it as beautiful, reverent and joyful, with a lot of music and plenty for the congregation to say and sing."
+  ],
+  [
+   "Is there an elevator?",
+   "Yes. It brings you up from the parking lot level to the Gathering Space outside the sanctuary."
+  ]
+ ],
+ "transit": "Park in the lot at Church Street and Hemlock Drive or on the streets around the church.",
+ "fixes": "No Dec 24, 2026 listing could be read on the church site today.",
+ "checked": "2026-12-21"
+}

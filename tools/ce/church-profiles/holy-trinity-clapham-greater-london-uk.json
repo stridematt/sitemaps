@@ -1,0 +1,142 @@
+{
+ "slug": "holy-trinity-clapham-greater-london-uk",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.holytrinityclapham.org/",
+  "quote": "3.30pm & 5pm Thursday 24th December",
+  "services": [
+   {
+    "time": "15:30",
+    "end": "",
+    "name": "Christingle",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christingle",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Midnight Communion",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Wilberforce's church on Clapham Common",
+  "paras": [
+   "Holy Trinity opened for worship in 1776, on the north side of Clapham Common. It is best known for the people who came in its early years. William Wilberforce and a circle of friends who lived around the Common worshipped here while they campaigned to end the slave trade. History remembers them as the Clapham Sect.",
+   "The church, which now goes by HTC, still looks outward at Christmas. This December its members packed 1,000 bags of gifts for neighbours: children on a local estate, women spending Christmas in a refuge, survivors of modern slavery and guests of the church's breakfast club."
+  ],
+  "source": {
+   "label": "Holy Trinity Clapham, history",
+   "url": "https://www.holytrinityclapham.org/history"
+  },
+  "sources": [
+   {
+    "label": "Love Christmas",
+    "url": "https://www.holytrinityclapham.org/love-christmas"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Questions before you come",
+   "p": "The church answers Christmas questions at christmas@holytrinityclapham.org.",
+   "src": {
+    "label": "https://www.holytrinityclapham.org/christmas",
+    "url": "https://www.holytrinityclapham.org/christmas"
+   }
+  },
+  {
+   "h": "Photographs",
+   "p": "Filming and photography may take place at the Christmas services.",
+   "src": {
+    "label": "https://www.holytrinityclapham.org/christmas",
+    "url": "https://www.holytrinityclapham.org/christmas"
+   }
+  },
+  {
+   "h": "Christmas morning",
+   "p": "The 10 AM service on December 25 lasts an hour and is for all ages. It can be watched online.",
+   "src": {
+    "label": "https://www.holytrinityclapham.org/christmas",
+    "url": "https://www.holytrinityclapham.org/christmas"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "What is a Christingle?",
+   "A short service where children hold an orange with a candle and a red ribbon. Holy Trinity describes theirs as a Christmas Eve service for everyone, with carols and candle lighting."
+  ],
+  [
+   "Is there more than one Christingle?",
+   "Yes, two: 3:30 PM and 5 PM."
+  ],
+  [
+   "What is Midnight Communion like?",
+   "The church calls it a traditional communion service, with music and carols to see in Christmas Day."
+  ]
+ ],
+ "tradition": "Church of England",
+ "area": "Clapham",
+ "address_line": "Clapham Common North Side, Clapham, London, SW4 0QZ",
+ "place": {
+  "street": "Clapham Common North Side",
+  "locality": "London",
+  "postal": "SW4 0QZ"
+ },
+ "svc_notes": {
+  "15:30": "Carols and candles, meant for all ages.",
+  "17:00": "The same Christingle, a little later.",
+  "23:30": "A traditional communion with carols, ending after midnight."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day service",
+   "where": "",
+   "note": "One hour, for all ages; also online",
+   "url": "https://www.holytrinityclapham.org/christmas"
+  },
+  {
+   "when": "Sun, Dec 27 · 8:00 AM",
+   "what": "Communion",
+   "where": "",
+   "note": "",
+   "url": "https://www.holytrinityclapham.org/christmas"
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The two Christingles are the family services. Choose the earlier one if bedtime matters."
+  ],
+  "links": [
+   {
+    "label": "Kids and families",
+    "url": "https://www.holytrinityclapham.org/htc-kids-and-families"
+   }
+  ]
+ },
+ "fixes": "Our page missed the 5 PM Christingle.",
+ "checked": "2026-12-21"
+}

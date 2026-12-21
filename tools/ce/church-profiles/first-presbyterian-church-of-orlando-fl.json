@@ -1,0 +1,136 @@
+{
+ "slug": "first-presbyterian-church-of-orlando-fl",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.fpco.org/christmas",
+  "quote": "Date: Thursday, December 24 Time: 2:00 & 4:00PM; 6:00* & 8:00pm",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Contemporary Service",
+    "note": "Childcare for ages 0 to PK4; livestreamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Contemporary Service",
+    "note": "Childcare for ages 0 to PK4; livestreamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Traditional Service",
+    "note": "Childcare for ages 0 to PK4; livestreamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Traditional Service",
+    "note": "Livestreamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "A full city block in downtown Orlando",
+  "paras": [
+   "First Pres fills an entire block between Church and Jackson Streets, with so many entrances that it advises first time visitors to stop at a welcome point. The sanctuary is known for its stained glass, its light and its choir and organ.",
+   "This December the church has been studying the theology hidden inside favorite carols and the candles of the Advent wreath. Christmas Eve puts that into practice. Two services dress the carols in modern clothes and two sing them the traditional way, and each one ends with everyone lighting a candle. At the evening services the song is Silent Night."
+  ],
+  "source": {
+   "label": "Christmas at First Pres",
+   "url": "https://www.fpco.org/christmas"
+  },
+  "sources": [
+   {
+    "label": "Visit",
+    "url": "https://www.fpco.org/visit"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The garage across the street, at Jackson Street and Rosalind Avenue. It is free on Sundays, so check the arrangement for Christmas Eve. Accessible spaces are on its first floor and on the streets around the church.",
+   "src": {
+    "label": "https://www.fpco.org/visit",
+    "url": "https://www.fpco.org/visit"
+   }
+  },
+  {
+   "h": "Overflow",
+   "p": "Lee Fellowship Hall, when the sanctuary is full. The church asks people to come early.",
+   "src": {
+    "label": "https://www.fpco.org/christmas",
+    "url": "https://www.fpco.org/christmas"
+   }
+  },
+  {
+   "h": "Childcare",
+   "p": "Ages 0 to PK4 at 2, 4 and 6 PM, not at 8 PM.",
+   "src": {
+    "label": "https://www.fpco.org/christmas",
+    "url": "https://www.fpco.org/christmas"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which services are traditional?",
+   "6 PM and 8 PM. The 2 PM and 4 PM services are contemporary."
+  ],
+  [
+   "Can we watch from home?",
+   "Yes, on Facebook and at fpco.org/live."
+  ],
+  [
+   "Is there a lessons and carols service?",
+   "Yes, on Sunday, December 27, at 11:15 AM in the sanctuary."
+  ]
+ ],
+ "transit": "Use the garage at Jackson Street and Rosalind Avenue, across the street from the church.",
+ "svc_notes": {
+  "14:00": "Christmas carols with a modern sound, a message and candle lighting.",
+  "16:00": "The second contemporary service, the same as 2 PM.",
+  "18:00": "Traditional hymns, ending with candles and Silent Night.",
+  "20:00": "The same traditional service, without childcare."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Childcare for babies through PK4 runs at the first three services."
+  ],
+  "links": [
+   {
+    "label": "Christmas at First Pres",
+    "url": "https://www.fpco.org/christmas"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 11:15 AM",
+   "what": "Lessons and Carols",
+   "where": "First Pres Sanctuary",
+   "note": "Livestreamed",
+   "url": "https://www.fpco.org/christmas"
+  }
+ ],
+ "checked": "2026-12-21"
+}

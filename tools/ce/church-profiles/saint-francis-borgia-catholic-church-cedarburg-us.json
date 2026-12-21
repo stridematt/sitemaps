@@ -1,0 +1,108 @@
+{
+ "slug": "saint-francis-borgia-catholic-church-cedarburg-us",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.saintfrancisborgia.org/news-photos/news/",
+  "quote": "Christmas Eve: 4:00 p.m. (North Church), 4:00 p.m. (South Church), 6:00 p.m.",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "North Church, 1375 Covered Bridge Road",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "South Church",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "North Church",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "A North Church and a South Church",
+  "paras": [
+   "St. Francis Borgia is one parish with two churches in Cedarburg. The South Church is the historic one. The parish has made a 21 minute film about it, with old photographs and the memories of people who grew up there. The North Church, on Covered Bridge Road, has every Sunday Mass through the year.",
+   "At Christmas both are in use. Two Masses begin at the same moment, 4 PM, one in each church, and Midnight Mass goes back to the South Church. The adoration chapel stays open day and night all year."
+  ],
+  "source": {
+   "label": "St. Francis Borgia",
+   "url": "https://www.saintfrancisborgia.org/"
+  },
+  "sources": [
+   {
+    "label": "Christmas Masses",
+    "url": "https://www.saintfrancisborgia.org/news-photos/news/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Check the church",
+   "p": "Two Masses start at 4 PM in two different buildings. The 6 PM Mass is only at the North Church and Midnight Mass only at the South Church.",
+   "src": {
+    "label": "https://www.saintfrancisborgia.org/news-photos/news/",
+    "url": "https://www.saintfrancisborgia.org/news-photos/news/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Where is Midnight Mass?",
+   "At the South Church, not the North Church on Covered Bridge Road."
+  ],
+  [
+   "What are the Christmas Day Masses?",
+   "8 AM at the South Church and 10 AM at the North Church."
+  ],
+  [
+   "Can I learn about the South Church before I go?",
+   "Yes, the parish has posted a 21 minute video on its history."
+  ]
+ ],
+ "tradition": "Catholic",
+ "svc_notes": {
+  "16:00": "One Mass in the North Church and one in the South Church, at the same time.",
+  "18:00": "At the North Church."
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "South Church",
+   "note": "",
+   "url": "https://www.saintfrancisborgia.org/news-photos/news/"
+  },
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "South Church",
+   "note": "",
+   "url": "https://www.saintfrancisborgia.org/news-photos/news/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "North Church",
+   "note": "",
+   "url": "https://www.saintfrancisborgia.org/news-photos/news/"
+  }
+ ],
+ "ready": [
+  "Decide between the North Church and the South Church before you leave"
+ ],
+ "fixes": "Our page did not say the Masses are in two buildings.",
+ "checked": "2026-12-21"
+}

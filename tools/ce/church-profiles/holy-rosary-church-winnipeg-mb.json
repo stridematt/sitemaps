@@ -1,0 +1,96 @@
+{
+ "slug": "holy-rosary-church-winnipeg-mb",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://holyrosarychurch.ca/about/liturgical-times/",
+  "quote": "Christmas Eve December 24 6:00 PM English, 10:00 PM Bilingual",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In English; livestreamed",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In English and Italian",
+    "tags": [],
+    "lang": "English and Italian"
+   }
+  ]
+ },
+ "story": {
+  "title": "Minestrone soup on River Avenue",
+  "paras": [
+   "Italians began settling in Winnipeg around 1900 and worshipped wherever there was room. In 1923 they took over a Lutheran church at Sherbrook and Bannatyne and named it Holy Rosary. It became the heart of Italian life in the city, with spaghetti dinners, plays and hockey teams. For the city's 75th anniversary, the young people built a parade float in the shape of a gondola.",
+   "The parish moved to 510 River Avenue in October 1967, into a new church with 500 seats. Servite priests looked after it for 58 years. Father Sam Argenziano became pastor in 1995, and the congregation now comes from many cultures. He calls it minestrone soup."
+  ],
+  "source": {
+   "label": "Holy Rosary, our history",
+   "url": "https://holyrosarychurch.ca/about/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Mass times",
+    "url": "https://holyrosarychurch.ca/about/liturgical-times/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Languages",
+   "p": "The 6 PM Mass is in English. The 10 PM Mass is in English and Italian.",
+   "src": {
+    "label": "https://holyrosarychurch.ca/about/liturgical-times/",
+    "url": "https://holyrosarychurch.ca/about/liturgical-times/"
+   }
+  },
+  {
+   "h": "From home",
+   "p": "The 6 PM Mass is livestreamed on the parish YouTube page.",
+   "src": {
+    "label": "https://holyrosarychurch.ca/about/liturgical-times/",
+    "url": "https://holyrosarychurch.ca/about/liturgical-times/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there an Italian Mass at Christmas?",
+   "Yes. The 10 PM Mass on Christmas Eve is bilingual, and the 10 AM Mass on Christmas Day is in Italian."
+  ],
+  [
+   "Is there a Midnight Mass?",
+   "The late Mass is at 10 PM."
+  ],
+  [
+   "What is the English Mass on Christmas Day?",
+   "12 noon."
+  ]
+ ],
+ "svc_notes": {
+  "18:00": "In English, and streamed.",
+  "22:00": "In English and Italian, the languages of the parish's founders."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass in Italian",
+   "where": "",
+   "note": "",
+   "url": "https://holyrosarychurch.ca/about/liturgical-times/"
+  },
+  {
+   "when": "Fri, Dec 25 · 12:00 PM",
+   "what": "Christmas Day Mass in English",
+   "where": "",
+   "note": "",
+   "url": "https://holyrosarychurch.ca/about/liturgical-times/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

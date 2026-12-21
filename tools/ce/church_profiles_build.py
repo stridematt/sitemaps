@@ -21,6 +21,7 @@ for f in sorted(glob.glob(os.path.join(root, 'tools/ce/church-profiles/*.json'))
     d = json.load(open(f)); s = os.path.basename(f)[:-5]
     assert d['slug'] == s, f
     e = {k: d[k] for k in KEEP if d.get(k)}
+    if 'contact' in d: e['contact'] = d['contact']      # {} clears a phone or link that belongs to another church
     t = d.get('times') or {}
     if t.get('status') in ('confirmed', 'changed'):
         assert t['source_url'].startswith('http') and t['services'], s

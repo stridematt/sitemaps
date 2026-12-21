@@ -1,0 +1,127 @@
+{
+ "slug": "northview-church-indianapolis-area-campuses-carmel-in",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://northviewchurch.us/christmas",
+  "quote": "Thursday, December 24 - 1 PM - 3 PM - 5 PM",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Carmel campus; no ticket needed",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Carmel campus; no ticket needed",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Carmel campus; no ticket needed",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "One church across central Indiana",
+  "paras": [
+   "Northview meets on campuses in Carmel, Fishers, Westfield, Noblesville, Binford, Anderson, Greater Lafayette, Kokomo and more, and it runs a cafe called Capstone, open since 2005, at the Carmel and Binford buildings. The Carmel campus on Hazel Dell Parkway is the one on this page.",
+   "This year's Christmas theme is wonder, seen the way a child sees it. The church spreads its services over December 23 and 24 so that volunteers can serve at one and worship at another, and it is asking people to bring gifts for its Christmas Compassion work in local communities."
+  ],
+  "source": {
+   "label": "Christmas at Northview",
+   "url": "https://northviewchurch.us/christmas"
+  },
+  "sources": [
+   {
+    "label": "Northview, about",
+    "url": "https://www.northviewchurch.us/about"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Tickets",
+   "p": "Not needed. The church offers free digital ones so it can see how full each service is, and says to come even if they run out.",
+   "src": {
+    "label": "https://northviewchurch.us/tickets",
+    "url": "https://northviewchurch.us/tickets"
+   }
+  },
+  {
+   "h": "Getting in",
+   "p": "Aim for 15 minutes before the service, the church suggests.",
+   "src": {
+    "label": "https://northviewchurch.us/christmas",
+    "url": "https://northviewchurch.us/christmas"
+   }
+  },
+  {
+   "h": "The weekend after",
+   "p": "December 26 and 27 are online only. No campus is open.",
+   "src": {
+    "label": "https://www.northviewchurch.us/about",
+    "url": "https://www.northviewchurch.us/about"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which times are for the Carmel campus?",
+   "1, 3 and 5 PM on Christmas Eve, and 3 and 5 PM on December 23. Other Northview campuses have their own times."
+  ],
+  [
+   "What do people wear?",
+   "Whatever is comfortable. The church says some dress up and others come in a favorite T-shirt."
+  ],
+  [
+   "Where do first time visitors go?",
+   "Look for the First Time Guest signs. Someone there will answer questions and walk you to the kids area or the auditorium."
+  ]
+ ],
+ "place": {
+  "street": "12900 Hazel Dell Pkwy",
+  "locality": "Carmel",
+  "region": "IN",
+  "postal": "46033"
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Check children in before the service at one of the iPad stations. Once they are registered, a phone number is enough, and you get a matching receipt to collect them."
+  ],
+  "links": [
+   {
+    "label": "Northview Kids",
+    "url": "https://northviewchurch.us/kids"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 3:00 PM",
+   "what": "Christmas service",
+   "where": "Carmel campus",
+   "note": "Also at 5 PM",
+   "url": "https://northviewchurch.us/christmas"
+  }
+ ],
+ "transit": "The Carmel campus is at 12900 Hazel Dell Parkway.",
+ "fixes": "Our page had no street address.",
+ "checked": "2026-12-21"
+}

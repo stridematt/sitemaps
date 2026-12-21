@@ -304,7 +304,7 @@ export function renderChurch(input) {
   const first = svc[0], last = svc[svc.length - 1];
   const kids = svc.filter(s => s.f.family), candle = svc.filter(s => s.f.candle), spanish = svc.filter(s => s.lang !== 'English');
   const list = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-  const times = svc.map(s => fm(s.time));
+  const times = [...new Set(svc.map(s => fm(s.time)))];   // two services can share a start time (two rooms, two churches)
   const near = input.near || [];
   const nm = ch.short_name || (ch.name.length > 32 ? shortName(ch.name) : ch.name);
   // City-wide links (trains, hubs) are the same for every church in a city, so each page shows a different one: the pages stay unique and the links spread across the city.
@@ -362,7 +362,7 @@ export function renderChurch(input) {
     svc.length > 1 && kids.indexOf(last) < 0 && candle.indexOf(last) < 0 ? ['What is ' + poss(nm) + ' last service of the night?', last.name + ', ' + fm(last.time) + '.'] : null,
     ['Where is ' + ch.name + '?', addr + (prof.area ? ', in ' + prof.area : '') + '.'],
     ...(prof.faq_extra || [])
-  ].filter(Boolean).map(q => [q[0], q[1].trim()]);
+  ].filter((q, i, all) => q && all.findIndex(o => o && o[0] === q[0]) === i).map(q => [q[0], q[1].trim()]);
 
   // ---------- schema ----------
   // One image for search and sharing: a still from the church's own video when it has one, else Rally's title art.
@@ -446,7 +446,7 @@ export function renderChurch(input) {
   const who = [['soon', 'Next one'], kids.length ? ['kids', 'Little kids · ' + fm(kids[0].time)] : null, candle.length ? ['candle', 'Candlelight · ' + fm(candle[0].time)] : null, spanish.length ? ['spanish', 'En español · ' + fm(spanish[0].time)] : null, ].filter(Boolean);
   const PICK = '<div class="cp-find"><p class="cp-eye">' + (svc.length > 1 ? svc.length + (isMass ? ' Masses at ' : ' services at ') + esc(nm) : esc(nm)) + '</p><h3>Who is coming with you?</h3><div class="cp-who" role="group" aria-label="Who is coming">' + who.map(w => '<button type="button" data-w="' + w[0] + '" aria-pressed="false">' + w[1] + '</button>').join('') + '</div><div id="cp-rec" class="cp-rec" aria-live="polite" hidden></div></div>';
   // The checklist is built only from this church's own confirmed details, so every item is true for this page.
-  const ckItems = [...(prof.ready || []), candle.length ? list(candle.map(s => s.name)) + ' at ' + list(candle.map(s => fm(s.time))) + ' is by candlelight, so come early for a seat' : null, 'On Dec 23, look at ' + prof.website_label + ' for any change from ' + nm, (prof.stream && prof.stream.channel_url) ? 'If you stay home: ' + (prof.stream.channel_name || poss(nm) + ' stream') : null].filter(Boolean);
+  const ckItems = [...(prof.ready || []), candle.length ? list([...new Set(candle.map(s => s.name))]) + ' at ' + list([...new Set(candle.map(s => fm(s.time)))]) + ' is by candlelight, so come early for a seat' : null, 'On Dec 23, look at ' + prof.website_label + ' for any change from ' + nm, (prof.stream && prof.stream.channel_url) ? 'If you stay home: watch with ' + (prof.stream.channel_name || nm) + ' online' : null].filter(Boolean);
   const MAGIC = sec('cp-m', 'Before Christmas Eve at ' + nm, '<div class="cp-box"><div class="cp-prog"><i id="cp-prog"></i></div><p class="cp-progt" id="cp-progt"></p><ul class="cp-ck">' + ckItems.map(t => '<li><label><input type="checkbox"><span>' + esc(t) + '</span></label></li>').join('') + '</ul></div>', '', clip(ckItems[0], 70));
   const appleUrl = 'https://maps.apple.com/?daddr=' + encodeURIComponent(ch.name + ', ' + addr), transitUrl = mapUrl + '&travelmode=transit';
   const GET = sec('cp-p', 'Getting to ' + nm, '<div class="cp-two"><div class="cp-box"><h3>' + esc(ch.street) + '</h3>' + (ch.street === addr ? '' : '<p>' + esc(addr) + '</p>') + (prof.transit ? '<p>' + esc(prof.transit) + '</p>' : '') + '<p class="cp-links" style="margin-top:12px"><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Directions to ' + esc(nm) + '</a><a class="cp-link" href="' + esc(transitUrl) + '" target="_blank" rel="noopener">Transit</a><a class="cp-link" href="' + esc(appleUrl) + '" target="_blank" rel="noopener">Apple Maps</a></p>' + (prof.train_tip ? '<p>' + esc(prof.train_tip) + '</p>' : '') + '</div>' + (prof.stream || !prof.watch ? '' : '<div class="cp-box"><h3>Watching from home?</h3><p>' + esc(prof.watch.note) + '</p><p><a href="' + esc(prof.watch.url) + '" target="_blank" rel="noopener">' + esc(prof.watch.label) + '</a></p></div>') + CONTACT + '</div><p class="cp-links" style="margin-top:12px"><a class="cp-link" href="/update-christmas-eve-service?city=' + esc(city) + '">Spotted a change at ' + esc(nm) + '? Tell us</a></p>', '', ch.street + (prof.area ? ', ' + prof.area : ''));

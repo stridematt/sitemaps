@@ -124,3 +124,11 @@ test("church profiles: a researched church shows its own story and today's times
   assert.deepEqual(g.map((s) => s.start_time), PROFILES[id].services.map((s) => s.time)); assert.equal(ch.length, 1, "a church filed under the wrong city leaves that guide");
   assert.equal(eveTimes(id).length, PROFILES[id].services.length); assert.equal(withProfile(null), null);
 });
+
+test("a changed time reaches the older city guides outside the United States: card, quick list, table and events", async () => {
+  const { patchAbroadGuide } = await import("../src/church-profiles.js"), path = "/christmas-eve-services-australia/townsville-qld", l = 'href="/churches-australia/st-james-anglican-cathedral-townsville-qld"';
+  const h = `<script type="application/ld+json">{"@graph":[{"@type":"Event","name":"Family, St James' Cathedral","startDate":"2026-12-24T18:00:00+10:00"},{"@type":"Event","name":"Other, B","startDate":"2026-12-24T18:00:00+10:00"}]}</script><div class="g3"><h3>Evening</h3><ul><li><b>6pm</b><span><a ${l}>x</a></span></li></ul></div><summary>See all 1 service times</summary><table class="c2q-t"><tbody><tr><td><time datetime="2026-12-24T18:00:00+10:00">6pm</time></td><th><a ${l}>x</a></th></tr></tbody></table><article class="c2-card" id="c2"><h3 id="c2h"><a ${l}>St James&#x27; Cathedral</a></h3><p class="c2q-st ok">old</p><p class="c2q-tm">6pm Family Service</p></article>`;
+  const o = patchAbroadGuide(h, path);
+  assert.doesNotMatch(o, /6pm|Family, St James/); assert.match(o, /<p class="c2q-tm">5pm [^<]*· 9pm /); assert.match(o, /See all 2 service times/); assert.match(o, /Other, B/);
+  assert.equal(patchAbroadGuide(h, "/christmas-eve-services/aurora-il"), h);
+});

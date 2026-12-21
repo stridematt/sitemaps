@@ -1,0 +1,80 @@
+{
+ "slug": "st-johns-church-folkestone-folkestone-and-hythe-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stjf.church/",
+  "quote": "Christingle Service Dec 24, 2026 4:00pm - 5:00pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christingle Service",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:15",
+    "end": "00:15",
+    "name": "Midnight Communion",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "The parish church for Foord",
+  "paras": [
+   "St John's is the parish church for the people around Foord, in Folkestone. It is a Church of England church in the evangelical tradition and describes itself as driven by the gospel, teaching the Bible and here to serve as your local church.",
+   "It keeps its services informal, and says it wants everyone to be able to follow them, whether or not they know what comes next. It also runs Christianity Explored, a free course for people who want to ask who Jesus was."
+  ],
+  "source": {
+   "label": "What we believe",
+   "url": "https://stjf.church/about-us/what-we-believe"
+  },
+  "sources": [
+   {
+    "label": "St John's Folkestone",
+    "url": "https://stjf.church/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Style",
+   "p": "Informal and easy to follow, in the church's own description.",
+   "src": {
+    "label": "https://stjf.church/about-us/what-we-believe",
+    "url": "https://stjf.church/about-us/what-we-believe"
+   }
+  },
+  {
+   "h": "How long",
+   "p": "The Christingle is an hour, from 4 to 5 PM. Midnight Communion runs from 11:15 PM to about 12:15 AM.",
+   "src": {
+    "label": "https://stjf.church/",
+    "url": "https://stjf.church/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "What kind of church is St John's?",
+   "Church of England and evangelical, with informal services."
+  ],
+  [
+   "Is there something for people new to faith?",
+   "Yes, a free course called Christianity Explored."
+  ]
+ ],
+ "tradition": "Church of England",
+ "area": "Foord",
+ "address_line": "St John's Church Road, Foord, Folkestone, CT19 5BQ",
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,99 @@
+{
+ "slug": "grace-toronto-church-toronto-on",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.gracetoronto.ca/events/christmas-eve-service-2026",
+  "quote": "Our Christmas Eve service will be on December 24th at 2 PM",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "15:00",
+    "name": "Christmas Eve Service",
+    "note": "Refreshments afterward; no nursery",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "A downtown church that started twice",
+  "paras": [
+   "Grace Toronto says it has, literally, two histories. The first began in 1992, when Stephen Beck came to plant a church downtown. It grew to two services, then dwindled after he left to teach. By 2005 only a handful of people remained.",
+   "That June Dan and Sue MacDonald moved up from Florida and began again with fewer than ten. The first evening service, in March 2006, drew what the church calls a whopping twenty two. Now two Sunday morning services fill its home on Jarvis Street. On Christmas Eve they merge, so the whole church is in one room for an hour."
+  ],
+  "source": {
+   "label": "Grace Toronto, our history",
+   "url": "https://www.gracetoronto.ca/about/history"
+  },
+  "sources": [
+   {
+    "label": "Join us on Christmas Eve",
+    "url": "https://www.gracetoronto.ca/blog/post/join-us-on-christmas-eve"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Children",
+   "p": "No nursery or GT Kids that day. It is a family service, one hour long.",
+   "src": {
+    "label": "https://www.gracetoronto.ca/events/christmas-eve-service-2026",
+    "url": "https://www.gracetoronto.ca/events/christmas-eve-service-2026"
+   }
+  },
+  {
+   "h": "Afterward",
+   "p": "Light refreshments.",
+   "src": {
+    "label": "https://www.gracetoronto.ca/events/christmas-eve-service-2026",
+    "url": "https://www.gracetoronto.ca/events/christmas-eve-service-2026"
+   }
+  },
+  {
+   "h": "Registration",
+   "p": "Not needed.",
+   "src": {
+    "label": "https://www.gracetoronto.ca/events/christmas-eve-service-2026",
+    "url": "https://www.gracetoronto.ca/events/christmas-eve-service-2026"
+   }
+  },
+  {
+   "h": "Street parking",
+   "p": "Paid spaces along Carlton Street, with rush hour limits in the late afternoon on weekdays. The church lists paid lots nearby.",
+   "src": {
+    "label": "https://gracetoronto.ca/parking-ttc",
+    "url": "https://gracetoronto.ca/parking-ttc"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there an evening service on Christmas Eve?",
+   "No, Grace Toronto holds one service, at 2 PM."
+  ],
+  [
+   "Is it suitable for young children?",
+   "Yes. The church calls it a one hour, family friendly service, with no separate children's program."
+  ],
+  [
+   "Do we need to register?",
+   "No registration is required."
+  ]
+ ],
+ "transit": "There are paid lots nearby and paid street parking on Carlton Street, which has weekday rush hour limits.",
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Everyone stays together for this one. It lasts an hour, and there is something to eat afterward."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve service",
+    "url": "https://www.gracetoronto.ca/events/christmas-eve-service-2026"
+   }
+  ]
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,121 @@
+{
+ "slug": "b-a-church-bristol-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.babristol.org/christmas",
+  "quote": "Thursday 24 December,15:00 - 16:00pm, B&A Church",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Fancy Dress Nativity",
+    "note": "Come as your favourite nativity character",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:15",
+    "end": "00:15",
+    "name": "Midnight Communion",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Come dressed as a sheep on Gloucester Road",
+  "paras": [
+   "B&A stands for Bishopston and St Andrew's, two neighbourhoods either side of Gloucester Road, the long street of independent shops where the church sits. It is an Anglican church with a relaxed feel, and it describes itself as people of all ages gathering around the presence of God.",
+   "Christmas here is playful. Family Carols on December 13 ended with milkshakes and popcorn, and the Christmas Eve nativity asks everyone, grown ups included, to come in fancy dress. Late that night the mood changes for Midnight Communion, with carols and a short message as the day turns."
+  ],
+  "source": {
+   "label": "B&A Church, Christmas",
+   "url": "https://www.babristol.org/christmas"
+  },
+  "sources": [
+   {
+    "label": "Visit B&A",
+    "url": "https://www.babristol.org/visit"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Booking",
+   "p": "None needed. Every Christmas event is free.",
+   "src": {
+    "label": "https://www.babristol.org/christmas",
+    "url": "https://www.babristol.org/christmas"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The church has no car park. It suggests the streets around it.",
+   "src": {
+    "label": "https://www.babristol.org/christmas",
+    "url": "https://www.babristol.org/christmas"
+   }
+  },
+  {
+   "h": "Step free entrance",
+   "p": "At the rear of the church, for wheelchairs and prams.",
+   "src": {
+    "label": "https://www.babristol.org/christmas",
+    "url": "https://www.babristol.org/christmas"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Do adults dress up for the nativity too?",
+   "The church invites everyone to come as a favourite nativity character. It lasts an hour, with carols and Bible readings."
+  ],
+  [
+   "When does Midnight Communion finish?",
+   "Just after midnight, at about 12:15 AM."
+  ],
+  [
+   "Is there a service on Christmas Day?",
+   "Yes, at 10:30 AM: worship for all ages, a short talk and what the church calls some family Christmas fun."
+  ]
+ ],
+ "transit": "Parking is on the surrounding streets. Use the rear entrance for step free access.",
+ "svc_notes": {
+  "15:00": "One hour of carols, readings and a nativity where the whole congregation is in costume.",
+  "23:15": "Carols, communion and a Christmas message to welcome Christmas morning."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Celebration",
+   "where": "",
+   "note": "For all ages",
+   "url": "https://www.babristol.org/christmas"
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 3 PM nativity is made for children: dress them as a shepherd, a star or a donkey and join in."
+  ],
+  "links": [
+   {
+    "label": "Christmas at B&A",
+    "url": "https://www.babristol.org/christmas"
+   },
+   {
+    "label": "B&A Kids",
+    "url": "https://www.babristol.org/kids"
+   }
+  ]
+ },
+ "ready": [
+  "Find a tea towel and a dressing gown for the nativity"
+ ],
+ "checked": "2026-12-21"
+}

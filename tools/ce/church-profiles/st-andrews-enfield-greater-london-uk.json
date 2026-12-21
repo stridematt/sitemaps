@@ -1,0 +1,79 @@
+{
+ "slug": "st-andrews-enfield-greater-london-uk",
+ "times": {
+  "status": "not_found",
+  "source_url": "",
+  "quote": "",
+  "services": []
+ },
+ "story": {
+  "title": "Nobody knows how old it is",
+  "paras": [
+   "People ask how old St Andrew's is, and the church answers honestly: nobody knows. The Domesday Book of 1086 mentions a priest in Enfield, and there was a Saxon manor called Churchbury. The first written record of the church is from 1136, when it was given to a monastery at Walden in Essex. The first vicar, Robertus, was appointed in 1190.",
+   "Parts of the east wall and the south wall of the sanctuary date from just after that, with a narrow lancet window that now opens into another chapel. The aisles, the nave arches and the tower are 14th century. The pews came in 1853, after what the church remembers as much argument."
+  ],
+  "source": {
+   "label": "St Andrew's, a brief history",
+   "url": "https://www.standrewsenfield.com/a-brief-history/"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Finding it",
+   "p": "Behind the Market Place in Church Street, in the middle of Enfield Town.",
+   "src": {
+    "label": "https://www.standrewsenfield.com/",
+    "url": "https://www.standrewsenfield.com/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "There are several public car parks nearby.",
+   "src": {
+    "label": "https://www.standrewsenfield.com/new-to-st-andrews/",
+    "url": "https://www.standrewsenfield.com/new-to-st-andrews/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Step free entrance, accessible toilets, a hearing loop and large print service sheets.",
+   "src": {
+    "label": "https://www.standrewsenfield.com/new-to-st-andrews/",
+    "url": "https://www.standrewsenfield.com/new-to-st-andrews/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there space for young children?",
+   "Yes, a children's area in the side aisle has books, games, colouring and soft toys, so families can stay in the service."
+  ],
+  [
+   "Is the church easy to reach without a car?",
+   "It is in the centre of Enfield Town, behind the Market Place."
+  ],
+  [
+   "Do people stay afterwards?",
+   "On Sundays many stay for tea and coffee after the 9:15 AM service."
+  ]
+ ],
+ "tradition": "Church of England",
+ "area": "Enfield Town",
+ "address_line": "Church Street, Enfield Town, EN2 6QD",
+ "transit": "Several public car parks are close by in Enfield Town.",
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children stay with the congregation here. The side aisle has a corner with books, games, colouring and soft play toys."
+  ],
+  "links": [
+   {
+    "label": "New to St Andrew's",
+    "url": "https://www.standrewsenfield.com/new-to-st-andrews/"
+   }
+  ]
+ },
+ "fixes": "The church site listed no Dec 24, 2026 times that could be read today.",
+ "checked": "2026-12-21"
+}

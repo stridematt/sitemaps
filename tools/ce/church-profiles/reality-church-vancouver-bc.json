@@ -1,0 +1,69 @@
+{
+ "slug": "reality-church-vancouver-bc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://realityvancouver.com/events/2026/12/24/christmas-eve-service",
+  "quote": "Join us this Christmas Eve from 4 to 5 PM at the Chapel",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Eve Service",
+    "note": "At the Chapel",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "A small church in a Danish chapel",
+  "paras": [
+   "Reality meets in a historic Danish style chapel on East 19th Avenue, between Kingsway and Fraser. It is a small congregation on purpose. On a usual Sunday there are 75 to 150 people, a good number of them children, dressed as if they were going to a friend's house.",
+   "The church talks about sitting around the story and the table of Jesus, and about generations learning from each other. It has a Deaf community, and ties to partners in East Vancouver. Christmas Eve is a single hour of worship and reflection in the chapel."
+  ],
+  "source": {
+   "label": "Sundays at Reality",
+   "url": "https://realityvancouver.com/sunday"
+  },
+  "sources": [
+   {
+    "label": "Christmas Eve",
+    "url": "https://realityvancouver.com/events/2026/12/24/christmas-eve-service"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Steps at the front",
+   "p": "The building is not set up for every access need. If you have a stroller or a mobility aid, ask for a hand up the front steps.",
+   "src": {
+    "label": "https://realityvancouver.com/sunday",
+    "url": "https://realityvancouver.com/sunday"
+   }
+  },
+  {
+   "h": "By bike",
+   "p": "There is a bike rack out front.",
+   "src": {
+    "label": "https://realityvancouver.com/sunday",
+    "url": "https://realityvancouver.com/sunday"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "How long is the service?",
+   "One hour, from 4 to 5 PM."
+  ],
+  [
+   "What do people wear?",
+   "Casual clothes, as if visiting a friend."
+  ],
+  [
+   "How big is the church?",
+   "Usually 75 to 150 people on a Sunday, the church says."
+  ]
+ ],
+ "transit": "The chapel is between Kingsway and Fraser on East 19th Avenue, with a bike rack in front.",
+ "checked": "2026-12-21"
+}

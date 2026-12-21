@@ -1,0 +1,99 @@
+{
+ "slug": "immaculate-heart-of-mary-parish-concord-nh",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.ihmnh.org/page-template-1",
+  "quote": "Christmas Masses! 4pm, 7pm, 12Midnight",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Built because the neighbors asked",
+  "paras": [
+   "Before 1955, Catholics in Concord Heights belonged to St. John's, across town on Main Street. A group of neighbors petitioned the Bishop of Manchester for a church of their own. The Langevin family offered the lot beside their house, but it was too small, so in August 1955 the diocese bought land on Loudon Road for $10,000.",
+   "Laconia builders finished the church in June 1956, for about $80,000, and Bishop Matthew Brady blessed it that September. The parish is as neighborly today. This Christmas it is taking a free portrait of every family for a parish picture book, right after each Mass."
+  ],
+  "source": {
+   "label": "Immaculate Heart of Mary, history",
+   "url": "https://www.ihmnh.org/history"
+  },
+  "sources": [
+   {
+    "label": "Christmas at IHM",
+    "url": "https://www.ihmnh.org/page-template-1"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Family portraits",
+   "p": "Free, in the Parish Center, at 5:15 PM after the first Mass, 8:15 PM after the second and even 1:15 AM after Midnight Mass.",
+   "src": {
+    "label": "https://www.ihmnh.org/page-template-1",
+    "url": "https://www.ihmnh.org/page-template-1"
+   }
+  },
+  {
+   "h": "Online",
+   "p": "The parish livestreams its 10 AM Sunday Mass, with a link on its home page.",
+   "src": {
+    "label": "https://www.ihmnh.org/",
+    "url": "https://www.ihmnh.org/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Midnight Mass?",
+   "Yes, at 12 midnight."
+  ],
+  [
+   "What are the Christmas Day Masses?",
+   "10 AM, and 1 PM with the parish's African community."
+  ],
+  [
+   "Do the family photos cost anything?",
+   "No. There is nothing to buy, and the parish gives you its picture directory free."
+  ]
+ ],
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.ihmnh.org/page-template-1"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.ihmnh.org/page-template-1"
+  },
+  {
+   "when": "Fri, Dec 25 · 1:00 PM",
+   "what": "Christmas Day Mass, African community",
+   "where": "",
+   "note": "",
+   "url": "https://www.ihmnh.org/page-template-1"
+  }
+ ],
+ "checked": "2026-12-21"
+}
