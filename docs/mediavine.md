@@ -215,6 +215,21 @@ then "i dont want adsense to turn off. i just want to be prepared to launch mond
   Mediavine fills them.
 
 
+## At least five slots on every /christmas-events/ page (Dec 21 2026)
+
+Matt: "make sure that every page under /christmas-events has at least 5 mediavine slots in it and is serving ads".
+
+Measured on the live pages first, at 390 and 1366px wide: every event page had exactly 2 slots (a third came from the
+header's "extras" code, which only runs while AdSense's script is on the page, so it stopped on Dec 18), city pages
+with no event cards and weekend pages had 0, country pages had 1. City guides with event cards already had 5 or more.
+
+`fill()` in `MV_JS` runs last and tops a page up to 5, or one per 1,800px on longer pages, at most 10. Each slot goes
+between two whole blocks, at the place farthest from every other ad: never in the first 500px, straight after an event
+page's hero, between a heading and its text, or beside another ad. On country and weekend pages it also uses the long
+one-column lists (`ul.rtt-rcs`, `ul.rtt-wk__list`), where the slot is a list row (`li.rtt-mv-li`). The organizer page
+keeps its own six. A slot is a place Mediavine may use: it fills them as the reader scrolls and by its own density
+rules, so a page can show fewer ads than it has slots. Tests: `test/mvevents.test.mjs`.
+
 ## Launch day: AdSense off (Dec 18 2026)
 
 Mediavine (Dec 18): "Looks like you're all set to launch your Mediavine ads. Feel free to remove any existing ads at
