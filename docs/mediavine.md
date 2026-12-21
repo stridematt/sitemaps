@@ -479,3 +479,10 @@ request after a deploy can still be the copy from before it (`x-rtt-page: stale-
 
 Tried on the live site with the new script and style at 320, 390, 740x360, 844x390, 932x430 (phones), 820x1180,
 1024x768 and 1180x820 (touch tablets), and 820 and 1440 (computers, unchanged).
+
+## Church update form (Dec 21 2026)
+
+Matt: "make sure this page has ads on it, it is getting the most traffic" (/update-christmas-eve-service), set up like
+the city guides. It had only the bottom banner. `mvChurchForm` in `worker/src/mediavine.js` adds two `mv-ad-slot`
+containers to the served page: after the intro (with 275px kept so the form does not jump when the ad fills) and after
+the questions. None inside the form. /add-christmas-eve-service uses the same template and is not changed.
