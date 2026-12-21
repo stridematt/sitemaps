@@ -12,7 +12,7 @@
     },
     {
      "url": "https://www.stjohndivine.org/uploads/uploads/Cathedral-Holiday-Programming-Press-Release-1792600627.pdf",
-     "note": "Cathedral holiday press release, Oct 21 2026. Read Dec 7, 2026"
+     "note": "Cathedral holiday press release, Oct 21 2026. Read Dec 15, 2026"
     }
    ],
    "services": [
@@ -38,7 +38,7 @@
      "note": "In person and livestreamed"
     }
    ],
-   "verified_on": "2026-12-07",
+   "verified_on": "2026-12-15",
    "church": {
     "area": "Morningside Heights"
    }
@@ -82,7 +82,7 @@
     "area": "Midtown",
     "phone": "(212) 247-0490"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "marble-collegiate-church-new-york-ny": {
    "sources": [
@@ -103,7 +103,8 @@
    ],
    "church": {
     "area": "NoMad"
-   }
+   },
+   "verified_on": "2026-12-15"
   },
   "prince-of-peace-lutheran-church-new-york-ny": {
    "sources": [],
@@ -156,7 +157,8 @@
    "church": {
     "area": "Carnegie Hill, Upper East Side",
     "phone": "(212) 289-4400"
-   }
+   },
+   "verified_on": "2026-12-15"
   },
   "trinity-church-wall-street-new-york-ny": {
    "sources": [
@@ -226,7 +228,8 @@
    ],
    "church": {
     "area": "Financial District"
-   }
+   },
+   "verified_on": "2026-12-15"
   },
   "saint-thomas-church-fifth-avenue-new-york-ny": {
    "sources": [
@@ -275,7 +278,8 @@
    ],
    "church": {
     "area": "Midtown"
-   }
+   },
+   "verified_on": "2026-12-15"
   },
   "st-bartholomews-church-new-york-ny": {
    "sources": [
@@ -329,7 +333,8 @@
    ],
    "church": {
     "area": "Midtown East"
-   }
+   },
+   "verified_on": "2026-12-15"
   },
   "the-church-of-the-holy-trinity-new-york-ny": {
    "sources": [
@@ -371,7 +376,8 @@
    ],
    "church": {
     "area": "Yorkville, Upper East Side"
-   }
+   },
+   "verified_on": "2026-12-15"
   },
   "hope-church-nyc-new-york-ny": {
    "sources": [
@@ -406,7 +412,8 @@
     "lat": 40.7287756,
     "lng": -73.9831231,
     "area": "East Village"
-   }
+   },
+   "verified_on": "2026-12-15"
   },
   "the-riverside-church-new-york-ny": {
    "sources": [
@@ -429,7 +436,8 @@
    ],
    "church": {
     "area": "Morningside Heights"
-   }
+   },
+   "verified_on": "2026-12-15"
   },
   "calvary-church-new-york-ny": {
    "sources": [
@@ -485,7 +493,7 @@
    "sources": [
     {
      "url": "https://www.saintpeters.org/parish-life/christmas-2026",
-     "note": "Read Dec 4, 2026"
+     "note": "Read Dec 15, 2026"
     }
    ],
    "church": {
@@ -513,13 +521,13 @@
      "note": "English-language Mass"
     }
    ],
-   "verified_on": "2026-12-04"
+   "verified_on": "2026-12-15"
   },
   "the-first-baptist-church-in-the-city-of-new-york-ny": {
    "sources": [
     {
      "url": "https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24",
-     "note": "Read Dec 4, 2026"
+     "note": "Read Dec 15, 2026"
     }
    ],
    "church": {
@@ -542,13 +550,13 @@
      "note": null
     }
    ],
-   "verified_on": "2026-12-04"
+   "verified_on": "2026-12-15"
   },
   "christ-church-nyc-united-methodist-new-york-ny": {
    "sources": [
     {
      "url": "https://www.christchurchnyc.online/events",
-     "note": "Read Dec 4, 2026"
+     "note": "Read Dec 15, 2026"
     }
    ],
    "church": {
@@ -576,13 +584,13 @@
      "note": null
     }
    ],
-   "verified_on": "2026-12-04"
+   "verified_on": "2026-12-15"
   },
   "church-of-the-heavenly-rest-new-york-ny": {
    "sources": [
     {
      "url": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist",
-     "note": "Read Dec 4, 2026"
+     "note": "Read Dec 15, 2026"
     }
    ],
    "church": {
@@ -603,13 +611,13 @@
      "note": "Choral prelude begins at 8:30 PM"
     }
    ],
-   "verified_on": "2026-12-04"
+   "verified_on": "2026-12-15"
   },
   "plymouth-church-brooklyn-ny": {
    "sources": [
     {
      "url": "https://www.plymouthchurch.org/advent-and-christmas",
-     "note": "Read Dec 4, 2026"
+     "note": "Read Dec 15, 2026"
     }
    ],
    "services": [
@@ -643,13 +651,13 @@
      "note": "A quiet service of candles and communion"
     }
    ],
-   "verified_on": "2026-12-04",
+   "verified_on": "2026-12-15",
    "church": {
     "area": "Brooklyn Heights"
    }
   },
   "saint-augustine-saint-francis-xavier-brooklyn-ny": {
-   "verified_on": "2026-12-07",
+   "verified_on": "2026-12-15",
    "church": {
     "area": "Park Slope, Brooklyn",
     "denomination": "catholic",
@@ -658,7 +666,7 @@
    "sources": [
     {
      "url": "https://sasfx.org/christmas-mass-times",
-     "note": "Read Dec 7, 2026: Christmas Eve Vigil 5:00 PM at Saint Augustine; Midnight Mass 12:00 AM at Saint Francis Xavier with a prelude of sacred Christmas music from 11:00 PM; the Midnight Mass is livestreamed on Facebook and sasfx.org"
+     "note": "Read Dec 15, 2026: Christmas Eve Vigil 5:00 PM at Saint Augustine; Midnight Mass 12:00 AM at Saint Francis Xavier with a prelude of sacred Christmas music from 11:00 PM; the Midnight Mass is livestreamed on Facebook and sasfx.org"
     }
    ],
    "services": [
@@ -694,7 +702,7 @@
    "sources": [
     {
      "url": "https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf",
-     "note": "Grace Church service leaflet, Dec 6 2026. Read Dec 7, 2026"
+     "note": "Grace Church service leaflet, Dec 6 2026. Read Dec 15, 2026"
     }
    ],
    "services": [
@@ -735,13 +743,13 @@
     "phone": "(212) 254-2000",
     "website": "https://gracechurchnyc.org/"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "church-of-st-ignatius-loyola-new-york-ny": {
    "sources": [
     {
      "url": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/",
-     "note": "Read Dec 7, 2026"
+     "note": "Read Dec 15, 2026"
     }
    ],
    "services": [
@@ -777,13 +785,13 @@
     "phone": "(212) 288-3588",
     "website": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "west-end-collegiate-church-new-york-ny": {
    "sources": [
     {
      "url": "https://www.westendchurch.org/worship",
-     "note": "Worship page lists Christmas Eve (5pm) with the Dec 20 pageant and Dec 27 Lessons and Carols; the December 2026 calendar lists Christmas Eve Worship on Dec 24. Read Dec 7, 2026"
+     "note": "Worship page lists Christmas Eve (5pm) with the Dec 20 pageant and Dec 27 Lessons and Carols; the December 2026 calendar lists Christmas Eve Worship on Dec 24. Read Dec 15, 2026"
     }
    ],
    "services": [
@@ -801,13 +809,17 @@
     "phone": "(212) 787-1566",
     "website": "https://www.westendchurch.org/worship"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "danish-seamens-church-brooklyn-ny": {
    "sources": [
     {
      "url": "https://www.dskny.org/b/julegudstjeneste-5244819",
-     "note": "Read Dec 7, 2026"
+     "note": "Read Dec 15, 2026"
+    },
+    {
+     "url": "https://www.dskny.org/b/julegudstjeneste-45533285",
+     "note": "Read Dec 15, 2026: the second Christmas Eve service, 4 to 5 PM"
     }
    ],
    "services": [
@@ -818,13 +830,21 @@
      "name": "Julegudstjeneste (Christmas Eve service in Danish)",
      "tags": [],
      "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": "17:00",
+     "name": "Julegudstjeneste (second Christmas Eve service in Danish)",
+     "tags": [],
+     "note": null
     }
    ],
    "church": {
     "area": "Brooklyn Heights",
     "phone": "(718) 875-0042"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "danish-seamens-and-expatriate-church-new-york-dskny-new-york-ny": {
    "sources": [],
@@ -838,7 +858,7 @@
    "sources": [
     {
      "url": "https://www.mbcbrooklyn.org/events",
-     "note": "Read Dec 7, 2026"
+     "note": "Read Dec 15, 2026"
     }
    ],
    "services": [
@@ -858,13 +878,13 @@
     "lat": 40.6107051,
     "lng": -74.0055241
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny": {
    "sources": [
     {
      "url": "https://www.stnicholascathedral.org/schedule.html",
-     "note": "Read Dec 7, 2026: the cathedral's service schedule for December 2026"
+     "note": "Read Dec 15, 2026: the cathedral's service schedule for December 2026"
     }
    ],
    "services": [
@@ -893,7 +913,7 @@
     "phone": "(718) 855-6225",
     "website": "https://www.stnicholascathedral.org"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "christ-church-nyc-new-york-ny": {
    "sources": [],
@@ -1032,7 +1052,7 @@
    "sources": [
     {
      "url": "https://stfrancisnyc.org/",
-     "note": "Read Dec 7, 2026: 'Christmas at St. Francis of Assisi' on the parish home page lists the Christmas Eve and Christmas Day Masses"
+     "note": "Read Dec 15, 2026: 'Christmas at St. Francis of Assisi' on the parish home page lists the Christmas Eve and Christmas Day Masses"
     }
    ],
    "services": [
@@ -1126,14 +1146,14 @@
     "denomination": "catholic",
     "area": "Midtown"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "church-of-st-francis-xavier-new-york-ny": {
    "new": true,
    "sources": [
     {
      "url": "https://sfxavier.org/2026/11/holiday-schedule/",
-     "note": "Read Dec 7, 2026: the parish Holiday Schedule post (Nov 24, 2026)"
+     "note": "Read Dec 15, 2026: the parish Holiday Schedule post (Nov 24, 2026)"
     }
    ],
    "services": [
@@ -1190,14 +1210,14 @@
     "denomination": "catholic",
     "area": "Chelsea"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "church-of-st-vincent-ferrer-new-york-ny": {
    "new": true,
    "sources": [
     {
      "url": "https://www.svsc.info/s/Christmas-Schedule-Booklet-2026-fcsj.pdf",
-     "note": "Read Dec 7, 2026: the parish's 2026 Advent and Christmas Schedule booklet"
+     "note": "Read Dec 15, 2026: the parish's 2026 Advent and Christmas Schedule booklet"
     }
    ],
    "services": [
@@ -1276,14 +1296,14 @@
     "denomination": "catholic",
     "area": "Lenox Hill, Upper East Side"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "church-of-st-catherine-of-siena-new-york-ny": {
    "new": true,
    "sources": [
     {
      "url": "https://www.svsc.info/s/Christmas-Schedule-Booklet-2026-fcsj.pdf",
-     "note": "Read Dec 7, 2026: the parish's 2026 Advent and Christmas Schedule booklet (St. Catherine's is the parish's second church)"
+     "note": "Read Dec 15, 2026: the parish's 2026 Advent and Christmas Schedule booklet (St. Catherine's is the parish's second church)"
     }
    ],
    "services": [
@@ -1326,14 +1346,14 @@
     "denomination": "catholic",
     "area": "Lenox Hill, Upper East Side"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "st-peters-church-barclay-street-new-york-ny": {
    "new": true,
    "sources": [
     {
      "url": "https://spcolr.org/events",
-     "note": "Read Dec 7, 2026: the parish events list (Christmas Eve, Thursday, December 24, 2026) and its Nativity of Our Lord Mass times"
+     "note": "Read Dec 15, 2026: the parish events list (Christmas Eve, Thursday, December 24, 2026) and its Nativity of Our Lord Mass times"
     }
    ],
    "services": [
@@ -1404,14 +1424,14 @@
     "denomination": "catholic",
     "area": "Financial District"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "holy-name-of-jesus-church-new-york-ny": {
    "new": true,
    "sources": [
     {
      "url": "https://www.holynamenyc.org/",
-     "note": "Read Dec 7, 2026: the parish Mass Times panel lists Christmas Eve and the Nativity of Our Lord"
+     "note": "Read Dec 15, 2026: the parish Mass Times panel lists Christmas Eve and the Nativity of Our Lord"
     }
    ],
    "services": [
@@ -1474,7 +1494,7 @@
     "denomination": "catholic",
     "area": "Upper West Side"
    },
-   "verified_on": "2026-12-07"
+   "verified_on": "2026-12-15"
   },
   "immaculate-conception-church-astoria-new-york-ny": {
    "new": true,
@@ -1571,6 +1591,771 @@
     "area": "Ditmars, Astoria, Queens"
    },
    "verified_on": "2026-12-07"
+  },
+  "st-josephs-church-in-greenwich-village-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.stjosephgv.nyc/",
+     "note": "Read Dec 15, 2026: 'Christmas Schedule' at the top of the parish home page"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Vigil Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Mass at Night",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Morning Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "phone": "(212) 741-1274",
+    "website": "https://www.stjosephgv.nyc/",
+    "area": "Greenwich Village"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "st-pauls-german-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.stpaulny.org/en/events-1",
+     "note": "Read Dec 15, 2026: the church's event 'Christmas Eve in St. Paul's'"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": "17:00",
+     "name": "Christmas Eve Service in German",
+     "tags": [
+      "family",
+      "carols"
+     ],
+     "note": "Family friendly, with carols and the Christmas story. Live translation through a phone app. The church suggests arriving at 3:30 PM",
+     "lang": "de"
+    }
+   ],
+   "church": {
+    "website": "https://www.stpaulny.org/en/events-1",
+    "area": "Chelsea"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "church-of-st-paul-the-apostle-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://stpaultheapostle.org/2026-christmas-mass-schedule/",
+     "note": "Read Dec 15, 2026: the parish's 2026 Christmas Mass Schedule (an image on this page, posted Dec 13)"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Family Mass with Christmas Pageant",
+     "tags": [
+      "family"
+     ],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "23:00",
+     "end": null,
+     "name": "Miracle: A Musical Nativity",
+     "tags": [],
+     "note": "Before Midnight Mass. Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass with Choir",
+     "tags": [],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:00",
+     "end": null,
+     "name": "Christmas Day Mass with Choir",
+     "tags": [],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:30",
+     "end": null,
+     "name": "Christmas Day Mass in Spanish with Choir",
+     "tags": [],
+     "note": "Livestreamed",
+     "lang": "es"
+    }
+   ],
+   "church": {
+    "name": "Church of St. Paul the Apostle",
+    "short_name": "St. Paul the Apostle",
+    "street": "Columbus Avenue at West 60th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": "https://stpaultheapostle.org/",
+    "denomination": "catholic",
+    "area": "Columbus Circle"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "basilica-of-st-patricks-old-cathedral-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://oldcathedral.org/",
+     "note": "Read Dec 15, 2026: 'Upcoming Special Masses' on the parish home page. It lists the Italian Mass at 12:00 AM (Midnight) under Christmas Eve"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "20:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass in Italian",
+     "tags": [],
+     "note": null,
+     "lang": "it"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass in Spanish",
+     "tags": [],
+     "note": null,
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass in Italian",
+     "tags": [],
+     "note": null,
+     "lang": "it"
+    }
+   ],
+   "church": {
+    "name": "Basilica of St. Patrick's Old Cathedral",
+    "short_name": "Old St. Patrick's",
+    "street": "263 Mulberry Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10012",
+    "lat": 40.72365,
+    "lng": -73.99543,
+    "phone": "(212) 226-8075",
+    "website": "https://oldcathedral.org/",
+    "denomination": "catholic",
+    "area": "Nolita"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "st-jean-baptiste-church-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://www.sjbny.org/",
+     "note": "Read Dec 15, 2026: 'Schedule of Services and Mass Intentions' on the parish home page"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [
+      "family"
+     ],
+     "note": "With a focus on children"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "St. Jean Baptiste Church",
+    "short_name": "St. Jean Baptiste",
+    "street": "184 East 76th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10021",
+    "lat": null,
+    "lng": null,
+    "phone": "(212) 288-5082",
+    "website": "https://www.sjbny.org/",
+    "denomination": "catholic",
+    "area": "Upper East Side"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "church-of-saint-agnes-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://stagneschurchnyc.org/christmas-2026",
+     "note": "Read Dec 15, 2026: the parish's Christmas 2026 page"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:10",
+     "end": null,
+     "name": "Christmas Eve Vigil Mass",
+     "tags": [],
+     "note": "In English, with cantor"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "19:00",
+     "end": null,
+     "name": "Christmas Eve Vigil Mass in Spanish",
+     "tags": [],
+     "note": "With cantor",
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Solemn Christmas Mass of Midnight",
+     "tags": [
+      "carols"
+     ],
+     "note": "Carols and music from 9:30 PM. Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:30",
+     "end": null,
+     "name": "Christmas Day Said Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:00",
+     "end": null,
+     "name": "Christmas Day High Mass",
+     "tags": [],
+     "note": "With schola. Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": "With schola"
+    }
+   ],
+   "church": {
+    "name": "Church of Saint Agnes",
+    "short_name": "Saint Agnes",
+    "street": "143 East 43rd Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10017",
+    "lat": null,
+    "lng": null,
+    "phone": "(212) 682-5722",
+    "website": "https://stagneschurchnyc.org/",
+    "denomination": "catholic",
+    "area": "Midtown East"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "st-josephs-church-yorkville-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://stjosephsyorkville.org/",
+     "note": "Read Dec 15, 2026: the Christmas Mass schedule in the pastor's letter on the parish home page"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Vigil Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass in Hungarian",
+     "tags": [],
+     "note": null,
+     "lang": "hu"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "14:00",
+     "end": null,
+     "name": "Christmas Day Mass in Hungarian",
+     "tags": [],
+     "note": "No 6 PM Mass on Christmas Day",
+     "lang": "hu"
+    }
+   ],
+   "church": {
+    "name": "St. Joseph's Church in Yorkville",
+    "short_name": "St. Joseph's, Yorkville",
+    "street": "404 East 87th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10128",
+    "lat": null,
+    "lng": null,
+    "phone": "(212) 289-6030",
+    "website": "https://stjosephsyorkville.org/",
+    "denomination": "catholic",
+    "area": "Yorkville, Upper East Side"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "our-lady-of-good-counsel-manhattan-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://olgcstm.org/",
+     "note": "Read Dec 15, 2026: 'Christmas Schedule' on the parish home page, Our Lady of Good Counsel"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": "Choral prelude from 5:30 PM"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "20:00",
+     "end": null,
+     "name": "Christmas Eve Mass in Spanish",
+     "tags": [],
+     "note": null,
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": "The last Christmas Mass here"
+    }
+   ],
+   "church": {
+    "name": "Our Lady of Good Counsel (Upper East Side)",
+    "short_name": "Our Lady of Good Counsel",
+    "street": "230 East 90th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10128",
+    "lat": null,
+    "lng": null,
+    "phone": "(212) 289-1742",
+    "website": "https://olgcstm.org/",
+    "denomination": "catholic",
+    "area": "Yorkville, Upper East Side"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "church-of-st-thomas-more-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://olgcstm.org/",
+     "note": "Read Dec 15, 2026: 'Christmas Schedule' on the parish home page, St. Thomas More"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Family Mass",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": "The last Christmas Mass here"
+    }
+   ],
+   "church": {
+    "name": "Church of St. Thomas More",
+    "short_name": "St. Thomas More",
+    "street": "65 East 89th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10128",
+    "lat": null,
+    "lng": null,
+    "phone": "(212) 876-7718",
+    "website": "https://olgcstm.org/",
+    "denomination": "catholic",
+    "area": "Carnegie Hill, Upper East Side"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "our-lady-queen-of-martyrs-forest-hills-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://ourladyqueenofmartyrs.org/celebrating-christmas-and-new-years/",
+     "note": "Read Dec 15, 2026: the parish's 2026 Christmas and New Year's Mass schedule"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Vigil Mass with Children's Nativity Pageant",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "21:00",
+     "end": null,
+     "name": "Carols and Christmas Mass at Night",
+     "tags": [
+      "carols"
+     ],
+     "note": "Carols first, then Mass. Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:15",
+     "end": null,
+     "name": "Christmas Day Choir Mass",
+     "tags": [],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "13:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": "Livestreamed"
+    }
+   ],
+   "church": {
+    "name": "Our Lady Queen of Martyrs Church",
+    "short_name": "Our Lady Queen of Martyrs",
+    "street": "110-06 Queens Boulevard",
+    "locality": "Forest Hills",
+    "region": "NY",
+    "postal_code": "11375",
+    "lat": null,
+    "lng": null,
+    "phone": "(718) 268-6251",
+    "website": "https://ourladyqueenofmartyrs.org/",
+    "denomination": "catholic",
+    "area": "Forest Hills, Queens"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "holy-trinity-church-whitestone-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://holytrinityrcparish.org/",
+     "note": "Read Dec 15, 2026: 'Christmas 2026 at Holy Trinity' on the parish home page"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Family Mass",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "Holy Trinity Church, Whitestone",
+    "short_name": "Holy Trinity, Whitestone",
+    "street": "14-51 143rd Street",
+    "locality": "Whitestone",
+    "region": "NY",
+    "postal_code": "11357",
+    "lat": null,
+    "lng": null,
+    "phone": "(718) 746-7730",
+    "website": "https://holytrinityrcparish.org/",
+    "denomination": "catholic",
+    "area": "Whitestone, Queens"
+   },
+   "verified_on": "2026-12-15"
+  },
+  "st-marys-church-long-island-city-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://stmary-lic.org/announcements/christmas-mass-schedule-2026",
+     "note": "Read Dec 15, 2026: the parish's Christmas Mass Schedule 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Vigil Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:30",
+     "end": null,
+     "name": "Christmas Mass at Dawn",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "St. Mary's Church, Long Island City",
+    "short_name": "St. Mary's, Long Island City",
+    "street": "10-08 49th Avenue",
+    "locality": "Long Island City",
+    "region": "NY",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": "https://stmary-lic.org/",
+    "denomination": "catholic",
+    "area": "Hunters Point, Queens"
+   },
+   "verified_on": "2026-12-15"
   }
  }
 }
