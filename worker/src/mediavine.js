@@ -159,6 +159,23 @@ export function mvOrganizer(html, p) {
   const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + ORG_CSS + out.slice(h);
   return out;
 }
+
+/* Dec 21 2026 (Matt: the church update form gets the most traffic, "make sure this page has ads"; set up like the city
+   guides). The form page had only the bottom banner: its body (.cevf) has no church cards or long sections for the
+   site's slot scripts to work with. Two slots, outside the form so no ad sits by a field or the send button: one after
+   the intro, as on the guides, and one after the questions. The first keeps its room so the form does not jump. */
+export const CHF_PATH = "/update-christmas-eve-service";
+export const CHF_CSS = '<style id="rtt-chf-mv">.cevf>aside.rtt-ad.rtt-ad--mv{margin:26px 0!important;text-align:center}'
+  + 'html:not(.rtt-adfree):not(.rtt-kids-mode) .cevf>aside.rtt-ad.rtt-chf-top{min-height:275px!important;margin:26px 0!important}</style>';
+export function mvChurchForm(html, p) {
+  const out = String(html || "");
+  if (p !== CHF_PATH || out.includes('id="rtt-chf-mv"')) return out;
+  const root = out.indexOf('<div class="cevf"'), top = out.indexOf('<div id="cf-done"', root), faq = out.indexOf('<section class="faq"', top);
+  const end = faq > 0 ? out.indexOf("</section>", faq) : -1, h = out.indexOf("</head>");
+  if (root < 0 || top < 0 || end < 0 || h < 0 || h > root) return out;   // the page was rebuilt: leave it alone
+  const slot = (c) => `<aside class="rtt-ad rtt-ad--mv mv-ad-slot${c}" aria-label="Advertisement"></aside>`, z = end + "</section>".length;
+  return out.slice(0, h) + CHF_CSS + out.slice(h, top) + slot(" rtt-chf-top") + out.slice(top, z) + slot("") + out.slice(z);
+}
 /* 5. Mediavine's privacy policy language (launch checklist), placed on /privacy under "Third-party sites and services",
       before "Our email list", with a line in the page's contents list. */
 export const PP_BEFORE = '<h2 id="email">';
@@ -264,7 +281,7 @@ export function mvInject(html, p) {
   let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
   if (!out.includes('id="rtt-mv-af"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_AF + out.slice(h); }
-  out = mvNoHouse(mvPrivacy(mvOrganizer(out, p), p));   // Dec 18 2026: city guides carry no house ads
+  out = mvNoHouse(mvPrivacy(mvChurchForm(mvOrganizer(out, p), p), p));   // Dec 18 2026: city guides carry no house ads
   if (MV_OFF_PATHS.has(p)) return mvOff(out, p);   // Dec 18 2026: no Mediavine ads on the 27 advertised train pages
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);
