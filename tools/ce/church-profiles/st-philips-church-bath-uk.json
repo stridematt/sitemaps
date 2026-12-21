@@ -1,0 +1,120 @@
+{
+ "slug": "st-philips-church-bath-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.stphilipstjames.org/christmas",
+  "quote": "Crib Service Christmas Eve at 4pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Crib Service",
+    "note": "Children can come dressed up, and costumes are also provided",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Time is right. The page has no year on it, but its dates (Sunday services on 6, 13 and 20 December) match 2026. Our address repeats Bath and lacks the postcode.",
+ "area": "Odd Down",
+ "svc_notes": {
+  "16:00": "A telling of the Christmas story for families, which the church says is popular with the wider neighbourhood. Come as an angel, a shepherd or a wise man."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day service",
+   "where": "",
+   "note": "Family service with carols, a short talk and communion",
+   "url": "https://www.stphilipstjames.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "Built with the money from a bombed city church",
+  "paras": [
+   "There has been a church on this spot on Frome Road since 1892, when a small mission church went up for the parish of St Luke's. Odd Down kept growing, and by the 1950s it needed something larger. The money came from a loss elsewhere: St James in the centre of Bath had been destroyed in the 1942 bombing, and it was decided not to rebuild there. The funds paid for a new church in Odd Down, which is why its full name is St Philip and St James.",
+   "Today it calls itself a friendly, local church on the southern slopes of the city. Sunday mornings are for all ages, with three children's groups, and there is an evening service on the first and third Sundays that leans on worship and prayer. A roast dinner on the second Sunday of the month is open to people who would otherwise eat alone."
+  ],
+  "source": {
+   "label": "Odd Down History Group: churches",
+   "url": "https://www.odddownhistorygroup.org/explore-1/churches"
+  },
+  "sources": [
+   {
+    "label": "St Philip's: hello",
+    "url": "https://www.stphilipstjames.org/hello"
+   },
+   {
+    "label": "St Philip's home page",
+    "url": "https://www.stphilipstjames.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Costumes",
+   "p": "Children can arrive as an angel, shepherd or wise man. If you have nothing at home, the church has costumes to borrow.",
+   "src": {
+    "label": "Christmas at St Philip's",
+    "url": "https://www.stphilipstjames.org/christmas"
+   }
+  },
+  {
+   "h": "Toilets and baby changing",
+   "p": "The Institute room has an accessible toilet with a baby changing unit. The main hall has toilets too, with an accessible one opened by key.",
+   "src": {
+    "label": "Rooms at St Philip's",
+    "url": "https://www.stphilipstjames.org/rooms-to-hire"
+   }
+  },
+  {
+   "h": "After Christmas",
+   "p": "There are no services at all on Sunday 27 December.",
+   "src": {
+    "label": "Christmas at St Philip's",
+    "url": "https://www.stphilipstjames.org/christmas"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "On Sundays there is a family room where parents can follow the service with little ones. The Christmas page does not say if it is open for the crib service, so ask when you arrive."
+  ],
+  "links": [
+   {
+    "label": "Sundays at St Philip's",
+    "url": "https://www.stphilipstjames.org/sunday-services"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Do children need a costume for the St Philip's crib service?",
+   "No. They are welcome to come as an angel, shepherd or wise man, and the church also provides costumes."
+  ],
+  [
+   "Is there a midnight service at St Philip's in Odd Down?",
+   "None is listed. The Christmas page shows the crib service on Christmas Eve and then the Christmas morning service."
+  ],
+  [
+   "Is there communion on Christmas Day at St Philip's?",
+   "Yes. The Christmas morning service is described as a family service with carols, a short talk and communion."
+  ]
+ ],
+ "ready": [
+  "Pack an angel, shepherd or wise man outfit if you have one"
+ ],
+ "evidence": {
+  "story": "https://www.odddownhistorygroup.org/explore-1/churches",
+  "know": "https://www.stphilipstjames.org/christmas"
+ },
+ "checked": "2026-12-21",
+ "address_line": "35 Frome Road, Odd Down, Bath BA2 2QF",
+ "place": {
+  "street": "35 Frome Road",
+  "postal": "BA2 2QF"
+ }
+}

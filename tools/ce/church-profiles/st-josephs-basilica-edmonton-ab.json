@@ -1,0 +1,192 @@
+{
+ "slug": "st-josephs-basilica-edmonton-ab",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.stjosephbasilica.com/",
+  "quote": "Masses: 4:30 PM, 7:00 PM, 9:00 PM",
+  "services": [
+   {
+    "time": "16:30",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:15",
+    "end": "",
+    "name": "Office of Readings",
+    "note": "Prayer service that leads into Midnight Mass",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The three evening Masses and Midnight Mass on our page are right; the 11:15 PM Office of Readings was missing. Our source link is a Lent Mass finder, so use the basilica's own home page instead. Tradition was blank: it is Catholic.",
+ "tradition": "Catholic",
+ "transit": "The basilica is at Jasper Avenue and 113 Street, close to downtown Edmonton. For O'Leary Hall in the basement, the parish points people to the 113 Street entrance, which has an elevator as well as stairs.",
+ "svc_notes": {
+  "23:15": "The Office of Readings, a service of prayer and scripture, 45 minutes before Midnight Mass at 12:00 AM."
+ },
+ "also": [
+  {
+   "when": "Through Wed, Dec 23",
+   "what": "Simbang Gabi, the Filipino novena before Christmas",
+   "where": "St. Joseph's Basilica",
+   "note": "Follows the evening Mass; check the time with the parish",
+   "url": "https://www.stjosephbasilica.com/"
+  },
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "St. Joseph's Basilica",
+   "note": "After the 11:15 PM Office of Readings",
+   "url": "https://www.stjosephbasilica.com/"
+  },
+  {
+   "when": "Fri, Dec 25 · 8:30 AM, 10:30 AM, 12:30 PM",
+   "what": "Christmas Day Mass",
+   "where": "St. Joseph's Basilica",
+   "note": "No 5 PM Mass that day",
+   "url": "https://www.stjosephbasilica.com/"
+  },
+  {
+   "when": "Sat, Dec 26 · 5:00 PM",
+   "what": "Mass in the Christmas season",
+   "where": "St. Joseph's Basilica",
+   "note": "",
+   "url": "https://www.stjosephbasilica.com/"
+  },
+  {
+   "when": "Sun, Dec 27 · 8:30 AM, 10:30 AM, 12:30 PM, 5:00 PM",
+   "what": "Feast of the Holy Family Masses",
+   "where": "St. Joseph's Basilica",
+   "note": "",
+   "url": "https://www.stjosephbasilica.com/"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:30 PM",
+   "what": "New Year's Day Mass of Anticipation",
+   "where": "St. Joseph's Basilica",
+   "note": "",
+   "url": "https://www.stjosephbasilica.com/"
+  },
+  {
+   "when": "Fri, Jan 1 · 8:30 AM, 10:30 AM, 12:30 PM, 5:00 PM",
+   "what": "New Year's Day Mass",
+   "where": "St. Joseph's Basilica",
+   "note": "",
+   "url": "https://www.stjosephbasilica.com/"
+  }
+ ],
+ "story": {
+  "title": "The cathedral that spent decades as a basement",
+  "paras": [
+   "St. Joseph's parish began in 1914. In 1925 Archbishop O'Leary named it the cathedral church of Edmonton, but money allowed only the lower level to be built, so parishioners worshipped in a basement at Jasper Avenue and 113 Street for decades. In 1960 the parish started again: 160 men knocked on some 7,000 doors to count who could help. The finished church, designed by Henri LaBelle of Montreal with Eugene Olekshy, was consecrated on May 1, 1963.",
+   "The stained glass came from Franz Mayer & Company of Munich, commissioned in 1962. Pope John Paul II led evening prayer here during his 1984 tour of Canada, and the cathedral now holds the title of basilica. Its three bronze bells, cast in the Netherlands, were blessed in June 1990."
+  ],
+  "source": {
+   "label": "St. Joseph's Basilica, history",
+   "url": "https://www.stjosephbasilica.com/history/transformation"
+  },
+  "sources": [
+   {
+    "label": "Cathedral bells",
+    "url": "https://www.stjosephbasilica.com/history/cathedral-bells"
+   },
+   {
+    "label": "Stained glass windows",
+    "url": "https://www.stjosephbasilica.com/history/stained-glass"
+   },
+   {
+    "label": "Papal visit",
+    "url": "https://www.stjosephbasilica.com/history/papal-visit"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Music",
+   "p": "The Schola Cantorum, eight professional singers, sings on major feasts, and there is a 30 voice volunteer Cathedral Choir. The schedule does not say which group sings at which Christmas Mass.",
+   "src": {
+    "label": "Basilica music page",
+    "url": "https://www.stjosephbasilica.com/Get-Involved/Music"
+   }
+  },
+  {
+   "h": "Getting downstairs",
+   "p": "O'Leary Hall is in the basement. The parish directs people to the 113 Street entrance, where there is an elevator.",
+   "src": {
+    "label": "Basilica bulletin, November 1, 2026",
+    "url": "https://www.stjosephbasilica.com/Portals/0/Downloadables/Bulletins/2026/November/Bulletin%20November%201%2C%202026.pdf"
+   }
+  },
+  {
+   "h": "If you need the office",
+   "p": "The parish office closes at noon on December 24 and reopens December 29, so call before then on 780-488-7295.",
+   "src": {
+    "label": "Basilica home page",
+    "url": "https://www.stjosephbasilica.com/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The basilica says its Children's Liturgy of the Word is not running at the moment, so children stay in the pews with you. The 4:30 PM Mass is the earliest of the evening."
+  ],
+  "links": [
+   {
+    "label": "Children's ministries",
+    "url": "https://www.stjosephbasilica.com/Get-Involved/Childrens-Ministries"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is this the cathedral of Edmonton?",
+   "Yes. St. Joseph's is the seat of the Catholic Archdiocese of Edmonton as well as a basilica."
+  ],
+  [
+   "What is the 11:15 PM Office of Readings?",
+   "It is a prayer service of psalms and readings held just before Midnight Mass. The Mass itself starts at 12:00 AM."
+  ],
+  [
+   "Is there an evening Mass on Christmas Day?",
+   "No. The parish says there is no 5 PM Mass on December 25; the last one is at 12:30 PM."
+  ]
+ ],
+ "ready": [
+  "For Midnight Mass, come by 11:15 PM if you want the Office of Readings too"
+ ],
+ "evidence": {
+  "story": "https://www.stjosephbasilica.com/history/transformation",
+  "transit": "https://www.stjosephbasilica.com/history/our-history",
+  "know": "https://www.stjosephbasilica.com/Get-Involved/Music"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://www.stjosephbasilica.com/"
+}

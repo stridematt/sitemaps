@@ -1,0 +1,136 @@
+{
+ "slug": "st-davids-cathedral-hobart-tas",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://saintdavids.org.au/concert_event/christmas-services-3/",
+  "quote": "5pm Kid's Christmas 7pm Nine Lessons & Carols 11pm Midnight Communion",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Kid's Christmas",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Nine Lessons and Carols",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Midnight Communion",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "",
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8 AM",
+   "what": "Christmas Day Holy Communion",
+   "where": "St David's Cathedral",
+   "note": "",
+   "url": "https://saintdavids.org.au/concert_event/christmas-services-3/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10 AM",
+   "what": "Christmas Communion",
+   "where": "St David's Cathedral",
+   "note": "",
+   "url": "https://saintdavids.org.au/concert_event/christmas-services-3/"
+  }
+ ],
+ "story": {
+  "title": "Hobart's cathedral took 68 years to finish",
+  "paras": [
+   "Prince Alfred, Duke of Edinburgh, laid the foundation stone of this cathedral on 8 January 1868. Its architect, George Frederick Bodley, was a leading English Gothic Revival designer who never came to Hobart, so the Tasmanian architect Henry Hunter supervised the work. The nave was consecrated in 1874. The chancel came 20 years later and had to be rebuilt in 1908 because it was close to collapse. The bell tower was completed in October 1936, 68 years after that first stone.",
+   "An earlier St David's stood on this corner from the 1820s, begun in memory of Lieutenant Governor David Collins. Christmas is written into the building: the west window over the main entrance shows shepherds and wise men with the Christ Child, spreading out from a central star. It was made by Brooks Robinson of Melbourne and dedicated in 1965. The cathedral acknowledges that it stands on the land of the muwinina people."
+  ],
+  "source": {
+   "label": "St David's Cathedral: History",
+   "url": "https://saintdavids.org.au/history/"
+  },
+  "sources": [
+   {
+    "label": "The Windows of St David's Cathedral (PDF)",
+    "url": "https://saintdavids.org.au/wp-content/uploads/The-Windows-of-St-Davids-Cathedral-.pdf"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Open for quiet visits",
+   "p": "The cathedral is open every day for private prayer and a look around, if you want to show children the windows beforehand.",
+   "src": {
+    "label": "St David's Cathedral: Home",
+    "url": "https://saintdavids.org.au/"
+   }
+  },
+  {
+   "h": "Gift shop",
+   "p": "A craft and gift shop inside the cathedral sells hand knitted and handmade work by local makers. Its usual hours are Fridays and Saturdays, 10 AM to 2 PM.",
+   "src": {
+    "label": "St David's Cathedral: Craft and gift shop",
+    "url": "https://saintdavids.org.au/cathedral-shop/"
+   }
+  },
+  {
+   "h": "Livestream",
+   "p": "Sunday morning services are streamed on Facebook. The Christmas page does not say which Christmas services will be.",
+   "src": {
+    "label": "St David's Cathedral: Services",
+    "url": "https://saintdavids.org.au/services/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Kid's Christmas at 5 PM is the service named for children. On ordinary Sundays the cathedral has children's activities at both morning services, and its weekly service sheet page includes children's resources."
+  ],
+  "links": [
+   {
+    "label": "Christmas services",
+    "url": "https://saintdavids.org.au/concert_event/christmas-services-3/"
+   },
+   {
+    "label": "Sunday services",
+    "url": "https://saintdavids.org.au/services/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is Midnight Communion really at midnight?",
+   "It starts at 11 PM on Christmas Eve."
+  ],
+  [
+   "Are there services on Christmas morning?",
+   "Yes, Holy Communion at 8 AM and Christmas Communion at 10 AM."
+  ],
+  [
+   "Where is the Nativity window?",
+   "It is the west window, above the main entrance. It shows the Christ Child with shepherds and wise men around a star."
+  ]
+ ],
+ "ready": [
+  "Look up at the west window as you come in and find the star"
+ ],
+ "evidence": {
+  "story": "https://saintdavids.org.au/history/",
+  "know": "https://saintdavids.org.au/"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,162 @@
+{
+ "slug": "cookham-holy-trinity-maidenhead-uk",
+ "times": {
+  "status": "changed",
+  "source_url": "https://holytrinitycookham.org.uk/events",
+  "quote": "24 December – Christmas Eve 2:00pm and 4:00pm – Crib Service",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Crib Service",
+    "note": "Free ticket needed for everyone, babies included",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Crib Service",
+    "note": "Free ticket needed for everyone, babies included",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Midnight Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page had no times and no address. The parish has Christmas services listed for 2026.",
+ "tradition": "Anglican",
+ "area": "Cookham",
+ "transit": "The church is by the Thames in Cookham village. There is some parking on site for people who need accessible spaces, and an overflow field when it is open. Otherwise use the public car parks on Cookham High Street.",
+ "svc_notes": {
+  "14:00": "Children of the Cookhams tell the Christmas story with carols, a nativity scene, and a real donkey and sheep. Mulled wine and hot chocolate afterwards.",
+  "16:00": "The same service again, animals included, with mulled wine and hot chocolate afterwards.",
+  "23:30": "A traditional service that carries on into Christmas Day."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas morning Eucharist",
+   "where": "",
+   "note": "",
+   "url": "https://holytrinitycookham.org.uk/events"
+  },
+  {
+   "when": "Fri, Dec 25 · 5:30 PM",
+   "what": "Christmas carol service",
+   "where": "",
+   "note": "Carols on the evening of Christmas Day itself",
+   "url": "https://holytrinitycookham.org.uk/events"
+  }
+ ],
+ "story": {
+  "title": "A riverside church beside a Saxon queen's monastery",
+  "paras": [
+   "People have worshipped here for about a thousand years. The church points to what it believes is Saxon stonework behind the altar, and a Norman church stood on the spot by 1140. St Catherine's chapel came in the early 1200s and St Clement's by about 1300. In the paddock outside, University of Reading archaeologists have been uncovering an Anglo-Saxon monastery once ruled by Queen Cynethryth, the widow of King Offa of Mercia.",
+   "The painter Stanley Spencer was born in Cookham and set his picture The Resurrection in this churchyard, with figures climbing from their graves. The inside has changed more recently: the 160 year old pews are gone, and underfloor heating and a new sound system are in. Music matters here too, with 38 choristers in four choirs."
+  ],
+  "source": {
+   "label": "Holy Trinity: church and people",
+   "url": "https://holytrinitycookham.org.uk/church-and-people"
+  },
+  "sources": [
+   {
+    "label": "Cookham Dig",
+    "url": "https://holytrinitycookham.org.uk/cookham-dig"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Tickets",
+   "p": "The crib services are free but ticketed, and the church asks you to book for every person, babies too. It says they are going fast and that some tickets will be kept for the door.",
+   "src": {
+    "label": "Crib service booking",
+    "url": "https://www.zeffy.com/en-GB/ticketing/christmas-crib-service-at-holy-trinity-church"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "Spaces on site are for people who need accessible parking. The overflow field is used when open. After that it is the High Street car parks.",
+   "src": {
+    "label": "The Parish Centre",
+    "url": "https://holytrinitycookham.org.uk/the-parish-centre"
+   }
+  },
+  {
+   "h": "Food and drink",
+   "p": "Mulled wine for adults and hot chocolate for children are free after the crib services.",
+   "src": {
+    "label": "Crib service booking",
+    "url": "https://www.zeffy.com/en-GB/ticketing/christmas-crib-service-at-holy-trinity-church"
+   }
+  },
+  {
+   "h": "Toilets",
+   "p": "The Parish Centre has accessible toilets and baby changing. The site does not say if it is open during the crib services.",
+   "src": {
+    "label": "The Parish Centre",
+    "url": "https://holytrinitycookham.org.uk/the-parish-centre"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The church calls the crib service its biggest family event of the year, and there are two this time. The story is told by local children, and the donkey and sheep are real. Book a place for each child and adult, even a baby, so the church knows how many to expect."
+  ],
+  "links": [
+   {
+    "label": "Book free crib service tickets",
+    "url": "https://www.zeffy.com/en-GB/ticketing/christmas-crib-service-at-holy-trinity-church"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Do I need a ticket for the Cookham crib service?",
+   "Yes. Tickets are free, and everyone needs one, including babies. The church says some will be available at the door."
+  ],
+  [
+   "Are there real animals at the Holy Trinity Cookham crib service?",
+   "Yes. The church says a real donkey and sheep are coming."
+  ],
+  [
+   "Is Midnight Mass at Holy Trinity Cookham ticketed?",
+   "The church only mentions tickets for the crib services."
+  ],
+  [
+   "Is there anything at Holy Trinity on the evening of Christmas Day?",
+   "Yes, a carol service, which is listed as well as the morning Eucharist."
+  ]
+ ],
+ "ready": [
+  "Book a free ticket for every person, babies included",
+  "Plan to park at the High Street car parks"
+ ],
+ "evidence": {
+  "story": "https://holytrinitycookham.org.uk/church-and-people",
+  "transit": "https://holytrinitycookham.org.uk/the-parish-centre",
+  "know": "https://www.zeffy.com/en-GB/ticketing/christmas-crib-service-at-holy-trinity-church"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Ferry Lane, Cookham, Maidenhead SL6 9SN",
+ "place": {
+  "street": "Ferry Lane",
+  "postal": "SL6 9SN"
+ },
+ "church_site": "https://holytrinitycookham.org.uk/"
+}

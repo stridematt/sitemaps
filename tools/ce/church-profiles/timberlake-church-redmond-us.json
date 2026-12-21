@@ -1,0 +1,185 @@
+{
+ "slug": "timberlake-church-redmond-us",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.timberlakechurch.com/christmas",
+  "quote": "Dec 24 at 11:00am, 1:00, 3:00, 5:00 & 7:00pm",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Kids programs for birth to 5th grade",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Kids programs for birth to 5th grade",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Kids programs for birth to 5th grade",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Kids programs for birth to 5th grade",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Kids programs for birth to 5th grade",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our address is only the city. The church gives 4505 236th Ave NE, Redmond, WA 98053.",
+ "area": "Between Redmond and Sammamish",
+ "transit": "The campus is at 4505 236th Ave NE, between Redmond and Sammamish. The church suggests allowing at least 15 minutes to park, check children in and pick up a snack.",
+ "svc_notes": {
+  "11:00": "The first of five identical services, about an hour each, with candles, live music and a message.",
+  "19:00": "The last of the day and the same as the others, with kids programs still running."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 5 PM and 7 PM",
+   "what": "Christmas candlelight service",
+   "where": "Timberlake Redmond",
+   "note": "Same service as Christmas Eve, with kids programs",
+   "url": "https://www.timberlakechurch.com/christmas"
+  }
+ ],
+ "story": {
+  "title": "Seven families in a Redmond elementary school",
+  "paras": [
+   "Timberlake Church began on November 5, 1989, when seven families held a first service at Louisa May Alcott Elementary School. They wanted a church where people could come as they were. By April 1992 it had grown by 500 percent and moved to Evergreen Middle School. In December 2001, after more than ten years of borrowed rooms, the congregation finished its first building of its own, on the site where it meets today.",
+   "Duvall was added in 2013, Castle Rock in 2016 and an online congregation the year after. At Christmas the locations share 13 services between them, with seven more online. The church makes something of the lobby too, with snacks, coffee and photo spots set up for families. Its children's rooms and student spaces are being remodeled, a project the church calls Next Gen."
+  ],
+  "source": {
+   "label": "Timberlake Church: Our history",
+   "url": "https://www.timberlakechurch.com/about"
+  },
+  "sources": [
+   {
+    "label": "Christmas at Timberlake",
+    "url": "https://www.timberlakechurch.com/christmas"
+   },
+   {
+    "label": "Timberlake Church: Home",
+    "url": "https://www.timberlakechurch.com/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Kids programs",
+   "p": "Birth to 5th grade have their own program at every service, with a candlelight Silent Night, the story of Jesus, crafts and games. Middle and high school students join the main service.",
+   "src": {
+    "label": "Christmas at Timberlake",
+    "url": "https://www.timberlakechurch.com/christmas"
+   }
+  },
+  {
+   "h": "Staying with a little one",
+   "p": "The Redmond campus has a Parent Viewing Room where you can see and hear the service with a young child.",
+   "src": {
+    "label": "Timberlake Redmond",
+    "url": "https://www.timberlakechurch.com/redmond"
+   }
+  },
+  {
+   "h": "Police on site",
+   "p": "Officers work alongside the campus safety team, so do not be surprised to see them.",
+   "src": {
+    "label": "Timberlake Redmond",
+    "url": "https://www.timberlakechurch.com/redmond"
+   }
+  },
+  {
+   "h": "No service on Dec 27",
+   "p": "The church is not holding regular Sunday services on December 27.",
+   "src": {
+    "label": "Christmas at Timberlake",
+    "url": "https://www.timberlakechurch.com/christmas"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Younger children get their own Christmas here: carols by candlelight, crafts, games and the Nativity story while you are in the main service. If your child would sooner stay close, ask about the Parent Viewing Room."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Timberlake",
+    "url": "https://www.timberlakechurch.com/christmas"
+   },
+   {
+    "label": "Timberlake Kids",
+    "url": "https://www.timberlakechurch.com/kids"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Are all the Christmas services the same?",
+   "Yes. The church says the service and the kids programs are the same each time and usually last an hour."
+  ],
+  [
+   "Is there church on Sunday, December 27?",
+   "No. The church says there are no regular Sunday services that day."
+  ],
+  [
+   "What do older kids do?",
+   "Middle and high school students are invited to join their families in the main service."
+  ],
+  [
+   "What should we wear?",
+   "The church says styles run from casual to professional and that you should come as you are."
+  ]
+ ],
+ "ready": [
+  "Allow time for kids check in and the photo spots"
+ ],
+ "evidence": {
+  "story": "https://www.timberlakechurch.com/about",
+  "transit": "https://www.timberlakechurch.com/redmond",
+  "know": "https://www.timberlakechurch.com/christmas"
+ },
+ "checked": "2026-12-21",
+ "place": {
+  "street": "4505 236th Ave NE",
+  "locality": "Redmond",
+  "region": "WA",
+  "postal": "98053"
+ }
+}

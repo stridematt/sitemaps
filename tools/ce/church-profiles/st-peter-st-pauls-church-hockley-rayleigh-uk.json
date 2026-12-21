@@ -1,0 +1,130 @@
+{
+ "slug": "st-peter-st-pauls-church-hockley-rayleigh-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.achurchnearyou.com/church/6429/service-and-events/advent-christmas/",
+  "quote": "24 Dec 2026, 11 p.m. for 59 mins",
+  "services": [
+   {
+    "time": "15:30",
+    "end": "16:30",
+    "name": "Christingle and Crib Service",
+    "note": "For The Children's Society",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "23:59",
+    "name": "'Midnight' Communion",
+    "note": "By candlelight",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The church's own website on our page no longer opens. Times come from the parish's page on A Church Near You, the Church of England site where each parish keeps its own entry. The church is in Hockley, Essex, a separate place from Rayleigh, and the postcode was missing.",
+ "area": "Hockley",
+ "transit": "The church is on Church Road, Hockley, postcode SS5 6AE, overlooking the Crouch valley. The parish does not list parking, so ring 01702 200901 if you need to check.",
+ "svc_notes": {
+  "15:30": "About an hour of carols and the Christmas story. Children learn what a Christingle is and take one home. It supports The Children's Society.",
+  "23:00": "Communion by candlelight with carols, listed to finish just before midnight."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Family Christmas Holy Communion",
+   "where": "St Peter & St Paul, Hockley",
+   "note": "Children are asked to bring a present to show",
+   "url": "https://www.achurchnearyou.com/church/6429/service-and-events/advent-christmas/"
+  },
+  {
+   "when": "Sun, Dec 27 · 10:00 AM",
+   "what": "Joint service with neighbouring parishes",
+   "where": "St Thomas, Thorpedene Avenue, Hullbridge SS5 6JA",
+   "note": "No service at Hockley that day",
+   "url": "https://www.achurchnearyou.com/church/6429/service-and-events/advent-christmas/"
+  }
+ ],
+ "story": {
+  "title": "Eight centuries above the Crouch valley",
+  "paras": [
+   "Hockley's parish church has looked out over the Crouch valley since at least 1220, and there may have been one here earlier still, since the Domesday Book of 1086 mentions a church. The stone building is listed, stands in a conservation area, and has guide notes for anyone who wants to look around.",
+   "It belongs to a group of four local churches that sometimes meet for one shared service. In Hockley there is communion every Sunday at 10 AM, with a family service on the first Sunday of the month. At Christmas the parish raises money for The Children's Society with a Christingle service, and on Christmas morning children are asked to bring one of their presents and tell everyone about it."
+  ],
+  "source": {
+   "label": "St Peter & St Paul, Hockley, about us",
+   "url": "https://www.achurchnearyou.com/church/6429/about-us/"
+  },
+  "sources": [
+   {
+    "label": "Services and events",
+    "url": "https://www.achurchnearyou.com/church/6429/service-and-events/events-all/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Access and hearing",
+   "p": "The parish lists a hearing loop and large print service books, and assistance dogs are welcome.",
+   "src": {
+    "label": "Hockley parish facilities",
+    "url": "https://www.achurchnearyou.com/church/6429/facilities/"
+   }
+  },
+  {
+   "h": "With a baby",
+   "p": "There are baby changing facilities.",
+   "src": {
+    "label": "Hockley parish facilities",
+    "url": "https://www.achurchnearyou.com/church/6429/facilities/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The afternoon Christingle and crib service is marked family friendly and lasts about an hour. Each child takes home a Christingle. If you come back on Christmas morning, bring a new present to show."
+  ],
+  "links": [
+   {
+    "label": "Advent and Christmas at Hockley",
+    "url": "https://www.achurchnearyou.com/church/6429/service-and-events/advent-christmas/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What is a Christingle?",
+   "It is a decorated orange with a candle, used to tell the Christmas story. At Hockley children learn about it and take one home."
+  ],
+  [
+   "How long is the late service?",
+   "The parish lists it as 59 minutes, from 11 PM until just before midnight."
+  ],
+  [
+   "Is there a service at Hockley on the Sunday after Christmas?",
+   "No. On December 27 the four local churches meet together at St Thomas, Hullbridge at 10 AM."
+  ]
+ ],
+ "ready": [
+  "One present per child to show on Christmas morning"
+ ],
+ "evidence": {
+  "story": "https://www.achurchnearyou.com/church/6429/about-us/",
+  "transit": "https://www.achurchnearyou.com/church/6429/find-us/",
+  "know": "https://www.achurchnearyou.com/church/6429/facilities/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Church Road, Hockley, Essex SS5 6AE",
+ "place": {
+  "street": "Church Road",
+  "postal": "SS5 6AE"
+ },
+ "church_site": "https://www.achurchnearyou.com/church/6429/"
+}

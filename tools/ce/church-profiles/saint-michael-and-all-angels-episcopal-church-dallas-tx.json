@@ -1,0 +1,207 @@
+{
+ "slug": "saint-michael-and-all-angels-episcopal-church-dallas-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://saintmichael.org/christmaseve/",
+  "quote": "December 24, 2026 | 11 AM, 1 PM, 3 PM, 5 PM, 10 PM",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "12:00",
+    "name": "Joy, A Children's Service",
+    "note": "Parish Hall; Christmas story time and Communion",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "13:00",
+    "end": "14:00",
+    "name": "Jazz Service",
+    "note": "Parish Hall; Rite II with a live jazz band",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Traditional Service",
+    "note": "In the Church; Rite II with organ and choir",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Joy, A Children's Service",
+    "note": "Parish Hall; Christmas story time and Communion",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Traditional Service",
+    "note": "In the Church; Rite II with organ and choir",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Contemporary Service",
+    "note": "Parish Hall; Rite II with a worship band",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "23:00",
+    "name": "Traditional Rite I Service",
+    "note": "In the Church; choir, orchestra and incense",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "All seven services match. Our page leaves out Christmas Day, 10 AM in Saint Michael Chapel. The children's service is written Joy with an exclamation mark on the church's site. The church's pages disagree on whether the 10 PM service is streamed.",
+ "transit": "The parking garage on the north side of the building is the closest to the services, with church spaces on levels B1 and B2 and any unreserved space open to guests. Valet runs from 10 AM to 7 PM at the south circle drive off Colgate Avenue.",
+ "svc_notes": {
+  "11:00": "Made for families, with a Christmas story time and Holy Communion.",
+  "13:00": "Communion set to live jazz. The church calls it a family favorite.",
+  "15:00": "Two at once: organ and choir in the Church, and the children's service with story time in Parish Hall.",
+  "17:00": "Two at once: organ and choir in the Church, and a worship band in Parish Hall.",
+  "22:00": "The most formal of the day, in the older Rite I language, with choir, orchestra and incense."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Holy Eucharist, Rite I",
+   "where": "Saint Michael Chapel",
+   "note": "",
+   "url": "https://saintmichael.org/event/christmas-day-10-am-traditional-rite-i/"
+  }
+ ],
+ "story": {
+  "title": "From a Boy Scout hut to a parish of 6,000",
+  "paras": [
+   "On a hot Sunday in August 1945, a small group met for worship in a Boy Scout hut on the grounds of the University Park YMCA. Bishop Harry Tunis Moore had wanted a new Episcopal parish for what was then called North Dallas, and the war had held it up. A few months later, on the feast of Saint Michael and All Angels, several hundred people signed the charter and took the name.",
+   "The church says it now has about 6,000 communicants, which makes it one of the largest Episcopal parishes in the country. It has just moved into a rebuilt campus after a long construction project, so anyone returning after a few years should look at the campus maps first. The Christmas offering goes out the door: this year it is shared between a Dallas refugee ministry, flood recovery in the Texas Hill Country and the Episcopal Diocese of Jerusalem."
+  ],
+  "source": {
+   "label": "About our church",
+   "url": "https://saintmichael.org/about-our-church/"
+  },
+  "sources": [
+   {
+    "label": "Campus maps and FAQs",
+    "url": "https://saintmichael.org/campus-maps/"
+   },
+   {
+    "label": "Christmas offering",
+    "url": "https://saintmichael.org/christmas-offering-plate/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Doors and seats",
+   "p": "Doors open 30 minutes before each service. In the last 15 minutes you may no longer save seats.",
+   "src": {
+    "label": "Christmas services",
+    "url": "https://saintmichael.org/christmaseve/"
+   }
+  },
+  {
+   "h": "Where to line up",
+   "p": "For the Church, wait in the ambulatory hallway and go in by the Narthex. For Parish Hall, wait in the reception area on its east side.",
+   "src": {
+    "label": "Christmas services",
+    "url": "https://saintmichael.org/christmaseve/"
+   }
+  },
+  {
+   "h": "Child care",
+   "p": "Offered for children under 3 from 10 AM to 7 PM, on the first floor near the elevators.",
+   "src": {
+    "label": "Christmas services",
+    "url": "https://saintmichael.org/christmaseve/"
+   }
+  },
+  {
+   "h": "Incense",
+   "p": "It will be used at the 10 PM service, worth knowing if anyone has asthma.",
+   "src": {
+    "label": "10 PM service",
+    "url": "https://saintmichael.org/event/christmas-eve-10-pm-traditional-rite-i-service/"
+   }
+  },
+  {
+   "h": "Help on the day",
+   "p": "The welcome desk is in the Atrium on Level 1.",
+   "src": {
+    "label": "Christmas services",
+    "url": "https://saintmichael.org/christmaseve/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The children's service is offered twice, at 11 AM and 3 PM, both in Parish Hall, with a Christmas story time and Communion. Child care for under 3s closes at 7 PM, so there is none at the 10 PM service."
+  ],
+  "links": [
+   {
+    "label": "Children's service details",
+    "url": "https://saintmichael.org/event/christmas-eve-11-am-joy-a-childrens-service/"
+   },
+   {
+    "label": "Children and family ministry",
+    "url": "https://saintmichael.org/children/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which services are in the Church and which in Parish Hall?",
+   "The traditional services at 3, 5 and 10 PM are in the Church. The children's, jazz and contemporary services are in Parish Hall."
+  ],
+  [
+   "Can grandparents go to the choir service while we take the kids to the children's one?",
+   "Yes, at 3 PM. Both start at the same time in different rooms."
+  ],
+  [
+   "Is there child care at 10 PM?",
+   "No. It runs from 10 AM to 7 PM for children under 3."
+  ],
+  [
+   "Can we save seats for family?",
+   "Only until 15 minutes before the service starts."
+  ]
+ ],
+ "ready": [
+  "Know which room you want, the Church or Parish Hall",
+  "Park in the north garage, levels B1 and B2"
+ ],
+ "evidence": {
+  "story": "https://saintmichael.org/about-our-church/",
+  "transit": "https://saintmichael.org/christmaseve/",
+  "know": "https://saintmichael.org/christmaseve/"
+ },
+ "checked": "2026-12-21"
+}

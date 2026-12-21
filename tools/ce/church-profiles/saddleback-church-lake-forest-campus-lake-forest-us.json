@@ -1,0 +1,199 @@
+{
+ "slug": "saddleback-church-lake-forest-campus-lake-forest-us",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://saddleback.com/events/christmas/2026/?campusId=12",
+  "quote": "Thursday, December 24 1:00 PM 3:00 PM 5:00 PM 7:00 PM",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Main Auditorium; kids' program for infants to age 5; no reservation",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Main Auditorium; kids' program for infants to age 5, plus Super Kids and Super Teens for special needs",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Main Auditorium; kids' program for infants to age 5",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Main Auditorium; kids' program for infants to age 5",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. Our source link is the church home page; the Lake Forest times are in the campus picker on the Christmas page. The church runs the same Christmas service on December 21, 22 and 23, which our page leaves out.",
+ "transit": "The campus is at 1 Saddleback Pkwy in Lake Forest. The church suggests allowing about 30 minutes before the service to park, check in children and find seats together.",
+ "svc_notes": {
+  "13:00": "The first of four on the day. The church promises a live nativity, familiar Christmas songs and a message of hope.",
+  "15:00": "The one to choose if your child would like Super Kids or Super Teens, the program for children and teens with special needs.",
+  "17:00": "Same live nativity, songs and candlelight, with the program for infants to age 5 running.",
+  "19:00": "The final service of Christmas Eve, still with a program for infants to age 5."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 5:00 PM and 7:00 PM",
+   "what": "Christmas service",
+   "where": "Main Auditorium, Lake Forest campus",
+   "note": "Kids' program for infants to age 5",
+   "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+  },
+  {
+   "when": "Tue, Dec 22 · 5:00 PM and 7:00 PM",
+   "what": "Christmas service",
+   "where": "Main Auditorium, Lake Forest campus",
+   "note": "Kids' program for infants to age 5",
+   "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+  },
+  {
+   "when": "Wed, Dec 23 · 5:00 PM and 7:00 PM",
+   "what": "Christmas service",
+   "where": "Main Auditorium, Lake Forest campus",
+   "note": "ASL at 7:00 PM",
+   "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day service",
+   "where": "Main Auditorium, Lake Forest campus",
+   "note": "",
+   "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+  },
+  {
+   "when": "Sat, Dec 26 · from 4:00 PM",
+   "what": "Saddleback at Home",
+   "where": "Online",
+   "note": "No services in person at any campus that weekend",
+   "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+  }
+ ],
+ "story": {
+  "title": "A church planned for people who did not like church",
+  "paras": [
+   "Rick and Kay Warren came to Southern California as young church planters with, in the church's words, a dream and a map. They wanted a church for people who had given up on church. The first Saddleback service was on April 6, 1980. Over the next 43 years the congregation moved from place to place, raised the money for permanent buildings, opened campuses around the world and, it says, baptized more than 50,000 people.",
+   "Andy Wood became lead pastor in September 2022, after moving to Orange County with his wife Stacie and their three children. Lake Forest is the campus at 1 Saddleback Pkwy, and he is listed as its pastor. On ordinary Saturdays there is food and family activities at The Yard around the 4 and 6 PM services."
+  ],
+  "source": {
+   "label": "Saddleback Church: About Us",
+   "url": "https://saddleback.com/about/"
+  },
+  "sources": [
+   {
+    "label": "Saddleback Church: About Us",
+    "url": "https://saddleback.com/about/"
+   },
+   {
+    "label": "Saddleback Lake Forest",
+    "url": "https://saddleback.com/locations/campus-page/lake-forest-campus/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Seats and arrival",
+   "p": "The church says seats go quickly and recommends about 30 minutes for parking, kids' check in and finding places together. No ticket or reservation is needed.",
+   "src": {
+    "label": "Christmas at Saddleback",
+    "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+   }
+  },
+  {
+   "h": "How long",
+   "p": "Plan on about 75 minutes.",
+   "src": {
+    "label": "Christmas at Saddleback",
+    "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+   }
+  },
+  {
+   "h": "Sign language",
+   "p": "The Lake Forest service with ASL this week is Wednesday, December 23 at 7 PM. None of the December 24 times is marked for it.",
+   "src": {
+    "label": "Christmas at Saddleback, Lake Forest",
+    "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "Some families dress up for Christmas and plenty come in jeans and a sweater.",
+   "src": {
+    "label": "Christmas at Saddleback",
+    "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "On December 24 the kids' program covers infants to age 5 at all four services. Children in kindergarten and up will be with you, so the live nativity should help. A greeter can point you to check in, and the church texts your phone if you are needed."
+  ],
+  "links": [
+   {
+    "label": "Saddleback Kids",
+    "url": "https://saddleback.com/sections/get-involved/for-your-family/kids/"
+   },
+   {
+    "label": "Christmas at Saddleback",
+    "url": "https://saddleback.com/events/christmas/2026/?campusId=12"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a live nativity at Saddleback Lake Forest?",
+   "Yes. The church lists a live nativity at its Lake Forest Christmas services, along with Christmas songs and candlelight."
+  ],
+  [
+   "Is there kids' church for grade schoolers on Christmas Eve?",
+   "Not on December 24. The program that day is listed for infants to age 5, so older children stay with you."
+  ],
+  [
+   "Is Saddleback open the weekend after Christmas?",
+   "No. Every campus is closed December 26 and 27, with an online service from 4 PM on Saturday."
+  ],
+  [
+   "Is there a service for a child with special needs?",
+   "The 3 PM service on December 24 lists Super Kids and Super Teens."
+  ]
+ ],
+ "ready": [
+  "Allow about 30 minutes to park, check in and sit together",
+  "For ASL, plan on December 23 at 7 PM"
+ ],
+ "evidence": {
+  "story": "https://saddleback.com/about/",
+  "transit": "https://saddleback.com/events/christmas/2026/?campusId=12",
+  "know": "https://saddleback.com/events/christmas/2026/?campusId=12"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://saddleback.com/events/christmas/2026/"
+}

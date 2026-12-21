@@ -1,0 +1,118 @@
+{
+ "slug": "st-pauls-paignton-parish-church-preston-uk",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.achurchnearyou.com/church/8920/service-and-events/events/1382714/",
+  "quote": "24 Dec 2026, 11:15 p.m. for 1 hour",
+  "services": [
+   {
+    "time": "23:15",
+    "end": "",
+    "name": "Midnight Communion",
+    "note": "Organ led",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page had no Christmas Eve time. The church is in Preston, a part of Paignton in Devon, not the city of Preston in Lancashire, so check the page's place and region. The postcode was missing. The church's own website has no Christmas times; they are on its parish page on A Church Near You, the Church of England site.",
+ "tradition": "Anglican",
+ "area": "Preston, Paignton",
+ "transit": "The number 12 bus runs along Torquay Road past the church. The church says it has plenty of parking, with a large car park at the front, and that you can walk from Paignton station or along the coast path.",
+ "svc_notes": {
+  "23:15": "A communion service to welcome Christmas, led by the organ. It lasts about an hour, so it runs past midnight."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 11:15 PM",
+   "what": "Midnight Communion with a band",
+   "where": "Christ Church, Torquay Road, Paignton TQ3 2AF",
+   "note": "At the partner church, at the same time",
+   "url": "https://www.achurchnearyou.com/church/8920/service-and-events/"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:30 AM",
+   "what": "Christmas Day service",
+   "where": "St Paul's, Preston",
+   "note": "About an hour",
+   "url": "https://www.achurchnearyou.com/church/8920/service-and-events/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day service",
+   "where": "Christ Church, Torquay Road, Paignton",
+   "note": "At the partner church",
+   "url": "https://www.achurchnearyou.com/church/8920/service-and-events/"
+  }
+ ],
+ "story": {
+  "title": "It started above a stable at the gasworks",
+  "paras": [
+   "In the 1800s Preston grew from a tiny hamlet into a suburb of Paignton, and its first church services were held over a stable at the gasworks. A church was consecrated in 1909 and was soon too small. A second temporary one followed, and the present St Paul's was consecrated in 1939. Dame Violet Wills laid the foundation stone. It is built of red brick in the traditional Devon style, with a high tower and a barrel roof, and seats up to 400.",
+   "St Paul's became its own parish after the Second World War and rejoined its mother church, Christ Church Paignton, in 2002. Today they work as one church in two buildings on Torquay Road. On Christmas Eve that gives you a choice at the same hour: organ at St Paul's or a band at Christ Church."
+  ],
+  "source": {
+   "label": "St Paul's, about us",
+   "url": "https://www.achurchnearyou.com/church/8920/about-us/"
+  },
+  "sources": [
+   {
+    "label": "Christ Church and St Paul",
+    "url": "https://christchurchandstpaul.org.uk/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "There is a large car park in front of the church. Christ Church, the partner building, has very little.",
+   "src": {
+    "label": "Christ Church and St Paul",
+    "url": "https://christchurchandstpaul.org.uk/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The parish lists an accessible toilet and large print Bibles and hymn books. It asks anyone unsure about access to get in touch before coming.",
+   "src": {
+    "label": "St Paul's facilities",
+    "url": "https://www.achurchnearyou.com/church/8920/facilities/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is this St Paul's in Preston, Lancashire?",
+   "No. It is in the Preston area of Paignton, on the Devon coast."
+  ],
+  [
+   "What is the difference between the services at St Paul's and Christ Church?",
+   "Both start at 11:15 PM. St Paul's is led by the organ and Christ Church by a band."
+  ],
+  [
+   "Is there an afternoon service for children on Christmas Eve?",
+   "The parish page lists none at St Paul's. For families, Christmas morning at 9:30 AM may suit better."
+  ],
+  [
+   "Which bus goes there?",
+   "The number 12, along Torquay Road."
+  ]
+ ],
+ "ready": [
+  "Use postcode TQ3 2DH so your map does not send you to Lancashire"
+ ],
+ "evidence": {
+  "story": "https://www.achurchnearyou.com/church/8920/about-us/",
+  "transit": "https://christchurchandstpaul.org.uk/",
+  "know": "https://christchurchandstpaul.org.uk/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Torquay Road, Preston, Paignton, Devon TQ3 2DH",
+ "place": {
+  "street": "Torquay Road",
+  "postal": "TQ3 2DH"
+ },
+ "church_site": "https://christchurchandstpaul.org.uk/"
+}

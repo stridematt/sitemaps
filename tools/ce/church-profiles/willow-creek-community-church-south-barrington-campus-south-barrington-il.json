@@ -1,0 +1,169 @@
+{
+ "slug": "willow-creek-community-church-south-barrington-campus-south-barrington-il",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.willowcreek.org/christmas-at-willow/south-barrington",
+  "quote": "1 & 3 p.m., Thursday, December 24",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Main Auditorium; Spanish and Mandarin interpretation",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Main Auditorium; Spanish and Mandarin interpretation",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Willow Español Christmas service",
+    "note": "Lakeside Auditorium, Entrance D",
+    "tags": [
+     "family"
+    ],
+    "lang": "es"
+   }
+  ]
+ },
+ "fixes": "Our page misses the Spanish language service of Willow Español at 3 PM in the Lakeside Auditorium on the same campus. The church also has services on December 22 and 23. Tradition is blank on our page; the church describes itself only as Willow Creek Community Church.",
+ "svc_notes": {
+  "13:00": "About 70 minutes: music, a staged production with live acting and animation, then a message from Senior Pastor Shawn Williams. Interpretation into Spanish and Mandarin.",
+  "15:00": "The same 70 minute production in the Main Auditorium. Willow Español meets at this hour in the Lakeside Auditorium."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 6:30 PM",
+   "what": "Christmas at Willow",
+   "where": "Main Auditorium",
+   "note": "Spanish interpretation; Willow Friends seating in section 106B",
+   "url": "https://www.willowcreek.org/christmas-at-willow/south-barrington"
+  },
+  {
+   "when": "Wed, Dec 23 · 6:30 PM",
+   "what": "Christmas at Willow",
+   "where": "Main Auditorium",
+   "note": "ASL and Spanish interpretation",
+   "url": "https://www.willowcreek.org/christmas-at-willow/south-barrington"
+  },
+  {
+   "when": "Wed, Dec 23 · 6:30 PM",
+   "what": "Willow Español Christmas service",
+   "where": "Lakeside Auditorium, Entrance D",
+   "note": "In Spanish",
+   "url": "https://www.willowcreek.org/christmas-at-willow/south-barrington"
+  },
+  {
+   "when": "Sun, Dec 27",
+   "what": "Online service only",
+   "where": "",
+   "note": "No in person services; back in person January 3",
+   "url": "https://www.willowcreek.org/christmas-at-willow"
+  }
+ ],
+ "story": {
+  "title": "It started in a Palatine movie house in 1975",
+  "paras": [
+   "The first Willow Creek service was held on October 12, 1975, in a theater in Palatine, run by a group of young people with fresh ideas about church. A year later a donor gave them 720 acres in Michigan's Upper Peninsula, which became Camp Paradise. The food pantry goes back to 1983 and one man handing out groceries from the trunk of his car. In 1990 the church began a buddy program for people with special needs, known today as Willow Friends.",
+   "South Barrington is the main campus and the one that broadcasts to the others. From 2002 the church added regional locations instead of asking everyone to drive here. In 2006 it founded a Spanish speaking congregation on this site, first called Casa de Luz and now Willow Español, because more than 115,000 Spanish speakers lived within half an hour."
+  ],
+  "source": {
+   "label": "Willow Creek: About Willow",
+   "url": "https://www.willowcreek.org/about-willow"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Seating",
+   "p": "There are no tickets this year. Seats are general admission.",
+   "src": {
+    "label": "Christmas at Willow South Barrington",
+    "url": "https://www.willowcreek.org/christmas-at-willow/south-barrington"
+   }
+  },
+  {
+   "h": "Check in for little ones",
+   "p": "Willow Kids check in opens 45 minutes ahead of each service, and the rooms open 15 minutes ahead.",
+   "src": {
+    "label": "Christmas at Willow",
+    "url": "https://www.willowcreek.org/christmas-at-willow"
+   }
+  },
+  {
+   "h": "If a baby gets restless",
+   "p": "A private room with the service on screen is set aside for mothers with little ones.",
+   "src": {
+    "label": "Christmas at Willow",
+    "url": "https://www.willowcreek.org/christmas-at-willow"
+   }
+  },
+  {
+   "h": "Disability support",
+   "p": "Willow Friends has rooms for kids, teens and adults on December 23 and 24.",
+   "src": {
+    "label": "Christmas at Willow South Barrington",
+    "url": "https://www.willowcreek.org/christmas-at-willow/south-barrington"
+   }
+  },
+  {
+   "h": "Languages",
+   "p": "Spanish interpretation is offered at all four services, Mandarin on December 24, and ASL on December 23. Korean is on the church's list too.",
+   "src": {
+    "label": "Christmas at Willow South Barrington",
+    "url": "https://www.willowcreek.org/christmas-at-willow/south-barrington"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Willow Kids runs its own program for babies through preschool during every Christmas service. Children in kindergarten and up sit with their families in the Main Auditorium, where the show is planned with them in mind.",
+   "Pick up a free squishy cube in the lobby for a wiggly grade schooler, while supplies last. A parent has to be there to collect it."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Willow: what to expect",
+    "url": "https://www.willowcreek.org/christmas-at-willow"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "How long is the Willow Creek Christmas service?",
+   "The church says about 70 minutes, with music and a theatrical production before the message."
+  ],
+  [
+   "Is there a Christmas Eve service in Spanish at South Barrington?",
+   "Yes. Willow Español has a service in the Lakeside Auditorium, and the main services have Spanish interpretation."
+  ],
+  [
+   "Do first time visitors get anything?",
+   "The church invites new guests to stop at the welcome area for a commemorative ornament."
+  ],
+  [
+   "Is Willow open the Sunday after Christmas?",
+   "Not in person. December 27 is online only, and in person services return on January 3."
+  ]
+ ],
+ "ready": [
+  "Pre register babies through preschoolers with Willow Kids",
+  "Use Entrance D for the Spanish service in the Lakeside Auditorium"
+ ],
+ "evidence": {
+  "story": "https://www.willowcreek.org/about-willow",
+  "know": "https://www.willowcreek.org/christmas-at-willow/south-barrington"
+ },
+ "checked": "2026-12-21"
+}

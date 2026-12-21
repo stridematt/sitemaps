@@ -1,0 +1,182 @@
+{
+ "slug": "peachtree-road-united-methodist-church-atlanta-ga",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.prumc.org/",
+  "quote": "Thursday, December 24, Sanctuary; 11:00 am, 3:00, 5:00, 8:00, and 10:30 pm",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "",
+    "name": "Christmas Service of Holy Communion",
+    "note": "Volunteer choir",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Family Candlelight & Pageant",
+    "note": "Children's choirs and nativity characters; childcare for ages 3 and under",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Family Candlelight & Pageant",
+    "note": "Children's choirs and nativity characters; childcare for ages 3 and under",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Festival of Lessons & Carols",
+    "note": "Chancel Choir and brass",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Festival Choral Eucharist",
+    "note": "Chancel Choir and brass",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page says no Christmas Eve livestream is mentioned. The church has a livestream page for each of the five services. Its pages disagree on childcare: the home page says care for ages 3 and under takes reservations and includes 11 AM, while the event page lists only 3 and 5 PM.",
+ "transit": "Parking is free in several lots around the campus, with accessible spaces in the Blue and Red Lots. The church suggests the Green Lots for families, since they are closest to the children's building, and says golf carts run from the lots to the doors.",
+ "svc_notes": {
+  "11:00": "Communion service with a pick up choir. Anyone may sing: one rehearsal at 10 AM the same day in the Music Suite.",
+  "15:00": "Children's choirs, a pageant with nativity characters and candlelight. Childcare for ages 3 and under.",
+  "17:00": "A repeat of the children's pageant and candlelight service, again with childcare for ages 3 and under.",
+  "20:00": "Lessons and carols led by the Chancel Choir with brass.",
+  "22:30": "Late communion service sung by the Chancel Choir with brass."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 5:00 PM",
+   "what": "Advent Yoga by Candlelight",
+   "where": "Room C208",
+   "note": "All levels; RSVP on the church site",
+   "url": "https://www.prumc.org/event/advent-yoga-by-candlelight-4/"
+  }
+ ],
+ "story": {
+  "title": "Nineteen people in a living room, and later a giant English organ",
+  "paras": [
+   "This congregation began on April 28, 1925, when nineteen people joined at the home of Dr. and Mrs. M.T. Salter. They bought a lot at Peachtree Road and Sardis Way the next month and held public worship on it in June. The move to the present site came in 1941. Services were held in the Great Hall until Palm Sunday 1949, when what is now called the Old Sanctuary opened. By 1998 people were sitting in folding chairs, so the members voted for a larger room, which opened in March 2002.",
+   "That sanctuary holds an instrument by Mander Organs of London. The church calls it the biggest mechanical action organ a British firm has ever made. Its twin cases rise 40 feet on either side of the altar, carved with dogwood branches, and a trumpet stop called the Trompette Royale is kept for fanfares. The Atlanta Symphony Orchestra played at the inauguration that November."
+  ],
+  "source": {
+   "label": "Peachtree Road UMC: Our Story",
+   "url": "https://www.prumc.org/about-us/our-story/"
+  },
+  "sources": [
+   {
+    "label": "The organs of Peachtree Road",
+    "url": "https://www.prumc.org/music/organs/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Care for ages 3 and younger is offered at 3 PM and 5 PM. The church's home page also lists 11 AM and asks for reservations, so book before you come.",
+   "src": {
+    "label": "Peachtree Road UMC home page",
+    "url": "https://www.prumc.org/"
+   }
+  },
+  {
+   "h": "What people wear",
+   "p": "The church says most of its members dress up, often in business attire, but asks you to come in whatever is comfortable.",
+   "src": {
+    "label": "Welcome page",
+    "url": "https://www.prumc.org/about-us/welcome/"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "The table is open. You do not have to be a member or a Methodist to receive.",
+   "src": {
+    "label": "Welcome page",
+    "url": "https://www.prumc.org/about-us/welcome/"
+   }
+  },
+  {
+   "h": "Offering",
+   "p": "The Christmas Eve offering pays for water filters in Kenya. The church says each $50 gives one family a filter that lasts ten years.",
+   "src": {
+    "label": "Peachtree Road UMC home page",
+    "url": "https://www.prumc.org/"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "Each of the five services has its own livestream page with a bulletin to download.",
+   "src": {
+    "label": "Christmas Eve livestreams",
+    "url": "https://www.prumc.org/worship/christmas-eve-livestream-main/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The two pageant services are the ones to pick with children: the children's choirs sing and the nativity characters come to life in front of them.",
+   "Parking in the Green Lots puts you near the Children's Building, where the nursery rooms are. For the nursery on Sundays the church asks parents to pack diapers, a change of clothes and a labeled cup."
+  ],
+  "links": [
+   {
+    "label": "Nursery",
+    "url": "https://www.prumc.org/community/children/nursery/"
+   },
+   {
+    "label": "Christmas Eve services",
+    "url": "https://www.prumc.org/event/christmas-eve-services/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can I sing in the choir on Christmas Eve without joining?",
+   "Yes. The 11 AM service has a volunteer choir with a single rehearsal at 10 AM that morning. Contact the music office to join."
+  ],
+  [
+   "Are the 3 PM and 5 PM services the same?",
+   "They are listed with the same title, Family Candlelight & Pageant, with children's choirs and nativity characters at both."
+  ],
+  [
+   "Which services have the choir and brass?",
+   "The Chancel Choir and brass lead the 8 PM Lessons and Carols and the 10:30 PM Eucharist."
+  ],
+  [
+   "Where should families park?",
+   "The church recommends the Green Lots, and it runs golf cart shuttles from the lots."
+  ]
+ ],
+ "ready": [
+  "Reserve childcare online for ages 3 and under",
+  "Aim for the Green Lots if you have children with you"
+ ],
+ "evidence": {
+  "story": "https://www.prumc.org/about-us/our-story/",
+  "transit": "https://www.prumc.org/about-us/welcome/",
+  "know": "https://www.prumc.org/"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,152 @@
+{
+ "slug": "kingsland-baptist-church-katy-tx",
+ "times": {
+  "status": "changed",
+  "source_url": "https://kingsland.org/event-details/24492716-2026-12-24-christmas-eve-services",
+  "quote": "Central Campus: 20555 Kingsland Blvd. 11:00 AM, 2:00 PM, 3:30 PM, 5:00 PM",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Central Campus. All ages together, no separate children's program",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Central Campus. All ages together, no separate children's program",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:30",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Central Campus. All ages together, no separate children's program",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Central Campus. All ages together, no separate children's program",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page mixes two campuses. Central, at our address, has 11 AM, 2 PM, 3:30 PM and 5 PM. The 3 PM and 4 PM times belong to North Katy, 24111 Stockdick School Road, which has 2, 3, 4 and 5 PM. An undated page on the church site still shows other times (11, 3, 4:30 and 6); the event page dated December 24, 2026 is the one used here.",
+ "tradition": "Baptist",
+ "svc_notes": {
+  "11:00": "A morning candlelight service with carols and a message, the only morning choice at either campus.",
+  "14:00": "Carols, a message and candlelight, with children in the service.",
+  "15:30": "Carols, a message and candlelight, with children in the service.",
+  "17:00": "The last candlelight service of the day at Central."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 2:00, 3:00, 4:00 and 5:00 PM",
+   "what": "Candlelight services at the North Katy Campus",
+   "where": "24111 Stockdick School Road, Katy, TX 77493",
+   "note": "",
+   "url": "https://kingsland.org/event-details/24501568-2026-12-24-christmas-eve-services"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:45 AM",
+   "what": "Servicio de Adoración y Predicación",
+   "where": "",
+   "note": "Worship in Spanish",
+   "url": "https://kingsland.org/central/"
+  }
+ ],
+ "story": {
+  "title": "Twenty five families in a day school",
+  "paras": [
+   "In October 1977, Tallowood Baptist Church helped 25 families start a mission in the Nottingham Country Day School. Little more than a year later there were over 200 members, so they moved to an elementary school and bought land on Kingsland Boulevard. The first building was dedicated in 1980, and in 1981 the mission became Kingsland Baptist Church with 385 charter members.",
+   "Christmas has long been a big season here. In 1991 the first Bethlehem Boulevard event drew 6,911 people. Kingsland has gone on to start other churches in the area, and it opened a second campus building in North Katy in 2020. It talks a great deal about faith at home, with a ministry called Empowered Homes. That fits a Christmas Eve where parents and children sit through the same service."
+  ],
+  "source": {
+   "label": "Kingsland timeline",
+   "url": "https://kingsland.org/timeline/"
+  },
+  "sources": [
+   {
+    "label": "Kingsland timeline",
+    "url": "https://kingsland.org/timeline/"
+   },
+   {
+    "label": "Who we are",
+    "url": "https://kingsland.org/who-we-are/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Children",
+   "p": "There is no separate children's program that day. The church plans the service for all ages to share.",
+   "src": {
+    "label": "Christmas Eve event page",
+    "url": "https://kingsland.org/event-details/24492716-2026-12-24-christmas-eve-services"
+   }
+  },
+  {
+   "h": "Pick the right campus",
+   "p": "Central is at 20555 Kingsland Boulevard. North Katy is a different site with different times.",
+   "src": {
+    "label": "Locations and services",
+    "url": "https://kingsland.org/locations-services/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Expect to keep your children with you, since the church says there is no separate children's program on Christmas Eve. The church has free Advent resources to use as a family at home, linked from its Christmas page."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Kingsland Central",
+    "url": "https://kingsland.org/central/christmas-at-kingsland/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a nursery on Christmas Eve?",
+   "The church says there is no separate children's programming. The service is for all ages together."
+  ],
+  [
+   "Which campus is on Kingsland Boulevard?",
+   "The Central Campus, at number 20555. North Katy is on Stockdick School Road."
+  ],
+  [
+   "Is there a morning service?",
+   "Yes, at 11 AM at the Central Campus."
+  ]
+ ],
+ "ready": [
+  "Double check your campus: Central or North Katy"
+ ],
+ "evidence": {
+  "story": "https://kingsland.org/timeline/",
+  "know": "https://kingsland.org/event-details/24492716-2026-12-24-christmas-eve-services"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://kingsland.org/central/"
+}

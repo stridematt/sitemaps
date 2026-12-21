@@ -1,0 +1,188 @@
+{
+ "slug": "memorial-drive-united-methodist-church-houston-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.mdumc.org/christmas",
+  "quote": "Classic Worship 4, 6 & 11 PM Main Campus Sanctuary",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "12:00",
+    "name": "Children's Service",
+    "note": "West Campus, Journey Worship Center, 13186 Memorial Drive",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Contemporary Worship",
+    "note": "West Campus, Journey Worship Center, 13186 Memorial Drive",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Classic Worship",
+    "note": "Main Campus Sanctuary, 12955 Memorial Drive",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Contemporary Worship",
+    "note": "West Campus, Journey Worship Center, 13186 Memorial Drive",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Classic Worship",
+    "note": "Main Campus Sanctuary, 12955 Memorial Drive",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Contemporary Worship",
+    "note": "West Campus, Journey Worship Center, 13186 Memorial Drive",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Classic Worship",
+    "note": "Main Campus Sanctuary, 12955 Memorial Drive",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right, but our page gives one address for services at two places. The children's and contemporary services are at the West Campus, 13186 Memorial Drive. Only the 4, 6 and 11 PM classic services are at 12955 Memorial Drive. Tradition is blank and should be United Methodist.",
+ "tradition": "United Methodist",
+ "transit": "The church has two campuses on Memorial Drive. The Sanctuary is at number 12955 and The Journey is at number 13186, so match the address to the service you pick.",
+ "svc_notes": {
+  "11:00": "An interactive telling of the Christmas story made for children, listed as one hour long.",
+  "15:00": "Music from the Journey Worship Band, a message, communion and candle lighting.",
+  "16:00": "Traditional carols with the Chancel Choir, a message, communion and candle lighting.",
+  "17:00": "The same contemporary service with the Journey Worship Band.",
+  "18:00": "The same classic service with the Chancel Choir.",
+  "19:00": "The last contemporary service of the night.",
+  "23:00": "The late classic service, with choir, communion and candles."
+ },
+ "story": {
+  "title": "One church, two ways to worship on the same road",
+  "paras": [
+   "Memorial Drive United Methodist says little online about its past, but it is clear about how it works now. It is one congregation with two campuses on the road it is named for. On the Main Campus, worship follows a formal Methodist order in a Sanctuary with stained glass, led by the Chancel Choir and organ, with orchestra, handbells and children's choirs joining in. On the West Campus, The Journey is casual, has its own band and shares communion every week.",
+   "Both hear live preaching each Sunday. The church runs a special needs ministry with a free respite morning called Intermission for children, teens and adults. In the weeks before Christmas it collected toys for Memorial Assistance Ministries and gift cards for teachers at Thornwood and Hollibrook elementary schools."
+  ],
+  "source": {
+   "label": "Worship at MDUMC",
+   "url": "https://www.mdumc.org/worship"
+  },
+  "sources": [
+   {
+    "label": "Special needs ministry",
+    "url": "https://www.mdumc.org/specialneeds"
+   },
+   {
+    "label": "Christmas at MDUMC",
+    "url": "https://www.mdumc.org/christmas"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which campus",
+   "p": "Children's and contemporary services: West Campus, 13186 Memorial Drive. Classic services: Main Campus, 12955 Memorial Drive.",
+   "src": {
+    "label": "Christmas at MDUMC",
+    "url": "https://www.mdumc.org/christmas"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The church says both campuses are fully accessible.",
+   "src": {
+    "label": "Special needs ministry",
+    "url": "https://www.mdumc.org/specialneeds"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "Contemporary and classic services all include communion as well as candle lighting.",
+   "src": {
+    "label": "Christmas at MDUMC",
+    "url": "https://www.mdumc.org/christmas"
+   }
+  },
+  {
+   "h": "Questions",
+   "p": "The church office is on 713-468-8356, Monday to Thursday, 9 AM to 4 PM.",
+   "src": {
+    "label": "Contact MDUMC",
+    "url": "https://www.mdumc.org/contact"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The children's service is the one planned for young families. If you choose a classic service, on Sundays the Sanctuary has worship packets with crayons at the entrance and a Wiggle Room around the corner that shows the service on a large screen. The Journey keeps activity bulletins by its entrance. The Christmas page does not mention nursery care, so call first if you need it."
+  ],
+  "links": [
+   {
+    "label": "Kids in worship",
+    "url": "https://www.mdumc.org/children"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Where is the Memorial Drive UMC children's Christmas Eve service?",
+   "At the Journey Worship Center on the West Campus, 13186 Memorial Drive, not at the Sanctuary."
+  ],
+  [
+   "What is the difference between classic and contemporary Christmas Eve services at MDUMC?",
+   "Classic has traditional carols and the Chancel Choir in the Sanctuary. Contemporary has the Journey Worship Band. Both include a message, communion and candlelight."
+  ],
+  [
+   "Is there a late Christmas Eve service at Memorial Drive UMC?",
+   "Yes. The 11 PM service is a classic one, in the Main Campus Sanctuary."
+  ]
+ ],
+ "ready": [
+  "Check the campus address for the service you chose"
+ ],
+ "evidence": {
+  "story": "https://www.mdumc.org/worship",
+  "transit": "https://www.mdumc.org/contact",
+  "know": "https://www.mdumc.org/christmas"
+ },
+ "checked": "2026-12-21"
+}

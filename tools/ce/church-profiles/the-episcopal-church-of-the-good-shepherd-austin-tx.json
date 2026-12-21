@@ -1,0 +1,206 @@
+{
+ "slug": "the-episcopal-church-of-the-good-shepherd-austin-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://gsaustin.org/event/christmas-eve-worship-at-good-shepherd/",
+  "quote": "December 24: 10:30a, 2:00p, 4:30p, 5:00p, 7:30p, 8:00p, 10:30p, 11:00p",
+  "services": [
+   {
+    "time": "10:30",
+    "end": "",
+    "name": "Early Church with Holy Eucharist",
+    "note": "Parish Life Center; ages 5 and under",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "10:30",
+    "end": "",
+    "name": "Holy Eucharist with Christmas Pageant",
+    "note": "Nave; children may drop in to the pageant",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Holy Eucharist with Christmas Pageant",
+    "note": "Nursery available",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:30",
+    "end": "",
+    "name": "Carols for Christmas with Choir & Orchestra, then Holy Eucharist at 5:00 PM",
+    "note": "Nave; nursery available; 5:00 PM is livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:30",
+    "end": "",
+    "name": "Carols for Christmas with Acoustic Band, then Holy Eucharist at 5:00 PM",
+    "note": "Parish Life Center; nursery available",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:30",
+    "end": "",
+    "name": "Carols for Christmas, then Holy Eucharist at 8:00 PM",
+    "note": "Nave",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Christmas Cantata with Choir & Orchestra, then Candlelit Holy Eucharist at 11:00 PM",
+    "note": "",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page calls the 10:30 PM music a cantata of Handel's Messiah. The church now lists it as a Christmas Cantata with the Good Shepherd Choir & Orchestra. These services are at the Windsor campus only; the church's other campus, The Hill, has its own carols at 7:30 PM. History details were read from search excerpts of the church's own pages because the site blocked direct fetching.",
+ "svc_notes": {
+  "10:30": "Two services at once. In the Parish Life Center there is an interactive story with an acoustic band for children 5 and under. In the nave, children and youth put on a pageant and the Children's Choir sings.",
+  "14:00": "A second pageant service with communion, this one with a nursery.",
+  "16:30": "Half an hour of carols before communion at 5. Choose the choir and orchestra in the nave or the acoustic band in the Parish Life Center. Nursery at both.",
+  "19:30": "Carols first, then the 8 PM Eucharist in the nave. No nursery is listed.",
+  "22:30": "A Christmas cantata by the choir and orchestra leads into a candlelit communion service at 11."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 5:30 PM",
+   "what": "Healing Service",
+   "where": "",
+   "note": "Quiet service of prayer",
+   "url": "https://gsaustin.org/"
+  },
+  {
+   "when": "Thu, Dec 24 · 7:30 PM",
+   "what": "Carols for Christmas at The Hill",
+   "where": "1700 Woodland Ave, Austin, TX 78741",
+   "note": "The church's second campus",
+   "url": "https://gsaustin.org/venue/the-hill/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Worship",
+   "where": "",
+   "note": "",
+   "url": "https://gsaustin.org/event/christmas-day-worship/"
+  }
+ ],
+ "story": {
+  "title": "A postwar parish on Windsor Road that kept growing",
+  "paras": [
+   "Good Shepherd dates its welcome to neighbors on Windsor Road from 1944. The first Parish Hall was finished in 1945 and the church itself in 1950. Good Shepherd Episcopal School, which shares the site, also counts its years from 1945.",
+   "The parish now has more than 4,000 members on two campuses, and it describes Windsor as one of the largest Episcopal churches in the country. In 2013 it took on a capital campaign of nearly $22 million, named Build the Beloved Community, to renew its worship and gathering spaces. The second campus, The Hill on Woodland Avenue, keeps a smaller Sunday service and a preschool. You can see the size of the place in its December 24 schedule: pageants, an acoustic band, an orchestra and a late candlelit communion, all on the same day."
+  ],
+  "source": {
+   "label": "Good Shepherd: Our History",
+   "url": "https://gsaustin.org/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Windsor Campus",
+    "url": "https://gsaustin.org/windsor-campus/"
+   },
+   {
+    "label": "Build the Beloved Community",
+    "url": "https://gsaustin.org/giving__trashed/campaign-to-build-the-beloved-community/"
+   },
+   {
+    "label": "Good Shepherd Episcopal School",
+    "url": "https://gsesaustin.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Nursery",
+   "p": "Nursery care is listed for the 2 PM service and for both of the late afternoon services that start with carols at 4:30.",
+   "src": {
+    "label": "Christmas Eve Worship at Windsor",
+    "url": "https://gsaustin.org/event/christmas-eve-worship-at-good-shepherd/"
+   }
+  },
+  {
+   "h": "Two rooms",
+   "p": "Early Church and the acoustic band services are in the Parish Life Center. The pageant and the choir and orchestra services are in the nave.",
+   "src": {
+    "label": "Christmas Eve Worship at Windsor",
+    "url": "https://gsaustin.org/event/christmas-eve-worship-at-good-shepherd/"
+   }
+  },
+  {
+   "h": "Online",
+   "p": "The 5 PM Eucharist from the nave is streamed at gsaustin.org.",
+   "src": {
+    "label": "Christmas Eve Worship at Windsor",
+    "url": "https://gsaustin.org/event/christmas-eve-worship-at-good-shepherd/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Any child can join the 10:30 AM pageant on the day as a shepherd, an angel or an animal. There is no rehearsal to have missed; just leave time to choose a costume.",
+   "For children 5 and under, Early Church at the same hour tells the story in a room set up for them, and costumes are offered there too."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve at Windsor",
+    "url": "https://gsaustin.org/event/christmas-eve-worship-at-good-shepherd/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can my child be in the Christmas pageant without signing up?",
+   "Yes. The church says children can drop in at the 10:30 AM service in the nave as a shepherd, angel or animal."
+  ],
+  [
+   "Which service is best for a toddler?",
+   "Early Church at 10:30 AM is planned for ages 5 and younger, with an interactive story and carols from an acoustic band."
+  ],
+  [
+   "Is there guitar music as well as the organ and choir?",
+   "Yes. An acoustic band leads the carols and communion in the Parish Life Center in the late afternoon."
+  ],
+  [
+   "Does Good Shepherd have services at The Hill too?",
+   "The church lists Carols for Christmas at The Hill, 1700 Woodland Avenue, at 7:30 PM on December 24."
+  ]
+ ],
+ "ready": [
+  "Leave time to pick a pageant costume at 10:30 AM",
+  "Check which room you want: the nave or the Parish Life Center"
+ ],
+ "evidence": {
+  "story": "https://gsaustin.org/our-history/",
+  "know": "https://gsaustin.org/event/christmas-eve-worship-at-good-shepherd/"
+ },
+ "checked": "2026-12-21"
+}

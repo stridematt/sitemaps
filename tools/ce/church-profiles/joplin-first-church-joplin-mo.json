@@ -1,0 +1,130 @@
+{
+ "slug": "joplin-first-church-joplin-mo",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.joplinfirstchurch.org/",
+  "quote": "Thursday December 24, 5 pm & 11 pm; Handbell Concert at 10:30 pm",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Worship",
+    "note": "Carols, candles and communion",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Handbell Concert",
+    "note": "Leads into the 11 PM service",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Christmas Eve Worship",
+    "note": "Carols, candles and communion",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page does not say that both services include carols, candles and communion.",
+ "transit": "The church lists a north lot by the Family Life Center, an east lot on Byers Avenue, and street parking.",
+ "svc_notes": {
+  "17:00": "Carols, candlelight and communion at an hour that works before bedtime.",
+  "22:30": "Half an hour of handbells before the late service.",
+  "23:00": "The same mix of carols, candles and communion, close to midnight."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 9:00 AM",
+   "what": "Traditional worship",
+   "where": "",
+   "note": "Guest speaker Alec Kallenberger",
+   "url": "https://www.joplinfirstchurch.org/"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "Modern worship",
+   "where": "",
+   "note": "Rev. Robert Rose speaking",
+   "url": "https://www.joplinfirstchurch.org/"
+  }
+ ],
+ "story": {
+  "title": "The congregation begun by the preacher Joplin is named for",
+  "paras": [
+   "Not many churches can say their founder and their city share a name. Joplin First traces its start to Harris G. Joplin, a Methodist preacher who rode a circuit to the edge of the frontier in the 1830s and gathered a congregation among the settlers. The city took his name.",
+   "The church still meets downtown, on West 4th Street, and describes itself as a Methodist congregation with more than 150 years of work behind it. Sundays offer two styles, a traditional service and a modern one, with classes for all ages in between. Its partners in town include Crosslines, the Salvation Army, Souls Harbor and Watered Gardens, and in December the congregation took up its March to the Manger offering on the same morning as the Christmas cantata."
+  ],
+  "source": {
+   "label": "Joplin First Church: About",
+   "url": "https://www.joplinfirstchurch.org/about"
+  },
+  "sources": [
+   {
+    "label": "Families and missions",
+    "url": "https://www.joplinfirstchurch.org/families"
+   },
+   {
+    "label": "Events",
+    "url": "https://www.joplinfirstchurch.org/events"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Use the north lot at the Family Life Center, the east lot on Byers Avenue, or the street.",
+   "src": {
+    "label": "Joplin First Church home page",
+    "url": "https://www.joplinfirstchurch.org/"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "The church says to wear whatever makes you comfortable.",
+   "src": {
+    "label": "I'm New",
+    "url": "https://www.joplinfirstchurch.org/i-m-new"
+   }
+  },
+  {
+   "h": "Watching later",
+   "p": "The church says its livestream is unavailable for now, though recordings of worship are posted.",
+   "src": {
+    "label": "I'm New",
+    "url": "https://www.joplinfirstchurch.org/i-m-new"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there communion at Joplin First on Christmas Eve?",
+   "Yes. The church bills both services as carols, candles and communion."
+  ],
+  [
+   "What is the handbell concert?",
+   "It runs at 10:30 PM on December 24, right before the 11 PM service."
+  ],
+  [
+   "Can I watch Joplin First's service live online?",
+   "The church says livestreaming is currently unavailable, but replays are on its website."
+  ]
+ ],
+ "evidence": {
+  "story": "https://www.joplinfirstchurch.org/about",
+  "transit": "https://www.joplinfirstchurch.org/",
+  "know": "https://www.joplinfirstchurch.org/"
+ },
+ "checked": "2026-12-21"
+}

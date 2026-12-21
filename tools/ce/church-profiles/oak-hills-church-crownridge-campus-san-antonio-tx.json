@@ -1,0 +1,158 @@
+{
+ "slug": "oak-hills-church-crownridge-campus-san-antonio-tx",
+ "times": {
+  "status": "changed",
+  "source_url": "https://oakhills.church/page/12213?EventOccurrenceId=3549",
+  "quote": "Thursday, December 24 11 AM, 1 PM, 3 PM, 5 PM",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "",
+    "name": "Christmas Eve worship",
+    "note": "Worship Center. Spanish translation and ASL interpretation.",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "11:00",
+    "end": "",
+    "name": "OHC Español: servicio en español",
+    "note": "West Auditorium",
+    "tags": [],
+    "lang": "es"
+   },
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve worship",
+    "note": "Worship Center. Spanish translation.",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve worship",
+    "note": "Worship Center",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve worship",
+    "note": "Worship Center",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page misses the separate Spanish service at 11 AM and the translation and ASL details. The livestream address is now live.oakhills.church.",
+ "tradition": "Non-denominational",
+ "transit": "The church is at 19595 IH 10 W and has marked parking for new families. It suggests coming about 20 minutes ahead so you can park, check in children and find a seat.",
+ "svc_notes": {
+  "11:00": "The one to choose for Spanish or sign language: ASL interpretation and Spanish translation in the Worship Center, and a full service in Spanish in the West Auditorium.",
+  "13:00": "Spanish translation is offered. Kids classes for 3 months to 4 years.",
+  "15:00": "Kids classes for 3 months to 4 years.",
+  "17:00": "The last service of the day, with the same kids classes."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 8:30 AM, 10:00 AM and 11:30 AM",
+   "what": "Online worship",
+   "where": "Online only",
+   "note": "No services on campus this Sunday",
+   "url": "https://oakhills.church/christmas"
+  }
+ ],
+ "story": {
+  "title": "A 1958 church plant on Fredericksburg Road",
+  "paras": [
+   "Oak Hills started in 1958 as a new congregation on Fredericksburg Road in San Antonio. It now meets beside Interstate 10 at the Crownridge campus and describes itself as non-denominational. Travis Eades is the lead pastor, and author Max Lucado is the teaching minister.",
+   "The church sums up its purpose as helping people follow Jesus moment by moment, and it shares communion every week. Spanish speakers have their own service, OHC Español. Children's ministry goes by the name Bibleland, with its own check in desk in the building. After the holidays the calendar runs to recovery groups, a marriage class and youth basketball."
+  ],
+  "source": {
+   "label": "Oak Hills Church: who we are",
+   "url": "https://oakhills.church/WhoWeAre"
+  },
+  "sources": [
+   {
+    "label": "Oak Hills calendar",
+    "url": "https://oakhills.church/events"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Classes for ages 3 months to 4 years run at every Christmas Eve service. Check in opens 15 minutes before the start and closes 15 minutes after, at Bibleland Central.",
+   "src": {
+    "label": "Christmas at Oak Hills",
+    "url": "https://oakhills.church/christmas"
+   }
+  },
+  {
+   "h": "Spanish and ASL",
+   "p": "There is ASL interpretation at the first service and Spanish translation at the first two.",
+   "src": {
+    "label": "Christmas Eve details",
+    "url": "https://oakhills.church/page/12213?EventOccurrenceId=3549"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "The church streams worship at live.oakhills.church.",
+   "src": {
+    "label": "Christmas at Oak Hills",
+    "url": "https://oakhills.church/christmas"
+   }
+  },
+  {
+   "h": "Coffee and questions",
+   "p": "Connection Central in the lobby is the desk for newcomers, and coffee is served before the service.",
+   "src": {
+    "label": "Christmas at Oak Hills",
+    "url": "https://oakhills.church/christmas"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children from 3 months to 4 years have their own class during each service. Head for Family Check in at Bibleland Central first, and allow time for it, because it closes a quarter of an hour into the service. The page lists no classes for older children that day."
+  ],
+  "links": [
+   {
+    "label": "Bibleland Kids",
+    "url": "https://oakhills.church/kids"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a Christmas Eve service in Spanish at Oak Hills Church?",
+   "Yes. OHC Español has its own service at 11 AM in the West Auditorium. The first two Worship Center services also have Spanish translation."
+  ],
+  [
+   "Is there sign language at Oak Hills on Christmas Eve?",
+   "Yes, at the first service of the day, in the Worship Center."
+  ],
+  [
+   "Does Max Lucado still teach at Oak Hills Church?",
+   "The church lists him as teaching minister, alongside lead pastor Travis Eades. It does not say who is speaking on Christmas Eve."
+  ],
+  [
+   "Is Oak Hills open the Sunday after Christmas?",
+   "Not in person. On December 27 the church worships online only."
+  ]
+ ],
+ "ready": [
+  "Go to Bibleland Central first if you have a child under five"
+ ],
+ "evidence": {
+  "story": "https://oakhills.church/WhoWeAre",
+  "transit": "https://oakhills.church/christmas",
+  "know": "https://oakhills.church/christmas"
+ },
+ "checked": "2026-12-21"
+}

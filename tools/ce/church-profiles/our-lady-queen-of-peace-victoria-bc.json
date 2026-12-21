@@ -1,0 +1,189 @@
+{
+ "slug": "our-lady-queen-of-peace-victoria-bc",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.queenofpeace.church/events",
+  "quote": "Dec 24, 2026, 7:00 p.m. – 8:00 p.m.",
+  "services": [
+   {
+    "time": "19:00",
+    "end": "20:00",
+    "name": "Christmas Eve Mass",
+    "note": "In English; children's pageant from 6:00 PM",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "01:00",
+    "name": "Solemn Midnight Mass",
+    "note": "St. John Henry Newman Ordinariate community; procession and Blessing of the Crib",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page misses the 11:30 PM Solemn Midnight Mass and the 6 PM children's pageant. The Midnight Mass page also lists a 3:30 PM Vigil Mass with carols on December 24 and a 7 AM Mass on December 25 for the Ordinariate community, without naming the church, so confirm the venue before adding those as services. The town is Esquimalt.",
+ "transit": "Parking is limited, and the parish asks people to share cars if they can. It also reminds drivers to keep valuables out of sight.",
+ "svc_notes": {
+  "19:00": "Mass in English with Fr. John Domotor, about an hour. The children's nativity pageant leads into it from about 6 PM.",
+  "23:30": "A solemn Mass with a procession and the Blessing of the Crib, running until about 1 AM. It is held by the Ordinariate community of St. John Henry Newman."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 6:00 PM",
+   "what": "Children's Christmas Eve Pageant",
+   "where": "Our Lady Queen of Peace",
+   "note": "The nativity acted by parish children, before the 7 PM Mass",
+   "url": "https://www.queenofpeace.church/events-1/childrens-christmas-eve-pageant"
+  },
+  {
+   "when": "Thu, Dec 24 · 3:30 PM",
+   "what": "Vigil Mass with carols (Ordinariate)",
+   "where": "",
+   "note": "The parish page does not name the venue; check with the office",
+   "url": "https://www.queenofpeace.church/events-1/solemn-midnight-mass"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass in English",
+   "where": "Our Lady Queen of Peace",
+   "note": "",
+   "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+  },
+  {
+   "when": "Fri, Dec 25 · 12:00 PM",
+   "what": "Christmas Day Latin Mass",
+   "where": "Our Lady Queen of Peace",
+   "note": "",
+   "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+  },
+  {
+   "when": "Fri, Dec 25 · 2:00 PM",
+   "what": "Christmas Day Mass in Hungarian",
+   "where": "Our Lady Queen of Peace",
+   "note": "",
+   "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:00 PM",
+   "what": "New Year's Eve Mass",
+   "where": "Our Lady Queen of Peace",
+   "note": "",
+   "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+  },
+  {
+   "when": "Fri, Jan 1 · 10:00 AM and 12:00 PM",
+   "what": "New Year's Day Mass",
+   "where": "Our Lady Queen of Peace",
+   "note": "English at 10 AM, Latin at noon",
+   "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+  }
+ ],
+ "story": {
+  "title": "Three languages at Christmas in one little church",
+  "paras": [
+   "Our Lady Queen of Peace calls itself a little historic church, and for its size it holds a lot. Christmas Day alone brings Mass in English at 10 AM, in Latin at noon and in Hungarian at 2 PM. Late on Christmas Eve another community uses the church too: the Ordinariate of St. John Henry Newman, with a procession and the blessing of the crib.",
+   "The parish is also home to a shrine to the Infant Jesus of Prague, which honours Jesus as a child, a fitting thing to show your own children at Christmas. This summer Father John Domotor and volunteers worked on the grounds and gardens. The church is decorated with poinsettias given in thanks or in memory of someone, with the names printed in a Christmas booklet. The parish says the full story of its shrine is still being written up."
+  ],
+  "source": {
+   "label": "Christmas and New Year's schedule",
+   "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+  },
+  "sources": [
+   {
+    "label": "Our Lady Queen of Peace",
+    "url": "https://www.queenofpeace.church/"
+   },
+   {
+    "label": "Christmas and New Year's schedule",
+    "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+   },
+   {
+    "label": "The Infant Jesus of Prague Shrine",
+    "url": "https://www.queenofpeace.church/post/the-miraculous-infant-jesus-of-prague-shrine"
+   },
+   {
+    "label": "Our parish is receiving a little TLC",
+    "url": "https://www.queenofpeace.church/post/our-parish-is-receiving-a-little-tlc"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Space is limited, so the parish suggests carpooling. Leave nothing valuable in view in the car.",
+   "src": {
+    "label": "Christmas and New Year's schedule",
+    "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+   }
+  },
+  {
+   "h": "The pageant time",
+   "p": "It starts at 6 PM. The parish has corrected a different time printed in its paper bulletin.",
+   "src": {
+    "label": "Our Lady Queen of Peace",
+    "url": "https://www.queenofpeace.church/"
+   }
+  },
+  {
+   "h": "Office closed",
+   "p": "The church and office close at noon on December 24 and open again only for the listed Masses until January 5.",
+   "src": {
+    "label": "Christmas and New Year's schedule",
+    "url": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Come at 6 PM. The parish children act out the road to Bethlehem and the birth of Jesus, and Mass follows at 7, so you can settle into a pew once and stay."
+  ],
+  "links": [
+   {
+    "label": "Children's Christmas Eve Pageant",
+    "url": "https://www.queenofpeace.church/events-1/childrens-christmas-eve-pageant"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What time is the Christmas pageant at Our Lady Queen of Peace?",
+   "About 6 PM on Christmas Eve, just before the 7 PM Mass. The church corrected the time given in its printed bulletin."
+  ],
+  [
+   "Is there a Midnight Mass in Esquimalt?",
+   "Yes. A Solemn Midnight Mass begins here at 11:30 PM on December 24, with a procession and the Blessing of the Crib."
+  ],
+  [
+   "Is there a Latin Mass on Christmas Day?",
+   "Yes, at noon. The English Mass is at 10 AM and the Hungarian Mass at 2 PM."
+  ],
+  [
+   "Is parking easy at Our Lady Queen of Peace?",
+   "It is limited, and Christmas Eve Mass is often well attended, so the parish asks people to carpool."
+  ]
+ ],
+ "ready": [
+  "Share a car if you can, since parking is limited",
+  "Be in your pew by 6 PM for the pageant"
+ ],
+ "evidence": {
+  "story": "https://www.queenofpeace.church/",
+  "transit": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule",
+  "know": "https://www.queenofpeace.church/post/christmas-new-year-s-mass-and-confession-schedule"
+ },
+ "checked": "2026-12-21",
+ "address_line": "849 Old Esquimalt Road, Esquimalt, BC V9A 4W9",
+ "place": {
+  "street": "849 Old Esquimalt Road",
+  "postal": "V9A 4W9"
+ },
+ "church_site": "https://www.queenofpeace.church/"
+}

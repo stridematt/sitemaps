@@ -1,0 +1,157 @@
+{
+ "slug": "st-andrews-church-minster-church-of-st-andrew-plymouth-uk",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.standrewschurch.org.uk/christmas",
+  "quote": "Christingle Services Christmas Eve, 2:30pm & 4pm",
+  "services": [
+   {
+    "time": "14:30",
+    "end": "15:30",
+    "name": "Christingle Service",
+    "note": "Every child receives a Christingle to light",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christingle Service",
+    "note": "Every child receives a Christingle to light",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:15",
+    "end": "00:15",
+    "name": "Midnight Communion",
+    "note": "Candlelit; also live streamed",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page is missing the second Christingle at 4 PM and the 10 AM Christmas Day service. The note about the 2.30am listing error can go, since the church's own page and calendar both give 2:30 PM. We may have two pages for this church: the nearby list also names St Andrew's Church Plymouth (The Minster Church of St Andrew).",
+ "transit": "The church is on Royal Parade in the city centre. There is some parking directly in front but no marked disabled bays, and a pay and display car park right beside it, where the lane nearest the church is kept free for dropping off.",
+ "svc_notes": {
+  "14:30": "About an hour. Each child gets a Christingle and lights it during the service.",
+  "16:00": "The same service as 2:30 PM, listed for an hour.",
+  "23:15": "A traditional candlelit Communion that runs past midnight into Christmas Day, also live streamed."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas All Age Celebration",
+   "where": "",
+   "note": "With communion; live streamed",
+   "url": "https://www.standrewschurch.org.uk/christmas"
+  }
+ ],
+ "story": {
+  "title": "The bombed church that promised to rise again",
+  "paras": [
+   "On the night of March 20, 1941, German bombs left St Andrew's a shell with no roof. The congregation put up a sign at the entrance with one Latin word, Resurgam, meaning I shall rise again. After the war the church was carefully restored. Its story in the city goes back close to a thousand years.",
+   "Two famous names belong to it. Charles Darwin was baptised here as a child, and Sir Francis Drake is believed to have worshipped here. The Church of England made it a Minster in 2009, in recognition of its history and its place in the city. It describes itself as Christian, evangelical and Anglican. If you want a quiet look round before or after Christmas, the building is usually open on weekdays from 9 AM to 4 PM."
+  ],
+  "source": {
+   "label": "Church building",
+   "url": "https://www.standrewschurch.org.uk/church-building"
+  },
+  "sources": [
+   {
+    "label": "New here",
+    "url": "https://www.standrewschurch.org.uk/pages/new-here"
+   },
+   {
+    "label": "Welcome to St Andrew's",
+    "url": "https://www.standrewschurch.org.uk/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Access",
+   "p": "The main entrance has a ramp as well as steps with handrails. An accessible toilet is in the south porch, opposite the main door.",
+   "src": {
+    "label": "Accessibility",
+    "url": "https://www.standrewschurch.org.uk/accessibility"
+   }
+  },
+  {
+   "h": "Hearing and sight",
+   "p": "An induction loop carries the spoken parts of services, and large print sheets are kept at the door.",
+   "src": {
+    "label": "Accessibility",
+    "url": "https://www.standrewschurch.org.uk/accessibility"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "Gluten free wafers and non alcoholic wine are available.",
+   "src": {
+    "label": "New here",
+    "url": "https://www.standrewschurch.org.uk/pages/new-here"
+   }
+  },
+  {
+   "h": "If it gets too much",
+   "p": "There are tables at the back where you are welcome to sit during a service.",
+   "src": {
+    "label": "Accessibility",
+    "url": "https://www.standrewschurch.org.uk/accessibility"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The two Christingle services are the ones for children. If your child has additional needs, the church office can put you in touch with the children and families minister to plan ahead."
+  ],
+  "links": [
+   {
+    "label": "Christmas at St Andrew's",
+    "url": "https://www.standrewschurch.org.uk/christmas"
+   },
+   {
+    "label": "Accessibility",
+    "url": "https://www.standrewschurch.org.uk/accessibility"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What is a Christingle?",
+   "It is a small light that every child is given and lights during the service. The church's Christmas page links to a guide that explains it."
+  ],
+  [
+   "Are the two Christingle services different?",
+   "The church lists them together with one description, so pick the time that suits you."
+  ],
+  [
+   "Can someone meet us at the door?",
+   "Yes. The church offers to arrange for someone to meet first time visitors and show them round."
+  ],
+  [
+   "Can we watch Midnight Communion at home?",
+   "Yes, the church says it will be live streamed."
+  ]
+ ],
+ "ready": [
+  "Use the lane nearest the church in the car park to drop off"
+ ],
+ "evidence": {
+  "story": "https://www.standrewschurch.org.uk/church-building",
+  "transit": "https://www.standrewschurch.org.uk/accessibility",
+  "know": "https://www.standrewschurch.org.uk/accessibility"
+ },
+ "checked": "2026-12-21"
+}

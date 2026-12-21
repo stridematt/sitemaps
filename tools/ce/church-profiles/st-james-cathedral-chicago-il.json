@@ -1,0 +1,146 @@
+{
+ "slug": "st-james-cathedral-chicago-il",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.saintjamescathedral.org/worship/advent-and-christmas/christmaseve",
+  "quote": "Thursday, Dec. 24 at 4 p.m., 7 p.m., and 10 p.m.",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Family Eucharist with Children's Pageant",
+    "note": "Children help lead the service",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Lessons and Carols for Christmas Eve",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Solemn Eucharist",
+    "note": "Organ prelude starts half an hour before",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page leaves out the 4 PM Family Eucharist with Children's Pageant. The church's own pages disagree on childcare: the Christmas Eve page says none at the 4 PM service, and the Advent and Christmas page says childcare is provided at all services.",
+ "transit": "From the Chicago stop on the Red Line, walk two blocks south to Wabash and Huron. The 3, 10, 26, 146, 147 and 151 buses run on Michigan Avenue, one block east.",
+ "svc_notes": {
+  "16:00": "Children from the cathedral and the neighborhood act out an interactive Christmas story, and the Cathedral Choristers lead the carols.",
+  "19:00": "Readings, choral music from the Cathedral Choir and Choristers, and carols for everyone. About an hour, with no sermon and no communion.",
+  "22:00": "The cathedral's main Christmas service, sometimes called Midnight Mass, sung by the Cathedral Choir."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Eucharist",
+   "where": "",
+   "note": "Smaller and quieter, with members of the choir. No childcare.",
+   "url": "https://www.saintjamescathedral.org/worship/advent-and-christmas/christmaseve"
+  }
+ ],
+ "story": {
+  "title": "Lincoln prayed here, and the bell tower survived the Great Fire",
+  "paras": [
+   "Juliette Kinzie, one of early Chicago's best known residents, gathered the people who became St. James in 1834, when the area was still prairie. Abraham Lincoln worshipped here soon after his election in 1860. In 1871 the church was enlarged and rededicated, and only weeks later the Great Chicago Fire left the stone walls, the Civil War memorial and the bell tower. The bells had rung to warn the neighborhood.",
+   "St. James became the Episcopal cathedral of Chicago in 1955. In 1966 it hosted the talks between Dr. Martin Luther King Jr., Mayor Richard J. Daley and others that led to a civil rights plan for the city. The stenciled walls by E. J. Neville Stent, painted over in the 1960s, were restored in the 1980s. A 1958 organ from the City Temple in London is expected to be installed in 2027."
+  ],
+  "source": {
+   "label": "St. James Cathedral history",
+   "url": "https://www.saintjamescathedral.org/community/history"
+  },
+  "sources": [
+   {
+    "label": "New organ",
+    "url": "https://www.saintjamescathedral.org/music-and-art/new-organ"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Reduced rates apply at ROW garage, 50 E Ohio, and Ohio Ontario Self Park, 33 W Ontario, with a voucher from the St. James Commons desk. The visit page says these rates do not run past midnight, which matters after the 10 PM service.",
+   "src": {
+    "label": "Map and parking",
+    "url": "https://www.saintjamescathedral.org/visit"
+   }
+  },
+  {
+   "h": "Step free entry",
+   "p": "The access ramp is at the west end of the building, at 65 E. Huron St.",
+   "src": {
+    "label": "Christmas Eve at St. James",
+    "url": "https://www.saintjamescathedral.org/worship/advent-and-christmas/christmaseve"
+   }
+  },
+  {
+   "h": "Childcare",
+   "p": "The cathedral's pages do not agree about childcare on Christmas Eve. Call 312-787-7360 to be sure.",
+   "src": {
+    "label": "Advent and Christmas at the Cathedral",
+    "url": "https://www.saintjamescathedral.org/worship/advent-and-christmas"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "People come both casual and formal, and the cathedral is happy with either.",
+   "src": {
+    "label": "Christmas Eve at St. James",
+    "url": "https://www.saintjamescathedral.org/worship/advent-and-christmas/christmaseve"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The pageant service is made for children, and they are invited into every part of it. For any service there is an open space at the front right of the pews where children can play while you watch them. A changing station is in the restrooms under the church."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve at St. James",
+    "url": "https://www.saintjamescathedral.org/worship/advent-and-christmas/christmaseve"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Does St. James Cathedral in Chicago have a Christmas pageant?",
+   "Yes, as part of the Family Eucharist at 4 PM on Christmas Eve."
+  ],
+  [
+   "Is there communion at Lessons and Carols at St. James?",
+   "No. That service has no sermon and no Eucharist. The family service and the late one both have communion."
+  ],
+  [
+   "How long is Lessons and Carols at St. James Cathedral?",
+   "About an hour, the cathedral says."
+  ],
+  [
+   "Is St. James in Chicago Catholic or Episcopal?",
+   "Episcopal. It has been the cathedral of the Episcopal Diocese of Chicago since 1955."
+  ]
+ ],
+ "ready": [
+  "Get a parking voucher at the St. James Commons desk",
+  "Call about childcare if you need it"
+ ],
+ "evidence": {
+  "story": "https://www.saintjamescathedral.org/community/history",
+  "transit": "https://www.saintjamescathedral.org/visit",
+  "know": "https://www.saintjamescathedral.org/visit"
+ },
+ "checked": "2026-12-21"
+}

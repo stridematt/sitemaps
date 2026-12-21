@@ -1,0 +1,168 @@
+{
+ "slug": "christ-church-cathedral-dublin-ie",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://christchurchcathedral.ie/events/2026-12-24/",
+  "quote": "Festal Eucharist on Christmas Eve is at 23:00, doors open at 22:30",
+  "services": [
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "First Eucharist of the Nativity",
+    "note": "Sung by the cathedral choir. Doors open 10:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Time matches. The cathedral now titles the service First Eucharist of the Nativity, also called the Festal Eucharist for Christmas Eve. Postcode is D08 TF98.",
+ "transit": "It is a 10 minute walk from the Four Courts stop on the Luas Red Line, and many buses stop nearby. There is no parking in the grounds; the cathedral names Q-Park Christ Church as the nearest car park.",
+ "svc_notes": {
+  "23:00": "The cathedral choir sings this late communion service. It is free to attend, and there is a live stream."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 6:00 PM",
+   "what": "Nine Lessons and Carols",
+   "where": "",
+   "note": "Free. Doors open 5:30 PM",
+   "url": "https://christchurchcathedral.ie/event/nine-lessons-carols/"
+  },
+  {
+   "when": "Tue, Dec 22 · 6:00 PM",
+   "what": "Choral Evensong",
+   "where": "",
+   "note": "",
+   "url": "https://christchurchcathedral.ie/events/2026-12-22/"
+  },
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Choral Evensong",
+   "where": "",
+   "note": "",
+   "url": "https://christchurchcathedral.ie/events/2026-12-23/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Festal Eucharist for Christmas Day",
+   "where": "",
+   "note": "Sung by the choir. Doors open 10:30 AM",
+   "url": "https://christchurchcathedral.ie/event/festal-eucharist-for-christmas-day/2026-12-25/"
+  },
+  {
+   "when": "Until Wed, Jan 6",
+   "what": "Dublin Castle's Neapolitan crib",
+   "where": "",
+   "note": "In the Lady Chapel. Free tickets, booked ahead",
+   "url": "https://christchurchcathedral.ie/christmas-at-christ-church-cathedral-2"
+  },
+  {
+   "when": "Wed, Jan 6 · 6:00 PM",
+   "what": "Festal Evensong for the Epiphany",
+   "where": "",
+   "note": "",
+   "url": "https://christchurchcathedral.ie/event/the-feast-of-the-epiphany-choral-evensong-sung-by-the-cathedral-choir-2/"
+  }
+ ],
+ "story": {
+  "title": "Nearly 1,000 years, from Viking king to Handel's Messiah",
+  "paras": [
+   "Around 1028 the Norse king Sitriuc and Dúnán, first bishop of Dublin, founded a church on this site. It was later replaced, and parts of that Romanesque and Gothic work are still standing. The crypt below has seen odd uses: in the 1600s it was rented out as a market and even as drinking houses. The nave roof fell in 1562 and crushed the tomb of Strongbow, and the north wall still leans by 46 centimetres.",
+   "Much of what you see today was restored in the 1870s by the architect George Edmund Street, paid for by the whiskey distiller Henry Roe. The choir dates its story to 1493, and it sang in the first performance of Handel's Messiah in Dublin in 1742. Children may like the cathedral's other celebrities, a mummified cat and rat."
+  ],
+  "source": {
+   "label": "History of Christ Church Cathedral",
+   "url": "https://christchurchcathedral.ie/about/history/"
+  },
+  "sources": [
+   {
+    "label": "History of Christ Church Cathedral",
+    "url": "https://christchurchcathedral.ie/about/history/"
+   },
+   {
+    "label": "Visiting",
+    "url": "https://christchurchcathedral.ie/visiting/"
+   },
+   {
+    "label": "Christmas at the cathedral",
+    "url": "https://christchurchcathedral.ie/christmas-at-christ-church-cathedral-2"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Cost",
+   "p": "Services are free. Admission tickets are only for sightseeing visits.",
+   "src": {
+    "label": "Christmas Eve service page",
+    "url": "https://christchurchcathedral.ie/event/festal-eucharist-for-christmas-eve-4/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The main southwest door has a ramp with handrails, and there are wheelchair spaces at every service. The side chapels are up steps.",
+   "src": {
+    "label": "Access guide",
+    "url": "https://christchurchcathedral.ie/accessibility/"
+   }
+  },
+  {
+   "h": "Toilets",
+   "p": "The toilets are in the crypt, down 17 steps. The cathedral points people who need an accessible toilet to the Leonardo Hotel across the road.",
+   "src": {
+    "label": "Access guide",
+    "url": "https://christchurchcathedral.ie/accessibility/"
+   }
+  },
+  {
+   "h": "Sound",
+   "p": "There is a hearing loop, and ear defenders can be borrowed from the welcome desk.",
+   "src": {
+    "label": "Access guide",
+    "url": "https://christchurchcathedral.ie/accessibility/"
+   }
+  },
+  {
+   "h": "Visiting on December 24",
+   "p": "Open to visitors from 9:30 AM to 1:30 PM, with last entry at 12:45 PM. Closed to visitors on December 25 and 26.",
+   "src": {
+    "label": "Opening hours for December 24",
+    "url": "https://christchurchcathedral.ie/event/opening-hours-for-visiting-29/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Do I need a ticket for the Christmas Eve service?",
+   "No. The cathedral says there is no charge to attend services."
+  ],
+  [
+   "Is there something earlier in the evening for children?",
+   "Not on Christmas Eve. The only Christmas service listed that night is at 11 PM. Nine Lessons and Carols is on December 21 at 6 PM."
+  ],
+  [
+   "Can we see the Neapolitan crib?",
+   "Yes, in the Lady Chapel until January 6. Tickets are free but must be booked ahead."
+  ],
+  [
+   "Is Christ Church Catholic or Anglican?",
+   "It is an Anglican cathedral of the Church of Ireland."
+  ]
+ ],
+ "ready": [
+  "Use a toilet before you come, since the cathedral's are down 17 steps"
+ ],
+ "evidence": {
+  "story": "https://christchurchcathedral.ie/about/history/",
+  "transit": "https://christchurchcathedral.ie/find-us/",
+  "know": "https://christchurchcathedral.ie/accessibility/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Christchurch Place, Dublin 8, D08 TF98",
+ "place": {
+  "street": "Christchurch Place",
+  "postal": "D08 TF98"
+ }
+}

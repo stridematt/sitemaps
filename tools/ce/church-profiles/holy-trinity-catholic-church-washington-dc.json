@@ -1,0 +1,181 @@
+{
+ "slug": "holy-trinity-catholic-church-washington-dc",
+ "times": {
+  "status": "changed",
+  "source_url": "https://trinity.org/advent",
+  "quote": "Christmas Eve — Thursday, December 24 4:00 PM in The Church (livestreamed)",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the Church, 36th Street; livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In Trinity Hall, 3518 O Street NW",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the Chapel, by the Parish Center at 3513 N Street NW",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:45",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the Church",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:30",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the Church",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Lessons and Carols",
+    "note": "In the Church, before Midnight Mass",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page is missing the 11:30 PM Lessons and Carols, and lists three 4 PM Masses with no hint that they are in three different rooms: the Church, Trinity Hall and the Chapel.",
+ "transit": "Street parking is limited. Accessible parking is at the corners of 36th and O Streets, and the C91, D94 and D96 buses from Dupont Circle stop close by. The parish mentions the Georgetown Visitation school lot for Sunday Masses only.",
+ "svc_notes": {
+  "16:00": "Three Masses begin at once. The one in the Church is livestreamed; the others are in Trinity Hall on O Street and in the Chapel on N Street.",
+  "17:45": "Early evening Mass in the Church.",
+  "20:30": "Later evening Mass in the Church.",
+  "23:30": "Readings and carols in the Church that lead up to Midnight Mass."
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "The Church",
+   "note": "After Lessons and Carols",
+   "url": "https://trinity.org/advent"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:30 AM",
+   "what": "Christmas Day Mass",
+   "where": "The Church",
+   "note": "",
+   "url": "https://trinity.org/advent"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:30 AM",
+   "what": "Christmas Day Mass",
+   "where": "The Church",
+   "note": "Livestreamed",
+   "url": "https://trinity.org/advent"
+  }
+ ],
+ "story": {
+  "title": "A Georgetown parish with a church on either side of its history",
+  "paras": [
+   "Holy Trinity goes back to the late 1700s. Its first church, from the 1790s, is still in use as the Chapel of St. Ignatius. By the 1840s it was too small. The cornerstone of a new church was laid on July 8, 1849, after a downpour that stopped just in time, and the building was consecrated on June 15, 1851. In 2026 the parish marked its 175th anniversary with a Mass and a new piece of music.",
+   "This is a Jesuit parish in Georgetown, and it has been frank about its past. A history committee has written about slavery and segregation here, including the gallery set apart for Black worshippers. Black women of the parish ran a fair in 1850 that helped pay for the new church. In December parishioners also serve hot dinners to 50 guests a night in McKenna Hall."
+  ],
+  "source": {
+   "label": "Holy Trinity Church: its building and consecration",
+   "url": "https://trinity.org/wp-content/uploads/2026/03/HT-1851-church.pdf"
+  },
+  "sources": [
+   {
+    "label": "Holy Trinity Church: its building and consecration",
+    "url": "https://trinity.org/wp-content/uploads/2026/03/HT-1851-church.pdf"
+   },
+   {
+    "label": "175th anniversary",
+    "url": "https://trinity.org/anniversary/"
+   },
+   {
+    "label": "History committee",
+    "url": "https://trinity.org/history-committee/"
+   },
+   {
+    "label": "Advent 2026",
+    "url": "https://trinity.org/advent"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which room at 4 PM",
+   "p": "The Church is on 36th Street, Trinity Hall is at 3518 O Street, and the Chapel is reached through the Parish Center at 3513 N Street.",
+   "src": {
+    "label": "Hours, directions and parking",
+    "url": "https://trinity.org/directionsparking/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "From the corner of 36th and O, a ramp and sidewalk lead to the Church, Parish Center and Chapel.",
+   "src": {
+    "label": "Hours, directions and parking",
+    "url": "https://trinity.org/directionsparking/"
+   }
+  },
+  {
+   "h": "Watch from home",
+   "p": "The 4 PM Mass in the Church and the 11:30 AM Mass on Christmas Day are livestreamed.",
+   "src": {
+    "label": "Season of Advent 2026",
+    "url": "https://trinity.org/advent"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Why are there three Masses at 4 PM?",
+   "They are in three places at once: the Church, Trinity Hall and the Chapel."
+  ],
+  [
+   "Is there a Midnight Mass?",
+   "Yes, in the Church, with Lessons and Carols from 11:30 PM."
+  ],
+  [
+   "Is Holy Trinity a Jesuit parish?",
+   "Yes. It describes itself as a Jesuit Catholic parish."
+  ],
+  [
+   "Where can I park?",
+   "Street parking is limited. Accessible spaces are at the corners of 36th and O Streets."
+  ]
+ ],
+ "ready": [
+  "Agree on Church, Trinity Hall or Chapel if you are meeting people at 4 PM"
+ ],
+ "evidence": {
+  "story": "https://trinity.org/wp-content/uploads/2026/03/HT-1851-church.pdf",
+  "transit": "https://trinity.org/directionsparking/",
+  "know": "https://trinity.org/directionsparking/"
+ },
+ "checked": "2026-12-21"
+}

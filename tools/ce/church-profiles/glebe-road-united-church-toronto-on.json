@@ -1,0 +1,83 @@
+{
+ "slug": "glebe-road-united-church-toronto-on",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.gleberoadunited.org/2026/12/01/candlelight-christmas-eve-service/",
+  "quote": "Join Us Thursday, December 24th at 8:00 PM",
+  "services": [
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Candlelight Christmas Eve Service",
+    "note": "Carols, communion and candlelight",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Time is right. Our tradition field is empty: it belongs to the United Church of Canada. The service should carry the candlelight and communion tags.",
+ "tradition": "United Church",
+ "area": "Midtown",
+ "transit": "Take TTC Line 1 and walk north from Davisville station or south from Eglinton. The church lists free parking and accessible facilities.",
+ "svc_notes": {
+  "20:00": "The church describes a quiet evening of carols, communion and candlelight."
+ },
+ "story": {
+  "title": "A 1925 church shared by three congregations",
+  "paras": [
+   "Methodists were holding services around Davisville by the early 1850s. In 1887 they dedicated a church on the west side of Yonge Street, opposite Belsize Drive. The congregation moved to the present building at 20 Glebe Road East in 1925 and took the name Glebe Road United Church.",
+   "It is a shared home. The German United Church moved in with Glebe in 1974, and the Grace Toronto Japanese congregation worships here too. Music runs through its year, with a church choir and a carol sing each December with brass. This year's was on December 13, and the money raised went to Toronto's Out of the Cold program. Glebe Road also hosts a maker space with an eco art group, where people turn fabric scraps into pillows and patches."
+  ],
+  "source": {
+   "label": "About Glebe Road United",
+   "url": "https://www.gleberoadunited.org/about-us/"
+  },
+  "sources": [
+   {
+    "label": "Glebe Road United Church",
+    "url": "https://www.gleberoadunited.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking and access",
+   "p": "The church lists free parking and accessible facilities on its services page. It does not say where the lot is, so call 416-489-3172 if you need details.",
+   "src": {
+    "label": "Services",
+    "url": "https://www.gleberoadunited.org/services/"
+   }
+  },
+  {
+   "h": "Getting there",
+   "p": "It is between Davisville and Eglinton stations on Line 1.",
+   "src": {
+    "label": "Glebe Road United Church",
+    "url": "https://www.gleberoadunited.org/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is it a loud or a quiet service?",
+   "Quiet. The church calls it an evening of carols, communion and candlelight."
+  ],
+  [
+   "Is communion part of it?",
+   "Yes, the church includes communion in its description of the 8 PM service."
+  ],
+  [
+   "Which subway stop is closest?",
+   "The church gives two: walk north from Davisville or south from Eglinton."
+  ]
+ ],
+ "evidence": {
+  "story": "https://www.gleberoadunited.org/about-us/",
+  "transit": "https://www.gleberoadunited.org/",
+  "know": "https://www.gleberoadunited.org/services/"
+ },
+ "checked": "2026-12-21"
+}

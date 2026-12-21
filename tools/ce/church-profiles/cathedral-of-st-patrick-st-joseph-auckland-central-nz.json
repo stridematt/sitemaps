@@ -1,0 +1,159 @@
+{
+ "slug": "cathedral-of-st-patrick-st-joseph-auckland-central-nz",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf",
+  "quote": "5.30pm Carols 6.00pm Mass 8.00pm Carols 8.30pm Mass 10.30pm Carols 11.00pm Mass",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Vigil Mass",
+    "note": "Carols from 5:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:30",
+    "end": "",
+    "name": "Vigil Mass",
+    "note": "Carols from 8 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Vigil Mass",
+    "note": "Carols from 10:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The 11 PM Mass is listed only as 11:00pm. The church does not say it ends at midnight, so that wording should go.",
+ "transit": "The cathedral stands on Cathedral Square, a pedestrian mall where parking is not allowed. Te Waihorotiu Station is about an eight minute walk, and two nearby Wilson car parks offer a Mass discount.",
+ "svc_notes": {
+  "18:00": "The earliest Mass, with half an hour of carols first.",
+  "20:30": "Carols start at 8 PM.",
+  "23:00": "The late Mass, with carols from 10:30 PM."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf"
+  },
+  {
+   "when": "Fri, Dec 25 · 4:30 PM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf"
+  },
+  {
+   "when": "Thu, Dec 31 · 11:00 PM",
+   "what": "New Year's Eve Mass",
+   "where": "",
+   "note": "Solemnity of Mary, Mother of God",
+   "url": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf"
+  },
+  {
+   "when": "Fri, Jan 1 · 8:30 AM",
+   "what": "New Year's Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf"
+  }
+ ],
+ "story": {
+  "title": "The third church on Bishop Pompallier's ground",
+  "paras": [
+   "Jean Baptiste Pompallier, New Zealand's first Catholic bishop, was granted this site in 1841. A timber church opened in 1843 and was soon replaced by one of scoria, a volcanic stone, which became a cathedral in 1848. The brick church you see went up in two stages to designs from the Mahoney firm: nave and tower in 1884 and 1885, then the sanctuary in 1906 and 1907.",
+   "Look down as well as up. A glass panel in the floor shows the foundations of the 1848 scoria church, and the central aisle keeps cement tiles made locally that are thought to be the only ones of their kind left. Michael Joseph Savage, the country's first Labour prime minister, lay here until his memorial at Bastion Point was finished in 1943. The building is a Category 1 Historic Place."
+  ],
+  "source": {
+   "label": "Church history",
+   "url": "https://stpatricks.org.nz/church-history/"
+  },
+  "sources": [
+   {
+    "label": "Heritage New Zealand list entry",
+    "url": "https://www.heritage.org.nz/list-details/97/97"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking at Hobson Street",
+   "p": "The Wilson Farmers WP98 car park costs $4.50 for 3 hours through the ParkMate app with the code STPATS. The church says the discount works after 6 PM on weekdays, and that you pay on arrival.",
+   "src": {
+    "label": "Cathedral newsletter, December 20",
+    "url": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf"
+   }
+  },
+  {
+   "h": "Parking at Durham Lane",
+   "p": "This one is $3 for 3 hours. Carry your ticket to the cathedral and validate it at the machine by the noticeboards in the foyer.",
+   "src": {
+    "label": "Parking",
+    "url": "https://stpatricks.org.nz/parking/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The few spaces by the cathedral doors are reserved for disabled or authorised parking and must stay clear.",
+   "src": {
+    "label": "Parking",
+    "url": "https://stpatricks.org.nz/parking/"
+   }
+  },
+  {
+   "h": "Office closed",
+   "p": "The cathedral office is shut until January 12, so do not count on phoning with questions this week.",
+   "src": {
+    "label": "Cathedral newsletter, December 20",
+    "url": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "When do the carols start?",
+   "Half an hour before each Christmas Eve Mass: 5:30 PM, 8 PM and 10:30 PM."
+  ],
+  [
+   "Does the parking discount cover the 6 PM Mass?",
+   "The church says the rate applies after 6 PM on weekdays, so arriving for the 5:30 PM carols may cost the casual rate."
+  ],
+  [
+   "How far is the train?",
+   "Te Waihorotiu Station is about an eight minute walk, on both the East West and South City lines."
+  ]
+ ],
+ "ready": [
+  "Set up the ParkMate app before you leave home",
+  "Keep your Durham Lane ticket to validate in the foyer"
+ ],
+ "evidence": {
+  "story": "https://stpatricks.org.nz/church-history/",
+  "transit": "https://stpatricks.org.nz/parking/",
+  "know": "https://stpatricks.org.nz/wp-content/uploads/2026/12/20261220-4th-SUN-OF-ADVENT-website.pdf"
+ },
+ "checked": "2026-12-21"
+}

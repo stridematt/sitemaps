@@ -1,0 +1,138 @@
+{
+ "slug": "st-james-church-king-street-sydney-nsw",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://sjks.org.au/christmas2026/",
+  "quote": "December – Christmas Eve 6:15pm Christingle 10:30pm Midnight Eucharist",
+  "services": [
+   {
+    "time": "18:15",
+    "end": "19:15",
+    "name": "Christingle",
+    "note": "Children make and carry Christingles",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "00:00",
+    "name": "Midnight Eucharist (Night Eucharist of the Nativity)",
+    "note": "Sung by the Choir of St James'; begins in candlelight; livestreamed",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page says the 6:15 PM Christingle has a Nativity play. The church's page describes making Christingles and carrying them in procession, and does not mention a play.",
+ "svc_notes": {
+  "18:15": "Children make a Christingle from an orange, a red ribbon, sticks of sweets and a lit candle, then carry them in procession around the church. One hour.",
+  "22:30": "Starts in candlelight. Holy Communion sung by the Choir of St James', ending around midnight."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8 AM",
+   "what": "Sung Eucharist for Christmas Day",
+   "where": "St James' Church",
+   "note": "With the St James' Singers",
+   "url": "https://sjks.org.au/event/8am-sung-eucharist-for-christmas-day/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10 AM",
+   "what": "Choral Eucharist for Christmas Day",
+   "where": "St James' Church",
+   "note": "With procession; livestreamed",
+   "url": "https://sjks.org.au/event/10am-choral-eucharist-for-christmas-day/"
+  }
+ ],
+ "story": {
+  "title": "Designed by a convict, built by convicts, and meant to be a courthouse",
+  "paras": [
+   "St James' is the oldest church still standing in the City of Sydney. Francis Greenway, a convict, drew it as a courthouse to face Hyde Park Barracks. To save money Commissioner Bigge had the plan changed, adding a tower and steeple. Convicts from the Barracks built it, and the first service, in 1822, was held for them inside the unfinished walls to keep them out of the rain. It was consecrated in 1824. For five decades its 52 metre spire was the tallest thing in Sydney and ships steered by it.",
+   "Below the church is a vaulted crypt with a Children's Chapel painted in 1929, where Bible scenes are set on Sydney Harbour among local animals and flowers. The Sister Freda Mission still cooks a hot Sunday lunch for 60 to 100 people. The organ is new: Dobson of Iowa built it for the church's 200th anniversary in 2024."
+  ],
+  "source": {
+   "label": "St James' King Street: Our history",
+   "url": "https://sjks.org.au/about-us/history/"
+  },
+  "sources": [
+   {
+    "label": "Bicentennial Pipe Organ",
+    "url": "https://sjks.org.au/organ/"
+   },
+   {
+    "label": "Parish community",
+    "url": "https://sjks.org.au/community/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Lift out of order",
+   "p": "The church's site says its elevator is under maintenance. Call the parish office on (02) 8227 1300 if steps are a problem for you.",
+   "src": {
+    "label": "St James' King Street: Contact",
+    "url": "https://sjks.org.au/contact-us/"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "The 10:30 PM service on Christmas Eve and the 10 AM service on Christmas Day are listed for livestream.",
+   "src": {
+    "label": "St James' King Street: Online services",
+    "url": "https://sjks.org.au/online-services/"
+   }
+  },
+  {
+   "h": "Open every day",
+   "p": "You can visit any day for a look around or a quiet moment.",
+   "src": {
+    "label": "St James' King Street: Home",
+    "url": "https://sjks.org.au/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 6:15 PM Christingle is built around children, who make the Christingle themselves. The orange stands for the world, the ribbon for the blood of Jesus, the sweets and fruit for God's gifts, and the candle for Christ as light of the world."
+  ],
+  "links": [
+   {
+    "label": "Christingle at St James'",
+    "url": "https://sjks.org.au/event/christingle/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What is a Christingle?",
+   "An orange with a red ribbon, four sticks of fruit and sweets, and a lit candle on top. The church traces the custom to a children's service in Germany on Christmas Eve 1747."
+  ],
+  [
+   "What time does the Midnight Eucharist start?",
+   "It begins at 10:30 PM and is listed to end at midnight."
+  ],
+  [
+   "Which Christmas services have a choir?",
+   "The Choir of St James' sings at 10:30 PM on Christmas Eve, and the St James' Singers at 8 AM on Christmas Day. The 10 AM service is a Choral Eucharist."
+  ],
+  [
+   "Is there a lift?",
+   "The church says its elevator is being repaired, so phone the parish office before you come if you need it."
+  ]
+ ],
+ "ready": [
+  "Expect your children to hold a lit candle at the Christingle"
+ ],
+ "evidence": {
+  "story": "https://sjks.org.au/about-us/history/",
+  "know": "https://sjks.org.au/contact-us/"
+ },
+ "checked": "2026-12-21"
+}

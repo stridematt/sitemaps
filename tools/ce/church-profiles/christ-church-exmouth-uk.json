@@ -1,0 +1,118 @@
+{
+ "slug": "christ-church-exmouth-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://christchurchexmouth.co.uk/events",
+  "quote": "2026-12-24 16:00 Christingle Service",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christingle Service",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The time comes from the church's own ChurchSuite calendar, which its What's On page embeds. That calendar also shows a one hour Morning Prayer meeting at 9 AM on Dec 24, left out because it is the weekly prayer group. Our address and tradition are missing.",
+ "tradition": "Anglican",
+ "transit": "The church has no car park. It suggests free parking on the streets around it, or the pay and display car park by the Magnolia Centre, EX8 1HZ.",
+ "svc_notes": {
+  "16:00": "A Christingle service, listed to run for an hour."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Service",
+   "where": "",
+   "note": "Listed until 10:40 AM",
+   "url": "https://christchurchexmouth.co.uk/events"
+  },
+  {
+   "when": "Sun, Dec 27 · 6:30 PM",
+   "what": "Evening Prayer Meeting",
+   "where": "",
+   "note": "No morning service that Sunday",
+   "url": "https://christchurchexmouth.co.uk/events"
+  }
+ ],
+ "story": {
+  "title": "An independent start in a former Methodist church",
+  "paras": [
+   "In 1895 a group of evangelical members of the Church of England in Exmouth were unhappy with changes at the parish church. When the vicar and the bishop did not agree with them, they wrote to a bishop of the Reformed Episcopal Church instead. They met at the Beacon Hotel on April 10, 1896 and founded a church of their own, at first called Holy Trinity.",
+   "They bought the North Street building from the Wesleyan Methodists, who had put it up in 1872 and outgrown it, and Bishop Eldridge consecrated it on January 22, 1897. It filled so fast that extra seats were fixed to the ends of the pews in 1903. The congregation is still there today and belongs to the Anglican Convocation in Europe. On Christmas morning it keeps things short, with a service listed at 40 minutes."
+  ],
+  "source": {
+   "label": "Our story",
+   "url": "https://christchurchexmouth.co.uk/history"
+  },
+  "sources": [
+   {
+    "label": "Christ Church Exmouth",
+    "url": "https://christchurchexmouth.co.uk/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Look for free spaces on nearby streets, or use the pay and display by the Magnolia Centre.",
+   "src": {
+    "label": "Christ Church Exmouth",
+    "url": "https://christchurchexmouth.co.uk/"
+   }
+  },
+  {
+   "h": "No Sunday morning service",
+   "p": "The church is taking December 27 off in the morning. Only the 6:30 PM prayer meeting is on.",
+   "src": {
+    "label": "What's on",
+    "url": "https://christchurchexmouth.co.uk/events"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "At ordinary Sunday services there is a crèche with toys, comfortable chairs and a live stream of the service, and older children have their own groups. A Stay and Play for pre school children meets on Mondays, £2 a family. The church does not say if the crèche is open for the Christingle."
+  ],
+  "links": [
+   {
+    "label": "Children and families",
+    "url": "https://christchurchexmouth.co.uk/children"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is Christ Church part of the Church of England?",
+   "No. It says it belongs to the Anglican Convocation in Europe, and it was founded in 1896 by people who left the local parish church."
+  ],
+  [
+   "How long is the Christmas Day service?",
+   "The calendar lists it from 10 AM to 10:40 AM."
+  ],
+  [
+   "Is there a car park?",
+   "No, but the church says nearby streets have free parking."
+  ]
+ ],
+ "ready": [
+  "Try the Magnolia Centre car park, EX8 1HZ, if the streets are full"
+ ],
+ "evidence": {
+  "story": "https://christchurchexmouth.co.uk/history",
+  "transit": "https://christchurchexmouth.co.uk/",
+  "know": "https://christchurchexmouth.co.uk/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "29 North Street, Exmouth, EX8 1JZ",
+ "place": {
+  "street": "29 North Street",
+  "postal": "EX8 1JZ"
+ },
+ "church_site": "https://christchurchexmouth.co.uk/"
+}

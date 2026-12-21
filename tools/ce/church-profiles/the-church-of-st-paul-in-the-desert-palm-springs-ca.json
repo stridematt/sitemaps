@@ -1,0 +1,165 @@
+{
+ "slug": "the-church-of-st-paul-in-the-desert-palm-springs-ca",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stpauldesert.church/event/christmas-eve-family-service/",
+  "quote": "Christmas Eve — Family Service December 24 @ 4:00 pm - 5:00 pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Eve Family Service",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Christmas Eve Midnight Mass",
+    "note": "Starts at 11:00 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match, on the church's December 2026 calendar. Christmas Day at 10:30 AM, tonight's Blue Christmas and Epiphany are missing from our page. The website link should be the home page, since each event page covers only one service.",
+ "transit": "The church says parking is available on site and the campus is accessible for people with mobility needs. It is at 125 West El Alameda.",
+ "svc_notes": {
+  "16:00": "An hour set aside for families, on the church's calendar from 4 to 5 PM.",
+  "23:00": "Called Midnight Mass, though it begins an hour before midnight. The church will be dressed with poinsettias given in memory or thanks."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 6:00 PM",
+   "what": "Interfaith Blue Christmas",
+   "where": "St. Paul in the Desert",
+   "note": "A gentle Longest Night service for anyone carrying grief or stress",
+   "url": "https://stpauldesert.church/advent-2026/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Worship Service",
+   "where": "St. Paul in the Desert",
+   "note": "",
+   "url": "https://stpauldesert.church/event/christmas-day-worship-service/"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "Christmas Lessons and Carols",
+   "where": "St. Paul in the Desert",
+   "note": "",
+   "url": "https://stpauldesert.church/event/first-sunday-after-christmas/"
+  },
+  {
+   "when": "Wed, Jan 6 · 6:00 PM",
+   "what": "Epiphany and Three Kings' Day Eucharist",
+   "where": "St. Paul in the Desert",
+   "note": "Special coffee hour afterward",
+   "url": "https://stpauldesert.church/event/epiphany-3-kings-day-6pm-eucharist/"
+  }
+ ],
+ "story": {
+  "title": "A Palm Springs parish named for a hermit",
+  "paras": [
+   "This is not the St. Paul most people think of. In November 1938 the congregation took the name of Saint Paul the Hermit, the first of the Desert Fathers, remembered for prayer and humility. Local Episcopalians had been meeting since 1930 in a building lent by Palm Springs Community Church. They began their own church early in 1942 and held the first service in it on November 15 that year.",
+   "The colored windows came in the 1970s from Judson Studios of Los Angeles. A renovation finished in March 1996 enlarged the sanctuary, which now seats more than 400. Each December the parish makes a Las Posadas trip to a migrant shelter in Mexicali. After Christmas Day, volunteers carry the poinsettias from the church to members who cannot leave home."
+  ],
+  "source": {
+   "label": "St. Paul in the Desert: Who We Are",
+   "url": "https://stpauldesert.church/about/"
+  },
+  "sources": [
+   {
+    "label": "Who We Are",
+    "url": "https://stpauldesert.church/about/"
+   },
+   {
+    "label": "Advent 2026",
+    "url": "https://stpauldesert.church/advent-2026/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking and access",
+   "p": "There is parking on site, and the campus is accessible.",
+   "src": {
+    "label": "I'm New Here",
+    "url": "https://stpauldesert.church/im-new-here/"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "Anyone may receive in this church, or come forward for a blessing.",
+   "src": {
+    "label": "I'm New Here",
+    "url": "https://stpauldesert.church/im-new-here/"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "The church says you will see everything from sandals to suits.",
+   "src": {
+    "label": "I'm New Here",
+    "url": "https://stpauldesert.church/im-new-here/"
+   }
+  },
+  {
+   "h": "If you are new to this",
+   "p": "You do not need to know when to stand, sit or kneel. A bulletin guides you, and people nearby will help.",
+   "src": {
+    "label": "I'm New Here",
+    "url": "https://stpauldesert.church/im-new-here/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM is named as the family service and set down for one hour. The parish says children are a valued part of its worship. It does not list a nursery for Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve Family Service",
+    "url": "https://stpauldesert.church/event/christmas-eve-family-service/"
+   },
+   {
+    "label": "I'm New Here",
+    "url": "https://stpauldesert.church/im-new-here/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Does Midnight Mass at St. Paul in the Desert start at midnight?",
+   "No, it starts at 11 PM on December 24."
+  ],
+  [
+   "Do I have to be Episcopalian to come?",
+   "No. The church says many visitors come from other faiths or none."
+  ],
+  [
+   "Is there a service for people who are grieving?",
+   "Yes. Interfaith Blue Christmas is on Monday, December 21 at 6 PM."
+  ],
+  [
+   "Who was Saint Paul the Hermit?",
+   "The first of the Desert Fathers, known for a life of prayer and humility. The parish chose his name in 1938."
+  ]
+ ],
+ "ready": [
+  "For Midnight Mass, plan on 11 PM, not 12"
+ ],
+ "evidence": {
+  "story": "https://stpauldesert.church/about/",
+  "transit": "https://stpauldesert.church/im-new-here/",
+  "know": "https://stpauldesert.church/im-new-here/"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://stpauldesert.church/"
+}

@@ -1,0 +1,181 @@
+{
+ "slug": "good-shepherd-church-naperville-il",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://gshepchurch.org/",
+  "quote": "11:00 pm — Acoustic Candlelight Service",
+  "services": [
+   {
+    "time": "12:00",
+    "end": "",
+    "name": "All-Family Worship Service",
+    "note": "Contemporary, in the Sanctuary; livestreamed",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Contemporary and traditional services together",
+    "note": "Contemporary in the Sanctuary, traditional in the Chapel",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Contemporary Worship Service",
+    "note": "Nursery care; livestreamed",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Traditional Worship Service",
+    "note": "Full orchestra; livestreamed",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Acoustic Candlelight Service",
+    "note": "Ends at midnight; livestreamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Tradition was blank: the church's statement of beliefs gives its name as Good Shepherd Lutheran Church of Naperville.",
+ "tradition": "Lutheran",
+ "transit": "The church is at 1310 Shepherd Drive in Naperville. Any of its three main entrances will do for services, and greeters are inside each one.",
+ "svc_notes": {
+  "12:00": "The children's ministry team tells the Christmas story. It is meant for families with children from birth to 5th grade, and disability support is provided.",
+  "14:00": "Two services at once: a band in the Sanctuary, or hymns and a more traditional service in the Chapel. Nursery care is available.",
+  "16:00": "A contemporary service with nursery care.",
+  "19:00": "The traditional service, with a full orchestra.",
+  "23:00": "Acoustic music and candles, timed to finish at midnight."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 6:00 PM",
+   "what": "Blue Christmas prayer and worship",
+   "where": "Good Shepherd Church",
+   "note": "A quiet service for people finding the season hard",
+   "url": "https://gshepchurch.org/christmas"
+  },
+  {
+   "when": "Wed, Dec 23 · 5:00 PM",
+   "what": "Early Christmas Eve services",
+   "where": "Good Shepherd Church",
+   "note": "Contemporary in the Sanctuary, traditional in the Chapel; nursery care",
+   "url": "https://gshepchurch.org/christmas"
+  },
+  {
+   "when": "Sun, Dec 27 · 9:00 AM and 10:45 AM",
+   "what": "Christmas Sunday",
+   "where": "Good Shepherd Church",
+   "note": "Carols for the whole family; pajamas encouraged",
+   "url": "https://gshepchurch.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "Two styles of worship, one front door",
+  "paras": [
+   "Good Shepherd is a Lutheran congregation in Naperville that runs two kinds of worship side by side. In the Chapel there are hymns and a choir. In the Sanctuary there is a full band. On Christmas Eve that shows most at 2 PM, when both happen at the same moment and you simply pick a room, and at 7 PM, when the traditional service brings in a full orchestra. This was also the seventeenth December of Encounter Christmas, its evening of carols and reflection.",
+   "It puts real work into welcoming children with disabilities. Its Fusion ministry offers one to one buddies, visual schedules, a sensory room and quiet spaces, and a free monthly Buddy Break gives parents a morning off while children and their siblings play."
+  ],
+  "source": {
+   "label": "Good Shepherd, plan your visit",
+   "url": "https://gshepchurch.org/plan-your-first-time"
+  },
+  "sources": [
+   {
+    "label": "Fusion disability ministry",
+    "url": "https://gshepchurch.org/disability"
+   },
+   {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://gshepchurch.org/christmas"
+   },
+   {
+    "label": "What we believe",
+    "url": "https://gshepchurch.org/what-we-believe"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Nursery",
+   "p": "Nursery care is listed for the 2 PM and 4 PM services on December 24 and for the early service on December 23.",
+   "src": {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://gshepchurch.org/christmas"
+   }
+  },
+  {
+   "h": "Seats at noon",
+   "p": "The church warns that the noon family service fills up and suggests coming early if you need seats together.",
+   "src": {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://gshepchurch.org/christmas"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "The noon, 4 PM, 7 PM and 11 PM services are marked for livestream. The 2 PM services are not.",
+   "src": {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://gshepchurch.org/christmas"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Noon is the service made for children, led by the children's ministry team. If you would rather have nursery care, look at 2 PM or 4 PM. Families who need disability support can write to the Fusion team ahead of time."
+  ],
+  "links": [
+   {
+    "label": "Children's ministry",
+    "url": "https://gshepchurch.org/childrens"
+   },
+   {
+    "label": "Fusion disability ministry",
+    "url": "https://gshepchurch.org/disability"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can we come before Christmas Eve?",
+   "Yes. The church holds an early Christmas Eve at 5 PM on Wednesday, December 23, in both styles."
+  ],
+  [
+   "Which service has the orchestra?",
+   "The 7 PM traditional service."
+  ],
+  [
+   "Is there support for a child with disabilities?",
+   "Yes. Support is planned for the noon service on December 24 and the 5 PM service on December 23."
+  ],
+  [
+   "Can the kids really wear pajamas?",
+   "Yes, on Christmas Sunday, December 27. The church encourages it for adults as well."
+  ]
+ ],
+ "ready": [
+  "At 2 PM, choose the Sanctuary for a band or the Chapel for hymns"
+ ],
+ "evidence": {
+  "story": "https://gshepchurch.org/plan-your-first-time",
+  "transit": "https://gshepchurch.org/plan-your-first-time",
+  "know": "https://gshepchurch.org/christmas"
+ },
+ "checked": "2026-12-21"
+}

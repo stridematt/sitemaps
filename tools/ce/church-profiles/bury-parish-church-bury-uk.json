@@ -1,0 +1,141 @@
+{
+ "slug": "bury-parish-church-bury-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.buryparishchurch.com/christmas",
+  "quote": "Thursday 24th December - 15:30 Christingle Service",
+  "services": [
+   {
+    "time": "15:30",
+    "end": "16:30",
+    "name": "Christingle Service",
+    "note": "About 1 hour; collection for The Children's Society",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "19:45",
+    "name": "First Mass of Christmas with Blessing of the Crib",
+    "note": "About 1 hour 15 minutes, with choir and candles",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our address is only the town. The church gives The Rock, Bury, Greater Manchester, BL9 0YB, and it has its own website with a Christmas 2026 page.",
+ "transit": "The church stands at the top of the town centre, a short walk from Bury Interchange past the Millgate shopping centre. For a sat nav it suggests BL9 0LA, and it lists accessible parking near the main entrance.",
+ "svc_notes": {
+  "15:30": "A yearly Christmas Eve gathering with Christingles and carols, listed at one hour. There is a chance to give to The Children's Society.",
+  "18:30": "The crib is blessed at this first Mass of Christmas. The listing mentions candlelight and the choir, and allows an hour and a quarter."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8 AM",
+   "what": "Christmas Day Holy Communion",
+   "where": "Bury Parish Church",
+   "note": "Book of Common Prayer, about 45 minutes",
+   "url": "https://www.buryparishchurch.com/christmas"
+  },
+  {
+   "when": "Fri, Dec 25 · 10 AM",
+   "what": "Christmas Day Family Eucharist",
+   "where": "Bury Parish Church",
+   "note": "With carols, about 1 hour",
+   "url": "https://www.buryparishchurch.com/christmas"
+  }
+ ],
+ "story": {
+  "title": "A Victorian church turning 150, with a steeple that is older still",
+  "paras": [
+   "Look closely at Bury Parish Church and you are seeing two buildings. The steeple went up in 1842. The church beside it was designed later by J. S. Crowther on a far bigger scale, took five years to build, and was consecrated on 2 February 1876. A narthex was added to join them. The parish has spent 2026 marking 150 years in this building, though there has been a church on the hill for more than 1,000 years.",
+   "Children can hunt for more than 150 carved stone heads, many said to show people from the parish, and for a green man on the north wall. The tower has a memorial with both a walrus and an elephant. Colours of the Lancashire Fusiliers hang around the nave, because this was their garrison church. The choir has sung week long residencies at cathedrals including Canterbury, Gloucester and Christ Church, Oxford."
+  ],
+  "source": {
+   "label": "Bury Parish Church: History",
+   "url": "https://www.buryparishchurch.com/history"
+  },
+  "sources": [
+   {
+    "label": "Bury Parish Church: Choir",
+    "url": "https://www.buryparishchurch.com/musicchoir"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking and path works",
+   "p": "Work to save the 400 year old ledger stones on the path to the main entrance began on 28 September and was planned for around 12 weeks. The church said there would be no parking and limited access on the north side while it lasts, so check before you drive.",
+   "src": {
+    "label": "Bury Parish Church: Groundworks",
+    "url": "https://www.buryparishchurch.com/latest/2026/10/1/groundworks-begin-on-28-september"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "There is a ramp to the main entrance, space for wheelchairs in the main seating, a wheelchair to borrow, a hearing loop and an accessible toilet. Guide dogs are welcome.",
+   "src": {
+    "label": "Bury Parish Church: Accessibility",
+    "url": "https://www.buryparishchurch.com/accessibility-directions"
+   }
+  },
+  {
+   "h": "Baby changing",
+   "p": "The accessible toilet inside the church has baby changing facilities.",
+   "src": {
+    "label": "Bury Parish Church: Accessibility",
+    "url": "https://www.buryparishchurch.com/accessibility-directions"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Christingle at 3:30 PM is the one to pick with young children. If you would rather come on the day itself, the 10 AM service on Christmas morning is a family Eucharist with carols."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Bury Parish Church",
+    "url": "https://www.buryparishchurch.com/christmas"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What happens at the First Mass of Christmas?",
+   "The crib is blessed during the 6:30 PM service on Christmas Eve. The listing mentions candlelight and the choir."
+  ],
+  [
+   "Is there a late night Mass?",
+   "The church's Christmas 2026 list has nothing later than 6:30 PM on Christmas Eve."
+  ],
+  [
+   "Is the church step free?",
+   "The church says a ramp leads to the main entrance and that a wheelchair is there to borrow."
+  ],
+  [
+   "Which postcode should I use for sat nav?",
+   "The church suggests BL9 0LA for drivers, although its postal address is BL9 0YB."
+  ]
+ ],
+ "ready": [
+  "Bring some change or a card for The Children's Society collection at the Christingle"
+ ],
+ "evidence": {
+  "story": "https://www.buryparishchurch.com/history",
+  "transit": "https://www.buryparishchurch.com/accessibility-directions",
+  "know": "https://www.buryparishchurch.com/accessibility-directions"
+ },
+ "checked": "2026-12-21",
+ "address_line": "The Rock, Bury, Greater Manchester, BL9 0YB",
+ "place": {
+  "street": "The Rock",
+  "postal": "BL9 0YB"
+ },
+ "church_site": "https://www.buryparishchurch.com/"
+}

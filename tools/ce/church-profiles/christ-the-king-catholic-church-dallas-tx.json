@@ -1,0 +1,163 @@
+{
+ "slug": "christ-the-king-catholic-church-dallas-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.ctkdallas.org/parish-events/christmas-mass-schedule-2026",
+  "quote": "Church: 4 PM, 6 PM, 8 PM, 10 PM",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the church",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:15",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the Community Center",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the church",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:15",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the Community Center",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the church",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the church",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "",
+ "svc_notes": {
+  "16:15": "Held in the Community Center, the building with the basketball courts, not in the church.",
+  "18:15": "Held in the Community Center, not in the church.",
+  "22:00": "The last Mass of the night. The parish lists no Mass at midnight."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8:00 AM, 10:00 AM, 12:00 PM",
+   "what": "Christmas Day Mass",
+   "where": "Christ the King, church",
+   "note": "None in the Community Center",
+   "url": "https://www.ctkdallas.org/parish-events/christmas-mass-schedule-2026"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:30 PM",
+   "what": "Vigil Mass for Mary, Mother of God",
+   "where": "Christ the King",
+   "note": "",
+   "url": "https://www.ctkdallas.org/parish-events/solemnity-of-mary-2027"
+  },
+  {
+   "when": "Fri, Jan 1 · 8:00 AM and 5:30 PM",
+   "what": "Mass for Mary, Mother of God",
+   "where": "Christ the King",
+   "note": "",
+   "url": "https://www.ctkdallas.org/parish-events/solemnity-of-mary-2027"
+  }
+ ],
+ "story": {
+  "title": "From a wooden church among a few houses to a crowned bell tower",
+  "paras": [
+   "When Bishop Joseph Lynch announced this parish in October 1940, only one family, the O'Connors, had a home between Preston Road and the railroad apart from a few houses nearby. They sold land for the church and gave more. The first Mass was said in a temporary wooden church on June 8, 1941, and houses soon followed.",
+   "After the war the parish outgrew everything it built. In 1953 a committee toured churches from Ohio to California for ideas, 190 volunteers canvassed the parish in one day, and they beat a $500,000 goal by $150,000. Architect Edward Schulte of Cincinnati designed the buff brick church, dedicated on the feast of Christ the King, October 30, 1955. Its bell tower rises more than 140 feet and carries three crowns under the cross, for Christ as king and for the Trinity."
+  ],
+  "source": {
+   "label": "Christ the King, our history",
+   "url": "https://www.ctkdallas.org/history-catholic-church-dallas"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Two locations at once",
+   "p": "Masses 15 minutes apart are in different buildings. The 4:15 PM and 6:15 PM Masses are in the Community Center; the parish has a campus map on its website.",
+   "src": {
+    "label": "Our Campus",
+    "url": "https://www.ctkdallas.org/campus-catholic-church-dallas"
+   }
+  },
+  {
+   "h": "Nursery",
+   "p": "The parish nursery does not return until January 10, 2027, and then only for Sunday Masses, so plan on keeping little ones with you.",
+   "src": {
+    "label": "CTK nursery registration",
+    "url": "https://www.ctkdallas.org/parish-events/nursery-registration-2027"
+   }
+  },
+  {
+   "h": "Food and gum",
+   "p": "The parish asks people not to bring food or drink, or chew gum, in the church.",
+   "src": {
+    "label": "I'm New",
+    "url": "https://www.ctkdallas.org/join-catholic-church-dallas-tx"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a midnight Mass at Christ the King?",
+   "No. The last Christmas Eve Mass is at 10 PM."
+  ],
+  [
+   "What is the difference between the 4 PM and 4:15 PM Masses?",
+   "The place. The 4 PM Mass is in the church and the 4:15 PM Mass is in the Community Center."
+  ],
+  [
+   "We are not Catholic. What do we do at communion?",
+   "The parish invites people who are not receiving to join the line and ask for a blessing."
+  ],
+  [
+   "Do we need to know the responses?",
+   "No. The parish says to listen, follow those around you and not worry about mistakes."
+  ]
+ ],
+ "ready": [
+  "Check whether your Mass is in the church or the Community Center"
+ ],
+ "evidence": {
+  "story": "https://www.ctkdallas.org/history-catholic-church-dallas",
+  "know": "https://www.ctkdallas.org/campus-catholic-church-dallas"
+ },
+ "checked": "2026-12-21"
+}

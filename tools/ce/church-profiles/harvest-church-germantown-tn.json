@@ -1,0 +1,103 @@
+{
+ "slug": "harvest-church-germantown-tn",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://harvestmemphis.churchcenter.com/registrations/events/4007602",
+  "quote": "services will be at 3pm and 5pm on Thursday, December 24",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Christmas Eve Service",
+    "note": "Free sign up; waitlist only as of Dec 21",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Christmas Eve Service",
+    "note": "Free sign up; places open as of Dec 21",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The 3 PM service has moved to a waitlist on the church's sign up page (checked Dec 21). The 5 PM service still had 582 places.",
+ "transit": "The campus is at the corner of Forest Hill Irene and Winchester roads. The church's map shows ways in from Forest Hill Irene, Winchester and Southwind Park Cove, with parking on several sides of the building.",
+ "svc_notes": {
+  "15:00": "One hour. The sign up page showed a waitlist on Dec 21.",
+  "17:00": "One hour. The sign up page showed 582 free places left on Dec 21."
+ },
+ "story": {
+  "title": "A Germantown church that keeps planting others",
+  "paras": [
+   "Harvest Church meets on a campus at Forest Hill Irene and Winchester, led by Dr. Kennon Vaughan. It describes itself as gospel centered and puts making disciples and starting churches near the top of its list. That shows in the congregations it counts as church plants: Eastside Community Church and Midtown Baptist Church in Memphis, Harvest DeSoto, and Mosaic Church in College Station, Texas.",
+   "Family sits high on the list too. The church calls itself a family of families and says parents are the first people to teach children the faith, with the church there to back them up. During the week it runs a Parents Day Out program on Tuesdays and Thursdays in the school year. The campus map puts a coffee bar in the lobby and kids check in just off it."
+  ],
+  "source": {
+   "label": "Harvest Church: Core values",
+   "url": "https://www.harvestmemphis.org/core-values"
+  },
+  "sources": [
+   {
+    "label": "Church planting partners",
+    "url": "https://www.harvestmemphis.org/church-planting-partners"
+   },
+   {
+    "label": "Parents Day Out",
+    "url": "https://www.harvestmemphis.org/pdo"
+   },
+   {
+    "label": "What to expect and campus map",
+    "url": "https://www.harvestmemphis.org/what-to-expect"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Signing up",
+   "p": "It is free. The church asks everyone to register with the size of their party and the service they plan to attend. On Dec 21 the 3 PM service was waitlist only.",
+   "src": {
+    "label": "Harvest Church: Christmas Eve sign up",
+    "url": "https://harvestmemphis.churchcenter.com/registrations/events/4007602"
+   }
+  },
+  {
+   "h": "Entrances",
+   "p": "The campus map shows the lobby between the children's wing and the worship center, with doors from the parking on both sides.",
+   "src": {
+    "label": "Harvest Church: What to expect",
+    "url": "https://www.harvestmemphis.org/what-to-expect"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is the 3 PM service full?",
+   "On Dec 21 the sign up page offered only a waitlist for 3 PM. The 5 PM service had 582 places left."
+  ],
+  [
+   "Does it cost anything?",
+   "No. Both services are free on the sign up page."
+  ],
+  [
+   "Is there childcare on Christmas Eve?",
+   "The sign up page does not mention any. On Sundays there are classes from 3 months to 5th grade, so ask the office at 901 737 6161 before you plan around it."
+  ],
+  [
+   "How long is the service?",
+   "The church lists each one as an hour, 3 PM to 4 PM and 5 PM to 6 PM."
+  ]
+ ],
+ "ready": [
+  "Register your party, and choose 5 PM if you need guaranteed places"
+ ],
+ "evidence": {
+  "story": "https://www.harvestmemphis.org/core-values",
+  "transit": "https://www.harvestmemphis.org/what-to-expect",
+  "know": "https://harvestmemphis.churchcenter.com/registrations/events/4007602"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://www.harvestmemphis.org/"
+}

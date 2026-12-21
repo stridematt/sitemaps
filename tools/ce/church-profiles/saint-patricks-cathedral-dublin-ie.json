@@ -1,0 +1,178 @@
+{
+ "slug": "saint-patricks-cathedral-dublin-ie",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.stpatrickscathedral.ie/worship/",
+  "quote": "11:05 Eucharist 16:00 A Festival of Nine Lessons and Carols",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "A Festival of Nine Lessons and Carols",
+    "note": "Tickets required and fully booked; live on RTÉ Radio 1",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The 4 PM carol service is now fully booked, so our line saying tickets will be available shortly is out of date. The church also lists an 11:05 AM Eucharist on Dec 24 that our page does not have.",
+ "area": "The Liberties",
+ "transit": "The cathedral is at the junction of Patrick Street and Upper Kevin Street, with several bus stops outside. City centre parking is limited, though the council keeps a small number of disabled bays on the Cathedral Close.",
+ "svc_notes": {
+  "16:00": "Sung by the Cathedral Choir, with music by Howells, Wallen, Rutter, Chilcott and Nicholson on the December music list."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 11:05 AM",
+   "what": "Said Eucharist",
+   "where": "",
+   "note": "In the Lady Chapel, no ticket needed",
+   "url": ""
+  },
+  {
+   "when": "Mon, Dec 21 · 5:30 PM",
+   "what": "Choral Evensong",
+   "where": "",
+   "note": "Sung by the Cathedral Choir",
+   "url": "https://www.stpatrickscathedral.ie/worship/"
+  },
+  {
+   "when": "Mon, Dec 21 · 8:00 PM",
+   "what": "Christmas by Candlelight concert",
+   "where": "",
+   "note": "€45 to €60 plus booking fee",
+   "url": "https://www.stpatrickscathedral.ie/event/christmas-by-candlelight-21-12-26/"
+  },
+  {
+   "when": "Wed, Dec 23 · 4:00 PM",
+   "what": "The Snowman, told with the choristers",
+   "where": "",
+   "note": "Free but sold out",
+   "url": "https://www.stpatrickscathedral.ie/event/the-snowman-2/"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:15 AM",
+   "what": "Said Eucharist",
+   "where": "Lady Chapel",
+   "note": "",
+   "url": "https://www.stpatrickscathedral.ie/worship/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:15 AM",
+   "what": "Choral Eucharist",
+   "where": "",
+   "note": "Sung by the Cathedral Choir",
+   "url": "https://www.stpatrickscathedral.ie/worship/"
+  },
+  {
+   "when": "Sat, Jan 2 · 8:00 PM",
+   "what": "Viennese Christmas Spectacular by Candlelight",
+   "where": "",
+   "note": "€35 to €58",
+   "url": "https://www.stpatrickscathedral.ie/event/viennese-christmas-spectacular-by-candlelight-2-1-27/"
+  }
+ ],
+ "story": {
+  "title": "The cathedral of Jonathan Swift and the hole in the door",
+  "paras": [
+   "Archbishop John Comyn raised St Patrick's to cathedral status, and a later archbishop, Luke, built most of the present church between 1220 and 1259. Luke had lost his sight by the time it was finished and never saw the result. The site was chosen for a well that tradition links to Saint Patrick, who is said to have baptised converts there about 1,500 years ago. Benjamin Lee Guinness paid for a full rescue of the building in the 1860s.",
+   "Jonathan Swift, author of Gulliver's Travels, was dean here and is buried inside. Children tend to remember the old chapter house door in the north transept. In 1492 Gerald FitzGerald had a hole cut in it and put his arm through to offer peace to the Butlers hiding on the other side. The choir school has been singing here since 1432, and its choir leads the Christmas Eve carols."
+  ],
+  "source": {
+   "label": "The history of the building",
+   "url": "https://www.stpatrickscathedral.ie/the-history-of-the-building/"
+  },
+  "sources": [
+   {
+    "label": "The Door of Reconciliation",
+    "url": "https://www.stpatrickscathedral.ie/the-door-of-reconciliation/"
+   },
+   {
+    "label": "Life and history",
+    "url": "https://www.stpatrickscathedral.ie/about/life-and-history/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Tickets",
+   "p": "The 4 PM carol service is ticket only and the cathedral says it is fully booked. The 11:05 AM Eucharist needs no ticket.",
+   "src": {
+    "label": "Worship and music",
+    "url": "https://www.stpatrickscathedral.ie/worship/"
+   }
+  },
+  {
+   "h": "Listen from home",
+   "p": "RTÉ Radio 1 carries the carol service live, a good fallback for a family without tickets.",
+   "src": {
+    "label": "Worship and music",
+    "url": "https://www.stpatrickscathedral.ie/worship/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The south west entrance on Saint Patrick's Close has a ramp that staff operate, and there is an accessible toilet inside. A hearing loop covers the cathedral.",
+   "src": {
+    "label": "FAQs",
+    "url": "https://www.stpatrickscathedral.ie/faq/"
+   }
+  },
+  {
+   "h": "Bags and buggies",
+   "p": "There is no cloakroom and no space to store luggage or buggies, and bags may be checked.",
+   "src": {
+    "label": "FAQs",
+    "url": "https://www.stpatrickscathedral.ie/faq/"
+   }
+  },
+  {
+   "h": "Closed to sightseers",
+   "p": "The cathedral is shut to visitors on December 24, 25 and 26, so only the services are open.",
+   "src": {
+    "label": "Worship and music",
+    "url": "https://www.stpatrickscathedral.ie/worship/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "On ordinary visiting days the Welcome Desk hands younger children an activity booklet and crayons, and older ones can use the Discovery Space, with brass rubbings and cathedral models to build. That is for visiting hours, so save it for a day after Christmas."
+  ],
+  "links": [
+   {
+    "label": "Family visits",
+    "url": "https://www.stpatrickscathedral.ie/learn/families/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can I still get a ticket for the Christmas Eve carols?",
+   "No. The cathedral lists the 4 PM service as fully booked."
+  ],
+  [
+   "Can I hear the service without a ticket?",
+   "Yes. It is broadcast live on RTÉ Radio 1."
+  ],
+  [
+   "Do I have to pay to go to a service?",
+   "No. The cathedral charges sightseers, but entry is free for anyone who comes to worship."
+  ],
+  [
+   "Is there somewhere to leave a buggy?",
+   "No. The cathedral says it cannot store strollers or luggage, so you keep them with you."
+  ]
+ ],
+ "ready": [
+  "Bring your ticket for the 4 PM service",
+  "Tune to RTÉ Radio 1 if you missed out on tickets"
+ ],
+ "evidence": {
+  "story": "https://www.stpatrickscathedral.ie/the-history-of-the-building/",
+  "transit": "https://www.stpatrickscathedral.ie/access-welcome-guide/",
+  "know": "https://www.stpatrickscathedral.ie/faq/"
+ },
+ "checked": "2026-12-21"
+}

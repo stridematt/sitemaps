@@ -1,0 +1,176 @@
+{
+ "slug": "st-thomas-aquinas-catholic-parish-madison-wi",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf",
+  "quote": "Thursday, December 24: 4:00 p.m. Family Mass; 6:30 p.m. Bilingual Mass; 9:00 p.m. Mass",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Family Mass",
+    "note": "Children's Pageant at 3:30 PM",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "",
+    "name": "Bilingual Mass",
+    "note": "English and Spanish",
+    "tags": [
+     "communion"
+    ],
+    "lang": "en, es"
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Vigil Mass",
+    "note": "Incense will be used",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The note on our 6:30 PM Mass is cut off (In bil); it should say bilingual, English and Spanish. Our page also misses the 3:30 PM Children's Pageant before the 4 PM Family Mass, and that the 1 PM Mass on Christmas Day is in Spanish. Tradition is blank and should be Catholic. Times come from the parish bulletin of December 13 and match the December 20 bulletin and the parish website.",
+ "tradition": "Catholic",
+ "svc_notes": {
+  "16:00": "The Family Mass. The Children's Pageant is half an hour before it.",
+  "18:30": "Celebrated in English and Spanish together.",
+  "21:00": "The late Mass of the evening. The bulletin notes that incense will be used."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 5:30 PM",
+   "what": "Blue Christmas Mass",
+   "where": "",
+   "note": "For anyone grieving; refreshments and conversation in the Social Hall afterward",
+   "url": "https://container.parishesonline.com/bulletins/01/1297/20261220B.pdf"
+  },
+  {
+   "when": "Thu, Dec 24 · 3:30 PM",
+   "what": "Children's Pageant",
+   "where": "",
+   "note": "Just before the 4 PM Family Mass",
+   "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+  },
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "Incense will be used",
+   "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+  },
+  {
+   "when": "Fri, Dec 25 · 1:00 PM",
+   "what": "Christmas Day Mass in Spanish",
+   "where": "",
+   "note": "",
+   "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+  },
+  {
+   "when": "Thu, Dec 31 · 6:30 PM",
+   "what": "Mary, Mother of God, vigil",
+   "where": "",
+   "note": "Bilingual Mass",
+   "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+  },
+  {
+   "when": "Fri, Jan 1 · 9:00 AM",
+   "what": "Mary, Mother of God",
+   "where": "",
+   "note": "Spanish Mass at 1 PM",
+   "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+  }
+ ],
+ "story": {
+  "title": "One parish, two languages, on Madison's west side",
+  "paras": [
+   "St. Thomas Aquinas prints its bulletin with English on one side of the page and Spanish on the other, and its week follows the same pattern. Sunday Masses are in English in the morning and Spanish at 1 PM, and on many weekdays there is a Mass in each language. Earlier in December the parish gathered for a bilingual Mass and dancing in honor of Our Lady of Guadalupe, and unveiled a new image of her that is a certified replica of the one in Mexico City.",
+   "Father Lawrence Oparaji is the pastor. In his Advent letter he asked regular members to park farther out and spread through the pews, so that guests at Christmas have the close spaces and someone nearby to help them find the page. The parish gives in quiet ways too: a monthly meal at Luke House, and just over $50,000 raised on Giving Tuesday for local outreach."
+  ],
+  "source": {
+   "label": "St. Thomas Aquinas bulletin, December 13, 2026",
+   "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+  },
+  "sources": [
+   {
+    "label": "St. Thomas Aquinas bulletin, December 20, 2026",
+    "url": "https://container.parishesonline.com/bulletins/01/1297/20261220B.pdf"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The pastor has asked regular parishioners to leave the nearest spaces for older people, parents with small children and visitors.",
+   "src": {
+    "label": "Parish bulletin, December 13",
+    "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+   }
+  },
+  {
+   "h": "Incense",
+   "p": "It will be used at the 9 PM Mass on Christmas Eve and the 10 AM Mass on Christmas Day. Pick another Mass if it bothers you.",
+   "src": {
+    "label": "Parish bulletin, December 13",
+    "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+   }
+  },
+  {
+   "h": "If Christmas is hard this year",
+   "p": "A Blue Christmas Mass on December 22 at 5:30 PM is followed by simple refreshments and time to talk.",
+   "src": {
+    "label": "Parish bulletin, December 20",
+    "url": "https://container.parishesonline.com/bulletins/01/1297/20261220B.pdf"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The pageant comes first and the Family Mass follows it, so you can do both in one visit. As for noise, the pastor told parishioners to greet families with crying babies warmly, because a church that is not crying is dying."
+  ],
+  "links": [
+   {
+    "label": "Christmas schedule in the parish bulletin",
+    "url": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a children's pageant at St. Thomas Aquinas on Christmas Eve?",
+   "Yes, at 3:30 PM, just ahead of the Family Mass."
+  ],
+  [
+   "Is there a Christmas Mass in Spanish?",
+   "The 6:30 PM Mass on Christmas Eve is bilingual, and the 1 PM Mass on Christmas Day is in Spanish."
+  ],
+  [
+   "Which Masses use incense?",
+   "The bulletin marks the 9 PM Mass on December 24 and the 10 AM Mass on December 25."
+  ]
+ ],
+ "ready": [
+  "Come for the 3:30 PM pageant if you plan on the Family Mass"
+ ],
+ "evidence": {
+  "story": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf",
+  "know": "https://container.parishesonline.com/bulletins/01/1297/20261213B.pdf"
+ },
+ "checked": "2026-12-21"
+}

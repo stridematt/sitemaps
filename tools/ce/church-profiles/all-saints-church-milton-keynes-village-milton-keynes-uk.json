@@ -1,0 +1,162 @@
+{
+ "slug": "all-saints-church-milton-keynes-village-milton-keynes-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.allsaintschurchmkvillage.co.uk/2026/12/09/all-saints-christmas-services/",
+  "quote": "Thursday 24th December, Christmas Eve 3pm & 4pm All Saints, Milton Keynes Village",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "15:45",
+    "name": "Crib Service",
+    "note": "Nativity story with carols",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "16:45",
+    "name": "Crib Service",
+    "note": "Same as the 3 PM service",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "00:30",
+    "name": "Midnight Communion",
+    "note": "Traditional communion with carols",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match the church calendar and its Christmas 2026 flyer, which reads Thursday 24th December.",
+ "transit": "The church is on Willen Road in Milton Keynes Village, across the green from the village hall. Its Church of England page lists parking and step free access.",
+ "svc_notes": {
+  "15:00": "A family retelling of the nativity that introduces each character, with carols, in about 45 minutes. The church runs it twice because so many people come.",
+  "16:00": "The flyer calls the two crib services identical, so pick the time that suits nap and tea.",
+  "23:30": "A traditional service of Holy Communion with carols, lasting about an hour."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 2:00 PM",
+   "what": "Tuesday Afternoon Tea",
+   "where": "Milton Keynes Village Hall",
+   "note": "Drop in until 4 PM",
+   "url": "https://www.allsaintschurchmkvillage.co.uk/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Communion",
+   "where": "",
+   "note": "Informal; wear a Christmas jumper or bring a favourite present",
+   "url": "https://www.allsaintschurchmkvillage.co.uk/"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:15 AM",
+   "what": "Simple Sunday Service",
+   "where": "",
+   "note": "Refreshments afterwards",
+   "url": "https://www.allsaintschurchmkvillage.co.uk/"
+  },
+  {
+   "when": "Sun, Jan 3 · 11:15 AM",
+   "what": "Simple Sunday Communion",
+   "where": "",
+   "note": "Refreshments afterwards",
+   "url": "https://www.allsaintschurchmkvillage.co.uk/"
+  }
+ ],
+ "story": {
+  "title": "The village church behind the city's name",
+  "paras": [
+   "Milton Keynes took its name from this village, and All Saints stands at the heart of it. The church you see was largely built in about 1330 by the lord of the manor, Philip de Aylesbury. He kept the chancel arch of an older church from around 1200. It sits off centre from the nave, and local historians are not certain why. The masonry is finer than a village church would usually have had.",
+   "In 1864 the architect G.E. Street led a major restoration and gave the nave its steep tiled roof. The small porch by the north door looks old but dates from 2009, and holds the toilets. All Saints now belongs to the Walton Churches Partnership, where Church of England, Baptist, Methodist, United Reformed and Roman Catholic ministers work side by side."
+  ],
+  "source": {
+   "label": "All Saints history",
+   "url": "https://www.allsaintschurchmkvillage.co.uk/our-history/"
+  },
+  "sources": [
+   {
+    "label": "All Saints history",
+    "url": "https://www.allsaintschurchmkvillage.co.uk/our-history/"
+   },
+   {
+    "label": "Two Villages Archive Trust",
+    "url": "https://www.mkheritage.org.uk/tva/all-saints-church/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Two crib services",
+   "p": "The church expects large numbers, so the same service runs at 3 PM and again at 4 PM.",
+   "src": {
+    "label": "All Saints home page",
+    "url": "https://www.allsaintschurchmkvillage.co.uk/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Step free access, a wheelchair, a hearing loop and an accessible toilet are listed.",
+   "src": {
+    "label": "Church of England facilities page",
+    "url": "https://www.achurchnearyou.com/church/4680/facilities/"
+   }
+  },
+  {
+   "h": "Baby changing",
+   "p": "Baby changing facilities are listed at the church.",
+   "src": {
+    "label": "Church of England facilities page",
+    "url": "https://www.achurchnearyou.com/church/4680/facilities/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The crib services tell the nativity one character at a time and are done in 45 minutes. On Christmas morning children are invited to bring a favourite present. In term time there is Children's Church every other Sunday and a children's choir for ages 7 and up."
+  ],
+  "links": [
+   {
+    "label": "Children and youth",
+    "url": "https://www.allsaintschurchmkvillage.co.uk/children-youth/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Are the two crib services different?",
+   "No. The church flyer says they are identical and that there are two because of the numbers."
+  ],
+  [
+   "How long is the crib service?",
+   "About 45 minutes."
+  ],
+  [
+   "Is there a toilet at the church?",
+   "Yes, including an accessible one, in the porch added by the north door in 2009."
+  ],
+  [
+   "What should children bring on Christmas morning?",
+   "A favourite present, or just a good Christmas jumper. The church asks for either at the 10 AM service."
+  ]
+ ],
+ "evidence": {
+  "story": "https://www.allsaintschurchmkvillage.co.uk/our-history/",
+  "transit": "https://www.achurchnearyou.com/church/4680/facilities/",
+  "know": "https://www.achurchnearyou.com/church/4680/facilities/",
+  "times": "https://www.allsaintschurchmkvillage.co.uk/2026/12/09/all-saints-christmas-services/"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://www.allsaintschurchmkvillage.co.uk/"
+}

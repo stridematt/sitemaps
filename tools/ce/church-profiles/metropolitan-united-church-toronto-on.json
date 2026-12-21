@@ -1,0 +1,143 @@
+{
+ "slug": "metropolitan-united-church-toronto-on",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.metunited.org/advent-christmas-at-met",
+  "quote": "CHRISTMAS EVE BY CANDLELIGHT - Dec 24, 11pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "All Ages Christmas Eve Service",
+    "note": "Ends outside with a tree lighting and hot apple cider",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Christmas Eve by Candlelight",
+    "note": "Metropolitan Choir and Communion",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page is missing the 11 PM candlelight service with Communion and the 11 AM Christmas Day service. The 4 PM service should carry the family tag.",
+ "transit": "The church is just east of Yonge Street, a five minute walk from Queen subway station, and TTC streetcars stop a few steps away. Bond Street, on the west side of the church, has places to lock a bike. The church only promises free parking in its lot on Sundays.",
+ "svc_notes": {
+  "16:00": "Stories and carols inside with a vocal quartet, then everyone goes outdoors for the tree lighting and hot apple cider.",
+  "23:00": "The Metropolitan Choir sings Charpentier's Messe de Minuit, with Communion open to everyone and Widor on the organ at the end."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 12:30 PM",
+   "what": "Celtic Communion",
+   "where": "",
+   "note": "",
+   "url": "https://www.metunited.org/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day service",
+   "where": "",
+   "note": "Relaxed, with a choral quartet",
+   "url": "https://www.metunited.org/advent-christmas-at-met"
+  }
+ ],
+ "story": {
+  "title": "The church that fire and a vote nearly took",
+  "paras": [
+   "Metropolitan's congregation goes back to 1818, when Toronto was still called York. Its big church at Queen and Church Streets was dedicated in 1872 and was known as the cathedral of Methodism. In 1928 a fire destroyed nearly all of it. Only the bell tower survived, and the new church opened on the old foundations in December 1929. In 1970 the congregation turned down a proposal to knock it down and sell the land.",
+   "Two instruments make it known well beyond the neighbourhood. The Casavant organ of 1930 has more than 8,000 pipes and is the largest in Canada. The bells in the tower were installed in 1922 as North America's first tuned carillon and now number 54. The church also had a hand in the start of the Star Santa Claus Fund, when its minister Peter Bryce persuaded the Toronto Star's publisher to help poor families at Christmas."
+  ],
+  "source": {
+   "label": "Our history",
+   "url": "https://www.metunited.org/about-us/our-history"
+  },
+  "sources": [
+   {
+    "label": "The organ",
+    "url": "https://www.metunited.org/music-arts/the-organ"
+   },
+   {
+    "label": "New to Met",
+    "url": "https://www.metunited.org/collections/new-to-met"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Dress for outdoors",
+   "p": "The 4 PM service finishes outside, and the church warns that the building itself can run warm or cool.",
+   "src": {
+    "label": "New to Met",
+    "url": "https://www.metunited.org/collections/new-to-met"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "It is part of the 11 PM service and open to everyone.",
+   "src": {
+    "label": "Christmas at Met",
+    "url": "https://www.metunited.org/advent-christmas-at-met"
+   }
+  },
+  {
+   "h": "Watch online",
+   "p": "The church streams most of its services on its website and YouTube.",
+   "src": {
+    "label": "New to Met",
+    "url": "https://www.metunited.org/collections/new-to-met"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM service is planned for all ages, with stories and songs indoors and then the tree lighting and cider outside. The church's nursery and Sunday School are described for Sunday mornings, so do not count on them on Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "The 4 PM service",
+    "url": "https://www.metunited.org/events/christmas-eve-service-december-24-2026/2026-12-24"
+   },
+   {
+    "label": "Children and youth",
+    "url": "https://www.metunited.org/worship/children-youth--33"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which service is better for young children?",
+   "The 4 PM one. The church describes it as all ages, with stories, songs and a tree lighting."
+  ],
+  [
+   "Does part of it happen outside?",
+   "Yes. The 4 PM service ends outdoors with the tree lighting and hot apple cider."
+  ],
+  [
+   "What music is at the late service?",
+   "The choir sings Charpentier's Messe de Minuit and carols, with a Widor finale on the organ."
+  ],
+  [
+   "Is there church on Christmas Day?",
+   "Yes, at 11 AM, a relaxed service with a choral quartet."
+  ]
+ ],
+ "ready": [
+  "Coats, hats and mitts for the tree lighting"
+ ],
+ "evidence": {
+  "story": "https://www.metunited.org/about-us/our-history",
+  "transit": "https://www.metunited.org/collections/new-to-met",
+  "know": "https://www.metunited.org/advent-christmas-at-met"
+ },
+ "checked": "2026-12-21"
+}

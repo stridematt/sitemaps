@@ -1,0 +1,157 @@
+{
+ "slug": "all-saints-cathedral-halifax-ns",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.cathedralchurchofallsaints.com/events",
+  "quote": "Thursday, December 24, 2026 4:00PM - 5:15PM",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:15",
+    "name": "Friends and Family Christmas Celebration",
+    "note": "With communion",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "20:15",
+    "name": "Choral Eucharist",
+    "note": "Sung by the Cathedral Choir",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Midnight Solemn Eucharist",
+    "note": "Music from 10:30 PM; the service itself begins at 11 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page says the 4 PM service has a choir, but the cathedral lists a choir only at 7 PM and 10:30 PM. For the late service, 10:30 PM is the start of the music and the service proper begins at 11 PM.",
+ "transit": "The cathedral is on Cathedral Lane in downtown Halifax, a few steps from the Spring Garden Road shops and close to the universities and hospitals. Its website does not give parking directions.",
+ "svc_notes": {
+  "16:00": "The family celebration, with communion. It is listed as an hour and a quarter.",
+  "19:00": "A sung communion service with the Cathedral Choir, listed as an hour and a quarter.",
+  "22:30": "For the first half hour the Maritime Brass Quintet and music director Paul Halley on organ play Praetorius, Gabrieli, Bach and Brahms. The service follows at 11 PM, sung by the Cathedral Choir with the Capella Regalis men, boys and girls choirs, and is listed to end at midnight."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Eucharist",
+   "where": "All Saints Cathedral",
+   "note": "Listed to end at 11:15 AM",
+   "url": "https://www.cathedralchurchofallsaints.com/events"
+  },
+  {
+   "when": "Sun, Dec 27 · 9:15 AM",
+   "what": "Contemporary service",
+   "where": "All Saints Cathedral",
+   "note": "Listed as offering Sunday School",
+   "url": "https://www.cathedralchurchofallsaints.com/events"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "Service with organ and Cathedral Choir",
+   "where": "All Saints Cathedral",
+   "note": "",
+   "url": "https://www.cathedralchurchofallsaints.com/events"
+  }
+ ],
+ "story": {
+  "title": "Plain grey stone outside, seven storeys of colour inside",
+  "paras": [
+   "All Saints is the mother church for Anglicans in Nova Scotia and Prince Edward Island, the place where the bishop has a chair. From the street it is plain grey stone. Indoors, arches picked out in deep red and gold climb to a vaulted ceiling the cathedral puts at nearly seven storeys. Look for the oak carving by Robert Thompson, the woodcarver nicknamed Mousie. It took 30 years to complete and the cathedral says it is his only work in Canada.",
+   "The great east window remembers people of the diocese who died in the First World War. The organ was built by Casavant in 1910 and has 75 stops and about 5,000 pipes. Outside, near the steps to Cathedral Lane, a life size bronze by Timothy Schmalz shows a hungry person asking for help. Some passersby take it for real and leave food or coins."
+  ],
+  "source": {
+   "label": "All Saints Cathedral, building and furnishings",
+   "url": "https://www.cathedralchurchofallsaints.com/pages/the-cathedral-history-its-building-furnishings"
+  },
+  "sources": [
+   {
+    "label": "History",
+    "url": "https://www.cathedralchurchofallsaints.com/pages/history"
+   },
+   {
+    "label": "Music",
+    "url": "https://www.cathedralchurchofallsaints.com/pages/music"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Access",
+   "p": "The cathedral says both the church and the Great Hall are accessible.",
+   "src": {
+    "label": "I'm New page",
+    "url": "https://www.cathedralchurchofallsaints.com/pages/im-new--17"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "Anyone may receive. Gluten free wafers are available, and you can cross your arms for a blessing instead or stay in your seat.",
+   "src": {
+    "label": "I'm New page",
+    "url": "https://www.cathedralchurchofallsaints.com/pages/im-new--17"
+   }
+  },
+  {
+   "h": "The late service",
+   "p": "The program names music by Gabrieli, Rutter and Darke and a mass setting by Gretchaninov, with brass and organ to finish.",
+   "src": {
+    "label": "Midnight Solemn Eucharist",
+    "url": "https://www.cathedralchurchofallsaints.com/events/midnight-solemn-eucharist--580/2026-12-24"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "There is a small children's area at the front of the cathedral with books, quiet toys and activities, and the cathedral says it understands that children explore and make some noise. It also has a nursery for children with their caregivers; ask whether it is open on Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "All Saints Cathedral",
+    "url": "https://www.cathedralchurchofallsaints.com/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Does the midnight service start at 10:30 PM or 11 PM?",
+   "Both, in a way. Brass and organ music begins at 10:30 PM and the service proper starts at 11 PM."
+  ],
+  [
+   "Which service has the brass quintet?",
+   "The late one. The Maritime Brass Quintet plays with the organ and three choirs."
+  ],
+  [
+   "Do we have to take communion?",
+   "No. You can come forward for a blessing with your arms crossed, or remain seated."
+  ],
+  [
+   "Is there a place for small children inside the cathedral?",
+   "Yes, a children's area at the front with books, quiet toys and activities."
+  ]
+ ],
+ "ready": [
+  "For the late service, 10:30 PM gets you the brass and organ music"
+ ],
+ "evidence": {
+  "story": "https://www.cathedralchurchofallsaints.com/pages/the-cathedral-history-its-building-furnishings",
+  "transit": "https://www.cathedralchurchofallsaints.com/pages/history",
+  "know": "https://www.cathedralchurchofallsaints.com/pages/im-new--17"
+ },
+ "checked": "2026-12-21"
+}

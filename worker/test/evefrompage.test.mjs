@@ -109,3 +109,18 @@ test("Mediavine: at least five slots on every church page and city guide, never 
     assert.ok(slots(b) >= 5, String(slots(b))); assert.doesNotMatch(b, /<\/aside>\s*<aside/); assert.match(b, /class="cp[^"]*mv-dual-edge"/); assert.doesNotMatch(b.replace(/<script>[\s\S]*?<\/script>/g, ""), /adsbygoogle|googlesyndication/);
   }
 });
+
+test("church profiles: a researched church shows its own story and today's times, on its page and in its city guide", async () => {
+  const { PROFILES } = await import("../src/church-profiles-list.js"), { withProfile, guideServices, eveTimes } = await import("../src/church-profiles.js");
+  const ids = Object.keys(PROFILES);
+  assert.ok(ids.length > 100);
+  for (const id of ids) { const p = PROFILES[id]; assert.ok(!p.services || (p.services.length && /^https?:/.test(p.source_url) && p.checked), id); assert.ok(p.story && p.story.paras.length, id); }
+  const id = "trinity-lutheran-boulder-co", old = [{ date: "2026-12-24", time: "17:00", name: "Old", tags: [], note: "" }];
+  const r = withProfile({ churchId: id, checked: "2026-11-07", prof: { notes: ["Doors open at 4:30 PM"], faq_extra: [["Is there childcare?", "Yes, at 5 PM."]], also: [] }, ch: {}, ov: { services: old }, near: [] });
+  assert.deepEqual(r.ov.services.map((s) => s.time), PROFILES[id].services.map((s) => s.time));
+  assert.equal(r.checked, "2026-12-21"); assert.deepEqual(r.prof.notes, []); assert.doesNotMatch(JSON.stringify(r.prof.faq_extra), /at 5 PM/);
+  const ch = [{ church_id: "a", page_path: "/churches/" + id }, { church_id: "b", page_path: "/churches/first-unitarian-portland-me" }];
+  const g = guideServices(ch, [{ church_id: "a", service_date: "2026-12-24", start_time: "17:00", online: 0 }, { church_id: "b", service_date: "2026-12-24", start_time: "20:00", online: 0 }], "/christmas-eve-services/boulder-co");
+  assert.deepEqual(g.map((s) => s.start_time), PROFILES[id].services.map((s) => s.time)); assert.equal(ch.length, 1, "a church filed under the wrong city leaves that guide");
+  assert.equal(eveTimes(id).length, PROFILES[id].services.length); assert.equal(withProfile(null), null);
+});

@@ -1,0 +1,147 @@
+{
+ "slug": "st-mary-nantwich-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stmarysacton.org/service-times-2/",
+  "quote": "Christmas Eve 05:15pm Crib Service 10:00pm Midnight Communion",
+  "services": [
+   {
+    "time": "17:15",
+    "end": "",
+    "name": "Crib Service",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Midnight Communion",
+    "note": "Starts at 10 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The church is St Mary's in the village of Acton, just outside Nantwich, and it calls itself Acton Church. Our area says Nantwich and our address lacks the postcode.",
+ "area": "Acton",
+ "transit": "The church points drivers to the village car park. During the road closures it says both church and car park can still be reached on the A534 and A51 by the Burford junction.",
+ "svc_notes": {
+  "17:15": "The early evening crib service.",
+  "22:00": "Called Midnight Communion, but it begins at 10 PM."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 10:30 AM",
+   "what": "Communion",
+   "where": "",
+   "note": "",
+   "url": "https://stmarysacton.org/service-times-2/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Holy Communion for Christmas Day",
+   "where": "",
+   "note": "",
+   "url": "https://stmarysacton.org/service-times-2/"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "United Service",
+   "where": "",
+   "note": "",
+   "url": "https://stmarysacton.org/service-times-2/"
+  },
+  {
+   "when": "Wed, Jan 6 · 10:30 AM",
+   "what": "Communion",
+   "where": "",
+   "note": "",
+   "url": "https://stmarysacton.org/service-times-2/"
+  }
+ ],
+ "story": {
+  "title": "A village church with a tower from about 1180",
+  "paras": [
+   "Acton already had two priests when the Domesday Book was written in 1086, and old stones in the south aisle point back to Saxon times. The church says the base of its tower dates from about 1180, possibly with Roman stones in it. By 1291 this was one of the two most valuable churches in Cheshire. Sir William Mainwaring paid for the arcades and aisles in 1399, and his monument is in the north aisle.",
+   "The tower used to be about six metres taller. A storm in 1757 brought the top down through the nave roof, and the repairs took over a century to pay off. Its six bells came from Gloucester in 1724, first by boat up the Severn and then 30 miles by horse and cart. Since 2017 volunteers have run a Sunday café beneath the tower."
+  ],
+  "source": {
+   "label": "The building",
+   "url": "https://stmarysacton.org/building/"
+  },
+  "sources": [
+   {
+    "label": "Bell ringing",
+    "url": "https://stmarysacton.org/bell-ringing/"
+   },
+   {
+    "label": "Tea at the Tower",
+    "url": "https://stmarysacton.org/tea-at-the-tower/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Visitors arriving by car are asked to use the village car park.",
+   "src": {
+    "label": "Tea at the Tower",
+    "url": "https://stmarysacton.org/tea-at-the-tower/"
+   }
+  },
+  {
+   "h": "Road closures",
+   "p": "The church says local closures do not cut it off: come by the A534 and A51 Burford junction.",
+   "src": {
+    "label": "St Mary's, Acton",
+    "url": "https://stmarysacton.org/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The crib service is the family one on Christmas Eve. The parish also runs Messy Church at 10 AM, usually on the third Sunday of the month, with songs, a Bible story acted out, crafts and plenty of toast. The next is January 17."
+  ],
+  "links": [
+   {
+    "label": "Messy Church",
+    "url": "https://stmarysacton.org/messy-church/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is this the big church in Nantwich town centre?",
+   "No. That is St Mary's Nantwich. This is St Mary's in Acton, a village just outside the town."
+  ],
+  [
+   "Does Midnight Communion start at midnight?",
+   "No. The church lists it at 10 PM."
+  ],
+  [
+   "Can we get there with the road closures?",
+   "Yes. The church says it and the village car park are open from the A534 and A51 Burford junction."
+  ]
+ ],
+ "ready": [
+  "Set your map to CW5 8LE so you do not end up at St Mary's Nantwich"
+ ],
+ "evidence": {
+  "story": "https://stmarysacton.org/building/",
+  "transit": "https://stmarysacton.org/",
+  "know": "https://stmarysacton.org/tea-at-the-tower/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Monks Lane, Acton, Nantwich, Cheshire, CW5 8LE",
+ "place": {
+  "street": "Monks Lane",
+  "postal": "CW5 8LE"
+ },
+ "church_site": "https://stmarysacton.org/"
+}

@@ -1,0 +1,150 @@
+{
+ "slug": "pinnacle-presbyterian-church-scottsdale-az",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.pinnaclepres.org/advent-christmas",
+  "quote": "3 pm | Communion Worship Service | Chapel",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Communion Worship Service",
+    "note": "In the Chapel",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Family Candlelight Worship Service",
+    "note": "In the Sanctuary; free childcare to age 4",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Candlelight Worship with Chancel Choir",
+    "note": "In the Sanctuary; livestreamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Candlelight Worship with Chamber Choir",
+    "note": "In the Chapel, with communion",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right, but our page says all services are in the Sanctuary. For 2026 the 3 PM and 10 PM services are in the Chapel. Only the 8 PM service is listed for livestream. Our source link is the 2025 event; use the 2026 one (https://www.pinnaclepres.org/events/christmas-eve-at-pinnacle-2026).",
+ "transit": "The church is on a 20 acre campus on North Pima Road in north Scottsdale, just southwest of Pinnacle Peak. It suggests coming about 10 minutes ahead on a normal Sunday to park and find a seat, or 15 with a baby to check in.",
+ "svc_notes": {
+  "15:00": "A communion service in the smaller Chapel.",
+  "17:00": "The family candlelight service. Free childcare is offered from infants to age 4.",
+  "20:00": "Candlelight worship with the full Chancel Choir in the Sanctuary, where the church's large organ is. This is the one shown online.",
+  "22:00": "Candlelight worship with communion and the Chamber Choir in the 150 seat Chapel."
+ },
+ "story": {
+  "title": "A river of glass and stone in the Sonoran Desert",
+  "paras": [
+   "Pinnacle Presbyterian broke ground on its 150 seat Chapel on Palm Sunday 1993, on five acres provided by the presbytery. Six years later work started on the 800 seat Sanctuary, which the church says was the first building in Scottsdale's Green Building Program. Architect Jim Roberts, who grew up on the Navajo Reservation, designed both around one idea, streams in the desert.",
+   "You can see it once you know. The Sanctuary is set down into the desert floor like a canyon, and its main aisle runs downhill to the baptismal font like a river. Cave Creek artist Sam Terry made the 40 foot cross from desert ironwood and polished walnut. The organ, finished in 2005 by Richards, Fowkes & Co., has 3,364 pipes, carved rain birds and geckos, a star that turns and rings bells, and a pipe that chirps like a bird."
+  ],
+  "source": {
+   "label": "Pinnacle Art Walk guide (PDF)",
+   "url": "https://www.pinnaclepres.org/s/Pinnacle-Art-Walk-Tour_2509_w.pdf"
+  },
+  "sources": [
+   {
+    "label": "Music and the Arts",
+    "url": "https://www.pinnaclepres.org/music"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Chapel or Sanctuary",
+   "p": "3 PM and 10 PM are in the Chapel. 5 PM and 8 PM are in the Sanctuary. They are separate buildings on the same campus.",
+   "src": {
+    "label": "Christmas Eve at Pinnacle 2026",
+    "url": "https://www.pinnaclepres.org/events/christmas-eve-at-pinnacle-2026"
+   }
+  },
+  {
+   "h": "Childcare",
+   "p": "Free for infants to age 4, at the 5 PM service only.",
+   "src": {
+    "label": "Advent and Christmas",
+    "url": "https://www.pinnaclepres.org/advent-christmas"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "The 8 PM service is livestreamed on the church website.",
+   "src": {
+    "label": "Advent and Christmas",
+    "url": "https://www.pinnaclepres.org/advent-christmas"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "The church says most people come in business or business casual clothes, and that anything comfortable is fine.",
+   "src": {
+    "label": "New Here",
+    "url": "https://www.pinnaclepres.org/new-here"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 5 PM service is the family one, by candlelight in the Sanctuary, with free childcare for infants to age 4. The children's pageant was on Sunday, December 20 this year, so do not expect it on Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "Advent and Christmas",
+    "url": "https://www.pinnaclepres.org/advent-christmas"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which services include communion?",
+   "The 3 PM and 10 PM services, both in the Chapel."
+  ],
+  [
+   "Is the Christmas pageant on Christmas Eve?",
+   "No. In 2026 it was part of the 10 AM service on Sunday, December 20."
+  ],
+  [
+   "Which service has the choir?",
+   "The Chancel Choir sings at 8 PM and the Chamber Choir at 10 PM."
+  ],
+  [
+   "Is childcare available on Christmas Eve?",
+   "Yes, free for infants to age 4 at the 5 PM service."
+  ]
+ ],
+ "ready": [
+  "Check your building: Chapel at 3 PM and 10 PM, Sanctuary at 5 PM and 8 PM"
+ ],
+ "evidence": {
+  "story": "https://www.pinnaclepres.org/s/Pinnacle-Art-Walk-Tour_2509_w.pdf",
+  "transit": "https://www.pinnaclepres.org/new-here",
+  "know": "https://www.pinnaclepres.org/events/christmas-eve-at-pinnacle-2026"
+ },
+ "checked": "2026-12-21"
+}

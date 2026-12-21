@@ -1,0 +1,219 @@
+{
+ "slug": "the-basilica-of-saint-mary-minneapolis-mn",
+ "times": {
+  "status": "changed",
+  "source_url": "https://mary.org/christmas/",
+  "quote": "2:00pm: Teresa of Calcutta Hall with Children's Choirs* (livestream) Archbishop Hebda",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Christmas Eve Mass with Children's Choirs",
+    "note": "Teresa of Calcutta Hall, lower level; Archbishop Hebda; ASL",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:15",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Basilica School, Great Hall",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:30",
+    "end": "",
+    "name": "Christmas Eve Mass with Mundus and Juventus",
+    "note": "Teresa of Calcutta Hall, lower level; ASL",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:45",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Basilica School, Great Hall",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve Mass with Contemporary Ensemble",
+    "note": "Teresa of Calcutta Hall, lower level; ASL",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:30",
+    "end": "",
+    "name": "Christmas Eve Mass with Cathedral Choir",
+    "note": "Teresa of Calcutta Hall, lower level; organ and strings; ASL",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page listed no Christmas Eve times. There are six Masses. The main church upstairs is closed for restoration, so Masses are in the lower level hall and in the school next door. The address on our page is right.",
+ "tradition": "Catholic",
+ "transit": "The Minneapolis College ramp at 1420 Hennepin Ave is free from noon to midnight on Christmas Eve; its entrance is on Laurel Avenue. The front plaza is fenced off, so walk around by Hennepin and use ground level door 1 or 7.",
+ "svc_notes": {
+  "14:00": "The children's choirs sing and Archbishop Hebda celebrates. Preludes from 1:40 PM; streamed and ASL interpreted.",
+  "14:15": "In the school's Great Hall, with a cantor and keyboard.",
+  "16:30": "Music from Mundus and Juventus. Preludes from 4:10 PM; streamed and ASL interpreted.",
+  "16:45": "In the school's Great Hall, with a cantor and keyboard.",
+  "19:00": "Contemporary music. Preludes from 6:40 PM; streamed and ASL interpreted.",
+  "21:30": "The Cathedral Choir with organ and strings. Preludes from 9 PM; streamed and ASL interpreted."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "Teresa of Calcutta Hall, lower level",
+   "note": "Organ, strings and soloist; ASL",
+   "url": "https://mary.org/christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:30 AM",
+   "what": "Christmas Day Mass",
+   "where": "Teresa of Calcutta Hall, lower level",
+   "note": "Cathedral Choir; Bishop Izen; ASL",
+   "url": "https://mary.org/christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:45 AM",
+   "what": "Christmas Day Mass",
+   "where": "Basilica School, Great Hall",
+   "note": "Cantor and keyboard",
+   "url": "https://mary.org/christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 4:00 PM",
+   "what": "Christmas Day Mass",
+   "where": "Teresa of Calcutta Hall, lower level",
+   "note": "Contemporary and world music",
+   "url": "https://mary.org/christmas/"
+  }
+ ],
+ "story": {
+  "title": "Christmas downstairs at America's first basilica",
+  "paras": [
+   "On Christmas Day 1903, Archbishop John Ireland asked the parish of the Immaculate Conception to help build a great new church. Lawrence Donaldson, of the department store family, gave the land. Emmanuel Masqueray, chief architect of the 1904 World's Fair in St. Louis, drew the plans, and about 20,000 people watched the cornerstone go in on May 31, 1908. The first Mass was said in 1914. In 1926 Pope Pius XI made it the first basilica in the United States.",
+   "This Christmas is an unusual one. The upstairs church is closed for restoration, and Masses have moved below to Teresa of Calcutta Hall and across to the school's Great Hall. The pastor, Father Ralph Talbot, compares it to Mary and Joseph making do in Bethlehem. The parish has added Masses so that everyone fits, ten in all over the two days."
+  ],
+  "source": {
+   "label": "Our history",
+   "url": "https://mary.org/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Join us for Christmas",
+    "url": "https://mary.org/join-us-for-christmas-at-the-basilica/"
+   },
+   {
+    "label": "Visit us",
+    "url": "https://mary.org/visit-us/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "The main church is closed",
+   "p": "You will not see the upstairs nave this year. Tours are off until about April 2027.",
+   "src": {
+    "label": "Visit us",
+    "url": "https://mary.org/visit-us/"
+   }
+  },
+  {
+   "h": "Doors",
+   "p": "Enter by ground level door 1 or 7. Several other doors are exit only.",
+   "src": {
+    "label": "Visit us",
+    "url": "https://mary.org/visit-us/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The Minneapolis College ramp is free on Christmas Eve from noon to midnight. The city lot under I-94 charges posted rates.",
+   "src": {
+    "label": "Christmas schedule",
+    "url": "https://mary.org/christmas/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Accessible parking is on N 17th Street, next to the accessible west entrance. Ask an usher for a wheelchair, large print or a low gluten host.",
+   "src": {
+    "label": "Accessibility",
+    "url": "https://mary.org/accessibility/"
+   }
+  },
+  {
+   "h": "Overflow",
+   "p": "Extra seating is in the Saint Joseph Chapel.",
+   "src": {
+    "label": "Christmas schedule",
+    "url": "https://mary.org/christmas/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The children's choirs sing at the 2 PM Mass, with music from 1:40 PM. The 2:15 and 4:45 PM Masses are across the way in the school and have simpler music."
+  ],
+  "links": [
+   {
+    "label": "Christmas schedule",
+    "url": "https://mary.org/christmas/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can we go inside the big church?",
+   "Not this Christmas. The upstairs nave is closed for restoration and Masses are on the lower level and in the school."
+  ],
+  [
+   "Where is the Great Hall?",
+   "In the Basilica School, north of the church on Laurel Avenue."
+  ],
+  [
+   "Is parking really free?",
+   "The Basilica says the Minneapolis College ramp is free on Christmas Eve from noon to midnight and on Christmas Day from 7 AM to 6 PM."
+  ],
+  [
+   "Is there a sign language interpreter?",
+   "Yes, at the 2, 4:30, 7 and 9:30 PM Masses in Teresa of Calcutta Hall."
+  ],
+  [
+   "Is there a Mass at midnight?",
+   "The schedule does not list one. The last Mass begins at 9:30 PM, with preludes from 9 PM."
+  ]
+ ],
+ "ready": [
+  "Decide between the lower level hall and the school before you park",
+  "Use ground level door 1 or 7"
+ ],
+ "evidence": {
+  "story": "https://mary.org/our-history/",
+  "transit": "https://mary.org/visit-us/",
+  "know": "https://mary.org/christmas/"
+ },
+ "checked": "2026-12-21"
+}

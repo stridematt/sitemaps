@@ -1,0 +1,161 @@
+{
+ "slug": "christ-church-united-methodist-louisville-ky",
+ "times": {
+  "status": "changed",
+  "source_url": "https://ccum.net/advent-at-christ-church/",
+  "quote": "Christmas Eve Interactive Service Dec 24, 2026 @ 3:00pm",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Christmas Eve Interactive Service",
+    "note": "Sanctuary. Designed for families with young children; childcare for ages 3 and under",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Christmas Eve Service",
+    "note": "Sanctuary. Traditional and livestreamed; childcare for ages 3 and under",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "21:00",
+    "name": "Christmas Eve Service",
+    "note": "In the Chapel, a smaller setting",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:45",
+    "end": "23:45",
+    "name": "Christmas Eve Service",
+    "note": "Sanctuary. Traditional",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page shows only the 5 PM service, marks it as having no childcare and says 2026 times are not posted. The church now lists four services dated Dec 24, 2026. Its Advent page also carries an old line reading Wednesday, December 24 above the same four times. The single event pages say Childcare: No, but the Advent page and home page both say childcare for ages 3 and under at 3 and 5 PM.",
+ "tradition": "United Methodist",
+ "transit": "The church says there is ample parking around the building, with visitor spaces reserved on the side facing Brownsboro Road. The main door is Entrance 1, under the covered portico.",
+ "svc_notes": {
+  "15:00": "The church built this one for families with young children and calls it interactive. It is booked for an hour in the Sanctuary.",
+  "17:00": "A traditional service in the Sanctuary, and the one that is streamed live.",
+  "20:00": "A quieter hour in the Chapel, which the church describes as more intimate.",
+  "22:45": "A traditional service in the Sanctuary to close the night. No childcare is listed."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 10:15 AM",
+   "what": "Bible Stories with Lisa for children, online",
+   "where": "",
+   "note": "On Zoom; sign up on the children's page",
+   "url": "https://ccum.net/connect/children/"
+  }
+ ],
+ "story": {
+  "title": "A log cabin class of 1806 and a new church in the suburbs",
+  "paras": [
+   "Christ Church traces its line to 1806, when a group of Methodists met in a log cabin where Louisville Metro Hall stands now. That group became Fourth Street Methodist, which divided into three congregations in 1835. One of them grew into Broadway Methodist, for years among the strongest churches in the Louisville conference.",
+   "By the 1950s its members were moving east. A small new church, Indian Hills Methodist, started in August 1955 and joined with Broadway that November, bringing the oldest and newest Methodist churches in the city together. The first building here opened on September 1, 1957, with a 190 seat chapel later named for Pastor James W. Averitt. The present sanctuary followed in 2009, on a campus of 13 acres. Music is a mainstay: the Christmas concerts are in their 37th year, with choir, two ringing groups and orchestra."
+  ],
+  "source": {
+   "label": "Christ Church history",
+   "url": "https://ccum.net/ourhistory/"
+  },
+  "sources": [
+   {
+    "label": "Christ Church history",
+    "url": "https://ccum.net/ourhistory/"
+   },
+   {
+    "label": "Sanctuary Series concerts",
+    "url": "https://ccum.net/sanctuary-series/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Offered for children ages 3 and under at the 3 PM and 5 PM services only.",
+   "src": {
+    "label": "Advent at Christ Church",
+    "url": "https://ccum.net/advent-at-christ-church/"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "The church says you will see casual clothes, business casual and Sunday best, and that any of them is fine.",
+   "src": {
+    "label": "New here page",
+    "url": "https://ccum.net/when-you-visit/new-here/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Assistive hearing devices and large print bulletins are offered during worship.",
+   "src": {
+    "label": "New here page",
+    "url": "https://ccum.net/when-you-visit/new-here/"
+   }
+  },
+  {
+   "h": "Watch from home",
+   "p": "The 5 PM service is the one the church streams.",
+   "src": {
+    "label": "Advent at Christ Church",
+    "url": "https://ccum.net/advent-at-christ-church/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 3 PM service was planned with young children in mind. Children ages 3 and under can go to childcare at 3 PM or 5 PM. The children's ministry also has a playlist of Advent songs to sing and dance along to at home."
+  ],
+  "links": [
+   {
+    "label": "Children's ministry",
+    "url": "https://ccum.net/connect/children/"
+   },
+   {
+    "label": "Advent page",
+    "url": "https://ccum.net/advent-at-christ-church/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which service is best with little ones?",
+   "The 3 PM Interactive Service. The church says it is designed for families with young children, and childcare is offered for ages 3 and under."
+  ],
+  [
+   "Is the 8 PM service in the main sanctuary?",
+   "No. It is held in the Chapel, which the church describes as a more intimate service."
+  ],
+  [
+   "Which door should visitors use?",
+   "Entrance 1, under the covered portico. Visitor parking spaces are on the side facing Brownsboro Road."
+  ],
+  [
+   "Can I watch online?",
+   "Yes, the 5 PM traditional service is livestreamed."
+  ]
+ ],
+ "ready": [
+  "Coming at 8 PM? Head for the Chapel, not the Sanctuary",
+  "Look for visitor spaces on the Brownsboro Road side"
+ ],
+ "evidence": {
+  "story": "https://ccum.net/ourhistory/",
+  "transit": "https://ccum.net/when-you-visit/new-here/",
+  "know": "https://ccum.net/advent-at-christ-church/"
+ },
+ "checked": "2026-12-21"
+}

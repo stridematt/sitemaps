@@ -1,0 +1,159 @@
+{
+ "slug": "linworth-united-methodist-church-columbus-oh",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://linworthumc.churchcenter.com/registrations/events/4016810",
+  "quote": "3pm: Childrens & Family Worship",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Children's and Family Worship",
+    "note": "Nursery for birth to 3 years",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Contemporary Candlelight",
+    "note": "Worship band; nursery for birth to 3 years",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Traditional Candlelight",
+    "note": "Chancel Choir",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. Tradition is blank on our page and should be United Methodist.",
+ "tradition": "United Methodist",
+ "transit": "Park on the east or south side of the building, where there are marked spots for first time visitors. Any door will do; worship is on the north side, in the large eight sided room behind the big glass doors.",
+ "svc_notes": {
+  "15:00": "Storytelling the children take part in, and cheerful music for everyone. The nursery takes babies and toddlers up to 3.",
+  "17:00": "Carols in newer arrangements from the worship band, a message and candlelight. The nursery is open at this one too.",
+  "19:00": "The old carols led by the Chancel Choir, with a reflection on what Christmas means and candlelight. No nursery is listed."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 7:00 PM",
+   "what": "The Longest Night",
+   "where": "Linworth UMC",
+   "note": "A quiet hour of candlelight and prayer for anyone finding the season hard",
+   "url": "https://linworthumc.churchcenter.com/registrations/events/3956532"
+  },
+  {
+   "when": "Sun, Dec 27 · 10:00 AM",
+   "what": "All church combined service",
+   "where": "Linworth UMC",
+   "note": "One service, traditional and contemporary together",
+   "url": "https://linworthumc.churchcenter.com/registrations/events/4017174"
+  }
+ ],
+ "story": {
+  "title": "Fourteen families and their second mortgages",
+  "paras": [
+   "Linworth started in 1887 as Bright's Chapel, a small Methodist Episcopal church on West Granville Road. By 1957 it was too small. Fourteen families took out second mortgages on their own homes so the congregation could buy land and build on Linworth Road. Forty years later it had outgrown that building as well, and on December 7, 1997 the church moved to ten acres at Bent Tree and Federated, where it is now.",
+   "Contemporary worship was added in 2000, and Christmas Eve makes room for both styles. The church also runs the Linworth Children's Center, with more than 200 children enrolled. It belongs to the Reconciling Ministries Network, so LGBTQ+ people are welcomed into every part of its life. The children's choir sings on Christmas Eve and puts on a pageant each Christmas season."
+  ],
+  "source": {
+   "label": "About Linworth UMC",
+   "url": "https://www.linworthumc.org/about/"
+  },
+  "sources": [
+   {
+    "label": "About Linworth UMC",
+    "url": "https://www.linworthumc.org/about/"
+   },
+   {
+    "label": "Children's Ministry",
+    "url": "https://www.linworthumc.org/ministries/children/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The lots on the east and south sides both have spaces set aside for first time visitors.",
+   "src": {
+    "label": "Linworth UMC: Worship",
+    "url": "https://www.linworthumc.org/worship/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "There are ramps, powered doors, an elevator, accessible parking and restrooms, and assistive listening devices.",
+   "src": {
+    "label": "Linworth UMC: Worship",
+    "url": "https://www.linworthumc.org/worship/"
+   }
+  },
+  {
+   "h": "The offering",
+   "p": "A plate goes round, but the church tells guests to pass it on and enjoy the service.",
+   "src": {
+    "label": "Linworth UMC: Worship",
+    "url": "https://www.linworthumc.org/worship/"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "Suits and ties turn up at the traditional services, jeans at the contemporary one. Either is fine.",
+   "src": {
+    "label": "Linworth UMC: Worship",
+    "url": "https://www.linworthumc.org/worship/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 3 PM service is built around children, with interactive storytelling. The nursery for birth to 3 years is open at 3 PM and 5 PM. The church's children's choir, kindergarten to 6th grade, sings on Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "Children's Ministry",
+    "url": "https://www.linworthumc.org/ministries/children/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Linworth service is best for small children?",
+   "The 3 PM, which has interactive storytelling and music for the whole family, plus a nursery for babies and toddlers up to 3."
+  ],
+  [
+   "What is the difference between the two candlelight services?",
+   "At 5 PM the worship band plays modern arrangements of carols. At 7 PM the Chancel Choir leads the traditional ones."
+  ],
+  [
+   "How long are services at Linworth UMC?",
+   "The church says all of its worship services last about 60 minutes."
+  ],
+  [
+   "Is there something quieter for a hard Christmas?",
+   "The Longest Night, on Monday, December 21 at 7 PM, is an hour of candlelight, soft music and prayer."
+  ]
+ ],
+ "ready": [
+  "Look for the visitor spots on the east or south side"
+ ],
+ "evidence": {
+  "story": "https://www.linworthumc.org/about/",
+  "transit": "https://www.linworthumc.org/worship/",
+  "know": "https://www.linworthumc.org/worship/"
+ },
+ "checked": "2026-12-21"
+}

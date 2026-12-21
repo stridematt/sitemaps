@@ -1,0 +1,142 @@
+{
+ "slug": "traders-point-christian-church-downtown-indianapolis-in",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://tpcc.org/christmas",
+  "quote": "Thursday, Dec. 24 – 2, 4 & 6 PM",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Christmas Gathering",
+    "note": "Kids programming from birth through preschool",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Gathering",
+    "note": "Kids programming from birth through preschool",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Gathering",
+    "note": "Kids programming from birth through preschool",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "",
+ "transit": "Parking at the downtown campus is free, and a parking team directs you to a spot. The church posts a map of its overflow lots on the downtown campus page.",
+ "svc_notes": {
+  "14:00": "About an hour of music, prayer and a message from lead pastor Aaron Brockett.",
+  "16:00": "The same hour of music, prayer and message.",
+  "18:00": "The last downtown gathering, in the same format."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas Gathering",
+   "where": "Traders Point Downtown",
+   "note": "Same as the December 24 gatherings, a day earlier",
+   "url": "https://tpcc.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "A log cabin church of 1834, now in a former Kingdom Hall",
+  "paras": [
+   "Traders Point was organized in the spring of 1834 by ten people who took turns hosting worship at home. One of them, Annie Wilson, gave the land for a log church and her husband supplied lumber. In 1886 the congregation moved its whole building to the village of Traders Point, and by 1925 it had taken the village's name.",
+   "The downtown campus is much newer. When the church decided in 2014 to open a second location in the city, a Jehovah's Witness Kingdom Hall was for sale, but the elders thought it cost too much. Two years later a member bought it for them, and the money they had set aside went to repairs. It opened in 2017, within minutes of Lucas Oil Stadium and Gainbridge Fieldhouse. Worship is live here, and the message comes by video from the Northwest campus."
+  ],
+  "source": {
+   "label": "Traders Point history",
+   "url": "https://tpcc.org/History-TPCC"
+  },
+  "sources": [
+   {
+    "label": "Traders Point Downtown",
+    "url": "https://tpcc.org/locations/downtown"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Tickets and doors",
+   "p": "No registration or ticket. The auditorium opens 15 minutes before each gathering, and there are drinks and treats in the lobby.",
+   "src": {
+    "label": "Christmas at Traders Point",
+    "url": "https://tpcc.org/christmas"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The church says its buildings are wheelchair accessible, with reserved seats for people with mobility needs. Info Central lends headsets for hearing.",
+   "src": {
+    "label": "Traders Point Downtown",
+    "url": "https://tpcc.org/locations/downtown"
+   }
+  },
+  {
+   "h": "The weekend after",
+   "p": "There are no gatherings on December 26 or 27.",
+   "src": {
+    "label": "Traders Point Downtown",
+    "url": "https://tpcc.org/locations/downtown"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Traders Point Kids is open for babies through preschoolers at every Christmas gathering. Children from kindergarten to 6th grade sit with their families in the auditorium. If a baby gets fussy, staff at Info Central can point you to a nursery or a quiet space."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Traders Point",
+    "url": "https://tpcc.org/christmas"
+   },
+   {
+    "label": "Traders Point Kids",
+    "url": "https://tpcc.org/kids"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Do I need to register?",
+   "No. The church says to just come."
+  ],
+  [
+   "Will the pastor be there in person downtown?",
+   "The message is usually preached at the Northwest campus and shown downtown on video, with live worship in the room."
+  ],
+  [
+   "How long is a Christmas gathering?",
+   "About an hour."
+  ],
+  [
+   "Can we go on December 23 instead?",
+   "Yes, the downtown campus has a gathering at 6 PM that day."
+  ]
+ ],
+ "ready": [
+  "Leave time to check in babies and preschoolers before the auditorium opens"
+ ],
+ "evidence": {
+  "story": "https://tpcc.org/History-TPCC",
+  "transit": "https://tpcc.org/locations/downtown",
+  "know": "https://tpcc.org/christmas"
+ },
+ "checked": "2026-12-21"
+}

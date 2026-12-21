@@ -1,0 +1,133 @@
+{
+ "slug": "st-pauls-heaton-moor-stockport-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.achurchnearyou.com/church/15829/service-and-events/events-all/",
+  "quote": "Crib Service Occurring 24 Dec 2026, 3 p.m. for 1 hour",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Crib Service",
+    "note": "Come dressed as a Nativity character if you like",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The tradition is blank on our page; this is a Church of England parish. Its Find us page says it is currently meeting in the basement of the church hall behind the church, while the Christmas listing gives only the church address, so families should look for signs.",
+ "tradition": "Anglican",
+ "area": "Heaton Moor",
+ "transit": "The front entrance is off Heaton Moor Road, and the church says there is parking on St Paul's Road. The hall is behind it, with its own entrance at the end of St Paul's Road.",
+ "svc_notes": {
+  "15:00": "An interactive telling of the Christmas story for all ages, with carols. Children can come dressed as any Nativity character. One hour."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day family Communion",
+   "where": "St Paul's Heaton Moor",
+   "note": "About 1 hour, with the choir",
+   "url": "https://www.achurchnearyou.com/church/15829/service-and-events/events-all/"
+  },
+  {
+   "when": "Sat, Dec 5 into early January",
+   "what": "Christmas Tree Festival",
+   "where": "St Paul's Heaton Moor",
+   "note": "Trees from across the local community; check opening times with the church",
+   "url": "https://www.achurchnearyou.com/church/15829/service-and-events/events-all/"
+  }
+ ],
+ "story": {
+  "title": "Stone built, with a tower that was shown at the Royal Academy",
+  "paras": [
+   "The railway came to Stockport in 1840 and the population grew quickly. In 1874 a public meeting agreed that Heaton Moor should have its own church, called St Paul's and built of stone so that it would last. Lord Egerton of Tatton gave the land and £3,000, and the church was built in 1876 for 400 people. Its architects left room to grow, so two more bays went on in 1896. Frank Oakley's design for the tower, added in 1900, was exhibited at the Royal Academy.",
+   "Inside, look for the banners on the stone pillars and more than 90 kneelers, all stitched by members of the congregation. The organ has three keyboards and was rebuilt in 1902 and again in 1955, and the parish says it is regarded as one of the finest in South Manchester. A choir of about 15 sings Choral Evensong most months."
+  ],
+  "source": {
+   "label": "St Paul's Heaton Moor: Our history",
+   "url": "https://www.achurchnearyou.com/church/15829/page/80262/view/"
+  },
+  "sources": [
+   {
+    "label": "Church choir and organ",
+    "url": "https://www.achurchnearyou.com/church/15829/page/80265/view/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Church or hall",
+   "p": "The church's Find us page says it is meeting in the basement of the church hall for now. Go to the end of St Paul's Road and in through the children's play area with the green turf. The Christmas listing does not say which building, so phone (0161) 964 3928 if you are unsure.",
+   "src": {
+    "label": "St Paul's Heaton Moor: Find us",
+    "url": "https://www.achurchnearyou.com/church/15829/find-us/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "A ramp at the front entrance on Heaton Moor Road takes wheelchairs and prams.",
+   "src": {
+    "label": "St Paul's Heaton Moor: Facilities",
+    "url": "https://www.achurchnearyou.com/church/15829/facilities/"
+   }
+  },
+  {
+   "h": "Toilets and baby changing",
+   "p": "There is a toilet in the church. The accessible toilet and baby changing are in the hall behind it.",
+   "src": {
+    "label": "St Paul's Heaton Moor: Facilities",
+    "url": "https://www.achurchnearyou.com/church/15829/facilities/"
+   }
+  },
+  {
+   "h": "Hearing and large print",
+   "p": "The church has a hearing loop, and large print hymn books are there if you ask.",
+   "src": {
+    "label": "St Paul's Heaton Moor: Facilities",
+    "url": "https://www.achurchnearyou.com/church/15829/facilities/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Crib Service is the only one listed here on Christmas Eve and it is planned around children. Costumes are welcome: come as a shepherd, an angel, a sheep or whoever your child would like to be in the story."
+  ],
+  "links": [
+   {
+    "label": "Services and events",
+    "url": "https://www.achurchnearyou.com/church/15829/service-and-events/events-all/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can my child dress up for the Crib Service?",
+   "Yes. The church invites you to come as a Nativity character of your choice."
+  ],
+  [
+   "Is there a midnight service?",
+   "The church lists only the 3 PM Crib Service on Christmas Eve, then family Communion at 10:30 AM on Christmas Day."
+  ],
+  [
+   "Is there parking?",
+   "The church says parking is available on St Paul's Road."
+  ],
+  [
+   "Is there somewhere to change a baby?",
+   "Yes, in the church hall behind the church."
+  ]
+ ],
+ "ready": [
+  "Pack a costume if your child wants to be part of the Nativity"
+ ],
+ "evidence": {
+  "story": "https://www.achurchnearyou.com/church/15829/page/80262/view/",
+  "transit": "https://www.achurchnearyou.com/church/15829/facilities/",
+  "know": "https://www.achurchnearyou.com/church/15829/facilities/"
+ },
+ "checked": "2026-12-21"
+}

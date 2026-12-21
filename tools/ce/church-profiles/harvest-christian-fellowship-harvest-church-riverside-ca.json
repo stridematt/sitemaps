@@ -1,0 +1,167 @@
+{
+ "slug": "harvest-christian-fellowship-harvest-church-riverside-ca",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://harvest.church/events/christmas-eve-services/",
+  "quote": "Riverside & Orange County | 2:00 PM, 4:00 PM, 6:00 PM, & 8:00 PM",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "The Sanctuary; Harvest Kids available",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "The Sanctuary; Harvest Kids available",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve candlelight service",
+    "note": "The Sanctuary; Harvest Kids available",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve candlelight service",
+    "note": "The Sanctuary; no Harvest Kids",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. Our page does not say that 6 PM and 8 PM are the candlelight services, or that Harvest Kids is open at 2, 4 and 6 PM only.",
+ "transit": "The Riverside campus is at 6115 Arlington Avenue. On your first visit with children, turn on your flashing lights as you drive in and the team will guide you from the parking lot to kids' check in.",
+ "svc_notes": {
+  "14:00": "The earliest service, with Harvest Kids open. Pastor Greg Laurie gives the message.",
+  "16:00": "A late afternoon service with Harvest Kids open, and no candles at this hour.",
+  "18:00": "The only service that has both candlelight and Harvest Kids.",
+  "20:00": "By candlelight, and the one service without Harvest Kids, so children stay with you."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27",
+   "what": "Harvest Kids Pajama Day",
+   "where": "Harvest Kids, Riverside",
+   "note": "",
+   "url": "https://harvest.church/"
+  }
+ ],
+ "story": {
+  "title": "Greg Laurie's church, going since 1973",
+  "paras": [
+   "Harvest was founded in 1973 by Greg Laurie and his wife, Cathe. He tells his own story simply: at 17 he overheard a Bible study at his high school, and it changed his life. More than 50 years on he is still the senior pastor, as well as an author and evangelist, and he is the one giving the Christmas Eve message.",
+   "The church describes its purpose as knowing God and making him known. Riverside is one of several campuses. There is another in Irvine, one in Lahaina on Maui, and Cosecha, on Magnolia Avenue in Riverside. Services here are held in the Sanctuary, and the church says it has met every Sunday for over 50 years to open the Bible, working through it line by line."
+  ],
+  "source": {
+   "label": "About Harvest",
+   "url": "https://harvest.church/about/"
+  },
+  "sources": [
+   {
+    "label": "About Harvest",
+    "url": "https://harvest.church/about/"
+   },
+   {
+    "label": "Harvest Church",
+    "url": "https://harvest.church/"
+   },
+   {
+    "label": "First Time Visitor",
+    "url": "https://harvest.church/first-time-visitor/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Kids' check in",
+   "p": "Come 10 to 15 minutes ahead if it is your first time. You get a pick up tag that matches your child, and only the person holding it can collect them.",
+   "src": {
+    "label": "Harvest Kids",
+    "url": "https://harvest.church/kids/"
+   }
+  },
+  {
+   "h": "Candlelight",
+   "p": "Candles are for the 6 PM and 8 PM services only.",
+   "src": {
+    "label": "Harvest: Christmas Eve Services",
+    "url": "https://harvest.church/events/christmas-eve-services/"
+   }
+  },
+  {
+   "h": "New here",
+   "p": "Stop at a Connect Table for a free gift and answers to your questions.",
+   "src": {
+    "label": "Harvest: Our Locations",
+    "url": "https://harvest.church/campus/"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "There is no dress code.",
+   "src": {
+    "label": "First Time Visitor",
+    "url": "https://harvest.church/first-time-visitor/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Harvest Kids looks after children from babies through 6th grade, and it is open at 2, 4 and 6 PM on Christmas Eve. If you want candles and kids' church in the same visit, 6 PM is the one."
+  ],
+  "links": [
+   {
+    "label": "Harvest Kids",
+    "url": "https://harvest.church/kids/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Harvest Riverside services are by candlelight?",
+   "The 6 PM and the 8 PM."
+  ],
+  [
+   "Is Harvest Kids open on Christmas Eve?",
+   "Yes, at 2, 4 and 6 PM. It is not offered at 8 PM."
+  ],
+  [
+   "Is Greg Laurie preaching on Christmas Eve?",
+   "The church says the services include a message from Pastor Greg."
+  ],
+  [
+   "Which Harvest campus is this?",
+   "Riverside, at 6115 Arlington Avenue. Orange County has the same Christmas Eve times, and Maui has its own."
+  ]
+ ],
+ "ready": [
+  "First visit with kids: flashers on as you pull in",
+  "Keep hold of the pick up tag"
+ ],
+ "evidence": {
+  "story": "https://harvest.church/about/",
+  "transit": "https://harvest.church/kids/",
+  "know": "https://harvest.church/kids/"
+ },
+ "checked": "2026-12-21"
+}

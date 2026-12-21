@@ -544,3 +544,23 @@ as rules so the next build does not pay for them again.
 3. Look at one church page with `?rtt-edge=1`, then turn on `edge1` for the city (step 6).
 4. Run `services-counts`, then the flow audit. Fix every FAIL at the level it names.
 5. Add channels and videos last (section 6). They make the page richer and nothing else depends on them.
+
+## Church profiles (Dec 21 2026)
+
+Matt: "audit all 200 and make sure they are as fully researched as trinity in new york and high quality".
+
+The New York churches keep their profiles in the database. Every other church can now have one too, with no Squarespace edit and no
+database load: `tools/ce/church-profiles/<church_id>.json` holds what was found on that church's own site, each fact with its page.
+`python3 tools/ce/church_profiles_build.py` checks the house rules (source, no dashes as punctuation, no exclamation marks, no stock
+phrases) and writes `worker/src/church-profiles-list.js`; `church-profiles.js` merges it in.
+
+- `times`: `status` confirmed or changed, `source_url`, `quote`, `services` (all Dec 24 services at that address). They replace the
+  page's own times on the church page, in its US city guide and in "churches nearby", and move the "checked" date.
+- `story`, `know`, `families`, `svc_notes`, `transit`, `also`, `faq_extra`, `ready`: the sections Trinity Church Wall Street has.
+- `place`, `address_line`, `city`, `zone`: corrections when the page has the wrong address, city guide or time zone. A church with a
+  `city` leaves the guide it was wrongly in.
+- `fixes`: what was wrong, for whoever edits the Squarespace page later. Not shown.
+- A profile replaces the page's older notes. The page's own questions stay only when the profile has fewer than three.
+
+The UK, Ireland, Canada, Australia and New Zealand city pages are still the old design and print the times in their own body, so a
+changed time there needs an edit to that page too.

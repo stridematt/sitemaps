@@ -1,0 +1,149 @@
+{
+ "slug": "trinity-episcopal-church-new-orleans-la",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://trinitynola.com/christmas/",
+  "quote": "Watch via Livestream at 4:00pm 9:30pm in the Church",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:45",
+    "name": "Festive Rite II Holy Eucharist",
+    "note": "Choir, strings and familiar carols; livestreamed",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:30",
+    "end": "",
+    "name": "Festive Rite II Holy Eucharist (Mozart Pastoral Mass, K. 140)",
+    "note": "Carols and choral works from 9:00 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match, but our source link is a 2024 event page that now says Event Not Found. Use https://trinitynola.com/christmas/ instead. Our page also misses the music from 9 PM and the Christmas Day service.",
+ "transit": "The church says there is plenty of residential street parking around it. A handful of accessible spaces are in the Circle Drive, and a security officer is usually on site to help people on foot.",
+ "svc_notes": {
+  "16:00": "The Trinity Choir with strings and carols you will know, and communion. The church's calendar allows until 5:45 PM.",
+  "21:30": "The choir and strings sing Mozart's Pastoral Mass. Come at 9 PM to hear carols and choral pieces first."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Rite II Holy Eucharist",
+   "where": "Trinity Episcopal Church",
+   "note": "Christmas Day",
+   "url": "https://trinitynola.com/christmas/"
+  },
+  {
+   "when": "Sat, Jan 2",
+   "what": "YogaMass",
+   "where": "Trinity Episcopal Church",
+   "note": "Yoga, meditation and communion; register online",
+   "url": "https://trinitynola.com/"
+  }
+ ],
+ "story": {
+  "title": "Nearly 180 years on Jackson Avenue",
+  "paras": [
+   "Trinity opened in 1847 and had moved to Jackson Avenue by 1853, just as the Garden District was growing up beside it. Its second rector, Alexander Dobb, began the present church and died in the yellow fever epidemic of 1853 while caring for the sick. The front took its current shape in 1873, when the towers were taken down and rebuilt. The parish is open about its hard history too, including a 2023 report on its early rector Leonidas Polk, a bishop who enslaved people.",
+   "In 1895 rector Beverly Warner led the founding of Kingsley House, called the first settlement house in the South, which carries on as Clover. After Hurricane Katrina the parish bought a food truck and began Trinity Loaves and Fishes, which now makes about 65,000 meals a year. The choir has around 20 singers, and strings join them at Christmas."
+  ],
+  "source": {
+   "label": "Trinity: Parish Profile",
+   "url": "https://trinitynola.com/parish-profile/"
+  },
+  "sources": [
+   {
+    "label": "Trinity: Parish Profile",
+    "url": "https://trinitynola.com/parish-profile/"
+   },
+   {
+    "label": "Parish Profile 2026 (PDF)",
+    "url": "https://account-media.s3.amazonaws.com/21334/uploaded/t/0e21623257_1794084997_trinitychurchparishprofile2026.pdf"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Look for a space on the streets around the church. The few spots in the Circle Drive are for people with disabilities.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://trinitynola.com/worship/plan-your-visit/"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "Everyone is invited to receive, and you can come up for a blessing instead. Gluten free wafers are available.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://trinitynola.com/worship/plan-your-visit/"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "The church's own advice is clothes and shoes. Sunday best means something different to everyone, it says.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://trinitynola.com/worship/plan-your-visit/"
+   }
+  },
+  {
+   "h": "The organ",
+   "p": "The one in the church has 80 ranks of pipes and was built in 1990 by the Redman company of Fort Worth.",
+   "src": {
+    "label": "Music at Trinity",
+    "url": "https://trinitynola.com/worship/music/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Trinity says God put the wiggle in children and that nobody needs to hold it in. The 4 PM service, with carols and strings, is the earlier of the two. On Sundays there is a Pray Ground near the front with books and quiet materials; the Christmas page does not say if a nursery is open on Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "Plan Your Visit",
+    "url": "https://trinitynola.com/worship/plan-your-visit/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What music is sung at Trinity on Christmas Eve?",
+   "At 9:30 PM the choir and strings perform Mozart's Pastoral Mass, K. 140, with carols from 9 PM. The 4 PM has choir, strings and familiar carols."
+  ],
+  [
+   "Can we watch Trinity's Christmas Eve service online?",
+   "The 4 PM is livestreamed."
+  ],
+  [
+   "Do I need to be Episcopalian to take communion?",
+   "No. Trinity invites everyone to receive, or to come forward for a blessing."
+  ],
+  [
+   "Is there a Christmas Day service at Trinity?",
+   "Yes, a Rite II Holy Eucharist at 10:30 AM in the church."
+  ]
+ ],
+ "ready": [
+  "For the late service, be in your seat by 9 PM for the carols",
+  "Expect to park on the street"
+ ],
+ "evidence": {
+  "story": "https://account-media.s3.amazonaws.com/21334/uploaded/t/0e21623257_1794084997_trinitychurchparishprofile2026.pdf",
+  "transit": "https://trinitynola.com/worship/plan-your-visit/",
+  "know": "https://trinitynola.com/worship/plan-your-visit/"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://trinitynola.com/christmas/"
+}

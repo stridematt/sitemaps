@@ -1,0 +1,131 @@
+{
+ "slug": "holy-name-of-jesus-catholic-church-vancouver-bc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.holynameparish.ca/mass",
+  "quote": "December 24 at 5:00 pm (caroling at 4:30pm)",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Vigil Mass",
+    "note": "Carols from 4:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Christmas \"Midnight\" Mass",
+    "note": "Carols from 9:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The street number is wrong: the parish gives its address as 4905 Cambie Street, not 4925. It describes its neighbourhood as South Cambie, where ours says Riley Park.",
+ "area": "South Cambie",
+ "transit": "The number 15 Cambie bus stops at the door (stop 50422), and King Edward and Oakridge-41st stations on the Canada Line are nearby. Drivers enter the church parking lot from West 33rd Avenue, and there is a bike rack.",
+ "svc_notes": {
+  "17:00": "The vigil Mass, with carol singing for half an hour beforehand.",
+  "22:00": "The parish calls this its Midnight Mass, but it starts at 10 PM. Carols begin at 9:30 PM."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 7:00 PM",
+   "what": "Advent penitential service",
+   "where": "Holy Name of Jesus Church",
+   "note": "Confessions before Christmas",
+   "url": "https://www.holynameparish.ca/mass"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM and 11:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "Holy Name of Jesus Church",
+   "note": "",
+   "url": "https://www.holynameparish.ca/mass"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:00 PM",
+   "what": "Vigil Mass for Mary, Mother of God",
+   "where": "Holy Name of Jesus Church",
+   "note": "",
+   "url": "https://www.holynameparish.ca/mass"
+  },
+  {
+   "when": "Fri, Jan 1 · 10:00 AM",
+   "what": "Mass for Mary, Mother of God",
+   "where": "Holy Name of Jesus Church",
+   "note": "One Mass only",
+   "url": "https://www.holynameparish.ca/mass"
+  }
+ ],
+ "story": {
+  "title": "The parish at the middle of Vancouver",
+  "paras": [
+   "Holy Name likes to say it sits at the geographic centre of Vancouver, on the corner of Cambie Street and West 33rd Avenue. Queen Elizabeth Park, the highest point in the city, is across the street, so a walk through its gardens and city views is an easy addition to a visit. The church was built in 1961 by Alfred Horie Construction and blessed by Archbishop William Mark Duke.",
+   "This is a neighbourhood parish and its Christmas is made by hand. Volunteers move the trees, string the lights and set out the poinsettias, and one parish family builds the Nativity scene in the church each year. Before each Christmas Eve Mass there is half an hour of carols."
+  ],
+  "source": {
+   "label": "Holy Name of Jesus, about",
+   "url": "https://www.holynameparish.ca/about"
+  },
+  "sources": [
+   {
+    "label": "Parish bulletin, December 20, 2026",
+    "url": "https://www.holynameparish.ca/_files/ugd/fc6114_1d3eef22501a49d792099c3e3fffbf88.pdf"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The church has its own lot. The way in is on West 33rd Avenue, not Cambie.",
+   "src": {
+    "label": "Location and Contact",
+    "url": "https://www.holynameparish.ca/contact"
+   }
+  },
+  {
+   "h": "Confession before Christmas",
+   "p": "Priests hear confessions at the church on Tuesday, December 22 from 7 PM to 8 PM.",
+   "src": {
+    "label": "Parish bulletin, December 20, 2026",
+    "url": "https://www.holynameparish.ca/_files/ugd/fc6114_1d3eef22501a49d792099c3e3fffbf88.pdf"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is Midnight Mass really at midnight?",
+   "No. The parish puts the word in quotation marks because it begins at 10 PM."
+  ],
+  [
+   "When does the carol singing start?",
+   "Half an hour before each Christmas Eve Mass, so 4:30 PM and 9:30 PM."
+  ],
+  [
+   "Which bus goes to the church?",
+   "The 15 Cambie. The parish says the stop, number 50422, is right at its front door."
+  ]
+ ],
+ "ready": [
+  "Be there for the carols, half an hour before Mass",
+  "Turn in from West 33rd Avenue to park"
+ ],
+ "evidence": {
+  "story": "https://www.holynameparish.ca/about",
+  "transit": "https://www.holynameparish.ca/contact",
+  "know": "https://www.holynameparish.ca/contact"
+ },
+ "checked": "2026-12-21",
+ "address_line": "4905 Cambie Street, Vancouver, BC V5Z 2Z4",
+ "place": {
+  "street": "4905 Cambie Street",
+  "postal": "V5Z 2Z4"
+ }
+}

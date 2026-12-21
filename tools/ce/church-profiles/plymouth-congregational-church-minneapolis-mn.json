@@ -1,0 +1,160 @@
+{
+ "slug": "plymouth-congregational-church-minneapolis-mn",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.plymouth.org/christmas",
+  "quote": "Thursday, December 24 5:00 PM | Family Service | Sanctuary",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Family Service",
+    "note": "Living Nativity, children's choirs and candlelight; Sanctuary",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Candlelight Service of Lessons & Carols",
+    "note": "Plymouth Choir and soloists; Sanctuary",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The 6 PM Christmas Eve Social is in Jones Commons, not Guild Hall. The home page places the church in the Stevens Square neighborhood, not Loring Park. The 5 PM service is also a candlelight service.",
+ "area": "Stevens Square",
+ "transit": "Metro Transit routes 2, 17 and 18 stop within easy walking distance. The church lot has 144 spaces with entrances from Nicollet, Franklin and LaSalle, and visitors come in at 1919 LaSalle, Door 1.",
+ "svc_notes": {
+  "17:00": "Lively and candlelit, with children's and youth choirs, a bell ensemble, young people leading the liturgy and a Living Nativity.",
+  "21:00": "The Plymouth Choir, readings and carols for everyone, ending with Silent Night by candlelight."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 6:15 PM",
+   "what": "The Longest Night, a solstice service of remembrance",
+   "where": "Plymouth Chapel",
+   "note": "Meditation from 6 PM",
+   "url": "https://www.plymouth.org/christmas"
+  },
+  {
+   "when": "Thu, Dec 24 · 6:00 PM",
+   "what": "Christmas Eve Social",
+   "where": "Jones Commons",
+   "note": "Light refreshments after the family service",
+   "url": "https://www.plymouth.org/christmas"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "Carols and Meditations",
+   "where": "Sanctuary",
+   "note": "With the Plymouth Choir and chamber musicians",
+   "url": "https://www.plymouth.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "Eighteen founders, four buildings and a stand against slavery",
+  "paras": [
+   "Eighteen people founded Plymouth in April 1857, before Minnesota was a state. A year later they dismissed their first minister for not opposing slavery strongly enough. In 1859 another minister, Henry Martin Nichols, urged the congregation to visit the saloons and ask them to close. The following Wednesday night the church burned to the ground, and Nichols got a raise.",
+   "The present building on Nicollet Avenue is the fourth, finished in 1909, and its sanctuary seats 650. Philip Brunelle has led the music since 1968. Look for the four huge seasonal embroideries, which 130 volunteers stitched over about 40 years. The winter panel is called Christmas Radiance. The congregation has no creed, and it started the food shelf now known as Groveland Food Shelf."
+  ],
+  "source": {
+   "label": "Plymouth FAQs",
+   "url": "https://www.plymouth.org/faqs"
+  },
+  "sources": [
+   {
+    "label": "About Plymouth",
+    "url": "https://www.plymouth.org/About"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Parking is free in the lot beside the church. Cars without a permit are towed at midnight, so do not linger long after the 9 PM service.",
+   "src": {
+    "label": "Location and parking",
+    "url": "https://www.plymouth.org/location--parking--hours"
+   }
+  },
+  {
+   "h": "Walk from the car",
+   "p": "The safety team is on site around the clock. Call 612-871-7400 and someone will meet you at your car.",
+   "src": {
+    "label": "Location and parking",
+    "url": "https://www.plymouth.org/location--parking--hours"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Door 1 at 1919 LaSalle is the main accessible entrance. Spaces for permit holders are in the church lot.",
+   "src": {
+    "label": "Location and parking",
+    "url": "https://www.plymouth.org/location--parking--hours"
+   }
+  },
+  {
+   "h": "What to bring",
+   "p": "Families coming at 5 PM are asked to bring one food or personal care item for the Little Free Pantry.",
+   "src": {
+    "label": "Christmas at Plymouth",
+    "url": "https://www.plymouth.org/christmas"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "The church says you will see everything from jeans to suits.",
+   "src": {
+    "label": "Plymouth FAQs",
+    "url": "https://www.plymouth.org/faqs"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 5 PM service is built around children, with a Living Nativity and young people leading. Afterward the Christmas Eve Social in Jones Commons has light refreshments and small bites. At regular worship the church sets out quiet activities and space for children who need to move."
+  ],
+  "links": [
+   {
+    "label": "Children, youth and families",
+    "url": "https://www.plymouth.org/youth-and-families"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is the nativity live?",
+   "Yes. The church lists a Living Nativity as part of the 5 PM Family Service."
+  ],
+  [
+   "Do we need tickets?",
+   "No. The church says there is no ticket to buy for its Christmas services."
+  ],
+  [
+   "Can we watch from home?",
+   "Yes. Both Christmas Eve services are offered online as well as in person."
+  ],
+  [
+   "Which service ends with Silent Night?",
+   "The 9 PM service closes with everyone singing it by candlelight."
+  ]
+ ],
+ "ready": [
+  "One food or personal care item for the Little Free Pantry",
+  "Use Door 1 at 1919 LaSalle Ave"
+ ],
+ "evidence": {
+  "story": "https://www.plymouth.org/faqs",
+  "transit": "https://www.plymouth.org/location--parking--hours",
+  "know": "https://www.plymouth.org/location--parking--hours"
+ },
+ "checked": "2026-12-21"
+}

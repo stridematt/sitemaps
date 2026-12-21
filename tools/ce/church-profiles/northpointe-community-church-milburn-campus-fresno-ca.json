@@ -1,0 +1,104 @@
+{
+ "slug": "northpointe-community-church-milburn-campus-fresno-ca",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://northpointe.org/event/christmas-eve-service",
+  "quote": "December 24, 2026 Time 6:00pm 6pm | Milburn and Kerman Campuses",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Worship Center, Milburn campus",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "",
+ "svc_notes": {
+  "18:00": "One service in the Milburn Worship Center, described by the church as a time to worship and think about the birth of Jesus. Kerman holds its own at the same hour."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 6 PM",
+   "what": "Christmas Eve service in Kerman",
+   "where": "Kerman campus, 14319 W Kearney Blvd, Kerman",
+   "note": "A different campus of the same church",
+   "url": "https://northpointe.org/event/kerman-christmas-eve-service"
+  },
+  {
+   "when": "Sun, Dec 27 · 8 AM, 9:30 AM and 11 AM",
+   "what": "Sunday services",
+   "where": "Milburn campus",
+   "note": "",
+   "url": "https://northpointe.org/get-started"
+  }
+ ],
+ "story": {
+  "title": "A Northwest Fresno church now meeting in three places",
+  "paras": [
+   "Northpointe started in Northwest Fresno with the aim of making warm spaces where people from any walk of life could meet Jesus. Milburn, on West Palo Alto Avenue, holds three services most Sundays. A second campus meets in Kerman, and a third, on Bullard Avenue, hosts a traditional service early on Sunday and a Spanish congregation later in the morning. Shane Ham is the senior pastor.",
+   "Two things stand out about its year. One is Limitless, a ministry for people with disabilities, which pairs children with a buddy or offers a quieter classroom with sensory items, and gathers adults on Thursday evenings. The other is Operation Love Your Neighbor, when members sponsor local families at Christmas. This December the list of families being supported filled up, and the church was still asking for more people to give."
+  ],
+  "source": {
+   "label": "Northpointe: Home",
+   "url": "https://northpointe.org/"
+  },
+  "sources": [
+   {
+    "label": "Limitless ministry",
+    "url": "https://northpointe.org/limitless"
+   },
+   {
+    "label": "Operation Love Your Neighbor",
+    "url": "https://northpointe.org/loveyourneighbor"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which campus",
+   "p": "Milburn and Kerman both have a service at 6 PM. Milburn is at 4625 W Palo Alto Ave in Fresno.",
+   "src": {
+    "label": "Northpointe: Christmas Eve service",
+    "url": "https://northpointe.org/event/christmas-eve-service"
+   }
+  },
+  {
+   "h": "Children",
+   "p": "The event page does not mention childcare on Christmas Eve. Call 559 276 2300 or write to hello@northpointe.org if you need it.",
+   "src": {
+    "label": "Northpointe: Christmas Eve service",
+    "url": "https://northpointe.org/event/christmas-eve-service"
+   }
+  },
+  {
+   "h": "Special needs",
+   "p": "On Sundays the Limitless ministry offers one on one buddies when it can and a classroom with fewer children and lower volume.",
+   "src": {
+    "label": "Northpointe: Limitless",
+    "url": "https://northpointe.org/limitless"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there more than one Christmas Eve service at Milburn?",
+   "No. The church lists a single service there, at 6 PM."
+  ],
+  [
+   "Is there a Christmas Eve service at the Bullard campus?",
+   "The church's event page names only Milburn and Kerman."
+  ],
+  [
+   "Do I need a ticket?",
+   "The event page does not ask for tickets or sign up."
+  ]
+ ],
+ "evidence": {
+  "story": "https://northpointe.org/",
+  "know": "https://northpointe.org/event/christmas-eve-service"
+ },
+ "checked": "2026-12-21"
+}

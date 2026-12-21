@@ -1,0 +1,143 @@
+{
+ "slug": "all-saints-anglican-church-winnipeg-mb",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.allsaintswinnipeg.ca/news-and-events/christmas-services2026",
+  "quote": "4 pm: All Ages Family Christmas Eve",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "All Ages Family Christmas Eve",
+    "note": "Held with st benedict's table; refreshments after",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Choral Midnight Mass",
+    "note": "Brass quartet prelude from 10:45 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "",
+ "transit": "The church asks drivers to use the Canada Life lot south of Broadway, between Colony and Balmoral, and to avoid spaces marked reserved 24 hours. It lists that lot for Sunday parking, so check with the office about Christmas Eve; there is also street parking on Osborne, Colony and Broadway.",
+ "svc_notes": {
+  "16:00": "Casual and planned with children in mind: the Christmas story, familiar carols and communion, with refreshments afterward. It is held jointly with st benedict's table.",
+  "23:00": "A traditional sung Eucharist led by the All Saints Choir, with carols to join in. The Ferguson Family Brass Quartet plays from 10:45 PM."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day sung Eucharist with carols",
+   "where": "All Saints Anglican Church",
+   "note": "Earlier than the usual 11 AM",
+   "url": "https://www.allsaintswinnipeg.ca/news-and-events/christmas-services2026"
+  },
+  {
+   "when": "Wed, Jan 6 · 7:00 PM",
+   "what": "Epiphany carol sing and party",
+   "where": "All Saints Anglican Church",
+   "note": "Carols first, then snacks",
+   "url": "https://www.allsaintswinnipeg.ca/news-and-events/epiphany-party2026"
+  }
+ ],
+ "story": {
+  "title": "Moved west to make way for a street, and still singing",
+  "paras": [
+   "All Saints began on All Saints Day in 1883. Its first church stood a little east of the present one until the city wanted to run Osborne Street through the site. The replacement, designed by Northwood and Chivers in the English Gothic style and built in stone, had its cornerstone laid on September 25, 1926. Pews, the altar rail and stained glass came across from the old building, and other windows were made in England by the firm William Morris founded.",
+   "Music is what many people in Winnipeg know it for. The Casavant organ was ordered as a memorial to members killed in the First World War, dedicated in 1917, moved to the new church and enlarged in 1959. The volunteer choir placed second in a 2008 CBC competition for amateur choirs, and its Advent carol procession, started by organist Hugh Bancroft in the 1950s, had its 73rd year this November."
+  ],
+  "source": {
+   "label": "All Saints, history",
+   "url": "https://www.allsaintswinnipeg.ca/history"
+  },
+  "sources": [
+   {
+    "label": "The organ",
+    "url": "https://www.allsaintswinnipeg.ca/organ"
+   },
+   {
+    "label": "The choir",
+    "url": "https://www.allsaintswinnipeg.ca/choir"
+   },
+   {
+    "label": "Advent Procession 2026",
+    "url": "https://www.allsaintswinnipeg.ca/news-and-events/adventprocession-2026"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Access",
+   "p": "A few spaces beside the church are kept for people with mobility needs. The accessible entrance is in the courtyard between the church and West Broadway Commons, and there is a barrier free washroom in the Annex.",
+   "src": {
+    "label": "All Saints contact page",
+    "url": "https://www.allsaintswinnipeg.ca/contact"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "The church streams most special services, Midnight Mass included, on its YouTube channel. The stream starts about five minutes early.",
+   "src": {
+    "label": "All Saints online services",
+    "url": "https://www.allsaintswinnipeg.ca/online-services"
+   }
+  },
+  {
+   "h": "Washrooms for little ones",
+   "p": "The family washroom has a change table and a potty.",
+   "src": {
+    "label": "Children, Youth, and Families",
+    "url": "https://www.allsaintswinnipeg.ca/cyf"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Colouring kits and picture books sit at the back of the pews to borrow, and the church says children are free to move around when they need to. Baptized children may take communion with their parents or come up for a blessing."
+  ],
+  "links": [
+   {
+    "label": "Children, Youth, and Families",
+    "url": "https://www.allsaintswinnipeg.ca/cyf"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What is st benedict's table?",
+   "It is a group that shares the 4 PM family service with All Saints this year. It also hosted a December evening in the church chapel for people who find the holidays hard."
+  ],
+  [
+   "Which service is better for young children?",
+   "The 4 PM service. The church describes it as more casual and designed to be accessible for children."
+  ],
+  [
+   "Can we watch Midnight Mass online?",
+   "Yes. The church says Midnight Mass is among the special services it streams on YouTube."
+  ],
+  [
+   "Where is the step free entrance?",
+   "In the courtyard between the church and West Broadway Commons."
+  ]
+ ],
+ "ready": [
+  "Be seated by 10:45 PM if you want the brass prelude before Midnight Mass"
+ ],
+ "evidence": {
+  "story": "https://www.allsaintswinnipeg.ca/history",
+  "transit": "https://www.allsaintswinnipeg.ca/worship-services",
+  "know": "https://www.allsaintswinnipeg.ca/contact"
+ },
+ "checked": "2026-12-21"
+}

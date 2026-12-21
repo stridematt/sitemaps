@@ -1,0 +1,171 @@
+{
+ "slug": "trinity-episcopal-cathedral-portland-or",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.trinity-episcopal.org/christmas",
+  "quote": "The 4:30 & 8:00 Christmas Eve services are livestreamed.",
+  "services": [
+   {
+    "time": "16:30",
+    "end": "",
+    "name": "Christmas Pageant and Family Service",
+    "note": "No rehearsal pageant, then communion and carols. Free childcare; livestreamed",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Festive Christmas Eve Service",
+    "note": "Choral prelude 7:30 PM. Free childcare; livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Candlelight Christmas Eve Service",
+    "note": "Choral prelude 10:30 PM. In person only",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page shows only the late service, listed at its 10:30 PM prelude, and says the other 2026 times are not posted. They are: 4:30 PM, 8 PM and 11 PM, each on an event page dated Dec 24, 2026.",
+ "tradition": "Episcopal",
+ "transit": "Take the MAX Red or Blue Line to Providence Park Station, or the streetcar NS Line to NW Lovejoy and 18th. The main East Lot is across NW 19th between Everett and Davis, and the cathedral says its metered lots are free during services.",
+ "svc_notes": {
+  "16:30": "Any child or youth can be in the pageant. Pick up a costume in the chapel before the service. Communion and familiar carols follow.",
+  "20:00": "Choir, organ and well loved carols. New this year, Kempton Hall opens at 7:30 PM as a sensory friendly room with flexible seats, a stream of the service and communion.",
+  "23:00": "Candlelight, choir and organ, with no livestream. The choral prelude, This Holy Hour, begins at 10:30 PM."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Eucharist",
+   "where": "",
+   "note": "Hymns and readings. Livestreamed",
+   "url": "https://www.trinity-episcopal.org/events-1/christmas-day-eucharist-8"
+  },
+  {
+   "when": "Sun, Jan 3 · 10:00 AM",
+   "what": "Church at the Commons",
+   "where": "",
+   "note": "Relaxed service led with children and youth",
+   "url": "https://www.trinity-episcopal.org/families"
+  },
+  {
+   "when": "Sun, Jan 3 · 4:30 PM",
+   "what": "Organ recital by Jaebon Hwang",
+   "where": "",
+   "note": "Choral Evensong follows at 5:30 PM",
+   "url": "https://www.trinity-episcopal.org/rosales-organ"
+  }
+ ],
+ "story": {
+  "title": "From a church for fifty to the red doors on NW 19th",
+  "paras": [
+   "Trinity began as a parish in 1851. By 1853 it had 25 regular worshippers. Its first building on Second and Oak was meant for about fifty people, and the city soon outgrew it. The next church had stained glass and a steeple bell cast from melted down cannons, but fire destroyed it in 1902. The parish moved to NW 19th, where many members lived, and the present church was consecrated on October 14, 1906.",
+   "It became the cathedral of the Diocese of Oregon in 1993. Musicians know it for the Rosales organ, Opus 11, a 54 stop instrument that took six years to finish and was dedicated in 1987. The great recitalist Catharine Crozier was artist in residence here late in her life."
+  ],
+  "source": {
+   "label": "History of Trinity Cathedral",
+   "url": "https://www.trinity-episcopal.org/history"
+  },
+  "sources": [
+   {
+    "label": "History of Trinity Cathedral",
+    "url": "https://www.trinity-episcopal.org/history"
+   },
+   {
+    "label": "Rosales Organ",
+    "url": "https://www.trinity-episcopal.org/rosales-organ"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Free at the 4:30 PM and 8 PM services.",
+   "src": {
+    "label": "Christmas Eve service page",
+    "url": "https://www.trinity-episcopal.org/events-1/christmas-eve-service"
+   }
+  },
+  {
+   "h": "Sensory friendly room",
+   "p": "Kempton Hall is open during the 8 PM service, with room to move about. Communion is offered there too.",
+   "src": {
+    "label": "Festive service page",
+    "url": "https://www.trinity-episcopal.org/events-1/festive-christmas-eve-service-3"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "Outside service times the cathedral lots are metered, and unpaid cars are ticketed.",
+   "src": {
+    "label": "Getting here",
+    "url": "https://www.trinity-episcopal.org/visit"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Use the ramp on NW 19th and go through the courtyard to a second ramp at the far end. Ushers have hearing devices.",
+   "src": {
+    "label": "Accessibility",
+    "url": "https://www.trinity-episcopal.org/accessibility"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children can join the 4:30 PM pageant without signing up for rehearsals, because there are none. Go to the chapel first for a costume. If your child needs space to move, the 8 PM service has a second room set up for that."
+  ],
+  "links": [
+   {
+    "label": "Christmas Pageant and Family Service",
+    "url": "https://www.trinity-episcopal.org/events-1/christmas-pageant-family-service-3"
+   },
+   {
+    "label": "Families at Trinity",
+    "url": "https://www.trinity-episcopal.org/families"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can my child be in the pageant?",
+   "Yes. All children and youth are invited, there is no rehearsal, and costumes are handed out in the chapel beforehand."
+  ],
+  [
+   "Is there a quieter space for a sensitive child?",
+   "Yes. Kempton Hall is a sensory friendly room during the 8 PM service."
+  ],
+  [
+   "Is the 11 PM service streamed?",
+   "No, that one is in person only. The 4:30 PM and 8 PM services are livestreamed."
+  ],
+  [
+   "Is there childcare late at night?",
+   "Childcare is listed only for the 4:30 PM and 8 PM services."
+  ]
+ ],
+ "ready": [
+  "Pageant children: go to the chapel for a costume first"
+ ],
+ "evidence": {
+  "story": "https://www.trinity-episcopal.org/history",
+  "transit": "https://www.trinity-episcopal.org/visit",
+  "know": "https://www.trinity-episcopal.org/events-1/festive-christmas-eve-service-3",
+  "times": "https://www.trinity-episcopal.org/events-1/christmas-eve-service"
+ },
+ "checked": "2026-12-21"
+}

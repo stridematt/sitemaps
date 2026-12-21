@@ -1,0 +1,137 @@
+{
+ "slug": "christ-church-fenton-stoke-on-trent-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.achurchnearyou.com/church/4279/service-and-events/events-all/",
+  "quote": "Midnight Mass Occurring 24 Dec 2026, 11:30 p.m. for 1 hour",
+  "services": [
+   {
+    "time": "23:30",
+    "end": "00:30",
+    "name": "Midnight Mass",
+    "note": "Carols, hymns and organ; about 1 hour",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Time matches. The parish keeps its own page on the Church of England site A Church Near You; no separate website was found. No Christmas Day service is listed there.",
+ "tradition": "Church of England (Anglo-Catholic)",
+ "transit": "Park on the streets directly around the church. There is a ramp.",
+ "svc_notes": {
+  "23:30": "An hour led by Reverend Geoff Eze on the theme of holy silence. The listing mentions carols, organ and refreshments."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 10:30 AM",
+   "what": "The Parish Mass",
+   "where": "Christ Church Fenton",
+   "note": "The regular Sunday Mass for all the family, about 1 hour",
+   "url": "https://www.achurchnearyou.com/church/4279/service-and-events/events-all/"
+  }
+ ],
+ "story": {
+  "title": "The second Christ Church on this ground",
+  "paras": [
+   "The first Christ Church in Fenton was built in 1838 and 1839 to a design by Henry Ward. The ground moved under it, and the subsidence was bad enough that it had to come down. Charles Lynam designed the replacement, built in 1890 and 1891, and the tower was added in 1899. A watercolour of the lost first church survives in a set painted for Lichfield Cathedral.",
+   "The organ is older than the building. It dates from 1859, was rebuilt in 1862, and gained new stops in 1935. By 1980 much of it could not be played. The old pipes were left where they stand, and since 2009 a new instrument has been used, with its sound coming from the balcony. The parish describes itself as Anglo-Catholic, with a traditional family Mass each Sunday, and it is raising money for emergency repairs to the heating."
+  ],
+  "source": {
+   "label": "Staffordshire Past Track: Christ Church, Fenton",
+   "url": "https://www.search.staffspasttrack.org.uk/details.aspx?ResourceID=30223"
+  },
+  "sources": [
+   {
+    "label": "Staffordshire Past Track",
+    "url": "https://www.search.staffspasttrack.org.uk/details.aspx?ResourceID=30223"
+   },
+   {
+    "label": "Christ Church Fenton: The Organ",
+    "url": "https://www.achurchnearyou.com/church/4279/page/99240/view/"
+   },
+   {
+    "label": "About Christ Church Fenton",
+    "url": "https://www.achurchnearyou.com/church/4279/about-us/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "It is all on the street, right around the church.",
+   "src": {
+    "label": "Facilities",
+    "url": "https://www.achurchnearyou.com/church/4279/facilities/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "There is a ramp, an accessible toilet and large print.",
+   "src": {
+    "label": "Facilities",
+    "url": "https://www.achurchnearyou.com/church/4279/facilities/"
+   }
+  },
+  {
+   "h": "With a baby",
+   "p": "The church has baby changing facilities.",
+   "src": {
+    "label": "Facilities",
+    "url": "https://www.achurchnearyou.com/church/4279/facilities/"
+   }
+  },
+  {
+   "h": "Foodbank",
+   "p": "The church collects for Open Door Stoke On Trent, which gives food parcels to people who need them.",
+   "src": {
+    "label": "Facilities",
+    "url": "https://www.achurchnearyou.com/church/4279/facilities/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The one Christmas Eve service starts at 11:30 PM, so it suits older children best, although the church marks it as family friendly. For little ones the Sunday Mass at 10:30 AM is the family service, and Sunday School meets every two weeks."
+  ],
+  "links": [
+   {
+    "label": "Services and events",
+    "url": "https://www.achurchnearyou.com/church/4279/service-and-events/events-all/"
+   },
+   {
+    "label": "Sunday School",
+    "url": "https://www.achurchnearyou.com/church/4279/page/100419/view/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there an earlier Christmas Eve service for children at Christ Church Fenton?",
+   "None is listed. Midnight Mass at 11:30 PM is the only December 24 service on the church's page."
+  ],
+  [
+   "How long is Midnight Mass?",
+   "About an hour, according to the church's listing."
+  ],
+  [
+   "Is there a Christmas Day service?",
+   "The church's page does not show one, so get in touch with the parish before you set out."
+  ],
+  [
+   "Is Christ Church Fenton accessible?",
+   "Yes. It lists a ramp, an accessible toilet and large print."
+  ]
+ ],
+ "ready": [
+  "Look for a parking space on the streets by the church"
+ ],
+ "evidence": {
+  "story": "https://www.search.staffspasttrack.org.uk/details.aspx?ResourceID=30223",
+  "transit": "https://www.achurchnearyou.com/church/4279/facilities/",
+  "know": "https://www.achurchnearyou.com/church/4279/facilities/"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,135 @@
+{
+ "slug": "holy-name-matakana-warkworth-matakana-nz",
+ "times": {
+  "status": "confirmed",
+  "source_url": "http://holyname.org.nz/diary.html",
+  "quote": "CHRISTMAS EVE MATAKANA Carols 5.30pm - Mass 6.00pm",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Vigil Mass",
+    "note": "Carols from 5:30 PM; children act out the gospel",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The 6 PM Christmas Eve Mass on our page is right. We were missing the carols at 5:30 PM and an ordinary weekday Mass at 9 AM that morning.",
+ "transit": "Holy Name is at 480 Matakana Road and has parking on site. The parish asks that nobody park on Matakana Road at Christmas, for safety, and has been finding volunteers to direct cars.",
+ "svc_notes": {
+  "18:00": "Children of the parish act out the Christmas gospel. Carols start at 5:30 PM."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 9:00 AM",
+   "what": "Morning Mass",
+   "where": "",
+   "note": "The parish's usual Thursday Mass, not a Christmas Mass",
+   "url": ""
+  },
+  {
+   "when": "Thu, Dec 24 · 5:30 PM",
+   "what": "Carols before the Vigil Mass",
+   "where": "Holy Name, Matakana",
+   "note": "",
+   "url": "http://holyname.org.nz/diary.html"
+  },
+  {
+   "when": "Thu, Dec 24 · 9 PM",
+   "what": "Christmas Eve Mass at Puhoi",
+   "where": "Sts Peter and Paul, 83 Puhoi Road, Puhoi",
+   "note": "The other church in the parish; carols from 8:30 PM",
+   "url": "http://holyname.org.nz/diary.html"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Mass",
+   "where": "Holy Name, Matakana",
+   "note": "",
+   "url": "http://holyname.org.nz/diary.html"
+  }
+ ],
+ "story": {
+  "title": "A parish that moved into a winery",
+  "paras": [
+   "Until recently this was the Ascension Winery. The Catholic parish had worshipped at its Church of the Holy Name in Warkworth since 1910 when, in 2024, it asked parishioners about buying the winery on Matakana Road. In the consultation 85 percent were in favour. The plan was to turn the wedding hall into the church and the restaurant into a place for parish meals, with land under vines kept for later, perhaps for a school. The parish now holds its Matakana Masses here.",
+   "The move is still a work in progress. The parish is raising money for a house for its priest and to repair the roof of the old Barrel Room, which is closed for now. Holy Name shares its priest with Sts Peter and Paul in Puhoi, a village settled by families from Bohemia who came in 1863 and lived at first on berries, nikau palms and food given by the Māori chief Te Hemera Tauhia."
+  ],
+  "source": {
+   "label": "Holy Name Parish: Special events and media release",
+   "url": "http://holyname.org.nz/special_events.html"
+  },
+  "sources": [
+   {
+    "label": "Parish history",
+    "url": "http://holyname.org.nz/history.html"
+   },
+   {
+    "label": "Fundraising projects",
+    "url": "http://holyname.org.nz/fund.html"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Use the parking on site. The parish says it does not want any cars left on Matakana Road.",
+   "src": {
+    "label": "Holy Name Parish: Newsletter, 20 Dec 2026",
+    "url": "http://holyname.org.nz/news.html"
+   }
+  },
+  {
+   "h": "Barrel Room closed",
+   "p": "The large Barrel Room is out of bounds until its roof trusses are repaired. The parish says the other buildings are not affected.",
+   "src": {
+    "label": "Holy Name Parish: Fundraising projects",
+    "url": "http://holyname.org.nz/fund.html"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children from the parish act out the gospel at the 6 PM Mass on Christmas Eve. A practice is planned for Wednesday, Dec 23, from 5 PM to 6 PM, and the newsletter says families who missed the first meeting can still ask to join in."
+  ],
+  "links": [
+   {
+    "label": "Parish newsletter",
+    "url": "http://holyname.org.nz/news.html"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Are there carols on Christmas Eve?",
+   "Yes, from 5:30 PM, half an hour before the Mass."
+  ],
+  [
+   "Is this church in Matakana or Warkworth?",
+   "It is at 480 Matakana Road. The parish used to meet in Warkworth and keeps Warkworth in its name."
+  ],
+  [
+   "Is there a later Mass on Christmas Eve?",
+   "Yes, at 9 PM at Sts Peter and Paul in Puhoi, the parish's other church, with carols from 8:30 PM."
+  ],
+  [
+   "Can I park on the road?",
+   "No. The parish asks everyone to use the parking on its own site."
+  ]
+ ],
+ "ready": [
+  "Turn in and park on site, not along Matakana Road",
+  "Come for the carols at 5:30 PM"
+ ],
+ "evidence": {
+  "story": "http://holyname.org.nz/special_events.html",
+  "transit": "http://holyname.org.nz/news.html",
+  "know": "http://holyname.org.nz/news.html"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,169 @@
+{
+ "slug": "houstons-first-baptist-church-the-loop-campus-houston-tx",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.houstonsfirst.org/christmas",
+  "quote": "Thu, Dec 24 1p, 3p & 5p Christmas Eve Candlelight Services",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Joint service with Houston's First en Español; Spanish translation available, bring your own headphones",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": "English, with Spanish translation"
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page lists a separate 1 PM Navidad service in Spanish. The church says the Spanish congregation joins the English 1 PM service at The Loop, with translation available, so it should be one entry.",
+ "transit": "The Loop campus is by the interchange of the 610 Loop and Katy Freeway, across the freeway from the Marq*E Entertainment Center. The church says a parking team directs guests, with reserved spaces for first time visitors and accessible parking near the building.",
+ "svc_notes": {
+  "13:00": "The Spanish speaking congregation joins this one. The preaching is in English by senior pastor Gregg Matte, with Spanish translation for people who bring headphones. No childcare.",
+  "15:00": "Candlelight service with senior pastor Gregg Matte. No childcare for any age.",
+  "17:00": "The last of the day at this campus, by candlelight, with senior pastor Gregg Matte. No childcare for any age."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 8 PM",
+   "what": "Christmas Eve candlelight service on TV",
+   "where": "KHOU 11",
+   "note": "A second broadcast follows on KPRC 2 at 10:35 PM",
+   "url": "https://www.houstonsfirst.org/christmas"
+  },
+  {
+   "when": "Sun, Dec 27 · 9:15 AM, 11 AM and 4 PM",
+   "what": "New Year's weekend worship",
+   "where": "The Loop",
+   "note": "Speaker is Mikado Hinson, chaplain for the Houston Texans; childcare for ages 3 and under",
+   "url": "https://www.houstonsfirst.org/christmas"
+  },
+  {
+   "when": "Sun, Dec 27 · 1 PM",
+   "what": "New Year's weekend worship in Spanish",
+   "where": "The Loop",
+   "note": "Childcare for children under 3",
+   "url": "https://www.houstonsfirst.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "The Cross Tower with a waterfall beside the Katy Freeway",
+  "paras": [
+   "Drivers near the 610 Loop know this church by its Cross Tower, which stands at the northwest corner of the building with water running down it. The church explains the waterfall as a picture of the living water of Christ. Houston's First moved here from downtown in the 1970s, and the worship center it built seats roughly 3,300 people. Sister campuses now meet in Cypress, Sienna and downtown, and a Spanish speaking congregation shares this address.",
+   "Gregg Matte has led the church since 2004. As a student at Texas A&M he started Breakaway Ministries with 12 people in his apartment, and it grew into a weekly gathering of more than 4,000. The Loop is the only campus with a choir and orchestra. This December its members gave 1,165 shoeboxes for Operation Christmas Child and 1,380 toys for the church's Christmas Store, which lets families from partner ministries choose donated gifts."
+  ],
+  "source": {
+   "label": "Houston's First: The Loop campus",
+   "url": "https://www.houstonsfirst.org/campus/theloop"
+  },
+  "sources": [
+   {
+    "label": "About Pastor Gregg Matte",
+    "url": "https://www.houstonsfirst.org/beadifferencemaker"
+   },
+   {
+    "label": "Christmas on Mission 2026",
+    "url": "https://www.houstonsfirst.org/media/news-stories/christmas-on-mission-because-of-you"
+   },
+   {
+    "label": "Music and worship",
+    "url": "https://www.houstonsfirst.org/ministries/music-and-worship"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Children stay with you",
+   "p": "There is no childcare for any age on Christmas Eve at The Loop, and the Thru the Roof special needs program is not running that day.",
+   "src": {
+    "label": "Houston's First: Christmas",
+    "url": "https://www.houstonsfirst.org/christmas"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The church holds spaces for first time guests and has a team to point you to one. Garages at 701 N. Post Oak and The Forum are used on Sundays; the page does not say if they are open on Christmas Eve.",
+   "src": {
+    "label": "Houston's First: Loop parking",
+    "url": "https://www.houstonsfirst.org/modal/campus-parking?CampusId=1"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The building is ADA compliant, with accessible parking and elevators around the property.",
+   "src": {
+    "label": "Houston's First: The Loop campus",
+    "url": "https://www.houstonsfirst.org/campus/theloop"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "The church says people come in everything from shorts to suits.",
+   "src": {
+    "label": "Houston's First: Plan your visit",
+    "url": "https://www.houstonsfirst.org/plan-a-visit"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Plan on having your children beside you, since no classes run on Christmas Eve at this campus. On the Sunday after, Dec 27, childcare returns for ages 3 and under."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Houston's First",
+    "url": "https://www.houstonsfirst.org/christmas"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a Christmas Eve service in Spanish?",
+   "The Spanish congregation joins the English service at 1 PM. The church offers translation and asks you to bring your own headphones."
+  ],
+  [
+   "Can I watch the Christmas Eve service on television?",
+   "Yes. The church lists KHOU 11 at 8 PM and KPRC 2 at 10:35 PM on Dec 24."
+  ],
+  [
+   "Who is preaching at The Loop on Christmas Eve?",
+   "Senior pastor Gregg Matte is listed for all three services."
+  ],
+  [
+   "Do I need to sign up?",
+   "The church says you are free to just show up, and that letting them know ahead of time is optional."
+  ]
+ ],
+ "ready": [
+  "Bring headphones if you want the Spanish translation at 1 PM",
+  "Pack something quiet for little ones, as there is no childcare"
+ ],
+ "evidence": {
+  "story": "https://www.houstonsfirst.org/campus/theloop",
+  "transit": "https://www.houstonsfirst.org/campus/theloop",
+  "know": "https://www.houstonsfirst.org/christmas"
+ },
+ "checked": "2026-12-21"
+}

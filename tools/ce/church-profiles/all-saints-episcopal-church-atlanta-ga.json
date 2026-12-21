@@ -1,0 +1,178 @@
+{
+ "slug": "all-saints-episcopal-church-atlanta-ga",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/",
+  "quote": "Thursday, December 24, 2026: 1:00, 3:00, 5:00, 7:00 and 10:00 p.m.",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "A Festival of Nine Lessons and Carols",
+    "note": "Adult Choir; livestreamed",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Holy Eucharist Rite II",
+    "note": "Children's choirs; nursery open; livestreamed",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Holy Eucharist Rite II",
+    "note": "Youth choirs; nursery open; livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Holy Eucharist Rite II",
+    "note": "Adult Choir and string ensemble; nursery open; livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Holy Eucharist Rite II",
+    "note": "In the church only, not livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The nursery closes at 8:30 PM, not 9:30 PM as our page says. The church now states clearly that the 1 PM service is livestreamed, along with 3, 5 and 7 PM.",
+ "transit": "The North Avenue MARTA Station is across the street. The church has a surface lot and a parking deck, and on Christmas Eve it adds overflow parking in the Bank of America deck, entered from West Peachtree Street.",
+ "svc_notes": {
+  "13:00": "Nine readings with carols from the Adult Choir. The nursery is not open yet at this hour.",
+  "15:00": "Communion service with the children's choirs. The nursery opens at 2:30.",
+  "17:00": "Communion service with the youth choirs. Nursery open.",
+  "19:00": "Adult Choir with strings, and the last service with nursery care.",
+  "22:00": "The late communion service. It is the only one of the five that is not streamed."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Holy Eucharist",
+   "where": "",
+   "note": "Carols with organ; no nursery",
+   "url": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/"
+  },
+  {
+   "when": "Sun, Dec 27 · 8:00 AM",
+   "what": "First Sunday of Christmas, Holy Eucharist Rite I",
+   "where": "",
+   "note": "No nursery; see the church page for the later service",
+   "url": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/"
+  }
+ ],
+ "story": {
+  "title": "Red walls, Tiffany windows and a church that stayed in Midtown",
+  "paras": [
+   "In 1901 Mary Jane Peters gave the diocese a corner lot at West Peachtree and North Avenue, then the northern edge of Atlanta. All Saints' was founded there on June 7, 1903. Its first chapel, of wood and stucco, was the work of Harriett Dozier, one of few women practicing architecture at the time. It soon gave way to the present church by Thomas H. Morgan and John R. Dillon, who donated their design. Dedication day was Palm Sunday 1906.",
+   "Step inside and the first thing you notice is the red apse. Six of the windows in the nave and chapel came from Tiffany's studios, and a modern one shows Martin Luther King Jr. seated like a teacher. Many city congregations left for the suburbs. This one stayed on its block and has grown to around 3,000 members, with ministries for refugees and for people without homes."
+  ],
+  "source": {
+   "label": "All Saints' Atlanta: Our Story",
+   "url": "https://allsaintsatlanta.org/about-us/our-story/"
+  },
+  "sources": [
+   {
+    "label": "Campus",
+    "url": "https://allsaintsatlanta.org/about-us/campus/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Seats",
+   "p": "No sign up is needed, and the church warns that these services usually fill. The sanctuary seats 440, with 150 more places in the adjoining chapel as overflow.",
+   "src": {
+    "label": "Christmas at All Saints'",
+    "url": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/"
+   }
+  },
+  {
+   "h": "Nursery",
+   "p": "Open from 2:30 to 8:30 PM on Christmas Eve, which covers the 3, 5 and 7 PM services. It is closed on Christmas Day.",
+   "src": {
+    "label": "Christmas at All Saints'",
+    "url": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/"
+   }
+  },
+  {
+   "h": "Accessible parking",
+   "p": "Marked spaces are on West Peachtree Street in front of the church, in the surface lot and on the upper level of the deck.",
+   "src": {
+    "label": "Campus map and parking",
+    "url": "https://allsaintsatlanta.org/about-us/campus/"
+   }
+  },
+  {
+   "h": "Following along",
+   "p": "Printed bulletins are handed out at the door, and links are posted for the streamed services.",
+   "src": {
+    "label": "Christmas at All Saints'",
+    "url": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The children's choirs sing at 3 PM. The church says many families with small children like the chapel, which looks into the main church and is close to the restrooms and the courtyard. On Christmas Eve it serves as overflow seating."
+  ],
+  "links": [
+   {
+    "label": "Children's Ministries",
+    "url": "https://allsaintsatlanta.org/connect-grow/children/"
+   },
+   {
+    "label": "Christmas at All Saints'",
+    "url": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can I take MARTA to All Saints' on Christmas Eve?",
+   "Yes. The church is directly across from the North Avenue station."
+  ],
+  [
+   "Which services at All Saints' are online?",
+   "The 1, 3, 5 and 7 PM services are streamed. The 10 PM service is not on the list."
+  ],
+  [
+   "Where is overflow parking?",
+   "In the Bank of America building's deck. For Christmas Eve the church gives the entrance as West Peachtree Street."
+  ],
+  [
+   "Is there a sung service without communion?",
+   "The 1 PM Festival of Nine Lessons and Carols is the one service that day not listed as a Eucharist."
+  ]
+ ],
+ "ready": [
+  "Save the Bank of America deck entrance on West Peachtree Street as your backup parking"
+ ],
+ "evidence": {
+  "story": "https://allsaintsatlanta.org/about-us/our-story/",
+  "transit": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/",
+  "know": "https://allsaintsatlanta.org/worship-and-music/christmas-and-easter-at-all-saints/"
+ },
+ "checked": "2026-12-21"
+}

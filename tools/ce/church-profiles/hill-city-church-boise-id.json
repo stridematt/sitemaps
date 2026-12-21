@@ -1,0 +1,156 @@
+{
+ "slug": "hill-city-church-boise-id",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.hillcityboise.org/calendar",
+  "quote": "Thursday, December 24 at 1pm, 2:30pm, 4pm and 5:30pm",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "14:00",
+    "name": "Christmas Eve gathering",
+    "note": "Kids classes through pre-K",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:30",
+    "end": "15:30",
+    "name": "Christmas Eve gathering",
+    "note": "Kids classes through pre-K",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Eve gathering",
+    "note": "Kids classes through pre-K",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:30",
+    "end": "",
+    "name": "Christmas Eve gathering",
+    "note": "No kids classes at this one",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "",
+ "transit": "Christmas Eve downtown is at 615 N 9th St in Boise. The church's visit page does not cover parking, so ask at connect@hillcityboise.org if that matters to you.",
+ "svc_notes": {
+  "13:00": "About an hour, with candles. Classes for babies through pre-K are open.",
+  "14:30": "The same worship, message and candles as the others, with classes for babies through pre-K.",
+  "16:00": "The last gathering with classes for babies through pre-K.",
+  "17:30": "The same worship, message and candles, but no classes for little ones."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 7:00 PM",
+   "what": "Christmas Eve gathering at the East Campus",
+   "where": "4601 S Surprise Way, Boise",
+   "note": "Held at the Surprise Valley campus of Eagle Christian Church",
+   "url": "https://hillcityboise.churchcenter.com/registrations/events/4023873"
+  },
+  {
+   "when": "Sat, Dec 26 · 2:00 to 5:00 PM",
+   "what": "Downtown Church Walk open house",
+   "where": "Hill City Church, 615 N 9th St",
+   "note": "Several historic downtown churches open their doors",
+   "url": "https://hillcityboise.churchcenter.com/registrations/events/4024355"
+  }
+ ],
+ "story": {
+  "title": "Two churches that needed each other",
+  "paras": [
+   "Hill City Church started in 2018 in a remodeled grocery store in Boise's North End. Two years later it had people but no lasting home. Capitol City Christian Church had the opposite problem: a historic building near downtown and no pastor. Capitol City made the approach, and in 2020 the two became one church on North 9th Street.",
+   "The plan since then has been to grow by letting go. A campus the church opened in Garden City in 2024 became its own congregation, Evergreen Church, in September 2025. Another campus started in East Boise in April 2026, and the church hopes it will stand on its own too. The name comes from Matthew 5:14, about a city on a hill that cannot be hidden."
+  ],
+  "source": {
+   "label": "Hill City Church, about us",
+   "url": "https://www.hillcityboise.org/about-us"
+  },
+  "sources": [
+   {
+    "label": "Hill City Church",
+    "url": "https://www.hillcityboise.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Classes for children up to pre-K run at the 1 PM, 2:30 PM and 4 PM gatherings. Older children and teens sit with their families.",
+   "src": {
+    "label": "Christmas Eve, Downtown",
+    "url": "https://hillcityboise.churchcenter.com/registrations/events/4023873"
+   }
+  },
+  {
+   "h": "Treats",
+   "p": "People are invited to bring holiday treats to share in the café.",
+   "src": {
+    "label": "Christmas Eve, Downtown",
+    "url": "https://hillcityboise.churchcenter.com/registrations/events/4023873"
+   }
+  },
+  {
+   "h": "The Sunday after",
+   "p": "There are no services on Sunday, December 27. Sundays pick up again on January 3.",
+   "src": {
+    "label": "Christmas Eve, Downtown",
+    "url": "https://hillcityboise.churchcenter.com/registrations/events/4023873"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "If you have a baby, toddler or preschooler and want a class for them, choose one of the first three gatherings. From kindergarten up, children join the main service, which includes candles."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve details",
+    "url": "https://hillcityboise.churchcenter.com/registrations/events/4023873"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Are the four gatherings different?",
+   "No. The church says all four have the same worship, message and candles. Only the kids classes differ."
+  ],
+  [
+   "Is there childcare at 5:30 PM?",
+   "No. Classes for young children are offered at the first three gatherings only."
+  ],
+  [
+   "Is there church on December 27?",
+   "No. Hill City has no Sunday services that day and returns on January 3."
+  ]
+ ],
+ "ready": [
+  "Pick 1 PM, 2:30 PM or 4 PM if you need a class for a little one",
+  "Holiday treats for the café, if you like"
+ ],
+ "evidence": {
+  "story": "https://www.hillcityboise.org/about-us",
+  "transit": "https://www.hillcityboise.org/",
+  "know": "https://hillcityboise.churchcenter.com/registrations/events/4023873"
+ },
+ "checked": "2026-12-21"
+}

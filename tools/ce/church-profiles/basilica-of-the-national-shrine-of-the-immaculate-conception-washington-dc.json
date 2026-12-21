@@ -1,0 +1,174 @@
+{
+ "slug": "basilica-of-the-national-shrine-of-the-immaculate-conception-washington-dc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.nationalshrine.org/event/the-solemnity-of-the-nativity-of-the-lord-christmas-eve-2026/",
+  "quote": "4:30 p.m. Vigil Mass of the Nativity of the Lord – Great Upper Church",
+  "services": [
+   {
+    "time": "16:30",
+    "end": "",
+    "name": "Vigil Mass of the Nativity of the Lord",
+    "note": "Great Upper Church",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Solemn Mass during the Night of the Nativity of the Lord",
+    "note": "Great Upper Church; livestreamed. Choral music from 9:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match the 2026 event page. Our page says Nativity play on both Masses and tags them family; the Basilica's page mentions no play. What it lists is Musical Meditations on the Nativity at 8:30 PM and Choral Meditations at 9:30 PM. Our source link is the 2025 guide, which had the late Mass at 10:30 PM.",
+ "transit": "Parking is free. The main visitor lot is beside the Rosary Garden, entered from Harewood Road NE. The Brookland CUA stop on the Metro Red Line is a 5 to 10 minute walk by way of Michigan Avenue.",
+ "svc_notes": {
+  "16:30": "The early Mass of Christmas, held upstairs in the Great Upper Church.",
+  "22:00": "Archbishop Gabriele Caccia, the pope's representative in the United States, leads this Solemn Mass. Bells and organ begin at 8:30 PM and the choir at 9:30 PM. The choir and the Mass are livestreamed."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "The Kennedy Center's Messiah Sing-Along",
+   "where": "",
+   "note": "Hosted here for the first time",
+   "url": "https://www.nationalshrine.org/"
+  },
+  {
+   "when": "Thu, Dec 24 · 8:30 PM",
+   "what": "Musical Meditations on the Nativity",
+   "where": "",
+   "note": "Carillon and gallery organs",
+   "url": "https://www.nationalshrine.org/event/the-solemnity-of-the-nativity-of-the-lord-christmas-eve-2026/"
+  },
+  {
+   "when": "Thu, Dec 24 · 9:30 PM",
+   "what": "Choral Meditations on the Nativity",
+   "where": "",
+   "note": "Livestreamed",
+   "url": "https://www.nationalshrine.org/event/the-solemnity-of-the-nativity-of-the-lord-christmas-eve-2026/"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "Crypt Church",
+   "note": "",
+   "url": "https://www.nationalshrine.org/event/solemnity-of-the-nativity-of-the-lord-2026/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Mass",
+   "where": "Great Upper Church",
+   "note": "",
+   "url": "https://www.nationalshrine.org/event/solemnity-of-the-nativity-of-the-lord-2026/"
+  },
+  {
+   "when": "Fri, Dec 25 · 12:00 PM",
+   "what": "Solemn Mass of the Nativity of the Lord",
+   "where": "Great Upper Church",
+   "note": "Cardinal Robert McElroy presides. Livestreamed",
+   "url": "https://www.nationalshrine.org/event/solemnity-of-the-nativity-of-the-lord-2026/"
+  },
+  {
+   "when": "Fri, Dec 25 · 2:30 PM",
+   "what": "Misa Solemne in Spanish",
+   "where": "Great Upper Church",
+   "note": "Cardinal Seán O'Malley presides. Livestreamed",
+   "url": "https://www.nationalshrine.org/event/solemnity-of-the-nativity-of-the-lord-2026/"
+  }
+ ],
+ "story": {
+  "title": "The largest Catholic church in North America",
+  "paras": [
+   "In 1846 the bishops of the United States chose the Virgin Mary, under her title of the Immaculate Conception, as the nation's patroness. That same year a Massachusetts newspaper wrote of a great Catholic church to be built in Washington with gifts from every parish. The foundation stone was laid in 1920. The Basilica says it is the largest Roman Catholic church in North America and one of the ten largest churches in the world.",
+   "It is built of stone, brick, tile and mortar with no steel frame. The architects picked a Romanesque and Byzantine style partly so it would not look like the Gothic cathedral going up across the city. Inside are more than 80 chapels, reflecting Catholic communities from Vietnam to Lithuania. At Christmas, look for the Nativity Chapel in the west apse and the Incarnation Dome, whose mosaic covers 3,780 square feet."
+  ],
+  "source": {
+   "label": "History of the National Shrine",
+   "url": "https://www.nationalshrine.org/history/"
+  },
+  "sources": [
+   {
+    "label": "History of the National Shrine",
+    "url": "https://www.nationalshrine.org/history/"
+   },
+   {
+    "label": "Art and architecture",
+    "url": "https://www.nationalshrine.org/art-architecture/"
+   },
+   {
+    "label": "A virtual tour for Christmas",
+    "url": "https://www.nationalshrine.org/blog/a-virtual-tour-for-christmas/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Free. A few more spaces are on the east side of the building, off Michigan Avenue.",
+   "src": {
+    "label": "Hours and location",
+    "url": "https://www.nationalshrine.org/hours-location/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The Basilica is wheelchair accessible, with disability parking in the east and west lots. A few wheelchairs are lent on a first come basis.",
+   "src": {
+    "label": "Hours and location",
+    "url": "https://www.nationalshrine.org/hours-location/"
+   }
+  },
+  {
+   "h": "Christmas Day confession",
+   "p": "There are no confessions on Christmas Day.",
+   "src": {
+    "label": "Christmas Day page",
+    "url": "https://www.nationalshrine.org/event/solemnity-of-the-nativity-of-the-lord-2026/"
+   }
+  },
+  {
+   "h": "Watch from home",
+   "p": "The 9:30 PM music and the 10 PM Mass are streamed on the Basilica's website.",
+   "src": {
+    "label": "Christmas Eve page",
+    "url": "https://www.nationalshrine.org/event/the-solemnity-of-the-nativity-of-the-lord-christmas-eve-2026/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a midnight Mass?",
+   "No. The late Mass on Christmas Eve is at 10 PM, with choral music from 9:30 PM."
+  ],
+  [
+   "Is there a Mass in Spanish at Christmas?",
+   "Yes, on Christmas Day at 2:30 PM in the Great Upper Church."
+  ],
+  [
+   "Which Metro stop is closest?",
+   "Brookland CUA on the Red Line, a walk of 5 to 10 minutes."
+  ],
+  [
+   "Is the late Mass streamed?",
+   "Yes, along with the choral music before it."
+  ]
+ ],
+ "ready": [
+  "Enter the visitor lot from Harewood Road NE",
+  "Find the Nativity Chapel in the west apse"
+ ],
+ "evidence": {
+  "story": "https://www.nationalshrine.org/history/",
+  "transit": "https://www.nationalshrine.org/hours-location/",
+  "know": "https://www.nationalshrine.org/hours-location/"
+ },
+ "checked": "2026-12-21"
+}

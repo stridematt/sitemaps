@@ -1,0 +1,175 @@
+{
+ "slug": "st-marys-reigate-uk",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.stmaryreigate.org/christmas-26/",
+  "quote": "THURS 24TH CHRISTMAS EVE CHRISTINGLES 3PM | 5PM",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christingle",
+    "note": "Bring your own orange; come dressed in nativity costumes",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christingle",
+    "note": "Bring your own orange; come dressed in nativity costumes",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Midnight Communion",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page puts both Christingles in one 3 PM entry; there are two, at 3 PM and 5 PM. The times are in an image on the church's Christmas 2026 page. Our address lacks the postcode. The 1513 vestry and 1701 library facts were read only in search excerpts, because the Historic England and Heritage Open Days pages refused to load; open both before publishing.",
+ "transit": "The church is on Chart Lane at the edge of the town centre, with its Church Centre across the road. The parish mentions good train links to London but gives no parking details for Christmas Eve.",
+ "svc_notes": {
+  "15:00": "Children come as shepherds, angels and kings and hold a Christingle, an orange with a candle and sweets. Bring the orange yourself.",
+  "17:00": "The same Christingle again two hours later. You need your own orange for this one as well.",
+  "23:00": "Communion late on Christmas Eve, ending the day after two family services."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8:30 AM",
+   "what": "Christmas Communion",
+   "where": "St Mary's Church, Reigate",
+   "note": "",
+   "url": "https://www.stmaryreigate.org/christmas-26/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Celebration",
+   "where": "St Mary's Church, Reigate",
+   "note": "",
+   "url": "https://www.stmaryreigate.org/christmas-26/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Communion",
+   "where": "The Heath and Mill Church, Reigate",
+   "note": "Part of the same parish",
+   "url": "https://www.stmaryreigate.org/christmas-26/"
+  }
+ ],
+ "story": {
+  "title": "Oranges, costumes and a library over the vestry",
+  "paras": [
+   "Reigate's parish church is listed under its fuller name, St Mary Magdalene. It has an unusual upstairs room. The vestry dates from 1513, and above it is the Cranston Library, founded on 14 March 1701 and still kept in its small chamber there.",
+   "Down below it is a busy place. The parish counted about 400 people on an average Sunday in 2023, more than 100 of them children and teenagers. The church was reordered in recent years and a new Church Centre was built over the road, with a chapel, meeting rooms and a toddler café. This year's Christmas theme is Peace Arriving, from the words Prince of Peace in Isaiah. The Christmas project supports the debt centre the church has opened with Christians Against Poverty."
+  ],
+  "source": {
+   "label": "St Mary's Reigate: Parish Profile",
+   "url": "https://www.stmaryreigate.org/parishprofile/"
+  },
+  "sources": [
+   {
+    "label": "Parish Profile",
+    "url": "https://www.stmaryreigate.org/parishprofile/"
+   },
+   {
+    "label": "Historic England: Church of St Mary Magdalene",
+    "url": "https://historicengland.org.uk/listing/the-list/list-entry/1188125"
+   },
+   {
+    "label": "Heritage Open Days: The Cranston Library",
+    "url": "https://www.heritageopendays.org.uk/submission-event/the-cranston-library.html"
+   },
+   {
+    "label": "Christmas 2026",
+    "url": "https://www.stmaryreigate.org/christmas-26/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Bring an orange",
+   "p": "The church asks you to bring your own for the Christingle services at 3 PM and 5 PM.",
+   "src": {
+    "label": "Christmas 2026",
+    "url": "https://www.stmaryreigate.org/christmas-26/"
+   }
+  },
+  {
+   "h": "Dress up",
+   "p": "Nativity costumes are invited at both Christingles.",
+   "src": {
+    "label": "Christmas 2026",
+    "url": "https://www.stmaryreigate.org/christmas-26/"
+   }
+  },
+  {
+   "h": "Giving",
+   "p": "The Christmas project helps individuals and families in debt.",
+   "src": {
+    "label": "Christmas 2026",
+    "url": "https://www.stmaryreigate.org/christmas-26/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The two Christingles are made for children, and costumes are part of it. During the year St Mary's has six Sunday groups for ages 0 to 11, plus Tots Praise on Mondays and a toddler café on Fridays, so there will be other young families around you."
+  ],
+  "links": [
+   {
+    "label": "Christmas 2026",
+    "url": "https://www.stmaryreigate.org/christmas-26/"
+   },
+   {
+    "label": "Children 0 to 11",
+    "url": "https://www.stmaryreigate.org/children-0-11/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Do we need to bring anything to the Christingle at St Mary's Reigate?",
+   "Yes, your own orange. The church also invites children to come in nativity costumes."
+  ],
+  [
+   "Are the 3 PM and 5 PM Christingles different?",
+   "The church lists them together under one name, so pick the time that works for you."
+  ],
+  [
+   "What time is Midnight Communion?",
+   "It starts at 11 PM on Christmas Eve."
+  ],
+  [
+   "What services are there on Christmas Day?",
+   "Communion at 8:30 AM and a Christmas celebration at 10:30 AM. The Heath and Mill Church, in the same parish, also has communion at 10:30 AM."
+  ]
+ ],
+ "ready": [
+  "One orange per child",
+  "A nativity costume, if you have one"
+ ],
+ "evidence": {
+  "story": "https://www.stmaryreigate.org/parishprofile/",
+  "transit": "https://www.stmaryreigate.org/parishprofile/",
+  "know": "https://www.stmaryreigate.org/christmas-26/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "St Mary's Church, Chart Lane, Reigate, RH2 7RN",
+ "place": {
+  "street": "St Mary's Church",
+  "postal": "RH2 7RN"
+ },
+ "church_site": "https://www.stmaryreigate.org/"
+}

@@ -1,0 +1,160 @@
+{
+ "slug": "grande-prairie-alliance-church-grande-prairie-ab",
+ "times": {
+  "status": "changed",
+  "source_url": "https://gpac.churchcenter.com/registrations/events/3982751",
+  "quote": "Christmas Eve at GPAC December 24 | 1:00, 3:00 & 5:30 PM",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "14:00",
+    "name": "Christmas Eve Service",
+    "note": "Children stay with you; no separate kids program",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Christmas Eve Service",
+    "note": "Children stay with you; no separate kids program",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:30",
+    "end": "18:30",
+    "name": "Christmas Eve Service",
+    "note": "Children stay with you; no separate kids program",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page had no Christmas Eve times. The address is right: 15502 102 Street, Grande Prairie, AB T8X 0J6. The church's main website is gpalliance.ca.",
+ "tradition": "Christian and Missionary Alliance",
+ "transit": "The building is just north of the city limits. The church says parking attendants will be outside on Christmas Eve to point you to a spot.",
+ "svc_notes": {
+  "13:00": "A one hour family service. Hot drinks and fresh cookies are served before it starts.",
+  "15:00": "The same family friendly hour, with drinks and cookies on the way in.",
+  "17:30": "The last service of the day, listed to finish at 6:30 PM."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 9:30 AM and 11:15 AM",
+   "what": "Sunday services",
+   "where": "Grande Prairie Alliance Church",
+   "note": "No kids classes this week",
+   "url": "https://gpalliance.ca/join-us-in-person"
+  },
+  {
+   "when": "Sun, Jan 3 · 9:30 AM and 11:15 AM",
+   "what": "Sunday services",
+   "where": "Grande Prairie Alliance Church",
+   "note": "Kids classes for ages 0 to 3 only",
+   "url": "https://gpalliance.ca/join-us-in-person"
+  }
+ ],
+ "story": {
+  "title": "Started in a building that was moved to its lot in 1949",
+  "paras": [
+   "In the spring of 1949 the Christian and Missionary Alliance asked Norman Galbraith, a pastor in Beaverlodge, to begin a church in Grande Prairie. By the end of that summer the new board had bought land near 100 Street and 102 Avenue, bought the old McLaurin Baptist Church building, and moved it onto the lot. The opening service on August 14 drew 140 people.",
+   "The congregation kept outgrowing its homes. It moved in 1955, built on 108 Avenue in 1963, and dedicated another building on 100 Street in June 1979. Its present 60,000 square foot home, just past the city limits, was built in 2010. This Advent the church has been telling the stories of Mary, Joseph and the shepherds as ordinary people who said yes to God, and Christmas Eve finishes that series."
+  ],
+  "source": {
+   "label": "Grande Prairie Alliance Church: Our history",
+   "url": "https://gpalliance.ca/our-history"
+  },
+  "sources": [
+   {
+    "label": "Christmas Eve at GPAC",
+    "url": "https://gpac.churchcenter.com/registrations/events/3982751"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Cookies and hot drinks",
+   "p": "You are invited to pick up a hot drink and a fresh cookie and take them into the Auditorium while you settle in.",
+   "src": {
+    "label": "GPAC: Christmas Eve services",
+    "url": "https://gpac.churchcenter.com/registrations/events/3982751"
+   }
+  },
+  {
+   "h": "Kids",
+   "p": "There are no separate children's classes on Christmas Eve. The church says kids are welcome in the service the whole time.",
+   "src": {
+    "label": "GPAC: Christmas Eve services",
+    "url": "https://gpac.churchcenter.com/registrations/events/3982751"
+   }
+  },
+  {
+   "h": "Seating",
+   "p": "Ushers at the Auditorium doors will help you find seats. There is no assigned seating, and there is space for people in wheelchairs.",
+   "src": {
+    "label": "GPAC: What to expect",
+    "url": "https://gpalliance.ca/what-to-expect"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "No dress code. The church says you will see suits, jeans, dresses and T shirts.",
+   "src": {
+    "label": "GPAC: What to expect",
+    "url": "https://gpalliance.ca/what-to-expect"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Everyone stays together on Christmas Eve, since the church has planned the service for families and runs no kids program that day. If you come back on Dec 27, there are no children's classes that Sunday either."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve at GPAC",
+    "url": "https://gpac.churchcenter.com/registrations/events/3982751"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there childcare on Christmas Eve?",
+   "No. The church says there will be no separate kids program and that children can stay with you for the whole service."
+  ],
+  [
+   "How long is the service?",
+   "Each one is listed at an hour."
+  ],
+  [
+   "Can we bring drinks into the service?",
+   "Yes. The church suggests enjoying your drink and cookie in the Auditorium before it begins."
+  ],
+  [
+   "Will I be asked for money?",
+   "The church says guests should not feel any obligation to give."
+  ]
+ ],
+ "ready": [
+  "Leave a few minutes for the hot drink and cookie before you find seats"
+ ],
+ "evidence": {
+  "story": "https://gpalliance.ca/our-history",
+  "transit": "https://gpac.churchcenter.com/registrations/events/3982751",
+  "know": "https://gpac.churchcenter.com/registrations/events/3982751"
+ },
+ "checked": "2026-12-21",
+ "address_line": "15502 102 Street, Grande Prairie, AB T8X 0J6",
+ "place": {
+  "street": "15502 102 Street",
+  "postal": "T8X 0J6"
+ },
+ "church_site": "https://gpalliance.ca/"
+}

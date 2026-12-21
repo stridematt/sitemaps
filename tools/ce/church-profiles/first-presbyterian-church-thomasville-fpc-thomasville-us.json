@@ -1,0 +1,132 @@
+{
+ "slug": "first-presbyterian-church-thomasville-fpc-thomasville-us",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.fpcthomasville.com/christmas",
+  "quote": "Family Service Thursday, December 24th, 4pm; Candlelight Service Thursday, December 24th, 5:30pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Eve Family Service",
+    "note": "Fellowship Hall; free childcare for ages 4 and under",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:30",
+    "end": "18:30",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Sanctuary; free childcare for ages 4 and under",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page misses the 4 PM Family Service. The church's event pages carry an old line reading Saturday, December 24, 2025, but the event date and the church's Christmas page both say Thursday, December 24, 2026. The address on our page lacks the ZIP code, 31792.",
+ "tradition": "Presbyterian (Evangelical Presbyterian Church)",
+ "svc_notes": {
+  "16:00": "The family service, listed for one hour in the Fellowship Hall. Free childcare for ages 4 and under.",
+  "17:30": "The candlelight service, listed for one hour in the Sanctuary. Free childcare for ages 4 and under."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27",
+   "what": "Combined Worship Service",
+   "where": "Sanctuary",
+   "note": "One combined service; see the church calendar for the time",
+   "url": "https://www.fpcthomasville.com/"
+  }
+ ],
+ "story": {
+  "title": "Seven founders at a plantation house, and a sanctuary from 1889",
+  "paras": [
+   "First Presbyterian was organized in November 1853 by seven people meeting at Boxhall, the plantation home of A.T. MacIntyre. For years afterward they gathered in houses and borrowed rooms. Land at Jackson and Dawson Streets was bought in 1887, and the first service in the new sanctuary was held in 1889. The candlelight service on Christmas Eve is in the Sanctuary.",
+   "The Fellowship Hall, home of the family service, was dedicated a century after the sanctuary was built. One room there keeps the name of the Rockwell Building, a house that had to be moved to make way for it. In 2001 members turned the children's wing into Bibleville, with a diner, a theater and a cinema for teaching Bible stories. The church belongs to the Evangelical Presbyterian Church."
+  ],
+  "source": {
+   "label": "FPC Thomasville: History",
+   "url": "https://www.fpcthomasville.com/history"
+  },
+  "sources": [
+   {
+    "label": "Beliefs",
+    "url": "https://www.fpcthomasville.com/beliefs"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Free care for children 4 and under is offered at both services.",
+   "src": {
+    "label": "Christmas Eve Family Service",
+    "url": "https://www.fpcthomasville.com/eventslist/christmas-eve-family-service-1"
+   }
+  },
+  {
+   "h": "Two different rooms",
+   "p": "The family service is in the Fellowship Hall and the candlelight service is in the Sanctuary, both at 225 East Jackson Street.",
+   "src": {
+    "label": "Christmas at FPC",
+    "url": "https://www.fpcthomasville.com/christmas"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "The church says you will see everything from casual clothes to suits on a Sunday.",
+   "src": {
+    "label": "New Here",
+    "url": "https://www.fpcthomasville.com/new"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The church runs a separate family service ahead of the candlelight one, and there is free childcare for the smallest children at each. Its children's ministry says children with special developmental or health needs are welcome."
+  ],
+  "links": [
+   {
+    "label": "Family Service",
+    "url": "https://www.fpcthomasville.com/eventslist/christmas-eve-family-service-1"
+   },
+   {
+    "label": "Kids at FPC",
+    "url": "https://www.fpcthomasville.com/kids"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a family service at FPC Thomasville on Christmas Eve?",
+   "Yes, at 4 PM in the Fellowship Hall. The candlelight service follows at 5:30 PM in the Sanctuary."
+  ],
+  [
+   "Is childcare free at the Christmas Eve services?",
+   "The church says yes, for children 4 and under."
+  ],
+  [
+   "What kind of Presbyterian church is it?",
+   "It belongs to the Evangelical Presbyterian Church, in the Presbytery of the Southeast."
+  ]
+ ],
+ "ready": [
+  "Go to the Fellowship Hall for the family service, the Sanctuary for candlelight"
+ ],
+ "evidence": {
+  "story": "https://www.fpcthomasville.com/history",
+  "know": "https://www.fpcthomasville.com/eventslist/christmas-eve-family-service-1"
+ },
+ "checked": "2026-12-21",
+ "place": {
+  "street": "225 East Jackson Street",
+  "locality": "Thomasville",
+  "region": "GA",
+  "postal": "31792"
+ }
+}

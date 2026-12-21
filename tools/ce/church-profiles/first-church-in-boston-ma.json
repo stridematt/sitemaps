@@ -1,0 +1,125 @@
+{
+ "slug": "first-church-in-boston-ma",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://firstchurchboston.org/events/christmas-eve-candlelight-service-2/",
+  "quote": "December 24, 2026 5:00pm - 6:00pm",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "In the Sanctuary, led by Rev. Dr. Stephanie May",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Time is right. Our source link is an earlier event page; the 2026 page ends in service-2. Tradition is blank and should be Unitarian Universalist.",
+ "tradition": "Unitarian Universalist",
+ "area": "Back Bay",
+ "transit": "It is a short walk from Arlington or Copley on the Green Line, and a little further from Back Bay on the Orange Line. The church points drivers to the Boston Common Garage. Meters around the church are free on Sundays, but Christmas Eve is a Thursday.",
+ "svc_notes": {
+  "17:00": "An hour of special music, familiar carols and the Christmas story in a candlelit Sanctuary. Rev. Dr. Stephanie May gives a short talk titled Sometimes."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 2:00 PM",
+   "what": "Hale House Carol Sing",
+   "where": "",
+   "note": "The church calendar gives no address, so check with the office before you go",
+   "url": "https://firstchurchboston.org/events/hale-house-carol-sing/"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "Annual Poetry Sunday",
+   "where": "",
+   "note": "Led by intern minister John Newhall",
+   "url": "https://firstchurchboston.org/events/worship-service-2026-12-27/"
+  }
+ ],
+ "story": {
+  "title": "Founded in 1630, rebuilt after a 1968 fire",
+  "paras": [
+   "First Church dates itself to July 30, 1630. John Winthrop and his party had just come off the Arbella, and they signed a covenant to form a church before they wrote a charter for the town. Over the 1800s the Puritan congregation became Unitarian, and it is Unitarian Universalist today. It asks members to share a promise to one another, not a creed.",
+   "The building tells a second story. The congregation settled at Berkeley and Marlborough Streets in 1868. A century later fire took nearly all of its Gothic church and left the Berkeley Street front standing. Architect Paul Rudolph joined that surviving wall to a modern building, finished in 1972, so you see both when you walk up. Second Church rejoined First Church in 1970."
+  ],
+  "source": {
+   "label": "First Church in Boston history",
+   "url": "https://firstchurchboston.org/about/first-church-in-boston-history/"
+  },
+  "sources": [
+   {
+    "label": "For newcomers",
+    "url": "https://firstchurchboston.org/about/for-newcomers/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Access",
+   "p": "There are ramps, an elevator, accessible bathrooms and two accessible parking spaces outside.",
+   "src": {
+    "label": "For newcomers",
+    "url": "https://firstchurchboston.org/about/for-newcomers/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The church suggests the Boston Common Garage when the free Sunday meters do not apply.",
+   "src": {
+    "label": "Hours and directions",
+    "url": "https://firstchurchboston.org/about/contact-us-hours-directions/"
+   }
+  },
+  {
+   "h": "Changing table and quiet space",
+   "p": "The gender neutral bathroom in the lobby has a changing table. The Emerson Lounge, just outside the Sanctuary, has bench seating for a break or for nursing.",
+   "src": {
+    "label": "Children and families",
+    "url": "https://firstchurchboston.org/about/children-families/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children are welcome in the Sanctuary for the whole of any service, and quiet activities are kept near the rug at the back. The event page does not mention childcare on Christmas Eve. If someone needs a minute, the Emerson Lounge is right outside."
+  ],
+  "links": [
+   {
+    "label": "FAQs for families",
+    "url": "https://firstchurchboston.org/about/children-families/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "How long is the First Church Boston Christmas Eve service?",
+   "One hour, according to the church calendar."
+  ],
+  [
+   "Do I have to be Unitarian to go to First Church in Boston?",
+   "No. The church invites newcomers and visitors, and says its members come from many religious backgrounds and none."
+  ],
+  [
+   "Is First Church in Boston wheelchair accessible?",
+   "Yes. It has ramps, an elevator, accessible bathrooms and two accessible parking spaces outside."
+  ],
+  [
+   "Why does First Church in Boston look half old and half modern?",
+   "A 1968 fire left only the Gothic front on Berkeley Street. Paul Rudolph built a modern church onto it, finished in 1972."
+  ]
+ ],
+ "ready": [
+  "Plan for a garage, since the free meters are a Sunday offer"
+ ],
+ "evidence": {
+  "story": "https://firstchurchboston.org/about/first-church-in-boston-history/",
+  "transit": "https://firstchurchboston.org/about/contact-us-hours-directions/",
+  "know": "https://firstchurchboston.org/about/for-newcomers/"
+ },
+ "checked": "2026-12-21"
+}

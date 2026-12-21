@@ -1,0 +1,192 @@
+{
+ "slug": "peachtree-church-atlanta-ga",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://peachtreechurch.com/christmas/",
+  "quote": "Thursday, December 24 | 2, 4, 6, 8pm; Young Families Service, December 24, 10am",
+  "services": [
+   {
+    "time": "10:00",
+    "end": "",
+    "name": "Young Families Service",
+    "note": "Made for toddlers and young preschoolers; listed at capacity",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Nursery open; listed at capacity",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Nursery open; listed at capacity",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Livestreamed; listed at capacity",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Registration required; the only December 24 service not marked full",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The 10 AM Young Families Service is now printed as Thursday, December 24, so the note on our page about a wrong weekday can go. The church marks 10 AM, 2, 4 and 6 PM as at capacity. The 8 PM service was still open when checked on December 21.",
+ "transit": "Everything happens in the Sanctuary. Park in the Rear Parking Lot, the Dogwood Parking Deck or the Magnolia Lot. The church says its tunnel under Roswell Road is open on Sundays and security officers help people cross the street.",
+ "svc_notes": {
+  "10:00": "An interactive telling of the Christmas story with carols for toddlers and young preschoolers. Nursery care for birth to age 3. Nativity animals are on the front lawn before and after.",
+  "14:00": "Choir, orchestra, familiar hymns and candle lighting. The nursery is open.",
+  "16:00": "The same candlelight service with choir and orchestra. This is the last service of the day with a nursery.",
+  "18:00": "Choir, orchestra and candle lighting. This is the one the church streams.",
+  "20:00": "Choir, orchestra and candle lighting, with no nursery listed."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 4:00 PM",
+   "what": "Christmas Eve Candlelight Service",
+   "where": "Sanctuary",
+   "note": "Nursery open; listed at capacity",
+   "url": "https://peachtreechurch.com/christmas/"
+  },
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas Eve Candlelight Service",
+   "where": "Sanctuary",
+   "note": "Registration required",
+   "url": "https://peachtreechurch.com/christmas/"
+  },
+  {
+   "when": "Sun, Dec 27 · 9:45 AM",
+   "what": "Sunday worship, one service only",
+   "where": "Sanctuary",
+   "note": "",
+   "url": "https://peachtreechurch.com/christmas/"
+  }
+ ],
+ "story": {
+  "title": "A Buckhead church that builds houses and brings animals to the lawn",
+  "paras": [
+   "Peachtree is a Presbyterian congregation on Roswell Road whose campus spreads across both sides of the street, joined by a pedestrian tunnel. Its week goes well past Sunday. A gym, a half day preschool, a counseling center and a day program for adults with intellectual disabilities all share the grounds. LaAmistad, now an independent tutoring and family program, grew out of a need the church's gym director noticed among neighborhood children and dates its start to 2001.",
+   "Service runs through the calendar too. In January 2027 members expect to start work on what the church counts as its 165th Habitat for Humanity house in Atlanta. Music is the other thread: a Chancel Choir, a smaller auditioned Chorale and handbells, plus choirs and bell groups for children and students. On Christmas Eve that music comes with an orchestra."
+  ],
+  "source": {
+   "label": "Peachtree Church: Campus Partners",
+   "url": "https://peachtreechurch.com/campus-partners/"
+  },
+  "sources": [
+   {
+    "label": "Peachtree Church home page",
+    "url": "https://peachtreechurch.com/"
+   },
+   {
+    "label": "Peachtree music",
+    "url": "https://peachtreechurch.com/music/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Registration",
+   "p": "You need to register for the Christmas Eve services. On December 21 only the 8 PM service on December 24 was not marked at capacity.",
+   "src": {
+    "label": "Christmas at Peachtree",
+    "url": "https://peachtreechurch.com/christmas/"
+   }
+  },
+  {
+   "h": "Overflow room",
+   "p": "Extra seating is set up in the Fellowship Hall for every service.",
+   "src": {
+    "label": "Christmas at Peachtree",
+    "url": "https://peachtreechurch.com/christmas/"
+   }
+  },
+  {
+   "h": "Nursery",
+   "p": "On December 24 there is nursery care at 10 AM for birth to age 3, and the nursery is also open at 2 PM and 4 PM.",
+   "src": {
+    "label": "Christmas at Peachtree",
+    "url": "https://peachtreechurch.com/christmas/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "Three places to park: the Rear Parking Lot, the Dogwood deck and the Magnolia Lot. The campus map is worth a look before you go.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://peachtreechurch.com/plan-your-visit/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The morning service is the one built around very young children, and the nativity animals wait on the front lawn on either side of it. It is marked full, so check the registration page for any openings.",
+   "Nursery check in on Sundays is at the Family Commons entrance or the nursery entrance at the back of the church."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Peachtree",
+    "url": "https://peachtreechurch.com/christmas/"
+   },
+   {
+    "label": "Children's Ministry",
+    "url": "https://peachtreechurch.com/children/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is Peachtree Church full on Christmas Eve?",
+   "As of December 21 the church marked every December 24 service at capacity except 8 PM. Overflow seats are in the Fellowship Hall."
+  ],
+  [
+   "Which Peachtree service can I watch online?",
+   "The church says it will stream the 6 PM service on December 24."
+  ],
+  [
+   "Will there be animals at Peachtree Church?",
+   "Yes. Nativity animals are on the front lawn around the 10 AM Young Families Service."
+  ],
+  [
+   "Who do I ask about seats?",
+   "The church points questions to its hospitality team at worship@peachtreechurch.com."
+  ]
+ ],
+ "ready": [
+  "Register on the church's Christmas page before you drive over",
+  "Check the campus map for the Dogwood deck and the Magnolia Lot"
+ ],
+ "evidence": {
+  "story": "https://peachtreechurch.com/campus-partners/",
+  "transit": "https://peachtreechurch.com/plan-your-visit/",
+  "know": "https://peachtreechurch.com/christmas/"
+ },
+ "checked": "2026-12-21"
+}

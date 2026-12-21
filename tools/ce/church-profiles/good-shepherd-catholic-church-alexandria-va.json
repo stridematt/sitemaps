@@ -1,0 +1,197 @@
+{
+ "slug": "good-shepherd-catholic-church-alexandria-va",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.gs-cc.org/christmas/",
+  "quote": "Christmas Eve 4pm, 6pm, 8:30pm; 24 de diciembre 10:30pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "In the church, with overflow in the hall; children's choir",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:30",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Misa de Nochebuena",
+    "note": "Mass in Spanish",
+    "tags": [
+     "communion"
+    ],
+    "lang": "es"
+   }
+  ]
+ },
+ "fixes": "Our page leaves out the 10:30 PM Spanish Mass on December 24, which is on the parish's Spanish page (gs-cc.org/navidad), and the 12:30 PM Spanish Mass on December 25. Tradition is blank on our page and should be Catholic.",
+ "tradition": "Catholic",
+ "svc_notes": {
+  "16:00": "The parish expects a crowd: once the church is full, ushers send people to the hall. The Children's Christmas Choir, grades 1 to 8, sings at this Mass.",
+  "18:00": "English Mass, also streamed.",
+  "20:30": "English Mass, also streamed.",
+  "22:30": "The Spanish Christmas Eve Mass, also streamed."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.gs-cc.org/christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.gs-cc.org/christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 12:30 PM",
+   "what": "Misa de Navidad",
+   "where": "",
+   "note": "In Spanish",
+   "url": "https://www.gs-cc.org/navidad/"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:00 PM",
+   "what": "Vigil Mass, Mary Mother of God",
+   "where": "",
+   "note": "Spanish vigil at 6:30 PM",
+   "url": "https://www.gs-cc.org/christmas/"
+  },
+  {
+   "when": "Fri, Jan 1 · 9:00 AM and 10:30 AM",
+   "what": "Mary Mother of God",
+   "where": "",
+   "note": "Spanish Mass at 12:30 PM",
+   "url": "https://www.gs-cc.org/christmas/"
+  },
+  {
+   "when": "Sat, Jan 2 · 5:00 PM to 8:00 PM",
+   "what": "Crèche Exhibit",
+   "where": "Creedon Hall",
+   "note": "Nativity sets from around the world; also Sun, Jan 3, 7:30 AM to 4 PM",
+   "url": "https://www.gs-cc.org/navidad/"
+  }
+ ],
+ "story": {
+  "title": "980 green folding chairs, then a church of its own",
+  "paras": [
+   "Good Shepherd was created in May 1965, while Fairfax County was growing fast, and opened with more than 900 families. Its first Mass, on May 30, was said in the building that is now Mount Vernon High School. Two years later the parish had a multipurpose hall with an altar and 980 green folding chairs. A real church had to wait until October 1984, when Bishop John Keating dedicated it while Father Gerard Creedon was pastor.",
+   "Outreach to people in need became the parish's hallmark in those years. An International Festival, begun in the 1970s, still takes place every Labor Day. The parish now counts more than 3,500 families and prays daily in English and Spanish. A 150 seat chapel was finished recently, and its Good Shepherd window inspired the logo adopted for the 60th anniversary in 2025."
+  ],
+  "source": {
+   "label": "Good Shepherd: Our Parish History",
+   "url": "https://www.gs-cc.org/history/"
+  },
+  "sources": [
+   {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://www.gs-cc.org/christmas/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Overflow at 4 PM",
+   "p": "The first Mass uses both the church and the hall. Ushers direct people to the hall when the pews are full.",
+   "src": {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://www.gs-cc.org/christmas/"
+   }
+  },
+  {
+   "h": "Watch online",
+   "p": "The parish posts livestream links for the Christmas Masses on its Christmas page.",
+   "src": {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://www.gs-cc.org/christmas/"
+   }
+  },
+  {
+   "h": "A book to take home",
+   "p": "Copies of a Matthew Kelly book are handed out after all the Christmas Masses while they last.",
+   "src": {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://www.gs-cc.org/christmas/"
+   }
+  },
+  {
+   "h": "Parish office",
+   "p": "The office is closed on December 24 and 25, so call by 1 PM on December 23 with questions.",
+   "src": {
+    "label": "Christmas at Good Shepherd",
+    "url": "https://www.gs-cc.org/christmas/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Children's Christmas Choir sings at the 4 PM Mass, which makes it the natural choice with grade schoolers. The pageant already took place on December 4.",
+   "After Christmas, bring the children to the crèche exhibit on January 2 and 3 to see parishioners' nativity sets."
+  ],
+  "links": [
+   {
+    "label": "Music ministry and children's choir",
+    "url": "https://www.gs-cc.org/ministry/music-ministry/"
+   },
+   {
+    "label": "Christmas schedule",
+    "url": "https://www.gs-cc.org/christmas/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a Spanish Christmas Eve Mass at Good Shepherd?",
+   "Yes, at 10:30 PM on December 24, and another on Christmas Day at 12:30 PM."
+  ],
+  [
+   "Which Mass has the children's choir?",
+   "The parish says its Children's Christmas Choir sings at the 4 PM Mass on Christmas Eve."
+  ],
+  [
+   "What happens if the church is full?",
+   "At 4 PM ushers move people into the hall, where that Mass is also held."
+  ],
+  [
+   "When can I see the crèche exhibit?",
+   "Saturday, January 2 from 5 to 8 PM and Sunday, January 3 from 7:30 AM to 4 PM."
+  ]
+ ],
+ "ready": [
+  "Expect to be sent to the hall if you come late to the 4 PM Mass"
+ ],
+ "evidence": {
+  "story": "https://www.gs-cc.org/history/",
+  "know": "https://www.gs-cc.org/christmas/"
+ },
+ "checked": "2026-12-21"
+}

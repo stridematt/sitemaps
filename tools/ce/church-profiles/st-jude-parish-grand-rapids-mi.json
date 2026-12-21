@@ -1,0 +1,162 @@
+{
+ "slug": "st-jude-parish-grand-rapids-mi",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/",
+  "quote": "4:00pm – Mass (music: Glory Group) 6:30pm – Mass (music: Cantor)",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Glory Group; Children's Christmas Choir cantata at 3:30 PM",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "With a cantor",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Adult Choir; cantata at 9:15 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our source is a 2024 diocese PDF. The parish's own 2026 page gives the same three times, so link that instead. The 6:15 PM carol singing before the 6:30 PM Mass is not on the 2026 schedule and should go. The 3:30 PM slot is now a cantata by the Children's Christmas Choir.",
+ "svc_notes": {
+  "16:00": "The Children's Christmas Choir sings a cantata at 3:30 PM. The Glory Group, a contemporary band with guitar, keyboard and percussion, leads the Mass.",
+  "18:30": "The simplest of the three for music, with a cantor.",
+  "22:00": "The Adult Choir sings a cantata at 9:15 PM and then leads the Mass."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 9:00 AM",
+   "what": "Eucharistic Adoration",
+   "where": "",
+   "note": "Until 7 PM",
+   "url": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "With a cantor",
+   "url": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:00 PM",
+   "what": "Vigil Mass for Mary, Holy Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/"
+  },
+  {
+   "when": "Fri, Jan 1 · 10:00 AM",
+   "what": "New Year's Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/"
+  },
+  {
+   "when": "Wed, Jan 6 · 7:00 PM",
+   "what": "Healing Mass",
+   "where": "",
+   "note": "",
+   "url": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/"
+  }
+ ],
+ "story": {
+  "title": "From two huts to a prize winning church",
+  "paras": [
+   "St. Jude began in May 1946 with 75 families and Mass in a veterans' facility. Later the parish worshipped in a Quonset hut on Plainfield Avenue. When that burned on July 4, 1953, Father Charles Brophy saved the Blessed Sacrament and the sacred vessels, and the hut next to it, the parish hall, became the church. The parish bought its land by 4 Mile Road two years later.",
+   "The present church opened with Mass on Thanksgiving Day 1963. Its design had already won an award that August at a national liturgical convention in Philadelphia, and in 1977 the Detroit News picked it as one of four outstanding buildings of worship in Michigan. Father Brophy stayed as pastor until 1988. The parish marked its 80th anniversary in August 2026, and it keeps a shrine to its patron, Saint Jude."
+  ],
+  "source": {
+   "label": "Our history",
+   "url": "https://stjudes.net/ourhistory/"
+  },
+  "sources": [
+   {
+    "label": "Welcome to St. Jude",
+    "url": "https://stjudes.net/visit/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Music before Mass",
+   "p": "Two of the Masses have a cantata first: the Children's Christmas Choir at 3:30 PM and the Adult Choir at 9:15 PM.",
+   "src": {
+    "label": "Advent and Christmas at St. Jude",
+    "url": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/"
+   }
+  },
+  {
+   "h": "If you are new to Mass",
+   "p": "The parish says visitors can simply sit and watch, and nobody expects you to know the responses.",
+   "src": {
+    "label": "What to expect",
+    "url": "https://stjudes.net/what-to-expect/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM Mass follows a cantata by the Children's Christmas Choir at 3:30 PM. The parish runs a children's liturgy for ages 4 to 8 at the 10:30 AM Mass on Sundays, but does not list it for Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "Advent and Christmas at St. Jude",
+    "url": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/"
+   },
+   {
+    "label": "Children's liturgy",
+    "url": "https://stjudes.net/clow/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "When do the children sing?",
+   "At 3:30 PM, in a cantata before the 4 PM Mass."
+  ],
+  [
+   "Which Mass has the choir?",
+   "The 10 PM Mass, sung by the Adult Choir after its 9:15 PM cantata."
+  ],
+  [
+   "We are not Catholic. Can we come?",
+   "Yes. The parish welcomes visitors and says you can join in as much or as little as you like."
+  ],
+  [
+   "Is there Mass on Christmas Day?",
+   "Yes, one Mass at 10 AM."
+  ]
+ ],
+ "ready": [
+  "Come for 3:30 PM if you want to hear the children's cantata"
+ ],
+ "evidence": {
+  "story": "https://stjudes.net/ourhistory/",
+  "know": "https://stjudes.net/coming-events/advent-christmas-at-st-jude/"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://stjudes.net/"
+}

@@ -1,0 +1,139 @@
+{
+ "slug": "downside-st-michaels-chapel-cobham-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.achurchnearyou.com/church/8130/service-and-events/events-all/",
+  "quote": "CRIB SERVICE Occurring 24 Dec 2026, 4 p.m. for 30 mins",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "16:30",
+    "name": "Crib Service",
+    "note": "For young children; 30 minutes",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Carol Service",
+    "note": "1 hour",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our address has no postcode; the chapel's listing gives KT11 3NP. The website on our page belongs to All Saints' Ockham, which shares its clergy, and does not list the Christmas times. The chapel's own listing at achurchnearyou.com/church/8130 does.",
+ "area": "Downside",
+ "transit": "The chapel is at the south east end of Downside, looking over the village green. It suggests KT11 3NF for a sat nav, and lists a car park, a ramp and an accessible toilet.",
+ "svc_notes": {
+  "16:00": "Half an hour for young children, who help to tell the Christmas story. The church says it is often very full.",
+  "17:00": "An hour of carols, half an hour after the Crib Service ends."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9 AM",
+   "what": "Christmas Day Communion",
+   "where": "St Michael's Chapel, Downside",
+   "note": "With carols, about 1 hour",
+   "url": "https://www.achurchnearyou.com/church/8130/service-and-events/events-all/"
+  }
+ ],
+ "story": {
+  "title": "The chapel that used to be the village bakery",
+  "paras": [
+   "Bread was baked here before anyone prayed here. St Michael's was the bake house for the village of Downside. When St Matthew's Church at nearby Hatchford was pulled down in the 1960s, the owner of the Cobham Park Estate offered the empty bakery to local people as a place to worship. It has been a chapel ever since, and was extended and brought up to date earlier this century.",
+   "It is run together with All Saints' in Ockham, a church nearly 1,000 years old in the village where the philosopher William of Ockham was born. The chapel is sometimes hired for away days and yoga, and holds a service at 9 AM on Sundays. Christmas Eve is when it fills. The church describes the Crib Service here as wonderfully crowded every year, with the youngest children helping to tell the story."
+  ],
+  "source": {
+   "label": "Ockham Church: History",
+   "url": "https://www.ockhamchurch.org.uk/history-1"
+  },
+  "sources": [
+   {
+    "label": "Ockham Church: Families",
+    "url": "https://www.ockhamchurch.org.uk/families"
+   },
+   {
+    "label": "St Michael's Chapel listing",
+    "url": "https://www.achurchnearyou.com/church/8130/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "It fills up",
+   "p": "The listing for the 4 PM Crib Service asks families to come early because it is often crowded.",
+   "src": {
+    "label": "St Michael's Chapel: What's on",
+    "url": "https://www.achurchnearyou.com/church/8130/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "A ramp, an accessible toilet, large print and parking are all listed.",
+   "src": {
+    "label": "St Michael's Chapel: Facilities",
+    "url": "https://www.achurchnearyou.com/church/8130/facilities/"
+   }
+  },
+  {
+   "h": "Finding it",
+   "p": "Use KT11 3NF in a sat nav and look for the village green.",
+   "src": {
+    "label": "St Michael's Chapel: Find us",
+    "url": "https://www.achurchnearyou.com/church/8130/find-us/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Crib Service was made for small children: it lasts 30 minutes and they help lead it. The Carol Service follows at 5 PM for anyone who would like to stay and sing."
+  ],
+  "links": [
+   {
+    "label": "What's on at St Michael's",
+    "url": "https://www.achurchnearyou.com/church/8130/service-and-events/events-all/"
+   },
+   {
+    "label": "Families at Ockham Church",
+    "url": "https://www.ockhamchurch.org.uk/families"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "How long is the Crib Service?",
+   "It is listed at 30 minutes."
+  ],
+  [
+   "Can we stay for the carols?",
+   "The Crib Service is due to finish at 4:30 PM and the Carol Service begins at 5 PM in the same chapel."
+  ],
+  [
+   "Is there a midnight service at the chapel?",
+   "None is listed. The next service is Communion at 9 AM on Christmas Day."
+  ],
+  [
+   "Was it always a chapel?",
+   "No. It was the village bake house until the 1960s."
+  ]
+ ],
+ "ready": [
+  "Aim to be in your seat well before 4 PM, as the Crib Service gets full"
+ ],
+ "evidence": {
+  "story": "https://www.ockhamchurch.org.uk/history-1",
+  "transit": "https://www.achurchnearyou.com/church/8130/find-us/",
+  "know": "https://www.achurchnearyou.com/church/8130/facilities/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Downside Common Road, Downside, Cobham, KT11 3NP",
+ "place": {
+  "street": "Downside Common Road",
+  "postal": "KT11 3NP"
+ }
+}

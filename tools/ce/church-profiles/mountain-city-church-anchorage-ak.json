@@ -1,0 +1,130 @@
+{
+ "slug": "mountain-city-church-anchorage-ak",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://mountaincity.church/events/2026-12-24/",
+  "quote": "December 24 @ 5:00 PM / December 24 @ 7:00 PM",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Auditorium. Childcare for infants to age 4.",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "20:00",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Auditorium. Childcare for infants to age 4.",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our source link is the 2024 event page, which says the event has passed; the 2026 calendar and Christmas pages should replace it.",
+ "transit": "Guest parking is reserved near the main entrance, under the awning. With children, look for the blue flags at the kids entrance. Without, use the doors with the orange flags.",
+ "svc_notes": {
+  "17:00": "A candlelight service listed as one hour, with childcare for infants to age 4.",
+  "19:00": "The same candlelight service and childcare, two hours later."
+ },
+ "story": {
+  "title": "The church that was Anchorage Baptist Temple",
+  "paras": [
+   "Many people in Anchorage still know this church by its old name, Anchorage Baptist Temple. It became Mountain City Church because, the church says, its work had come to reach well past Anchorage and it wanted a name to match. One of its aims is to share the gospel across all of Alaska by 2030.",
+   "Lead pastor Ron Hoffman came to Alaska at age three and moved to Anchorage at fourteen after losing both of his parents. He began helping with the church's youth in 1991, spent 25 years in youth ministry and became lead pastor in May 2019. The church also runs Mountain City Christian Academy and a program called Recovery Alaska. The weekend before Christmas it held its Christmas Spectacular, three nights with ice skating, a kids' show and an escape maze."
+  ],
+  "source": {
+   "label": "Mountain City Church: new name",
+   "url": "https://mountaincity.church/new-name/"
+  },
+  "sources": [
+   {
+    "label": "Pastor Ron",
+    "url": "https://mountaincity.church/pastorron/"
+   },
+   {
+    "label": "About",
+    "url": "https://mountaincity.church/about/"
+   },
+   {
+    "label": "Christmas at Mountain City",
+    "url": "https://mountaincity.church/christmas/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "There is childcare at both services for infants up to 4 years old.",
+   "src": {
+    "label": "Christmas at Mountain City",
+    "url": "https://mountaincity.church/christmas/"
+   }
+  },
+  {
+   "h": "Parking and doors",
+   "p": "Guests have reserved spaces by the awning. Blue flags mark the kids entrance and orange flags mark the main one.",
+   "src": {
+    "label": "Plan a visit",
+    "url": "https://mountaincity.church/visit/"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "There is no dress code. The church says many of its members dress up in a traditional Sunday way.",
+   "src": {
+    "label": "Plan a visit",
+    "url": "https://mountaincity.church/visit/"
+   }
+  },
+  {
+   "h": "First visit",
+   "p": "The Connection Center has a free gift for newcomers.",
+   "src": {
+    "label": "Plan a visit",
+    "url": "https://mountaincity.church/visit/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children up to age 4 can go to childcare during either service. On a normal visit you check in first and get matching name tags, and the teacher texts you if your child needs you. Nothing separate is listed for school age children on Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "Mountain City Kids",
+    "url": "https://mountaincity.church/kids/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is Mountain City Church the same as Anchorage Baptist Temple?",
+   "Yes. Anchorage Baptist Temple changed its name to Mountain City Church. Ron Hoffman is the lead pastor."
+  ],
+  [
+   "Is there childcare on Christmas Eve at Mountain City Church?",
+   "Yes, for infants to age 4, at both candlelight services."
+  ],
+  [
+   "What kind of music does Mountain City Church have?",
+   "The church describes a mix of traditional and contemporary live worship on Sundays. It does not list the Christmas Eve music."
+  ]
+ ],
+ "ready": [
+  "Look for blue flags if you have children to check in"
+ ],
+ "evidence": {
+  "story": "https://mountaincity.church/new-name/",
+  "transit": "https://mountaincity.church/visit/",
+  "know": "https://mountaincity.church/visit/"
+ },
+ "checked": "2026-12-21"
+}

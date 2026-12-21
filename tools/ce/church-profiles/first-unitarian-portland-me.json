@@ -1,0 +1,115 @@
+{
+ "slug": "first-unitarian-portland-me",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.firstunitarianportland.org/wp-content/uploads/2026/11/2026-Holiday_Flyer.pdf",
+  "quote": "Christmas Eve, December 24. Main Sanctuary (two services). 5:00 p.m. and 8:00 p.m.",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Main Sanctuary; carols and candle lighting",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Main Sanctuary",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Wrong state in our web address and time zone: this church is in Portland, Oregon, not Maine. The slug ends in me and the time zone is America/New_York; it should be America/Los_Angeles. The 2026 times were read from search excerpts of the church's own 2026 holiday flyer and calendar because the site blocked direct fetching, so a person should open the flyer once. The 2026 listings call both simply Christmas Eve Service; the Family and Candlelight names on our page match earlier years, so those tags are left off here until someone checks. Tradition is blank and should be Unitarian Universalist.",
+ "tradition": "Unitarian Universalist",
+ "svc_notes": {
+  "17:00": "The church calendar describes an hour of carols and candle lighting.",
+  "20:00": "The second of two services in the Main Sanctuary."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 10:15 AM",
+   "what": "Sunday service: Choice of Living",
+   "where": "1211 SW Main St",
+   "note": "Rev. Ken Jones on well known people who died in 2026; also online",
+   "url": "https://www.firstunitarianportland.org/"
+  }
+ ],
+ "story": {
+  "title": "The church that seven women sewed into being",
+  "paras": [
+   "In 1865 a Portland minister used his Sunday sermons to attack Unitarians. Two of the women listening, Mary Frazar and Sarah Burrage, had long wanted a church of their own. That December they and five friends formed the Ladies' Sewing Society to pay for one. Weekly sewing brought in $400 in the first year, and by late 1867 the town's Unitarians had land, a chapel and a first minister.",
+   "Helping people outside the church was part of the plan from the beginning, and it still is. The sewing group lives on as the Alliance and raises money for local nonprofits with a winter sale of wreaths and greens. Two days a week the church opens showers for unhoused neighbors, with clean clothes and something to eat. The congregation meets in the Main Sanctuary on SW Main Street and also uses the older Eliot Chapel."
+  ],
+  "source": {
+   "label": "UU World: A stitch through time",
+   "url": "https://www.uuworld.org/articles/stitch-through-time"
+  },
+  "sources": [
+   {
+    "label": "First Unitarian Portland",
+    "url": "https://www.firstunitarianportland.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which door",
+   "p": "The sanctuary is at 1211 SW Main Street. The church office has a different address, 1034 SW 13th Avenue.",
+   "src": {
+    "label": "First Unitarian Portland",
+    "url": "https://www.firstunitarianportland.org/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The church has a parking page linked at the foot of its website. Check it before you go, since this is a city block in Portland, Oregon.",
+   "src": {
+    "label": "First Unitarian Portland",
+    "url": "https://www.firstunitarianportland.org/"
+   }
+  },
+  {
+   "h": "Office hours",
+   "p": "The office is open 9 AM to 4 PM Monday to Thursday, at 503-228-6389.",
+   "src": {
+    "label": "First Unitarian Portland",
+    "url": "https://www.firstunitarianportland.org/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is First Unitarian Portland in Maine or Oregon?",
+   "Oregon. The sanctuary is at 1211 SW Main Street, Portland, OR 97205."
+  ],
+  [
+   "Are both Christmas Eve services in the same room?",
+   "Yes. The 2026 holiday flyer lists both in the Main Sanctuary."
+  ],
+  [
+   "Can I watch First Unitarian services online?",
+   "Sunday services are offered in person and online. The church's website has a livestream page."
+  ]
+ ],
+ "evidence": {
+  "story": "https://www.uuworld.org/articles/stitch-through-time",
+  "know": "https://www.firstunitarianportland.org/"
+ },
+ "checked": "2026-12-21",
+ "city": {
+  "name": "Portland",
+  "path": "/christmas-eve-services/portland-or",
+  "id": "portland-or"
+ },
+ "zone": {
+  "label": "Pacific",
+  "tzid": "America/Los_Angeles",
+  "off": "-08:00"
+ }
+}

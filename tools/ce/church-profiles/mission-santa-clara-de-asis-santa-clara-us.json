@@ -1,0 +1,124 @@
+{
+ "slug": "mission-santa-clara-de-asis-santa-clara-us",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.scu.edu/missionchurch/",
+  "quote": "our special evening Mass services at 5pm and 9pm",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Tradition is blank and should be Catholic. Our page should say the church is on the Santa Clara University campus.",
+ "tradition": "Catholic",
+ "transit": "The church is in the middle of the Santa Clara University campus. Park in the Main garage, to the left of the entrance kiosk on El Camino Real, and walk up Abby Sobrato Mall, or use the North garage and walk along Alviso Street.",
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.scu.edu/missionchurch/"
+  }
+ ],
+ "story": {
+  "title": "The only California mission that became a university",
+  "paras": [
+   "Franciscans said the first Mass of Mission Santa Clara on January 12, 1777, on the bank of the Guadalupe River. It was the eighth of the 21 California missions and the first named for a woman, St. Clare of Assisi. The Ohlone people had lived here for thousands of years. The university's own history is frank that converts were not allowed to leave and that epidemics cut the population sharply. Thousands of people are buried beside the church in what is now the Rose Garden.",
+   "Flood, fire and earthquake moved the mission more than once before it settled here. In 1851 it passed to the Jesuits and became Santa Clara College. Fire destroyed the church in 1926, and the one you see now was rebuilt in steel and concrete to recall the 1825 building, at twice the width. It serves as the student chapel."
+  ],
+  "source": {
+   "label": "History of the Mission",
+   "url": "https://www.scu.edu/missionchurch/history-of-the-mission/"
+  },
+  "sources": [
+   {
+    "label": "Mission Santa Clara history, SCU Jesuits",
+    "url": "https://www.scu.edu/scujesuits/aboutjes/missionhistory/"
+   },
+   {
+    "label": "Visit the Mission",
+    "url": "https://www.scu.edu/missionchurch/visit-the-mission/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking permit",
+   "p": "On weekdays from 6 AM to 8 PM you need a free visitor permit from the guard's kiosk at the entrance. Christmas Eve is a Thursday, so stop there if you come before 8 PM.",
+   "src": {
+    "label": "Visitor parking",
+    "url": "https://www.scu.edu/missionchurch/visit-the-mission/"
+   }
+  },
+  {
+   "h": "The Rose Garden",
+   "p": "The walled garden next to the church is a cemetery and closed to visitors. You can see it from the old porch steps. Please keep children off the walls.",
+   "src": {
+    "label": "Visitor protocol",
+    "url": "https://www.scu.edu/missionchurch/visit-the-mission/"
+   }
+  },
+  {
+   "h": "Photos",
+   "p": "The campus is private property and does not allow family photo shoots without a permit.",
+   "src": {
+    "label": "Photography policy",
+    "url": "https://www.scu.edu/missionchurch/visit-the-mission/"
+   }
+  },
+  {
+   "h": "Not a parish",
+   "p": "This is a student chapel, so the Mass schedule follows the university calendar. Weekday noon Mass is off from December 21 and returns on January 4.",
+   "src": {
+    "label": "Mission Church",
+    "url": "https://www.scu.edu/missionchurch/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Can people who are not students go to Christmas Mass at Mission Santa Clara?",
+   "Yes. The church says it welcomes faculty, staff, alumni and neighbors to worship along with students."
+  ],
+  [
+   "Is parking free at Mission Santa Clara on Christmas Eve?",
+   "The visitor permit is free. Pick it up at the guard's kiosk on El Camino Real, since permits are required on weekdays until 8 PM."
+  ],
+  [
+   "Is there a midnight Mass at Mission Santa Clara?",
+   "No. The later Christmas Eve Mass is at 9 PM."
+  ],
+  [
+   "Is this the original mission church?",
+   "No. The original site was by the Guadalupe River, and the present church was built after a 1926 fire to recall the 1825 one."
+  ]
+ ],
+ "ready": [
+  "Stop at the guard's kiosk for the free parking permit"
+ ],
+ "evidence": {
+  "story": "https://www.scu.edu/missionchurch/history-of-the-mission/",
+  "transit": "https://www.scu.edu/missionchurch/visit-the-mission/",
+  "know": "https://www.scu.edu/missionchurch/visit-the-mission/"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,160 @@
+{
+ "slug": "fourth-presbyterian-church-chicago-il",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://fourthchurch.org/advent-christmas/index.html",
+  "quote": "Thursday, December 24 4:00 p.m. Children's and Family Service",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Children's and Family Service",
+    "note": "Sanctuary. The church also calls this the Pageant. Doors open an hour ahead.",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Service of Lessons and Carols",
+    "note": "Sanctuary, and the only one of the four that is livestreamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Service of Lessons and Carols",
+    "note": "Sanctuary, in person only",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Service of Lessons and Carols",
+    "note": "In person only",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page calls the 6 PM a Family Service, but the church lists it as Lessons and Carols; the family service is the 4 PM one. Our seating and nursery facts are dated 2025, and the church gives the same rules for 2026.",
+ "area": "Near North Side",
+ "transit": "The Red Line stop at Chicago Avenue is three blocks west and two blocks south, and the 10, 143, 144, 145, 146, 147 and 151 buses stop on Michigan Avenue within a block. For worship, go in at Michigan Avenue and Delaware Place, not at the 126 E. Chestnut door.",
+ "svc_notes": {
+  "16:00": "The pageant service, aimed at families, with associate pastor Matt Helms preaching. It is one of four candlelight services that day.",
+  "18:00": "Readings and carols by candlelight, with head pastor Camille Cook Howe preaching. A recording stays on the church's YouTube channel.",
+  "20:00": "The same Lessons and Carols service, with Camille Cook Howe preaching. No livestream.",
+  "22:00": "The last Lessons and Carols of the night, with Camille Cook Howe preaching. No livestream."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day service",
+   "where": "Sanctuary",
+   "note": "In person and on YouTube. No nursery.",
+   "url": "https://fourthchurch.org/advent-christmas/index.html"
+  }
+ ],
+ "story": {
+  "title": "The church that burned on its opening night",
+  "paras": [
+   "Two older congregations joined in February 1871 to form Fourth Presbyterian. The number was simply the lowest one free at the time. They spent six months doing up their building and rededicated it on Sunday, October 8, 1871. Hours after the evening service, the Great Chicago Fire took it. A stone church at Rush and Superior followed in 1874 and served for forty years.",
+   "The present church was dedicated in May 1914, before this stretch was even called Michigan Avenue. Ralph Adams Cram, who also worked on the Cathedral of St. John the Divine in New York, drew on both English and French Gothic for it. Charles Connick made the stained glass and Frederic Clay Bartlett painted the ceiling. Apart from the Old Water Tower, the church says nothing on the avenue north of the river is older."
+  ],
+  "source": {
+   "label": "Fourth Presbyterian Church history",
+   "url": "https://fourthchurch.org/about/history/index.html"
+  },
+  "sources": [
+   {
+    "label": "Architecture of Fourth Church",
+    "url": "https://fourthchurch.org/about/architecture.html"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Seating",
+   "p": "The Sanctuary opens at 3 PM for the pageant service. For the other three, seating starts 30 to 45 minutes ahead.",
+   "src": {
+    "label": "Advent and Christmas at Fourth Church",
+    "url": "https://fourthchurch.org/advent-christmas/index.html"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "There is no church lot. The garage at 900 N. Michigan, entered from Rush or Walton, costs $11 with the code printed in the Christmas bulletin. Payment is online only, through the Metropolis app or website, and the code must be scanned within ten minutes of leaving. The usual Sunday code will not work.",
+   "src": {
+    "label": "Christmas parking",
+    "url": "https://fourthchurch.org/advent-christmas/index.html"
+   }
+  },
+  {
+   "h": "Step free entry",
+   "p": "Use the glass doors on Michigan Avenue about 50 feet south of the main Sanctuary doors. Ushers help wheelchair users find a good spot.",
+   "src": {
+    "label": "Map and directions",
+    "url": "https://fourthchurch.org/map/index.html"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "There is no dress code, though the church says people tend to dress with the setting in mind.",
+   "src": {
+    "label": "Frequently asked questions",
+    "url": "https://fourthchurch.org/faq/index.html"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "There is no nursery on Christmas Eve or Christmas Day, so children stay with you in the pews. On an ordinary Sunday, ushers hand out coloring pages and crayons, and parents can step out with a restless child to the narthex or to the Comfort Room on the second floor of the Gratz Center. Ask an usher if both are available that night."
+  ],
+  "links": [
+   {
+    "label": "Bringing children to worship",
+    "url": "https://fourthchurch.org/faq/index.html"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a nursery at Fourth Church on Christmas Eve?",
+   "No. The church runs no nursery care on Christmas Eve or Christmas Day and invites children to sit with their parents."
+  ],
+  [
+   "Can I watch Fourth Church's Christmas Eve service online?",
+   "Yes, one of them. The 6 PM Lessons and Carols is livestreamed and can be watched later on YouTube. The other services are in person only."
+  ],
+  [
+   "Which door do I use for Christmas Eve at Fourth Church?",
+   "The Sanctuary entrance on Michigan Avenue at Delaware Place. Many map apps send you to 126 E. Chestnut, which is the office entrance."
+  ],
+  [
+   "Is Fourth Presbyterian a cathedral?",
+   "No. Presbyterians have no bishops, so there is no cathedral. The church describes itself as a big church that borrows from English and French Gothic."
+  ]
+ ],
+ "ready": [
+  "Set your map to Michigan Avenue and Delaware Place",
+  "Have a phone and card ready for the online parking payment"
+ ],
+ "evidence": {
+  "story": "https://fourthchurch.org/about/history/index.html",
+  "transit": "https://fourthchurch.org/map/index.html",
+  "know": "https://fourthchurch.org/advent-christmas/index.html"
+ },
+ "checked": "2026-12-21"
+}

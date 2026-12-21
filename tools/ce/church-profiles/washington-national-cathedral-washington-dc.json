@@ -1,0 +1,171 @@
+{
+ "slug": "washington-national-cathedral-washington-dc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://cathedral.org/worship/christmas-advent/",
+  "quote": "Christmas Lessons & Carols, 6 pm, Thu Dec. 24; Festival Holy Eucharist, 10 pm",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "20:00",
+    "name": "Christmas Lessons & Carols",
+    "note": "In person passes are gone; watch the free livestream",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Christmas Eve Festival Holy Eucharist",
+    "note": "In person passes are gone; watch the free livestream",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page still talks about passes opening on November 16. The cathedral now says both Christmas Eve services are at capacity in person, so the page should send families to the livestream or to the Christmas Day Eucharist, which needs no pass. The parking and accessible entrance facts were read from search excerpts of the cathedral's own page because the site blocked direct fetching.",
+ "transit": "The cathedral has its own parking garage, with accessible spaces on every level close to the elevators. A ramp entrance sits just to the left of the main doors.",
+ "svc_notes": {
+  "18:00": "Bible readings, hymns and instrumental music that run from Creation to the manger. It is listed as two hours, with ASL interpretation.",
+  "22:00": "Communion service with readings, congregational hymns, and seasonal choir and instrumental music."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 11:00 AM",
+   "what": "Family Christmas Service with live animals",
+   "where": "Nave",
+   "note": "At capacity in person; livestreamed, with ASL interpretation",
+   "url": "https://cathedral.org/calendar/family-christmas-service-2/"
+  },
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas Lessons & Carols",
+   "where": "Nave",
+   "note": "At capacity in person; livestreamed",
+   "url": "https://cathedral.org/calendar/christmas-lessons-carols-3/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:15 AM",
+   "what": "Christmas Day Festival Holy Eucharist",
+   "where": "Nave",
+   "note": "No pass needed; livestreamed",
+   "url": "https://cathedral.org/worship/christmas-advent/"
+  },
+  {
+   "when": "Fri, Dec 25 · 1:30 PM",
+   "what": "Christmas Day Organ Recital",
+   "where": "",
+   "note": "Played by the cathedral organists",
+   "url": "https://cathedral.org/worship/christmas-advent/"
+  },
+  {
+   "when": "Through Sun, Jan 17",
+   "what": "Nativity Scenes Exhibit",
+   "where": "Lower level crypt",
+   "note": "Included with sightseeing admission",
+   "url": "https://cathedral.org/visit-tour/nativity-sets-exhibit/"
+  }
+ ],
+ "story": {
+  "title": "Eighty three years to build, from Roosevelt's stone to the last tower",
+  "paras": [
+   "Pierre L'Enfant sketched a great national church into his plan for the capital, but nothing came of it for a century. Congress granted a charter in 1893, and in 1907 Theodore Roosevelt was there when the foundation stone went down. Masons kept working through two world wars and the Depression. The last stone was set on the towers in 1990, with George H.W. Bush looking on, 83 years to the day after the start.",
+   "Its formal name is the Cathedral Church of St. Peter and St. Paul, and it belongs to the Episcopal Diocese of Washington. State funerals for Presidents Ford and Bush were held here. If you tune in this Christmas, you will hear a custom digital organ, because the 1938 Skinner pipe organ is away being rebuilt and is due back in 2029. Down in the crypt, the nativity collection has grown to about 800 sets, most of them the gift of a longtime docent, Beulah Sommer."
+  ],
+  "source": {
+   "label": "Washington National Cathedral: History",
+   "url": "https://cathedral.org/discover/history/"
+  },
+  "sources": [
+   {
+    "label": "Organ renovation",
+    "url": "https://cathedral.org/music/organ/"
+   },
+   {
+    "label": "Nativity Scenes Exhibit",
+    "url": "https://cathedral.org/visit-tour/nativity-sets-exhibit/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "In person passes are gone",
+   "p": "The cathedral lists both Christmas Eve services as full for in person attendance. Every service is also streamed on its website and YouTube channel.",
+   "src": {
+    "label": "Christmas at the Cathedral",
+    "url": "https://cathedral.org/worship/christmas-advent/"
+   }
+  },
+  {
+   "h": "The service you can still walk into",
+   "p": "No pass is required for the Christmas Day Festival Holy Eucharist at 11:15 AM.",
+   "src": {
+    "label": "Christmas at the Cathedral",
+    "url": "https://cathedral.org/worship/christmas-advent/"
+   }
+  },
+  {
+   "h": "Cost",
+   "p": "Worship is always free here. Admission is charged for sightseeing.",
+   "src": {
+    "label": "Visit & Tour",
+    "url": "https://cathedral.org/visit-tour/"
+   }
+  },
+  {
+   "h": "Accessible parking",
+   "p": "Look for accessible spaces near the elevators on each garage level, then the ramp entrance to the left of the main doors.",
+   "src": {
+    "label": "Location, Parking & FAQ",
+    "url": "https://cathedral.org/visit-tour/location-parking/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The service made for children is the one on December 23 at 11 AM, when live animals help tell the nativity story. Seats in the nave are taken, but it will be streamed, so small children can watch the animals from the couch.",
+   "If you want an outing, the crèche exhibit in the crypt is wheelchair accessible and stays open until January 17."
+  ],
+  "links": [
+   {
+    "label": "Family Christmas Service livestream",
+    "url": "https://cathedral.org/calendar/family-christmas-service-2/"
+   },
+   {
+    "label": "Nativity exhibit",
+    "url": "https://cathedral.org/visit-tour/nativity-sets-exhibit/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can I still get a pass for Christmas Eve at the National Cathedral?",
+   "No. The cathedral says the services that need passes are now at capacity, and it invites people to watch online."
+  ],
+  [
+   "Is there a Christmas service at the cathedral with no pass?",
+   "Yes. The Christmas Day Eucharist at 11:15 AM is open without one, and an organ recital follows at 1:30 PM."
+  ],
+  [
+   "Is there sign language at the Christmas services?",
+   "ASL interpretation is listed for Christmas Lessons and Carols and for the Family Christmas Service."
+  ],
+  [
+   "Is the pipe organ being played this Christmas?",
+   "The 1938 organ is out for restoration until 2029. A digital organ with speakers around the nave is used in the meantime."
+  ]
+ ],
+ "ready": [
+  "Open the cathedral's livestream page before the service if you have no pass",
+  "Download the service leaflet from the event page to follow along at home"
+ ],
+ "evidence": {
+  "story": "https://cathedral.org/discover/history/",
+  "transit": "https://cathedral.org/visit-tour/location-parking/",
+  "know": "https://cathedral.org/worship/christmas-advent/"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,176 @@
+{
+ "slug": "holy-family-cathedral-tulsa-ok",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.tulsacathedral.com/",
+  "quote": "Masses on Christmas Eve, Thursday, December 24 are at 4:00 & 6:00 p.m.",
+  "services": [
+   {
+    "time": "08:05",
+    "end": "",
+    "name": "Morning Mass",
+    "note": "Weekday Mass, not a Christmas vigil",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page is missing the 4 PM Christmas Eve Mass. The cathedral also has an 8:05 AM weekday Mass that day, a midnight Mass, and 8 and 10 AM Masses on Christmas Day. The church's page has a typing slip that calls January 1 Christmas Day.",
+ "transit": "Visitors can park at 9th and Boulder at any time, entering from Boulder Avenue.",
+ "svc_notes": {
+  "08:05": "The usual early weekday Mass. The 12:05 PM Mass is cancelled that day."
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.tulsacathedral.com/"
+  },
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.tulsacathedral.com/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.tulsacathedral.com/"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:30 PM",
+   "what": "Vigil Mass for Mary, Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://www.tulsacathedral.com/"
+  },
+  {
+   "when": "Fri, Jan 1 · 9:00 AM",
+   "what": "New Year's Day Mass",
+   "where": "",
+   "note": "Also 12:05 PM and 5:30 PM",
+   "url": "https://www.tulsacathedral.com/"
+  }
+ ],
+ "story": {
+  "title": "A new copper roof and the Nativity in glass",
+  "paras": [
+   "Holy Family was founded in 1899 and calls itself Tulsa's oldest Catholic church and school. Its three spires went up more than a century ago, first roofed in red slate in 1914. A Father's Day storm in 2023 damaged them badly. Crews spent more than a year replacing the roof with solid copper and set new crosses on top, and the last scaffolding came down on December 11, 2026, two weeks before Christmas.",
+   "Inside, look for the Nativity. The stained glass came from designs by the Franz Mayer studio in Munich, and the ten largest windows follow the life of Christ from his birth onward. In the first, Mary holds the baby with Joseph at her shoulder, the shepherds on the right and the Magi on the left. King Herod stands at the far left in gold, a good one for children to find. The church says the original set in Germany was destroyed in the war."
+  ],
+  "source": {
+   "label": "The Franz Mayer windows",
+   "url": "https://www.tulsacathedral.com/windows/"
+  },
+  "sources": [
+   {
+    "label": "Roof project",
+    "url": "https://www.tulsacathedral.com/construction/"
+   },
+   {
+    "label": "Holy Family Cathedral",
+    "url": "https://www.tulsacathedral.com/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The lot at 9th and Boulder is open to cathedral visitors at all times.",
+   "src": {
+    "label": "Visitors guide",
+    "url": "https://www.tulsacathedral.com/visitors-guide/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "A ramp leads to accessible doors on the east side, on Boulder Avenue, with an accessible restroom just inside. The elevator is in the south transept.",
+   "src": {
+    "label": "Visitors guide",
+    "url": "https://www.tulsacathedral.com/visitors-guide/"
+   }
+  },
+  {
+   "h": "Low gluten hosts",
+   "p": "Tell the priest quietly when you come forward. For a Mass outside the weekend, the church asks you to let a priest, deacon or sacristan know beforehand.",
+   "src": {
+    "label": "Visitors guide",
+    "url": "https://www.tulsacathedral.com/visitors-guide/"
+   }
+  },
+  {
+   "h": "Confession",
+   "p": "On Christmas Eve it is offered at 7:30 AM only, before the morning Mass.",
+   "src": {
+    "label": "Holy Family Cathedral",
+    "url": "https://www.tulsacathedral.com/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Santa Casa Nursery takes two and three year olds at the 10 AM and noon Masses on Sundays. The church does not say it will run on Christmas Eve, so plan to keep little ones with you."
+  ],
+  "links": [
+   {
+    "label": "Santa Casa Nursery",
+    "url": "https://www.tulsacathedral.com/nursery/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a midnight Mass?",
+   "Yes, at midnight going into Christmas Day."
+  ],
+  [
+   "Is the scaffolding gone?",
+   "Yes. The cathedral says the last of it came down on December 11."
+  ],
+  [
+   "Where is the accessible entrance?",
+   "On the east side, up the ramp from Boulder Avenue."
+  ],
+  [
+   "Is there a noon Mass on Christmas Eve?",
+   "No. The church has cancelled the 12:05 PM Mass that day."
+  ]
+ ],
+ "ready": [
+  "Enter the 9th and Boulder lot from Boulder Avenue"
+ ],
+ "evidence": {
+  "story": "https://www.tulsacathedral.com/windows/",
+  "transit": "https://www.tulsacathedral.com/visitors-guide/",
+  "know": "https://www.tulsacathedral.com/visitors-guide/"
+ },
+ "checked": "2026-12-21"
+}

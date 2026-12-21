@@ -1,0 +1,143 @@
+{
+ "slug": "the-block-church-philadelphia-pa",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.theblockchurch.org/events",
+  "quote": "Christmas Eve at any of our 2 PM, 4 PM, and 6 PM services",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Candles & Carols",
+    "note": "Northeast location",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Candles & Carols",
+    "note": "Northeast location",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Candles & Carols",
+    "note": "Northeast location",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The Christmas Eve services are only at the Northeast location, 9768 Verree Road, which is the address on our page; the church's other Philadelphia locations have none listed. A calendar stamp on the event reads 5:16 PM, but the description gives 2, 4 and 6 PM.",
+ "area": "Northeast Philadelphia",
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 7:30 PM",
+   "what": "Velas & Cánticos",
+   "where": "Northeast location, 9768 Verree Road",
+   "note": "Candles and carols in Spanish, until 9 PM",
+   "url": "https://www.theblockchurch.org/events"
+  },
+  {
+   "when": "Sun, Dec 27",
+   "what": "Church at Home",
+   "where": "Online only",
+   "note": "No in person services at any location",
+   "url": "https://www.theblockchurch.org/events"
+  }
+ ],
+ "story": {
+  "title": "A 2014 start up church that wants to be here to stay",
+  "paras": [
+   "Joey and Lauren Furjanic began The Block Church in 2014 with a handful of people. It now has several Philadelphia locations, a Spanish speaking congregation and an online one, held together by sharing the same sermon by video. Verree Road in the Northeast is where the message is broadcast from.",
+   "For years volunteers set up and packed away rented rooms every week. After 2020 the leaders decided that depending on landlords was too risky, and launched a campaign called Here to Stay to find permanent homes. The name has a second meaning: a promise to the city at a time when others were moving out. Once a month, on what it calls Serve Saturday, each location works with a local partner such as a school, a park or a fire department. Candles & Carols is its yearly Christmas Eve gathering, a mix of old carols and newer creative touches."
+  ],
+  "source": {
+   "label": "The Block Church: Here To Stay",
+   "url": "https://www.theblockchurch.org/heretostay"
+  },
+  "sources": [
+   {
+    "label": "The Block Church home page",
+    "url": "https://www.theblockchurch.org/"
+   },
+   {
+    "label": "Visit Us",
+    "url": "https://www.theblockchurch.org/visit-us"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "One location only",
+   "p": "All three Christmas Eve services are at 9768 Verree Road, not at the Center City, Northwest or Riverwards locations.",
+   "src": {
+    "label": "Block Church events",
+    "url": "https://www.theblockchurch.org/events"
+   }
+  },
+  {
+   "h": "The Sunday after",
+   "p": "The church takes December 27 off from meeting in person and puts a service on YouTube instead.",
+   "src": {
+    "label": "Block Church events",
+    "url": "https://www.theblockchurch.org/events"
+   }
+  },
+  {
+   "h": "Spanish service",
+   "p": "The Spanish candlelight evening is the night before, December 23, at the same address.",
+   "src": {
+    "label": "Block Church events",
+    "url": "https://www.theblockchurch.org/events"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "On Sundays The Block Kids has rooms for babies from 6 months, toddlers and ages 5 to 11. The Christmas Eve listing does not mention childcare, so ask at info@theblockchurch.org if you need it."
+  ],
+  "links": [
+   {
+    "label": "The Block Kids",
+    "url": "https://www.theblockchurch.org/kids"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Block Church location is open on Christmas Eve?",
+   "Northeast, at 9768 Verree Road, Philadelphia, PA 19115."
+  ],
+  [
+   "Is there a Spanish Christmas service at The Block Church?",
+   "Yes. Velas & Cánticos is on Wednesday, December 23 at 7:30 PM at the Northeast location."
+  ],
+  [
+   "What is Candles & Carols like?",
+   "The church describes an evening of tradition, singing and candlelight with classic and creative parts."
+  ],
+  [
+   "Is The Block Church open on December 27?",
+   "Not in person. That Sunday is an online service only."
+  ]
+ ],
+ "ready": [
+  "Put 9768 Verree Road in your map, not the location you attend on Sundays"
+ ],
+ "evidence": {
+  "story": "https://www.theblockchurch.org/heretostay",
+  "know": "https://www.theblockchurch.org/events"
+ },
+ "checked": "2026-12-21"
+}
