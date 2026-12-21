@@ -499,3 +499,10 @@ which only held AdSense, and `adsense-off.js` hides both.
 
 Slots are places Mediavine may use. How many it fills at once depends on its own density rules and the length of the page.
 Check any page with `?test=placeholders`. Tests: `evefrompage.test.mjs`, `church.test.mjs`.
+
+## Church update form (Dec 21 2026)
+
+Matt: "make sure this page has ads on it, it is getting the most traffic" (/update-christmas-eve-service), set up like
+the city guides. It had only the bottom banner. `mvChurchForm` in `worker/src/mediavine.js` adds two `mv-ad-slot`
+containers to the served page: after the intro (with 275px kept so the form does not jump when the ad fills) and after
+the questions. None inside the form. /add-christmas-eve-service uses the same template and is not changed.

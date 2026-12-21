@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { createHash } from "node:crypto";
 import { MV_PRIVACY } from "../src/mediavine-privacy.js";
-import { mvInject, mvPrivacy, mvOrganizer, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
+import { mvInject, mvPrivacy, mvOrganizer, mvChurchForm, CHF_PATH, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -189,6 +189,16 @@ await t("organizer page: a slot between the sign-in area and the demo, and befor
   assert.equal(mvOrganizer(ORG, "/christmas-events/organizer-fr"), ORG);
   assert.match(o, /#rod-demo \.rod-demo__frame:before\{max-width:calc\(100% - 24px\)!important;box-sizing:border-box!important;white-space:normal!important/);
   assert.equal(mvInject(ORG, ORG_PATH).split('<aside class="rtt-ad rtt-ad--mv mv-ad-slot"').length - 1, 6);
+});
+await t("church update form (Dec 21 2026): a slot after the intro and one after the questions, none in the form", () => {
+  const F = page('<div class="cevf" data-mode="update"><h1>Update</h1><ol class="steps"><li>a</li></ol>\n<div id="cf-done" class="done"></div>\n<form id="cf"><fieldset></fieldset></form>\n<section class="faq"><h2>Questions</h2></section>\n</div>');
+  const o = mvInject(F, CHF_PATH), doc = new JSDOM(o).window.document, sl = [...doc.querySelectorAll("aside.mv-ad-slot")];
+  assert.equal(sl.length, 2); assert.equal(doc.querySelectorAll("form .mv-ad-slot, .faq .mv-ad-slot").length, 0);
+  assert.equal(sl[0].previousElementSibling.className, "steps"); assert.equal(sl[0].nextElementSibling.id, "cf-done");
+  assert.equal(sl[1].previousElementSibling.className, "faq"); for (const a of sl) assert.equal(a.parentElement.className, "cevf");
+  assert.equal(mvChurchForm(o, CHF_PATH), o);
+  assert.equal(mvChurchForm(F, "/add-christmas-eve-service"), F);
+  assert.equal(mvChurchForm(page("<main></main>"), CHF_PATH), page("<main></main>"));
 });
 await t("pass holders and the kids view: body gets mv-ad-free, and loses it when the class goes; every page, the homepage too", async () => {
   for (const path of ["/", "/blog/x"]) {
