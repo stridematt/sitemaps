@@ -20,7 +20,7 @@ import { PASS_BOOK } from "./pass-book.js";
 
 export const PASS_ONE_ON = true;
 export const PASS_NAME = "Christmas Event Lifetime Pass";
-export const PASS_LOGO = "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_240,h_240/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
+export const PASS_LOGO = "https://www.rallytakesthetrain.com/img/book/image/upload/c_fill,w_240,h_240/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
 // every benefit, in the order they matter; [what it is, a few words more]
 export const PASS_BENEFITS = [
   ["No ads, on every page", "Guides, events, trains, museums, the blog"],
@@ -179,7 +179,7 @@ export const PASS_ONE_AT = '<div id="sqs-paywall-page-root"';
 export const PASS_SEO_TITLE = PASS_NAME + " | Rally Takes the Train";
 export const PASS_SEO_DESC = `${PASS_NAME}: no ads, unlimited search, Christmas train alerts and a free signed copy of Rally Takes the Train. ${price}, one time.`;
 export const PASS_SEO_URL = "https://www.rallytakesthetrain.com/ad-free";
-export const PASS_SEO_IMG = "https://res.cloudinary.com/hxoymedx/image/upload/c_pad,w_1200,h_630,b_rgb:fdf3e7/f_jpg,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
+export const PASS_SEO_IMG = "https://www.rallytakesthetrain.com/img/book/image/upload/c_pad,w_1200,h_630,b_rgb:fdf3e7/f_jpg,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 export const PASS_SEO_LD = `<script type="application/ld+json" id="rtt-pass-ld">${JSON.stringify({
   "@context": "https://schema.org", "@type": "Product", name: PASS_NAME, description: PASS_SEO_DESC, image: PASS_SEO_IMG, url: PASS_SEO_URL,

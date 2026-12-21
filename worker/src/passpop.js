@@ -40,7 +40,7 @@ export const PASSPOP_VARIANT = "gifts1";
 export const PASSPOP_GIFTS = "/best-christmas-gifts-for-kids";
 export const PASSPOP_DECOR = "/gift-guides/best-christmas-decorations";
 export const PASSPOP_OWN = /^\/(best-christmas-gifts-for-kids|gift-guides)(\/|$)/;   // already there: no pop-up
-const IMG = "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,w_120,h_120/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
+const IMG = "https://www.rallytakesthetrain.com/img/book/image/upload/c_fill,w_120,h_120/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png";
 
 export const PASSPOP_CARD = `<div class="rpp-c" role="dialog" aria-modal="true" aria-labelledby="rpp-h" aria-describedby="rpp-n" tabindex="-1" lang="en">`
   + `<span class="rpp-grab" aria-hidden="true"></span>`

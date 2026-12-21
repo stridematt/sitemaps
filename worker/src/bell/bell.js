@@ -503,7 +503,7 @@
   function bookAd() {
     var d = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5), early = Date.now() < +new Date(2026, 11, 22), kind = early ? "paperback" : "kindle";
     return '<a class="rtn-bk" data-book="' + kind + '" target="_blank" rel="sponsored noopener" href="https://www.amazon.com/dp/' + (early ? "B0BLJG8VKL" : "B0HN8Z34LP") + '?tag=rallytakesthe-20&amp;utm_source=rallytakesthetrain&amp;utm_medium=bell&amp;utm_campaign=christmas_gift_bell">'
-      + '<img src="https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_360/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png" width="52" height="52" alt="" loading="lazy" decoding="async">'
+      + '<img src="https://www.rallytakesthetrain.com/img/book/image/fetch/f_auto,q_auto,c_limit,w_360/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png" width="52" height="52" alt="" loading="lazy" decoding="async">'
       + '<span><i>' + (d > 1 ? d + " days until Christmas" : d === 1 ? "Christmas is tomorrow" : "Merry Christmas") + '</i><strong>Gift Rally Takes the Train</strong><small>'
       + (early ? "Order now so it arrives before Christmas" : "Read it today on Kindle") + '</small></span><em>' + (early ? "Order" : "Read") + '<span class="rtn-sr"> on Amazon (opens in a new tab)</span></em></a>';
   }

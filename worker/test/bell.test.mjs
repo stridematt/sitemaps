@@ -194,7 +194,7 @@ const push = (perm, answer) => (w) => {
   assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
   assert.equal(b.getAttribute("aria-expanded"), "true");
   assert.ok(t.q(".rtb").classList.contains("seen"), "pressed: the phone pulse stops");
-  assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn-i img") && (BELL_JS.match(/cloudinary/g) || []).length === 1, "the card's circle is the bell in its hat, not a picture to download (the one picture in the bell is the book's cover in its own row, loaded lazily)");
+  assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn-i img") && (BELL_JS.match(/img\/book\//g) || []).length === 1, "the card's circle is the bell in its hat, not a picture to download (the one picture in the bell is the book's cover in its own row, loaded lazily)");
   // Dec 14 2026: the book has a standing row under the card's heading, to Amazon with the Associates tag
   { const bk = t.q(".rtn a.rtn-bk");
     assert.ok(bk && bk.href.startsWith("https://www.amazon.com/dp/") && bk.href.includes("tag=rallytakesthe-20") && bk.target === "_blank" && /sponsored/.test(bk.rel) && /noopener/.test(bk.rel), "the book's row goes to Amazon, tagged");

@@ -853,7 +853,7 @@ function liveBar() {
   try { if (sessionStorage.getItem("rgl-x")) return; } catch (e) {}
   liveCss();
   var b = d.createElement("div"); b.className = "rib rgl"; b.setAttribute("role", "region"); b.setAttribute("aria-label", LIVE_TXT);
-  b.innerHTML = '<div class="rib__in"><span class="rib__ic" aria-hidden="true"><img src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_fill,w_104,h_104/v1791955306/Rally_Takes_The_Train_Christmas.png" alt="" width="52" height="52"></span>'
+  b.innerHTML = '<div class="rib__in"><span class="rib__ic" aria-hidden="true"><img src="https://www.rallytakesthetrain.com/img/book/image/upload/f_auto,q_auto,c_fill,w_104,h_104/v1791955306/Rally_Takes_The_Train_Christmas.png" alt="" width="52" height="52"></span>'
     + '<button type="button" class="rib__tx"><span class="rib__t">' + LIVE_TXT + '</span><span class="rib__s"></span></button>'
     + '<button type="button" class="rib__go" aria-haspopup="dialog" aria-label="' + LIVE_TXT + '">' + ICON.share + "<span>Share</span></button>"
     + '<button type="button" class="rib__x" aria-label="Close">\u00d7</button></div>';

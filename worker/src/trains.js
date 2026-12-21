@@ -1235,7 +1235,7 @@ function trGuideFlow(html) {
   out = out.replace(/<h2 id="rally"[\s\S]*?(?=<div class="rtt-route-more"|<div class="rtt-post__box"|<h2 id="faq")/, "");
   // the watercolor book pages placed through the guide (with the book's own lines on them)
   for (let k = 0; k < 20; k++) { const r = trCut(out, /<figure class="rtt-art\b[^"]*"[^>]*>/); if (!r[1]) break; out = r[0]; }
-  for (let k = 0; k < 5; k++) { const r = trCut(out, /<figure>(?=\s*<img src="https:\/\/res\.cloudinary\.com\/hxoymedx\/)/); if (!r[1]) break; out = r[0]; }
+  for (let k = 0; k < 5; k++) { const r = trCut(out, /<figure>(?=\s*<img src="https:\/\/(?:res\.cloudinary\.com\/hxoymedx|www\.rallytakesthetrain\.com\/img\/book)\/)/); if (!r[1]) break; out = r[0]; }
   // 2. Black Friday row
   out = out.replace(/<!--rtt-bf-row-->[\s\S]*?<!--\/rtt-bf-row-->/, "");
   // 3. planner
@@ -7451,7 +7451,7 @@ function trHubLd(T, day, title, desc, wkL, qa) {
       dateModified: day, breadcrumb: { "@id": U + "#trains-breadcrumb" }, mainEntity: { "@id": U + "#rides" }, hasPart: [{ "@id": U + "#states" }, { "@id": U + "#this-weekend" }].concat(qa ? [{ "@id": U + "#faq" }] : []),
       about: [{ "@type": "Thing", name: "Christmas train rides" }, { "@type": "Thing", name: "The Polar Express train ride" }],
       audience: [{ "@type": "PeopleAudience", audienceType: "Kids" }, { "@type": "PeopleAudience", audienceType: "Families" }, { "@type": "PeopleAudience", audienceType: "Couples" }],
-      primaryImageOfPage: { "@type": "ImageObject", url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png" },
+      primaryImageOfPage: { "@type": "ImageObject", url: "https://www.rallytakesthetrain.com/img/book/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png" },
       significantLink: [...T.byState.keys()].sort().map((st) => TR_SITE + trGuideUrl(st)) },
     { "@type": "ItemList", "@id": U + "#rides", name: `Christmas train rides, ${TR_YEAR}`, ...(T.deps ? { description: `${T.uniq.length} Christmas train rides with ${T.deps.total.toLocaleString("en-US")} departures in ${TR_YEAR}; ${T.deps.left.toLocaleString("en-US")} still to come.` } : {}), numberOfItems: rides.length, itemListOrder: "https://schema.org/ItemListUnordered",
       itemListElement: rides.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: TR_SITE + t.page, name: `${trShortName(t)} (${(t.town || "").split(" to ")[0]}, ${t.st})` })) },

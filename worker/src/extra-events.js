@@ -256,7 +256,7 @@ export const EXTRA_EVENTS = [{
   lat: 40.7536, lng: -73.9832,
   host: { name: "Bryant Park Corporation", url: "https://bryantpark.org/activities/the-rink", home: "https://bryantpark.org/" },
   checked: "2026-12-08",
-  img: { url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_16:9,g_auto,w_1600/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1600, h: 900, alt: "Rally the corgi riding the Christmas train, from the picture book Rally Takes the Train" },
+  img: { url: "https://www.rallytakesthetrain.com/img/book/image/upload/c_fill,ar_16:9,g_auto,w_1600/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1600, h: 900, alt: "Rally the corgi riding the Christmas train, from the picture book Rally Takes the Train" },
   stay22: { lat: "40.7536", lng: "-73.9832", v: "Bryant Park", c: "nyc-bryant-park-map" },
   related: [
     ["/new-york-events/new-york-city/best-christmas-activities/wollman-rink-ice-skating-in-central-park", "Ice skating at Wollman Rink in Central Park", "Our date night guide, if you want skating with a park around it"],

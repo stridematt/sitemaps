@@ -56,6 +56,7 @@ import { passOpen } from "./pass-one.js";   // Dec 17 2026: the pass sales page 
 import { passCheck, PASS_PATH } from "./passcheck.js";   // Dec 16 2026: the pass check's light answer (docs/pass-check.md)
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
 import { giftPerf } from "./giftperf.js";   // Dec 13 2026: phone speed of the gift hub (hero photo priority, bands off screen)
+import { BOOK_IMG_PREFIX, bookImage, bookScript, bookSwap, bookScripts } from "./bookimg.js";   // Dec 21 2026: the book's pictures from our own R2, not Cloudinary
 import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, popupPlace, afBook, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { stripAds } from "./topstrip.js";
@@ -169,7 +170,7 @@ var HUB_AUDIT_INTRO = `<style>
 <p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_TO}">Dec 14, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
 <p class="xn-aud__tease">Matthew and Kelsey Cecil, a husband and wife who love Christmas, research every one of these city guides themselves, and only include events they would take their own kids to.</p>
 <details class="xn-aud__more"><summary><span>Who we are and why we built this</span><span class="xn-aud__chev" aria-hidden="true"></span></summary>
-<div class="xn-aud__grid"><figure class="xn-aud__fig"><picture><source media="(max-width:640px)" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-4x3.jpg" width="1200" height="900"><img class="xn-aud__photo" src="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg 600w, https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4.jpg 1200w" sizes="(max-width:640px) 100vw, 230px" width="600" height="800" loading="lazy" decoding="async" alt="Matthew and Kelsey Cecil with their two kids beside a Christmas tree on the beach"></picture><a href="/corgi-childrens-book" aria-label="The picture book Rally Takes the Train"><img class="xn-aud__book" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_100/v1791348614/Rally_Takes_The_Train.jpg" width="50" height="63" loading="lazy" decoding="async" alt="Cover of Rally Takes the Train"></a><figcaption>Matt, Kelsey and our kids</figcaption></figure>
+<div class="xn-aud__grid"><figure class="xn-aud__fig"><picture><source media="(max-width:640px)" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-4x3.jpg" width="1200" height="900"><img class="xn-aud__photo" src="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg 600w, https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4.jpg 1200w" sizes="(max-width:640px) 100vw, 230px" width="600" height="800" loading="lazy" decoding="async" alt="Matthew and Kelsey Cecil with their two kids beside a Christmas tree on the beach"></picture><a href="/corgi-childrens-book" aria-label="The picture book Rally Takes the Train"><img class="xn-aud__book" src="https://www.rallytakesthetrain.com/img/book/image/upload/f_auto,q_auto,c_limit,w_100/v1791348614/Rally_Takes_The_Train.jpg" width="50" height="63" loading="lazy" decoding="async" alt="Cover of Rally Takes the Train"></a><figcaption>Matt, Kelsey and our kids</figcaption></figure>
 <div class="xn-aud__body"><p>We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our family corgi, Rally, in memory of her parents and Rally. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
 <p>Christmas Day 2020 was one of the hardest days for our family. Instead of making it a sad day, we decided to bring joy to the world and help others experience Christmas magic the way we do. <a href="/our-story">Here is our full story</a>.</p>
 <p class="xn-aud__promise">We only include events in this guide that we would take our kids to.</p>
@@ -2282,6 +2283,9 @@ async function externalize(html, kv, opt = {}) {
   // Dec 9 2026: the phone strip's script is changed while it is still in the page (src/topstrip.js); some pages reach
   // this step before mdTopBar
   html = passPrice(audibleOffer(stripAds(html)));
+  // Dec 21 2026: old picture addresses are changed before a script or style moves to a file, so the file gets a new name
+  // and nobody keeps last week's copy with the dead addresses (src/bookimg.js)
+  html = bookSwap(html);
   // Dec 9 2026: the v8 pop-up's "stand down for v10" line goes in before its script can move to a file (src/popup/index.js)
   html = afBook(popupGuard(html));
   const im = await externalizeImages(html, kv);
@@ -13935,6 +13939,19 @@ async function extraEventPage(E, request, env, ctx) {
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
   return new Response(request.method === "HEAD" ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-xev": "built", ...(E.index ? {} : { "x-robots-tag": "noindex, follow" }) } });
 }
+// Dec 21 2026: a finished answer with the old picture addresses changed (src/bookimg.js bookSwap). Pages, scripts, styles
+// and data only; Squarespace's API, editor and checkout pass as they are, and so does anything over 6 MB.
+async function bookOut(request, res) {
+  if (!res || !res.body || request.method !== "GET" || res.status === 206 || res.status === 304) return res;
+  const type = (res.headers.get("content-type") || "").toLowerCase(), html = type.includes("text/html");
+  if (!html && !/javascript|json|text\/(?:css|markdown|plain)/.test(type)) return res;
+  const path = new URL(request.url).pathname;
+  if (/^\/(?:api|config|checkout|commerce)(?:\/|$)/i.test(path) || (!html && MD_BYPASS.test(path) && !(path.startsWith("/s/") && type.includes("javascript"))) || +(res.headers.get("content-length") || 0) > 6e6) return res;
+  const s = await resText(res); let out = s;
+  try { out = bookSwap(s); if (html) out = bookScripts(out); } catch (e) { console.log("book swap", e && e.message); out = s; }
+  const h = new Headers(res.headers); h.delete("content-length"); if (out !== s) h.delete("etag");
+  return textRes(out, { status: res.status, statusText: res.statusText, headers: h });
+}
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -14339,6 +14356,14 @@ return await handle(request, ctx, env);
       try { const o = new Response(r.body, r); o.headers.set("x-rtt-err", msg); return o; } catch (e2) { return r; }
     }
   }
+};
+// Dec 21 2026 (Matt: off Cloudinary): the book's pictures from R2, and every old Cloudinary address changed to them on
+// the way out of any page, script or data file (src/bookimg.js). Outside fetch, so everything it answers is covered.
+var bookInner = index_default.fetch;
+index_default.fetch = async function (request, env, ctx) {
+  if (request.method === "GET" || request.method === "HEAD") { const bp = new URL(request.url).pathname;
+    if (bp.startsWith(BOOK_IMG_PREFIX)) return bp.startsWith(BOOK_IMG_PREFIX + "js/") ? await bookScript(bp, request, ctx) : await bookImage(bp, request, ctx, env); }
+  return await bookOut(request, await bookInner.call(index_default, request, env, ctx));
 };
 export {
   applySitemapFix,
