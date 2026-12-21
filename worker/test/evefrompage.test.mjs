@@ -65,6 +65,7 @@ test("a church address with no state field is read only when it is unambiguous",
   const at = (street) => { const c = readChurchPage(church({ streetAddress: street, addressLocality: "Aurora" }), "first-aurora-il"); return c && [c.ch.street, c.ch.locality, c.ch.region, c.ch.postal]; };
   assert.deepEqual(at("1 Main Street, Aurora, IL"), ["1 Main Street", "Aurora", "IL", ""]);
   assert.deepEqual(at("First Church, 1502, Walnut Drive, Aurora, Kane County, Illinois, 60505, United States"), ["1502 Walnut Drive", "Aurora", "IL", "60505"]);
+  assert.deepEqual(at("1201 N Main St, Aurora IL 60505-2558"), ["1201 N Main St", "Aurora", "IL", "60505"]);
   assert.equal(at("11641 Blocker Dr, Aurora, CA"), null, "a street line that names another state is never guessed at");
   assert.equal(readChurchPage(church({ streetAddress: "First Church, 1502, Walnut Drive, Aurora, 60505, United States", addressLocality: "Aurora" }), "first-aurora-il"), null);
 });

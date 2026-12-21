@@ -203,14 +203,16 @@ export function readChurchPage(html, churchId, folder = "churches") {
     line = decode(a.addressLocality) + ", " + cityState;
     Object.assign(a, { streetAddress: line, addressRegion: cityState });
   } else if (!abroad && !US_STATES[a.addressRegion]) {
-    // one address line with no state field. Four shapes are read, each only when it names this page's own state:
+    // one address line with no state field. Five shapes are read, each only when it names this page's own state:
     //   "2655 Fifth Street NW, New Brighton, Minnesota 55112"   "715 Nazareth Street, Raleigh, NC"   "20 East Ridgely Road, Timonium 21093"
     //   "Trinity Lutheran, 1211, Pine Street, Boulder, Boulder County, Colorado, 80302, United States"
     const raw = decode(a.streetAddress).trim(), st = US_STATES[cityState];
     const m = /^(\d[^,]*),\s*(?:([^,\d]+),\s*)?(?:[A-Z][A-Za-z. ]+\s)?(\d{5})$/.exec(raw), noZip = /^(\d.*?),\s*([^,\d]+),\s*([A-Z]{2})$/.exec(raw);
+    const zipped = /^(\d.*?),\s*([^,\d]+?),?\s+([A-Z]{2})\s+(\d{5})(?:-\d{4})?$/.exec(raw);   // "1201 N Delaware St, Indianapolis IN 46202-2558"
     const osm = /(?:^|, )(\d+[A-Za-z]?), ([^,]+), (?:[^,]+, )*?([^,]+), [^,]+ County, ([A-Z][A-Za-z ]+), (\d{5}), United States$/.exec(raw);
     if (osm && osm[4] === st) Object.assign(a, { streetAddress: osm[1] + " " + osm[2], addressLocality: osm[3], addressRegion: cityState, postalCode: osm[5] });
     else if (noZip && noZip[3] === cityState) { Object.assign(a, { streetAddress: noZip[1], addressLocality: noZip[2], addressRegion: cityState, postalCode: "" }); line = raw; }
+    else if (zipped && zipped[3] === cityState) Object.assign(a, { streetAddress: zipped[1], addressLocality: zipped[2], addressRegion: cityState, postalCode: zipped[4] });
     else if (m) Object.assign(a, { streetAddress: m[1], addressLocality: m[2] || a.addressLocality, addressRegion: cityState, postalCode: m[3] });
     else return null;
   }
