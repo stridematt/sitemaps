@@ -4,7 +4,7 @@
  "city_pages": 4737,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 23195,
+ "event_pages_listed": 23035,
  "count_mismatch": [
   [
    "/christmas-events/aalborg-dk",
@@ -114,7 +114,7 @@
   [
    "/christmas-events/akron-oh",
    22,
-   17
+   14
   ],
   [
    "/christmas-events/akureyri-is",
@@ -234,7 +234,7 @@
   [
    "/christmas-events/american-canyon-ca",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/american-fork-ut",
@@ -444,7 +444,7 @@
   [
    "/christmas-events/auburn-ca",
    4,
-   17
+   14
   ],
   [
    "/christmas-events/auburn-ma",
@@ -544,7 +544,7 @@
   [
    "/christmas-events/baltimore-md",
    26,
-   24
+   22
   ],
   [
    "/christmas-events/bangkok-th",
@@ -754,7 +754,7 @@
   [
    "/christmas-events/benicia-ca",
    2,
-   12
+   11
   ],
   [
    "/christmas-events/bensenville-il",
@@ -944,7 +944,7 @@
   [
    "/christmas-events/boca-raton-fl",
    4,
-   21
+   18
   ],
   [
    "/christmas-events/boerne-tx",
@@ -999,7 +999,7 @@
   [
    "/christmas-events/boston-ma",
    15,
-   14
+   13
   ],
   [
    "/christmas-events/boucherville-qc",
@@ -1039,7 +1039,7 @@
   [
    "/christmas-events/boynton-beach-fl",
    3,
-   21
+   18
   ],
   [
    "/christmas-events/bozeman-mt",
@@ -1049,7 +1049,7 @@
   [
    "/christmas-events/bradenton-fl",
    6,
-   24
+   23
   ],
   [
    "/christmas-events/branson-mo",
@@ -1074,7 +1074,7 @@
   [
    "/christmas-events/brentwood-tn",
    0,
-   20
+   19
   ],
   [
    "/christmas-events/brewerton-ny",
@@ -1159,7 +1159,7 @@
   [
    "/christmas-events/brookfield-wi",
    2,
-   11
+   10
   ],
   [
    "/christmas-events/brookhaven-ga",
@@ -1334,7 +1334,7 @@
   [
    "/christmas-events/calistoga-ca",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/camarillo-ca",
@@ -1389,7 +1389,7 @@
   [
    "/christmas-events/canton-oh",
    4,
-   17
+   14
   ],
   [
    "/christmas-events/canyon-lake-tx",
@@ -1444,7 +1444,7 @@
   [
    "/christmas-events/carmichael-ca",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/carol-stream-il",
@@ -1514,7 +1514,7 @@
   [
    "/christmas-events/catonsville-md",
    3,
-   24
+   22
   ],
   [
    "/christmas-events/cave-creek-az",
@@ -2299,7 +2299,7 @@
   [
    "/christmas-events/citrus-heights-ca",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/claremont-ca",
@@ -2354,7 +2354,7 @@
   [
    "/christmas-events/cleveland-oh",
    15,
-   20
+   19
   ],
   [
    "/christmas-events/clifton-nj",
@@ -2369,7 +2369,7 @@
   [
    "/christmas-events/clovis-ca",
    5,
-   14
+   13
   ],
   [
    "/christmas-events/cobourg-on",
@@ -2469,7 +2469,7 @@
   [
    "/christmas-events/commerce-city-co",
    2,
-   25
+   24
   ],
   [
    "/christmas-events/commerce-ga",
@@ -2624,7 +2624,7 @@
   [
    "/christmas-events/crestwood-ky",
    2,
-   11
+   9
   ],
   [
    "/christmas-events/croton-falls-ny",
@@ -2694,7 +2694,7 @@
   [
    "/christmas-events/dallas-tx",
    28,
-   16
+   15
   ],
   [
    "/christmas-events/dana-point-ca",
@@ -2754,7 +2754,7 @@
   [
    "/christmas-events/davis-ca",
    4,
-   17
+   14
   ],
   [
    "/christmas-events/dayton-oh",
@@ -2824,7 +2824,7 @@
   [
    "/christmas-events/delafield-wi",
    2,
-   11
+   10
   ],
   [
    "/christmas-events/delano-ca",
@@ -2864,12 +2864,12 @@
   [
    "/christmas-events/denver-co",
    29,
-   25
+   24
   ],
   [
    "/christmas-events/derby-ks",
    3,
-   15
+   14
   ],
   [
    "/christmas-events/des-moines-ia",
@@ -2884,7 +2884,7 @@
   [
    "/christmas-events/detroit-mi",
    25,
-   17
+   16
   ],
   [
    "/christmas-events/diekirch-lu",
@@ -2899,7 +2899,7 @@
   [
    "/christmas-events/dinuba-ca",
    1,
-   14
+   13
   ],
   [
    "/christmas-events/dippach-lu",
@@ -3144,7 +3144,7 @@
   [
    "/christmas-events/el-dorado-hills-ca",
    3,
-   17
+   14
   ],
   [
    "/christmas-events/el-paso-tx",
@@ -3174,7 +3174,7 @@
   [
    "/christmas-events/elk-grove-ca",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/elk-river-mn",
@@ -3189,7 +3189,7 @@
   [
    "/christmas-events/ellenton-fl",
    2,
-   24
+   23
   ],
   [
    "/christmas-events/ellicott-city-md",
@@ -3234,12 +3234,12 @@
   [
    "/christmas-events/englewood-co",
    3,
-   25
+   24
   ],
   [
    "/christmas-events/englewood-fl",
    0,
-   24
+   23
   ],
   [
    "/christmas-events/enid-ok",
@@ -3364,7 +3364,7 @@
   [
    "/christmas-events/exeter-ca",
    1,
-   14
+   13
   ],
   [
    "/christmas-events/exeter-uk",
@@ -3374,7 +3374,7 @@
   [
    "/christmas-events/fair-oaks-ca",
    3,
-   17
+   14
   ],
   [
    "/christmas-events/fairbanks-ak",
@@ -3394,7 +3394,7 @@
   [
    "/christmas-events/fairfield-ca",
    4,
-   12
+   11
   ],
   [
    "/christmas-events/fairfield-ct",
@@ -3409,7 +3409,7 @@
   [
    "/christmas-events/fairview-tn",
    2,
-   20
+   19
   ],
   [
    "/christmas-events/falun-se",
@@ -3524,7 +3524,7 @@
   [
    "/christmas-events/folsom-ca",
    3,
-   17
+   14
   ],
   [
    "/christmas-events/fontana-ca",
@@ -3594,7 +3594,7 @@
   [
    "/christmas-events/fowler-ca",
    2,
-   14
+   13
   ],
   [
    "/christmas-events/framingham-ma",
@@ -3624,7 +3624,7 @@
   [
    "/christmas-events/franklin-tn",
    5,
-   20
+   19
   ],
   [
    "/christmas-events/franklin-va",
@@ -3670,6 +3670,11 @@
    "/christmas-events/fremont-ne",
    1,
    7
+  ],
+  [
+   "/christmas-events/fresno-ca",
+   14,
+   13
   ],
   [
    "/christmas-events/frisange-lu",
@@ -3724,12 +3729,12 @@
   [
    "/christmas-events/gallatin-tn",
    4,
-   20
+   19
   ],
   [
    "/christmas-events/galt-ca",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/galveston-tx",
@@ -3754,7 +3759,7 @@
   [
    "/christmas-events/garfield-heights-oh",
    2,
-   20
+   19
   ],
   [
    "/christmas-events/garland-tx",
@@ -3934,7 +3939,7 @@
   [
    "/christmas-events/goodlettsville-tn",
    1,
-   20
+   19
   ],
   [
    "/christmas-events/goodyear-az",
@@ -4019,7 +4024,7 @@
   [
    "/christmas-events/grass-valley-ca",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/grassy-park-za",
@@ -4049,12 +4054,12 @@
   [
    "/christmas-events/green-cove-springs-fl",
    5,
-   17
+   14
   ],
   [
    "/christmas-events/green-oh",
    0,
-   17
+   14
   ],
   [
    "/christmas-events/green-valley-az",
@@ -4064,7 +4069,7 @@
   [
    "/christmas-events/greenacres-city-fl",
    1,
-   21
+   18
   ],
   [
    "/christmas-events/greenfield-in",
@@ -4074,7 +4079,7 @@
   [
    "/christmas-events/greenfield-wi",
    2,
-   11
+   10
   ],
   [
    "/christmas-events/greensboro-nc",
@@ -4219,7 +4224,7 @@
   [
    "/christmas-events/hanford-ca",
    4,
-   14
+   13
   ],
   [
    "/christmas-events/haninge-se",
@@ -4279,7 +4284,7 @@
   [
    "/christmas-events/hartland-wi",
    0,
-   11
+   10
   ],
   [
    "/christmas-events/hasbrouck-heights-nj",
@@ -4384,12 +4389,12 @@
   [
    "/christmas-events/henderson-nv",
    11,
-   18
+   15
   ],
   [
    "/christmas-events/hendersonville-tn",
    2,
-   20
+   19
   ],
   [
    "/christmas-events/henrietta-ny",
@@ -4539,7 +4544,7 @@
   [
    "/christmas-events/holmes-beach-fl",
    5,
-   24
+   23
   ],
   [
    "/christmas-events/homestead-fl",
@@ -4624,7 +4629,7 @@
   [
    "/christmas-events/hudson-oh",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/hudson-wi",
@@ -4669,7 +4674,7 @@
   [
    "/christmas-events/hutchinson-ks",
    3,
-   15
+   14
   ],
   [
    "/christmas-events/hutto-tx",
@@ -4809,7 +4814,7 @@
   [
    "/christmas-events/jacksonville-fl",
    23,
-   17
+   14
   ],
   [
    "/christmas-events/jacksonville-nc",
@@ -4839,7 +4844,7 @@
   [
    "/christmas-events/jeffersontown-ky",
    2,
-   11
+   9
   ],
   [
    "/christmas-events/jeffersonville-in",
@@ -4934,7 +4939,7 @@
   [
    "/christmas-events/jupiter-fl",
    2,
-   21
+   18
   ],
   [
    "/christmas-events/jurupa-valley-ca",
@@ -5004,7 +5009,7 @@
   [
    "/christmas-events/kansas-city-mo",
    30,
-   22
+   21
   ],
   [
    "/christmas-events/karachi-pk",
@@ -5319,7 +5324,7 @@
   [
    "/christmas-events/keystone-heights-fl",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/khrit-mat-bangkok-th",
@@ -5359,7 +5364,7 @@
   [
    "/christmas-events/kingsburg-ca",
    0,
-   14
+   13
   ],
   [
    "/christmas-events/kingsport-tn",
@@ -6334,7 +6339,7 @@
   [
    "/christmas-events/la-grange-ky",
    3,
-   11
+   9
   ],
   [
    "/christmas-events/la-mesa-ca",
@@ -6354,7 +6359,7 @@
   [
    "/christmas-events/la-vergne-tn",
    0,
-   20
+   19
   ],
   [
    "/christmas-events/la-verne-ca",
@@ -6479,7 +6484,7 @@
   [
    "/christmas-events/lakewood-co",
    5,
-   25
+   24
   ],
   [
    "/christmas-events/lakewood-wa",
@@ -6554,7 +6559,7 @@
   [
    "/christmas-events/las-vegas-nv",
    20,
-   18
+   15
   ],
   [
    "/christmas-events/lathrop-ca",
@@ -6649,7 +6654,7 @@
   [
    "/christmas-events/lebanon-tn",
    3,
-   20
+   19
   ],
   [
    "/christmas-events/lee-nh",
@@ -6764,7 +6769,7 @@
   [
    "/christmas-events/lincoln-ca",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/lincoln-ne",
@@ -6919,7 +6924,7 @@
   [
    "/christmas-events/lorain-oh",
    4,
-   20
+   19
   ],
   [
    "/christmas-events/lorentzweiler-lu",
@@ -6944,7 +6949,7 @@
   [
    "/christmas-events/los-banos-ca",
    1,
-   14
+   13
   ],
   [
    "/christmas-events/los-gatos-ca",
@@ -6964,7 +6969,7 @@
   [
    "/christmas-events/louisville-ky",
    26,
-   11
+   9
   ],
   [
    "/christmas-events/loveland-co",
@@ -7049,7 +7054,7 @@
   [
    "/christmas-events/madera-ca",
    0,
-   14
+   13
   ],
   [
    "/christmas-events/madison-ms",
@@ -7354,17 +7359,17 @@
   [
    "/christmas-events/menomonee-falls-wi",
    5,
-   11
+   10
   ],
   [
    "/christmas-events/mentor-oh",
    1,
-   20
+   19
   ],
   [
    "/christmas-events/merced-ca",
    3,
-   14
+   13
   ],
   [
    "/christmas-events/mercer-island-wa",
@@ -7424,7 +7429,7 @@
   [
    "/christmas-events/middle-river-md",
    0,
-   24
+   22
   ],
   [
    "/christmas-events/middleburg-va",
@@ -7524,7 +7529,7 @@
   [
    "/christmas-events/milwaukee-wi",
    25,
-   11
+   10
   ],
   [
    "/christmas-events/milwaukie-or",
@@ -7634,7 +7639,7 @@
   [
    "/christmas-events/monkton-md",
    2,
-   24
+   22
   ],
   [
    "/christmas-events/monroe-la",
@@ -7754,7 +7759,7 @@
   [
    "/christmas-events/mount-juliet-tn",
    4,
-   20
+   19
   ],
   [
    "/christmas-events/mount-laurel-nj",
@@ -7804,7 +7809,7 @@
   [
    "/christmas-events/murfreesboro-tn",
    8,
-   20
+   19
   ],
   [
    "/christmas-events/murmansk-ru",
@@ -7874,7 +7879,7 @@
   [
    "/christmas-events/napa-ca",
    10,
-   12
+   11
   ],
   [
    "/christmas-events/naperville-il",
@@ -7894,7 +7899,7 @@
   [
    "/christmas-events/nashville-tn",
    18,
-   20
+   19
   ],
   [
    "/christmas-events/nassau-bs",
@@ -9219,7 +9224,7 @@
   [
    "/christmas-events/new-berlin-wi",
    2,
-   11
+   10
   ],
   [
    "/christmas-events/new-braunfels-tx",
@@ -9304,7 +9309,7 @@
   [
    "/christmas-events/new-york-ny",
    36,
-   33
+   32
   ],
   [
    "/christmas-events/newark-nj",
@@ -9989,7 +9994,7 @@
   [
    "/christmas-events/nolensville-tn",
    0,
-   20
+   19
   ],
   [
    "/christmas-events/nommern-lu",
@@ -10054,7 +10059,7 @@
   [
    "/christmas-events/north-highlands-ca",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/north-little-rock-ar",
@@ -10079,7 +10084,7 @@
   [
    "/christmas-events/north-port-fl",
    2,
-   24
+   23
   ],
   [
    "/christmas-events/north-singapore-sg",
@@ -10559,7 +10564,7 @@
   [
    "/christmas-events/oak-creek-wi",
    0,
-   11
+   10
   ],
   [
    "/christmas-events/oak-forest-il",
@@ -10594,7 +10599,7 @@
   [
    "/christmas-events/oakhurst-ca",
    4,
-   14
+   13
   ],
   [
    "/christmas-events/oakley-ca",
@@ -10629,7 +10634,7 @@
   [
    "/christmas-events/oconomowoc-wi",
    2,
-   11
+   10
   ],
   [
    "/christmas-events/odense-dk",
@@ -10739,7 +10744,7 @@
   [
    "/christmas-events/orangevale-ca",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/orchard-road-singapore-sg",
@@ -10864,7 +10869,7 @@
   [
    "/christmas-events/owings-mills-md",
    4,
-   24
+   22
   ],
   [
    "/christmas-events/oxford-ms",
@@ -10909,12 +10914,12 @@
   [
    "/christmas-events/palm-beach-fl",
    13,
-   21
+   18
   ],
   [
    "/christmas-events/palm-beach-gardens-fl",
    2,
-   21
+   18
   ],
   [
    "/christmas-events/palm-city-fl",
@@ -11104,7 +11109,7 @@
   [
    "/christmas-events/petaluma-ca",
    9,
-   12
+   11
   ],
   [
    "/christmas-events/petange-lu",
@@ -11224,7 +11229,7 @@
   [
    "/christmas-events/placerville-ca",
    0,
-   17
+   14
   ],
   [
    "/christmas-events/plainfield-in",
@@ -11389,7 +11394,7 @@
   [
    "/christmas-events/porterville-ca",
    1,
-   14
+   13
   ],
   [
    "/christmas-events/portland-me",
@@ -11594,7 +11599,7 @@
   [
    "/christmas-events/rancho-cordova-ca",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/rancho-cucamonga-ca",
@@ -11679,7 +11684,7 @@
   [
    "/christmas-events/reedley-ca",
    3,
-   14
+   13
   ],
   [
    "/christmas-events/regina-sk",
@@ -11849,7 +11854,7 @@
   [
    "/christmas-events/rocklin-ca",
    3,
-   17
+   14
   ],
   [
    "/christmas-events/rockport-tx",
@@ -11889,7 +11894,7 @@
   [
    "/christmas-events/rohnert-park-ca",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/rome-ny",
@@ -11919,7 +11924,7 @@
   [
    "/christmas-events/roseville-ca",
    5,
-   17
+   14
   ],
   [
    "/christmas-events/roseville-mi",
@@ -11969,7 +11974,7 @@
   [
    "/christmas-events/royal-palm-beach-fl",
    1,
-   21
+   18
   ],
   [
    "/christmas-events/royston-ga",
@@ -11999,7 +12004,7 @@
   [
    "/christmas-events/sacramento-ca",
    22,
-   17
+   14
   ],
   [
    "/christmas-events/safety-harbor-fl",
@@ -12059,7 +12064,7 @@
   [
    "/christmas-events/saint-matthews-ky",
    2,
-   11
+   9
   ],
   [
    "/christmas-events/saint-paul-mn",
@@ -12109,7 +12114,7 @@
   [
    "/christmas-events/salt-lake-city-ut",
    34,
-   18
+   17
   ],
   [
    "/christmas-events/samara-ru",
@@ -12214,7 +12219,7 @@
   [
    "/christmas-events/sanger-ca",
    2,
-   14
+   13
   ],
   [
    "/christmas-events/santa-barbara-ca",
@@ -12244,7 +12249,7 @@
   [
    "/christmas-events/santa-rosa-ca",
    17,
-   12
+   11
   ],
   [
    "/christmas-events/sapulpa-ok",
@@ -12259,7 +12264,7 @@
   [
    "/christmas-events/sarasota-fl",
    26,
-   24
+   23
   ],
   [
    "/christmas-events/saratoga-ca",
@@ -12349,7 +12354,7 @@
   [
    "/christmas-events/sebastopol-ca",
    3,
-   12
+   11
   ],
   [
    "/christmas-events/secaucus-nj",
@@ -12379,7 +12384,7 @@
   [
    "/christmas-events/selma-ca",
    1,
-   14
+   13
   ],
   [
    "/christmas-events/seminole-fl",
@@ -12459,7 +12464,7 @@
   [
    "/christmas-events/shepherdsville-ky",
    1,
-   11
+   9
   ],
   [
    "/christmas-events/shippensburg-pa",
@@ -12539,7 +12544,7 @@
   [
    "/christmas-events/simpsonville-ky",
    3,
-   11
+   9
   ],
   [
    "/christmas-events/simpsonville-sc",
@@ -12619,7 +12624,7 @@
   [
    "/christmas-events/smyrna-tn",
    0,
-   20
+   19
   ],
   [
    "/christmas-events/sodertalje-se",
@@ -12639,7 +12644,7 @@
   [
    "/christmas-events/sonoma-ca",
    4,
-   12
+   11
   ],
   [
    "/christmas-events/sopron-hu",
@@ -12754,7 +12759,7 @@
   [
    "/christmas-events/spring-hill-tn",
    1,
-   20
+   19
   ],
   [
    "/christmas-events/springdale-ar",
@@ -12784,7 +12789,7 @@
   [
    "/christmas-events/springfield-tn",
    1,
-   20
+   19
   ],
   [
    "/christmas-events/springville-ut",
@@ -12809,7 +12814,7 @@
   [
    "/christmas-events/st-helena-ca",
    2,
-   12
+   11
   ],
   [
    "/christmas-events/st-louis-mo",
@@ -12914,7 +12919,7 @@
   [
    "/christmas-events/stow-oh",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/streamwood-il",
@@ -12934,7 +12939,7 @@
   [
    "/christmas-events/suisun-city-ca",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/summerville-sc",
@@ -12969,7 +12974,7 @@
   [
    "/christmas-events/sutter-creek-ca",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/suwon-kr",
@@ -13064,7 +13069,7 @@
   [
    "/christmas-events/tampa-fl",
    21,
-   18
+   17
   ],
   [
    "/christmas-events/tampere-fi",
@@ -13129,7 +13134,7 @@
   [
    "/christmas-events/temple-terrace-fl",
    2,
-   18
+   17
   ],
   [
    "/christmas-events/terre-haute-in",
@@ -13254,7 +13259,7 @@
   [
    "/christmas-events/towanda-ks",
    3,
-   15
+   14
   ],
   [
    "/christmas-events/townsville-qld",
@@ -13264,7 +13269,7 @@
   [
    "/christmas-events/towson-md",
    2,
-   24
+   22
   ],
   [
    "/christmas-events/tracy-ca",
@@ -13354,7 +13359,7 @@
   [
    "/christmas-events/tulare-ca",
    2,
-   14
+   13
   ],
   [
    "/christmas-events/tulsa-ok",
@@ -13409,7 +13414,7 @@
   [
    "/christmas-events/ukiah-ca",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/ulsan-kr",
@@ -13464,7 +13469,7 @@
   [
    "/christmas-events/vacaville-ca",
    3,
-   12
+   11
   ],
   [
    "/christmas-events/vail-az",
@@ -13489,7 +13494,7 @@
   [
    "/christmas-events/vallejo-ca",
    4,
-   12
+   11
   ],
   [
    "/christmas-events/valmiera-lv",
@@ -13554,7 +13559,7 @@
   [
    "/christmas-events/venice-fl",
    1,
-   24
+   23
   ],
   [
    "/christmas-events/ventspils-lv",
@@ -13649,7 +13654,7 @@
   [
    "/christmas-events/visalia-ca",
    10,
-   14
+   13
   ],
   [
    "/christmas-events/vista-ca",
@@ -14619,7 +14624,7 @@
   [
    "/christmas-events/wellington-fl",
    4,
-   21
+   18
   ],
   [
    "/christmas-events/wellington-nz",
@@ -14679,12 +14684,12 @@
   [
    "/christmas-events/west-palm-beach-fl",
    24,
-   21
+   18
   ],
   [
    "/christmas-events/west-sacramento-ca",
    1,
-   17
+   14
   ],
   [
    "/christmas-events/west-saint-paul-mn",
@@ -14754,7 +14759,7 @@
   [
    "/christmas-events/wheat-ridge-co",
    4,
-   25
+   24
   ],
   [
    "/christmas-events/wheaton-il",
@@ -14794,7 +14799,7 @@
   [
    "/christmas-events/white-marsh-md",
    4,
-   24
+   22
   ],
   [
    "/christmas-events/white-plains-ny",
@@ -14814,7 +14819,7 @@
   [
    "/christmas-events/wichita-ks",
    22,
-   15
+   14
   ],
   [
    "/christmas-events/williamsburg-va",
@@ -14854,7 +14859,7 @@
   [
    "/christmas-events/windsor-ca",
    1,
-   12
+   11
   ],
   [
    "/christmas-events/windsor-co",
@@ -14924,7 +14929,7 @@
   [
    "/christmas-events/woodland-ca",
    2,
-   17
+   14
   ],
   [
    "/christmas-events/woodland-park-co",
@@ -15049,7 +15054,7 @@
   [
    "/christmas-events/yuba-city-ca",
    4,
-   17
+   14
   ],
   [
    "/christmas-events/yucaipa-ca",
