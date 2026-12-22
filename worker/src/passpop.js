@@ -211,7 +211,7 @@ root.addEventListener("click",function(e){var t=e.target,pl=t.closest(".rpp-play
 var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-yt-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link:a.classList.contains("rpp-go")?"subscribe":"express",link_url:a.getAttribute("href"),time_open_s:secs()});ev(a.classList.contains("rpp-go")?"rally_pop_up_yt":"rally_pop_up_click",{link_url:a.getAttribute("href"),time_open_s:secs()});promo("select_promotion");if(a.target==="_blank")setTimeout(function(){close("click")},0)}});
 D.addEventListener("keydown",key,true);
 requestAnimationFrame(function(){root.classList.add("on");try{root.firstChild.focus({preventScroll:true})}catch(e){}});
-ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}
+ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});ev("rally_pass_pop",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}
 var iv=setInterval(function(){if(done||off()){clearInterval(iv);return}if(D.hidden)return;if(busy()){lastBusy=Date.now();return}
 if(Date.now()-t0>=CFG.afterSeconds*1000&&Date.now()-lastBusy>=CFG.quietSeconds*1000&&far()){clearInterval(iv);open()}},1000);
 })(window,document);</script>`;
