@@ -427,3 +427,24 @@ Off switch: `PASS_BOOK_ON`. Tests: `worker/test/passbook.test.mjs`.
 
 Seen while testing, not changed: Squarespace's sign-up window is still headed "Your Lifetime Christmas Event Pass"
 (the old word order).
+
+## Dec 21 2026: Rally's Christmas Eve Express on YouTube (replaces the gift guide card)
+
+Matt: "update the sitewide gift pop up to be promoting Rally's Christmas Express subscribe on youtube and embed
+https://youtube.com/shorts/8sVoLDLMmd8 ... put description as all the benefits and educational benefits for kids. add
+subscribe button to youtube and link to express page".
+
+- **Card:** the Short, "Ride along on Rally's Christmas Eve Express", what kids learn (languages, geography, time
+  zones, culture), **Subscribe on YouTube** (https://www.youtube.com/@rallytakesthetrain?sub_confirmation=1, new tab)
+  and "Open the Christmas Eve Express" (https://www.rallytakesthetrain.com/christmas-eve-tracker).
+- **The video** is its thumbnail until tapped, then YouTube's player (youtube-nocookie). Closing removes the player.
+  On phones it grows to fill the sheet when played.
+- **Where:** as before (never on Christmas train pages, for pass holders or in the kids view), but not on the Express
+  page itself. The gift guides show it now.
+- **When:** 15 seconds, once a visit, 3 then 14 days after a dismissal, 30 days after a click, as before. New storage
+  names (`rpp-yt-shown`, `rpp-yt-until`, `rpp-yt-closes`), so closing the gift card does not hide this one.
+- **Ends by itself** at midnight Pacific after Christmas Day (`PASSPOP_END`). Nothing replaces it then.
+- **The email question is off** (`PASSPOP_ASK_ON`): it offered to email the gift guide.
+- **GA4:** `popup_variant` `express1`, `promotion_id` `christmas_express_popup`, `passpop_click` with `link`
+  `subscribe` or `express`, and new `passpop_video_play`. GA4 counts clicks to YouTube, not subscriptions.
+- The gift card is in git at commit 92c456b (`worker/src/passpop.js`).
