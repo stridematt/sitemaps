@@ -57,6 +57,13 @@ export const MV_HOME_SKIP = "(function(d){if(/^\\/?$/.test(location.pathname))re
 export const MV_HOME_ON = "(function(d){var s=d.createElement('script');";
 const MV_TAG = "scripts.mediavine.com/tags/";
 
+/* Dec 21 2026 (Matt: "make sure that every page under /christmas-events has at least 5 mediavine slots in it and is serving
+   ads"): fill(). Event pages had exactly 2 slots (the third came from header code that only runs while AdSense's script is
+   on the page, so it went on Dec 18), and city, state and country pages with no event cards had 0 or 1. Every page under
+   /christmas-events/ (the organizer page has its own six) is topped up to 5, or one per 1,800px on longer pages, at most
+   10. Each new slot goes between two whole blocks, at the place farthest from every other ad: never in the first 500px,
+   straight after the hero, between a heading and its text, or next to another ad. Off event pages it also looks inside tall blocks and the long
+   one-column lists (regions on a country page, events on a weekend page), where a slot is a list row. test/mvevents.test.mjs */
 export const MV_JS = `<script data-cfasync="false" id="rtt-mv-js">(function(w,d){
 var H=d.documentElement,P=location.pathname.replace(/\\/+$/,"")||"/";
 if(P==="/")return;
@@ -110,7 +117,22 @@ var bw=e.getBoundingClientRect().width;if(bw<728||bw>W-40)return}
 e.classList.add("mv-dual-edge")}
 function lede(){var L=d.querySelector("p.rtt-post__lede");if(!L||!L.parentElement)return;var q=L;while(q.nextElementSibling&&q.nextElementSibling.matches("p.rtt-fam"))q=q.nextElementSibling;
 var l=L.parentElement.querySelectorAll(":scope>aside.rtt-ad--mv");for(var i=l.length-1;i>=0;i--)if(L.compareDocumentPosition(l[i])&2)q.parentElement.insertBefore(l[i],q.nextSibling)}
-var done=0;function place(){if(off()||done)return;done=1;if(!cards()||CITY)heads();if(CITY)lede();edge()}
+function fill(){if(!/^\\/christmas-events\\/.+/.test(P)||P==="/christmas-events/organizer")return 0;
+var rv=d.getElementById("rvx"),o=rv?null:root(),r=rv||(o&&o.r);if(!r)return 0;
+var HD=/^H[1-6]$/,LEAD=/\\b(rvx-hero|rtt-xh|rtt-post__lede|rtt-post__kicker|k)\\b/,LISTS="ul.rtt-rcs,ul.rtt-wk__list:not([data-wk-cap])",top=y(r),spots=[];
+function blocks(p){return [].filter.call(p.children,function(e){return !/^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT)$/.test(e.tagName)&&vis(e)})}
+function look(p,deep){var k=blocks(p),li=p.tagName==="UL";for(var i=0;i<k.length;i++){var e=k[i],pv=k[i-1];
+if(pv&&(li?i>2:!isAd(e)&&!isAd(pv)&&!HD.test(pv.tagName)&&!LEAD.test(pv.className||""))&&!e.closest("[data-mv-skip]")&&y(e)-top>=500)spots.push({e:e,li:li,s:li||HD.test(e.tagName)||/^(SECTION|ARTICLE)$/.test(e.tagName),y:y(e)});
+if(rv||li||e.offsetHeight<1000)continue;
+if(e.matches(LISTS)||(deep<2&&/^(SECTION|DIV)$/.test(e.tagName)&&w.getComputedStyle(e).display==="block"&&!e.matches("[data-mv-skip],[class*=faq]")&&!e.querySelector("form,iframe,[role=tablist]")))look(e,deep+1)}}
+look(r,0);
+var ads=[].filter.call(d.querySelectorAll("aside.rtt-ad,aside.rtt-vb,.rtt-house-ad"),vis).map(y);
+var have=[].filter.call(d.querySelectorAll("aside.mv-ad-slot"),vis).length,want=Math.min(10,Math.max(5,Math.round(r.offsetHeight/1800))),picks=[];
+function pass(strict,n,min){while(have+picks.length<n){var best=null,bd=min;for(var i=0;i<spots.length;i++){var s=spots[i],m=ads.length?1e9:1e6-s.y;if(strict&&!s.s)continue;for(var k=0;k<ads.length;k++)m=Math.min(m,Math.abs(ads[k]-s.y));if(m>bd){bd=m;best=s}}
+if(!best)return;ads.push(best.y);picks.push(best)}}
+pass(true,want,700);pass(true,5,320);pass(false,5,250);
+picks.forEach(function(s){var n=mk();if(s.li){var l=d.createElement("li");l.className="rtt-mv-li";l.appendChild(n);n=l}s.e.parentElement.insertBefore(n,s.e)});return picks.length}
+var done=0;function place(){if(off()||done)return;done=1;if(!cards()||CITY)heads();if(CITY)lede();fill();edge()}
 function obs(){try{var mo=new MutationObserver(function(rs){if(off())return;for(var i=0;i<rs.length;i++)for(var j=0;j<rs[i].addedNodes.length;j++){var x=rs[i].addedNodes[j];if(x.nodeType===1)tag(x)}});
 mo.observe(d.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},45000)}catch(e){}}
 function start(){if(off())return;tag();if(CITY)lede();edge();obs()}
@@ -119,7 +141,7 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else st
 if(d.readyState==="complete")later();else w.addEventListener("load",later);
 })(window,document);</script>`;
 
-export const MV_CSS = `<style id="rtt-mv-css">aside.rtt-ad.rtt-ad--mv{display:block;margin:0;padding:0;border:0;min-height:0;clear:both}aside.rtt-ad.rtt-ad--mv:not(:has(*)){height:0;overflow:hidden}html.rtt-adfree aside.rtt-ad--mv,html.rtt-kids-mode aside.rtt-ad--mv{display:none!important}</style>`;
+export const MV_CSS = `<style id="rtt-mv-css">aside.rtt-ad.rtt-ad--mv{display:block;margin:0;padding:0;border:0;min-height:0;clear:both}aside.rtt-ad.rtt-ad--mv:not(:has(*)){height:0;overflow:hidden}li.rtt-mv-li{grid-column:1/-1;list-style:none;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}li.rtt-mv-li:before{display:none!important}html.rtt-adfree li.rtt-mv-li,html.rtt-kids-mode li.rtt-mv-li,html.rtt-adfree aside.rtt-ad--mv,html.rtt-kids-mode aside.rtt-ad--mv{display:none!important}</style>`;
 
 /* Jacob DiBiase's final pass (Dec 15 2026), four items.
 
