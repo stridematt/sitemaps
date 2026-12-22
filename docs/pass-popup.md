@@ -451,4 +451,5 @@ subscribe button to youtube and link to express page".
 
 **Matt's own event names (Dec 21 2026).** `rally_pop_up_yt` is sent when someone presses Subscribe on YouTube, and
 `rally_pop_up_click` when someone presses Open the Christmas Eve Express. Both carry `page_type`, `device`, `link_url`
-and `time_open_s`. `passpop_click` is still sent for both, so do not add the three together. Views are `passpop_view`.
+and `time_open_s`. `passpop_click` is still sent for both, so do not add the three together. `rally_pass_pop` is sent
+each time the pop-up opens (`passpop_view` is still sent with it, so use one or the other).
