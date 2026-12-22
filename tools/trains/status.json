@@ -566,9 +566,9 @@
  "ct-thomaston-santa": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Last 2 days: on the morning of December 20 the booking calendar had both trains, noon and 2:15 pm, open on Sunday, December 20 and on Wednesday, December 23, the last day (checked December 20, 2026)",
+  "tickets": "Last day: on the night of December 21 the booking calendar had seats on both trains, noon and 2:15 pm, on Wednesday, December 23, the last day (checked December 21, 2026)",
   "price": "Coach bench for two $74.20; Naugatuck Lounge or Santa's Lounge seat $84.80; Sky Lounge swivel seat $111.30; Premium or High Level Coach pair $148.40, four $296.80; Sky Lounge four $445.20; Lower Lounge (whole car) $1,696; under 2 on a lap free",
   "price_low": 74.2,
   "price_high": 1696,
@@ -633,9 +633,9 @@
  "ct-thomaston-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Last 3 nights: on the morning of December 20 the booking calendar had 5:00 pm (1 spot) and 7:15 pm on Monday, December 21, both trains on Tuesday, December 22, and only the 7:15 pm (3 spots) on Wednesday, December 23, the last night (checked December 20, 2026)",
+  "tickets": "Last 2 nights: on the night of December 21 the booking calendar had seats on the 5:00 and 7:15 pm trains on Tuesday, December 22, and only the 7:15 pm (3 spots) on Wednesday, December 23, the last night (checked December 21, 2026)",
   "price": "Coach bench for 2 $74.20; Santa's Lounge or Naugatuck Lounge seat $84.80; Sky Lounge seat $111.30 (group of 4 $445.20); Premium or High Level Coach $148.40 for 2, $296.80 for 4; Lower Lounge whole car $1,696; under 2 on a lap free",
   "price_low": 74.2,
   "price_high": 1696,
@@ -1225,9 +1225,9 @@
  "tn-delano-hiwassee-holiday": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 14, 2026.",
-  "tickets": "Last days: on the morning of December 20 the booking calendar had the 1:00, 3:00 and 5:00 pm trains on Sunday, December 20, and all four trains, 11:00 am, 1:00, 3:00 and 5:00 pm, on December 21 and 22, the last day (checked December 20, 2026)",
+  "tickets": "Sold out: on the night of December 21 the booking calendar showed Tuesday, December 22, the last day of the season, sold out on every train (checked December 21, 2026)",
   "price": "Mistletoe Class $30 a seat; Holly Class dome, observation or lounge $45 a seat; ages 1 and up; under 1 free on a lap",
   "price_low": 30,
   "price_high": 45,
@@ -1312,9 +1312,9 @@
  "ca-griffith-park-holiday-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale nightly through January 3, 2027 (closed December 24, 25 and 31); on the morning of December 20 the booking calendar had only the 8:00 pm entry left on Sunday, December 20 (1 spot), 6:00 and 7:00 pm on December 21, 5:00 pm (1 spot), 6:00 and 7:00 pm on December 22, 6:00 and 7:00 pm on December 23, and every entry time on December 26 and 27 (checked December 20, 2026)",
+  "tickets": "On sale through January 3, 2027 (closed December 24, 25 and 31); on the night of December 21 the booking calendar had December 22 and 23 sold out, then seats at 6:00, 7:00 and 8:00 pm on December 26, every entry time on December 27, and 5:00, 6:00 and 7:00 pm on December 28 (checked December 21, 2026)",
   "price": "General Entry $17.17 per person including fees (December 7 price); babies 18 months and younger free",
   "price_low": 17.17,
   "price_high": 17.17,
@@ -1362,9 +1362,9 @@
  "or-garibaldi": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
-  "tickets": "Last days: on the morning of December 20 the booking calendar had noon, 2:00 and 4:00 pm on Sunday, December 20, 2:00 and 4:00 pm on December 21 and 22, and on December 23, the last day, 2:00 pm (2 spots) and 4:00 pm (checked December 20, 2026)",
+  "tickets": "Last 2 days: on the night of December 21 the booking calendar had seats at 2:00 and 4:00 pm on Tuesday, December 22, and at noon and 4:00 pm (2 spots) on Wednesday, December 23, the last day (checked December 21, 2026)",
   "price": "Indoor cars: adults $42, children 3 to 12 $32 ($48 and $38 at peak times). Covered outdoor car: adults $33, children $23 ($37 and $27 at peak). Infants on a lap free. Whole caboose for up to 10: $500 ($600 at peak).",
   "price_low": 23,
   "price_high": 48,
@@ -1989,10 +1989,10 @@
  },
  "ca-santacruz": {
   "status": "update",
-  "tickets": "Last nights: on the morning of December 20 the booking calendar had 5:00 pm (1 seat) and 8:00 pm on Sunday, December 20, 5:00 pm only on December 21 (1 seat), and 8:00 pm only on December 22 and 23, the last night (checked December 20, 2026)",
+  "tickets": "Last 2 nights: on the night of December 21 the booking calendar had seats on the 8:00 pm train on Tuesday, December 22, and on the 5:00 and 8:00 pm trains on Wednesday, December 23, the last night (checked December 21, 2026)",
   "note": "Read from Roaring Camp's two FareHarbor calendars (Standard Class canopy cars and First Class coach cars) on December 14, 2026. A departure counts as full only when neither class had a seat. Fares read from the FareHarbor book pages on December 9, 2026 and unchanged on December 14.",
   "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "tiers": [
    [
     "Standard Class canopy car, Adult (13+)",
