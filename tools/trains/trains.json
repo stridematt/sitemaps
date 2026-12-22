@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T19:28Z",
+ "generated": "2026-12-22T21:23Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -14050,16 +14050,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -14356,16 +14356,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -19110,18 +19110,10 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
-   "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
-    "addressRegion": "GA",
-    "postalCode": "31401",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -25958,16 +25950,16 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/louisiana-steam-train-association-new-orleans-area",
+   "museum": "/museums/new-orleans-union-passenger-terminal-louisiana",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
    "museum_address": {
-    "name": "Louisiana Steam Train Association",
-    "streetAddress": "148 Museum Street",
-    "addressLocality": "Garyville",
+    "name": "New Orleans Union Passenger Terminal",
+    "streetAddress": "1001 Loyola Avenue",
+    "addressLocality": "New Orleans",
     "addressRegion": "LA",
-    "postalCode": "70051",
+    "postalCode": "70113",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -35243,7 +35235,7 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
@@ -70410,7 +70402,7 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
    "lat": null,
    "lng": null,
    "image": null,
@@ -93327,6 +93319,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -93565,7 +93561,7 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/georgia-state-railroad-museum-savannah",
+     "/museums/thronateeska-heritage-center-albany-georgia",
      "Coastal Heritage Society"
     ],
     [
@@ -94148,7 +94144,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/louisiana-steam-train-association-new-orleans-area",
+     "/museums/new-orleans-union-passenger-terminal-louisiana",
      "New Orleans City Park"
     ]
    ],
@@ -94725,6 +94721,10 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -96554,7 +96554,7 @@
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
