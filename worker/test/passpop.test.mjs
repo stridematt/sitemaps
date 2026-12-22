@@ -80,14 +80,14 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
   const { w, card } = await run();
   card.querySelector(".rpp-go").addEventListener("click", (e) => e.preventDefault()); card.querySelector(".rpp-go").click();
   assert.ok(+w.localStorage.getItem("rpp-yt-until") - Date.now() > 29 * 864e5);
-  const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; assert.equal(ck.link, "subscribe"); assert.equal(ck.link_url, PASSPOP_SUB); assert.ok(ck.time_open_s >= 0); assert.equal(ck.page_type, "other");
+  const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; assert.equal(w.__ev.filter((e) => e[1] === "rally_pop_up_yt").length, 1); assert.ok(!w.__ev.some((e) => e[1] === "rally_pop_up_click")); assert.equal(ck.link, "subscribe"); assert.equal(ck.link_url, PASSPOP_SUB); assert.ok(ck.time_open_s >= 0); assert.equal(ck.page_type, "other");
   assert.ok(w.__ev.some((e) => e[1] === "select_promotion" && e[2].promotion_id === "christmas_express_popup")); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close"), "a click is not a close");
   await new Promise((r) => setTimeout(r, 20)); assert.ok(!card.classList.contains("on"), "YouTube opened in a new tab, so the card goes"); assert.ok(+w.localStorage.getItem("rpp-yt-until") - Date.now() > 29 * 864e5, "still 30 days"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close")); w.close();
 }
 { // the second link: the Express page, a plain link, counted the same way
   const { w, card } = await run(); let nav = true;
   card.querySelector(".rpp-free").addEventListener("click", (e) => { nav = !e.defaultPrevented; e.preventDefault(); }); card.querySelector(".rpp-free").click();
-  const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; assert.equal(nav, true); assert.equal(ck.link, "express"); assert.equal(ck.link_url, "/christmas-eve-tracker"); w.close();
+  const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; assert.equal(nav, true); assert.equal(w.__ev.filter((e) => e[1] === "rally_pop_up_click").length, 1); assert.ok(!w.__ev.some((e) => e[1] === "rally_pop_up_yt")); assert.equal(ck.link, "express"); assert.equal(ck.link_url, "/christmas-eve-tracker"); w.close();
 }
 { const { card, w } = await run({ path: "/christmas-eve-tracker" }); assert.equal(card, null, "not on the Express page, even if the script were there"); w.close(); }
 { const { card, w } = await run({ ended: true }); assert.equal(card, null, "over after Christmas Day"); w.close(); }
