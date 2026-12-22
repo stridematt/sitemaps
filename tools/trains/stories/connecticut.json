@@ -758,8 +758,8 @@
    "lead": "Thomaston's after-dark Christmas train to Santa's Workshop, with Santa riding back."
   },
   "cp_line": {
-   "say": "Last 3 nights of 2026: Wednesday, Dec 23 has only 3 seats left, so book Monday or Tuesday at 5 or 7:15 pm. Book now.",
-   "tag": "Last 3 nights · Wed has 3 seats left",
+   "say": "Last 2 nights of 2026: Wednesday, Dec 23 has only 3 seats left, so book Tuesday at 5 or 7:15 pm. Book now.",
+   "tag": "Last 2 nights · Wed has 3 seats left",
    "until": "2026-12-23"
   }
  },
