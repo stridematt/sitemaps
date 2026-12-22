@@ -543,6 +543,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
 {
   const o = groupInject(`<html><head></head><body></body></html>`, "/our-story");
   assert.ok(o.includes('id="rtt-grp-pl"') && !o.includes('id="rtt-grp0"'), "every page gets the placer; only invite pages get the loader");
+  assert.ok(!/\brgd\b(?!-b)/.test(BAR_PLACE.replace(/--rgd-b/g, "")), "never the class rgd on <html>: rally-social's embed.js styles it as a fixed overlay and the page stops scrolling");
   assert.equal(groupInject(o, "/our-story"), o, "once");
   const both = groupInject(`<html><head></head><body></body></html>`, EV);
   assert.ok(both.includes('id="rtt-grp-pl"') && both.includes('id="rtt-grp0"'));
@@ -557,7 +558,7 @@ const DEV = { matt: "mattdevice00000001", sarah: "sarahdevice0000001", jess: "je
     if (withPlan) D.querySelector(".rpl-bar").getBoundingClientRect = rect(977, 57);
     W.eval(BAR_PLACE.replace(/^<script[^>]*>|<\/script>$/g, ""));
     await new Promise((r) => setTimeout(r, 20));
-    const H = D.documentElement, out = [H.classList.contains("rgd"), H.style.getPropertyValue("--rgd-b")]; W.close(); return out;
+    const H = D.documentElement, out = [H.classList.contains("rtt-grp-up"), H.style.getPropertyValue("--rgd-b")]; W.close(); return out;
   };
   assert.deepEqual(await run(true, false), [true, "100px"], "10px above the 90px ad, not above the 400px box");
   assert.deepEqual(await run(true, true), [true, "181px"], "above the My Christmas plan bar when that is showing");
