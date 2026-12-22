@@ -1,0 +1,84 @@
+{
+ "slug": "parkside-church-chagrin-falls-us",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.parksidechurch.com/visit/news-and-events/christmas/",
+  "quote": "Thursday, December 24 | 4 & 6pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Come, Find His Rest",
+    "note": "No childcare",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "19:00",
+    "name": "Come, Find His Rest",
+    "note": "No childcare",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Forty years of Alistair Begg, and a new pastor",
+  "paras": [
+   "Many people know Parkside from the radio. Alistair Begg preached here for four decades, and his sermons are heard far beyond Ohio. In July 2025 the church elected Danny Schillero as its next senior pastor. He has been part of Parkside since he was in first grade.",
+   "The church is on Pettibone Road in Bainbridge Township, outside Chagrin Falls, and it has sister churches in Green, on the west side of Cleveland and in University Heights. This year's Christmas Eve service is called Come, Find His Rest, and both times are an hour long."
+  ],
+  "source": {
+   "label": "Pastoral transition",
+   "url": "https://www.parksidechurch.com/visit/news-and-events/pastoral-transition-parkside/"
+  },
+  "sources": [
+   {
+    "label": "40 years at Parkside",
+    "url": "https://www.parksidechurch.com/learn/resources/media-center/sermon/40-years-at-parkside/"
+   },
+   {
+    "label": "Christmas at Parkside",
+    "url": "https://www.parksidechurch.com/visit/news-and-events/christmas/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "None on Christmas Eve, so plan for children to sit with you.",
+   "src": {
+    "label": "https://www.parksidechurch.com/visit/news-and-events/christmas/",
+    "url": "https://www.parksidechurch.com/visit/news-and-events/christmas/"
+   }
+  },
+  {
+   "h": "Watching later",
+   "p": "The service is not livestreamed. The church posts it at about 8 PM on YouTube and its website.",
+   "src": {
+    "label": "https://www.parksidechurch.com/visit/news-and-events/christmas/",
+    "url": "https://www.parksidechurch.com/visit/news-and-events/christmas/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Can we watch Parkside's Christmas Eve service live?",
+   "No. A recording goes up at about 8 PM Eastern that night."
+  ],
+  [
+   "Does Alistair Begg still lead the church?",
+   "The church elected Danny Schillero as its next senior pastor in July 2025."
+  ],
+  [
+   "Is the church open on Sunday, December 27?",
+   "Yes in the morning. There is no evening service that day."
+  ]
+ ],
+ "svc_notes": {
+  "16:00": "The first of two services on the same theme.",
+  "18:00": "The same service, two hours later."
+ },
+ "checked": "2026-12-21"
+}

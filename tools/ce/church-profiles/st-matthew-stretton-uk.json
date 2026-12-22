@@ -1,0 +1,122 @@
+{
+ "slug": "st-matthew-stretton-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.stmatthewschurchstretton.org.uk/",
+  "quote": "Crib Service Christmas Eve 24 th December at 5.00pm",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "18:15",
+    "name": "Crib Service",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "00:30",
+    "name": "Holy Communion",
+    "note": "Finishes after midnight",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The Christmas Day service is at 10:30 AM, not 10:45 AM as on our page. The church's postcode is WA4 4NT.",
+ "transit": "The church is on Stretton Road, just opposite the Park Royal Hotel.",
+ "svc_notes": {
+  "17:00": "The church calendar allows an hour and a quarter for this one.",
+  "23:30": "Holy Communion that takes you past midnight into Christmas Day, listed to end at 12:30 AM."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day all age service",
+   "where": "St Matthew's Church",
+   "note": "Listed as a united service",
+   "url": "https://www.stmatthewschurchstretton.org.uk/"
+  }
+ ],
+ "story": {
+  "title": "Rebuilt in red sandstone for a much loved archdeacon",
+  "paras": [
+   "Richard Greenall looked after this parish from 1831 until he died suddenly in 1867. The church he inherited was a plain one of 1827, so in 1859 he asked George Gilbert Scott to design a new chancel. After his death Scott was called back to rebuild the rest in red sandstone as a memorial to him. Greenall's widow Eliza and her brother paid for the tower. The two parts were built about ten years apart, and the older chancel is the more ornate.",
+   "There is a lot for children to spot. Above the west door a window shows Joseph holding the baby Jesus. A wall hanging put up in 1991 has scenes of parish life stitched by the people who lived there, with a book beside it as a key. The lectern is a brass eagle 80 inches high. The organ came in 1876 from the workshop of Henry Willis, and it can still be pumped by hand if the power fails."
+  ],
+  "source": {
+   "label": "St Matthew's Stretton: Church history",
+   "url": "https://www.stmatthewschurchstretton.org.uk/church_history.php"
+  }
+ },
+ "know": [
+  {
+   "h": "Steps",
+   "p": "The church says its main way in is through the west door, up two steps, and that it hopes to add level access. Phone the vicarage on 01925 730276 if you will need help.",
+   "src": {
+    "label": "St Matthew's Stretton: Church development",
+    "url": "https://www.stmatthewschurchstretton.org.uk/church_development.php"
+   }
+  },
+  {
+   "h": "Café space",
+   "p": "There is an open area with a kitchen inside the church, used for coffee mornings and for a drink after services.",
+   "src": {
+    "label": "St Matthew's Stretton: Church development",
+    "url": "https://www.stmatthewschurchstretton.org.uk/church_development.php"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Crib Service at 5 PM is the family one on Christmas Eve. During the year the church runs Praise and Play for children up to 4 and their carers, with singing, crafts and refreshments, and the village primary school holds services here."
+  ],
+  "links": [
+   {
+    "label": "Christmas services 2026",
+    "url": "https://www.stmatthewschurchstretton.org.uk/"
+   },
+   {
+    "label": "Praise and Play",
+    "url": "https://www.stmatthewschurchstretton.org.uk/praiseandplay.php"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What time is the Christmas Day service?",
+   "10:30 AM. The calendar calls it a united all age service."
+  ],
+  [
+   "When does the late service finish?",
+   "It starts at 11:30 PM and the calendar shows it ending at 12:30 AM."
+  ],
+  [
+   "Is the church step free?",
+   "The church's development page says there are two steps up at the west door."
+  ],
+  [
+   "Where exactly is it?",
+   "On Stretton Road, opposite the Park Royal Hotel, WA4 4NT."
+  ]
+ ],
+ "ready": [
+  "Find the window above the west door with Joseph holding the baby"
+ ],
+ "evidence": {
+  "story": "https://www.stmatthewschurchstretton.org.uk/church_history.php",
+  "transit": "https://www.stmatthewschurchstretton.org.uk/",
+  "know": "https://www.stmatthewschurchstretton.org.uk/church_development.php"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Stretton Road, Stretton, Warrington, WA4 4NT",
+ "place": {
+  "street": "Stretton Road",
+  "postal": "WA4 4NT"
+ }
+}

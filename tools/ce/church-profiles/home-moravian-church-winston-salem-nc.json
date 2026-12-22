@@ -1,0 +1,153 @@
+{
+ "slug": "home-moravian-church-winston-salem-nc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.homemoravian.org/christmas/",
+  "quote": "December 24, 2026, 11 a.m.",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "",
+    "name": "Children's Lovefeast and Candle Service",
+    "note": "Low brass prelude at 10:15 AM",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:30",
+    "end": "",
+    "name": "Family Lovefeast and Candle Service",
+    "note": "Low brass prelude at 1:45 PM",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Lovefeast and Candle Service",
+    "note": "Full band prelude at 4:15 PM",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:45",
+    "end": "",
+    "name": "Lovefeast and Candle Service",
+    "note": "Full band prelude at 7 PM",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right, but our source link is a 2025 list that no longer opens; use the church's Christmas 2026 page. The nursery fact comes from that 2025 list and the 2026 pages do not repeat it, so remove it or tell families to ask. Tradition was blank: it is Moravian.",
+ "tradition": "Moravian",
+ "transit": "For the parking behind the church, it says to set your GPS to 500 East Salem Avenue, then turn onto Rams Drive for the Elberson Fine Arts Center lot and Lot 1 above it. The church itself fronts South Church Street in Old Salem.",
+ "svc_notes": {
+  "11:00": "The children's lovefeast. A small brass group plays from 10:15 AM.",
+  "14:30": "The family lovefeast, with the small brass group playing from 1:45 PM.",
+  "17:00": "The full church band plays from 4:15 PM.",
+  "19:45": "The last lovefeast of the day. The full band plays from 7 PM."
+ },
+ "story": {
+  "title": "A bun, a cup of coffee and a beeswax candle",
+  "paras": [
+   "The congregation dates to 1771, when it was the Salem Congregation in the Moravian town of Salem. As it started Sunday Schools around Salem and neighboring Winston, people came to call the original building the home church, and the name stuck. The sanctuary with its distinctive belfry was finished in 1800 and has been in use ever since.",
+   "On Christmas Eve the church holds lovefeasts, simple shared meals modeled on those of the first Christians. Servers called dieners pass sweet buns and coffee along the pews while the choir sings, everyone eats together after a blessing, and then lighted beeswax candles go to each person. The candle custom goes back to 1747 in Marienborn, Germany, where a Moravian bishop handed one to every child at the service."
+  ],
+  "source": {
+   "label": "Home Moravian Church, Christmas 2026",
+   "url": "https://www.homemoravian.org/christmas/"
+  },
+  "sources": [
+   {
+    "label": "Home Moravian Church",
+    "url": "https://www.homemoravian.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Tickets",
+   "p": "No tickets are needed for any of the four services.",
+   "src": {
+    "label": "Moravian Church 2026 lovefeast list",
+    "url": "https://www.moravian.org/moravianlovefeasts/north-carolina-and-virginia-2026/"
+   }
+  },
+  {
+   "h": "Food",
+   "p": "You are served a sweet bun and coffee in your seat. Everyone waits until all are served and the blessing is said before eating.",
+   "src": {
+    "label": "Home Moravian Church, Christmas 2026",
+    "url": "https://www.homemoravian.org/christmas/"
+   }
+  },
+  {
+   "h": "Music before you sit down",
+   "p": "Band preludes are listed for 10:15 AM, 1:45 PM, 4:15 PM and 7 PM, ahead of the four services.",
+   "src": {
+    "label": "This Week at Home",
+    "url": "https://www.homemoravian.org/this-week-at-home/"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "The church streams its Christmas Eve lovefeasts online.",
+   "src": {
+    "label": "Home Moravian Church, livestream",
+    "url": "https://www.homemoravian.org/live/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 11 AM service is the one planned for children and 2:30 PM is the family lovefeast, both with candles. On Sundays the church runs a nursery for children up to age 4, but its 2026 Christmas pages do not mention one, so call the office on 336-722-6171 if you need it."
+  ],
+  "links": [
+   {
+    "label": "Christmas 2026",
+    "url": "https://www.homemoravian.org/christmas/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is a lovefeast the same as communion?",
+   "No. It is a shared meal, a bun and coffee, that stands for fellowship and equality."
+  ],
+  [
+   "Do visitors get the bun and the candle too?",
+   "Yes. The church invites everyone, and says buns, coffee and lighted candles are passed to all."
+  ],
+  [
+   "Do we need tickets for the lovefeast?",
+   "No, the Moravian Church listing says none are required."
+  ],
+  [
+   "Where should we park in Old Salem?",
+   "Use the lots behind the church. The church gives 500 East Salem Avenue as the GPS address for them."
+  ]
+ ],
+ "ready": [
+  "Set your GPS to 500 East Salem Avenue for rear parking",
+  "Come in time for the brass band prelude"
+ ],
+ "evidence": {
+  "story": "https://www.homemoravian.org/christmas/",
+  "transit": "https://www.homemoravian.org/contact/",
+  "know": "https://www.moravian.org/moravianlovefeasts/north-carolina-and-virginia-2026/"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://www.homemoravian.org/"
+}

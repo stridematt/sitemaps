@@ -1,0 +1,83 @@
+{
+ "slug": "saddleback-church-irvine-north-campus-irvine-ca",
+ "times": {
+  "status": "not_found",
+  "source_url": "",
+  "quote": "",
+  "services": []
+ },
+ "story": {
+  "title": "An Irvine campus of a church that began in 1980",
+  "paras": [
+   "Saddleback held its first service on April 6, 1980. The church has since opened campuses across Southern California and in other countries, and says it has baptized more than 50,000 people. Andy Wood has been lead pastor since he and his family moved to Orange County in the summer of 2022.",
+   "Irvine North is one of those campuses, on Portola Parkway. For Christmas the church describes live music, candlelight and a message about hope, in a service of about 75 minutes. It is planned as a first visit for people who have not been to church in years, so nobody expects you to know the songs."
+  ],
+  "source": {
+   "label": "Saddleback, about",
+   "url": "https://saddleback.com/about/"
+  },
+  "sources": [
+   {
+    "label": "Christmas at Saddleback",
+    "url": "https://saddleback.com/events/christmas/2026/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "When to come",
+   "p": "The church suggests being there about 30 minutes ahead, to park, check in children and find seats together.",
+   "src": {
+    "label": "https://saddleback.com/events/christmas/2026/",
+    "url": "https://saddleback.com/events/christmas/2026/"
+   }
+  },
+  {
+   "h": "Tickets",
+   "p": "No ticket is needed. Saddleback seats people as they come.",
+   "src": {
+    "label": "https://saddleback.com/events/christmas/2026/",
+    "url": "https://saddleback.com/events/christmas/2026/"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "Anything. The church says some families dress up and plenty come in jeans and a sweater.",
+   "src": {
+    "label": "https://saddleback.com/events/christmas/2026/",
+    "url": "https://saddleback.com/events/christmas/2026/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "How long is the Christmas service at Saddleback Irvine North?",
+   "About 75 minutes, the church says."
+  ],
+  [
+   "Is there something for children?",
+   "Saddleback Kids runs at select Christmas services, for babies through 5th grade. Greeters show you to check-in. Pick your service time on the campus page to see whether kids programming is offered then."
+  ],
+  [
+   "Is Saddleback Irvine North open on other days for Christmas?",
+   "The campus page lists Christmas services December 23 to 25."
+  ]
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Saddleback Kids runs at select Christmas services, not all of them, so look at the time you want on the campus page before you promise it to a toddler. A greeter takes new families to the check-in area."
+  ],
+  "links": [
+   {
+    "label": "Saddleback Kids",
+    "url": "https://saddleback.com/sections/get-involved/for-your-family/kids/"
+   }
+  ]
+ },
+ "ready": [
+  "Pick your time on the Irvine North page and see if Saddleback Kids is running then"
+ ],
+ "fixes": "The Irvine North page loads its times by script; they could not be read today, so the November times stay as they were.",
+ "checked": "2026-12-21"
+}

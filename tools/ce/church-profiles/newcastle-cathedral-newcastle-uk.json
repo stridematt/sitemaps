@@ -1,0 +1,185 @@
+{
+ "slug": "newcastle-cathedral-newcastle-uk",
+ "times": {
+  "status": "changed",
+  "source_url": "https://newcastlecathedral.org.uk/whats-on/category/advent-christmas-2026/",
+  "quote": "24th December @ 6:00 pm 7:15 pm Festival of Nine Lessons and Carols",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "12:15",
+    "name": "Family Friendly Crib Service",
+    "note": "Interactive Nativity; not live streamed",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "19:15",
+    "name": "Festival of Nine Lessons and Carols",
+    "note": "Also live streamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "00:30",
+    "name": "Candlelit Midnight Mass",
+    "note": "Also live streamed",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page lists only the 11 AM crib service. The cathedral also has a 6 PM Nine Lessons and Carols and an 11:30 PM Midnight Mass. Our address has no street or postcode.",
+ "transit": "Newcastle Central Station is a five minute walk, and Monument and Central Metro stations are each under 10 minutes away. The nearest large public car park is on Dean Street, with a short walk and a small stairway up to the East Entrance.",
+ "svc_notes": {
+  "11:00": "Children meet angels, shepherds and wise men as the story is told, with carols to sing. It is interactive, so there is no live stream.",
+  "18:00": "A traditional candlelit service of short readings and choral music, running about an hour and a quarter.",
+  "23:30": "The first Eucharist of Christmas, with carols and choral music, ending about 12:30 AM."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 5:30 PM",
+   "what": "A Service of Carols and Readings",
+   "where": "",
+   "note": "Sung by the cathedral's youngest choirs",
+   "url": "https://newcastlecathedral.org.uk/whats-on/category/advent-christmas-2026/"
+  },
+  {
+   "when": "Tue, Dec 22 · 7:30 PM",
+   "what": "Vivaldi Four Seasons at Christmas",
+   "where": "",
+   "note": "Candlelit concert, £21.60 to £54",
+   "url": "https://newcastlecathedral.org.uk/whats-on/category/advent-christmas-2026/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Festal Eucharist for Christmas Morning",
+   "where": "",
+   "note": "Family friendly; also live streamed",
+   "url": "https://newcastlecathedral.org.uk/whats-on/category/advent-christmas-2026/"
+  },
+  {
+   "when": "Mon, Dec 28 · 1:05 PM",
+   "what": "Christmas organ recital",
+   "where": "",
+   "note": "Free, with a collection",
+   "url": "https://newcastlecathedral.org.uk/whats-on/category/advent-christmas-2026/"
+  },
+  {
+   "when": "Wed, Jan 6 · 6:00 PM",
+   "what": "Choral Eucharist for the Feast of Epiphany",
+   "where": "",
+   "note": "With the Cathedral Choir",
+   "url": "https://newcastlecathedral.org.uk/whats-on/category/advent-christmas-2026/"
+  }
+ ],
+ "story": {
+  "title": "The lantern tower saved by its prisoners",
+  "paras": [
+   "St Nicholas began as Newcastle's parish church in about 1180. A larger stone church took shape from 1275 and was finished in 1359. Robert and Alice Rhodes paid for the Lantern Tower in 1448, and their family crest is on the font. When a Scottish army besieged the town in 1644, the mayor locked Scottish prisoners in the tower so that it would not be fired on.",
+   "The church became a cathedral in 1882, when the Diocese of Newcastle was formed. Admiral Collingwood, who fought at Trafalgar, was baptised and married here, and his monument is inside. The nave was remodelled in 2021. The tower now needs repair, so its clock is not showing the right time and regular bell ringing has stopped until the work is done."
+  ],
+  "source": {
+   "label": "Timeline of the cathedral",
+   "url": "https://newcastlecathedral.org.uk/learn/history-and-heritage/history-of-the-cathedral/"
+  },
+  "sources": [
+   {
+    "label": "Visitor notices",
+    "url": "https://newcastlecathedral.org.uk/visitor-notices/"
+   },
+   {
+    "label": "Cathedral treasures",
+    "url": "https://newcastlecathedral.org.uk/culture-heritage/highlights/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Step free entrance",
+   "p": "Use the East Entrance, following the signs through the churchyard. The usual level West Entrance has been closed by the tower works.",
+   "src": {
+    "label": "Access information",
+    "url": "https://newcastlecathedral.org.uk/about/access-information/"
+   }
+  },
+  {
+   "h": "Baby changing",
+   "p": "There is an accessible toilet with baby changing on level ground through the north nave door.",
+   "src": {
+    "label": "Access information",
+    "url": "https://newcastlecathedral.org.uk/about/access-information/"
+   }
+  },
+  {
+   "h": "Café closed",
+   "p": "Café 16 is shut from December 24 until January 4, so eat before you come.",
+   "src": {
+    "label": "Visitor notices",
+    "url": "https://newcastlecathedral.org.uk/visitor-notices/"
+   }
+  },
+  {
+   "h": "No photos in services",
+   "p": "Photography and filming are not allowed during services, and that includes the choir.",
+   "src": {
+    "label": "Visitor notices",
+    "url": "https://newcastlecathedral.org.uk/visitor-notices/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 11 AM crib service is the one made for children. On most days the cathedral also puts out an Investigation Station with mini brass rubbings and take home trails, and there are often baskets of sensory toys for babies. Under 16s need an adult with them."
+  ],
+  "links": [
+   {
+    "label": "Plan your visit",
+    "url": "https://newcastlecathedral.org.uk/about/plan-your-visit/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can we watch the crib service online?",
+   "No. It is interactive, so it is not streamed. The 6 PM and 11:30 PM services are on the cathedral's YouTube channel."
+  ],
+  [
+   "Which door do we use with a buggy or wheelchair?",
+   "The East Entrance, which the cathedral gives as its only level access during the tower works."
+  ],
+  [
+   "Is the cathedral open on Christmas Day?",
+   "For the 10 AM Festal Eucharist only. It closes afterwards."
+  ],
+  [
+   "Can we get a drink or lunch there?",
+   "Not on Christmas Eve. Café 16 is closed from December 24 to January 3."
+  ]
+ ],
+ "ready": [
+  "Head for the East Entrance, not the West",
+  "Have a snack first, as the café is closed"
+ ],
+ "evidence": {
+  "story": "https://newcastlecathedral.org.uk/learn/history-and-heritage/history-of-the-cathedral/",
+  "transit": "https://newcastlecathedral.org.uk/about/plan-your-visit/",
+  "know": "https://newcastlecathedral.org.uk/visitor-notices/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "St Nicholas Square, Newcastle upon Tyne, NE1 1PF",
+ "place": {
+  "street": "St Nicholas Square",
+  "postal": "NE1 1PF"
+ }
+}

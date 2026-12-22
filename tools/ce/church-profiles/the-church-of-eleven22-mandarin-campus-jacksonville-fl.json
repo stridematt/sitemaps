@@ -1,0 +1,111 @@
+{
+ "slug": "the-church-of-eleven22-mandarin-campus-jacksonville-fl",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://coe22.com/christmas",
+  "quote": "Mandarin, December 24: 11:22am, 1:22pm, 3:22pm",
+  "services": [
+   {
+    "time": "11:22",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Mandarin campus",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "13:22",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Mandarin campus",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "15:22",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Mandarin campus",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Why everything starts at 22 past",
+  "paras": [
+   "The odd start times are the name of the church. Eleven22 begins its services at 22 minutes past the hour, and Christmas Eve is no exception: 11:22, 1:22 and 3:22. Joby Martin founded the church in Jacksonville in 2012 and is still its lead pastor.",
+   "Mandarin is one of many campuses, in Jacksonville and in towns from Jesup to St. Augustine. The church calls itself a movement for all people to discover and deepen a relationship with Jesus. All its campuses keep the same three times on Christmas Eve, so relatives across town can go at the same moment."
+  ],
+  "source": {
+   "label": "Eleven22, about",
+   "url": "https://coe22.com/about"
+  },
+  "sources": [
+   {
+    "label": "Christmas services",
+    "url": "https://coe22.com/christmas"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "The Mandarin campus",
+   "p": "4911 Losco Road, Jacksonville.",
+   "src": {
+    "label": "https://coe22.com/visit",
+    "url": "https://coe22.com/visit"
+   }
+  },
+  {
+   "h": "Sign language",
+   "p": "ASL interpreters are at other campuses on Christmas Eve: North Jax, San Pablo and St. Augustine.",
+   "src": {
+    "label": "https://coe22.com/christmas",
+    "url": "https://coe22.com/christmas"
+   }
+  },
+  {
+   "h": "First time with children",
+   "p": "Look for the First-Time Family station at kids check-in on a usual Sunday. Each child gets a matching security code.",
+   "src": {
+    "label": "https://coe22.com/kids",
+    "url": "https://coe22.com/kids"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Why do services start at 11:22?",
+   "It is the church's name and its habit. Every service starts at 22 minutes past."
+  ],
+  [
+   "Is there an earlier service in the week?",
+   "Yes, at Mandarin on Tuesday, December 22, at 6:22 PM."
+  ],
+  [
+   "Is there an evening service on Christmas Eve?",
+   "No, the last one is at 3:22 PM."
+  ]
+ ],
+ "area": "Mandarin",
+ "place": {
+  "street": "4911 Losco Road",
+  "locality": "Jacksonville",
+  "region": "FL",
+  "postal": "32257",
+  "lat": null,
+  "lng": null
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 6:22 PM",
+   "what": "Christmas service",
+   "where": "Mandarin campus",
+   "note": "",
+   "url": "https://coe22.com/christmas"
+  }
+ ],
+ "fixes": "Our page gave the address of another campus on Commerce Center Drive.",
+ "checked": "2026-12-21"
+}

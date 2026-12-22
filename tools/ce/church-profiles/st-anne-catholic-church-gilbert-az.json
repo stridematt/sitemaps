@@ -1,0 +1,169 @@
+{
+ "slug": "st-anne-catholic-church-gilbert-az",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stanneaz.org/events/christmas",
+  "quote": "4:00 pm - Children's Choir (English) 7:00 pm - Spanish 9:00 pm - English",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass with Children's Choir",
+    "note": "",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": "English"
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve Mass in Spanish",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": "Spanish"
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Carols before Midnight Mass follow at 11:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": "English"
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page could add the carols at 11:30 PM before Midnight Mass, and the orchestra and harp at that Mass.",
+ "svc_notes": {
+  "16:00": "In English, with the Children's Choir singing.",
+  "19:00": "The Spanish Mass on Christmas Eve.",
+  "21:00": "In English, for anyone who wants a later Mass without staying up for midnight."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 11:30 PM",
+   "what": "Carols before Midnight Mass",
+   "where": "St. Anne Catholic Church",
+   "note": "",
+   "url": "https://stanneaz.org/events/christmas"
+  },
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Solemn Candlelight Midnight Mass",
+   "where": "St. Anne Catholic Church",
+   "note": "In English and Latin, with orchestra and harp",
+   "url": "https://stanneaz.org/events/christmas"
+  },
+  {
+   "when": "Fri, Dec 25 · 6:30 AM, 9 AM and 11:30 AM",
+   "what": "Christmas Day Mass",
+   "where": "St. Anne Catholic Church",
+   "note": "6:30 AM has no music; 11:30 AM is in Spanish",
+   "url": "https://stanneaz.org/events/christmas"
+  },
+  {
+   "when": "Thu, Dec 31 · 6 PM",
+   "what": "Solemn Vigil Mass for Mary, Mother of God",
+   "where": "St. Anne Catholic Church",
+   "note": "",
+   "url": "https://stanneaz.org/events/christmas"
+  },
+  {
+   "when": "Fri, Jan 1 · 9 AM and 11:30 AM",
+   "what": "Mass for Mary, Mother of God",
+   "where": "St. Anne Catholic Church",
+   "note": "11:30 AM is in Spanish",
+   "url": "https://stanneaz.org/"
+  }
+ ],
+ "story": {
+  "title": "From an adobe mission for 70 to a parish of thousands",
+  "paras": [
+   "The first Mass was said in November 1936, when Gilbert was a small farming town known for alfalfa hay. Father Vincent Mastres and volunteers had built an adobe mission on Bruce Avenue with a $3,000 donation, and it held 70 people. It became St. Anne Parish in 1943. The adobe church was later torn down and replaced in 1971, and the parish moved to Elliot Road in 1989. The church you see now was dedicated in April 1998.",
+   "One priest is remembered with special warmth. Father Stephen Adrian arrived at 74 and kept working until he died in 2013, aged 101. The parish grew past 4,500 registered families, and Carmelite sisters from Mexico came in 1999 to help with its Hispanic ministries. Icons fill the church, and a former pastor wrote explanations of them that you can read on the parish website before you go."
+  ],
+  "source": {
+   "label": "St. Anne: Our story",
+   "url": "https://stanneaz.org/fun-facts/our-story"
+  },
+  "sources": [
+   {
+    "label": "St. Anne: Fun facts",
+    "url": "https://stanneaz.org/fun-facts"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Confession",
+   "p": "No confessions are heard from Dec 24 through Jan 3. The last chances before Christmas are earlier in the week.",
+   "src": {
+    "label": "St. Anne: Christmas Mass times",
+    "url": "https://stanneaz.org/events/christmas"
+   }
+  },
+  {
+   "h": "Office closed",
+   "p": "The parish office closes for vacation from Dec 24 and reopens on Jan 4, so ask any questions before then.",
+   "src": {
+    "label": "St. Anne: Christmas Mass times",
+    "url": "https://stanneaz.org/events/christmas"
+   }
+  },
+  {
+   "h": "Livestream",
+   "p": "The parish says it streams every day, with links to YouTube and Facebook on its home page.",
+   "src": {
+    "label": "St. Anne: Home",
+    "url": "https://stanneaz.org/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM Mass is the one with the Children's Choir. The parish website also has guides to the icons in the church, which can give a restless child something to look for."
+  ],
+  "links": [
+   {
+    "label": "Christmas Mass times",
+    "url": "https://stanneaz.org/events/christmas"
+   },
+   {
+    "label": "Our icons",
+    "url": "https://stanneaz.org/fun-facts/our-icons"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Mass has the Children's Choir?",
+   "The 4 PM Mass in English on Christmas Eve."
+  ],
+  [
+   "Are there Christmas Masses in Spanish?",
+   "Yes, at 7 PM on Christmas Eve and 11:30 AM on Christmas Day."
+  ],
+  [
+   "What is Midnight Mass like?",
+   "It is a solemn candlelight Mass in English and Latin with orchestra and harp. Carols begin at 11:30 PM."
+  ],
+  [
+   "Is there a quiet Mass on Christmas morning?",
+   "The 6:30 AM Mass on Christmas Day has no music."
+  ]
+ ],
+ "ready": [
+  "For Midnight Mass, come for the carols at 11:30 PM"
+ ],
+ "evidence": {
+  "story": "https://stanneaz.org/fun-facts/our-story",
+  "know": "https://stanneaz.org/events/christmas"
+ },
+ "checked": "2026-12-21"
+}

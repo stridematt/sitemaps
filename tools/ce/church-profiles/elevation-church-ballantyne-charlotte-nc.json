@@ -1,0 +1,127 @@
+{
+ "slug": "elevation-church-ballantyne-charlotte-nc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.elevationchurch.org/christmas/ballantyne",
+  "quote": "Dec. 24",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "14:30",
+    "name": "Christmas at Elevation",
+    "note": "About 90 minutes; eKidz for 6 weeks to 5th grade",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "16:30",
+    "name": "Christmas at Elevation",
+    "note": "About 90 minutes; eKidz for 6 weeks to 5th grade",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "18:30",
+    "name": "Christmas at Elevation",
+    "note": "About 90 minutes; eKidz for 6 weeks to 5th grade",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Christmas as a Technicolor film",
+  "paras": [
+   "Elevation is the Charlotte church founded by Steven Furtick, who still leads it with his wife, Holly. It has campuses across the region and an online congregation it calls eFam, and many people first meet it through the songs of Elevation Worship. Ballantyne is its campus in the south of the city.",
+   "Christmas here is a production, not a regular Sunday. This year the story is told through a film with a Technicolor look: the prophecy, the arrival and the good news, with familiar songs and parts for the audience to join in. Expect lighting effects, loud moments and about an hour and a half in your seat."
+  ],
+  "source": {
+   "label": "Christmas at Elevation",
+   "url": "https://www.elevationchurch.org/christmas"
+  },
+  "sources": [
+   {
+    "label": "Elevation, about",
+    "url": "https://www.elevationchurch.org/about"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Sound and light",
+   "p": "There may be special effects. Free earplugs are at every location.",
+   "src": {
+    "label": "https://www.elevationchurch.org/christmas/ballantyne",
+    "url": "https://www.elevationchurch.org/christmas/ballantyne"
+   }
+  },
+  {
+   "h": "Tickets",
+   "p": "None, and seats cannot be reserved.",
+   "src": {
+    "label": "https://www.elevationchurch.org/christmas/ballantyne",
+    "url": "https://www.elevationchurch.org/christmas/ballantyne"
+   }
+  },
+  {
+   "h": "Children",
+   "p": "eKidz takes ages 6 weeks through 5th grade during each service.",
+   "src": {
+    "label": "https://www.elevationchurch.org/christmas/ballantyne",
+    "url": "https://www.elevationchurch.org/christmas/ballantyne"
+   }
+  },
+  {
+   "h": "Online",
+   "p": "It also streams. The church suggests opening the stream 10 minutes early.",
+   "src": {
+    "label": "https://www.elevationchurch.org/christmas/streaming",
+    "url": "https://www.elevationchurch.org/christmas/streaming"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "How long is Christmas at Elevation?",
+   "About 90 minutes."
+  ],
+  [
+   "Is it too loud for a baby?",
+   "It is louder than a usual service, with effects. You can check a baby from 6 weeks old into eKidz, and earplugs are offered."
+  ],
+  [
+   "Can we come another day?",
+   "Yes, there is a service at Ballantyne on Wednesday, December 23, at 6 PM. Every service is the same."
+  ]
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "eKidz has its own Christmas program at every service, for ages 6 weeks through 5th grade. If you watch online, there is a children's version to stream too."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Elevation",
+    "url": "https://www.elevationchurch.org/christmas"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas at Elevation",
+   "where": "Ballantyne",
+   "note": "About 90 minutes",
+   "url": "https://www.elevationchurch.org/christmas/ballantyne"
+  }
+ ],
+ "checked": "2026-12-21"
+}

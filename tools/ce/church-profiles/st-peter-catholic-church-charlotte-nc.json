@@ -1,0 +1,188 @@
+{
+ "slug": "st-peter-catholic-church-charlotte-nc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stpeterscatholic.org/advent-and-christmas-schedule-2026",
+  "quote": "4:15 pm - Benedict Hall (with children’s choir of angels)",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass with children's nativity",
+    "note": "Church, and livestreamed",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:15",
+    "end": "",
+    "name": "Christmas Eve Mass with children's choir of angels",
+    "note": "Benedict Hall, not the church",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass with Bethany",
+    "note": "Church, contemporary music",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Church, with incense",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "Church, with incense, and livestreamed. Music starts half an hour before.",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page should say that the 4:15 PM Mass is in Benedict Hall, not the church. Tradition is blank and should be Catholic.",
+ "tradition": "Catholic",
+ "area": "Uptown",
+ "transit": "Parking is under The Green, a pay garage with ramps at 435 S Tryon St and 500 S. College St. St. Peter spaces are in the blue section on level P2, and two elevators bring you up to the park.",
+ "svc_notes": {
+  "16:00": "Children act out the nativity. This Mass is also streamed.",
+  "16:15": "A children's choir of angels sings. It overlaps with the Mass in the church, so choose one.",
+  "18:00": "Contemporary music from Bethany.",
+  "20:00": "Incense is used, which is worth knowing if anyone in your family has asthma.",
+  "22:00": "A music prelude comes first. Incense is used, and the Mass is streamed."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Christmas Mass",
+   "where": "Church",
+   "note": "",
+   "url": "https://stpeterscatholic.org/advent-and-christmas-schedule-2026"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Mass",
+   "where": "Church",
+   "note": "With incense",
+   "url": "https://stpeterscatholic.org/advent-and-christmas-schedule-2026"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:30 PM",
+   "what": "Vigil Mass for Mary, Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://stpeterscatholic.org/events/thursday-vigil-mass"
+  },
+  {
+   "when": "Fri, Jan 1 · 8:00 AM and 10:00 AM",
+   "what": "Mass for Mary, Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://stpeterscatholic.org/events/friday-solemnity-of-mary-mother-of-god-holy-day-of-obligation"
+  }
+ ],
+ "story": {
+  "title": "The oldest building left on Tryon Street",
+  "paras": [
+   "The first St. Peter went up in 1851 and for ninety years this was the only Catholic parish in Charlotte. A munitions explosion at the end of the Civil War weakened that building, and the present brick church was begun in 1893, at what was then the southern edge of town. Saint Katharine Drexel gave the pews, on the promise that they would be kept for Black worshippers.",
+   "As families left for the suburbs, daily parish life stopped in 1970. It came back in 1986 with the Jesuits, who still run the parish, now more than 1,400 households. Ben Long painted a large fresco for the 1989 restoration, but a third of its center fell to the floor in 2002. A triptych by John Collier has stood behind the altar since 2007, and framed pieces of the fresco hang in other parish buildings."
+  ],
+  "source": {
+   "label": "St. Peter: our history",
+   "url": "https://stpeterscatholic.org/our-history"
+  }
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The garage is run by a private company. At weekend Masses the parish hands out a validation ticket, good for 4 hours, that lets you leave without paying. The page does not spell out Christmas Eve, so ask for one in church before you go. Take one per car.",
+   "src": {
+    "label": "Parking",
+    "url": "https://stpeterscatholic.org/parking"
+   }
+  },
+  {
+   "h": "Two places at once",
+   "p": "The 4 PM Mass is in the church and the 4:15 PM Mass is in Benedict Hall.",
+   "src": {
+    "label": "Christmas schedule",
+    "url": "https://stpeterscatholic.org/advent-and-christmas-schedule-2026"
+   }
+  },
+  {
+   "h": "Gluten",
+   "p": "Low gluten hosts are available. Tell the priest, deacon or sacristan before Mass starts.",
+   "src": {
+    "label": "Frequently asked questions",
+    "url": "https://stpeterscatholic.org/answers-to-frequently-asked-questions"
+   }
+  },
+  {
+   "h": "Hearing",
+   "p": "Assistive listening works through the Listen WIFI app on your phone and the church guest network. The church suggests wired headphones and setting it up well before Mass.",
+   "src": {
+    "label": "Assistive listening",
+    "url": "https://stpeterscatholic.org/listening-loop"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Two Masses feature children, and they start fifteen minutes apart. The one in the church has a nativity presentation. The one in Benedict Hall has a children's choir of angels."
+  ],
+  "links": [
+   {
+    "label": "Christmas schedule",
+    "url": "https://stpeterscatholic.org/advent-and-christmas-schedule-2026"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What is the difference between the 4 PM and 4:15 PM Masses at St. Peter in Charlotte?",
+   "The earlier one is in the church with a children's nativity. The later one is in Benedict Hall with a children's choir of angels."
+  ],
+  [
+   "Which St. Peter Christmas Eve Masses are livestreamed?",
+   "The first and the last of the day, both from the church."
+  ],
+  [
+   "Is there a midnight Mass at St. Peter Catholic Church in Charlotte?",
+   "No. The latest Mass starts at 10 PM, with music from 9:30 PM."
+  ],
+  [
+   "Which Christmas Eve Masses at St. Peter use incense?",
+   "The schedule marks incense for the last two of the evening."
+  ]
+ ],
+ "ready": [
+  "Pick up one parking validation ticket in church before you leave",
+  "Decide between the church and Benedict Hall if you are bringing children"
+ ],
+ "evidence": {
+  "story": "https://stpeterscatholic.org/our-history",
+  "transit": "https://stpeterscatholic.org/parking",
+  "know": "https://stpeterscatholic.org/advent-and-christmas-schedule-2026"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,209 @@
+{
+ "slug": "st-anthony-of-padua-catholic-church-the-woodlands-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://ap.churchcenter.com/calendar/event/238954226",
+  "quote": "4:00 PM • Church • Children's Choir w/ Bell Choir & Trumpet",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass with children's choir",
+    "note": "Church; bell choir and trumpet; livestreamed",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass (Chapel)",
+    "note": "Our Lady of the Angels Chapel, 8715 Kuykendahl Rd; organ and strings",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass (Gym)",
+    "note": "No incense; piano and strings",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "",
+    "name": "Christmas Eve Mass (Church)",
+    "note": "Contemporary choir, strings and trumpet",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "",
+    "name": "Christmas Eve Mass (Chapel)",
+    "note": "Our Lady of the Angels Chapel, 8715 Kuykendahl Rd; piano and strings",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Eve Mass (Church)",
+    "note": "SALT Band, contemporary music",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page does not say that the Chapel is at a different address from the church: Our Lady of the Angels Chapel is at 8715 Kuykendahl Road, while the parish campus with the church is at 7801 Bay Branch Drive. Please make that clear on the two Chapel Masses.",
+ "transit": "The lot is busiest between the 4 PM and 6:30 PM Masses. Officers will direct traffic and every exit will be right turn only, so the parish suggests carpooling or choosing another Mass.",
+ "svc_notes": {
+  "16:00": "Three Masses at once. The church has the children's choir with bells and trumpet, the gym has no incense, and the Chapel on Kuykendahl Road has organ and strings.",
+  "18:30": "Two Masses at once: a contemporary choir with strings and trumpet in the church, or a cantor with piano and strings at the Chapel.",
+  "21:00": "Contemporary music from the parish's SALT Band, in the church."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 9:00 AM",
+   "what": "Daily Mass for December 24, not a Christmas Mass",
+   "where": "Our Lady of the Angels Chapel, 8715 Kuykendahl Rd",
+   "note": "",
+   "url": "https://ap.churchcenter.com/calendar/event/238954226"
+  },
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass with traditional choir",
+   "where": "St. Anthony of Padua, church",
+   "note": "Strings and trumpet; livestreamed",
+   "url": "https://ap.churchcenter.com/calendar/event/238954226"
+  },
+  {
+   "when": "Fri, Dec 25 · 7:00 AM, 9:00 AM, 11:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "St. Anthony of Padua, church",
+   "note": "No incense at 7 AM",
+   "url": "https://ap.churchcenter.com/calendar/event/238954226"
+  },
+  {
+   "when": "Fri, Dec 25 · 1:00 PM",
+   "what": "Christmas Day Mass in Spanish",
+   "where": "St. Anthony of Padua, church",
+   "note": "Livestreamed",
+   "url": "https://ap.churchcenter.com/calendar/event/238954226"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:00 PM",
+   "what": "Vigil Mass for Mary, Mother of God",
+   "where": "St. Anthony of Padua, church",
+   "note": "",
+   "url": "https://ap.churchcenter.com/registrations/events/625463"
+  },
+  {
+   "when": "Fri, Jan 1 · 9:00 AM, 11:00 AM and 1:00 PM",
+   "what": "Mass for Mary, Mother of God",
+   "where": "St. Anthony of Padua, church",
+   "note": "1 PM is in Spanish",
+   "url": "https://ap.churchcenter.com/registrations/events/625463"
+  }
+ ],
+ "story": {
+  "title": "Founded in 1997, now more than 7,500 families",
+  "paras": [
+   "St. Anthony of Padua was founded in 1997 in The Woodlands. Father Jesse Garcia, its fourth pastor, came in September 2021. The parish now counts more than 7,500 families and over 100 ministries, along with a school, a preschool and its own food pantry, St. Anthony's Bread, just up Bay Branch Drive.",
+   "Its size explains the Christmas Eve timetable, with Masses in the church, a gym and a separate chapel, Our Lady of the Angels, on Kuykendahl Road. The parish uses that size to look after people who can be left out. One Saturday a month it offers a sensory friendly Mass with softer lights, sound and pace, and its Amazing Grace classes prepare children with adaptive needs for the sacraments."
+  ],
+  "source": {
+   "label": "St. Anthony of Padua, I'm New",
+   "url": "https://www.ap.church/new"
+  },
+  "sources": [
+   {
+    "label": "Mass times",
+    "url": "https://www.ap.church/mass-times"
+   },
+   {
+    "label": "Children's ministry",
+    "url": "https://www.ap.church/childrens-ministry"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Be seated early",
+   "p": "New this year: for the 4 PM and 6:30 PM Masses your whole party should be seated 20 minutes before the start. After that ushers fill every open space.",
+   "src": {
+    "label": "Christmas at St. Anthony",
+    "url": "https://ap.churchcenter.com/calendar/event/238954226"
+   }
+  },
+  {
+   "h": "Two addresses",
+   "p": "The church is at 7801 Bay Branch Drive, and the schedule gives no separate address for the gym. The Chapel is at 8715 Kuykendahl Road.",
+   "src": {
+    "label": "I'm New",
+    "url": "https://www.ap.church/new"
+   }
+  },
+  {
+   "h": "Nursery",
+   "p": "The parish lists its nursery for weekend Masses with advance registration, and the Christmas schedule does not mention it. Ask the office on 281-419-8700.",
+   "src": {
+    "label": "Mass times",
+    "url": "https://www.ap.church/mass-times"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM Mass in the church has the children's choir, bells and trumpet, and saving seats will not work past 3:40 PM. If incense bothers someone in your family, the 4 PM Mass in the gym has none."
+  ],
+  "links": [
+   {
+    "label": "Christmas Mass schedule",
+    "url": "https://ap.churchcenter.com/calendar/event/238954226"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is the Chapel next to the church?",
+   "No. It is on Kuykendahl Road, a different address from the church on Bay Branch Drive."
+  ],
+  [
+   "Can I save seats for relatives?",
+   "Only until 20 minutes before the 4 PM and 6:30 PM Masses. Then ushers start seating people in all open spots."
+  ],
+  [
+   "Is there a Mass without incense?",
+   "Yes, the 4 PM Mass in the gym on Christmas Eve and the 7 AM Mass on Christmas Day."
+  ],
+  [
+   "Is there a Christmas Mass in Spanish?",
+   "Yes, at 1 PM on Christmas Day in the church."
+  ]
+ ],
+ "ready": [
+  "Whole party in seats by 3:40 PM or 6:10 PM",
+  "Check the address: church or Kuykendahl Road chapel"
+ ],
+ "evidence": {
+  "story": "https://www.ap.church/new",
+  "transit": "https://ap.churchcenter.com/calendar/event/238954226",
+  "know": "https://ap.churchcenter.com/calendar/event/238954226"
+ },
+ "checked": "2026-12-21"
+}

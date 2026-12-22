@@ -1,0 +1,83 @@
+{
+ "slug": "seattle-first-baptist-church-seattle-wa",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.seattlefirstbaptist.org/events/christmas-eve-2026/",
+  "quote": "Thursday, December 24 at 5:00pm in the Sanctuary",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "18:15",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "In the sanctuary",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Eleven founders and a city landmark",
+  "paras": [
+   "Eleven people signed the Declaration of Faith that founded Seattle First Baptist on December 28, 1869, making it the fourth church in the city. They met in a member's home until their first building opened at Fourth and Cherry in 1872. The present sanctuary, at Harvard and Seneca where First Hill meets Capitol Hill, dates from 1912 and has been a Seattle landmark since 1980.",
+   "The church has long been known for its work on justice: housing and food, immigrant families, peacemaking and the rights of LGBTQ neighbors. Since 2023 it has been led by co-pastors. A renovation finished in 2024 made the sanctuary easier to get into and around."
+  ],
+  "source": {
+   "label": "Seattle First Baptist, our history",
+   "url": "https://www.seattlefirstbaptist.org/our-history/"
+  },
+  "sources": [
+   {
+    "label": "About",
+    "url": "https://www.seattlefirstbaptist.org/about/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Length",
+   "p": "The church lists the service from 5 to 6:15 PM.",
+   "src": {
+    "label": "https://www.seattlefirstbaptist.org/events/christmas-eve-2026/",
+    "url": "https://www.seattlefirstbaptist.org/events/christmas-eve-2026/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The 2024 renovation was done to make the sanctuary more physically accessible.",
+   "src": {
+    "label": "https://www.seattlefirstbaptist.org/our-history/",
+    "url": "https://www.seattlefirstbaptist.org/our-history/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "What happens at the candlelight service?",
+   "Singing, prayer, communion and the lighting of candles."
+  ],
+  [
+   "Is communion part of it?",
+   "Yes, the church shares communion during the service."
+  ],
+  [
+   "Are there concerts here after Christmas?",
+   "Yes. Seattle Jazz Vespers is on January 3 at 8 PM and the Seattle Bach Festival plays the Christmas Oratorio, Parts 4 to 6, on January 10 at 3 PM."
+  ]
+ ],
+ "svc_notes": {
+  "17:00": "Carols, prayers, communion and candles, in about an hour and a quarter."
+ },
+ "also": [
+  {
+   "when": "Sun, Jan 3 · 8:00 PM",
+   "what": "Seattle Jazz Vespers",
+   "where": "",
+   "note": "Jacqueline Tabor Quintet",
+   "url": "https://www.seattlefirstbaptist.org/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,158 @@
+{
+ "slug": "austin-ridge-bible-church-bee-cave-campus-austin-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.austinridge.org/events/bcchristmas",
+  "quote": "Wednesday, 12.23 + Thursday, 12.24 | 1pm, 3pm, 5pm",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Ridge Kids and Embrace special needs programming",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Ridge Kids, Embrace and ASL interpretation",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Embrace special needs programming. No Ridge Kids.",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page misses that the same three services also run on Wednesday, December 23, and that there is no kids programming at 5 PM on Christmas Eve.",
+ "tradition": "Bible church",
+ "transit": "The campus is at 9300 Bee Cave Rd and has accessible parking. The church has volunteers to direct you, and a campus map to download, because worship and kids' rooms are in separate buildings.",
+ "svc_notes": {
+  "13:00": "Kids programming and special needs support are both running.",
+  "15:00": "The one with sign language, along with kids programming and special needs support.",
+  "17:00": "Special needs support continues, but there is no kids programming, so plan to keep children with you."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 1:00 PM, 3:00 PM and 5:00 PM",
+   "what": "Christmas Eve services, a day early",
+   "where": "",
+   "note": "Kids programming at the first two. The last has Spanish and Ukrainian interpretation.",
+   "url": "https://www.austinridge.org/events/bcchristmas"
+  }
+ ],
+ "story": {
+  "title": "From 350 people in 2004 to a church in several places",
+  "paras": [
+   "In 2004, by its own count, Austin Ridge had about 350 people on a Sunday. It now says more than 8,000 adults, students and children come each week. Bee Cave sits on 78 acres and is where the livestream comes from. Other campuses meet in Southwest Austin, Westlake, Dripping Springs and Marble Falls, some of them in school buildings, and a North Hills campus in north Austin is due in 2027.",
+   "Two things stand out for families here. Embrace, the special needs ministry, pairs people one to one with a helper and runs its own classes for children, teens and young adults. And on Sundays the campus has worship interpreted into sign language, Spanish and Ukrainian. A chapel for weddings, funerals and classes is planned at Bee Cave."
+  ],
+  "source": {
+   "label": "Austin Ridge: NEXT campaign",
+   "url": "https://www.austinridge.org/next"
+  },
+  "sources": [
+   {
+    "label": "Bee Cave campus",
+    "url": "https://www.austinridge.org/beecave"
+   },
+   {
+    "label": "Embrace special needs ministry",
+    "url": "https://www.austinridge.org/embrace"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Kids programming",
+   "p": "Ridge Kids runs at the first two services on both days. Middle and high school groups do not meet.",
+   "src": {
+    "label": "Bee Cave Christmas Eve",
+    "url": "https://www.austinridge.org/events/bcchristmas"
+   }
+  },
+  {
+   "h": "Interpretation",
+   "p": "ASL is on Christmas Eve at the middle service. Spanish and Ukrainian are on December 23 at the last one.",
+   "src": {
+    "label": "Bee Cave Christmas Eve",
+    "url": "https://www.austinridge.org/events/bcchristmas"
+   }
+  },
+  {
+   "h": "Timing",
+   "p": "The church recommends coming at least 15 minutes ahead.",
+   "src": {
+    "label": "Christmas at the Ridge",
+    "url": "https://www.austinridge.org/christmas"
+   }
+  },
+  {
+   "h": "Watching online",
+   "p": "Bee Cave services are streamed on the church website.",
+   "src": {
+    "label": "Christmas at the Ridge",
+    "url": "https://www.austinridge.org/christmas"
+   }
+  },
+  {
+   "h": "Service animals",
+   "p": "Certified service animals are welcome on a leash. Pets and emotional support animals are not.",
+   "src": {
+    "label": "What to expect",
+    "url": "https://www.austinridge.org/new"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "If you want kids programming, avoid the last service of the day. You can register your children online before you come, which saves time at check in. Families who need special needs support can use Embrace at any Christmas Eve service, and the church asks you to fill in a short form first."
+  ],
+  "links": [
+   {
+    "label": "Ridge Kids",
+    "url": "https://www.austinridge.org/kids"
+   },
+   {
+    "label": "Embrace",
+    "url": "https://www.austinridge.org/embrace"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Does Austin Ridge Bee Cave have Christmas Eve services on December 23?",
+   "Yes. The same three times run on Wednesday, December 23 and Thursday, December 24."
+  ],
+  [
+   "Which Austin Ridge Christmas Eve service has childcare?",
+   "Ridge Kids programming is at 1 PM and 3 PM on both days. There is none at 5 PM."
+  ],
+  [
+   "Is there a Spanish Christmas Eve service at Austin Ridge?",
+   "Spanish interpretation is offered on Wednesday, December 23 at the last service of the day, along with Ukrainian."
+  ],
+  [
+   "Do middle and high school students have their own service?",
+   "Not at Christmas. The church says Ridge Students, its middle and high school group, does not meet on Christmas Eve."
+  ]
+ ],
+ "ready": [
+  "Pre-register your kids online",
+  "Download the campus map to find the kids' building"
+ ],
+ "evidence": {
+  "story": "https://www.austinridge.org/next",
+  "transit": "https://www.austinridge.org/new",
+  "know": "https://www.austinridge.org/events/bcchristmas"
+ },
+ "checked": "2026-12-21"
+}

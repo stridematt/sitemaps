@@ -1,0 +1,89 @@
+{
+ "slug": "st-brigid-catholic-church-louisville-ky",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.sbsjlou.org/",
+  "quote": "Dec 24 04:00 PM Christmas Eve Mass",
+  "services": [
+   {
+    "time": "15:15",
+    "end": "",
+    "name": "St. Brigid Choir Christmas Concert",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "With choir",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Two Highlands churches, one Christmas",
+  "paras": [
+   "St. Brigid, on Hepburn Avenue, shares its priests, its parish school and its Christmas with St. James, a short drive away on Edenside Avenue. The two churches in Louisville's Highlands print one schedule, so it pays to check which building you want.",
+   "St. Brigid has the early Mass on Christmas Eve, with its own choir singing a short concert beforehand. St. James takes the evening and the late night. Both churches put Masses online: St. Brigid streams its 10:15 AM Sunday Mass and holy days, with an archive of past ones."
+  ],
+  "source": {
+   "label": "St. Brigid and St. James",
+   "url": "https://www.sbsjlou.org/"
+  },
+  "sources": [
+   {
+    "label": "Live stream",
+    "url": "https://www.sbsjlou.org/live-stream"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which church",
+   "p": "The 4 PM Mass is here at St. Brigid, 1520 Hepburn Avenue. The 5:30 and 11 PM Masses are at St. James, 1826 Edenside Avenue.",
+   "src": {
+    "label": "https://www.sbsjlou.org/",
+    "url": "https://www.sbsjlou.org/"
+   }
+  },
+  {
+   "h": "Go early for the music",
+   "p": "The choir's concert starts at 3:15 PM, 45 minutes before Mass.",
+   "src": {
+    "label": "https://www.sbsjlou.org/music/events-concerts",
+    "url": "https://www.sbsjlou.org/music/events-concerts"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Does St. Brigid have a late Mass on Christmas Eve?",
+   "No. The late one is at 11 PM at St. James, the sister church."
+  ],
+  [
+   "Is there music before the 4 PM Mass?",
+   "Yes, the St. Brigid Choir gives a Christmas concert at 3:15 PM."
+  ],
+  [
+   "Can I watch a Mass from St. Brigid online?",
+   "The parish streams St. Brigid Masses and keeps an archive on its live stream page."
+  ]
+ ],
+ "svc_notes": {
+  "15:15": "A short concert by the parish choir that leads into Mass.",
+  "16:00": "The one Christmas Eve Mass at St. Brigid."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 5:30 PM",
+   "what": "Christmas Eve Mass",
+   "where": "St. James, 1826 Edenside Ave",
+   "note": "Also at 11 PM, with music from 10:15 PM",
+   "url": "https://www.sbsjlou.org/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

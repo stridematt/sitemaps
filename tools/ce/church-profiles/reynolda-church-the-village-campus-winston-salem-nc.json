@@ -1,0 +1,145 @@
+{
+ "slug": "reynolda-church-the-village-campus-winston-salem-nc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://reynoldachurch.org/christmas/",
+  "quote": "The Village 3:00 · 5:00 · 7:00 pm 2200 Reynolda Rd, Winston-Salem",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Nothing wrong found. The ZIP code, 27106, is missing from our address.",
+ "transit": "The Village campus is on Reynolda Road, across the way from Wake Forest University. The church suggests coming up to 20 minutes ahead to park and find a seat, because these services fill quickly.",
+ "svc_notes": {
+  "15:00": "About 60 minutes of candlelit worship, carols and a message from the campus pastor.",
+  "17:00": "About 60 minutes of candlelit worship, carols and a message from the campus pastor.",
+  "19:00": "About 60 minutes of candlelit worship, carols and a message from the campus pastor."
+ },
+ "story": {
+  "title": "The original campus, across from Wake Forest",
+  "paras": [
+   "Reynolda Church is a congregation of the Evangelical Presbyterian Church, and The Village is where it started. The church says people have gathered to worship here for more than 100 years, and it describes the campus as a mix of old and new. Today Reynolda also meets in Clemmons, at the Jerry Long Family YMCA, and in Kernersville. A Spanish language congregation, Iglesia Reynolda, meets at The Village on Sundays at 11 AM.",
+   "This year the whole church has been working through Isaiah 9 under the title We Have Seen a Great Light, with reading guides for adults, students and children and one in Spanish. Candlelight on Christmas Eve is where that series has been heading. The last day of the reading plan falls on Christmas morning, so a family that picks up the kids edition can finish it together that day."
+  ],
+  "source": {
+   "label": "The Village campus",
+   "url": "https://reynoldachurch.org/village/"
+  },
+  "sources": [
+   {
+    "label": "Advent at Reynolda",
+    "url": "https://reynoldachurch.org/advent/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "How long",
+   "p": "The church says to plan on about 60 minutes.",
+   "src": {
+    "label": "Christmas at Reynolda",
+    "url": "https://reynoldachurch.org/christmas/"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "You will see everything from jeans to a jacket and tie, the church says.",
+   "src": {
+    "label": "Christmas at Reynolda",
+    "url": "https://reynoldachurch.org/christmas/"
+   }
+  },
+  {
+   "h": "Three campuses",
+   "p": "Clemmons has one service at 5 PM and Kernersville one at 3 PM, so check the address before you set out.",
+   "src": {
+    "label": "Christmas at Reynolda",
+    "url": "https://reynoldachurch.org/christmas/"
+   }
+  },
+  {
+   "h": "Questions",
+   "p": "Call the church office at 336-723-0716 about Christmas Eve.",
+   "src": {
+    "label": "Christmas at Reynolda",
+    "url": "https://reynoldachurch.org/christmas/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Reynolda has a free kids edition of its Advent guide, written for little ones and the grown ups who read with them. The Christmas page does not mention child care on Christmas Eve, so call the office if you need it."
+  ],
+  "links": [
+   {
+    "label": "Reynolda Kids",
+    "url": "https://reynoldachurch.org/kids/"
+   },
+   {
+    "label": "Advent guides",
+    "url": "https://reynoldachurch.org/advent/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "How long is the service?",
+   "About 60 minutes, according to the church."
+  ],
+  [
+   "Which Reynolda campus has the most services?",
+   "The Village, with three. Clemmons and Kernersville have one each."
+  ],
+  [
+   "What should we wear?",
+   "Whatever you are comfortable in. The church says jeans and jackets are both common."
+  ]
+ ],
+ "ready": [
+  "Check your map says 2200 Reynolda Rd, not the Clemmons or Kernersville campus"
+ ],
+ "evidence": {
+  "story": "https://reynoldachurch.org/village/",
+  "transit": "https://reynoldachurch.org/christmas/",
+  "know": "https://reynoldachurch.org/christmas/"
+ },
+ "checked": "2026-12-21",
+ "place": {
+  "street": "2200 Reynolda Rd",
+  "locality": "Winston-Salem",
+  "region": "NC",
+  "postal": "27106"
+ }
+}

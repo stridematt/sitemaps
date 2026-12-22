@@ -1,0 +1,168 @@
+{
+ "slug": "st-marys-amersham-and-all-saints-coleshill-amersham-uk",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.achurchnearyou.com/church/10/service-and-events/advent-christmas/",
+  "quote": "24 Dec 2026, 2:30 p.m.; 3 p.m.; 4:30 p.m.; 11 p.m.",
+  "services": [
+   {
+    "time": "14:30",
+    "end": "15:00",
+    "name": "St Mary's First Family Crib Service",
+    "note": "St Mary's, Old Amersham",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "15:30",
+    "name": "All Saints' Family Crib Service",
+    "note": "All Saints, Village Road, Coleshill, HP7 0LN",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:30",
+    "end": "17:00",
+    "name": "St Mary's Second Family Crib Service",
+    "note": "St Mary's, Old Amersham",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "St Mary's Midnight Mass",
+    "note": "St Mary's, Old Amersham; livestream planned on YouTube",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page shows only one of four Christmas Eve services. It misses the 2:30 PM crib service, the 3 PM crib service at All Saints in Coleshill and the 11 PM Midnight Mass. The times come from the parish's own entries on the Church of England's A Church Near You site; the parish website has no Christmas 2026 page that could be found. The page covers two churches in two villages, so each service needs its place named. Full address: Church Street, Old Amersham, HP7 0DB.",
+ "area": "Old Amersham",
+ "svc_notes": {
+  "14:30": "Half an hour at St Mary's, with children and young people helping to tell the Christmas story.",
+  "15:00": "The Coleshill version of the crib service, half an hour at All Saints on Village Road.",
+  "16:30": "The second St Mary's crib service, for families who cannot make the early one. Also half an hour.",
+  "23:00": "A peaceful hour of carols and communion at St Mary's to see in Christmas Day."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 2:30 PM",
+   "what": "Children's Christmas party",
+   "where": "St Mary's Church",
+   "note": "Crafts, games, food and a hot chocolate station; £5 per child, book on Eventbrite",
+   "url": "https://www.achurchnearyou.com/church/10/service-and-events/advent-christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "All Age Holy Communion",
+   "where": "All Saints, Coleshill",
+   "note": "",
+   "url": "https://www.achurchnearyou.com/church/10/service-and-events/advent-christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "All Age Holy Communion",
+   "where": "St Mary's, Old Amersham",
+   "note": "",
+   "url": "https://www.achurchnearyou.com/church/10/service-and-events/advent-christmas/"
+  }
+ ],
+ "story": {
+  "title": "Martyrs, John Knox and William Penn's courtship at St Mary's",
+  "paras": [
+   "St Mary's goes back to about 1140, on ground beside the River Misbourne that the parish believes was holy long before. Builders raised and widened it in the 14th and 15th centuries, and most of that shape remains. The flint skin is newer: it dates from about 1870, when Rector Edward Drake and his brother the squire set out to bring back the medieval layout. The Drakes had owned the town since around 1620, and their chapel is full of family memorials.",
+   "Some hard and odd history passed through. Townspeople who would not give up their Lollard beliefs were burned on the hill above, and are remembered as the Amersham Martyrs. John Knox preached here before fleeing Queen Mary. William Penn walked over from Penn to court his second wife. All Saints in the village of Coleshill, about 150 years old, shares the same parish."
+  ],
+  "source": {
+   "label": "St Mary's: A Little History",
+   "url": "https://stmaryschurchamersham.com/history/"
+  },
+  "sources": [
+   {
+    "label": "All Saints Coleshill history",
+    "url": "https://stmaryschurchamersham.com/history-coleshill/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Two churches",
+   "p": "Check the place as well as the time. St Mary's is on Church Street in Old Amersham. All Saints is on Village Road in Coleshill.",
+   "src": {
+    "label": "Advent and Christmas listings",
+    "url": "https://www.achurchnearyou.com/church/10/service-and-events/advent-christmas/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "St Mary's lists step free access, a hearing loop, large print, toilets and baby changing.",
+   "src": {
+    "label": "St Mary's facilities",
+    "url": "https://www.achurchnearyou.com/church/10/facilities/"
+   }
+  },
+  {
+   "h": "Looking round",
+   "p": "The church says it is open to visitors from 9am to 5pm, and it is dog friendly.",
+   "src": {
+    "label": "Find us",
+    "url": "https://www.achurchnearyou.com/church/10/find-us/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Three short crib services are spread over the afternoon in the two churches. Each lasts about half an hour, with local children helping to tell the story.",
+   "On December 22 there is a Christmas party at St Mary's with messy play and hot chocolate. Tickets are £5 a child and need booking."
+  ],
+  "links": [
+   {
+    "label": "Christmas services and party",
+    "url": "https://www.achurchnearyou.com/church/10/service-and-events/advent-christmas/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Are the two crib services at St Mary's the same?",
+   "They have the same description. One is at 2:30pm and the other at 4:30pm, so families can pick a time."
+  ],
+  [
+   "Is there a crib service in Coleshill?",
+   "Yes, at 3pm at All Saints on Village Road."
+  ],
+  [
+   "What time is Midnight Mass in Old Amersham?",
+   "It starts at 11pm at St Mary's and is listed as an hour, with carols and communion."
+  ],
+  [
+   "Do we need to book the crib services?",
+   "The listing mentions booking only for the children's party on 22 December."
+  ]
+ ],
+ "ready": [
+  "Check whether your service is in Old Amersham or Coleshill"
+ ],
+ "evidence": {
+  "story": "https://stmaryschurchamersham.com/history/",
+  "know": "https://www.achurchnearyou.com/church/10/facilities/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Church Street, Old Amersham, Buckinghamshire, HP7 0DB",
+ "place": {
+  "street": "Church Street",
+  "postal": "HP7 0DB"
+ }
+}

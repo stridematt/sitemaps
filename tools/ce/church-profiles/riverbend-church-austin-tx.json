@@ -1,0 +1,110 @@
+{
+ "slug": "riverbend-church-austin-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.riverbend.com/christmas",
+  "quote": "December 24 | Main Auditorium 2:00PM | 4:00PM | 6:00PM",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Christmas Eve at Riverbend",
+    "note": "Main Auditorium",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve at Riverbend",
+    "note": "Main Auditorium; livestreamed",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve at Riverbend",
+    "note": "Main Auditorium",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Keeping Christmas a little weird",
+  "paras": [
+   "Riverbend called its December series ATXMas, and explained it as a love letter to its city: a little different, unpretentious and never afraid to challenge convention. The first Christmas, it points out, was strange too.",
+   "The church sits above Loop 360 and treats music as seriously as Austin does. Singer songwriter Holly Frost and a band of local musicians play all three Christmas Eve services, and each one ends quietly, with Silent Night by candlelight. The church says it wants to meet people in the mess, and that you are welcome no matter what you believe."
+  ],
+  "source": {
+   "label": "Christmas at Riverbend",
+   "url": "https://www.riverbend.com/christmas"
+  },
+  "sources": [
+   {
+    "label": "Riverbend, about",
+    "url": "https://www.riverbend.com/about"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Children",
+   "p": "Children and babies stay with their parents in the service.",
+   "src": {
+    "label": "https://www.riverbend.com/christmas",
+    "url": "https://www.riverbend.com/christmas"
+   }
+  },
+  {
+   "h": "Online",
+   "p": "Only the 4 PM service is livestreamed.",
+   "src": {
+    "label": "https://www.riverbend.com/christmas",
+    "url": "https://www.riverbend.com/christmas"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Who is playing on Christmas Eve?",
+   "Holly Frost, a singer and songwriter, with other Austin musicians."
+  ],
+  [
+   "Is there childcare?",
+   "The church invites children and infants to join their parents at the services."
+  ],
+  [
+   "Is it candlelit?",
+   "Each service closes with Silent Night by candlelight."
+  ]
+ ],
+ "svc_notes": {
+  "14:00": "Live music from local players, ending with candles.",
+  "16:00": "The one to stream if you cannot be there.",
+  "18:00": "The last of three, after sunset."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "There is no separate program: babies and children come in with you. The music and the candles do most of the work."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Riverbend",
+    "url": "https://www.riverbend.com/christmas"
+   }
+  ]
+ },
+ "checked": "2026-12-21"
+}

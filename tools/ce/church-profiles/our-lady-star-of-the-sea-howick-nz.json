@@ -1,0 +1,120 @@
+{
+ "slug": "our-lady-star-of-the-sea-howick-nz",
+ "times": {
+  "status": "changed",
+  "source_url": "https://howickcatholic.org.nz/",
+  "quote": "Thursday 24 December: Vigil Mass @ 6:00 p.m.; Mass @ 9:30 p.m.",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Vigil Mass (Family Mass)",
+    "note": "Carols from 5:30 PM",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:30",
+    "end": "",
+    "name": "Mass during the Night",
+    "note": "Carols from 9:00 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The early Mass is at 6 PM, not 6:30 PM as on our page. Carols begin at 5:30 PM and 9 PM. Our address, 18 Parkhill Rd, is the parish office; the church is on the corner of Picton Street and Parkhill Road.",
+ "svc_notes": {
+  "18:00": "The parish calls this the Family Mass. Half an hour of carols comes first.",
+  "21:30": "The night Mass of Christmas, also with half an hour of carols beforehand."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22",
+   "what": "Reconciliation before Christmas",
+   "where": "",
+   "note": "See the parish website for the time",
+   "url": "https://howickcatholic.org.nz/"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Family Mass with carols",
+   "where": "",
+   "note": "The only Mass on Christmas Day",
+   "url": "https://howickcatholic.org.nz/"
+  }
+ ],
+ "story": {
+  "title": "A parish begun by soldier settlers and a French priest",
+  "paras": [
+   "Howick was settled in 1847 by the Royal New Zealand Fencibles, a corps recruited in England and Ireland to guard Auckland. About half of the 773 families were Irish Catholics, so Governor Grey granted an acre for a church and Bishop Pompallier bought four more beside it. A French Marist, Father Antoine Garin, arrived that October. In 1848 settlers and Māori helped him put up a kauri schoolroom, which served as the chapel for six years.",
+   "Father Henry Fynes spent 21 years here and built the first proper church, blessed in 1854. The wooden building lasted more than a century, until the stone church you see today replaced it in 1960. The old schoolroom stayed on as a hall until 1987, when its timber was returned to Umupuia Marae at Maraetai. Some parishioners still trace their families back to the Fencibles."
+  ],
+  "source": {
+   "label": "Howick Catholic Church: Our Story",
+   "url": "https://howickcatholic.org.nz/our-story/"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Finding the church",
+   "p": "Head for the corner of Picton Street and Parkhill Road. The office and parish centre are next to it at 18 Parkhill Road.",
+   "src": {
+    "label": "Howick Catholic Church",
+    "url": "https://howickcatholic.org.nz/"
+   }
+  },
+  {
+   "h": "Christmas Day",
+   "p": "There is one Mass, at 9 AM. The parish says there will be no Reconciliation on Saturday 26 December.",
+   "src": {
+    "label": "Howick Catholic Church",
+    "url": "https://howickcatholic.org.nz/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The parish names two family Masses this Christmas: the vigil on Christmas Eve and the morning Mass on Christmas Day. Both include carols."
+  ],
+  "links": [
+   {
+    "label": "Christmas Masses",
+    "url": "https://howickcatholic.org.nz/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What time do the carols start at Star of the Sea?",
+   "At 5:30 PM before the vigil Mass and at 9 PM before the night Mass."
+  ],
+  [
+   "Is there an evening Mass on Christmas Day in Howick?",
+   "No. The parish lists a single 9 AM Mass on 25 December."
+  ],
+  [
+   "Why is the church called Star of the Sea?",
+   "It is an old title for Mary used by sailors, who looked to her as a guiding light."
+  ]
+ ],
+ "ready": [
+  "Come for the carols half an hour before Mass"
+ ],
+ "evidence": {
+  "story": "https://howickcatholic.org.nz/our-story/",
+  "know": "https://howickcatholic.org.nz/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Corner of Picton Street and Parkhill Road, Howick, Auckland",
+ "place": {
+  "street": "Corner of Picton Street and Parkhill Road"
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "slug": "cathedral-basilica-of-saints-peter-and-paul-philadelphia-pa",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://cathedralphila.org/wp-content/uploads/2026/11/062-12-6-13-2026-bulletin-insert.pdf",
+  "quote": "5:00 PM Solemn Vigil Mass (English) and 7:30 PM Vigil Mass",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Solemn Vigil Mass",
+    "note": "In English",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:30",
+    "end": "",
+    "name": "Vigil Mass",
+    "note": "In English and Spanish",
+    "tags": [
+     "communion"
+    ],
+    "lang": "en, es"
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page should add that the 7:30 PM Mass is in English and Spanish and that carols start at 11 PM before Midnight Mass. The parking note can now cite the 2026 schedule.",
+ "transit": "You can park in the lot beside the cathedral, first come, first served. Enter from 17th Street and set your GPS to 222 North 17th Street. If it is full, the cathedral suggests the Gateway garage at Spring and 16th or the Sheraton garage.",
+ "svc_notes": {
+  "17:00": "The more formal of the two evening Masses, in English.",
+  "19:30": "One Mass in two languages, English and Spanish."
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Solemn Mass during the Night (Midnight Mass)",
+   "where": "",
+   "note": "A choral prelude of sacred music and carols starts at 11 PM",
+   "url": "https://cathedralphila.org/wp-content/uploads/2026/11/062-12-6-13-2026-bulletin-insert.pdf"
+  },
+  {
+   "when": "Fri, Dec 25 · 8:00 AM, 10:00 AM and 12:00 PM",
+   "what": "Christmas Day Masses",
+   "where": "",
+   "note": "Noon is the solemn Mass. There is no evening Mass.",
+   "url": "https://cathedralphila.org/wp-content/uploads/2026/11/062-12-6-13-2026-bulletin-insert.pdf"
+  },
+  {
+   "when": "Thu, Dec 31 · 11:00 PM",
+   "what": "New Year's Eve Holy Hour",
+   "where": "",
+   "note": "Leads into a solemn Mass at midnight",
+   "url": "https://cathedralphila.org/wp-content/uploads/2026/11/062-12-6-13-2026-bulletin-insert.pdf"
+  },
+  {
+   "when": "Fri, Jan 1 · 8:00 AM, 10:00 AM and 12:00 PM",
+   "what": "New Year's Day Masses",
+   "where": "",
+   "note": "Noon is the solemn Mass",
+   "url": "https://cathedralphila.org/wp-content/uploads/2026/11/062-12-6-13-2026-bulletin-insert.pdf"
+  }
+ ],
+ "story": {
+  "title": "Why the cathedral's windows are so high",
+  "paras": [
+   "Two years before the first stone was laid, anti-Catholic riots burned churches in Philadelphia. When the plans came, the windows sat only near the roofline. Local legend says a strong workman was told to throw stones as high as he could, and the windows went just above that mark. Some 8,000 people watched the cornerstone go in on September 6, 1846. Work stopped whenever money ran out, and the doors opened in November 1864.",
+   "Napoleon LeBrun was 25 when he became its architect and modeled it on San Carlo al Corso in Rome. Constantino Brumidi, who painted the United States Capitol, did the main frescoes. The cathedral says it is the largest Catholic church in Pennsylvania. Pope John Paul II came in 1979 and Pope Francis said Mass here in 2015."
+  ],
+  "source": {
+   "label": "About the Cathedral",
+   "url": "https://cathedralphila.org/about-the-cathedral/"
+  }
+ },
+ "know": [
+  {
+   "h": "Wheelchairs",
+   "p": "Three outside entrances have ramps, but only the door off the main parking lot has a push button. At the others someone has to open the door for you.",
+   "src": {
+    "label": "Cathedral home page",
+    "url": "https://cathedralphila.org/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The lot next to the cathedral is open to visitors on holy days and cannot be reserved.",
+   "src": {
+    "label": "Christmas schedule 2026",
+    "url": "https://cathedralphila.org/wp-content/uploads/2026/11/062-12-6-13-2026-bulletin-insert.pdf"
+   }
+  },
+  {
+   "h": "Seating",
+   "p": "The pews hold over 1,000 people, and extra chairs can bring that close to 1,500.",
+   "src": {
+    "label": "About the Cathedral",
+    "url": "https://cathedralphila.org/about-the-cathedral/"
+   }
+  },
+  {
+   "h": "Confession",
+   "p": "It is offered at 11:30 AM on weekdays in Advent.",
+   "src": {
+    "label": "Christmas schedule 2026",
+    "url": "https://cathedralphila.org/wp-content/uploads/2026/11/062-12-6-13-2026-bulletin-insert.pdf"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Christmas Eve Mass in Spanish at the Philadelphia cathedral?",
+   "The 7:30 PM Vigil Mass is in English and Spanish."
+  ],
+  [
+   "When should I get there for Midnight Mass at the Cathedral Basilica in Philadelphia?",
+   "A choral prelude with carols begins at 11 PM, an hour before Mass."
+  ],
+  [
+   "Is there an evening Mass on Christmas Day at the cathedral?",
+   "No. The last Mass that day is at noon."
+  ],
+  [
+   "Is the cathedral in Philadelphia wheelchair accessible?",
+   "Partly. The cathedral calls its access limited. Use the entrance off the main parking lot, which has a ramp and a push button door."
+  ]
+ ],
+ "ready": [
+  "Set your GPS to 222 North 17th Street for the parking lot"
+ ],
+ "evidence": {
+  "story": "https://cathedralphila.org/about-the-cathedral/",
+  "transit": "https://cathedralphila.org/visitor-information/",
+  "know": "https://cathedralphila.org/"
+ },
+ "checked": "2026-12-21"
+}

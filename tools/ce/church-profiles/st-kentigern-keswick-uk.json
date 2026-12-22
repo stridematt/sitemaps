@@ -1,0 +1,126 @@
+{
+ "slug": "st-kentigern-keswick-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.crosthwaitechurchkeswick.co.uk/",
+  "quote": "24 December Crosthwaite, Carols & Christmas Jumpers 6pm | Holy Communion 11pm",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Crosthwaite, Carols and Christmas Jumpers",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Holy Communion",
+    "note": "Late evening communion",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match the December 2026 list on the church home page (13 and 20 December fall on Sundays there, which fits 2026). Our address has no postcode. The church goes by Crosthwaite Church locally.",
+ "transit": "The church is on Church Lane, CA12 5QG. The parish says there is free parking near its Sunday School Room, which is close to the church.",
+ "svc_notes": {
+  "18:00": "Carols, with an invitation to turn up in a Christmas jumper.",
+  "23:00": "Holy Communion late on Christmas Eve."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Holy Communion",
+   "where": "Underskiddaw Church Room",
+   "note": "",
+   "url": "https://www.crosthwaitechurchkeswick.co.uk/"
+  },
+  {
+   "when": "Sun, Dec 27 · 10:30 AM",
+   "what": "Morning Worship",
+   "where": "Crosthwaite Church",
+   "note": "",
+   "url": "https://www.crosthwaitechurchkeswick.co.uk/"
+  }
+ ],
+ "story": {
+  "title": "A cross in a clearing, set up in 553",
+  "paras": [
+   "The name Crosthwaite tells the story. In the year 553, the church says, St Kentigern was driven out of Glasgow and set up his cross in a clearing here. An old word for a clearing is thwaite. In Scotland the same saint is better known as Mungo. The parish believes Christians have worshipped on this spot for nearly 1,500 years.",
+   "The churchyard holds some well known names. The Poet Laureate Robert Southey is buried here, and so is Canon Rawnsley, vicar of Crosthwaite and a co-founder of the National Trust. Bishop Treacy, remembered for his photographs of railways, lies here too, so families who love trains have a grave to look for. Today it is an evangelical Anglican parish that says it welcomes people of all traditions or none."
+  ],
+  "source": {
+   "label": "Crosthwaite Church history",
+   "url": "https://www.crosthwaitechurchkeswick.co.uk/history"
+  },
+  "sources": [
+   {
+    "label": "Crosthwaite Church history",
+    "url": "https://www.crosthwaitechurchkeswick.co.uk/history"
+   },
+   {
+    "label": "Crosthwaite churchyard",
+    "url": "https://www.crosthwaitechurchkeswick.co.uk/churchyard"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Looking round",
+   "p": "The building is usually open daily from 10 AM to 4 PM, but it is closed from 25 to 27 December except for services.",
+   "src": {
+    "label": "Crosthwaite Church home page",
+    "url": "https://www.crosthwaitechurchkeswick.co.uk/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The parish mentions free parking near the Sunday School Room, which is close to the church off Church Lane.",
+   "src": {
+    "label": "Rooms to hire",
+    "url": "https://www.crosthwaitechurchkeswick.co.uk/room-hire"
+   }
+  },
+  {
+   "h": "Christmas Day",
+   "p": "The parish list puts the Christmas morning communion at Underskiddaw Church Room, at 9 AM.",
+   "src": {
+    "label": "Crosthwaite Church home page",
+    "url": "https://www.crosthwaitechurchkeswick.co.uk/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is St Kentigern the same as Crosthwaite Church?",
+   "Yes. The church is dedicated to St Kentigern and is known in Keswick as Crosthwaite Church."
+  ],
+  [
+   "What should children wear to the 6 PM carols?",
+   "A Christmas jumper. It is in the name of the service."
+  ],
+  [
+   "Is Robert Southey buried here?",
+   "Yes. The church lists the Poet Laureate among the graves in its churchyard, along with Canon Rawnsley of the National Trust."
+  ]
+ ],
+ "ready": [
+  "Christmas jumpers on for the 6 PM carols"
+ ],
+ "evidence": {
+  "story": "https://www.crosthwaitechurchkeswick.co.uk/history",
+  "transit": "https://www.crosthwaitechurchkeswick.co.uk/room-hire",
+  "know": "https://www.crosthwaitechurchkeswick.co.uk/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Crosthwaite Church, Church Lane, Keswick, CA12 5QG",
+ "place": {
+  "street": "Crosthwaite Church",
+  "postal": "CA12 5QG"
+ },
+ "church_site": "https://www.crosthwaitechurchkeswick.co.uk/"
+}

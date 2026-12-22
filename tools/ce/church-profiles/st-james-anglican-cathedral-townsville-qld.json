@@ -1,0 +1,127 @@
+{
+ "slug": "st-james-anglican-cathedral-townsville-qld",
+ "times": {
+  "status": "changed",
+  "source_url": "https://stjamescathedral.org.au/",
+  "quote": "Family Christmas at 5pm and Christmas Vigil at 9pm",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Family Christmas service",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Vigil Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page has a 6 PM family service from a November bulletin. The cathedral's December posters, home page and December 20 bulletin all say 5 PM for the family service, plus a 9 PM vigil we did not list. The cathedral has moved to a new website, stjamescathedral.org.au.",
+ "transit": "The cathedral is on Melton Hill at 36 Cleveland Terrace, a landmark seen from much of the city. Its website does not give parking details, so ask on 0423 833 451 if you need a space close to the door.",
+ "svc_notes": {
+  "17:00": "The family service. Bring a plate if you can: the bulletin asks people to bring something to share afterward.",
+  "21:00": "The vigil Mass for Christmas, also with shared food afterward."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Eucharist",
+   "where": "St James' Cathedral",
+   "note": "",
+   "url": "https://stjamescathedral.org.au/"
+  },
+  {
+   "when": "Sun, Jan 3 · 7:30 AM and 9:00 AM",
+   "what": "Sunday Eucharist",
+   "where": "St James' Cathedral",
+   "note": "The 7:30 AM service starts again this day",
+   "url": "https://stjamescathedral.org.au/"
+  }
+ ],
+ "story": {
+  "title": "Two halves, one hill, and a cross of Coventry nails",
+  "paras": [
+   "Anglicans opened a plain timber church on this hill in 1871, inside a goat proof fence. It became the cathedral of a vast new diocese in 1878. The brick cathedral beside it was consecrated on October 27, 1892, unfinished and under a temporary roof. Cyclone Leonta tore that roof off in 1903 and flattened the old timber church, and the parish rebuilt with higher walls.",
+   "The nave and west front waited until 1959 and 1960, to a design by Louis Williams of Melbourne. The makers went back to the original clay pit for the bricks, but you can still see a slight change of colour where new meets old. Princess Alexandra visited during the work and gave a cross made of medieval nails from the bombed cathedral in Coventry. The organ, first built in Sheffield and rebuilt in 1992, is the only pipe organ in North Queensland, the cathedral says."
+  ],
+  "source": {
+   "label": "St James' Cathedral, history",
+   "url": "https://stjamescathedral.org.au/the-cathedral/history/"
+  },
+  "sources": [
+   {
+    "label": "The organ",
+    "url": "https://stjamescathedral.org.au/music/the-organ/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Bring something to share",
+   "p": "The December 20 bulletin asks people coming at 5 PM or 9 PM to bring food to share after the service.",
+   "src": {
+    "label": "Parish bulletin, December 20, 2026",
+    "url": "https://stjamescathedral.org.au/files/Parish-Bulletin-Fourth-Sunday-of-Advent-20-Dec-2026.pdf"
+   }
+  },
+  {
+   "h": "Looking around",
+   "p": "The cathedral is normally open on weekday mornings until noon, but closes to visitors in January apart from services.",
+   "src": {
+    "label": "St James' Cathedral",
+    "url": "https://stjamescathedral.org.au/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The cathedral has put a Christmas activity booklet for young people on its website to download. It also has a self guided set of challenges for ages 6 and up, which takes 45 to 60 minutes, for a day when the building is open."
+  ],
+  "links": [
+   {
+    "label": "Christmas activities (PDF)",
+    "url": "https://stjamescathedral.org.au/files/Children-s-Workbook-25-Dec-2026.pdf"
+   },
+   {
+    "label": "Tour the cathedral",
+    "url": "https://stjamescathedral.org.au/the-cathedral/tour/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is the family service at 5 PM or 6 PM?",
+   "It is at 5 PM. The cathedral's December posters and bulletin all give that time."
+  ],
+  [
+   "Is there a midnight service?",
+   "No midnight service is listed. The late service on Christmas Eve is the vigil at 9 PM."
+  ],
+  [
+   "Why are the bricks two different colours?",
+   "The front half was added in 1959 and 1960. The bricks came from the same clay pit, but the older ones had aged."
+  ]
+ ],
+ "ready": [
+  "A plate of food to share after the service"
+ ],
+ "evidence": {
+  "story": "https://stjamescathedral.org.au/the-cathedral/history/",
+  "transit": "https://stjamescathedral.org.au/contact/",
+  "know": "https://stjamescathedral.org.au/files/Parish-Bulletin-Fourth-Sunday-of-Advent-20-Dec-2026.pdf"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://stjamescathedral.org.au/"
+}

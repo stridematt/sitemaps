@@ -1,0 +1,200 @@
+{
+ "slug": "cathedral-of-saint-thomas-more-arlington-va",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.cathedralstm.org/2026/12/christmas-and-new-years-at-the-cathedral/",
+  "quote": "4:00 p.m. Mass with Youth Choir 6:00 p.m. 7:30 p.m. Misa en Español",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "With the Youth Choir",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:30",
+    "end": "",
+    "name": "Misa en Español",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": "Spanish"
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Mass During the Night",
+    "note": "Bishop Michael F. Burbidge; carols from 9:15 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The four Christmas Masses on our page are right. The church also lists a 10 AM daily Mass on Dec 24. Our tradition field is empty: it is the Catholic cathedral of the Diocese of Arlington. The choir at 4 PM is the Youth Choir.",
+ "tradition": "Catholic",
+ "transit": "The cathedral is just off Glebe Road near Ballston and Virginia Square. The main lot is on the north side, reached from Cathedral Lane or Glebe Road.",
+ "svc_notes": {
+  "16:00": "The Youth Choir sings.",
+  "19:30": "Celebrated in Spanish.",
+  "22:00": "Bishop Burbidge celebrates and preaches. Carols and a musical prelude begin at 9:15 PM."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 10:00 AM",
+   "what": "Daily Mass",
+   "where": "",
+   "note": "The one weekday Mass that morning, not a Christmas vigil",
+   "url": ""
+  },
+  {
+   "when": "Mon, Dec 21 · 6:00 PM",
+   "what": "Extra confessions",
+   "where": "",
+   "note": "Until 7 PM",
+   "url": "https://www.cathedralstm.org/2026/12/christmas-and-new-years-at-the-cathedral/"
+  },
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Extra confessions",
+   "where": "",
+   "note": "Until 7 PM",
+   "url": "https://www.cathedralstm.org/2026/12/christmas-and-new-years-at-the-cathedral/"
+  },
+  {
+   "when": "Fri, Dec 25 · 7:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.cathedralstm.org/2026/12/christmas-and-new-years-at-the-cathedral/"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Mass During the Day",
+   "where": "",
+   "note": "Bishop Michael F. Burbidge",
+   "url": "https://www.cathedralstm.org/2026/12/christmas-and-new-years-at-the-cathedral/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "With the Cathedral Choir",
+   "url": "https://www.cathedralstm.org/2026/12/christmas-and-new-years-at-the-cathedral/"
+  },
+  {
+   "when": "Fri, Dec 25 · 12:30 PM",
+   "what": "Misa en Español",
+   "where": "",
+   "note": "",
+   "url": "https://www.cathedralstm.org/2026/12/christmas-and-new-years-at-the-cathedral/"
+  }
+ ],
+ "story": {
+  "title": "From a basement church to the seat of a bishop",
+  "paras": [
+   "St. Thomas More began in 1938, when Father Edwin Lee was sent to start a parish for a fast growing Arlington. Its first members included many military, diplomatic and government families. From 1950 to 1961 they worshipped in a lower level crypt church. The cross shaped church above it was dedicated on December 9, 1961.",
+   "In 1974 the Diocese of Arlington was created and the parish church became its cathedral. A Mass in Spanish was added in 1990 and is still part of the Christmas schedule. The latest renovation ended in August 2024, and the new altar was dedicated that September at the diocese's fiftieth anniversary Mass. The old crypt church lives on as Burke Hall, where parishioners meet for coffee and doughnuts."
+  ],
+  "source": {
+   "label": "About the cathedral parish",
+   "url": "https://www.cathedralstm.org/about/about-the-cathedral-parish/"
+  },
+  "sources": [
+   {
+    "label": "Parish history",
+    "url": "https://www.cathedralstm.org/about/parish-history/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The church describes ample parking in front of the north side. The school lot is usually open on weekends, but Christmas Eve is a Thursday this year.",
+   "src": {
+    "label": "Plan your visit",
+    "url": "https://www.cathedralstm.org/visit/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Two marked accessible entrances are on the northwest side, one by the parking lot and one around the corner next to the elevator.",
+   "src": {
+    "label": "Plan your visit",
+    "url": "https://www.cathedralstm.org/visit/"
+   }
+  },
+  {
+   "h": "Restrooms",
+   "p": "An accessible restroom is behind the altar, and more are downstairs in Burke Hall by stairs or elevator.",
+   "src": {
+    "label": "Plan your visit",
+    "url": "https://www.cathedralstm.org/visit/"
+   }
+  },
+  {
+   "h": "No confessions on Christmas Eve",
+   "p": "Confessions, Adoration and Evening Prayer are not offered on December 24, so come on December 21 or 23, 6 to 7 PM.",
+   "src": {
+    "label": "Christmas schedule",
+    "url": "https://www.cathedralstm.org/2026/12/christmas-and-new-years-at-the-cathedral/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM Mass is the one with young voices, since the Youth Choir sings. Hymnals and Mass guides are in every pew, and the church says children are welcome at any Mass."
+  ],
+  "links": [
+   {
+    "label": "Plan your visit",
+    "url": "https://www.cathedralstm.org/visit/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Mass has the children's voices?",
+   "The 4 PM Mass, sung by the Youth Choir."
+  ],
+  [
+   "Is there a Mass in Spanish?",
+   "Yes, at 7:30 PM on Christmas Eve and 12:30 PM on Christmas Day."
+  ],
+  [
+   "Which Mass does the bishop celebrate?",
+   "Bishop Michael F. Burbidge celebrates at 10 PM on Christmas Eve and 9 AM on Christmas Day."
+  ],
+  [
+   "Is there a midnight Mass?",
+   "The schedule does not show one. The late Mass is at 10 PM, with carols from 9:15 PM."
+  ]
+ ],
+ "ready": [
+  "Come by 9:15 PM if you want the carols before the late Mass"
+ ],
+ "evidence": {
+  "story": "https://www.cathedralstm.org/about/about-the-cathedral-parish/",
+  "transit": "https://www.cathedralstm.org/visit/",
+  "know": "https://www.cathedralstm.org/visit/"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,104 @@
+{
+ "slug": "alexandria-presbyterian-church-alexandria-va",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://alexandriapres.org/event/christmas-eve-service-3/",
+  "quote": "Our Christmas Eve services will be at 4:30 p.m. and 6:30 p.m.",
+  "services": [
+   {
+    "time": "16:30",
+    "end": "18:00",
+    "name": "Christmas Eve Service",
+    "note": "Candlelight; no childcare",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "20:00",
+    "name": "Christmas Eve Service",
+    "note": "Candlelight; no childcare",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Thirty six years of borrowed rooms, then a home",
+  "paras": [
+   "Alexandria Presbyterian was founded in 1986 and spent its first decades as a tenant: at the Campagna Center on South Washington Street, then at a hall on Russell Road, then with Del Ray Baptist Church. Its senior pastor has led it since 1990.",
+   "In July 2022 the congregation finally moved into a building of its own at 1300 West Braddock Road, with a sanctuary for nearly 500 people, 16 classrooms, a fellowship hall and its own parking lot. It calls itself a church of sinners, bound together by the Gospel, and says families with children fill it."
+  ],
+  "source": {
+   "label": "The building project",
+   "url": "https://www.alexandriapres.org/building/"
+  },
+  "sources": [
+   {
+    "label": "Alexandria Presbyterian",
+    "url": "https://alexandriapres.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Children and candles",
+   "p": "Everyone holds a candle. The church asks parents to help children with theirs, and has battery candles for them.",
+   "src": {
+    "label": "https://alexandriapres.org/event/christmas-eve-service-3/",
+    "url": "https://alexandriapres.org/event/christmas-eve-service-3/"
+   }
+  },
+  {
+   "h": "Childcare",
+   "p": "None on Christmas Eve.",
+   "src": {
+    "label": "https://alexandriapres.org/event/christmas-eve-service-3/",
+    "url": "https://alexandriapres.org/event/christmas-eve-service-3/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The church has its own lot, for just under 100 cars.",
+   "src": {
+    "label": "https://www.alexandriapres.org/building/",
+    "url": "https://www.alexandriapres.org/building/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Are the two services the same?",
+   "The church announces them together as one candlelight service at two times."
+  ],
+  [
+   "Can we watch online?",
+   "The event page has a link to watch live."
+  ],
+  [
+   "Is there a nursery?",
+   "Not on Christmas Eve. Children stay with their families."
+  ]
+ ],
+ "tradition": "Presbyterian",
+ "transit": "Park in the church lot at 1300 West Braddock Road.",
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "There is no childcare, by design: children sit with their parents, and battery operated candles are there for small hands."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve service",
+    "url": "https://alexandriapres.org/event/christmas-eve-service-3/"
+   }
+  ]
+ },
+ "checked": "2026-12-21"
+}

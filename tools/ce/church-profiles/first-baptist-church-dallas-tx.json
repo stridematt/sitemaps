@@ -1,0 +1,142 @@
+{
+ "slug": "first-baptist-church-dallas-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://firstdallas.org/christmas/",
+  "quote": "Christmas Eve Service Thursday, December 24 | 3 & 5pm",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Worship Center; Play & Learn for infants through PreK",
+    "tags": [
+     "family",
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Worship Center; Play & Learn for infants through PreK",
+    "tags": [
+     "family",
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are now confirmed: the page says Thursday, December 24. The note on our page that it is not confirmed until the page states 2026 consistently can go. The site gives its founding as 1868 in the history text and Est. 1867 in the footer; the story uses the history text.",
+ "transit": "The church is downtown at 1707 San Jacinto. It says weekday parking is free in the Horner Family Center Garage; its page does not give separate parking details for Christmas Eve.",
+ "svc_notes": {
+  "15:00": "Christmas hymns, the Lord's Supper and candlelight to close, in the Worship Center.",
+  "17:00": "The same order as the earlier service: hymns, the Lord's Supper and candlelight."
+ },
+ "story": {
+  "title": "Downtown Dallas since 1868",
+  "paras": [
+   "A small group of believers started First Baptist in 1868 because they wanted a Baptist church in downtown Dallas. Their sanctuary went up in 1890 and was the main place of worship for well over a century. When the campus was renovated in 2013, the old building was kept as a second worship center and a downtown landmark.",
+   "Two long remembered pastors, George W. Truett and W.A. Criswell, shaped the church, and the chapel used for band led worship carries Truett's name. Dr. Robert Jeffress has been pastor since 2007. The church counts 16,000 members, and its choir and orchestra lead worship on Sunday mornings. December here also includes a large Christmas concert with a living Nativity, and carols by the ice rink at Main Street Garden Park."
+  ],
+  "source": {
+   "label": "Who we are, First Baptist Dallas",
+   "url": "https://firstdallas.org/who-we-are/"
+  },
+  "sources": [
+   {
+    "label": "Who we are, First Baptist Dallas",
+    "url": "https://firstdallas.org/who-we-are/"
+   },
+   {
+    "label": "Christmas at First Dallas",
+    "url": "https://firstdallas.org/christmas/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Bags",
+   "p": "Backpacks are not allowed on campus.",
+   "src": {
+    "label": "I'm New page",
+    "url": "https://firstdallas.org/im-new/"
+   }
+  },
+  {
+   "h": "Children",
+   "p": "Play & Learn is open for infants through PreK. All other children stay in the service with their families.",
+   "src": {
+    "label": "Christmas at First Dallas",
+    "url": "https://firstdallas.org/christmas/"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "You will see suits and dresses next to jeans and T-shirts.",
+   "src": {
+    "label": "I'm New page",
+    "url": "https://firstdallas.org/im-new/"
+   }
+  },
+  {
+   "h": "Watch from home",
+   "p": "The service streams at icampus.firstdallas.org.",
+   "src": {
+    "label": "Christmas at First Dallas",
+    "url": "https://firstdallas.org/christmas/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The Horner Family Center Garage is free on weekdays, the church says. Christmas Eve is a Thursday.",
+   "src": {
+    "label": "I'm New page",
+    "url": "https://firstdallas.org/im-new/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Babies through PreK can go to Play & Learn. Older children worship with you and will be there for the candle lighting at the end. If you pack for the little ones, bring something other than a backpack, since those are not allowed on campus."
+  ],
+  "links": [
+   {
+    "label": "Plan your visit",
+    "url": "https://firstdallas.org/im-new/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is communion part of the Christmas Eve service?",
+   "Yes. The church says each service includes the Lord's Supper."
+  ],
+  [
+   "Which building is it in?",
+   "The Worship Center, for both services."
+  ],
+  [
+   "Can I bring a backpack?",
+   "No. The church does not allow backpacks on campus."
+  ],
+  [
+   "Can we watch online?",
+   "Yes, at icampus.firstdallas.org."
+  ]
+ ],
+ "ready": [
+  "Leave backpacks at home or in the car"
+ ],
+ "evidence": {
+  "story": "https://firstdallas.org/who-we-are/",
+  "transit": "https://firstdallas.org/im-new/",
+  "know": "https://firstdallas.org/im-new/"
+ },
+ "checked": "2026-12-21"
+}

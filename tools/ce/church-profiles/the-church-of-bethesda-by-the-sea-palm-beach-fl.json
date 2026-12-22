@@ -1,0 +1,137 @@
+{
+ "slug": "the-church-of-bethesda-by-the-sea-palm-beach-fl",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.bbts.org/christmas",
+  "quote": "4:00 p.m. Christmas Pageant and Holy Eucharist",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Pageant and Holy Eucharist",
+    "note": "",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Festal Holy Eucharist",
+    "note": "Prelude at 6:35 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Festal Holy Eucharist",
+    "note": "Prelude at 9:35 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "A church you once reached by boat",
+  "paras": [
+   "Bethesda began in 1889, when four people met on the shore of Lake Worth. The Reverend Joseph Mulford came down from Troy, New York, to start a mission for the few winter residents, in a simple wooden building that could be reached only by water. A second church followed in 1896. It still stands nearby, and is now a private home.",
+   "The church you see today was begun in 1925 under Canon James Townsend Russell, who had served at the National Cathedral. Inside, the choir and instrumentalists are a large part of Christmas: they play for 25 minutes before both evening services, and return on December 27 for lessons and carols."
+  ],
+  "source": {
+   "label": "Bethesda-by-the-Sea, history",
+   "url": "https://www.bbts.org/history"
+  },
+  "sources": [
+   {
+    "label": "Christmas at Bethesda",
+    "url": "https://www.bbts.org/christmas"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "It fills up",
+   "p": "Christmas services often fill the nave. Overflow seats are in the Parish Hall and the Garth, with the service streamed on screens.",
+   "src": {
+    "label": "https://www.bbts.org/christmas",
+    "url": "https://www.bbts.org/christmas"
+   }
+  },
+  {
+   "h": "Drop off",
+   "p": "There is a circular drive on Via Bethesda, with a step free way in and accessible parking on that street.",
+   "src": {
+    "label": "https://www.bbts.org/where-to-park",
+    "url": "https://www.bbts.org/where-to-park"
+   }
+  },
+  {
+   "h": "Music first",
+   "p": "Preludes begin at 6:35 PM and 9:35 PM.",
+   "src": {
+    "label": "https://www.bbts.org/christmas",
+    "url": "https://www.bbts.org/christmas"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which service has the pageant?",
+   "4 PM, with communion."
+  ],
+  [
+   "What if the church is full?",
+   "You will be seated in the Parish Hall or the Garth, where the service is shown on a screen."
+  ],
+  [
+   "Are the 7 PM and 10 PM services different?",
+   "Both are listed the same way: communion with a sermon, choir and instruments."
+  ],
+  [
+   "Is there a service on Christmas Day?",
+   "Yes, at 11 AM, with sermon and choir."
+  ]
+ ],
+ "transit": "Street parking surrounds the church. For wheelchairs, use the circular drive on Via Bethesda.",
+ "svc_notes": {
+  "16:00": "Children act out the nativity, followed by communion.",
+  "19:00": "With sermon, choir and instruments.",
+  "22:00": "The same festal service, late in the evening."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM service has the Christmas pageant."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Bethesda",
+    "url": "https://www.bbts.org/christmas"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day Holy Eucharist",
+   "where": "",
+   "note": "Sermon and choir",
+   "url": "https://www.bbts.org/christmas"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "Christmas Lessons and Carols",
+   "where": "",
+   "note": "",
+   "url": "https://www.bbts.org/christmas"
+  }
+ ],
+ "checked": "2026-12-21"
+}

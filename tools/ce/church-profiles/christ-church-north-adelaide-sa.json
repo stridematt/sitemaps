@@ -1,0 +1,135 @@
+{
+ "slug": "christ-church-north-adelaide-sa",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://ccna.asn.au/christmas",
+  "quote": "24 December · 3.00 pm Messy Christmas",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Messy Christmas",
+    "note": "Activities, worship and a shared meal; free",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Midnight Mass",
+    "note": "Traditional choral Eucharist",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "",
+ "transit": "Enter from 62 to 72 Jeffcott Street, through the doors on the southern side of the church. There is no parking on site; use the surrounding streets and check the signs.",
+ "svc_notes": {
+  "15:00": "All ages together, with creative activities, worship and a shared meal. This year's theme is Powerlessness at Christmas. It is free and you register when you arrive.",
+  "23:00": "A traditional choral Eucharist to bring in Christmas Day."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Choral Eucharist",
+   "where": "Christ Church North Adelaide",
+   "note": "Hymns, choir and communion",
+   "url": "https://ccna.asn.au/christmas"
+  }
+ ],
+ "story": {
+  "title": "Adelaide's first stand-in cathedral",
+  "paras": [
+   "North Adelaide residents had already raised £1,100 for a church when Augustus Short, the first Bishop of Adelaide, arrived in December 1847. He laid the foundation stone the following June, and Christ Church was consecrated on December 29, 1849, free of debt. For its first 28 years it served as the city's pro-cathedral, a cathedral in waiting, until St Peter's opened in 1877.",
+   "The bishop's chair he brought from England is still here, and was used to install the first nine bishops of Adelaide. The building has the round arches of the Norman style and walls of limestone quarried beside the River Torrens. A newer piece to find with children is the 2011 pulpit, where a man, a lion, an ox and an eagle are engraved in onyx, one for each Gospel writer. Services still use the Book of Common Prayer."
+  ],
+  "source": {
+   "label": "Christ Church, our history",
+   "url": "https://ccna.asn.au/about-us/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Church, art and architecture",
+    "url": "https://ccna.asn.au/church-art-and-architecture/"
+   },
+   {
+    "label": "Visit Christ Church",
+    "url": "https://ccna.asn.au/visit-us/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Access",
+   "p": "Step free entry is by the south-east door, and there is an accessible toilet. A Wi-Fi hearing system works through your phone; a welcomer can help set it up.",
+   "src": {
+    "label": "Visit Christ Church",
+    "url": "https://ccna.asn.au/visit-us/"
+   }
+  },
+  {
+   "h": "Booking",
+   "p": "No tickets or booking for any Christmas service. For Messy Christmas you give your details on arrival.",
+   "src": {
+    "label": "Christmas at Christ Church 2026",
+    "url": "https://ccna.asn.au/christmas"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "People who receive communion in their own church may do so here. Others can come up for a blessing or stay seated.",
+   "src": {
+    "label": "Visit Christ Church",
+    "url": "https://ccna.asn.au/visit-us/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Messy Christmas is the one planned for children. A parent or guardian stays with them the whole time. Baby changing facilities are available, and if you come to a service in the church there are activity packs at the back."
+  ],
+  "links": [
+   {
+    "label": "Children and families",
+    "url": "https://ccna.asn.au/children-and-families/"
+   },
+   {
+    "label": "Messy Church",
+    "url": "https://ccna.asn.au/messy-church-at-christ-church/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What is Messy Christmas?",
+   "It is the Christmas edition of Messy Church: activities, Bible story, worship and a shared meal for all ages."
+  ],
+  [
+   "Can I drop my children off at Messy Christmas?",
+   "No. The church says a parent or guardian stays with children throughout."
+  ],
+  [
+   "Does Messy Christmas cost anything?",
+   "No, it is free, meal included."
+  ],
+  [
+   "Which door do we use?",
+   "The doors on the southern side, reached from Jeffcott Street. For step free entry use the south-east door."
+  ]
+ ],
+ "ready": [
+  "Allow extra time to find a street park"
+ ],
+ "evidence": {
+  "story": "https://ccna.asn.au/about-us/our-history/",
+  "transit": "https://ccna.asn.au/visit-us/",
+  "know": "https://ccna.asn.au/visit-us/"
+ },
+ "checked": "2026-12-21"
+}

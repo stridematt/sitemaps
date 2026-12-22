@@ -1,0 +1,167 @@
+{
+ "slug": "northstowe-church-network-cambridge-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.northstowe.church/connect/christmas",
+  "quote": "Christmas Eve, 11.40pm – Christmas Day, 12.20am",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Eve Christingle",
+    "note": "In the school; online sign up",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:40",
+    "end": "00:20",
+    "name": "Midnight Campfire Communion for Christmas",
+    "note": "Outdoors by the fire, moving into the school in bad weather",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match; the Christmas page loads them from the church's ChurchSuite calendar. Place is wrong on our page: this church is in the new town of Northstowe, not in Cambridge, and it has no building of its own. Both services are at The Pathfinder CofE Primary School.",
+ "tradition": "Anglican, Baptist and United Reformed partnership",
+ "area": "Northstowe",
+ "transit": "Visitors can normally use the car park at The Pathfinder School in the evenings and at weekends, with Blue Badge spaces and covered cycle racks by the main entrance. For events in the hall the team usually opens the hall side door.",
+ "svc_notes": {
+  "16:00": "Year 5 and 6 pupils plan and lead it with Revd Beth Cope. You make your own Christingle, sing carols and watch a comedy sketch by the school's Hall Monitors. The theme is Christmas Round the World, and materials are provided.",
+  "23:40": "About forty minutes around a fire under the night sky, with the Christmas story, prayer and communion. You can receive, ask for a blessing or simply be there."
+ },
+ "also": [
+  {
+   "when": "Until Thu, Dec 24",
+   "what": "Advent Windows trail",
+   "where": "",
+   "note": "A new decorated window each day around the town, from 4 PM",
+   "url": "https://www.northstowe.church/advent"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Morning Celebration",
+   "where": "The Pathfinder CofE Primary School",
+   "note": "Breakfast pastries, carols and story. Booking helps with catering but is not essential",
+   "url": "https://www.northstowe.church/connect/christmas"
+  },
+  {
+   "when": "Sun, Jan 3 · 10:00 AM",
+   "what": "Pathfinder Church morning service",
+   "where": "The Pathfinder CofE Primary School",
+   "note": "",
+   "url": "https://www.northstowe.church/"
+  }
+ ],
+ "story": {
+  "title": "A church growing up with a brand new town",
+  "paras": [
+   "Northstowe is a new town still being built, and its church is new as well. The Network joins Anglican, Baptist and United Reformed traditions and has no church building yet. People gather in a primary school, in homes and out of doors. Revd Dr Beth Cope, the pioneer minister, has lived here since 2018. Before ordination she was a mineral physicist with a Cambridge doctorate.",
+   "Its Christmas customs are young too. Households, schools and community groups each light an Advent window, one a night, until the trail crosses the town. Christmas Eve ends around a campfire. A building may come next: the district council's cabinet has agreed to move forward with a 999 year lease of a lakeside site, where the Network hopes to put up a Chapel by the Lake. It holds a Silver Eco Church award, given in 2025."
+  ],
+  "source": {
+   "label": "Northstowe Church Network",
+   "url": "https://www.northstowe.church/"
+  },
+  "sources": [
+   {
+    "label": "Northstowe Church Network",
+    "url": "https://www.northstowe.church/"
+   },
+   {
+    "label": "Team",
+    "url": "https://www.northstowe.church/about/team"
+   },
+   {
+    "label": "Christmas in Northstowe",
+    "url": "https://www.northstowe.church/connect/christmas"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Wrap up warm",
+   "p": "The late communion is outdoors. If the weather is really unkind it moves inside the school.",
+   "src": {
+    "label": "Christmas in Northstowe",
+    "url": "https://www.northstowe.church/connect/christmas"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The school has a step free entrance, wide doorways, Blue Badge spaces and an accessible toilet with baby changing.",
+   "src": {
+    "label": "Venues, access and inclusion",
+    "url": "https://www.northstowe.church/about/access-and-inclusion"
+   }
+  },
+  {
+   "h": "Hearing loop",
+   "p": "There is one in the school hall. The church asks you to tell them ahead if you need it.",
+   "src": {
+    "label": "Venues, access and inclusion",
+    "url": "https://www.northstowe.church/about/access-and-inclusion"
+   }
+  },
+  {
+   "h": "Getting in",
+   "p": "School doors are kept secure. If the door has been closed, wave and someone will let you in.",
+   "src": {
+    "label": "Venues, access and inclusion",
+    "url": "https://www.northstowe.church/about/access-and-inclusion"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Christingle is made for all ages, with children running much of it. At Christmas morning the church invites children to bring a favourite present to show. A quiet space and colouring materials are part of the usual set up at the school."
+  ],
+  "links": [
+   {
+    "label": "Christmas in Northstowe",
+    "url": "https://www.northstowe.church/connect/christmas"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Where does Northstowe Church Network meet?",
+   "At The Pathfinder CofE Primary School on Pathfinder Way, CB24 1AA. The church does not have its own building yet."
+  ],
+  [
+   "Do we need to bring an orange for the Christingle?",
+   "No. The church says all Christingle materials are provided."
+  ],
+  [
+   "Is the midnight communion really outside?",
+   "Yes, around a fire beside the school, unless the weather forces it indoors."
+  ],
+  [
+   "Do I have to take communion?",
+   "No. You can join in according to your own tradition, receive a blessing or just be present."
+  ]
+ ],
+ "ready": [
+  "Coats, hats and gloves for the campfire",
+  "Sign up online for the Christingle"
+ ],
+ "evidence": {
+  "story": "https://www.northstowe.church/",
+  "transit": "https://www.northstowe.church/about/access-and-inclusion",
+  "know": "https://www.northstowe.church/about/access-and-inclusion",
+  "times": "https://northstowe.churchsuite.com/embed/calendar/json"
+ },
+ "checked": "2026-12-21",
+ "address_line": "The Pathfinder CofE Primary School, Pathfinder Way, Northstowe, CB24 1AA",
+ "place": {
+  "street": "The Pathfinder CofE Primary School",
+  "postal": "CB24 1AA"
+ },
+ "church_site": "https://www.northstowe.church/"
+}

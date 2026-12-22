@@ -1,0 +1,158 @@
+{
+ "slug": "hull-minster-hull-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://hullminster.org/christmas",
+  "quote": "Midnight Holy Communion 24th December 11:30pm",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Crib Family Service",
+    "note": "A family nativity service",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Midnight Holy Communion",
+    "note": "Doors open at 11 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page tags the 3 PM crib service as communion, which the Minster does not say, and leaves the tag off the 11:30 PM service, which is Holy Communion.",
+ "transit": "Hull Paragon Interchange, for trains and buses, is a 10 to 15 minute walk. There are 12 paid spaces beside the church on North Church Side, metered street parking, and the King William multi-storey 50 metres away.",
+ "svc_notes": {
+  "15:00": "A family nativity service at the crib.",
+  "23:30": "The Minster's traditional Christmas Eve communion. Doors open at 11 PM."
+ },
+ "also": [
+  {
+   "when": "Through Thu, Dec 24",
+   "what": "Lord Mayor's Christmas Tree Festival",
+   "where": "Hull Minster",
+   "note": "Trees decorated by local groups for the Lord Mayor's charities; visiting ends at 4 PM on December 24",
+   "url": "https://hullminster.org/christmas"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Holy Communion",
+   "where": "Hull Minster",
+   "note": "",
+   "url": "https://hullminster.org/christmas"
+  },
+  {
+   "when": "Wed, Jan 6 · 7:30 PM",
+   "what": "Eucharist for the Feast of the Epiphany",
+   "where": "St Mary's Church, Lowgate",
+   "note": "At the neighbouring church, not the Minster",
+   "url": "https://hullminster.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "Hull's giant parish church, begun in 1285",
+  "paras": [
+   "Building started in 1285, and the Minster says its size shows the ambition and faith of medieval kings and merchants. It calls itself England's largest parish church and Hull's most historic building. For most of its life it was Holy Trinity; Archbishop John Sentamu renamed it a minster in May 2017 in recognition of its work for the city.",
+   "The Grand Organ is as big as a house, with 104 speaking stops, more than 4,000 pipes and some that date from 1711. Among the stained glass are windows with warships, tanks and biplanes hidden in them. The great west window has temporary repairs this winter: a rugby ball hit it in February 2026, and the Minster is raising money to mend it and others properly."
+  ],
+  "source": {
+   "label": "Hull Minster, tours and history",
+   "url": "https://hullminster.org/tours"
+  },
+  "sources": [
+   {
+    "label": "Being a Minster",
+    "url": "https://hullminster.org/being-a-minster"
+   },
+   {
+    "label": "The Grand Organ",
+    "url": "https://hullminster.org/the-grand-organ"
+   },
+   {
+    "label": "Stained glass appeal",
+    "url": "https://hullminster.org/stainedglasswindowappeal"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Step free entrance",
+   "p": "Use the West Doors on Trinity Square. If they are closed, the way in is the North Door opposite the market, which has a ramp, a small step and heavy doors.",
+   "src": {
+    "label": "Hull Minster accessibility statement",
+    "url": "https://hullminster.org/s/Accessibility-Statement-Hull-Minster-with-photographs.pdf"
+   }
+  },
+  {
+   "h": "Borrow on the day",
+   "p": "The welcome desk lends ear defenders, and there is one wheelchair. Accessible toilet and baby changing are near the café.",
+   "src": {
+    "label": "Hull Minster accessibility statement",
+    "url": "https://hullminster.org/s/Accessibility-Statement-Hull-Minster-with-photographs.pdf"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "Gluten free wafers and alcohol free wine are available.",
+   "src": {
+    "label": "Hull Minster accessibility statement",
+    "url": "https://hullminster.org/s/Accessibility-Statement-Hull-Minster-with-photographs.pdf"
+   }
+  },
+  {
+   "h": "Café",
+   "p": "It closes at 3 PM on December 24, just as the crib service starts.",
+   "src": {
+    "label": "Hull Minster Christmas opening hours",
+    "url": "https://hullminster.org/christmas"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 3 PM crib service is the family one. Ear defenders can be borrowed from the welcome area, and there are quiet spots in the chancel and the Broadley Chapel."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Hull Minster",
+    "url": "https://hullminster.org/christmas"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which door do we use?",
+   "The West Doors on Trinity Square. If they are shut, go to the North Door opposite the market."
+  ],
+  [
+   "What time do doors open for the midnight service?",
+   "At 11 PM, half an hour before it begins."
+  ],
+  [
+   "Is there a charge?",
+   "No. The Minster says services are free, usually with a collection."
+  ],
+  [
+   "Can we see the Christmas trees on Christmas Eve?",
+   "The Christmas Tree Festival runs to December 24. The Minster closes to visitors at 4 PM that day."
+  ]
+ ],
+ "ready": [
+  "Visit the café before 3 PM; it closes as the crib service begins"
+ ],
+ "evidence": {
+  "story": "https://hullminster.org/tours",
+  "transit": "https://hullminster.org/directions",
+  "know": "https://hullminster.org/s/Accessibility-Statement-Hull-Minster-with-photographs.pdf"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://hullminster.org/"
+}

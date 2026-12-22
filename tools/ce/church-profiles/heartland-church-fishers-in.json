@@ -1,0 +1,184 @@
+{
+ "slug": "heartland-church-fishers-in",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.heartlandchurch.com/christmas",
+  "quote": "Christmas Eve · 2026 1:00 pm Adaptive Program + ASL Filling Up Fast",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Candlelight Christmas Service",
+    "note": "Adaptive Program for all ages and ASL interpretation; Heartland Kids for infants to 4",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:30",
+    "end": "",
+    "name": "Candlelight Christmas Service",
+    "note": "Early access seats gone as of Dec 21; general admission open; Heartland Kids for infants to 4",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Candlelight Christmas Service",
+    "note": "Spanish translation; early access seats gone as of Dec 21; general admission open; Heartland Kids for infants to 4",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": "English, with Spanish translation"
+   },
+   {
+    "time": "17:30",
+    "end": "",
+    "name": "Candlelight Christmas Service",
+    "note": "Early access seats gone as of Dec 21; general admission open; Heartland Kids for infants to 4",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page should add ASL at 1 PM and Spanish translation at 4 PM, and say that early access seating for 2:30, 4 and 5:30 PM was full on Dec 21, with general admission still open.",
+ "transit": "The church is at 14900 East 126th Street in Fishers. It says parking attendants will guide you to a spot, and that newcomers should look for the Connection Experience sign at the north entrance.",
+ "svc_notes": {
+  "13:00": "The one to choose for ASL interpretation or the Adaptive Program, which is open to all ages. Email the church to register for the program.",
+  "14:30": "The same hour long service of carols, a message and candlelight. Early access seats were full on Dec 21.",
+  "16:00": "Spanish translation is offered at this service. Early access seats were full on Dec 21.",
+  "17:30": "The last service of the day, the same as the others. Early access seats were full on Dec 21."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 5:30 PM and 7 PM",
+   "what": "Candlelight Christmas service",
+   "where": "Heartland Church",
+   "note": "Adaptive Program at 7 PM",
+   "url": "https://www.heartlandchurch.com/christmas"
+  },
+  {
+   "when": "Wed, Dec 23 · 5:30 PM and 7 PM",
+   "what": "Candlelight Christmas service",
+   "where": "Heartland Church",
+   "note": "Adaptive Program at 7 PM; early access for 5:30 PM was full on Dec 21",
+   "url": "https://www.heartlandchurch.com/christmas"
+  },
+  {
+   "when": "From Sun, Jan 3",
+   "what": "21 Days of Prayer",
+   "where": "In person or online",
+   "note": "Runs to Jan 23",
+   "url": "https://www.heartlandchurch.com/"
+  }
+ ],
+ "story": {
+  "title": "Eight services, a gospel choir, and plans for the under 16s",
+  "paras": [
+   "Heartland was started by Darryn and Loree Scheske, who are still its senior pastors, as a church for people who did not already know Jesus. More than 25 years on, it calls itself multiethnic and says thousands come each weekend. At Christmas the Heartland Gospel Choir leads traditional carols, and the same service is held eight times over three days so that families can pick what suits them.",
+   "The church says a full third of the people in its community are under 16, and its next building project follows from that. The first phase is a youth community center where kids and students can spend time together and be mentored. More seats for the church itself come last on the list. Heartland also runs an Adaptive Program, with smaller classes, sensory supports and frequent breaks for children and teens with disabilities."
+  ],
+  "source": {
+   "label": "Christmas at Heartland",
+   "url": "https://www.heartlandchurch.com/christmas"
+  },
+  "sources": [
+   {
+    "label": "Heartland Church: Home and vision",
+    "url": "https://www.heartlandchurch.com/"
+   },
+   {
+    "label": "Adaptive Program",
+    "url": "https://www.heartlandchurch.com/adaptive"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "How seating works",
+   "p": "Early access is free. Doors open 20 minutes before each service for people with a confirmation email, and general admission starts 10 minutes before.",
+   "src": {
+    "label": "Christmas at Heartland",
+    "url": "https://www.heartlandchurch.com/christmas"
+   }
+  },
+  {
+   "h": "If a service shows full",
+   "p": "Full means the early access seats have gone. The church says to come anyway for general admission.",
+   "src": {
+    "label": "Christmas at Heartland",
+    "url": "https://www.heartlandchurch.com/christmas"
+   }
+  },
+  {
+   "h": "Childcare",
+   "p": "Heartland Kids takes infants to 4 year olds. Add them when you sign up, along with any children who will sit with you.",
+   "src": {
+    "label": "Christmas at Heartland",
+    "url": "https://www.heartlandchurch.com/christmas"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The church says it has plenty of parking and attendants to direct you.",
+   "src": {
+    "label": "Heartland Church: Plan a visit",
+    "url": "https://www.heartlandchurch.com/visit"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Little ones up to 4 can go to Heartland Kids at any of the services. Older children sit with you for about an hour of carols, a short message and candlelight. If your child would do better with the Adaptive Program, choose 1 PM on Christmas Eve or 7 PM on Dec 22 or 23."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Heartland",
+    "url": "https://www.heartlandchurch.com/christmas"
+   },
+   {
+    "label": "Adaptive Program",
+    "url": "https://www.heartlandchurch.com/adaptive"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can I still come if my service is full?",
+   "Yes. Open seats go to general admission 10 minutes before each service starts."
+  ],
+  [
+   "Are all the services the same?",
+   "Yes. The church says all eight are identical and last about an hour."
+  ],
+  [
+   "Is there a service in Spanish or ASL?",
+   "Spanish translation is at 4 PM on Christmas Eve and ASL interpretation is at 1 PM."
+  ],
+  [
+   "Is it free?",
+   "Yes, both the service and the early access sign up."
+  ]
+ ],
+ "ready": [
+  "Have your early access email open on your phone in the lobby",
+  "Without an early access pass, join the general admission line"
+ ],
+ "evidence": {
+  "story": "https://www.heartlandchurch.com/christmas",
+  "transit": "https://www.heartlandchurch.com/",
+  "know": "https://www.heartlandchurch.com/christmas"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "st-marys-cathedral-sydney-nsw",
+ "times": {
+  "status": "not_found",
+  "source_url": "",
+  "quote": "",
+  "services": []
+ },
+ "story": {
+  "title": "Sydney sandstone, 107 metres long",
+  "paras": [
+   "St Mary's stands on the site of the first Catholic chapel in Australia. Archbishop Polding wrote to the architect William Wardell in 1865 and gave him a free hand: I leave all to you. Wardell drew a Gothic Revival cathedral in local sandstone. The northern half went up between 1866 and 1900 and the southern half between 1912 and 1928. The spires he planned were not added until 2000.",
+   "The land sloped, so he turned the building around: the altar is at the north end, and more than 30 steps climb to the front doors. Below is a crypt with a terrazzo mosaic floor, and above hang 14 bells, the heaviest peal in Australia hung for change ringing. The choir traces its start to Catherine Fitzpatrick, in the colony's early years."
+  ],
+  "source": {
+   "label": "St Mary's Cathedral, history and art",
+   "url": "https://stmaryscathedral.org.au/explore/history-art/"
+  },
+  "sources": [
+   {
+    "label": "About the cathedral",
+    "url": "https://stmaryscathedral.org.au/about-us/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Entry",
+   "p": "Free, with donations toward the upkeep.",
+   "src": {
+    "label": "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/",
+    "url": "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/"
+   }
+  },
+  {
+   "h": "Doors",
+   "p": "Usually open 6:30 AM to 6:30 PM on weekdays and until 7 PM at weekends. Hours may be longer at Christmas.",
+   "src": {
+    "label": "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/",
+    "url": "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/"
+   }
+  },
+  {
+   "h": "The front steps",
+   "p": "There are more than 30. Wheelchair users can reach the main cathedral another way, so ask at the Cathedral Shop entrance.",
+   "src": {
+    "label": "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/",
+    "url": "https://stmaryscathedral.org.au/explore/visiting-tours/visitor-information/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Who built St Mary's Cathedral?",
+   "William Wardell designed it. Building ran from 1866 to 1928, and the spires were finished in 2000."
+  ],
+  [
+   "Are there guided tours?",
+   "Free ones on Sundays at 2 PM, from the Cathedral Shop internal entrance."
+  ],
+  [
+   "Where is the full Christmas schedule?",
+   "The cathedral posts it as a picture titled Christmas Liturgy Schedule 2026 in its news pages."
+  ]
+ ],
+ "also": [],
+ "fixes": "The 2026 liturgy schedule is an image that would not load, so the November times stay.",
+ "checked": "2026-12-21"
+}

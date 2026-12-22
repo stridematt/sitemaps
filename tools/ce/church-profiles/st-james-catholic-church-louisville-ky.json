@@ -1,0 +1,124 @@
+{
+ "slug": "st-james-catholic-church-louisville-ky",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.sbsjlou.org/latest-news-items/1414-christmas-mass-times-at-st-brigid-st-james",
+  "quote": "St. James: 5:30pm, 11pm (music at 10:15/ mass at 11)",
+  "services": [
+   {
+    "time": "17:30",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:15",
+    "end": "",
+    "name": "St. James Singers Christmas Concert",
+    "note": "Leads into the 11 PM Mass",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page is missing the 5:30 PM Mass. The parish posts one schedule for two churches: the 4 PM Mass on Christmas Eve is at St. Brigid, not here. The schedule is an image titled 2026; the parish calendar for Dec 24 gives the same Mass times.",
+ "transit": "The church is at 1826 Edenside Avenue in the Highlands. The parish site does not post parking details; the office number is (502) 451-1420.",
+ "svc_notes": {
+  "17:30": "The earlier Mass at St. James. The parish calendar also lists a procession with Baby Jesus at this time.",
+  "22:15": "The St. James Singers with organ, flute, brass, strings and percussion, playing music from four centuries. It ends with the sung Proclamation of Christmas.",
+  "23:00": "Mass follows straight on from the concert."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.sbsjlou.org/latest-news-items/1414-christmas-mass-times-at-st-brigid-st-james"
+  },
+  {
+   "when": "Fri, Jan 1 · 10:00 AM",
+   "what": "Mass for Mary, the Holy Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://www.sbsjlou.org/latest-news-items/1414-christmas-mass-times-at-st-brigid-st-james"
+  }
+ ],
+ "story": {
+  "title": "An orange brick church with an 80 foot dome",
+  "paras": [
+   "Bishop William McCloskey planned a parish on Edenside Avenue for the growing number of Catholics in the Highlands. Its first Mass was on September 7, 1906. The first pastor, Father E. Earle Willett, went round on foot to visit families on their front porches, and he stayed 48 years. James J. Gaffney designed the present church, which opened on December 21, 1913, just before Christmas.",
+   "You will know it by the glazed orange brick, the red tile roof, the 122 foot bell tower and the 80 foot dome. The church, rectory and school are on the National Register of Historic Places. The dome and hard surfaces make it a fine place to sing, and several Louisville choirs perform here. The pipe organ is older than the building: it was made in 1885 and moved in during 1914."
+  ],
+  "source": {
+   "label": "St. James history",
+   "url": "https://www.sbsjlou.org/about-us/st-james-history"
+  },
+  "sources": [
+   {
+    "label": "St. James history",
+    "url": "https://www.sbsjlou.org/about-us/st-james-history"
+   },
+   {
+    "label": "Parish concerts and organs",
+    "url": "https://www.sbsjlou.org/music/events-concerts"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "The late concert",
+   "p": "The St. James Singers begin 45 minutes before the 11 PM Mass, and the program flows into it.",
+   "src": {
+    "label": "Parish events and concerts",
+    "url": "https://www.sbsjlou.org/music/events-concerts"
+   }
+  },
+  {
+   "h": "Two churches, one parish office",
+   "p": "St. James is at 1826 Edenside Avenue. St. Brigid is at 1520 Hepburn Avenue. Check which church a Mass is listed under.",
+   "src": {
+    "label": "Contact page",
+    "url": "https://www.sbsjlou.org/about-us/contact-us"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a midnight Mass at St. James?",
+   "No. The late Mass is at 11 PM, after music that starts at 10:15 PM."
+  ],
+  [
+   "Where is the 4 PM Christmas Eve Mass?",
+   "At the sister church, St. Brigid, 1520 Hepburn Avenue. Its choir begins at 3:15 PM."
+  ],
+  [
+   "Who sings before the late Mass?",
+   "The St. James Singers, with organ, flute, brass, strings and percussion."
+  ]
+ ],
+ "ready": [
+  "Check the address: St. James is on Edenside, St. Brigid is on Hepburn"
+ ],
+ "evidence": {
+  "story": "https://www.sbsjlou.org/about-us/st-james-history",
+  "transit": "https://www.sbsjlou.org/about-us/contact-us",
+  "know": "https://www.sbsjlou.org/music/events-concerts"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://www.sbsjlou.org/"
+}

@@ -1,0 +1,218 @@
+{
+ "slug": "the-woodlands-methodist-church-the-woodlands-tx",
+ "times": {
+  "status": "changed",
+  "source_url": "https://thewoodlandsmethodist.org/advent",
+  "quote": "Christmas Eve Services Thursday, December 24 10:00 a.m. | Sanctuary",
+  "services": [
+   {
+    "time": "10:00",
+    "end": "",
+    "name": "Traditional Christmas Eve Service",
+    "note": "Sanctuary",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Harvest Contemporary Service",
+    "note": "Sanctuary",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Harvest Contemporary Service",
+    "note": "Sanctuary (livestreamed) and Harvest",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Loft Modern Worship",
+    "note": "Loft Worship Center",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Harvest Contemporary Service",
+    "note": "Sanctuary and Harvest",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Loft Modern Worship",
+    "note": "Loft Worship Center; livestreamed",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Traditional Christmas Eve Service",
+    "note": "Sanctuary (livestreamed, ASL) and Robb Chapel",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Loft Modern Worship",
+    "note": "Loft Worship Center",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Traditional Christmas Eve Service",
+    "note": "Sanctuary",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Traditional Christmas Eve Service",
+    "note": "Robb Chapel",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Four rooms, three styles, one evening",
+  "paras": [
+   "The Woodlands Methodist runs Christmas Eve like a small festival. Services go on from 10 AM until after 11 PM in four places on one campus: the Sanctuary, Robb Chapel, the Harvest room and the Loft. Each room has its own sound, from old hymns to modern songs, and every service ends the same way, by candlelight and with communion.",
+   "The church groups them into three styles. Traditional is for people who long for the old hymns. Harvest is contemporary. The Loft is the most modern, with energetic music. This year's theme is Evergreen, about promises that do not fade, and the church held a service on December 20 for people who lost someone this year."
+  ],
+  "source": {
+   "label": "Christmas at The Woodlands Methodist",
+   "url": "https://thewoodlandsmethodist.org/advent"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Style and room",
+   "p": "Traditional is in the Sanctuary and Robb Chapel, Harvest in the Sanctuary and the Harvest room, and Loft in the Loft Worship Center.",
+   "src": {
+    "label": "https://thewoodlandsmethodist.org/advent",
+    "url": "https://thewoodlandsmethodist.org/advent"
+   }
+  },
+  {
+   "h": "Nursery",
+   "p": "Limited care for ages 2 and under at some services. The church lists which ones on its Christmas page.",
+   "src": {
+    "label": "https://thewoodlandsmethodist.org/advent",
+    "url": "https://thewoodlandsmethodist.org/advent"
+   }
+  },
+  {
+   "h": "Sign language and streaming",
+   "p": "The 7 PM Sanctuary service has ASL. It is also livestreamed, as are 3 PM in the Sanctuary and 5 PM in the Loft.",
+   "src": {
+    "label": "https://thewoodlandsmethodist.org/advent",
+    "url": "https://thewoodlandsmethodist.org/advent"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Do all the services have communion and candles?",
+   "Yes, the church says every one is a candlelight service with Holy Communion."
+  ],
+  [
+   "Is there something just for children?",
+   "Yes, the NextGen Kids Christmas Service on Wednesday, December 23, at 1 PM in the Sanctuary, with a live nativity outside afterward."
+  ],
+  [
+   "Which service is quietest?",
+   "The church lists its last traditional service at 11 PM in Robb Chapel."
+  ],
+  [
+   "Are these times for the other campuses?",
+   "No. Woodforest, Creekside and Montgomery have their own."
+  ]
+ ],
+ "svc_notes": {
+  "10:00": "Favorite hymns in the Sanctuary, for anyone who wants an early start.",
+  "13:00": "Contemporary music in the Sanctuary.",
+  "15:00": "Three services at once: contemporary in the Sanctuary and Harvest, modern in the Loft.",
+  "17:00": "Contemporary in the Sanctuary and Harvest, modern in the Loft.",
+  "19:00": "Traditional in the Sanctuary and in Robb Chapel, modern in the Loft.",
+  "21:00": "Traditional hymns in the Sanctuary.",
+  "23:00": "The last service of the night, in Robb Chapel."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The children's service is the day before: NextGen Kids Christmas on December 23 at 1 PM, with a reception and a live nativity on the Plaza."
+  ],
+  "links": [
+   {
+    "label": "Christmas services",
+    "url": "https://thewoodlandsmethodist.org/advent"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 1:00 PM",
+   "what": "NextGen Kids Christmas Service",
+   "where": "Sanctuary",
+   "note": "Reception and live nativity afterward",
+   "url": "https://thewoodlandsmethodist.org/advent"
+  },
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas Eve Eve service",
+   "where": "Sanctuary",
+   "note": "Also 4 and 6 PM in the Loft",
+   "url": "https://thewoodlandsmethodist.org/advent"
+  }
+ ],
+ "ready": [
+  "Choose your style first, then the room"
+ ],
+ "fixes": "Our page mixed in times from the Woodforest, Montgomery and Creekside campuses.",
+ "checked": "2026-12-21"
+}

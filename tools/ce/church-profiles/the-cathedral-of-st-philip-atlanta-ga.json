@@ -1,0 +1,164 @@
+{
+ "slug": "the-cathedral-of-st-philip-atlanta-ga",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.cathedralatl.org/worship/christmas-services/",
+  "quote": "4 p.m. The Christmas Pageant; 8:30 p.m. Festival Holy Eucharist",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "",
+    "name": "Holy Eucharist",
+    "note": "Good Faith Chapel",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "12:00",
+    "end": "",
+    "name": "Eucaristía de Nochebuena",
+    "note": "Mikell Chapel",
+    "tags": [
+     "communion"
+    ],
+    "lang": "Spanish"
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "The Christmas Pageant",
+    "note": "Nave; nurturing center open; livestreamed",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:30",
+    "end": "",
+    "name": "Festival Holy Eucharist",
+    "note": "Nave; carols from 8 PM; livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Festival Holy Eucharist",
+    "note": "Nave; carols from 11 PM; livestreamed and on WSB-TV",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Five members in 1846, seven thousand now",
+  "paras": [
+   "St. Philip's began in 1846 with five communicants, in a building across from the State Capitol. By 1875 it was the largest Episcopal parish in Georgia, and in 1893 it became a cathedral. As downtown streets were built up, they rose above its front door. In 1933 Dean Raimundo de Ovies moved everyone to a hill at Peachtree and Andrews, into what people called the little gray church.",
+   "The great cathedral that crowns that hill today opened in 1962. More than 7,000 people now belong. On Christmas Eve its choir sings with brass from the Atlanta Symphony, and Atlanta sees it too: the late service goes out on WSB-TV, Channel 2."
+  ],
+  "source": {
+   "label": "Cathedral history",
+   "url": "https://www.cathedralatl.org/about/history/"
+  },
+  "sources": [
+   {
+    "label": "Christmas services",
+    "url": "https://www.cathedralatl.org/worship/christmas-services/"
+   },
+   {
+    "label": "Music",
+    "url": "https://www.cathedralatl.org/worship/music/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Enter the lot at Peachtree and Rumson Roads and come in through the covered drop-off.",
+   "src": {
+    "label": "https://www.cathedralatl.org/community/visitors-and-newcomers/",
+    "url": "https://www.cathedralatl.org/community/visitors-and-newcomers/"
+   }
+  },
+  {
+   "h": "Music first",
+   "p": "A choral prelude and carols start at 8 PM and again at 11 PM, half an hour before each festival service.",
+   "src": {
+    "label": "https://www.cathedralatl.org/worship/christmas-services/",
+    "url": "https://www.cathedralatl.org/worship/christmas-services/"
+   }
+  },
+  {
+   "h": "Little ones",
+   "p": "The nurturing center is open during the 4 PM pageant.",
+   "src": {
+    "label": "https://www.cathedralatl.org/worship/christmas-services/",
+    "url": "https://www.cathedralatl.org/worship/christmas-services/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Spanish service on Christmas Eve?",
+   "Yes, the Eucaristía de Nochebuena at noon in Mikell Chapel."
+  ],
+  [
+   "Can we watch the late service on television?",
+   "Yes, on WSB-TV Channel 2 from 11:35 PM. The pageant and both evening services are also streamed."
+  ],
+  [
+   "Which one has the pageant?",
+   "The 4 PM service in the nave, with the children of the parish. Music begins at 3:50 PM."
+  ],
+  [
+   "Is there a quieter option?",
+   "The 11 AM Eucharist is in the new Good Faith Chapel, a mid sized space, rather than the nave."
+  ]
+ ],
+ "transit": "The parking lot entrance is at Peachtree and Rumson Roads.",
+ "svc_notes": {
+  "11:00": "In the Good Faith Chapel, the cathedral's newest space.",
+  "12:00": "In Spanish, in Mikell Chapel, the oldest part of the cathedral.",
+  "16:00": "Children of the parish tell the story, with the Cathedral Choristers and Singers.",
+  "20:30": "The Bishop of Atlanta celebrates, with the Cathedral Choir and Atlanta Symphony brass.",
+  "23:30": "The late festival service, broadcast on Channel 2."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM pageant is the family service, with the nurturing center open for the smallest children."
+  ],
+  "links": [
+   {
+    "label": "Christmas services",
+    "url": "https://www.cathedralatl.org/worship/christmas-services/"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Holy Eucharist with Carols",
+   "where": "Cathedral Nave",
+   "note": "",
+   "url": "https://www.cathedralatl.org/worship/christmas-services/"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:15 AM",
+   "what": "Congregational Lessons and Carols",
+   "where": "",
+   "note": "",
+   "url": "https://www.cathedralatl.org/worship/music/"
+  }
+ ],
+ "fixes": "Our page missed the 11 AM and the noon Spanish service.",
+ "checked": "2026-12-21"
+}

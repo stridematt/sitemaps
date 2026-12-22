@@ -1,0 +1,169 @@
+{
+ "slug": "watermark-community-church-dallas-tx",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.watermark.org/christmas",
+  "quote": "Thursday • December 24 ... 10:00 AM ... 2:00 PM ... 4:00 PM",
+  "services": [
+   {
+    "time": "10:00",
+    "end": "",
+    "name": "Christmas Eve service (ASL)",
+    "note": "Kids Ministry for 8 weeks through preschool; ASL interpreting",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Kids Ministry for 8 weeks through preschool",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Nochebuena: Servicio Familiar",
+    "note": "Listed as Español; Kids Ministry for 8 weeks through preschool",
+    "tags": [
+     "family"
+    ],
+    "lang": "Spanish"
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "No Kids Ministry",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "No Kids Ministry",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. The 10 AM service has ASL and the 4 PM is listed as Español, which our notes leave out. The 9 PM and 11 PM services have no Kids Ministry, so the family tag does not fit them.",
+ "transit": "Watermark sits near LBJ Freeway and North Central Expressway, between Hillcrest and Coit. The South Lot and Tower Lot are kept for families with children 0 to 4 and guests with additional needs; everyone else is asked to use the West Lot or the two garages off Banner Drive.",
+ "svc_notes": {
+  "10:00": "The service with American Sign Language interpreting. Kids Ministry is open for babies from 8 weeks through preschool, and older children come in with you.",
+  "14:00": "An afternoon service with Kids Ministry open. The church says its Christmas Eve services usually run about an hour.",
+  "16:00": "Nochebuena en Watermark, the family service in Spanish, with Kids Ministry for the smallest ones.",
+  "21:00": "An evening service of about an hour. There is no Kids Ministry, so little ones would stay with you.",
+  "23:00": "The late one, close to midnight, also without Kids Ministry."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas service",
+   "where": "Watermark, Dallas",
+   "note": "Kids Ministry is open; this one is also online",
+   "url": "https://www.watermark.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "Nine families, one name with three meanings",
+  "paras": [
+   "In the summer of 1998 nine families in Dallas began meeting to pray about what kind of church they were being asked to build. Dozens more joined them. On October 30, 1999, 150 people committed to it together, and Watermark Community Church was officially founded on November 7, 1999. It marked 25 years in November 2024.",
+   "The name comes from paper. A watermark on a banknote shows it is real, a watermark on fine paper shows it is well made, and water that stays long enough leaves a line behind. The church chose it to stand for authenticity, excellence and a lasting impression. Some of its former campuses are now churches of their own, among them Watermark Fort Worth, CityBridge in Plano and Onward in Frisco."
+  ],
+  "source": {
+   "label": "Watermark: Name and History",
+   "url": "https://www.watermark.org/about/name"
+  },
+  "sources": [
+   {
+    "label": "Watermark: Name and History",
+    "url": "https://www.watermark.org/about/name"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking with little ones",
+   "p": "If you have a child of 4 or under, use the South Lot or Tower Lot, the two closest to the kids' classrooms. Turn onto Banner Road from the 635 West frontage road and take the second driveway on your right.",
+   "src": {
+    "label": "Watermark: Parking",
+    "url": "https://www.watermark.org/visit/parking"
+   }
+  },
+  {
+   "h": "Parking for everyone else",
+   "p": "First time guests are pointed to the West Lot at Park Central and 635, floors one to five of the garage beside Benihana, or the two story garage at Banner Drive and Park Central Drive.",
+   "src": {
+    "label": "Watermark: Parking",
+    "url": "https://www.watermark.org/visit/parking"
+   }
+  },
+  {
+   "h": "Kids check in",
+   "p": "Go into the Watermark Kids building and find the Welcome Desk, where leaders wear yellow shirts. One of them will walk you and your child to the right room.",
+   "src": {
+    "label": "Christmas at Watermark",
+    "url": "https://www.watermark.org/christmas"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "The church calls itself casual. Jeans and a T shirt are as normal as Sunday best.",
+   "src": {
+    "label": "Visit Watermark",
+    "url": "https://www.watermark.org/visit"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Kids Ministry on Christmas Eve is for babies from 8 weeks through preschool, at every service except 9 PM and 11 PM. Children in elementary school and up join you in the service."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Watermark",
+    "url": "https://www.watermark.org/christmas"
+   },
+   {
+    "label": "Parking at Watermark",
+    "url": "https://www.watermark.org/visit/parking"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a Christmas Eve service in Spanish at Watermark?",
+   "Yes. Nochebuena en Watermark is a Servicio Familiar at 4 PM, and Kids Ministry is open for it."
+  ],
+  [
+   "Which Watermark service has a sign language interpreter?",
+   "The 10 AM service on Christmas Eve, through the church's Deaf Ministry."
+  ],
+  [
+   "How long is a Christmas Eve service at Watermark?",
+   "The church says they are typically around an hour."
+  ],
+  [
+   "Is there childcare for a grade schooler?",
+   "No. On Christmas Eve the kids' rooms stop at preschool, and older children are invited into the service."
+  ]
+ ],
+ "ready": [
+  "With a child 4 or under, aim for the South Lot or Tower Lot",
+  "Leave time for check in at the Watermark Kids building"
+ ],
+ "evidence": {
+  "story": "https://www.watermark.org/about/name",
+  "transit": "https://www.watermark.org/visit/parking",
+  "know": "https://www.watermark.org/christmas"
+ },
+ "checked": "2026-12-21"
+}

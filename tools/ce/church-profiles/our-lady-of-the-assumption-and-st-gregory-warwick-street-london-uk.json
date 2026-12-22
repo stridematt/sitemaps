@@ -1,0 +1,114 @@
+{
+ "slug": "our-lady-of-the-assumption-and-st-gregory-warwick-street-london-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://warwickstreet.org.uk/event/the-nativity-of-our-lord-first-mass-of-christmas/",
+  "quote": "sung on Thursday 24 December (Christmas Eve) at 5:30pm",
+  "services": [
+   {
+    "time": "17:30",
+    "end": "18:45",
+    "name": "Solemn First Mass of Christmas",
+    "note": "Sung, with choir and carols",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Time matches. Our address has no street number: the church gives 10 Warwick Street, W1B 5LZ. Our page tags the Mass as family, which the church does not say.",
+ "transit": "Piccadilly Circus is the nearest tube station. The entrance is on Warwick Street, between Beak Street and Glasshouse Street, just off Regent Street.",
+ "svc_notes": {
+  "17:30": "About an hour and a quarter. The choir sings Haydn's Missa Sancti Nicolai and In dulci jubilo, and everyone joins the carols from a booklet. The words follow Divine Worship, the Catholic missal that keeps parts of the Anglican tradition."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 7:00 PM",
+   "what": "Advent to Christmas Lessons and Carols",
+   "where": "",
+   "note": "Followed by Solemn Benediction",
+   "url": "https://warwickstreet.org.uk/advent-and-christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Solemn Mass of Christmas Day",
+   "where": "",
+   "note": "With organ, cantor and carols",
+   "url": "https://warwickstreet.org.uk/event/the-nativity-of-our-lord-christmas-day/"
+  }
+ ],
+ "story": {
+  "title": "The embassy chapel that outlived a riot",
+  "paras": [
+   "When Catholic churches were banned in England, foreign embassies could still keep chapels. The Portuguese ambassador had one behind his house in Golden Square, and the Bavarians took it over later. A mob wrecked it in the Gordon Riots of 1780. The present church, designed by Joseph Bonomi, rose on the same ground and opened on 12 March 1790, the feast of St Gregory the Great.",
+   "Music made its name. In the days of the Bavarian chapel, opera singers performed here and people called it the Penny Opera, since a coin in the plate cost less than a seat at Covent Garden. John Henry Newman, brought here as a boy by his father, remembered a pulpit, a preacher and a boy swinging a censer. Since 2013 it has been the principal church of the Ordinariate, for Catholics from an Anglican background."
+  ],
+  "source": {
+   "label": "Our history, Warwick Street",
+   "url": "https://warwickstreet.org.uk/about-us/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Our history, Warwick Street",
+    "url": "https://warwickstreet.org.uk/about-us/our-history/"
+   },
+   {
+    "label": "Our music",
+    "url": "https://warwickstreet.org.uk/about-us/our-music/"
+   },
+   {
+    "label": "About us",
+    "url": "https://warwickstreet.org.uk/about-us/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "A Catholic parish for everyone",
+   "p": "The Ordinariate form of Mass sounds partly Anglican, but the church works as a normal Roman Catholic parish and Mass here counts for Catholics.",
+   "src": {
+    "label": "About us",
+    "url": "https://warwickstreet.org.uk/about-us/"
+   }
+  },
+  {
+   "h": "The music",
+   "p": "The church posts the full music list for the Christmas Mass, including the Haydn setting.",
+   "src": {
+    "label": "First Mass of Christmas",
+    "url": "https://warwickstreet.org.uk/event/the-nativity-of-our-lord-first-mass-of-christmas/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a midnight Mass at Warwick Street?",
+   "None is listed. The First Mass of Christmas is at 5:30 PM on Christmas Eve."
+  ],
+  [
+   "What is the Ordinariate?",
+   "A Catholic body, set up by Pope Benedict XVI, for people who come from the Anglican tradition and keep some of its prayers and music."
+  ],
+  [
+   "How long is the Christmas Eve Mass?",
+   "The church lists it from 5:30 PM to 6:45 PM."
+  ],
+  [
+   "What will the choir sing?",
+   "Haydn's Missa Sancti Nicolai, with music by Barry Rose and Robert Lucas Pearsall, and carols for all."
+  ]
+ ],
+ "evidence": {
+  "story": "https://warwickstreet.org.uk/about-us/our-history/",
+  "transit": "https://warwickstreet.org.uk/advent-and-christmas/",
+  "know": "https://warwickstreet.org.uk/about-us/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "10 Warwick Street, Soho, London, W1B 5LZ",
+ "place": {
+  "street": "10 Warwick Street",
+  "postal": "W1B 5LZ"
+ },
+ "church_site": "https://warwickstreet.org.uk/"
+}

@@ -1,0 +1,174 @@
+{
+ "slug": "grace-cathedral-san-francisco-ca",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://gracecathedral.org/calendar-events/2026-12-24/",
+  "quote": "December 24 @ 4:00 pm - 5:00 pm",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "12:15",
+    "name": "The Cathedral Christmas Pageant",
+    "note": "In person and livestreamed. Any child can take part without registering.",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "A Festival of Nine Lessons and Carols",
+    "note": "In person and livestreamed",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "19:30",
+    "end": "20:30",
+    "name": "Christmas Eve Choral Eucharist",
+    "note": "In person only",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "00:30",
+    "name": "Midnight Mass",
+    "note": "In person and livestreamed. Carol prelude starts half an hour before.",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right for 2026. Our source link points to the 2025 calendar page; it should be the 2026 one. The livestream fact is dated 2025 but holds for 2026.",
+ "transit": "The California Street Cable Car stops at California and Taylor, at the foot of the steps, and the 1 California bus stops a block away. From BART, the cathedral suggests Embarcadero station with the bus or cable car, because the walk up from Powell is steep.",
+ "svc_notes": {
+  "11:00": "Children dressed as magi, angels and shepherds act out the Nativity while the Cathedral Choir of Girls sings. It runs about an hour and a quarter.",
+  "16:00": "Sung by the Choir of Men and Boys and modeled on the King's College, Cambridge broadcast. One young singer opens alone with Once in Royal David's City. The list includes Rutter, Darke and Biebl.",
+  "19:30": "The first Eucharist of Christmas, about an hour long, sung by the Evensong Singers.",
+  "23:00": "The Choir of Men and Boys sings with a full orchestra. It lasts about an hour and a half and ends after midnight."
+ },
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 3:00 PM",
+   "what": "Sing You a Merry Christmas",
+   "where": "",
+   "note": "Ticketed family singalong with the toys of St. Nicholas' workshop, one hour. Also Wed, Dec 23 at 3 PM.",
+   "url": "https://gracecathedral.org/christmas/"
+  },
+  {
+   "when": "Wed, Dec 23 · 7:30 PM",
+   "what": "A Cathedral Christmas",
+   "where": "",
+   "note": "Ticketed concert with the Choir of Men and Boys, orchestra and organ, 90 minutes",
+   "url": "https://gracecathedral.org/christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day Choral Eucharist",
+   "where": "",
+   "note": "In person and livestreamed",
+   "url": "https://gracecathedral.org/christmas-services/"
+  }
+ ],
+ "story": {
+  "title": "From a Gold Rush chapel to the top of Nob Hill",
+  "paras": [
+   "Grace began as a small chapel on Powell Street during the 1849 Gold Rush. Miners filled the first service and the collection came in as gold dust. The parish later built a brick Gothic church at California and Stockton, which burned in the fire that followed the 1906 earthquake. The Crocker family, whose Nob Hill mansions had burned too, gave their block for a cathedral.",
+   "Architect Lewis Hobart chose French Gothic but built it in concrete and steel with earthquakes in mind. Work on the present building began in 1927, stopped during the Depression, and ended with a consecration in 1964. Dr. Martin Luther King Jr. and Duke Ellington were among its visitors. The cathedral's labyrinth dates from 1991, and its main organ now has 7,466 pipes."
+  ],
+  "source": {
+   "label": "Grace Cathedral history",
+   "url": "https://gracecathedral.org/history/"
+  },
+  "sources": [
+   {
+    "label": "Architecture",
+    "url": "https://gracecathedral.org/architecture/"
+   },
+   {
+    "label": "Organs",
+    "url": "https://gracecathedral.org/organs/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Late night parking",
+   "p": "The cathedral garage on Taylor Street normally closes at 10 PM on weekdays, before the late Mass begins. The page gives no Christmas Eve hours, so call the garage at 805-405-3222 before you count on it.",
+   "src": {
+    "label": "Accessibility and garage hours",
+    "url": "https://gracecathedral.org/accessibility/"
+   }
+  },
+  {
+   "h": "Step free entry",
+   "p": "Go through the glass doors at 1051 Taylor Street, just north of the big steps, and follow the hall to the elevator. The garage connects to the same level.",
+   "src": {
+    "label": "Accessibility",
+    "url": "https://gracecathedral.org/accessibility/"
+   }
+  },
+  {
+   "h": "Masks",
+   "p": "Masks are strongly encouraged inside the cathedral.",
+   "src": {
+    "label": "Pageant details",
+    "url": "https://gracecathedral.org/calendar-events/the-cathedral-christmas-pageant-in-person-and-livestream/"
+   }
+  },
+  {
+   "h": "Main door",
+   "p": "The mailing address is California Street, but the main entrance is up the steps on Taylor Street.",
+   "src": {
+    "label": "Visit FAQ",
+    "url": "https://gracecathedral.org/visit-faq/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Any child can join the pageant, and there is nothing to sign up for. The cathedral suggests coming by 10:15 AM to be fitted with a costume. Children three and under need an older child or a parent beside them during the service."
+  ],
+  "links": [
+   {
+    "label": "Pageant details",
+    "url": "https://gracecathedral.org/calendar-events/the-cathedral-christmas-pageant-in-person-and-livestream/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can my child be in the Grace Cathedral pageant without signing up?",
+   "Yes. The cathedral says all children may take part and no registration is needed. Come by 10:15 AM for a costume."
+  ],
+  [
+   "Which Grace Cathedral Christmas Eve services are livestreamed?",
+   "The pageant, Lessons and Carols and Midnight Mass. The evening Choral Eucharist is in person only."
+  ],
+  [
+   "Is the late service at Grace Cathedral really at midnight?",
+   "It is called Midnight Mass but starts at 11 PM, with carols from 10:30 PM, and finishes around 12:30 AM."
+  ],
+  [
+   "Can I visit Grace Cathedral as a sightseer on Christmas Eve?",
+   "The calendar lists self guided sightseeing from 10 AM to 5 PM that day, alongside the pageant and Lessons and Carols."
+  ]
+ ],
+ "ready": [
+  "Bring pageant children by 10:15 AM for costumes",
+  "Check the garage's closing time if you are staying for the late Mass"
+ ],
+ "evidence": {
+  "story": "https://gracecathedral.org/history/",
+  "transit": "https://gracecathedral.org/visit-faq/",
+  "know": "https://gracecathedral.org/accessibility/"
+ },
+ "checked": "2026-12-21"
+}

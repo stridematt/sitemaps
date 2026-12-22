@@ -1,0 +1,83 @@
+{
+ "slug": "chilliwack-alliance-church-chilliwack-bc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.mycac.ca/events/carols-by-candlelight",
+  "quote": "December 24, 2026 2:30 pm",
+  "services": [
+   {
+    "time": "14:30",
+    "end": "",
+    "name": "Carols by Candlelight",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:30",
+    "end": "",
+    "name": "Carols by Candlelight",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "From a farmhouse Bible study in 1945",
+  "paras": [
+   "Chilliwack Alliance started in May 1945 as a small Bible study in a local farmhouse. By the late 1970s its children's programs were so popular that it was running out of room, and its Christmas musicals had become a town habit. The church still tells the story of the year a member played Elvis Presley in one.",
+   "The candlelight service on Christmas Eve has been part of that calendar for years. Hundreds of people now belong to the church, on Young Road near the middle of Chilliwack. It is part of the Alliance family of churches, and it describes its aim as going deeper and wider with God."
+  ],
+  "source": {
+   "label": "Chilliwack Alliance, our story",
+   "url": "https://www.mycac.ca/about"
+  },
+  "sources": [
+   {
+    "label": "Carols by Candlelight",
+    "url": "https://www.mycac.ca/events/carols-by-candlelight"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Two sittings",
+   "p": "2:30 and 4:30 PM are the same service. Choose the one that suits you.",
+   "src": {
+    "label": "https://www.mycac.ca/events/carols-by-candlelight",
+    "url": "https://www.mycac.ca/events/carols-by-candlelight"
+   }
+  },
+  {
+   "h": "Online",
+   "p": "The church has a live stream, linked from its home page.",
+   "src": {
+    "label": "https://www.mycac.ca/",
+    "url": "https://www.mycac.ca/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is Carols by Candlelight suitable for children?",
+   "Yes. The church calls it a special evening for the whole family."
+  ],
+  [
+   "Are the two services different?",
+   "No, the church lists one event with two start times."
+  ]
+ ],
+ "tradition": "Christian and Missionary Alliance",
+ "svc_notes": {
+  "14:30": "Carols and candles for all ages, over well before dinner.",
+  "16:30": "The same service, closer to dusk."
+ },
+ "checked": "2026-12-21"
+}

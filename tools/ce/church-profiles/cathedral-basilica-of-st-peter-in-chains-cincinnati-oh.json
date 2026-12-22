@@ -1,0 +1,123 @@
+{
+ "slug": "cathedral-basilica-of-st-peter-in-chains-cincinnati-oh",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://cathedralaoc.org/advent-christmas-at-the-cathedral-basilica/",
+  "quote": "Christmas Vigil Masses 3:00 PM; 5:30 PM; 10:00 PM MASS",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Vigil Mass",
+    "note": "With choir; livestreamed; blessing of the crèche",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "17:30",
+    "end": "",
+    "name": "Christmas Vigil Mass",
+    "note": "With cantor",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Christmas Mass During the Night",
+    "note": "Livestreamed; Messiah prelude from 9 PM",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Handel, then the Archbishop, on Plum Street",
+  "paras": [
+   "The cornerstone of St. Peter in Chains was laid on May 20, 1841, under Bishop John Baptist Purcell, and the church was dedicated on November 2, 1845. A restoration finished in 1957 lined it with about 600 tons of marble. The hour bell, cast in Cincinnati in 1851, still hangs in the tower with a dozen from the Netherlands.",
+   "Its Christmas Eve is a musical one. The 9 PM prelude is Part I of Handel's Messiah with the Cathedral Basilica Choir, soloists and a chamber orchestra. Archbishop Robert Casey then celebrates the Mass during the Night at 10 PM, the Mass that used to begin at midnight. Earlier, at 3 PM, the rector blesses the nativity scene, a custom the cathedral traces to St. Francis of Assisi in 1223."
+  ],
+  "source": {
+   "label": "Art and architecture",
+   "url": "https://cathedralaoc.org/art-and-architecture/"
+  },
+  "sources": [
+   {
+    "label": "Advent and Christmas at the cathedral",
+    "url": "https://cathedralaoc.org/advent-christmas-at-the-cathedral-basilica/"
+   },
+   {
+    "label": "Blessing of the crèche",
+    "url": "https://cathedralaoc.org/events/blessing-of-the-nativity-scene/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The cathedral lots are at 7th and Plum and at 7th and Central. They are free for Masses. Street meters run every day until 9 PM.",
+   "src": {
+    "label": "https://cathedralaoc.org/parking-and-directions/",
+    "url": "https://cathedralaoc.org/parking-and-directions/"
+   }
+  },
+  {
+   "h": "Elevator",
+   "p": "On the south side, off the Parking Company of America lot, about midway back. There are no marked accessible spaces, so drop off at the elevator if the lot is full.",
+   "src": {
+    "label": "https://cathedralaoc.org/parking-and-directions/",
+    "url": "https://cathedralaoc.org/parking-and-directions/"
+   }
+  },
+  {
+   "h": "Music before Mass",
+   "p": "The 3 and 5:30 PM Masses each follow half an hour of woodwind trio and organ.",
+   "src": {
+    "label": "https://cathedralaoc.org/advent-christmas-at-the-cathedral-basilica/",
+    "url": "https://cathedralaoc.org/advent-christmas-at-the-cathedral-basilica/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Midnight Mass at St. Peter in Chains?",
+   "The cathedral's night Mass is at 10 PM. It calls it the Mass formerly known as Midnight Mass."
+  ],
+  [
+   "Do we need tickets for Messiah?",
+   "The cathedral lists none. Part I is sung at 9 PM as the prelude to the 10 PM Mass."
+  ],
+  [
+   "Which Masses are streamed?",
+   "The 3 PM and 10 PM Masses on Christmas Eve and the 10 AM Mass on Christmas Day."
+  ],
+  [
+   "Can I go to confession on Christmas Eve?",
+   "No, there are no confessions on December 24 or 25."
+  ]
+ ],
+ "tradition": "Catholic",
+ "transit": "Free parking for Mass in the cathedral lots at 7th and Plum Streets and 7th and Central.",
+ "svc_notes": {
+  "15:00": "With choir, and the blessing of the nativity scene by the rector.",
+  "17:30": "A quieter vigil Mass with a cantor.",
+  "22:00": "Celebrated by the Archbishop, after an hour of Handel's Messiah."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 9:00 PM",
+   "what": "Handel's Messiah, Part I",
+   "where": "",
+   "note": "Prelude to the 10 PM Mass",
+   "url": "https://cathedralaoc.org/advent-christmas-at-the-cathedral-basilica/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "Trumpet and organ prelude; livestreamed",
+   "url": "https://cathedralaoc.org/advent-christmas-at-the-cathedral-basilica/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

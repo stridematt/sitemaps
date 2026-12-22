@@ -1,0 +1,129 @@
+{
+ "slug": "holy-name-of-jesus-cathedral-raleigh-nc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.raleighcathedral.org/masstimes",
+  "quote": "4:00 pm: English (Family Mass)",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Family Mass",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Mass with the Gospel Choir",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Mass with the Combined Spanish Choirs",
+    "note": "",
+    "tags": [],
+    "lang": "Spanish"
+   }
+  ]
+ },
+ "story": {
+  "title": "One cathedral, three choirs on one evening",
+  "paras": [
+   "Holy Name of Jesus is the mother church of the Catholic Diocese of Raleigh. The rector describes a parish of North Carolina natives, people who moved from every part of the country and Catholics from around the world, and the Sunday schedule shows it: Masses in English and Spanish, one with a traditional choir and organ, one with a spiritual choir and piano, one with a Spanish choir and instruments.",
+   "Christmas Eve gives each of them a Mass. The Gospel Choir sings at 6 PM, the Spanish choirs combine at 8 PM, and the Cathedral Choir and a brass ensemble play before Bishop Luis Zarama celebrates Midnight Mass. The parish also looks after Sacred Heart Church downtown, where many of its weekday Masses are held."
+  ],
+  "source": {
+   "label": "Holy Name of Jesus Cathedral",
+   "url": "https://www.raleighcathedral.org/content.cfm?id=427"
+  },
+  "sources": [
+   {
+    "label": "Mass times",
+    "url": "https://www.raleighcathedral.org/masstimes"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Before Midnight Mass",
+   "p": "The Cathedral Choir and Brass Ensemble start a prelude at 11:15 PM.",
+   "src": {
+    "label": "https://www.raleighcathedral.org/masstimes",
+    "url": "https://www.raleighcathedral.org/masstimes"
+   }
+  },
+  {
+   "h": "From home",
+   "p": "The cathedral streams Masses on its YouTube channel.",
+   "src": {
+    "label": "https://www.raleighcathedral.org/masstimes",
+    "url": "https://www.raleighcathedral.org/masstimes"
+   }
+  },
+  {
+   "h": "Confession",
+   "p": "None is offered on December 24, so go earlier in the week.",
+   "src": {
+    "label": "https://www.raleighcathedral.org/masstimes",
+    "url": "https://www.raleighcathedral.org/masstimes"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Spanish Mass on Christmas Eve?",
+   "Yes, at 8 PM, with the cathedral's Spanish choirs singing together. There is another on Christmas Day at 12:30 PM."
+  ],
+  [
+   "Who celebrates Midnight Mass?",
+   "Bishop Zarama, the Bishop of Raleigh."
+  ],
+  [
+   "Which Mass is for families?",
+   "The 4 PM Mass is the one the cathedral lists as the Family Mass."
+  ]
+ ],
+ "svc_notes": {
+  "16:00": "In English, and marked by the cathedral as the Family Mass.",
+  "18:00": "In English, sung by the Gospel Choir.",
+  "20:00": "In Spanish, with the parish's Spanish choirs combined."
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass with Bishop Zarama",
+   "where": "",
+   "note": "Choir and brass prelude from 11:15 PM",
+   "url": "https://www.raleighcathedral.org/masstimes"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Mass in English",
+   "where": "",
+   "note": "",
+   "url": "https://www.raleighcathedral.org/masstimes"
+  },
+  {
+   "when": "Fri, Dec 25 · 12:30 PM",
+   "what": "Christmas Day Mass in Spanish",
+   "where": "",
+   "note": "",
+   "url": "https://www.raleighcathedral.org/masstimes"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:00 PM",
+   "what": "Vigil Mass in English",
+   "where": "",
+   "note": "Spanish at 7:45 PM",
+   "url": "https://www.raleighcathedral.org/masstimes"
+  }
+ ],
+ "checked": "2026-12-21"
+}

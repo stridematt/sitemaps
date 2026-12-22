@@ -1,0 +1,153 @@
+{
+ "slug": "st-peters-swinton-salford-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.achurchnearyou.com/church/19745/service-and-events/events-all/",
+  "quote": "24 Dec 2026, 4 p.m. for 1 hour",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christingle Christmas Communion",
+    "note": "For families and children of all ages",
+    "tags": [
+     "family",
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "00:30",
+    "name": "Midnight Mass and Blessing of the Crib",
+    "note": "Choir and organ",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. Our address has no postcode, which is M27 0WA. Our page tags the Midnight Mass as family; the church gives that label only to the 4 PM service.",
+ "transit": "The church is on the A6, Chorley Road, opposite the Civic Centre in Swinton. Its own page lists a car park, accessible parking and step free access.",
+ "svc_notes": {
+  "16:00": "Christingles are handed out and lit. It is a simple communion made for children, about an hour long, and the first Mass of Christmas here. The church says it draws a good crowd.",
+  "23:30": "The traditional late Mass with choir, organ and hymns, when this year's Christmas crib is blessed. Listed at one hour."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Christmas Mass of the Dawn",
+   "where": "",
+   "note": "Quiet, about 30 minutes; the shepherds' Mass",
+   "url": "https://www.achurchnearyou.com/church/19745/service-and-events/events-all/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Festival Mass of Christmas Day",
+   "where": "",
+   "note": "The main service of the day",
+   "url": "https://www.achurchnearyou.com/church/19745/service-and-events/events-all/"
+  },
+  {
+   "when": "Sat, Dec 26 · 11:00 AM",
+   "what": "Saint Stephen's Day Mass",
+   "where": "",
+   "note": "Remembers the parish's former St Stephen's church and school",
+   "url": "https://www.achurchnearyou.com/church/19745/service-and-events/events-all/"
+  }
+ ],
+ "story": {
+  "title": "A Victorian landmark on the A6",
+  "paras": [
+   "St Peter's stands in the middle of Swinton, across from the Civic Centre. It is a large Victorian church, listed at Grade II*, by the architect George Street. The parish has kept to the High Church side of the Church of England since the beginning, so expect the word Mass, a daily service and some ceremony. Two smaller churches, All Saints in Wardley and St Augustine's in Pendlebury, belong to the same parish.",
+   "On an ordinary Sunday about 100 adults and children come to the main service, from many countries and backgrounds, and the church says Christmas brings far larger numbers. Local life runs through the building all year. Rainbows, Brownies and Guides are attached to the parish, and on Thursdays it is a Swinton hub for The Bread and Butter Thing, a food charity."
+  ],
+  "source": {
+   "label": "About St Peter's Swinton",
+   "url": "https://www.achurchnearyou.com/church/19745/about-us/"
+  },
+  "sources": [
+   {
+    "label": "About St Peter's Swinton",
+    "url": "https://www.achurchnearyou.com/church/19745/about-us/"
+   },
+   {
+    "label": "Parish organisations",
+    "url": "https://www.achurchnearyou.com/church/19745/page/42784/view/"
+   },
+   {
+    "label": "The Bread and Butter Thing",
+    "url": "https://www.achurchnearyou.com/church/19745/page/72468/view/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Access",
+   "p": "Ramp, step free access, accessible toilet and large print are all listed.",
+   "src": {
+    "label": "Facilities",
+    "url": "https://www.achurchnearyou.com/church/19745/facilities/"
+   }
+  },
+  {
+   "h": "Baby changing",
+   "p": "Baby changing facilities are listed.",
+   "src": {
+    "label": "Facilities",
+    "url": "https://www.achurchnearyou.com/church/19745/facilities/"
+   }
+  },
+  {
+   "h": "Gluten free",
+   "p": "The 4 PM Christingle listing includes gluten free communion.",
+   "src": {
+    "label": "Services and events",
+    "url": "https://www.achurchnearyou.com/church/19745/service-and-events/events-all/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Choose the 4 PM Christingle. The church keeps it simple and centred on Christmas for children of all ages, and every Christingle is given out on the day. Baby changing is available."
+  ],
+  "links": [
+   {
+    "label": "Services and events",
+    "url": "https://www.achurchnearyou.com/church/19745/service-and-events/events-all/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is the Christingle a communion service?",
+   "Yes. The church says it includes the essentials of the eucharist, kept simple for children."
+  ],
+  [
+   "When is the crib blessed?",
+   "At the Midnight Mass, which begins at 11:30 PM on Christmas Eve."
+  ],
+  [
+   "Is St Peter's Catholic?",
+   "It is Church of England, in the High Church or Anglo-Catholic tradition, so its services are called Mass."
+  ],
+  [
+   "Is there a car park?",
+   "Yes, the church lists a car park and accessible parking."
+  ]
+ ],
+ "evidence": {
+  "story": "https://www.achurchnearyou.com/church/19745/about-us/",
+  "transit": "https://www.achurchnearyou.com/church/19745/facilities/",
+  "know": "https://www.achurchnearyou.com/church/19745/facilities/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Chorley Road, Swinton, Salford, M27 0WA",
+ "place": {
+  "street": "Chorley Road",
+  "postal": "M27 0WA"
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "slug": "hennepin-avenue-united-methodist-church-minneapolis-mn",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://haumc.org/event/christmas-eve-worship/2026-12-24/2/",
+  "quote": "Thursday, December 24 | 4pm, 8pm, & 11pm | Sanctuary",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Eve Worship with pick-up pageant",
+    "note": "Costumes provided; all ages can join in",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "21:00",
+    "name": "Christmas Eve Worship with choir and organ",
+    "note": "Music from 7:30 PM",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "23:45",
+    "name": "Candlelight Holy Communion",
+    "note": "A simpler, quieter service",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right, but our source page (haumc.org/christmas) is still the 2024 edition; use the 2026 event page. Replace the 2024 livestream fact: in 2026 the church says all three services can be joined online.",
+ "transit": "The church asks that its own lot be left for new guests, families with babies and people with mobility issues. Others can use the Walker Art Center ramp at 727 Vineland Place; a voucher makes it free on Sundays, so ask at reception about Christmas Eve.",
+ "svc_notes": {
+  "16:00": "Noisy on purpose. Anyone of any age can put on a costume, supplied by the church, and join the pageant on the spot.",
+  "20:00": "The music service, with choir and organ. Pre-service music begins at 7:30 PM.",
+  "23:00": "Simple and quiet, with communion and candlelight. The church calendar lists it as 45 minutes."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 10:00 AM",
+   "what": "Sunday worship",
+   "where": "Hennepin Avenue UMC",
+   "note": "The church is closed on Christmas Day",
+   "url": "https://haumc.org/events/"
+  }
+ ],
+ "story": {
+  "title": "The bonnet, the feud and the windows from Boston",
+  "paras": [
+   "Hennepin Church began with a quarrel. A dispute inside Centenary Methodist Church filled the Minneapolis papers, and in October 1875 a breakaway group met in Anna Goheen's home and resolved to start again. Goheen became known as the mother of Methodism in Minnesota. She once vowed not to buy a new bonnet until the congregation had a new church building, and there is a photograph of her wearing the bonnet.",
+   "The present building was dedicated in 1916. Its stained glass came later, all designed by Charles J. Connick of Boston, with most of the side windows installed in 1927 and 1928. Goheen and fellow founder Charlotte Thorpe each have a window dedicated to them. In 1975, for the hundredth birthday, about 500 members joined hands and ringed the whole church while a photographer flew overhead."
+  ],
+  "source": {
+   "label": "This Week in Hennepin History, October 1 to 7",
+   "url": "https://haumc.org/this-week-in-hennepin-history-oct-1-7/"
+  },
+  "sources": [
+   {
+    "label": "The windows",
+    "url": "https://haumc.org/this-week-in-hennepin-history-march-5/"
+   },
+   {
+    "label": "The centennial",
+    "url": "https://haumc.org/this-week-in-hennepin-history-oct-15-21/"
+   },
+   {
+    "label": "The 1911 farewell and the bonnet",
+    "url": "https://haumc.org/this-week-in-hennepin-history-sep-17-2/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Step free entry",
+   "p": "You can enter at Sanctuary level from the west side of the building. From the east entry, an elevator past Carlson Hall goes up to the Sanctuary.",
+   "src": {
+    "label": "Hennepin access information",
+    "url": "https://haumc.org/christmas/"
+   }
+  },
+  {
+   "h": "Where to sit",
+   "p": "There is an open area for mobility devices. The church suggests the balconies for people sensitive to sound, though they have no wheelchair access.",
+   "src": {
+    "label": "Hennepin access information",
+    "url": "https://haumc.org/christmas/"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "The church says you can join any of the three services online.",
+   "src": {
+    "label": "Christmas Eve Worship 2026",
+    "url": "https://haumc.org/event/christmas-eve-worship/2026-12-24/2/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Choose 4 PM. The church describes it as noisy and kid friendly, and nobody needs to rehearse or sign up as far as the listing says: costumes are there for children and adults who want to be in the pageant."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve Worship 2026",
+    "url": "https://haumc.org/event/christmas-eve-worship/2026-12-24/2/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can my child be in the pageant without rehearsing?",
+   "Yes. It is a pick-up pageant for all ages and the church provides the costumes."
+  ],
+  [
+   "Which service has communion?",
+   "The 11 PM service, by candlelight."
+  ],
+  [
+   "Is the church open on Christmas Day?",
+   "No. The church says it is closed on Friday, December 25."
+  ],
+  [
+   "Where should someone with sensory needs sit?",
+   "The church recommends the balconies for sound sensitivity, and says it has no headphones to lend, so bring your own."
+  ]
+ ],
+ "ready": [
+  "Ear protection for a child who dislikes noise at 4 PM",
+  "Ask at reception about a Walker ramp voucher"
+ ],
+ "evidence": {
+  "story": "https://haumc.org/this-week-in-hennepin-history-oct-1-7/",
+  "transit": "https://haumc.org/visit/",
+  "know": "https://haumc.org/christmas/"
+ },
+ "checked": "2026-12-21"
+}

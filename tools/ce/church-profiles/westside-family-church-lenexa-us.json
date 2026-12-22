@@ -1,0 +1,174 @@
+{
+ "slug": "westside-family-church-lenexa-us",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.westsidefamily.church/events/sound-of-heaven-christmas-1224-500",
+  "quote": "WFC Lenexa | Dec. 23 & 24 | 3:30p, 5p, 6:30p",
+  "services": [
+   {
+    "time": "15:30",
+    "end": "",
+    "name": "Christmas at Westside",
+    "note": "Kids programs for birth to kindergarten",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas at Westside",
+    "note": "Kids programs for birth to kindergarten",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "",
+    "name": "Christmas at Westside",
+    "note": "Kids programs for birth to kindergarten",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our address is only the city. The church gives 8500 Woodsonia Drive, Lenexa, KS 66227.",
+ "transit": "The Lenexa campus is at 8500 Woodsonia Drive. The church says its First Impressions team helps with parking, seats and checking in children.",
+ "svc_notes": {
+  "15:30": "About an hour of worship, prayer and a message from lead pastor Jonathan Hansen, by candlelight.",
+  "17:00": "The same service, and the one that is also streamed online at 5 PM.",
+  "18:30": "The last of three on Christmas Eve, with programs for birth to kindergarten still running."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 3:30 PM, 5 PM and 6:30 PM",
+   "what": "Christmas at Westside",
+   "where": "WFC Lenexa",
+   "note": "Same times as Christmas Eve, with programs for birth to kindergarten",
+   "url": "https://www.westsidefamily.church/christmas"
+  },
+  {
+   "when": "Sat, Dec 26 and Sun, Dec 27",
+   "what": "Church Beyond the Building",
+   "where": "Online only",
+   "note": "No services in person that weekend",
+   "url": "https://www.westsidefamily.church/events/church-beyond-the-building-1227"
+  }
+ ],
+ "story": {
+  "title": "One church in several places, asking what heaven sounds like",
+  "paras": [
+   "Westside's Christmas this year is built on a question: what does heaven sound like? A four week series called Sound of Heaven has moved from silence to hope, and Christmas Eve is where it ends. Jonathan Hansen, the lead teaching pastor, gives the message. The church says thousands of people come through its doors each Christmas, many for the first time or after a long time away.",
+   "Lenexa is one of several Westside locations, along with Speedway, Leavenworth and an online congregation. To keep a big church personal it has formed Area Communities, neighbors across Johnson County who share meals, serve in schools and support foster families. It also has a Deaf ministry with interpreted Sunday worship, a buddy program for children with special needs, and a care center nearby on Woodsonia Drive where people can meet a counselor."
+  ],
+  "source": {
+   "label": "Westside Family Church: Christmas",
+   "url": "https://www.westsidefamily.church/christmas"
+  },
+  "sources": [
+   {
+    "label": "Westside: Home",
+    "url": "https://www.westsidefamily.church/"
+   },
+   {
+    "label": "Deaf ministry",
+    "url": "https://www.westsidefamily.church/deaf-ministry"
+   },
+   {
+    "label": "Kids ministry",
+    "url": "https://www.westsidefamily.church/kids-ministry"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Programs for birth through kindergarten run at every Christmas service. Children in 1st to 6th grade are asked to sit with their families.",
+   "src": {
+    "label": "Westside: Christmas",
+    "url": "https://www.westsidefamily.church/christmas"
+   }
+  },
+  {
+   "h": "Café",
+   "p": "Coffee, other drinks and fresh pastries are served in the café before and after.",
+   "src": {
+    "label": "Westside: Christmas",
+    "url": "https://www.westsidefamily.church/christmas"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "No dress code. The church says some people dress up for Christmas and others do not.",
+   "src": {
+    "label": "Westside: Christmas",
+    "url": "https://www.westsidefamily.church/christmas"
+   }
+  },
+  {
+   "h": "Hearing",
+   "p": "You can listen on your own phone and headphones with the ListenEverywhere app. An ASL interpreter can be requested through a form on the Deaf ministry page.",
+   "src": {
+    "label": "Westside: Deaf ministry",
+    "url": "https://www.westsidefamily.church/deaf-ministry"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The split here is by grade. Birth through kindergarten have their own program at each service, and 1st grade and up come in with you. You can register children online before a first visit."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Westside",
+    "url": "https://www.westsidefamily.church/christmas"
+   },
+   {
+    "label": "Westside Kids",
+    "url": "https://www.westsidefamily.church/kids-ministry"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "How long is the service?",
+   "The church says its Christmas services last about an hour."
+  ],
+  [
+   "Is there church on the weekend after Christmas?",
+   "Not in person. Westside is online only on Dec 26 and 27."
+  ],
+  [
+   "Can I watch online?",
+   "Yes, the 5 PM service on Christmas Eve is streamed."
+  ],
+  [
+   "Is there another Westside location?",
+   "Speedway also has services at 3:30 PM, 5 PM and 6:30 PM on Dec 24."
+  ]
+ ],
+ "ready": [
+  "Register children in kindergarten and under online first"
+ ],
+ "evidence": {
+  "story": "https://www.westsidefamily.church/christmas",
+  "transit": "https://www.westsidefamily.church/christmas",
+  "know": "https://www.westsidefamily.church/christmas"
+ },
+ "checked": "2026-12-21",
+ "place": {
+  "street": "8500 Woodsonia Dr",
+  "locality": "Lenexa",
+  "region": "KS",
+  "postal": "66227"
+ }
+}

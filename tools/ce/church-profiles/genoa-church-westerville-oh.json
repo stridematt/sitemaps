@@ -1,0 +1,145 @@
+{
+ "slug": "genoa-church-westerville-oh",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://genoachurch.churchcenter.com/registrations/events/4055237",
+  "quote": "Thursday, December 24 @ 1 PM | 3 PM | 5 PM",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "14:00",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Childcare for birth to age 5",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "16:00",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Childcare for birth to age 5",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "18:00",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Childcare for birth to age 5",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The tradition is blank on our page. The church's sign up site names it Genoa Baptist Church.",
+ "tradition": "Baptist",
+ "svc_notes": {
+  "13:00": "One hour of Christmas music, a message and candlelight. Childcare for birth to age 5.",
+  "15:00": "The middle of three candlelight services. Childcare for birth to age 5.",
+  "17:00": "The last candlelight service of the day. Childcare for birth to age 5."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 7 PM",
+   "what": "Christmas Eve candlelight service",
+   "where": "Genoa Church",
+   "note": "Childcare for birth to age 5",
+   "url": "https://genoachurch.org/christmas"
+  },
+  {
+   "when": "Wed, Jan 6 · 7 PM",
+   "what": "New Year Night of Worship",
+   "where": "Genoa Church",
+   "note": "",
+   "url": "https://genoachurch.org/events"
+  }
+ ],
+ "story": {
+  "title": "A church with a café, a playground and a barn for teenagers",
+  "paras": [
+   "Genoa Church, listed as Genoa Baptist Church on its sign up pages, is led by senior pastor Frank Carl. Its site says little about its past, but plenty about what goes on here in the week. There is a café open on weekdays from 9 AM to 4 PM, an indoor playground with morning or afternoon hours depending on the day, and a school, Genoa Christian Academy.",
+   "Students in 6th to 12th grade have their own space on Sundays, which the church calls the student barn, just outside the café. Younger children have classes at both Sunday services and AWANA on Wednesday nights. A new year challenge starts on January 1, when the church sets out to read the New Testament together in 90 days."
+  ],
+  "source": {
+   "label": "Genoa Church: FAQs",
+   "url": "https://genoachurch.org/faqs"
+  },
+  "sources": [
+   {
+    "label": "Café and Play",
+    "url": "https://genoachurch.org/cafeandplay"
+   },
+   {
+    "label": "Events",
+    "url": "https://genoachurch.org/events"
+   },
+   {
+    "label": "Meet the staff",
+    "url": "https://genoachurch.org/meetthestaff"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Available for children from birth through age 5 at the Christmas Eve services, including the one on Dec 23.",
+   "src": {
+    "label": "Genoa Church: Christmas",
+    "url": "https://genoachurch.org/christmas"
+   }
+  },
+  {
+   "h": "Older children",
+   "p": "The Christmas page does not list a program for children over 5, so expect them to sit with you.",
+   "src": {
+    "label": "Genoa Church: Christmas",
+    "url": "https://genoachurch.org/christmas"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The youngest can go to childcare while everyone else stays for the candlelight. If Christmas Eve is already busy, the same kind of service is offered the night before at 7 PM."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Genoa",
+    "url": "https://genoachurch.org/christmas"
+   },
+   {
+    "label": "Genoa Kids",
+    "url": "https://genoachurch.org/kids"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "How long is the candlelight service?",
+   "The church lists each one at an hour."
+  ],
+  [
+   "Is there a service on December 23?",
+   "Yes, at 7 PM, with childcare for birth to age 5."
+  ],
+  [
+   "Is Genoa a Baptist church?",
+   "Its sign up site calls it Genoa Baptist Church. Its main website uses the name Genoa Church."
+  ],
+  [
+   "Who can I ask before we visit?",
+   "The church office is at 740 965 5548 or info@genoachurch.org."
+  ]
+ ],
+ "evidence": {
+  "story": "https://genoachurch.org/faqs",
+  "know": "https://genoachurch.org/christmas"
+ },
+ "checked": "2026-12-21"
+}

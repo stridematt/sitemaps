@@ -65,6 +65,7 @@ test("a church address with no state field is read only when it is unambiguous",
   const at = (street) => { const c = readChurchPage(church({ streetAddress: street, addressLocality: "Aurora" }), "first-aurora-il"); return c && [c.ch.street, c.ch.locality, c.ch.region, c.ch.postal]; };
   assert.deepEqual(at("1 Main Street, Aurora, IL"), ["1 Main Street", "Aurora", "IL", ""]);
   assert.deepEqual(at("First Church, 1502, Walnut Drive, Aurora, Kane County, Illinois, 60505, United States"), ["1502 Walnut Drive", "Aurora", "IL", "60505"]);
+  assert.deepEqual(at("1201 N Main St, Aurora IL 60505-2558"), ["1201 N Main St", "Aurora", "IL", "60505"]);
   assert.equal(at("11641 Blocker Dr, Aurora, CA"), null, "a street line that names another state is never guessed at");
   assert.equal(readChurchPage(church({ streetAddress: "First Church, 1502, Walnut Drive, Aurora, 60505, United States", addressLocality: "Aurora" }), "first-aurora-il"), null);
 });
@@ -100,4 +101,34 @@ test("church videos: well formed, unique on a page, in our page voice, and credi
 test("the newest Christmas Eve service plays first, and database videos stay on the page", () => {
   const i = withVideos({ churchId: "saint-peters-church-new-york-ny", ch: { name: "x" }, ov: { services: [] }, prof: { tz_offset: "-05:00", videos: [{ id: "OP-gNEMgQO4", kind: "christmas_eve_service", year: 2025 }, { id: "zz", kind: "sermon" }, { id: "IwyF48c9dZE" }], stream: { channel_id: "UC1" } } });
   assert.deepEqual(i.prof.videos.map((v) => v.id), ["OP-gNEMgQO4", "IwyF48c9dZE", "zz"]); assert.equal(i.prof.stream.channel_id, "UC1");
+});
+
+test("Mediavine: at least five slots on every church page and city guide, never two side by side, and no AdSense", async () => {
+  const slots = (b) => (b.match(/<aside class="rtt-ad rtt-ad--mv mv-ad-slot"/g) || []).length;
+  for (const b of [(await churchFromPage(church(full), "first-aurora-il", {})).block, (await churchFromPage(dublin(), DUB, {}, "churches-ireland")).block, (await guideFromPage(city(rows), "/christmas-eve-services/aurora-il", {})).block, (await guideFromPage(city("").replace(/c2q-st ok/g, "c2q-st lk"), "/christmas-eve-services/aurora-il", {})).block]) {
+    assert.ok(slots(b) >= 5, String(slots(b))); assert.doesNotMatch(b, /<\/aside>\s*<aside/); assert.match(b, /class="cp[^"]*mv-dual-edge"/); assert.doesNotMatch(b.replace(/<script>[\s\S]*?<\/script>/g, ""), /adsbygoogle|googlesyndication/);
+  }
+});
+
+test("church profiles: a researched church shows its own story and today's times, on its page and in its city guide", async () => {
+  const { PROFILES } = await import("../src/church-profiles-list.js"), { withProfile, guideServices, eveTimes } = await import("../src/church-profiles.js");
+  const ids = Object.keys(PROFILES);
+  assert.ok(ids.length > 100);
+  for (const id of ids) { const p = PROFILES[id]; assert.ok(!p.services || (p.services.length && /^https?:/.test(p.source_url) && p.checked), id); assert.ok(p.story && p.story.paras.length, id); }
+  const id = "trinity-lutheran-boulder-co", old = [{ date: "2026-12-24", time: "17:00", name: "Old", tags: [], note: "" }];
+  const r = withProfile({ churchId: id, checked: "2026-11-07", prof: { notes: ["Doors open at 4:30 PM"], faq_extra: [["Is there childcare?", "Yes, at 5 PM."]], also: [] }, ch: {}, ov: { services: old }, near: [] });
+  assert.deepEqual(r.ov.services.map((s) => s.time), PROFILES[id].services.map((s) => s.time));
+  assert.equal(r.checked, "2026-12-21"); assert.deepEqual(r.prof.notes, []); assert.doesNotMatch(JSON.stringify(r.prof.faq_extra), /at 5 PM/);
+  const ch = [{ church_id: "a", page_path: "/churches/" + id }, { church_id: "b", page_path: "/churches/first-unitarian-portland-me" }];
+  const g = guideServices(ch, [{ church_id: "a", service_date: "2026-12-24", start_time: "17:00", online: 0 }, { church_id: "b", service_date: "2026-12-24", start_time: "20:00", online: 0 }], "/christmas-eve-services/boulder-co");
+  assert.deepEqual(g.map((s) => s.start_time), PROFILES[id].services.map((s) => s.time)); assert.equal(ch.length, 1, "a church filed under the wrong city leaves that guide");
+  assert.equal(eveTimes(id).length, PROFILES[id].services.length); assert.equal(withProfile(null), null);
+});
+
+test("a changed time reaches the older city guides outside the United States: card, quick list, table and events", async () => {
+  const { patchAbroadGuide } = await import("../src/church-profiles.js"), path = "/christmas-eve-services-australia/townsville-qld", l = 'href="/churches-australia/st-james-anglican-cathedral-townsville-qld"';
+  const h = `<script type="application/ld+json">{"@graph":[{"@type":"Event","name":"Family, St James' Cathedral","startDate":"2026-12-24T18:00:00+10:00"},{"@type":"Event","name":"Other, B","startDate":"2026-12-24T18:00:00+10:00"}]}</script><div class="g3"><h3>Evening</h3><ul><li><b>6pm</b><span><a ${l}>x</a></span></li></ul></div><summary>See all 1 service times</summary><table class="c2q-t"><tbody><tr><td><time datetime="2026-12-24T18:00:00+10:00">6pm</time></td><th><a ${l}>x</a></th></tr></tbody></table><article class="c2-card" id="c2"><h3 id="c2h"><a ${l}>St James&#x27; Cathedral</a></h3><p class="c2q-st ok">old</p><p class="c2q-tm">6pm Family Service</p></article>`;
+  const o = patchAbroadGuide(h, path);
+  assert.doesNotMatch(o, /6pm|Family, St James/); assert.match(o, /<p class="c2q-tm">5pm [^<]*· 9pm /); assert.match(o, /See all 2 service times/); assert.match(o, /Other, B/);
+  assert.equal(patchAbroadGuide(h, "/christmas-eve-services/aurora-il"), h);
 });

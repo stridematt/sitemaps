@@ -1,0 +1,130 @@
+{
+ "slug": "friendly-avenue-baptist-church-greensboro-nc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://friendlyavenue.com/events/christmas-eve-candlelight-service/2026-12-24",
+  "quote": "Thursday, December 24, 2026 4:00 - 5:00 pm Multi-Purpose Room",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Eve Candlelight Service",
+    "note": "Multi-Purpose Room; RSVP requested",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Time matches. Our page does not say the service is in the Multi-Purpose Room, or that it is set for one hour.",
+ "transit": "The service is in the Multi-Purpose Room (MPR). For the MPR North Portico use Entrance C from Westridge Road; Entrance A on Friendly Avenue and Entrance B on Jefferson Road lead to the West Wing.",
+ "svc_notes": {
+  "16:00": "One hour of worship by candlelight for the whole family. The church asks you to RSVP online so it can plan."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 31 · 11:00 AM",
+   "what": "Noon Year's Eve Party",
+   "where": "Friendly Avenue Baptist Church",
+   "note": "For kids; ends at 12:15 PM",
+   "url": "https://friendlyavenue.com/programs/kids"
+  }
+ ],
+ "story": {
+  "title": "Seven people, four names, one Greensboro church",
+  "paras": [
+   "On July 2, 1899, seven people met in a little store building in Greensboro and became the charter members of South Elm Street Baptist Church. A year later they bought a small country church, moved it to East Whittington Street and changed their name to Southside. In 1906 the building moved again, to Asheboro Street, and the name went with it.",
+   "The last big move came in 1964, under pastor A. L. Parker, to land given by a sister church, First Baptist. The road was called West Friendly Road then, so the church was Friendly Road Baptist until the street became an avenue. Music has a large place here now, with praise teams, a choir and an orchestra mixing hymns and newer songs. Children are part of that too, through a Sunday evening program called KidsPraise."
+  ],
+  "source": {
+   "label": "Friendly Avenue Baptist Church: Our History",
+   "url": "https://friendlyavenue.com/pages/our-history"
+  },
+  "sources": [
+   {
+    "label": "Our History",
+    "url": "https://friendlyavenue.com/pages/our-history"
+   },
+   {
+    "label": "Plan Your Visit",
+    "url": "https://friendlyavenue.com/plan-your-visit"
+   },
+   {
+    "label": "FABC Kids",
+    "url": "https://friendlyavenue.com/programs/kids"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "RSVP",
+   "p": "The church would like to know how many are coming. The form is on its Christmas page.",
+   "src": {
+    "label": "Christmas at Friendly",
+    "url": "https://friendlyavenue.com/pages/christmas-at-friendly"
+   }
+  },
+  {
+   "h": "Which door",
+   "p": "Entrance C on Westridge Road brings you to the MPR North Portico. Greeters inside can point the way.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://friendlyavenue.com/plan-your-visit"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "Come as you are, with modest clothes.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://friendlyavenue.com/plan-your-visit"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The invitation is to bring the whole family. The Christmas Eve page does not mention childcare. On Sundays ushers hand out worship packets for kids, and Worship Care takes babies through Pre-K. A week later there is a New Year's party for children that ends just after noon."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Friendly",
+    "url": "https://friendlyavenue.com/pages/christmas-at-friendly"
+   },
+   {
+    "label": "FABC Kids",
+    "url": "https://friendlyavenue.com/programs/kids"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Do I need a ticket for Christmas Eve at Friendly Avenue Baptist?",
+   "No ticket is mentioned, but the church asks you to RSVP online to help it plan."
+  ],
+  [
+   "Where in the building is the service?",
+   "In the Multi-Purpose Room. Entrance C, off Westridge Road, is the one for its north portico."
+  ],
+  [
+   "How long is the candlelight service?",
+   "One hour, from 4 to 5 PM on the church's calendar."
+  ],
+  [
+   "Is there a children's New Year's Eve event?",
+   "Yes. FABC Kids holds a Noon Year's Eve Party on December 31 from 11 AM to 12:15 PM."
+  ]
+ ],
+ "ready": [
+  "Send the RSVP before you come",
+  "Use Entrance C on Westridge Road"
+ ],
+ "evidence": {
+  "story": "https://friendlyavenue.com/pages/our-history",
+  "transit": "https://friendlyavenue.com/plan-your-visit",
+  "know": "https://friendlyavenue.com/pages/christmas-at-friendly"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,140 @@
+{
+ "slug": "calvary-murrieta-ca",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://calvarymurrieta.com/events",
+  "quote": "Thursday, December 24, 2026 1:00pm, 3:00pm, and 5:00pm Sanctuary",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Sanctuary; an all church service",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Sanctuary; an all church service",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "Sanctuary; an all church service",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. The church gives no parking, length, candlelight or childcare details for Christmas Eve, so those are left out.",
+ "svc_notes": {
+  "13:00": "Worship and a message about the birth of Christ, for the whole church together.",
+  "15:00": "The same service in the middle of the afternoon, in the Sanctuary.",
+  "17:00": "The last of the three, for families who need the early afternoon at home."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 8:00 AM, 10:00 AM and 12:00 PM",
+   "what": "Sunday services",
+   "where": "Calvary Murrieta",
+   "note": "The 10 AM is streamed live",
+   "url": "https://calvarymurrieta.com/"
+  }
+ ],
+ "story": {
+  "title": "A Murrieta church that looks a long way past Murrieta",
+  "paras": [
+   "Calvary Murrieta sums itself up in three lines: love God completely, love people authentically, make disciples globally. Its senior pastor, Brian Bell, has travelled to about 40 countries, and the church now puts its attention on two particular peoples who have had little contact with Christianity. He and his wife, Kelly, have also worked since 2011 against human trafficking.",
+   "That work has its own Sunday. Justice Matters, held once a year, reaches its 16th year in 2027 with workshops, guests from more than 20 organizations and a free burger lunch. Closer to home, members cook dinners at a Murrieta shelter, help in a thrift store and support foster families. December's sermon series has been about Christmas, with Zechariah's Song on the 20th."
+  ],
+  "source": {
+   "label": "Calvary Murrieta: Pastors and Staff",
+   "url": "https://calvarymurrieta.com/leadership"
+  },
+  "sources": [
+   {
+    "label": "Pastors and Staff",
+    "url": "https://calvarymurrieta.com/leadership"
+   },
+   {
+    "label": "Events",
+    "url": "https://calvarymurrieta.com/events"
+   },
+   {
+    "label": "Mission and Vision",
+    "url": "https://calvarymurrieta.com/mission-and-vision"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Where to go",
+   "p": "All three services are in the Sanctuary at 24225 Monroe Ave.",
+   "src": {
+    "label": "Calvary Murrieta: Events",
+    "url": "https://calvarymurrieta.com/events"
+   }
+  },
+  {
+   "h": "No midweek service",
+   "p": "There are no Wednesday services for any ministry on December 23 or December 30.",
+   "src": {
+    "label": "Calvary Murrieta",
+    "url": "https://calvarymurrieta.com/"
+   }
+  },
+  {
+   "h": "Questions before you come",
+   "p": "The church office is open Monday to Thursday from 9 AM and answers on (951) 677-5667.",
+   "src": {
+    "label": "Calvary Murrieta: Contact",
+    "url": "https://calvarymurrieta.com/contact"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "These are described as all church services, and the invitation is to bring the family. The Christmas Eve notice does not mention kids' classes, so plan to have your children with you or call the office to ask. On Sundays there are classes from nursery to 5th grade, and one at 10 AM for ages 4 to 15 with special needs."
+  ],
+  "links": [
+   {
+    "label": "Calvary Kids",
+    "url": "https://calvarymurrieta.com/kids"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Are the three Christmas Eve services the same?",
+   "The church lists them together as all church services, so choose the hour that suits you."
+  ],
+  [
+   "Is there a Wednesday service on December 23?",
+   "No. Midweek services are off on December 23 and December 30."
+  ],
+  [
+   "Is childcare offered on Christmas Eve at Calvary Murrieta?",
+   "The notice does not say. Calvary Kids classes are listed for Sundays and Wednesdays, so call the office if you need to know."
+  ]
+ ],
+ "ready": [
+  "Check with the office if you need childcare"
+ ],
+ "evidence": {
+  "story": "https://calvarymurrieta.com/leadership",
+  "know": "https://calvarymurrieta.com/events"
+ },
+ "checked": "2026-12-21"
+}

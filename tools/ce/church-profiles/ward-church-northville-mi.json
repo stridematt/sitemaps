@@ -1,0 +1,146 @@
+{
+ "slug": "ward-church-northville-mi",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://ward.church/christmas/",
+  "quote": "Candlelight Services at 2:30pm + 4:00pm",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Interactive Family Service",
+    "note": "Childcare for ages 4 and under",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "14:30",
+    "end": "",
+    "name": "Candlelight Service",
+    "note": "Childcare for ages 4 and under",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Candlelight Service",
+    "note": "Childcare for ages 4 and under",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our page ties childcare to the 1 PM service only; the church's FAQ offers it for Christmas Eve in general.",
+ "transit": "Parking is plentiful. Entry 6 is closest to the Sanctuary, and Entry 1 is best if you are using the nursery, which is at the opposite end of the building. A shuttle at Entry 5 helps anyone who finds the walk hard.",
+ "svc_notes": {
+  "13:00": "Everyone worships side by side, with music, storytelling and parts for children and adults to join in.",
+  "14:30": "Carols, the choir, a Christmas message and candle lighting, mixing traditional and contemporary worship.",
+  "16:00": "The same candlelight service, and the last of the day."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 10:30 AM",
+   "what": "Simple worship service",
+   "where": "The Chapel",
+   "note": "Seating is limited to 200, and most of the church is encouraged to worship at home",
+   "url": "https://ward.church/sunday-at-home/"
+  }
+ ],
+ "story": {
+  "title": "From rented school rooms in Detroit to Six Mile Road",
+  "paras": [
+   "Ward began in 1928 with 65 people, as what it calls a baby church of Central Presbyterian in Detroit. It met in rented rooms at Parker School and was named the Elizabeth W. Ward Memorial Presbyterian Church. It later built on Plymouth Road and opened a second church in Livonia. In the 1950s it was among the first in Michigan to broadcast its services live on the radio.",
+   "Its history is full of help for people others overlooked. In the 1970s its Detroit building ran day care with a chef cooking meals and a bus for pick ups. It also started a ministry for divorced and single adults when few churches had one, and a special needs ministry in the early 1980s. Today about 1,000 people come to the Northville campus on a Sunday, which has a playscape, a coffee shop and a quiet room."
+  ],
+  "source": {
+   "label": "Ward Church: our history",
+   "url": "https://ward.church/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Northville campus",
+    "url": "https://ward.church/locations/northville/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which door",
+   "p": "Entry 6 for the Sanctuary, Entry 1 for the nursery, Entry 5 for the shuttle. The building is barrier free.",
+   "src": {
+    "label": "Christmas at Ward",
+    "url": "https://ward.church/christmas/"
+   }
+  },
+  {
+   "h": "Shuttle",
+   "p": "Park by Entry 5 and a shuttle will take you to the Sanctuary. Wait outside the Sanctuary afterwards and it brings you back to your car.",
+   "src": {
+    "label": "Christmas at Ward",
+    "url": "https://ward.church/christmas/"
+   }
+  },
+  {
+   "h": "Dress",
+   "p": "Expect more suits and dresses than on a usual Sunday, and some jeans too.",
+   "src": {
+    "label": "Christmas at Ward",
+    "url": "https://ward.church/christmas/"
+   }
+  },
+  {
+   "h": "Quiet room",
+   "p": "The campus has a room where people with special needs can watch the service. The page describes Sundays, so ask about Christmas Eve.",
+   "src": {
+    "label": "Northville campus",
+    "url": "https://ward.church/locations/northville/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Childcare is offered in the nursery for ages 4 and under. The nursery and the Sanctuary are at opposite ends of a large building, so allow for the walk. No other children's classes meet that day, and the interactive service is designed so that all ages can stay together."
+  ],
+  "links": [
+   {
+    "label": "Christmas Eve FAQs",
+    "url": "https://ward.church/christmas/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Ward Church Christmas Eve service is best for young children?",
+   "The interactive family service, the first of the day. It is built around music and storytelling for all ages."
+  ],
+  [
+   "Where should I park at Ward Church on Christmas Eve?",
+   "Anywhere. Entry 6 is nearest the Sanctuary, Entry 1 is best for the nursery, and Entry 5 has a shuttle."
+  ],
+  [
+   "Is Ward Church open the Sunday after Christmas?",
+   "In a small way. There is one simple service in the Chapel with room for 200, and the church suggests worshipping at home."
+  ],
+  [
+   "Can I watch Ward Church's Christmas Eve service online?",
+   "Yes. The Christmas page has a link to watch online."
+  ]
+ ],
+ "ready": [
+  "Use Entry 1 for the nursery and Entry 6 for the Sanctuary"
+ ],
+ "evidence": {
+  "story": "https://ward.church/our-history/",
+  "transit": "https://ward.church/christmas/",
+  "know": "https://ward.church/christmas/"
+ },
+ "checked": "2026-12-21"
+}

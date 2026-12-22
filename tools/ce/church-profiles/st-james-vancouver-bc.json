@@ -1,0 +1,105 @@
+{
+ "slug": "st-james-vancouver-bc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.vancouver.anglican.ca/events/christmas-services-at-st-james--3643/2026-12-20",
+  "quote": "Thursday, December 24 4:00pm: Said Mass; 10:30pm: Midnight Mass of Christmas",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Said Mass",
+    "note": "Blessed Sacrament Chapel; enter from Cordova Street",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Midnight Mass of Christmas",
+    "note": "Main church",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Anglo-Catholic worship in the Downtown Eastside",
+  "paras": [
+   "St. James' stands in Vancouver's Downtown Eastside, at Cordova and Gore, and calls itself both a neighbourhood church and one people travel to. It belongs to the Anglo-Catholic tradition, which means a daily round of prayer and Masses, and a Midnight Mass treated as the great night of the year.",
+   "The parish describes a sacramental life, lived among its neighbours, and it affirms LGBTQ people by name. A quiet spoken Mass comes first on Christmas Eve, in the small Blessed Sacrament Chapel. The late one is in the main church."
+  ],
+  "source": {
+   "label": "St. James', Diocese of New Westminster",
+   "url": "https://www.vancouver.anglican.ca/parishes/st-james"
+  },
+  "sources": [
+   {
+    "label": "Christmas services",
+    "url": "https://www.vancouver.anglican.ca/events/christmas-services-at-st-james--3643/2026-12-20"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Two doors",
+   "p": "The 4 PM Mass is in the Blessed Sacrament Chapel, entered from Cordova Street. The 10:30 PM Mass is in the main church.",
+   "src": {
+    "label": "https://www.vancouver.anglican.ca/events/christmas-services-at-st-james--3643/2026-12-20",
+    "url": "https://www.vancouver.anglican.ca/events/christmas-services-at-st-james--3643/2026-12-20"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "There is an EasyPark lot at 107 East Cordova, metered parking on Cordova and Gore, and two hour street parking a block east.",
+   "src": {
+    "label": "https://stjames.bc.ca/visit/",
+    "url": "https://stjames.bc.ca/visit/"
+   }
+  },
+  {
+   "h": "By bus",
+   "p": "Routes 3, 4, 7, 8, 16, 19 and 20 stop within a few blocks.",
+   "src": {
+    "label": "https://stjames.bc.ca/visit/",
+    "url": "https://stjames.bc.ca/visit/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is Midnight Mass at midnight?",
+   "It starts at 10:30 PM."
+  ],
+  [
+   "What is a said Mass?",
+   "A Mass that is spoken rather than sung, so it is shorter and quieter."
+  ],
+  [
+   "What is on for Christmas Day?",
+   "A Solemn Mass in the church at 10:30 AM."
+  ]
+ ],
+ "tradition": "Anglican",
+ "area": "Downtown Eastside",
+ "transit": "Several buses stop close by. For drivers, the nearest listed lot is EasyPark at 107 East Cordova. After 6 PM the meters allow four hours by phone.",
+ "svc_notes": {
+  "16:00": "Quiet, spoken and in the small chapel.",
+  "22:30": "The parish's main Christmas Mass, in the main church."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Solemn Mass of Christmas Day",
+   "where": "",
+   "note": "",
+   "url": "https://www.vancouver.anglican.ca/events/christmas-services-at-st-james--3643/2026-12-20"
+  }
+ ],
+ "fixes": "Our page tags both Masses as family; the church does not say that.",
+ "checked": "2026-12-21"
+}

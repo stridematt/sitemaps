@@ -1,0 +1,135 @@
+{
+ "slug": "providence-church-raleigh-nc",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.pray.org/christmas-in-raleigh/",
+  "quote": "DECEMBER 24 | 11AM | 1PM | 3PM | 5PM | 7PM",
+  "services": [
+   {
+    "time": "11:00",
+    "end": "",
+    "name": "Christmas in Raleigh",
+    "note": "Free tickets, reserved online",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas in Raleigh",
+    "note": "Free tickets, reserved online",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas in Raleigh",
+    "note": "Free tickets, reserved online",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas in Raleigh",
+    "note": "Free tickets, reserved online",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas in Raleigh",
+    "note": "Free tickets, reserved online",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Christmas in Raleigh, by candlelight",
+  "paras": [
+   "Providence is on Glenwood Avenue in northwest Raleigh, and the church gives its Christmas Eve service a name of its own: Christmas in Raleigh. The church asks people to slow down for it. There are traditional readings, singers, a string ensemble and candles.",
+   "It follows a December sermon series called Joyful Noise, about the theology inside well known carols and the Bible passages they came from. The church runs the same service seven times over two days, twice on December 23 and five times on Christmas Eve, with a Christmas outreach to the city alongside."
+  ],
+  "source": {
+   "label": "Christmas in Raleigh",
+   "url": "https://www.pray.org/christmas-in-raleigh/"
+  },
+  "sources": []
+ },
+ "know": [
+  {
+   "h": "Tickets",
+   "p": "Free, and reserved online. To cancel, email Christmas@pray.org so someone else can have the seats.",
+   "src": {
+    "label": "https://www.pray.org/christmas-in-raleigh/",
+    "url": "https://www.pray.org/christmas-in-raleigh/"
+   }
+  },
+  {
+   "h": "For children",
+   "p": "Activities and treats, both in the service and afterward.",
+   "src": {
+    "label": "https://www.pray.org/christmas-in-raleigh/",
+    "url": "https://www.pray.org/christmas-in-raleigh/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Do I need a ticket for Christmas Eve at Providence?",
+   "The church asks you to reserve free tickets on its Christmas page."
+  ],
+  [
+   "What is the music like?",
+   "Vocalists and a string ensemble, with traditional readings and candlelight."
+  ],
+  [
+   "Can we go on another day?",
+   "Yes. The same service is on December 23 at 5:30 and 7 PM."
+  ]
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The church plans activities and treats for children during the service and after it."
+  ],
+  "links": [
+   {
+    "label": "Christmas in Raleigh",
+    "url": "https://www.pray.org/christmas-in-raleigh/"
+   }
+  ]
+ },
+ "ready": [
+  "Reserve your free tickets"
+ ],
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 5:30 PM",
+   "what": "Christmas in Raleigh",
+   "where": "",
+   "note": "Also at 7 PM; free tickets",
+   "url": "https://www.pray.org/christmas-in-raleigh/"
+  }
+ ],
+ "fixes": "Our page listed only 11 AM; there are five services.",
+ "checked": "2026-12-21"
+}

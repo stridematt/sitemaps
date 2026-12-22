@@ -1,0 +1,112 @@
+{
+ "slug": "st-josephs-catholic-church-toronto-on",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.stjosephstoronto.org/our-parish/masses/",
+  "quote": "Thu, December 24, 2026 | 05:00 PM | Christmas Eve Mass",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "19:30",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "21:30",
+    "end": "",
+    "name": "Filipino Christmas Eve Mass",
+    "note": "",
+    "tags": [],
+    "lang": "Filipino"
+   }
+  ]
+ },
+ "story": {
+  "title": "Five Masses between supper and sunrise",
+  "paras": [
+   "St Joseph's is a Catholic parish in the Archdiocese of Toronto with a strong Filipino community, which has its own Mass on the first Saturday of each month and its own Mass on Christmas Eve at 9:30 PM. Midnight Mass follows, and Christmas morning brings two more.",
+   "The parish is busy with repairs this winter. Work on the roof above the main entrance is meant to end years of leaks. It was expected to take about ten days from mid December, so look for signs to another door, and for a few parking spaces taken up in the west lot."
+  ],
+  "source": {
+   "label": "Christmas Mass times",
+   "url": "https://www.stjosephstoronto.org/our-parish/masses/"
+  },
+  "sources": [
+   {
+    "label": "Parish bulletin",
+    "url": "https://www.stjosephstoronto.org/bulletin-2026-12-13/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which door",
+   "p": "Roof repairs may limit the main entrance. Signs show the other ways in.",
+   "src": {
+    "label": "https://www.stjosephstoronto.org/bulletin-2026-12-13/",
+    "url": "https://www.stjosephstoronto.org/bulletin-2026-12-13/"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "Part of the west lot is being used by the roofers.",
+   "src": {
+    "label": "https://www.stjosephstoronto.org/bulletin-2026-12-13/",
+    "url": "https://www.stjosephstoronto.org/bulletin-2026-12-13/"
+   }
+  },
+  {
+   "h": "Christmas evening",
+   "p": "There is no 7 PM Mass on December 25.",
+   "src": {
+    "label": "https://www.stjosephstoronto.org/our-parish/masses/",
+    "url": "https://www.stjosephstoronto.org/our-parish/masses/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Filipino Mass on Christmas Eve?",
+   "Yes, at 9:30 PM."
+  ],
+  [
+   "Is there a Midnight Mass?",
+   "Yes, at 12 midnight, after the Filipino Mass."
+  ],
+  [
+   "When are the New Year Masses?",
+   "New Year's Eve at 5 PM, and New Year's Day at 9 AM, 11 AM and 7 PM."
+  ]
+ ],
+ "svc_notes": {
+  "21:30": "For the parish's Filipino community."
+ },
+ "transit": "There is parking at the church. Some spaces in the west lot may be taken by roof repairs.",
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Christmas Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.stjosephstoronto.org/our-parish/masses/"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Morning Mass",
+   "where": "",
+   "note": "Also at 11 AM",
+   "url": "https://www.stjosephstoronto.org/our-parish/masses/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

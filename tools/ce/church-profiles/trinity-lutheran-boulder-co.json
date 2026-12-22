@@ -1,0 +1,169 @@
+{
+ "slug": "trinity-lutheran-boulder-co",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.trinityboulder.org/christmas",
+  "quote": "Thursday, December 24: 3:30 PM Family-Oriented; 6:00 PM Traditional; 9:00 PM Holy Night",
+  "services": [
+   {
+    "time": "15:30",
+    "end": "",
+    "name": "Christmas Eve Worship: Family Oriented",
+    "note": "Sanctuary",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "19:00",
+    "name": "Christmas Eve Worship: Traditional",
+    "note": "Sanctuary; Trinity Choir",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "22:00",
+    "name": "Christmas Eve Worship: Holy Night Service",
+    "note": "Sanctuary",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Wrong church. Our times (5, 7 and 11 PM), the Christmas Day note and the link trinluth.org all belong to Trinity Lutheran Church in Bloomington, Illinois. The Boulder church has its own site, trinityboulder.org, its own times and the address 2200 Broadway, not 1211 Pine Street.",
+ "tradition": "Lutheran",
+ "area": "Downtown Boulder",
+ "transit": "The church stands at Broadway and Pine Street, a few blocks from the Pearl Street mall. Free garage parking is for Sundays; the city owns the garage and the church warns that weekday and evening spaces are limited. The step free main entrance is in the alley.",
+ "svc_notes": {
+  "15:30": "Interactive walk through the Christmas story, meant to be fun for all ages.",
+  "18:00": "The Trinity Choir leads the familiar carols and liturgy.",
+  "21:00": "The quieter, reflective service of the evening."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 7:00 PM",
+   "what": "Blue Christmas Worship Service",
+   "where": "Chapel of the Resurrection",
+   "note": "",
+   "url": "https://www.trinityboulder.org/christmas"
+  },
+  {
+   "when": "Wed, Dec 23 · 4:00 PM",
+   "what": "La Posada",
+   "where": "Fellowship Hall",
+   "note": "Until 6 PM",
+   "url": "https://www.trinityboulder.org/christmas"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Worship",
+   "where": "Chapel of the Resurrection",
+   "note": "",
+   "url": "https://www.trinityboulder.org/christmas"
+  },
+  {
+   "when": "Sun, Dec 27 · 10:45 AM",
+   "what": "Christmas Goody Potluck",
+   "where": "Narthex",
+   "note": "",
+   "url": "https://www.trinityboulder.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "From a $1,600 white church to a landmark chapel on Broadway",
+  "paras": [
+   "Trinity was organized in January 1896 and borrowed the Seventh Day Adventist building at what is now Broadway and Mapleton. In 1900 the members bought it for $1,600 and called it the little white church. It held 200 people, and in time that was not enough. The university sold them a corner at Broadway and Pine, and a Gothic Revival church went up there in 1929. Its lead architect was Margaret Read, one of few women in the profession then.",
+   "That building is now the Chapel of the Resurrection, a city landmark since 2016, and it hosts the Christmas Day service. The present sanctuary was finished in 1967, with an altar, cross, font and front doors made by a member, William Morton. The parish has also used its land for its neighbors, helping to create affordable senior homes and a public garage."
+  ],
+  "source": {
+   "label": "Trinity Lutheran Church: History",
+   "url": "https://www.trinityboulder.org/history"
+  },
+  "sources": [
+   {
+    "label": "Locations & Directions",
+    "url": "https://www.trinityboulder.org/location"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The free garage spaces are a Sunday arrangement, and Christmas Eve falls on a Thursday. Plan on downtown parking.",
+   "src": {
+    "label": "Locations & Directions",
+    "url": "https://www.trinityboulder.org/location"
+   }
+  },
+  {
+   "h": "Accessible entrance",
+   "p": "There are no steps into the sanctuary from the alley door, and elevators reach every level. Drivers with access needs may park in the alley beside the church.",
+   "src": {
+    "label": "Locations & Directions",
+    "url": "https://www.trinityboulder.org/location"
+   }
+  },
+  {
+   "h": "Two buildings",
+   "p": "The sanctuary and chapel are at the southeast corner of Pine and Broadway. The Fellowship Hall, where La Posada takes place, is across the alley.",
+   "src": {
+    "label": "Locations & Directions",
+    "url": "https://www.trinityboulder.org/location"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The mid afternoon service is the church's pick for families, with children taking an active part in the story. La Posada the day before, in the Fellowship Hall, is another chance to come."
+  ],
+  "links": [
+   {
+    "label": "Christmas & Advent at Trinity",
+    "url": "https://www.trinityboulder.org/christmas"
+   },
+   {
+    "label": "Children & Families",
+    "url": "https://www.trinityboulder.org/children"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Trinity Lutheran is this?",
+   "The one in downtown Boulder, Colorado, at 2200 Broadway. Several other cities have a church with the same name."
+  ],
+  [
+   "Is the choir singing on Christmas Eve?",
+   "The Trinity Choir leads the traditional service at 6 PM."
+  ],
+  [
+   "Is there a service for people who find Christmas hard?",
+   "Yes. A Blue Christmas service is set for Monday, December 21 at 7 PM in the chapel."
+  ],
+  [
+   "Can I use a wheelchair at Trinity Boulder?",
+   "The church says it is fully wheelchair accessible, with a level entrance in the alley and elevators."
+  ]
+ ],
+ "ready": [
+  "Look for the main doors in the alley, not on Broadway"
+ ],
+ "evidence": {
+  "story": "https://www.trinityboulder.org/history",
+  "transit": "https://www.trinityboulder.org/location",
+  "know": "https://www.trinityboulder.org/location"
+ },
+ "checked": "2026-12-21",
+ "place": {
+  "street": "2200 Broadway",
+  "locality": "Boulder",
+  "region": "CO",
+  "postal": "80302"
+ },
+ "church_site": "https://www.trinityboulder.org/",
+ "contact": {}
+}

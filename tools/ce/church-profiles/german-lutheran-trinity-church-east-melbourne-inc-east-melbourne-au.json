@@ -1,0 +1,145 @@
+{
+ "slug": "german-lutheran-trinity-church-east-melbourne-inc-east-melbourne-au",
+ "times": {
+  "status": "changed",
+  "source_url": "https://kirche.org.au/",
+  "quote": "24 Dec Weihnachtsgottesdienst mit Krippenspiel mit Prädikantin Yasmina Buhre Thursday 4:00 pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Weihnachtsgottesdienst mit Krippenspiel",
+    "note": "Christmas service with a nativity play",
+    "tags": [
+     "family"
+    ],
+    "lang": "German"
+   },
+   {
+    "time": "17:30",
+    "end": "18:30",
+    "name": "Christvesper: (K)ein Plätzchen für Jesus",
+    "note": "Christmas Eve vespers with Pastor Jörn Foth",
+    "tags": [],
+    "lang": "German"
+   }
+  ]
+ },
+ "fixes": "Our page has no Christmas Eve times and only East Melbourne as the address. The church lists two services on Thursday, December 24, 2026, at 22 Parliament Place, VIC 3002. The language is inferred from the German titles and the church's statement that German is its first language.",
+ "tradition": "Lutheran",
+ "area": "East Melbourne",
+ "transit": "The church is at 22 Parliament Place, close to Parliament in the middle of Melbourne. Its site does not give parking details.",
+ "svc_notes": {
+  "16:00": "The one with a nativity play, led by lay preacher Yasmina Buhre. Listed at one hour.",
+  "17:30": "An evening service with Pastor Jörn Foth. The title is a play on words: Plätzchen means both a little place and a Christmas cookie."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day service: In der Weihnachtsbäckerei",
+   "where": "",
+   "note": "The theme is a Christmas bakery, with Pastor Jörn Foth",
+   "url": "https://kirche.org.au/event/weihnachtensgottesdienst-in-der-weihnachtsbackerei-ein-backofen-voll-liebe-mit-pastor-jorn-foth/"
+  },
+  {
+   "when": "Thu, Dec 31 · 6:00 PM",
+   "what": "New Year's Eve blessing service",
+   "where": "",
+   "note": "",
+   "url": "https://kirche.org.au/event/segnungsgottesdienst-furchte-dich-nicht-denn-ich-bin-mit-dir-hab-keine-angst-denn-ich-bin-dein-gott-jesaja-4110-mit-pastor-jorn-foth/"
+  },
+  {
+   "when": "Sun, Jan 3 · 11:00 AM",
+   "what": "Bilingual service with communion",
+   "where": "",
+   "note": "",
+   "url": "https://kirche.org.au/event/bilingualer-gottesdienst-mit-abendmahl-after-the-goldrush-den-reichtum-des-glaubens-mit-pastor-jorn-foth/"
+  }
+ ],
+ "story": {
+  "title": "The mother church of Lutherans in Victoria",
+  "paras": [
+   "German speaking settlers began arriving in Victoria in the late 1840s and prayed in private houses before they had a church. Many left for the goldfields, yet a congregation still formed. Matthias Goethe became its first permanent pastor on 25 March 1853. The first church on this site was dedicated on Trinity Sunday in 1854, which gave it its name. The present building replaced it in 1874.",
+   "Trinity became the mother church of Lutherans in the state. It kept German as its language of worship through both world wars, and after 1945 a wave of German speaking immigrants swelled its membership. Today the congregation mixes families from that time with staff of German companies and young Germans who have settled here with partners. It also puts on a German Christmas market, held in 2026 at the Park Hyatt ballroom and fully booked."
+  ],
+  "source": {
+   "label": "Geschichte (history, in German)",
+   "url": "https://kirche.org.au/uberuns/geschichte/"
+  },
+  "sources": [
+   {
+    "label": "Geschichte (history, in German)",
+    "url": "https://kirche.org.au/uberuns/geschichte/"
+   },
+   {
+    "label": "Gemeinde und Kirche",
+    "url": "https://kirche.org.au/uberuns/gemeinde-und-kirche/"
+   },
+   {
+    "label": "Newsletter, 3 December 2026",
+    "url": "https://kirche.org.au/newsletter-03-12/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Language",
+   "p": "The church says German is its first language. Bilingual family services are usually held once a month, and the January 3 service is bilingual.",
+   "src": {
+    "label": "Gemeinde und Kirche",
+    "url": "https://kirche.org.au/uberuns/gemeinde-und-kirche/"
+   }
+  },
+  {
+   "h": "Child safety",
+   "p": "The church follows Victoria's 11 Child Safe Standards and has named child safety officers.",
+   "src": {
+    "label": "Child safety policy",
+    "url": "https://kirche.org.au/child-safety-policy/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM service has the nativity play. Families with little ones might also like the playgroup for ages 0 to 6 and the monthly family service, which is usually in both German and English and includes songs with movement."
+  ],
+  "links": [
+   {
+    "label": "Family services",
+    "url": "https://kirche.org.au/gottesdienste-fur-klein-und-gros/familiengottesdienst/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is the service in English?",
+   "The Christmas Eve titles are in German and the church says German is its first language. A bilingual service follows on Sunday, January 3 at 11 AM."
+  ],
+  [
+   "Which service has the nativity play?",
+   "The 4 PM service. Krippenspiel is the German word for a nativity play."
+  ],
+  [
+   "Is there a service on Christmas Day?",
+   "Yes, at 11 AM on Friday, December 25."
+  ]
+ ],
+ "evidence": {
+  "story": "https://kirche.org.au/uberuns/geschichte/",
+  "transit": "https://kirche.org.au/uberuns/gemeinde-und-kirche/",
+  "know": "https://kirche.org.au/uberuns/gemeinde-und-kirche/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "22 Parliament Place, East Melbourne, VIC 3002",
+ "place": {
+  "street": "22 Parliament Place",
+  "postal": "3002"
+ },
+ "church_site": "https://kirche.org.au/",
+ "zone": {
+  "label": "Melbourne time (AEDT)",
+  "tzid": "Australia/Melbourne",
+  "off": "+11:00"
+ }
+}

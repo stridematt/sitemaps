@@ -1,0 +1,122 @@
+{
+ "slug": "newman-university-church-dublin-ie",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://newman.nd.edu/events/2026/12/24/mass-on-christmas-eve-2/",
+  "quote": "Thursday 24 December 9pm with Vocare & University Church Singers",
+  "services": [
+   {
+    "time": "21:00",
+    "end": "22:00",
+    "name": "Mass on Christmas Eve",
+    "note": "With Vocare and the University Church Singers. Streamed on YouTube.",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Time is right. Our page gives 87A St Stephen's Green, while the church's own site gives 87B as its contact address.",
+ "area": "St Stephen's Green",
+ "svc_notes": {
+  "21:00": "A sung Mass with two groups, the Vocare ensemble and the University Church Singers. The calendar allows an hour."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "With Vocare and the University Church Singers",
+   "url": "https://newman.nd.edu/news/advent-and-christmas-2026/"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM and 6:15 PM",
+   "what": "Mass for the Feast of the Holy Family",
+   "where": "",
+   "note": "",
+   "url": "https://newman.nd.edu/news/advent-and-christmas-2026/"
+  },
+  {
+   "when": "Wed, Jan 6 · 1:05 PM",
+   "what": "Mass on Epiphany",
+   "where": "",
+   "note": "",
+   "url": "https://newman.nd.edu/news/advent-and-christmas-2026/"
+  }
+ ],
+ "story": {
+  "title": "The church Newman built in a back garden",
+  "paras": [
+   "John Henry Newman came to Dublin at the invitation of the Irish bishops to start a Catholic university, and he wanted one big room for worship and lectures. He bought 87 St Stephen's Green, the red Georgian house beside the entrance, and with the architect John Hungerford Pollen filled its garden with a church. It opened in 1856.",
+   "Marble in four colours lines the walls, one for each province of Ireland. Money was tight elsewhere. The upper windows are glazed with knots of glass from a bottle factory in Ringsend, and the altar candlesticks are carved wood because brass cost too much. It became a parish church in 1974. In 2017 the University of Notre Dame opened its Centre for Faith and Reason here, at the invitation of the Archbishop of Dublin."
+  ],
+  "source": {
+   "label": "Tour Newman University Church",
+   "url": "https://newman.nd.edu/university-church/tour/"
+  },
+  "sources": [
+   {
+    "label": "Lunettes and walls",
+    "url": "https://newman.nd.edu/university-church/tour/lunettes-and-walls/"
+   },
+   {
+    "label": "Ceilings and windows",
+    "url": "https://newman.nd.edu/university-church/tour/ceilings-and-windows/"
+   },
+   {
+    "label": "University Church",
+    "url": "https://newman.nd.edu/university-church/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Watching online",
+   "p": "The church streams on its YouTube channel, notredamenewmancentre.",
+   "src": {
+    "label": "Mass on Christmas Eve",
+    "url": "https://newman.nd.edu/events/2026/12/24/mass-on-christmas-eve-2/"
+   }
+  },
+  {
+   "h": "Flowers",
+   "p": "The poinsettias around the crib are given in memory or thanks. The names of loved ones are printed and shown in the atrium, and the Christmas Day Mass is offered for them.",
+   "src": {
+    "label": "Christmas poinsettias",
+    "url": "https://newman.nd.edu/events/2026/12/16/2026-christmas-poinsettias-donation/"
+   }
+  },
+  {
+   "h": "After Christmas",
+   "p": "There is no daily Mass from Monday 28 December to Friday 1 January. It starts again on Monday 4 January.",
+   "src": {
+    "label": "Advent and Christmas 2026",
+    "url": "https://newman.nd.edu/news/advent-and-christmas-2026/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a midnight Mass at Newman University Church in Dublin?",
+   "No. The Christmas Eve Mass is at 9 PM, and the next one is on Christmas morning."
+  ],
+  [
+   "Who sings at Christmas in Newman University Church?",
+   "Vocare and the University Church Singers, on both Christmas Eve and Christmas Day."
+  ],
+  [
+   "Can I look around Newman University Church with a guide?",
+   "The church has a free step by step tour on its website that walks you from the bust of Newman to the altar and murals."
+  ],
+  [
+   "Is Newman University Church part of University College Dublin?",
+   "The church's site says it was first attached to Newman's Catholic University. Today it is a parish church and home to a University of Notre Dame centre."
+  ]
+ ],
+ "evidence": {
+  "story": "https://newman.nd.edu/university-church/tour/",
+  "know": "https://newman.nd.edu/news/advent-and-christmas-2026/"
+ },
+ "checked": "2026-12-21"
+}

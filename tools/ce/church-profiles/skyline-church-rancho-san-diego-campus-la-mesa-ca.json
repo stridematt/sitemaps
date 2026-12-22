@@ -1,0 +1,163 @@
+{
+ "slug": "skyline-church-rancho-san-diego-campus-la-mesa-ca",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.skylinechurch.org/christmas/",
+  "quote": "Rancho San Diego, December 22-24; THUR: 1pm & 3pm & 5pm & 7pm",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "RSVP requested; Skyline Kids for ages 0 to 5",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "RSVP requested; Skyline Kids for ages 0 to 5; also online",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "RSVP requested; Skyline Kids for ages 0 to 5; also online",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "RSVP requested; Skyline Kids for ages 0 to 5",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page puts the Skyline Kids service only on 1 PM. The church lists kids ministry for ages 0 to 5 at the Rancho services in general. It also has the same service on December 22 and 23.",
+ "area": "Rancho San Diego",
+ "transit": "Park in any open space. The church says arrows and parking volunteers point the way once you are on the campus.",
+ "also": [
+  {
+   "when": "Tue, Dec 22 · 5:00 PM and 7:00 PM",
+   "what": "Christmas Eve Service",
+   "where": "Rancho Campus",
+   "note": "RSVP requested",
+   "url": "https://www.skylinechurch.org/christmas/"
+  },
+  {
+   "when": "Wed, Dec 23 · 3:00 PM, 5:00 PM and 7:00 PM",
+   "what": "Christmas Eve Service",
+   "where": "Rancho Campus",
+   "note": "RSVP requested",
+   "url": "https://www.skylinechurch.org/christmas/"
+  }
+ ],
+ "story": {
+  "title": "The long road up the Mountain, from Lemon Grove to Campo Road",
+  "paras": [
+   "Skyline takes its name from Skyline Drive in Lemon Grove, where Orval Butcher opened the church in July 1954 with 175 people. It outgrew one room after another. A 1,000 seat sanctuary was dedicated in 1974, and in those years the church also started a Living Christmas Tree show at the Civic Auditorium that became a local tradition and a fundraiser for preventing child abuse.",
+   "In 1983, under pastor John C. Maxwell, the members set their hearts on a hillside in Rancho San Diego that they called the Mountain. It was not zoned for a church. Getting there took 17 years and nearly $34 million, and the first services were on Palm Sunday 2000. The present auditorium followed in 2012. Jeremy McGarity, who played minor league baseball for ten years before ministry, has been the lead pastor since 2018."
+  ],
+  "source": {
+   "label": "Skyline Church: Our Story",
+   "url": "https://www.skylinechurch.org/about/our-story/"
+  },
+  "sources": [
+   {
+    "label": "About Skyline",
+    "url": "https://www.skylinechurch.org/about/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "RSVP",
+   "p": "The church asks you to RSVP for Christmas Eve so it can plan for numbers. Links are on its Christmas page.",
+   "src": {
+    "label": "Christmas at Skyline",
+    "url": "https://www.skylinechurch.org/christmas/"
+   }
+  },
+  {
+   "h": "Length and dress",
+   "p": "Services run about 60 minutes. Festive or casual clothes are both fine, the church says.",
+   "src": {
+    "label": "Christmas at Skyline",
+    "url": "https://www.skylinechurch.org/christmas/"
+   }
+  },
+  {
+   "h": "Three campuses",
+   "p": "Lakeside and Alpine have their own schedules. The four times here are for 11330 Campo Road only.",
+   "src": {
+    "label": "Christmas at Skyline",
+    "url": "https://www.skylinechurch.org/christmas/"
+   }
+  },
+  {
+   "h": "Giving",
+   "p": "No basket is passed. There is a giving box by the exit, and first time guests are told not to feel any duty to give.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://www.skylinechurch.org/plan-your-visit/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children can stay with you in the main service, which is planned for the whole family. Babies through kindergarteners can go instead to a Christmas service of their own run by Skyline Kids."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Skyline",
+    "url": "https://www.skylinechurch.org/christmas/"
+   },
+   {
+    "label": "Plan Your Visit",
+    "url": "https://www.skylinechurch.org/plan-your-visit/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Do I have to RSVP for Christmas Eve at Skyline?",
+   "The church asks for it, saying an RSVP helps the team prepare for your family."
+  ],
+  [
+   "Can I go to Skyline before Christmas Eve?",
+   "Yes. The Rancho campus has services on December 22 at 5 and 7 PM and December 23 at 3, 5 and 7 PM."
+  ],
+  [
+   "Is Skyline's Christmas Eve service online?",
+   "The online campus lists 3 PM and 5 PM Pacific on December 24."
+  ],
+  [
+   "What happens in the service?",
+   "The church describes singing, the Christmas story from the Bible and a message about peace."
+  ]
+ ],
+ "ready": [
+  "RSVP for the Rancho campus, not Lakeside or Alpine"
+ ],
+ "evidence": {
+  "story": "https://www.skylinechurch.org/about/our-story/",
+  "transit": "https://www.skylinechurch.org/plan-your-visit/",
+  "know": "https://www.skylinechurch.org/christmas/"
+ },
+ "checked": "2026-12-21"
+}

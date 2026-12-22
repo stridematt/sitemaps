@@ -1,0 +1,96 @@
+{
+ "slug": "st-andrew-dudley-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.forgechurches.com/christmas",
+  "quote": "Thursday 24th December (Christmas Eve) 4:00 pm Christingle",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christingle",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Midnight Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "The church on the highest point in Netherton",
+  "paras": [
+   "St Andrew's was built in the 1820s and opened in 1830, on the highest ground in Netherton. It stands in a graveyard of nine and a half acres, with views to the Clent and Malvern Hills and the Wrekin. Local people say that on a clear day you can see all the way to Bristol.",
+   "Inside this Grade II listed church are box pews, a balcony, an organ, stained glass and a rood screen between the choir and the congregation. It can seat more than 600. St Andrew's shares its clergy with St John's and St Peter's as the Forge Churches, a group in the Diocese of Worcester."
+  ],
+  "source": {
+   "label": "St Andrew's, history",
+   "url": "https://www.forgechurches.com/st-andrews-netherton/history"
+  },
+  "sources": [
+   {
+    "label": "Forge Churches",
+    "url": "https://www.forgechurches.com/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Three churches, one list",
+   "p": "The Forge Churches print one Christmas schedule. The 4 PM Christingle and 11 PM Midnight Mass are the ones at St Andrew's. St Peter's has Midnight Mass earlier, at 10 PM.",
+   "src": {
+    "label": "https://www.forgechurches.com/christmas",
+    "url": "https://www.forgechurches.com/christmas"
+   }
+  },
+  {
+   "h": "The address",
+   "p": "Highbridge Road, Netherton, Dudley, DY2 0HU.",
+   "src": {
+    "label": "https://www.forgechurches.com/christmas",
+    "url": "https://www.forgechurches.com/christmas"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there an earlier Midnight Mass nearby?",
+   "Yes, at 10 PM at St Peter's, Darby End, one of the three Forge Churches."
+  ],
+  [
+   "Is there anything else at 4 PM on Christmas Eve?",
+   "St John's on St Annes Road holds Carols Around the Christmas Tree at the same time as the Christingle here."
+  ],
+  [
+   "What is on at St Andrew's on Christmas Day?",
+   "All age communion at 10 AM."
+  ]
+ ],
+ "address_line": "Highbridge Road, Netherton, Dudley, DY2 0HU",
+ "place": {
+  "street": "Highbridge Road, Netherton",
+  "postal": "DY2 0HU"
+ },
+ "area": "Netherton",
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day All Age Communion",
+   "where": "St Andrew's",
+   "note": "",
+   "url": "https://www.forgechurches.com/christmas"
+  }
+ ],
+ "checked": "2026-12-21"
+}

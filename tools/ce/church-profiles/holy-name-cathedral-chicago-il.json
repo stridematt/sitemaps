@@ -1,0 +1,197 @@
+{
+ "slug": "holy-name-cathedral-chicago-il",
+ "times": {
+  "status": "changed",
+  "source_url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf",
+  "quote": "Christmas Eve Vigil Mass at 3:00 p.m.*, 3:15 p.m. (Auditorium) and 6:00 p.m.",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Vigil Mass",
+    "note": "In the Cathedral; livestreamed. Doors open 2:15 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "15:15",
+    "end": "",
+    "name": "Christmas Eve Vigil Mass (overflow)",
+    "note": "In the FXW School Auditorium, a full Mass with music",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Vigil Mass",
+    "note": "In the Cathedral. Doors open 5:15 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Carols before Midnight Mass",
+    "note": "Reserved tickets all claimed; limited walk in seats possible",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page shows only the 11:30 PM carols and links to a December 2025 bulletin. The bulletin of December 20, 2026 lists Vigil Masses at 3 PM, 3:15 PM (auditorium) and 6 PM as well.",
+ "transit": "The CTA Red Line stop at Chicago and State is close by, and the No. 36 bus stops half a block from the doors. The cathedral garage is at 14 W. Superior Street, free once you validate your ticket in the vestibule.",
+ "svc_notes": {
+  "15:00": "The first Vigil Mass and the one that is livestreamed. When the Cathedral is full, people are sent to the auditorium.",
+  "15:15": "The only overflow Mass of Christmas here, with communion and music, in the school auditorium.",
+  "18:00": "The evening Vigil Mass in the Cathedral.",
+  "23:30": "Carols lead into Midnight Mass. WGN Channel 9 carries it live from 11:30 PM."
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "",
+   "note": "By ticket, and all are claimed. People without tickets may be let in at 11:30 PM if there is room",
+   "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+  },
+  {
+   "when": "Fri, Dec 25 · 7:00 AM, 8:30 AM, 10:30 AM, 12:30 PM",
+   "what": "Christmas Day Masses",
+   "where": "",
+   "note": "No 5:15 PM Mass that day. The 10:30 AM is livestreamed",
+   "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:15 PM",
+   "what": "Vigil Mass for Mary, Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+  },
+  {
+   "when": "Fri, Jan 1 · 10:00 AM, 12:00 PM, 5:15 PM",
+   "what": "Masses for Mary, Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+  },
+  {
+   "when": "Sat, Jan 2 · 5:15 PM",
+   "what": "Epiphany Vigil Mass",
+   "where": "",
+   "note": "",
+   "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+  }
+ ],
+ "story": {
+  "title": "Raised again after the Great Chicago Fire",
+  "paras": [
+   "The fire of October 1871 took both Holy Name Church and St. Mary's Cathedral. Catholics here worshipped in a wooden stand in, nicknamed the shanty cathedral, while Bishop Foley and others traveled in America and abroad to raise money. Patrick Charles Keely of Brooklyn designed the new Victorian Gothic church at State and Superior. Bishop Foley dedicated it on November 21, 1875. It cost $260,000 and held about 1,200 people.",
+   "It is both a neighborhood parish and the seat of the Archdiocese of Chicago, with Cardinal Blase Cupich as its pastor. Music fills it at Christmas. The gallery organ was made by hand at the Flentrop workshop in Zaandam in the Netherlands and dates from 1989. It has 5,558 pipes, set in a case of solid French oak."
+  ],
+  "source": {
+   "label": "Holy Name Cathedral",
+   "url": "https://holynamecathedral.org/"
+  },
+  "sources": [
+   {
+    "label": "Holy Name Cathedral",
+    "url": "https://holynamecathedral.org/"
+   },
+   {
+    "label": "Cathedral organs",
+    "url": "https://holynamecathedral.org/cathedral-organs/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Lining up",
+   "p": "Everyone lines up outside on State Street, starting at the staircase and running north toward Chicago Avenue. Center doors open 45 minutes before the 3 PM and 6 PM Masses.",
+   "src": {
+    "label": "December 20 bulletin",
+    "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+   }
+  },
+  {
+   "h": "Seats",
+   "p": "No saving seats. The whole family needs to be there when you go in.",
+   "src": {
+    "label": "December 20 bulletin",
+    "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+   }
+  },
+  {
+   "h": "Strollers and wheelchairs",
+   "p": "Use the entrance at the corner of State and Superior.",
+   "src": {
+    "label": "December 20 bulletin",
+    "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "Take a ticket at the garage at 14 W. Superior and validate it in the vestibule. Leave within the validated time, since the garage charges $100 if you go over.",
+   "src": {
+    "label": "Directions and parking",
+    "url": "https://holynamecathedral.org/directions-parking/"
+   }
+  },
+  {
+   "h": "Midnight Mass",
+   "p": "Reserved tickets are gone. Doors open at 11 PM for ticket holders, who should have them ready on paper or phone.",
+   "src": {
+    "label": "December 20 bulletin",
+    "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Plan on a wait outdoors on State Street, and keep everyone together, since seats cannot be held for late arrivals. Families with strollers have their own entrance at State and Superior."
+  ],
+  "links": [
+   {
+    "label": "December 20 bulletin",
+    "url": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can I still get Midnight Mass tickets?",
+   "No. The cathedral says every reserved ticket is claimed. People without one may be admitted at 11:30 PM if there is space."
+  ],
+  [
+   "What happens if the 3 PM Mass is full?",
+   "You are sent to the FXW School Auditorium for a full Mass at 3:15 PM."
+  ],
+  [
+   "Where do we go in with a stroller?",
+   "At the corner of State and Superior."
+  ],
+  [
+   "Is Midnight Mass on television?",
+   "Yes, on WGN Channel 9 from 11:30 PM."
+  ]
+ ],
+ "ready": [
+  "Dress for a line outside on State Street",
+  "Validate the garage ticket in the vestibule",
+  "Keep the whole family together at the doors"
+ ],
+ "evidence": {
+  "story": "https://holynamecathedral.org/",
+  "transit": "https://holynamecathedral.org/directions-parking/",
+  "know": "https://holynamecathedral.org/wp-content/uploads/2026/12/12-20-26-Bulletin-FINAL-LPi.pdf"
+ },
+ "checked": "2026-12-21"
+}

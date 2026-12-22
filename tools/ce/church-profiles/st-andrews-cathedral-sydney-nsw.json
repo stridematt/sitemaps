@@ -1,0 +1,171 @@
+{
+ "slug": "st-andrews-cathedral-sydney-nsw",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://sydneycathedral.com/news-blog/christmas-2026",
+  "quote": "Thursday 24th December 6:00pm* and 8:00pm*",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Lessons & Carols",
+    "note": "Cathedral Choir and Brass",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve Lessons & Carols",
+    "note": "Cathedral Choir and Brass; livestreamed",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:45",
+    "end": "",
+    "name": "Christmas Eve Holy Communion",
+    "note": "Cathedral Chamber Choir and Brass",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match and are now confirmed for 2026. One fact on our page still talks about 2025, and the car park note needs its conditions: validated ticket, entry after 3 PM on December 24, out within 6 hours.",
+ "transit": "Town Hall station (train and light rail) is right beside the cathedral and Gadigal is the nearest metro. The closest car park is Wilson's St Andrew's House at 464 Kent Street, with lifts up to Sydney Square; on December 24 it is free from 3 PM for up to 6 hours if you validate your ticket in the cathedral.",
+ "svc_notes": {
+  "18:00": "Lessons and carols with the Cathedral Choir and Brass. The Dean says this is the one that fills up, with overflow seats in the Chapter House.",
+  "20:00": "The same carols and the same sermon as 6 PM, with more chance of a seat. This is the one streamed on YouTube.",
+  "22:45": "Holy Communion late in the evening, sung by the Cathedral Chamber Choir with brass."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8:30 AM",
+   "what": "Holy Communion",
+   "where": "St Andrew's Cathedral",
+   "note": "",
+   "url": "https://sydneycathedral.com/news-blog/christmas-2026"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Celebration",
+   "where": "St Andrew's Cathedral",
+   "note": "Livestreamed; printed sermon in Chinese",
+   "url": "https://sydneycathedral.com/news-blog/christmas-2026"
+  },
+  {
+   "when": "Sun, Dec 27 · 10:30 AM",
+   "what": "Morning Prayer",
+   "where": "St Andrew's Cathedral",
+   "note": "Chinese translation offered",
+   "url": "https://sydneycathedral.com/"
+  }
+ ],
+ "story": {
+  "title": "The cathedral above Town Hall station",
+  "paras": [
+   "Trains run underneath St Andrew's, which stands above Town Hall station and beside Sydney Town Hall. The cathedral dates its founding to 1819 and was consecrated in 1868. The Chapter House was added in 1886, and a large restoration in 1999 and 2000 brought the building to its present state. It stands on the land of the Gadigal people, whom the cathedral acknowledges.",
+   "It is the seat of the Archbishop of Sydney, the place where bishops are consecrated and state funerals are held. Queen Elizabeth II came for a Commonwealth Day service on her last visit in 2006. The choir has its own story: St Andrew's Cathedral School was started to teach the choristers, and it still supplies them. The cathedral says thousands of people come for its music and carols each Christmas."
+  ],
+  "source": {
+   "label": "St Andrew's Cathedral: History",
+   "url": "https://sydneycathedral.com/cathedral-history"
+  },
+  "sources": [
+   {
+    "label": "St Andrew's Cathedral: History",
+    "url": "https://sydneycathedral.com/cathedral-history"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Doors and seats",
+   "p": "Doors open 30 minutes before each service, or once the previous crowd has left. Seats cannot be reserved, but tell the staff about any access needs.",
+   "src": {
+    "label": "Christmas 2026 and FAQs",
+    "url": "https://sydneycathedral.com/news-blog/christmas-2026"
+   }
+  },
+  {
+   "h": "Bags",
+   "p": "No suitcases, large bags or big backpacks. Nothing bigger than carry on size is allowed in.",
+   "src": {
+    "label": "Christmas 2026 and FAQs",
+    "url": "https://sydneycathedral.com/news-blog/christmas-2026"
+   }
+  },
+  {
+   "h": "Heat",
+   "p": "It gets warm inside with a full house. The cathedral suggests a water bottle and a handheld fan.",
+   "src": {
+    "label": "Christmas 2026 and FAQs",
+    "url": "https://sydneycathedral.com/news-blog/christmas-2026"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Wheelchairs enter at the south east corner near the disabled parking spot, or by a ramp at the north doors. There are marked wheelchair spaces, a hearing loop for the first five rows and large print orders of service.",
+   "src": {
+    "label": "Facilities and Accessibility",
+    "url": "https://sydneycathedral.com/accessibility"
+   }
+  },
+  {
+   "h": "Your language",
+   "p": "AI translation on your phone is offered in Japanese, Korean, Mandarin, Cantonese and Spanish at the starred services, including 6 PM and 8 PM on Christmas Eve.",
+   "src": {
+    "label": "Christmas 2026 and FAQs",
+    "url": "https://sydneycathedral.com/news-blog/christmas-2026"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "There is a family zone in the cathedral and a crying room with the service on screen, and some services have Christmas activity sheets. Change tables are in the accessible toilets by the north doors.",
+   "The Dean asks regulars who can manage it to come later, to leave room at 6 PM for families with younger children."
+  ],
+  "links": [
+   {
+    "label": "Christmas 2026 and FAQs",
+    "url": "https://sydneycathedral.com/news-blog/christmas-2026"
+   },
+   {
+    "label": "Facilities and Accessibility",
+    "url": "https://sydneycathedral.com/accessibility"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Christmas Eve service at St Andrew's is the busiest?",
+   "The 6 PM. The Dean says it is the one that gets a house full sign, with overflow in the Chapter House. The 8 PM has the same carols and sermon."
+  ],
+  [
+   "How do we get the free parking on Christmas Eve?",
+   "Enter the Wilson's St Andrew's House car park at 464 Kent Street after 3 PM, leave within 6 hours, and validate your ticket at the machine in the cathedral. An usher can show you."
+  ],
+  [
+   "Can I bring a pram and a big nappy bag?",
+   "Large bags are not allowed at these services; carry on size is the limit. The cathedral keeps a family zone and a parents' room."
+  ],
+  [
+   "Which service is on YouTube?",
+   "The 8 PM Lessons and Carols on December 24, and the 10 AM service on Christmas Day."
+  ]
+ ],
+ "ready": [
+  "Keep bags to carry on size",
+  "Bring a water bottle and a small fan",
+  "Validate your car park ticket before you leave"
+ ],
+ "evidence": {
+  "story": "https://sydneycathedral.com/cathedral-history",
+  "transit": "https://sydneycathedral.com/news-blog/christmas-2026",
+  "know": "https://sydneycathedral.com/news-blog/christmas-2026"
+ },
+ "checked": "2026-12-21"
+}

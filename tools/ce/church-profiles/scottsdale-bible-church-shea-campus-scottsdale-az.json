@@ -1,0 +1,176 @@
+{
+ "slug": "scottsdale-bible-church-shea-campus-scottsdale-az",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.scottsdalebible.com/christmas-2026",
+  "quote": "Thursday, December 24 12pm, 2pm, 4pm & 6pm",
+  "services": [
+   {
+    "time": "12:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Worship Center",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Worship Center",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "14:00",
+    "end": "",
+    "name": "Traditional Christmas Eve Service",
+    "note": "Grace Chapel",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Worship Center",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Traditional Christmas Eve Service",
+    "note": "Grace Chapel",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Worship Center",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page repeats 2 PM, 4 PM and 6 PM many times because it mixed in other campuses. Shea has six services on Dec 24: four in the Worship Center and two traditional ones in Grace Chapel. The source link on our page now gives a 404; the live page is scottsdalebible.com/christmas-2026.",
+ "transit": "The church says volunteer greeters are in the parking lot, around campus and at the Welcome Center to give directions. A campus map can be downloaded from the Grace Chapel page.",
+ "svc_notes": {
+  "12:00": "In the Worship Center, and also streamed online. Childcare for birth to age 3.",
+  "14:00": "Two choices at this hour: the Worship Center, or a traditional service in Grace Chapel. Childcare for birth to age 3.",
+  "16:00": "Again a choice between the Worship Center and a traditional service in Grace Chapel. Childcare for birth to age 3.",
+  "18:00": "The last of the day, in the Worship Center only. Childcare for birth to age 3."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 4 PM",
+   "what": "Christmas Eve service with family elements",
+   "where": "Worship Center",
+   "note": "The church marks this one as having fun parts for families with kids",
+   "url": "https://www.scottsdalebible.com/christmas-2026"
+  },
+  {
+   "when": "Wed, Dec 23 · 6 PM",
+   "what": "Christmas Eve service",
+   "where": "Worship Center",
+   "note": "",
+   "url": "https://www.scottsdalebible.com/christmas-2026"
+  }
+ ],
+ "story": {
+  "title": "From 13 people in a home to a campus on Shea Boulevard",
+  "paras": [
+   "Scottsdale Bible Church began in 1962 with 13 people worshipping in a house. Three years later they bought five acres on McDonald Road for a first building. In October 1974 the congregation voted to buy 20 acres at Miller and Shea, and ground was broken on New Year's Day 1978. The first building here was finished in 1980, and the worship center held its first service on March 11, 1986.",
+   "Grace Chapel followed in 2014 as a home for traditional worship and weddings, which is why this campus can offer two styles of service on Christmas Eve. The church says more than 7,500 people now meet each week across its campuses, with Tempe added in 2026. This Christmas its members gave 1,817 gifts for children in the Valley and packed 3,431 shoeboxes for children further away."
+  ],
+  "source": {
+   "label": "Scottsdale Bible Church: About us",
+   "url": "https://www.scottsdalebible.com/about-sbc"
+  },
+  "sources": [
+   {
+    "label": "Scottsdale Bible Church: Christmas 2026",
+    "url": "https://www.scottsdalebible.com/christmas-2026"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "Care for birth to age 3 is offered at every Christmas Eve service. Discovery Kids classes for older children are not running, so they sit with you.",
+   "src": {
+    "label": "Scottsdale Bible Church: Christmas 2026",
+    "url": "https://www.scottsdalebible.com/christmas-2026"
+   }
+  },
+  {
+   "h": "Two buildings",
+   "p": "The Worship Center and Grace Chapel share the address. Head to Grace Chapel at 2 PM or 4 PM if you want the traditional service.",
+   "src": {
+    "label": "Scottsdale Bible Church: Christmas 2026",
+    "url": "https://www.scottsdalebible.com/christmas-2026"
+   }
+  },
+  {
+   "h": "Special needs support",
+   "p": "Families can ask for accommodations by writing to specialministries@scottsdalebible.com.",
+   "src": {
+    "label": "Scottsdale Bible Church: Christmas 2026",
+    "url": "https://www.scottsdalebible.com/christmas-2026"
+   }
+  },
+  {
+   "h": "Kids check in",
+   "p": "On Sundays, check in opens 15 minutes before each service and you can register your family online beforehand. You get a claim check to show at pickup.",
+   "src": {
+    "label": "Scottsdale Bible Church: Plan a visit",
+    "url": "https://www.scottsdalebible.com/plan-a-visit"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The service the church singles out for families is on Wednesday, Dec 23 at 4 PM, when it adds some fun parts for kids. On Christmas Eve itself, babies and children up to 3 can go to childcare and older children stay with you."
+  ],
+  "links": [
+   {
+    "label": "Christmas 2026",
+    "url": "https://www.scottsdalebible.com/christmas-2026"
+   },
+   {
+    "label": "Pre register your family",
+    "url": "https://www.scottsdalebible.com/plan-a-visit"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Christmas Eve service is traditional?",
+   "The 2 PM and 4 PM services in Grace Chapel. The Worship Center also has services at those hours."
+  ],
+  [
+   "Is there anything for school age children?",
+   "Discovery Kids is not offered at the Christmas Eve services. The church points families to the 4 PM service on Dec 23, which has extra elements for kids."
+  ],
+  [
+   "Can I watch online?",
+   "Yes. The church lists online services on Dec 24 at 12 PM, 2 PM, 4 PM and 6 PM."
+  ],
+  [
+   "How long is a service?",
+   "The church says its regular services run just over an hour. It does not give a length for Christmas Eve."
+  ]
+ ],
+ "ready": [
+  "Decide between the Worship Center and Grace Chapel before you park"
+ ],
+ "evidence": {
+  "story": "https://www.scottsdalebible.com/about-sbc",
+  "transit": "https://www.scottsdalebible.com/shea",
+  "know": "https://www.scottsdalebible.com/christmas-2026"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,195 @@
+{
+ "slug": "duke-university-chapel-durham-nc",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://chapel.duke.edu/event/childrens-christmas-eve-service-12-24-2026",
+  "quote": "2PM Christmas Eve Service Bulletin",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "15:00",
+    "name": "Children's Christmas Eve Service",
+    "note": "Led by the Congregation at Duke University Chapel",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve Service",
+    "note": "Durham Children's Choir sings; livestreamed",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve Service with Holy Communion",
+    "note": "Brass and organ lead the hymns",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Christmas Eve Lessons and Carols",
+    "note": "Traditional readings and carols; livestreamed",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. Each service has its own page on the chapel site with the start time in its calendar: 2 PM children's service, 5 PM, 8 PM with communion and 11 PM lessons and carols. Our page gives all four the same name.",
+ "tradition": "Interdenominational Christian",
+ "transit": "The chapel says parking in the Bryan Center Parking Garage at 125 Science Drive is free for its Christmas Eve services, with ADA parking at the same address. The step free door to the main floor is on the north side, facing the Divinity School.",
+ "svc_notes": {
+  "14:00": "Storytellers lead the Christmas story while children and youth of the congregation appear as shepherds, angels, Magi and the Holy Family, with carols for everyone.",
+  "17:00": "The Durham Children's Choir sings, Dean Luke A. Powery preaches, and the Amalgam Brass ensemble plays with the chapel organists.",
+  "20:00": "This is the service with Holy Communion. Dean Powery preaches, with brass and organ for the hymns.",
+  "23:00": "Candlelight, scripture readings and carols. From 10:30 PM the Duke Chapel Schola Cantorum performs Gerald Finzi's In Terra Pax as the prelude."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 10:30 PM",
+   "what": "Gerald Finzi's In Terra Pax",
+   "where": "",
+   "note": "Free choral prelude to the 11 PM service",
+   "url": "https://chapel.duke.edu/event/gerald-finzis-terra-pax-12-24-2026"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "University Worship",
+   "where": "",
+   "note": "",
+   "url": "https://chapel.duke.edu/event/university-worship-12-27-2026"
+  },
+  {
+   "when": "Sun, Dec 27 · 12:15 PM",
+   "what": "Public tour of Duke Chapel",
+   "where": "",
+   "note": "Free, about 45 minutes, meet on the front steps",
+   "url": "https://chapel.duke.edu/event/public-tour-duke-chapel-12-27-2026"
+  },
+  {
+   "when": "Sun, Jan 3 · 11:00 AM",
+   "what": "University Worship",
+   "where": "",
+   "note": "",
+   "url": "https://chapel.duke.edu/event/university-worship-01-03-2027"
+  }
+ ],
+ "story": {
+  "title": "The great towering church James B. Duke asked for",
+  "paras": [
+   "In April 1925 James Buchanan Duke walked through a forest outside Durham looking for a place to build a university. He stopped at the highest point and decided the chapel should stand there, at the center of it all. It was the first building planned for West Campus and the last one finished. The cornerstone went down on October 22, 1930, and the chapel was dedicated on June 2, 1935.",
+   "The chief designer was Julian Abele, a Black architect in the Philadelphia firm of Horace Trumbauer, and a plaque in the narthex honors him. He drew on English Gothic, in stone from a quarry near Hillsborough. The tower is 210 feet tall and there are 77 stained glass windows. The Duke family were Methodists, yet worship here has always been open to many Christian traditions. The late night lessons and carols service goes back more than fifty years."
+  ],
+  "source": {
+   "label": "Duke Chapel history and architecture",
+   "url": "https://chapel.duke.edu/about-chapel/history-architecture/"
+  },
+  "sources": [
+   {
+    "label": "Duke Chapel history and architecture",
+    "url": "https://chapel.duke.edu/about-chapel/history-architecture/"
+   },
+   {
+    "label": "About the Chapel",
+    "url": "https://chapel.duke.edu/about-chapel/"
+   },
+   {
+    "label": "Worship services",
+    "url": "https://chapel.duke.edu/christian-worship/worship-services/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Security screening",
+   "p": "Everyone coming to a Christmas Eve service is screened, mostly by walk through metal detectors. The chapel says leaving bags at home speeds it up.",
+   "src": {
+    "label": "Christmas Eve service page",
+    "url": "https://chapel.duke.edu/event/christmas-eve-service-12-24-2026"
+   }
+  },
+  {
+   "h": "Seats",
+   "p": "The services are free, and the chapel warns that they often fill up.",
+   "src": {
+    "label": "Christmas Eve service page",
+    "url": "https://chapel.duke.edu/event/christmas-eve-service-12-24-2026"
+   }
+  },
+  {
+   "h": "Restrooms",
+   "p": "There are no public restrooms in the chapel. Use the Bryan Center, Page Auditorium or the Divinity School.",
+   "src": {
+    "label": "Plan a visit",
+    "url": "https://chapel.duke.edu/visit-events/plan-visit/"
+   }
+  },
+  {
+   "h": "Accessible entrance",
+   "p": "The main floor entrance without steps is on the north side, facing the Divinity School.",
+   "src": {
+    "label": "Plan a visit",
+    "url": "https://chapel.duke.edu/visit-events/plan-visit/"
+   }
+  },
+  {
+   "h": "Christmas Day",
+   "p": "The chapel is closed on December 25.",
+   "src": {
+    "label": "Chapel calendar",
+    "url": "https://chapel.duke.edu/event/chapel-closed-christmas-day-12-25-2026"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 2 PM service belongs to the children. Young people from the congregation play the shepherds, angels, Magi and Holy Family while storytellers tell the Christmas story. Plan a restroom stop at the Bryan Center first, since the chapel has none for the public."
+  ],
+  "links": [
+   {
+    "label": "Children's Christmas Eve Service",
+    "url": "https://chapel.duke.edu/event/childrens-christmas-eve-service-12-24-2026"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Duke Chapel service has communion?",
+   "The 8 PM service on Christmas Eve."
+  ],
+  [
+   "Can I watch from home?",
+   "Yes. The 5 PM and 11 PM services are listed as streamed live on YouTube."
+  ],
+  [
+   "Are there restrooms in the chapel?",
+   "No. The chapel sends visitors to the Bryan Center, Page Auditorium or the Divinity School."
+  ],
+  [
+   "Is there a service on Christmas Day?",
+   "No. The chapel is closed that day, and Sunday worship is back on December 27 at 11 AM."
+  ]
+ ],
+ "ready": [
+  "Leave bags at home to get through screening faster",
+  "Stop at the Bryan Center restrooms before you walk over"
+ ],
+ "evidence": {
+  "story": "https://chapel.duke.edu/about-chapel/history-architecture/",
+  "transit": "https://chapel.duke.edu/event/christmas-eve-service-12-24-2026",
+  "know": "https://chapel.duke.edu/visit-events/plan-visit/",
+  "times": "https://chapel.duke.edu/events/index.xml"
+ },
+ "checked": "2026-12-21"
+}

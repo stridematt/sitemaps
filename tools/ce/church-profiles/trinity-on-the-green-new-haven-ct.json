@@ -1,0 +1,132 @@
+{
+ "slug": "trinity-on-the-green-new-haven-ct",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.trinitynewhaven.org/advent-christmas-at-trinity",
+  "quote": "Thursday, December 24: 10:30am All Ages Worship and Christmas Festival; 10:30pm Choral Midnight Mass",
+  "services": [
+   {
+    "time": "10:30",
+    "end": "",
+    "name": "All Ages Worship and Christmas Festival",
+    "note": "Festivities begin at 10 AM",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Choral Midnight Mass",
+    "note": "Prelude of Carols by the Trinity Choirs at 10 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The source link on our page (christmas-2025) is a dead page; the 2026 schedule is at /advent-christmas-at-trinity. The fact on our page about the 2025 festival should be replaced with the 2026 one.",
+ "transit": "Trinity stands on the New Haven Green and is easy to reach on foot or by transit. The few spaces in front of the church are kept for seniors and disabled visitors. The church suggests street meters, the Crown Street and Temple Street garages, and Yale Lot 51, which it says is free from 4 PM to 7 AM.",
+ "svc_notes": {
+  "10:30": "A morning festival and service for all ages. Doors and activities open at 10.",
+  "22:30": "A choral communion service that begins well before midnight, with carols from the Trinity Choirs during the half hour before."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Eucharist",
+   "where": "",
+   "note": "",
+   "url": "https://www.trinitynewhaven.org/advent-christmas-at-trinity"
+  }
+ ],
+ "story": {
+  "title": "A trap rock church with Tiffany glass on the New Haven Green",
+  "paras": [
+   "The parish is older than its walls. Samuel Johnson organized it in November 1723, for New Englanders drawn to Anglican worship in a Congregational colony. The first building came in 1752. The one you see now was put up in 1814 and 1815 beside two Congregational churches on the Green, a Gothic design by Ithiel Town in the dark red trap rock found around New Haven.",
+   "Rector Edwin Harwood came home from England in love with cathedral choirs, and a choir of men and boys followed in 1885. Tiffany windows were installed between 1897 and 1910. The parish also tells the harder parts of its past: in 1842 its vestry sent Black members to the back pews, and some left to found St. Luke's. The two churches now work together on reconciliation. Outdoors, Chapel on the Green offers a service and a meal every week."
+  ],
+  "source": {
+   "label": "History of Trinity Church",
+   "url": "https://www.trinitynewhaven.org/history-of-trinity-church"
+  },
+  "sources": [
+   {
+    "label": "The Christmas Market and the Tiffany windows",
+    "url": "https://www.trinitynewhaven.org/the-christmas-market"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Weekday parking",
+   "p": "Christmas Eve is a Thursday, so the free Sunday street parking does not apply. The city garages on Crown and Temple Streets are within walking distance.",
+   "src": {
+    "label": "Getting to Trinity",
+    "url": "https://www.trinitynewhaven.org/getting-to-trinity"
+   }
+  },
+  {
+   "h": "Late night parking",
+   "p": "The church says Yale Lot 51, off Temple Street south of Grove, is open to the public from 4 PM, which suits the late service.",
+   "src": {
+    "label": "Getting to Trinity",
+    "url": "https://www.trinitynewhaven.org/getting-to-trinity"
+   }
+  },
+  {
+   "h": "Accessible spaces",
+   "p": "The paved area right in front of the church has a small number of spaces, with priority for seniors and disabled people.",
+   "src": {
+    "label": "Getting to Trinity",
+    "url": "https://www.trinitynewhaven.org/getting-to-trinity"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Bring the children to the morning festival. It has its own half hour of festivities before the service.",
+   "Inside the nave are two extra wide pews with a rocking chair and books for parents who want to stay with little ones. Ask an usher to seat you there. The nursery takes babies through age 4 on Sundays and at many special events."
+  ],
+  "links": [
+   {
+    "label": "Children, Youth & Family Ministry",
+    "url": "https://www.trinitynewhaven.org/children-youth-and-family-ministry"
+   },
+   {
+    "label": "Christmas at Trinity",
+    "url": "https://www.trinitynewhaven.org/advent-christmas-at-trinity"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is Trinity's Midnight Mass at midnight?",
+   "No. The service begins at 10:30 PM, and the carols start at 10."
+  ],
+  [
+   "Is there a Christmas pageant on December 24?",
+   "Trinity held its pageant on December 13. The Christmas Eve morning service is an all ages festival instead."
+  ],
+  [
+   "Where can parents sit with a baby?",
+   "Two double wide pews in the nave have a rocking chair and books. An usher can show you."
+  ],
+  [
+   "What happened to Trinity's organ?",
+   "The restored console of the 1935 Aeolian Skinner organ is being welcomed back with a hymn sing on January 29, 2027."
+  ]
+ ],
+ "ready": [
+  "Plan for a garage or meter; the space in front of the church is reserved for those who need it"
+ ],
+ "evidence": {
+  "story": "https://www.trinitynewhaven.org/history-of-trinity-church",
+  "transit": "https://www.trinitynewhaven.org/getting-to-trinity",
+  "know": "https://www.trinitynewhaven.org/getting-to-trinity"
+ },
+ "checked": "2026-12-21"
+}

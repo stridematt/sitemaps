@@ -1,0 +1,173 @@
+{
+ "slug": "st-marys-church-tickhill-doncaster-uk",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.stmaryschurchtickhill.com/wp-content/uploads/2026/12/261220-Advent-4.pdf",
+  "quote": "24 December 6.00pm Crib Service 11.30pm Holy Communion",
+  "services": [
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Crib Service and DIY Nativity Play",
+    "note": "Come in costume or borrow one",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Midnight Service, Holy Communion",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The 4 PM carol service on our page is at St Winifrid's in Stainton, a different church a few miles away, so it is removed here. Our address names the primary school instead of the church. Two pages on the church's site (contact and the Foljambe tomb) carry injected drug spam, so do not link to them.",
+ "tradition": "Church of England",
+ "area": "Tickhill",
+ "svc_notes": {
+  "18:00": "Children make the nativity themselves. Anyone can be Mary, Joseph, an angel, a shepherd, a king, a sheep or a camel, and costumes can be lent.",
+  "23:30": "Holy Communion as Christmas Day arrives, under a tower whose eight bells go back as far as 1726."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 4:00 PM",
+   "what": "Candlelit Carol Service",
+   "where": "St Winifrid's Church, Stainton",
+   "note": "The sister church, a few miles from Tickhill",
+   "url": "https://www.stmaryschurchtickhill.com/church-calendar/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "All Age Service and Holy Communion",
+   "where": "St Mary's Church, Tickhill",
+   "note": "No 8 AM service on Christmas Day",
+   "url": "https://www.stmaryschurchtickhill.com/wp-content/uploads/2026/12/261220-Advent-4.pdf"
+  },
+  {
+   "when": "Sun, Dec 27 · 4:00 PM",
+   "what": "Sunday@4:00",
+   "where": "St Mary's Church, Tickhill",
+   "note": "About 30 minutes, at tables with refreshments",
+   "url": "https://www.stmaryschurchtickhill.com/2026/12/07/sunday-400-sunday-27-december-4-00pm"
+  },
+  {
+   "when": "Thu, Dec 31 · 4:00 PM",
+   "what": "Memory Tree Service",
+   "where": "St Mary's Church, Tickhill",
+   "note": "",
+   "url": "https://www.stmaryschurchtickhill.com/wp-content/uploads/2026/12/261220-Advent-4.pdf"
+  },
+  {
+   "when": "Sun, Jan 3 · 4:00 PM",
+   "what": "Church Done Differently",
+   "where": "St Mary's Church, Tickhill",
+   "note": "An informal service for children and families",
+   "url": "https://www.stmaryschurchtickhill.com/st-marys-church-tickhill-for-children-students"
+  }
+ ],
+ "story": {
+  "title": "The stone crown over Tickhill",
+  "paras": [
+   "Parts of St Mary's go back to the 12th century, and you can still see the line of the first steep roof on the inside wall of the tower. Between about 1370 and 1440 the church was made far larger, with wider aisles, sixteen clear high windows and a window over the chancel arch that lets the light pour in. The tower rose to 124 feet. People left money to help, and one John Sandford gave cash, a cart and four horses.",
+   "Inside is the Fitzwilliam tomb, an alabaster chest thought to have come from Tickhill Friary when it closed in 1538. When it was taken apart for repair, the bones of four people were found inside; they were laid back in November 2013. Listen for the carillon too. Since 1896 it has played every four hours, with a different tune for each day of the week. The church is Grade I listed."
+  ],
+  "source": {
+   "label": "St Mary's Tickhill: A History",
+   "url": "https://www.stmaryschurchtickhill.com/history-early-church"
+  },
+  "sources": [
+   {
+    "label": "A History of St Mary's Church",
+    "url": "https://www.stmaryschurchtickhill.com/history-early-church"
+   },
+   {
+    "label": "The Fitzwilliam Tomb",
+    "url": "https://www.stmaryschurchtickhill.com/history-the-fitzwilliam-tomb"
+   },
+   {
+    "label": "St Mary's Tickhill",
+    "url": "https://www.stmaryschurchtickhill.com/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Costumes",
+   "p": "Dress the children up at home if you can. If not, the church will help find something.",
+   "src": {
+    "label": "Crib Service, Christmas Eve",
+    "url": "https://www.stmaryschurchtickhill.com/2026/12/07/crib-service-including-diy-nativity-play-christmas-eve-6-00pm-st-marys-church"
+   }
+  },
+  {
+   "h": "Two churches, one parish",
+   "p": "St Mary's shares its Christmas list with St Winifrid's in Stainton, so check the church name beside any service.",
+   "src": {
+    "label": "St Winifrid's Church",
+    "url": "https://www.stmaryschurchtickhill.com/st-winifrids-church-stainton"
+   }
+  },
+  {
+   "h": "Christmas Day",
+   "p": "The only service is at 10:30 AM, for all ages with communion. The usual 8 AM is not held.",
+   "src": {
+    "label": "Notice sheet, 20 December 2026",
+    "url": "https://www.stmaryschurchtickhill.com/wp-content/uploads/2026/12/261220-Advent-4.pdf"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Crib Service is the one to bring children to, because they are the cast. Most months St Mary's also holds Church Done Differently, with tables, cake, songs with actions, a treasure hunt and crafts. The next is on January 3."
+  ],
+  "links": [
+   {
+    "label": "Crib Service details",
+    "url": "https://www.stmaryschurchtickhill.com/2026/12/07/crib-service-including-diy-nativity-play-christmas-eve-6-00pm-st-marys-church"
+   },
+   {
+    "label": "For children and students",
+    "url": "https://www.stmaryschurchtickhill.com/st-marys-church-tickhill-for-children-students"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Does my child need a costume for the DIY Nativity?",
+   "No. Come in one if you have it, and the church says it will help with one if you do not."
+  ],
+  [
+   "Is the 4 PM carol service at St Mary's Tickhill?",
+   "No. It is a candlelit carol service at St Winifrid's in Stainton, the other church in the parish."
+  ],
+  [
+   "What parts can children play?",
+   "Mary, Joseph, angels, shepherds, kings, sheep and even a camel."
+  ],
+  [
+   "Is there a service on Christmas morning?",
+   "Yes, an all age service with Holy Communion at 10:30 AM."
+  ]
+ ],
+ "ready": [
+  "Pack a nativity costume if you have one"
+ ],
+ "evidence": {
+  "story": "https://www.stmaryschurchtickhill.com/history-early-church",
+  "know": "https://www.stmaryschurchtickhill.com/2026/12/07/crib-service-including-diy-nativity-play-christmas-eve-6-00pm-st-marys-church"
+ },
+ "checked": "2026-12-21",
+ "address_line": "St Mary's Church, St Mary's Road, Tickhill, Doncaster, DN11 9LZ",
+ "place": {
+  "street": "St Mary's Church",
+  "postal": "DN11 9LZ"
+ },
+ "church_site": "https://www.stmaryschurchtickhill.com/"
+}

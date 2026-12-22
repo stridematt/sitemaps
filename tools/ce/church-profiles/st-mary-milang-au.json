@@ -1,0 +1,100 @@
+{
+ "slug": "st-mary-milang-au",
+ "times": {
+  "status": "changed",
+  "source_url": "https://murray.anglican.org/parishes/strathalbyn",
+  "quote": "Thursday 24th December Christmas Eve 7:00pm at St Mary's Milang",
+  "services": [
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page had no time, and the address had no town, state or postcode. Milang is in South Australia, in the Diocese of The Murray. The 2026 times are on the diocese's parish page, not on the parish's own site.",
+ "tradition": "Anglican",
+ "area": "Milang",
+ "svc_notes": {
+  "19:00": "The diocese lists the time only. St George's in Meadows, in the same parish, has a service at the same hour."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day service",
+   "where": "Christ Church, 24 East Terrace, Strathalbyn",
+   "note": "The only Christmas morning service listed for the parish",
+   "url": "https://murray.anglican.org/parishes/strathalbyn"
+  }
+ ],
+ "story": {
+  "title": "A church that began with strawberry fetes",
+  "paras": [
+   "Milang's Anglicans first met in a wheat store lent by a local merchant, then in the Oddfellows' Hall and the Institute. They saved for a church of their own with a strawberry fete each year. William Peter Dunk, a merchant and ship owner on the lakes, gave the land. Mrs W. P. Dunk laid the foundation stone on 27 February 1911, and the limestone building was dedicated that August.",
+   "The name is a memory of home: Dunk's childhood church was St Mary the Virgin in Chatham, Kent. He later forgave the last of the building debt, and the church was consecrated in July 1918, with tea for everyone at his house. The rounded east end was added in 1928 in his memory, along with two stained glass windows for him and his wife."
+  ],
+  "source": {
+   "label": "St Mary's, Milang history",
+   "url": "https://strathalbynanglicans.org.au/history/st-marys-milang/"
+  }
+ },
+ "know": [
+  {
+   "h": "Size",
+   "p": "It is a small church, 40 feet by 25 feet inside when it was built.",
+   "src": {
+    "label": "St Mary's, Milang history",
+    "url": "https://strathalbynanglicans.org.au/history/st-marys-milang/"
+   }
+  },
+  {
+   "h": "Checking times",
+   "p": "The diocese's page for the parish has this year's Christmas services, the regular monthly pattern and contacts.",
+   "src": {
+    "label": "Parish of Strathalbyn, Diocese of The Murray",
+    "url": "https://murray.anglican.org/parishes/strathalbyn"
+   }
+  },
+  {
+   "h": "Three churches, one parish",
+   "p": "St Mary's shares its clergy with Christ Church in Strathalbyn and St George's in Meadows. On an ordinary first Sunday of the month there is a service here at 8:15 AM.",
+   "src": {
+    "label": "Parish of Strathalbyn, Diocese of The Murray",
+    "url": "https://murray.anglican.org/parishes/strathalbyn"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Christmas Day service at St Mary's in Milang?",
+   "None is listed. The parish's Christmas morning service is at Christ Church, 24 East Terrace, Strathalbyn."
+  ],
+  [
+   "Which parish is St Mary's Milang in?",
+   "The Anglican Parish of Strathalbyn, in the Diocese of The Murray, South Australia."
+  ],
+  [
+   "How old is St Mary's church in Milang?",
+   "The foundation stone was laid in February 1911 and the church was dedicated that August. The rounded east end dates from 1928."
+  ]
+ ],
+ "evidence": {
+  "story": "https://strathalbynanglicans.org.au/history/st-marys-milang/",
+  "know": "https://murray.anglican.org/parishes/strathalbyn"
+ },
+ "checked": "2026-12-21",
+ "address_line": "1 Luard Street, Milang, SA 5256",
+ "place": {
+  "street": "1 Luard Street",
+  "postal": "5256"
+ },
+ "church_site": "https://strathalbynanglicans.org.au/",
+ "zone": {
+  "label": "Adelaide time (ACDT)",
+  "tzid": "Australia/Adelaide",
+  "off": "+10:30"
+ }
+}

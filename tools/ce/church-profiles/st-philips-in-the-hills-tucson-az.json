@@ -1,0 +1,120 @@
+{
+ "slug": "st-philips-in-the-hills-tucson-az",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stphilipstucson.org/",
+  "quote": "Christmas Eve, Thursday, December 24 3:00pm; 5:00pm; 7:00pm & 10:00pm",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Children's Christmas Pageant and Holy Eucharist",
+    "note": "Livestreamed",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Festive Holy Eucharist",
+    "note": "Saint Nicholas Choir",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Traditional Mass with choir and brass",
+    "note": "Missa ad Praesepe; livestreamed",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Traditional Mass with choir and brass",
+    "note": "Missa ad Praesepe",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "The first service was on Christmas Eve, 1936",
+  "paras": [
+   "John and Helen Murphey asked the architect Josias Joesler to build them a private chapel. He talked them into something better: a small church where two dirt roads met, Campbell and River. Saint Philip's held its first service on Christmas Eve 1936, and more people came than it could seat.",
+   "The Spanish Colonial building, in the manner of the old Franciscan missions, is on the National Register of Historic Places. It recently won a $150,000 grant to repair its famous facade. A tower with a carillon and an art gallery came in the 1980s. The Mass sung at 7 and 10 PM has a fitting name, Missa ad Praesepe: the Mass at the Crib."
+  ],
+  "source": {
+   "label": "Saint Philip's, history",
+   "url": "https://stphilipstucson.org/history/"
+  },
+  "sources": [
+   {
+    "label": "Christmas services",
+    "url": "https://stphilipstucson.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which to choose",
+   "p": "3 PM has the pageant, 5 PM the Saint Nicholas Choir, and 7 and 10 PM the main choir with a brass quintet and organ.",
+   "src": {
+    "label": "https://stphilipstucson.org/",
+    "url": "https://stphilipstucson.org/"
+   }
+  },
+  {
+   "h": "From home",
+   "p": "The 3 PM and 7 PM services are also livestreamed.",
+   "src": {
+    "label": "https://stphilipstucson.org/",
+    "url": "https://stphilipstucson.org/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a pageant?",
+   "Yes, at 3 PM, with communion and carols for everyone to sing."
+  ],
+  [
+   "What is the Missa ad Praesepe?",
+   "A choral setting whose name means Mass at the Crib. The choir sings it at 7 and 10 PM."
+  ],
+  [
+   "Is there a Christmas Day service?",
+   "Yes, Holy Eucharist with choir in the sanctuary."
+  ]
+ ],
+ "svc_notes": {
+  "15:00": "The children's pageant, communion and carols everyone knows.",
+  "17:00": "A festive Eucharist with carols sung by the Saint Nicholas Choir.",
+  "19:00": "The main choir with brass quintet and organ, and hymns for all.",
+  "22:00": "The same music as 7 PM, late at night."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Bring children at 3 PM for the pageant."
+  ],
+  "links": [
+   {
+    "label": "Saint Philip's",
+    "url": "https://stphilipstucson.org/"
+   }
+  ]
+ },
+ "fixes": "Our source link was the 2025 newsletter; the 2026 times are on the home page.",
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,154 @@
+{
+ "slug": "st-marys-catholic-church-north-sydney-nsw",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://northsydneycatholics.com/mass-times",
+  "quote": "Thu, 24 Dec 2026 4:00pm Family Mass North Sydney STM",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Family Mass",
+    "note": "No reserved seats",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Young Adult Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. There is no Midnight Mass at St Mary's this year, and Christmas Day Mass is at 9 AM.",
+ "transit": "St Mary's is at 264 Miller Street, and the parish says all three of its churches are wheelchair accessible. The church has its own car park entered from Ridge Street, but the parish does not say how it runs on Christmas Eve.",
+ "svc_notes": {
+  "16:00": "The Christmas version of a Family Mass that St Mary's is known for, with Fr Richard Leonard. The parish says no seats can be reserved.",
+  "19:00": "An evening Mass aimed at young adults, also with Fr Richard Leonard, and the last at St Mary's that night."
+ },
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 7:30 PM",
+   "what": "Choir Mass, with carols from 7:00 PM",
+   "where": "St Francis Xavier, Lavender Bay",
+   "note": "Same parish; livestreamed",
+   "url": "https://northsydneycatholics.com/mass-times"
+  },
+  {
+   "when": "Fri, Dec 25 · 9:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "St Mary's, North Sydney",
+   "note": "",
+   "url": "https://northsydneycatholics.com/mass-times"
+  },
+  {
+   "when": "Thu, Dec 31 · from 4:00 PM",
+   "what": "New Year's Eve parking",
+   "where": "St Mary's Car Park, entry by Ridge Street",
+   "note": "$30 a vehicle, booked ahead",
+   "url": "https://northsydneycatholics.com/news/7f6e42bf-e453-4637-9f57-16eaa1050073"
+  }
+ ],
+ "story": {
+  "title": "Mass on Miller Street for 170 years",
+  "paras": [
+   "Mass has been said on this Miller Street site for about 170 years. The parish began in 1856 to serve Catholic families on the North Shore, and in 1878 it was given into the care of the Jesuits, who still run it. The present St Mary's was blessed and opened in 1938. It is one of three churches in the parish, with St Francis Xavier above Lavender Bay and Our Lady Star of the Sea at Kirribilli.",
+   "Families know St Mary's for its 9 AM Sunday Mass, where the readings and homily are pitched so children can follow and the young ones help. There is a Youth Mass on Sunday evenings. The parish priest, Fr Richard Leonard, is a Jesuit who writes about faith and film and has a doctorate in cinema studies."
+  ],
+  "source": {
+   "label": "North Sydney Catholics: Our Story",
+   "url": "https://northsydneycatholics.com/about"
+  },
+  "sources": [
+   {
+    "label": "Our Story",
+    "url": "https://northsydneycatholics.com/about"
+   },
+   {
+    "label": "Mass Times",
+    "url": "https://northsydneycatholics.com/mass-times"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "No Midnight Mass",
+   "p": "The parish has asked people to pass this on: St Mary's has no Midnight Mass this Christmas. The latest on December 24 is 7 PM here, or 7:30 PM at Lavender Bay.",
+   "src": {
+    "label": "Parish news",
+    "url": "https://northsydneycatholics.com/news/c0045370-4177-4273-b616-6fe887220a51"
+   }
+  },
+  {
+   "h": "Seats",
+   "p": "Nobody can hold seats before the 4 PM Family Mass.",
+   "src": {
+    "label": "Parish Bulletin, 20 December 2026",
+    "url": "https://northsydneycatholics.com/news#bulletin"
+   }
+  },
+  {
+   "h": "Access and communion",
+   "p": "All three parish churches are wheelchair accessible, and hosts for people with coeliac disease are available at every Mass.",
+   "src": {
+    "label": "Parish Bulletin, 20 December 2026",
+    "url": "https://northsydneycatholics.com/news#bulletin"
+   }
+  },
+  {
+   "h": "After Christmas",
+   "p": "The 9 AM Sunday Family Mass takes a summer break from December 27, and midday Mass stops from December 25 until January 11.",
+   "src": {
+    "label": "Mass Times",
+    "url": "https://northsydneycatholics.com/mass-times"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM on Christmas Eve is the family one. At St Mary's Family Mass children are encouraged to be themselves and take part, and the readings and homily are shaped with them in mind."
+  ],
+  "links": [
+   {
+    "label": "Family Mass at St Mary's",
+    "url": "https://northsydneycatholics.com/mass-times"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there a Midnight Mass at St Mary's North Sydney?",
+   "No, not this year. The last Mass at St Mary's on Christmas Eve is at 7 PM."
+  ],
+  [
+   "Can we save seats for the 4 PM Family Mass?",
+   "No. The parish says there can be no reserved seating."
+  ],
+  [
+   "Where in the parish can we hear carols?",
+   "At St Francis Xavier in Lavender Bay, from 7 PM on Christmas Eve, before the 7:30 PM choir Mass."
+  ],
+  [
+   "What time is Mass on Christmas Day?",
+   "9 AM at St Mary's, 8 AM at Kirribilli and 9:30 AM at Lavender Bay."
+  ]
+ ],
+ "ready": [
+  "Arrive together, since seats cannot be held"
+ ],
+ "evidence": {
+  "story": "https://northsydneycatholics.com/about",
+  "transit": "https://northsydneycatholics.com/mass-times",
+  "know": "https://northsydneycatholics.com/news#bulletin"
+ },
+ "checked": "2026-12-21"
+}

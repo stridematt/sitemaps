@@ -1,0 +1,178 @@
+{
+ "slug": "trinity-cathedral-cleveland-oh",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://trinitycleveland.org/advent-christmas/",
+  "quote": "Christmas Eve — Thursday, December 24 5:00 p.m. Family Eucharist",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "18:30",
+    "name": "Family Eucharist and Nativity Pageant",
+    "note": "In the nave",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "23:30",
+    "name": "Choral Eucharist and Candlelight Service",
+    "note": "In the nave",
+    "tags": [
+     "candlelight",
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. Our page leaves out Christmas Day at 10 AM and the free Boar's Head and Yule Log Festival on December 27.",
+ "transit": "Parking is free during services in the lot behind the cathedral at 2333 Prospect Avenue; drive in from Prospect. From there you can get in without stairs, through automatic doors.",
+ "svc_notes": {
+  "17:00": "The nativity acted out as a pageant, with scripture, prayers and communion. The calendar allows an hour and a half.",
+  "22:00": "A traditional service with choral music, scripture and communion by candlelight, down to finish at 11:30 PM."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Holy Eucharist",
+   "where": "Trinity Cathedral",
+   "note": "A quiet service of scripture, prayer and communion",
+   "url": "https://trinitycleveland.org/event/christmas-day-church-service-cleveland/"
+  },
+  {
+   "when": "Sun, Dec 27 · 10:00 AM",
+   "what": "Christmas Lessons and Carols",
+   "where": "Trinity Cathedral",
+   "note": "The only worship service that day",
+   "url": "https://trinitycleveland.org/event/christmas-lessons-and-carols/"
+  },
+  {
+   "when": "Sun, Dec 27 · 2:00 PM and 4:30 PM",
+   "what": "Boar's Head and Yule Log Festival",
+   "where": "Trinity Cathedral",
+   "note": "Free, no tickets; seats are first come",
+   "url": "https://trinitycleveland.org/event/boars-head-festival-cleveland-2pm/"
+  },
+  {
+   "when": "Wed, Jan 6 · 6:00 PM",
+   "what": "Feast of the Epiphany",
+   "where": "The Chapel, Trinity Cathedral",
+   "note": "",
+   "url": "https://trinitycleveland.org/events/category/worship/advent/"
+  }
+ ],
+ "story": {
+  "title": "Cleveland's oldest congregation, in stone since 1907",
+  "paras": [
+   "Trinity started in Phineas Shepherd's house on November 9, 1816, and it is the oldest Christian congregation in Cleveland. Its first building, consecrated in 1829, was the first church inside the village limits. The present cathedral was designed by Charles F. Schweinfurth in Indiana limestone. Work began in 1901 and it was consecrated on September 24, 1907.",
+   "There is plenty for a child to find. The screen behind the altar has 59 stone figures, and no two of the carved finials on the clergy stalls match. The bishop's throne, which is what makes a church a cathedral, is English oak, and the clergy stalls were carved by craftsmen who made cabinets for a sewing machine company. In the chapel a small window shows the Holy Family with the Wise Men. Every December the Boar's Head festival fills the place with costumes; this year is its 64th."
+  ],
+  "source": {
+   "label": "Trinity Cathedral: History",
+   "url": "https://trinitycleveland.org/history/"
+  },
+  "sources": [
+   {
+    "label": "Trinity Cathedral: History",
+    "url": "https://trinitycleveland.org/history/"
+   },
+   {
+    "label": "Trinity Cathedral: Architecture",
+    "url": "https://trinitycleveland.org/architecture/"
+   },
+   {
+    "label": "Boar's Head Festival",
+    "url": "https://trinitycleveland.org/event/boars-head-festival-cleveland-2pm/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Free, at 2333 Prospect Avenue, behind the cathedral.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://trinitycleveland.org/plan-your-visit/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "There are automatic door openers and no stairs on the way in.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://trinitycleveland.org/plan-your-visit/"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "Everybody is invited to come forward for it.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://trinitycleveland.org/plan-your-visit/"
+   }
+  },
+  {
+   "h": "The offering",
+   "p": "A plate is passed. Visitors are not expected to give.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://trinitycleveland.org/plan-your-visit/"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "People come in anything from jeans to formal clothes.",
+   "src": {
+    "label": "Plan Your Visit",
+    "url": "https://trinitycleveland.org/plan-your-visit/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 5 PM service has the nativity pageant and is planned for families. Inside, there is a spot for young children with a soft mat, quiet toys, crafts and a small table, so they can move about and still be in church with you."
+  ],
+  "links": [
+   {
+    "label": "Family Eucharist and Pageant",
+    "url": "https://trinitycleveland.org/event/christmas-eve-family-service-cleveland/"
+   },
+   {
+    "label": "Children and Youth",
+    "url": "https://trinitycleveland.org/children-youth/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Which Trinity Cathedral service has the Christmas pageant?",
+   "The Family Eucharist at 5 PM on December 24."
+  ],
+  [
+   "Is there somewhere for a toddler to play during the service?",
+   "Yes. The cathedral keeps a corner with a soft mat, quiet toys, crafts and a small table."
+  ],
+  [
+   "Is the Boar's Head Festival free?",
+   "Yes. It is on December 27 at 2 PM and 4:30 PM, with no tickets or reservations and first come seating."
+  ],
+  [
+   "Where do we park for Christmas Eve?",
+   "In the free lot at 2333 Prospect Avenue, entered from Prospect."
+  ]
+ ],
+ "ready": [
+  "Set your map to 2333 Prospect Avenue for parking"
+ ],
+ "evidence": {
+  "story": "https://trinitycleveland.org/history/",
+  "transit": "https://trinitycleveland.org/plan-your-visit/",
+  "know": "https://trinitycleveland.org/plan-your-visit/"
+ },
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,118 @@
+{
+ "slug": "st-pauls-cathedral-san-diego-ca",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stpaulcathedral.org/advent/",
+  "quote": "THURSDAY, DEC. 24 5 pm, Christmas Eve Family Service",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "17:45",
+    "name": "Christmas Eve Family Service",
+    "note": "45 minutes; costumes from 4:30 PM",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Christmas Eve Midnight Mass",
+    "note": "Prelude at 10 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Britten at ten, and costumes at half past four",
+  "paras": [
+   "St. Paul's is the Episcopal cathedral on Sixth Avenue, across from Balboa Park, and it keeps two very different Christmas Eves. The first is for children. At 4:30 PM they gather in the Prayground, a play space at the front of the church, to choose costumes and join a carol service that lasts 45 minutes and has no sermon.",
+   "The second begins in near stillness. At 10 PM the Cathedral Choir and Choristers sing Benjamin Britten's A Ceremony of Carols, joined by women who once sang in the St. Cecilia Girls' Choir. Midnight Mass follows. The cathedral also shares its campus with Voices of our City Choir, whose singers have known homelessness."
+  ],
+  "source": {
+   "label": "Advent and Christmas at St. Paul's",
+   "url": "https://stpaulcathedral.org/advent/"
+  },
+  "sources": [
+   {
+    "label": "St. Paul's Cathedral",
+    "url": "https://stpaulcathedral.org/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Costumes",
+   "p": "Meet in the Prayground, at the front left inside the church, from 4:30 PM.",
+   "src": {
+    "label": "https://stpaulcathedral.org/advent/",
+    "url": "https://stpaulcathedral.org/advent/"
+   }
+  },
+  {
+   "h": "Music before Mass",
+   "p": "A half hour prelude of Britten starts at 10 PM.",
+   "src": {
+    "label": "https://stpaulcathedral.org/advent/",
+    "url": "https://stpaulcathedral.org/advent/"
+   }
+  },
+  {
+   "h": "Communion",
+   "p": "Offered at both services, including the family one.",
+   "src": {
+    "label": "https://stpaulcathedral.org/advent/",
+    "url": "https://stpaulcathedral.org/advent/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "How long is the family service?",
+   "About 45 minutes, with carols and communion and no sermon."
+  ],
+  [
+   "Does my child need to sign up to take part?",
+   "The cathedral just asks families to meet in the Prayground at 4:30 PM, where children choose a costume."
+  ],
+  [
+   "Is Midnight Mass at midnight?",
+   "It starts at 10:30 PM, after music from 10 PM."
+  ],
+  [
+   "What is on for Christmas Day?",
+   "Holy Eucharist at 10:30 AM with organ and carols."
+  ]
+ ],
+ "svc_notes": {
+  "17:00": "Carols, the Christmas story told by children in costume, and communion.",
+  "22:30": "The cathedral's great Mass, after a half hour of Britten."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Any child can join in. Pick a costume in the Prayground from 4:30 PM, and the service is over by a quarter to six."
+  ],
+  "links": [
+   {
+    "label": "Christmas at St. Paul's",
+    "url": "https://stpaulcathedral.org/advent/"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Holy Eucharist",
+   "where": "",
+   "note": "Organ and carols",
+   "url": "https://stpaulcathedral.org/advent/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

@@ -1,0 +1,140 @@
+{
+ "slug": "st-barnabas-dulwich-greater-london-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.stbarnabasdulwich.org/elementor-page-10167/",
+  "quote": "December 24 | 11:30pm Christ’s Chapel 14 Gallery Road SE21 7AD",
+  "services": [
+   {
+    "time": "15:30",
+    "end": "",
+    "name": "Carol singing in the square",
+    "note": "Dulwich Village Square, not the church. Led by Dulwich Children's Choir.",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Midnight service",
+    "note": "Christ's Chapel, 14 Gallery Road, SE21 7AD, not the church on Calton Avenue",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match, but neither Christmas Eve event is at the address on our page. The carol singing is outdoors in Dulwich Village Square, and the midnight service is at Christ's Chapel, 14 Gallery Road, SE21 7AD. The Christmas page describes the afternoon event only as carol singing and does not mention a crib. Tradition is blank and should be Anglican.",
+ "tradition": "Anglican",
+ "area": "Dulwich Village",
+ "transit": "Check which place you need before you set out. The Christmas Eve afternoon carols are in Dulwich Village Square, the midnight service is at Christ's Chapel on Gallery Road, and only the Christmas morning service at 10 AM is at the church on Calton Avenue.",
+ "svc_notes": {
+  "15:30": "Carols in the open air, led by Dulwich Children's Choir, whose members are in school years 2 to 7.",
+  "23:30": "The choirs of St Barnabas and Christ's Chapel sing together to welcome Christmas."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Holy Communion (Book of Common Prayer)",
+   "where": "Christ's Chapel, 14 Gallery Road, SE21 7AD",
+   "note": "Traditional and quiet",
+   "url": "https://www.stbarnabasdulwich.org/elementor-page-10167/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day service",
+   "where": "St Barnabas Church, 40 Calton Avenue",
+   "note": "",
+   "url": "https://www.stbarnabasdulwich.org/elementor-page-10167/"
+  }
+ ],
+ "story": {
+  "title": "An actor's chapel and a church rebuilt after fire",
+  "paras": [
+   "This parish has two churches. The older is Christ's Chapel, consecrated in 1616 for the college that the Elizabethan actor Edward Alleyn founded on Dulwich Green to give thanks for his success on stage. Its organ, built by George England around 1760 and restored in 2009, is thought to be the oldest of his that survives. The midnight service is held here.",
+   "By the late 1800s the chapel was too small for the growing village, and St Barnabas was consecrated in 1893. In December 1992 fire destroyed that Victorian church. The congregation moved into a new building four years later and has been marking its 30th birthday this year. The adult choir has about 40 singers, and a children's choir of more than 50 joins them for big services."
+  ],
+  "source": {
+   "label": "Christ's Chapel history",
+   "url": "https://www.stbarnabasdulwich.org/christ-s-chapel/christ-s-chapel-history/"
+  },
+  "sources": [
+   {
+    "label": "Project Phoenix, 30 years on",
+    "url": "https://www.stbarnabasdulwich.org/project-phoenix/"
+   },
+   {
+    "label": "Choir of St Barnabas",
+    "url": "https://www.stbarnabasdulwich.org/choir/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Two addresses",
+   "p": "Christ's Chapel is at 14 Gallery Road, SE21 7AD. St Barnabas is at 40 Calton Avenue, SE21 7DG.",
+   "src": {
+    "label": "Advent and Christmas",
+    "url": "https://www.stbarnabasdulwich.org/elementor-page-10167/"
+   }
+  },
+  {
+   "h": "The church building",
+   "p": "The modern church on Calton Avenue seats 350 and has kitchens and toilets.",
+   "src": {
+    "label": "Venue details",
+    "url": "https://www.stbarnabasdulwich.org/venue-hire-2/venue-hire/"
+   }
+  },
+  {
+   "h": "Contact",
+   "p": "The parish office is on 020 8693 1524, open 10 AM to 4 PM on Tuesdays, Wednesdays and Thursdays.",
+   "src": {
+    "label": "St Barnabas contact",
+    "url": "https://www.stbarnabasdulwich.org/contact-us"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The afternoon carols are the family event of the day. They are outdoors, so dress for a December afternoon. The parish's nativity celebration, where children dress up, was on 13 December this year."
+  ],
+  "links": [
+   {
+    "label": "Dulwich Children's Choir",
+    "url": "https://www.stbarnabasdulwich.org/dulwich-childrens-choir/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Where is the St Barnabas Dulwich midnight service?",
+   "At Christ's Chapel, 14 Gallery Road, SE21 7AD. It is not at the church on Calton Avenue."
+  ],
+  [
+   "Where are the Christmas Eve carols in Dulwich Village?",
+   "In Dulwich Village Square, led by Dulwich Children's Choir."
+  ],
+  [
+   "Is there a Christmas Day service at St Barnabas, Dulwich?",
+   "Yes, at 10 AM in the church on Calton Avenue. There is also an early prayer book communion at Christ's Chapel."
+  ]
+ ],
+ "ready": [
+  "Save the chapel's postcode, SE21 7AD, for the midnight service",
+  "Wrap up for outdoor carols"
+ ],
+ "evidence": {
+  "story": "https://www.stbarnabasdulwich.org/christ-s-chapel/christ-s-chapel-history/",
+  "transit": "https://www.stbarnabasdulwich.org/elementor-page-10167/",
+  "know": "https://www.stbarnabasdulwich.org/elementor-page-10167/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "40 Calton Avenue, Dulwich, London SE21 7DG",
+ "place": {
+  "street": "40 Calton Avenue",
+  "postal": "SE21 7DG"
+ }
+}

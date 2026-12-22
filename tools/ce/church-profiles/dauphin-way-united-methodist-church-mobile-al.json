@@ -1,0 +1,104 @@
+{
+ "slug": "dauphin-way-united-methodist-church-mobile-al",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://dauphinwayumc.org/etn/xmas-eve-trad/",
+  "quote": "Pageant will be at 10:00 AM, our Contemporary Service will be at 4 PM",
+  "services": [
+   {
+    "time": "10:00",
+    "end": "",
+    "name": "Christmas Pageant",
+    "note": "The Sanctuary",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Eve Service, Contemporary",
+    "note": "Moore Hall",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "17:30",
+    "end": "18:30",
+    "name": "Christmas Eve Service, Traditional",
+    "note": "The Sanctuary",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "It started on porches in 1913",
+  "paras": [
+   "Mobile was spreading west past Catherine Street in 1913, and the nearest Methodist churches were a long streetcar ride away. A few families began teaching Sunday school in yards and on porches. On January 4, 1914, 37 charter members held their first service in a building made of lumber salvaged from a sawmill shed.",
+   "The church grew quickly: a four story Sunday school in 1922, a sanctuary in 1925, then the present Georgian sanctuary by the Philadelphia architect A. Hensel Fink, opened on March 17, 1957. Its central window shows Jesus preaching in the synagogue at Nazareth. The Adkins Chapel beside it dates from 1982."
+  ],
+  "source": {
+   "label": "Dauphin Way, our history",
+   "url": "https://dauphinwayumc.org/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Christmas Pageant 2026",
+    "url": "https://dauphinwayumc.org/etn/christmas-pageant-2026/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "The pageant",
+   "p": "Open to every child from sturdy walkers to fifth grade, with a costume and a role for each. Older children can be stagehands. Sign up on the event page.",
+   "src": {
+    "label": "https://dauphinwayumc.org/etn/christmas-pageant-2026/",
+    "url": "https://dauphinwayumc.org/etn/christmas-pageant-2026/"
+   }
+  },
+  {
+   "h": "The Sunday after",
+   "p": "On December 27 there is one service, at 10:30 AM in the Sanctuary.",
+   "src": {
+    "label": "https://dauphinwayumc.org/",
+    "url": "https://dauphinwayumc.org/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "How do I get my child a part in the pageant?",
+   "Fill in the form on the church's pageant page and say which role they would like: angel, animal, shepherd or Wise Man."
+  ],
+  [
+   "Which service has contemporary music?",
+   "The 4 PM service. The 5:30 PM service is traditional."
+  ],
+  [
+   "What time is the pageant?",
+   "The church announces it for 10 AM on Christmas Eve. The pageant's own event page says 10:30 AM, so call the office at 251-471-1511 if you are cutting it close."
+  ]
+ ],
+ "svc_notes": {
+  "10:00": "Children from toddlers to fifth graders tell the story in costume.",
+  "16:00": "The contemporary service.",
+  "17:30": "The traditional service."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The morning pageant has a part for any child who can walk steadily, up to fifth grade. Fourth graders and older can help backstage."
+  ],
+  "links": [
+   {
+    "label": "Christmas Pageant",
+    "url": "https://dauphinwayumc.org/etn/christmas-pageant-2026/"
+   }
+  ]
+ },
+ "fixes": "The church gives two pageant times, 10 AM and 10:30 AM.",
+ "checked": "2026-12-21"
+}

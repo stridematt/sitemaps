@@ -1,0 +1,117 @@
+{
+ "slug": "church-of-the-advent-boston-ma",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://theadventboston.org/11-am-music-25-26/",
+  "quote": "24 December Christmas Eve, 10:00pm The Solemn Midnight Mass",
+  "services": [
+   {
+    "time": "16:30",
+    "end": "",
+    "name": "Family Mass and Procession",
+    "note": "",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:15",
+    "end": "",
+    "name": "Choral Prelude",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Solemn Midnight Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "The Boston church that would not rent its pews",
+  "paras": [
+   "The Church of the Advent was founded in 1844 to bring Anglo-Catholic worship to Boston. At the time, families paid rent for their pews. The Advent was the first church in the city to refuse, and opened its doors to anyone.",
+   "It still celebrates Mass every day in its church on Brimmer Street, at the foot of Beacon Hill. The parish also serves what it describes as the city's longest running free meal, every Tuesday evening. Music is the other thing people come for. The choir's Christmas Eve prelude starts 45 minutes before the Mass, and New Year's Eve ends with a festival of nine lessons and carols."
+  ],
+  "source": {
+   "label": "Church of the Advent",
+   "url": "https://theadventboston.org/"
+  },
+  "sources": [
+   {
+    "label": "Music schedule",
+    "url": "https://theadventboston.org/11-am-music-25-26/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Midnight Mass is at 10 PM",
+   "p": "The Solemn Midnight Mass starts at 10 PM. Come at about 9:15 PM to hear the choir and soloists.",
+   "src": {
+    "label": "https://theadventboston.org/11-am-music-25-26/",
+    "url": "https://theadventboston.org/11-am-music-25-26/"
+   }
+  },
+  {
+   "h": "Christmas Day",
+   "p": "Solemn Mass at 11 AM.",
+   "src": {
+    "label": "https://theadventboston.org/11-am-music-25-26/",
+    "url": "https://theadventboston.org/11-am-music-25-26/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which service suits children?",
+   "The 4:30 PM Mass. In past years it has included a procession to the crèche."
+  ],
+  [
+   "Is there music at New Year?",
+   "Yes, a Festival of Nine Lessons and Carols on New Year's Eve at 5 PM."
+  ],
+  [
+   "When is Epiphany kept?",
+   "With a Solemn Mass on January 6 at 6:30 PM."
+  ]
+ ],
+ "svc_notes": {
+  "16:30": "A sung Mass early enough for children.",
+  "21:15": "The Advent Choir and soloists, until Mass begins.",
+  "22:00": "The parish's great Mass of the night, with choir and procession."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Day Solemn Mass",
+   "where": "",
+   "note": "",
+   "url": "https://theadventboston.org/11-am-music-25-26/"
+  },
+  {
+   "when": "Thu, Dec 31 · 5:00 PM",
+   "what": "Festival of Nine Lessons and Carols",
+   "where": "",
+   "note": "",
+   "url": "https://theadventboston.org/11-am-music-25-26/"
+  },
+  {
+   "when": "Wed, Jan 6 · 6:30 PM",
+   "what": "Epiphany Solemn Mass",
+   "where": "",
+   "note": "",
+   "url": "https://theadventboston.org/11-am-music-25-26/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

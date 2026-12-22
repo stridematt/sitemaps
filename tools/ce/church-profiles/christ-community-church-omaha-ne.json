@@ -1,0 +1,139 @@
+{
+ "slug": "christ-community-church-omaha-ne",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://christmaswithccc.com/",
+  "quote": "December 24 Three services, same experience 2:00 PM, 4:00 PM",
+  "services": [
+   {
+    "time": "14:00",
+    "end": "15:00",
+    "name": "Christmas with CCC",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas with CCC",
+    "note": "Childcare for ages 3 and under",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "19:00",
+    "name": "Christmas with CCC",
+    "note": "",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "One hour, and a room for the wigglers",
+  "paras": [
+   "Christ Community Church likes to say that community is its middle name. The West Omaha congregation is an easy drive from Millard, Elkhorn and Ralston, and it has built its Christmas Eve around people who do not usually go: one hour, no tickets, any clothes.",
+   "This year's service tells the story of the Magi, who followed a star, found a child and went home by a different road. There are carols most people know by heart and a moment of candlelight. Before it starts, the Atrium has coffee and spots for family photos, and the church suggests coming 20 to 30 minutes early to enjoy them."
+  ],
+  "source": {
+   "label": "Christmas with CCC",
+   "url": "https://christmaswithccc.com/"
+  },
+  "sources": [
+   {
+    "label": "Christ Community Church, about",
+    "url": "https://cccomaha.org/about"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Childcare",
+   "p": "For ages 3 and under at 4 PM on Christmas Eve and at 6 PM on December 23.",
+   "src": {
+    "label": "https://christmaswithccc.com/",
+    "url": "https://christmaswithccc.com/"
+   }
+  },
+  {
+   "h": "Wiggle Room",
+   "p": "In the Atrium. It streams the service live for children who need to move or make noise.",
+   "src": {
+    "label": "https://christmaswithccc.com/",
+    "url": "https://christmaswithccc.com/"
+   }
+  },
+  {
+   "h": "Seats",
+   "p": "Free, no tickets. The Worship Center doors open 30 minutes before each service.",
+   "src": {
+    "label": "https://christmaswithccc.com/",
+    "url": "https://christmaswithccc.com/"
+   }
+  },
+  {
+   "h": "From home",
+   "p": "Every service streams on YouTube and the CCC app and can be watched afterward. Have a candle ready.",
+   "src": {
+    "label": "https://christmaswithccc.com/",
+    "url": "https://christmaswithccc.com/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there an ASL service?",
+   "Yes, on Wednesday, December 23, at 6 PM. It is interpreted and live captioned in the room."
+  ],
+  [
+   "How long is it?",
+   "About one hour."
+  ],
+  [
+   "What should we wear?",
+   "The church expects Christmas sweaters, suits, dresses and jeans, all in the same room."
+  ],
+  [
+   "Are the services different from each other?",
+   "No, all four over the two nights are the same."
+  ]
+ ],
+ "svc_notes": {
+  "14:00": "The first of three identical one hour services.",
+  "16:00": "The one with childcare for ages 3 and under.",
+  "18:00": "The last service, after dark."
+ },
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children of every age are welcome in the service itself. If yours needs a break, the Wiggle Room shows the service on a screen. Childcare for 3 and under is only at 4 PM on Christmas Eve."
+  ],
+  "links": [
+   {
+    "label": "Christmas with CCC",
+    "url": "https://christmaswithccc.com/"
+   }
+  ]
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas with CCC",
+   "where": "",
+   "note": "ASL interpreted, live captioned, childcare for 3 and under",
+   "url": "https://christmaswithccc.com/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

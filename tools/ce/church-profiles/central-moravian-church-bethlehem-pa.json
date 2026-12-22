@@ -1,0 +1,181 @@
+{
+ "slug": "central-moravian-church-bethlehem-pa",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.centralmoravianchurch.org/events/category/advent-christmas/",
+  "quote": "24 Dec Children’s Christmas Eve Lovefeast Service 1:00 pm",
+  "services": [
+   {
+    "time": "13:00",
+    "end": "14:00",
+    "name": "Children's Christmas Eve Lovefeast",
+    "note": "In the Sanctuary; free ticket required",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "17:30",
+    "end": "18:30",
+    "name": "Christmas Eve Vigil",
+    "note": "In the Sanctuary; free ticket required",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "21:00",
+    "name": "Christmas Eve Vigil",
+    "note": "In the Sanctuary; free ticket required",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our address, 73 W Church St, is the church office. Services are in the Sanctuary at 400 Main St, on the corner of Church and Main. Free tickets are required for all of the Christmas Eve services, not only the children's one. The vigils are by candlelight too.",
+ "tradition": "Moravian",
+ "area": "Downtown Bethlehem",
+ "transit": "The Sanctuary is at the corner of Church and Main Streets. The church points visitors to the Walnut Street Parking Garage at 33 W. Walnut St, about an 8 minute walk. The accessible entrance is on the northeast side, off Heckewelder Place, with accessible parking close by.",
+ "svc_notes": {
+  "13:00": "A lively Lovefeast shaped for children, with beeswax candles. Listed at one hour.",
+  "17:30": "Classic and Moravian carols, a young soloist singing Morning Star, and thousands of beeswax candles lit in the Sanctuary. One hour.",
+  "20:00": "The second vigil of the evening, with carols, the Morning Star solo and beeswax candles. One hour."
+ },
+ "also": [
+  {
+   "when": "Mon, Dec 21 · 7 PM",
+   "what": "Longest Night: a service for the weary",
+   "where": "Old Chapel",
+   "note": "Quiet service with candle lighting for anyone finding the season hard",
+   "url": "https://www.centralmoravianchurch.org/advent-christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10 AM",
+   "what": "Christmas Day worship",
+   "where": "Sanctuary, 400 Main St",
+   "note": "",
+   "url": "https://www.centralmoravianchurch.org/event/christmas-day-worship-service/"
+  },
+  {
+   "when": "Sat, Dec 26 to Thu, Dec 31 · 1 PM to 5 PM",
+   "what": "Christmas Putz and Star & Candle Shop",
+   "where": "Christian Education Building, 40 W. Church St",
+   "note": "Free 30 minute telling of the Nativity with carved figures and lights",
+   "url": "https://www.centralmoravianchurch.org/advent-christmas/"
+  },
+  {
+   "when": "Thu, Dec 31 · 11:30 PM",
+   "what": "Watchnight service",
+   "where": "Sanctuary",
+   "note": "With the Moravian Trombone Choir; no tickets needed",
+   "url": "https://www.centralmoravianchurch.org/advent-christmas/"
+  }
+ ],
+ "story": {
+  "title": "The congregation that was here when Bethlehem got its name",
+  "paras": [
+   "On December 24, 1741, Count Nicholas von Zinzendorf gave a new Moravian settlement on Monocacy Creek the name Bethlehem, after words in a hymn. The congregation was organized the following June, which makes Central the town's first and, the church says, the oldest Moravian church in North America. Its Old Chapel dates from 1751 and the Sanctuary, where the Christmas Eve services are held, from 1803 to 1806. Both are part of a World Heritage site.",
+   "Volunteers make 12,000 to 16,000 beeswax candles by hand each September, for this church and others. In October more helpers sit with cider and ginger snaps and wrap a red ruff around each one. Since 1937 the church has also put on a free Christmas Putz, a Nativity told with carved figures, narration and lights. The word comes from the German for decorating."
+  ],
+  "source": {
+   "label": "Central Moravian Church: Our history",
+   "url": "https://www.centralmoravianchurch.org/our-history/"
+  },
+  "sources": [
+   {
+    "label": "Christmas in Bethlehem",
+    "url": "https://www.centralmoravianchurch.org/advent-christmas/"
+   },
+   {
+    "label": "Directions and parking",
+    "url": "https://www.centralmoravianchurch.org/directions-and-parking/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Free tickets",
+   "p": "The church requires a free ticket for its Christmas Eve services because so many people come. Reserve through its Christmas page.",
+   "src": {
+    "label": "Central Moravian Church: Christmas",
+    "url": "https://www.centralmoravianchurch.org/advent-christmas/"
+   }
+  },
+  {
+   "h": "Find the right building",
+   "p": "Go to the Sanctuary at Church and Main. The church office at 73 W. Church St is across the street and closed on Christmas Eve.",
+   "src": {
+    "label": "Central Moravian Church: Directions",
+    "url": "https://www.centralmoravianchurch.org/directions-and-parking/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Use the northeast entrance off Heckewelder Place, where accessible parking spaces are close to the door.",
+   "src": {
+    "label": "Central Moravian Church: Directions",
+    "url": "https://www.centralmoravianchurch.org/directions-and-parking/"
+   }
+  },
+  {
+   "h": "Putz closed on Dec 24",
+   "p": "The Putz and the Star & Candle Shop are closed on Christmas Eve and Christmas Day, then open again from Dec 26.",
+   "src": {
+    "label": "Central Moravian Church: Christmas",
+    "url": "https://www.centralmoravianchurch.org/advent-christmas/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Children's Lovefeast at 1 PM is made for young ones, though the church says all ages love it. If you are staying in town, the free Putz takes 30 minutes and is open every afternoon from Dec 26 to Dec 31."
+  ],
+  "links": [
+   {
+    "label": "Christmas at Central Moravian",
+    "url": "https://www.centralmoravianchurch.org/advent-christmas/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What is a Lovefeast?",
+   "A Moravian tradition of sharing a simple meal with song. The children's one on Christmas Eve also has beeswax candles."
+  ],
+  [
+   "Do I need a ticket for the vigils?",
+   "Yes. The church says free tickets are required on Christmas Eve because of high attendance."
+  ],
+  [
+   "What is a Putz?",
+   "A Moravian Nativity display. This one uses carved figures, narration and lights, lasts 30 minutes and is free."
+  ],
+  [
+   "Is there a New Year's Eve service?",
+   "Yes, a Watchnight service at 11:30 PM on Dec 31 with the Moravian Trombone Choir. No ticket is needed."
+  ]
+ ],
+ "ready": [
+  "Reserve free tickets and have them with you",
+  "Set your map to 400 Main St, not the office address"
+ ],
+ "evidence": {
+  "story": "https://www.centralmoravianchurch.org/our-history/",
+  "transit": "https://www.centralmoravianchurch.org/directions-and-parking/",
+  "know": "https://www.centralmoravianchurch.org/advent-christmas/"
+ },
+ "checked": "2026-12-21",
+ "place": {
+  "street": "400 Main St",
+  "locality": "Bethlehem",
+  "region": "PA",
+  "postal": "18018"
+ }
+}

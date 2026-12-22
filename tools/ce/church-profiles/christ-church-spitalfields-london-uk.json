@@ -1,0 +1,85 @@
+{
+ "slug": "christ-church-spitalfields-london-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://spitalfields.church/",
+  "quote": "Join us for Carols and Communion on Christmas Eve at 5pm",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Carols and Communion",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "Hawksmoor's masterpiece, saved from demolition",
+  "paras": [
+   "Nicholas Hawksmoor's great white church was completed in 1729, and its organ, by Richard Bridge, followed in 1735. Later generations were not kind to it. The spire lost its original dormers in 1822, and in 1866 the galleries and box pews were ripped out. In the 20th century it was closed as unsafe, and people talked of pulling it down.",
+   "A campaign saved it. The roof was rebuilt in 1966, and from 1976 the Friends of Christ Church raised £15 million for a restoration that won awards. Today a lively congregation from across East London meets here. This December they had live animals at the nativity, and gave the takings from their candlelit carols to the food pantry and homeless shelter."
+  ],
+  "source": {
+   "label": "Christ Church Spitalfields, history",
+   "url": "https://www.christchurchspitalfields.org/christ-church/history.aspx.html"
+  },
+  "sources": [
+   {
+    "label": "The Friends",
+    "url": "https://www.christchurchspitalfields.org/"
+   },
+   {
+    "label": "Christmas at Spitalfields",
+    "url": "https://spitalfields.church/christmas"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Name of the service",
+   "p": "It is listed as Carols and Communion, at 5 PM. There is no Midnight service on the church's list.",
+   "src": {
+    "label": "https://spitalfields.church/",
+    "url": "https://spitalfields.church/"
+   }
+  },
+  {
+   "h": "Next Sunday",
+   "p": "After Christmas, Sunday services return on January 3.",
+   "src": {
+    "label": "https://spitalfields.church/",
+    "url": "https://spitalfields.church/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Midnight Mass at Christ Church Spitalfields?",
+   "The church lists only the 5 PM Carols and Communion on Christmas Eve."
+  ],
+  [
+   "What is on Christmas Day?",
+   "A celebration service at 10 AM."
+  ],
+  [
+   "Who was the architect?",
+   "Nicholas Hawksmoor. The church was completed in 1729."
+  ]
+ ],
+ "tradition": "Church of England",
+ "area": "Spitalfields",
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Celebration",
+   "where": "",
+   "note": "",
+   "url": "https://spitalfields.church/"
+  }
+ ],
+ "checked": "2026-12-21"
+}

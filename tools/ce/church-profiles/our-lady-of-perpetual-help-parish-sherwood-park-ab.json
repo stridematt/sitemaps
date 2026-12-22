@@ -1,0 +1,152 @@
+{
+ "slug": "our-lady-of-perpetual-help-parish-sherwood-park-ab",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.olph.ca/wp-content/uploads/2026/12/FINAL-December-20-Fourth-Sunday-of-Advent-.pdf.pdf",
+  "quote": "Christmas EVE Masses 4:00 pm, 6:00 pm, 8:00 pm, 10:00 pm, Midnight",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:00",
+    "end": "",
+    "name": "Christmas Eve Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The four evening Masses on our page are right. We were missing the 5:30 AM Simbang Gabi Mass on Dec 24, the last of the nine day novena.",
+ "svc_notes": {},
+ "also": [
+  {
+   "when": "Thu, Dec 24 · 5:30 AM",
+   "what": "Simbang Gabi, last novena Mass",
+   "where": "",
+   "note": "English Mass with songs in Filipino; hospitality in the foyer afterward",
+   "url": ""
+  },
+  {
+   "when": "Mon, Dec 21 to Wed, Dec 23 · 5:30 AM",
+   "what": "Simbang Gabi novena Mass",
+   "where": "Our Lady of Perpetual Help Parish",
+   "note": "English Mass with songs in Filipino, hospitality afterward",
+   "url": "https://www.olph.ca/wp-content/uploads/2026/12/FINAL-December-20-Fourth-Sunday-of-Advent-.pdf.pdf"
+  },
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "Our Lady of Perpetual Help Parish",
+   "note": "Incense is used at this Mass",
+   "url": "https://www.olph.ca/wp-content/uploads/2026/12/FINAL-December-20-Fourth-Sunday-of-Advent-.pdf.pdf"
+  },
+  {
+   "when": "Fri, Dec 25 · 8:30 AM, 10:30 AM, 12:30 PM and 7 PM",
+   "what": "Christmas Day Mass",
+   "where": "Our Lady of Perpetual Help Parish",
+   "note": "Incense is used at the 7 PM Mass",
+   "url": "https://www.olph.ca/wp-content/uploads/2026/12/FINAL-December-20-Fourth-Sunday-of-Advent-.pdf.pdf"
+  }
+ ],
+ "story": {
+  "title": "Sherwood Park's Catholic parish and the icon it is named for",
+  "paras": [
+   "This parish on Brower Drive dates its beginnings to 1958 and now counts more than 14,000 people. Each December part of that family gathers before dawn for Simbang Gabi, a nine day run of early Masses with songs in Filipino that ends on the morning of Christmas Eve. The priests also look after St. Francis of Assisi Parish in Tofield.",
+   "Its name comes from an icon in Rome, painted on wood and only 21 inches by 17. If you look at a copy with your children, point out the sandal falling from the Child's foot. The parish explains that he has been frightened by two angels and has run to his mother so quickly that he nearly lost it. She holds him, yet her eyes are on whoever is looking at the picture. The icon was hung in a Roman church in 1499 and went missing after Napoleon's troops came in 1798, before it was found again."
+  ],
+  "source": {
+   "label": "OLPH: History and our icon",
+   "url": "https://www.olph.ca/about/history-our-icon/"
+  },
+  "sources": [
+   {
+    "label": "OLPH: Home",
+    "url": "https://www.olph.ca/"
+   },
+   {
+    "label": "Parish bulletin, Dec 20, 2026",
+    "url": "https://www.olph.ca/wp-content/uploads/2026/12/FINAL-December-20-Fourth-Sunday-of-Advent-.pdf.pdf"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Incense",
+   "p": "If someone in your family is sensitive to incense, the bulletin marks two Masses that use it: midnight, and 7 PM on Christmas Day.",
+   "src": {
+    "label": "OLPH bulletin, Dec 20",
+    "url": "https://www.olph.ca/wp-content/uploads/2026/12/FINAL-December-20-Fourth-Sunday-of-Advent-.pdf.pdf"
+   }
+  },
+  {
+   "h": "Watching from home",
+   "p": "All Masses are livestreamed on the parish YouTube channel for people who cannot come in person.",
+   "src": {
+    "label": "OLPH: Home",
+    "url": "https://www.olph.ca/"
+   }
+  },
+  {
+   "h": "Opening hours",
+   "p": "The church is normally open from 7:30 AM to 7:30 PM every day.",
+   "src": {
+    "label": "OLPH bulletin, Dec 20",
+    "url": "https://www.olph.ca/wp-content/uploads/2026/12/FINAL-December-20-Fourth-Sunday-of-Advent-.pdf.pdf"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "What is Simbang Gabi?",
+   "It is a Filipino tradition of early Masses on the nine mornings up to Christmas. Here they are at 5:30 AM from Dec 16 to Dec 24, in English with songs in Filipino, and all are invited."
+  ],
+  [
+   "Which Masses use incense?",
+   "The bulletin lists incense at midnight Mass and at the 7 PM Mass on Christmas Day."
+  ],
+  [
+   "Are the Christmas Masses streamed?",
+   "The parish says all of its Masses are livestreamed on YouTube."
+  ],
+  [
+   "Is there an evening Mass on Christmas Day?",
+   "Yes, at 7 PM, after morning and midday Masses at 8:30 AM, 10:30 AM and 12:30 PM."
+  ]
+ ],
+ "evidence": {
+  "story": "https://www.olph.ca/about/history-our-icon/",
+  "know": "https://www.olph.ca/wp-content/uploads/2026/12/FINAL-December-20-Fourth-Sunday-of-Advent-.pdf.pdf"
+ },
+ "checked": "2026-12-21"
+}

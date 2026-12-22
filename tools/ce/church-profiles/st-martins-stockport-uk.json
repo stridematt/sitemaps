@@ -1,0 +1,139 @@
+{
+ "slug": "st-martins-stockport-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://stms.org.uk/christmas",
+  "quote": "Christingle service on Christmas Eve at 4pm; Candlelit Carols at 8pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "All Age Christingle service",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "21:00",
+    "name": "Candlelit Carols",
+    "note": "",
+    "tags": [
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The website link on our page is for the wrong church: jesmond-urc.org.uk is the address of Jesmond United Reformed Church, in Newcastle. St Martin's own site is stms.org.uk. The church's Church of England listing gives the address as 112 Crescent Park, SK4 2JE, and dates both services 24 December 2026. Tradition is blank and should be Church of England.",
+ "tradition": "Church of England",
+ "area": "Heaton Norris",
+ "transit": "The church faces Didsbury Road, about 600 yards west of junction 1 of the M60, but you go in from Crescent Park. There is a gravel car park outside that the church warns gets muddy in wet weather.",
+ "svc_notes": {
+  "16:00": "A lively hour of carols in which everyone makes a Christingle to help tell the Christmas story.",
+  "20:00": "A quieter hour of traditional carols by candlelight."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:30 AM",
+   "what": "Christmas Day Family Service",
+   "where": "",
+   "note": "One hour",
+   "url": "https://www.achurchnearyou.com/church/15836/service-and-events/advent-christmas/"
+  }
+ ],
+ "story": {
+  "title": "One of five Anglican churches looking after the Heatons",
+  "paras": [
+   "St Martin's sits in Heaton Norris, a parish that stretches as far as the Stockport Pyramid beside the motorway. It belongs to the Heaton Team Ministry, in which five Anglican churches share the care of Heaton Moor, Heaton Chapel, Heaton Mersey and Heaton Norris, and it has a partnership with St Clement's in Openshaw.",
+   "The building is busy all week. A foodbank opens on Mondays and Thursdays, a baby and toddler group called Little Lights meets on Monday mornings in term, and a Wednesday hub begins with a short service and ends with cake. Lego Club fills the building with primary school children on Tuesdays. Sunday mornings have a worship band and four children's groups."
+  ],
+  "source": {
+   "label": "St Martin's, Stockport: About us",
+   "url": "https://www.achurchnearyou.com/church/15836/about-us/"
+  },
+  "sources": [
+   {
+    "label": "Facilities",
+    "url": "https://www.achurchnearyou.com/church/15836/facilities/"
+   },
+   {
+    "label": "Events",
+    "url": "https://www.achurchnearyou.com/church/15836/service-and-events/events-all/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The car park outside is gravel and can be muddy, so choose shoes with that in mind.",
+   "src": {
+    "label": "St Martin's facilities",
+    "url": "https://www.achurchnearyou.com/church/15836/facilities/"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "The church and hall both have ramped entrances, and there is a hearing loop. The accessible toilet is in the hall.",
+   "src": {
+    "label": "St Martin's facilities",
+    "url": "https://www.achurchnearyou.com/church/15836/facilities/"
+   }
+  },
+  {
+   "h": "Babies",
+   "p": "Baby changing is by the toilet in church and in the accessible toilet in the hall.",
+   "src": {
+    "label": "St Martin's facilities",
+    "url": "https://www.achurchnearyou.com/church/15836/facilities/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The Christingle service is the family one. Children make their own Christingle during the service and sing along to lively carols."
+  ],
+  "links": [
+   {
+    "label": "Christmas at St Martin's",
+    "url": "https://stms.org.uk/christmas"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What will children do at the Christingle service?",
+   "Each person makes a Christingle, and there is plenty of carol singing. The church lists it as an hour long."
+  ],
+  [
+   "Is there a calmer service for adults?",
+   "Candlelit Carols at 8pm is described by the church as the quieter and more reflective choice."
+  ],
+  [
+   "Where is the entrance to St Martin's?",
+   "The building faces Didsbury Road, but the way in is on Crescent Park."
+  ],
+  [
+   "Is St Martin's step free?",
+   "There is a ramp into the church and another into the hall."
+  ]
+ ],
+ "ready": [
+  "Set your satnav for Crescent Park rather than Didsbury Road"
+ ],
+ "evidence": {
+  "story": "https://www.achurchnearyou.com/church/15836/about-us/",
+  "transit": "https://www.achurchnearyou.com/church/15836/find-us/",
+  "know": "https://www.achurchnearyou.com/church/15836/facilities/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "112 Crescent Park, Heaton Norris, Stockport, SK4 2JE",
+ "place": {
+  "street": "112 Crescent Park",
+  "postal": "SK4 2JE"
+ },
+ "church_site": "https://stms.org.uk/"
+}

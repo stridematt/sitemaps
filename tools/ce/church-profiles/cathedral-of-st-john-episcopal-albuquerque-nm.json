@@ -1,0 +1,163 @@
+{
+ "slug": "cathedral-of-st-john-episcopal-albuquerque-nm",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.stjohnsabq.org/upcoming-events",
+  "quote": "Thursday, December 24 4:00 PM – Christmas Pageant Service",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Pageant Service",
+    "note": "Cathedral Cherubs and Choristers, organ and harp",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "20:00",
+    "end": "",
+    "name": "Festal Eucharist",
+    "note": "Choral prelude at 7:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Festal Eucharist",
+    "note": "Organ prelude at 10:30 PM",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our tradition field is empty: it is the Episcopal cathedral of the Diocese of the Rio Grande. Our page leaves out the December 23 Lessons and Carols and the Christmas Day service.",
+ "tradition": "Episcopal",
+ "area": "Downtown",
+ "transit": "The cathedral is at the corner of 3rd and Silver in downtown Albuquerque. Parking is in its own lot or on the streets nearby.",
+ "svc_notes": {
+  "16:00": "The Nativity retold as a pageant, with music from the cathedral's youngest choirs, organ and harp.",
+  "20:00": "From 7:30 PM the choir sings Conrad Susa's Carols and Lullabies: Christmas in the Southwest.",
+  "23:00": "The late service, with organ music from 10:30 PM."
+ },
+ "also": [
+  {
+   "when": "Wed, Dec 23 · 6:00 PM",
+   "what": "Christmas Lessons and Carols",
+   "where": "",
+   "note": "Choir sings Susa's Carols and Lullabies from 5:30 PM",
+   "url": "https://www.stjohnsabq.org/upcoming-events"
+  },
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Christmas Carols and Organ",
+   "where": "",
+   "note": "A relaxed morning of carols",
+   "url": "https://www.stjohnsabq.org/upcoming-events"
+  }
+ ],
+ "story": {
+  "title": "Meem's cathedral on a corner held since 1882",
+  "paras": [
+   "St. John's has been on this downtown corner since 1882. It started as a small parish church and became the cathedral of the Episcopal Diocese of the Rio Grande in 1920. John Gaw Meem designed the present building, which held its first services in 1952 and reused some of the stone and stained glass from the old church. It is on the state and national historic registers.",
+   "Fifty two windows from the Connick studio light the nave, and the Reuter organ is the largest in New Mexico. You will hear local colour in the carols too, since the choir has chosen Conrad Susa's settings of Christmas songs from the Southwest. Fans of Better Call Saul may know the outside already: it stood in for a Chicago church in the first season. The cathedral also runs a food pantry and thrift shop, and stayed downtown when other churches moved away."
+  ],
+  "source": {
+   "label": "Our story",
+   "url": "https://www.stjohnsabq.org/about-us"
+  },
+  "sources": [
+   {
+    "label": "Cathedral history",
+    "url": "https://www.stjohnsabq.org/cathedral"
+   },
+   {
+    "label": "Christmas at the Cathedral",
+    "url": "https://www.stjohnsabq.org/upcoming-events"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Tickets",
+   "p": "None needed. Seats go to whoever gets there first.",
+   "src": {
+    "label": "Christmas at the Cathedral",
+    "url": "https://www.stjohnsabq.org/upcoming-events"
+   }
+  },
+  {
+   "h": "Offering",
+   "p": "Services are free, and gifts support music, outreach and ministry.",
+   "src": {
+    "label": "Christmas at the Cathedral",
+    "url": "https://www.stjohnsabq.org/upcoming-events"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "Use the cathedral lot or nearby street spaces.",
+   "src": {
+    "label": "Cathedral of St. John",
+    "url": "https://www.stjohnsabq.org/"
+   }
+  },
+  {
+   "h": "Watch online",
+   "p": "Services are normally streamed on the cathedral's Facebook page and YouTube channel.",
+   "src": {
+    "label": "Worship times",
+    "url": "https://www.stjohnsabq.org/worship-times"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM pageant is the family service, with the Cherubs and Choristers singing. On ordinary Sundays the cathedral also has Messy Church for very small children at 9 AM and a family Communion at 9:15 AM."
+  ],
+  "links": [
+   {
+    "label": "Christmas at the Cathedral",
+    "url": "https://www.stjohnsabq.org/upcoming-events"
+   },
+   {
+    "label": "Children and youth",
+    "url": "https://www.stjohnsabq.org/formation"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Do we need tickets for the pageant?",
+   "No. Every Christmas service is free and open, and seats are first come, first served."
+  ],
+  [
+   "What is the music before the 8 PM service?",
+   "Conrad Susa's Carols and Lullabies: Christmas in the Southwest, starting at 7:30 PM."
+  ],
+  [
+   "Can we hear the Susa carols earlier in the week?",
+   "Yes. The choir also sings them on December 23 at 5:30 PM, before Lessons and Carols."
+  ],
+  [
+   "Was this church in Better Call Saul?",
+   "Yes. The cathedral says its exterior was used as a Chicago church in season 1."
+  ]
+ ],
+ "ready": [
+  "Be seated by 7:30 PM if you want the choral prelude"
+ ],
+ "evidence": {
+  "story": "https://www.stjohnsabq.org/about-us",
+  "transit": "https://www.stjohnsabq.org/",
+  "know": "https://www.stjohnsabq.org/upcoming-events"
+ },
+ "checked": "2026-12-21"
+}

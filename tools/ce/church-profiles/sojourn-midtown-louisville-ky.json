@@ -1,0 +1,150 @@
+{
+ "slug": "sojourn-midtown-louisville-ky",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://sojournmidtown.com/event?EventOccurrenceId=2267",
+  "quote": "We will be gathering at 5pm and 11pm on Thursday, Dec 24.",
+  "services": [
+   {
+    "time": "17:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "St. Vincent's; Sojourn Kids for ages 5 and under",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Christmas Eve service",
+    "note": "St. Vincent's; livestreamed",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. Our page leaves out that the 5 PM has childcare for ages 5 and under and that the 11 PM is livestreamed.",
+ "transit": "The church's parking map shows a visitor, accessible and family lot beside the building on S. Shelby Street, plus street parking on Shelby, Logan and Shelby Parkway and use of the Chase Bank lot. Two nearby lots are marked as no parking, so look at the map first.",
+ "svc_notes": {
+  "17:00": "The one for families. Sojourn Kids looks after ages 5 and under, and older children sit with you.",
+  "23:00": "A late service with no childcare listed. This is the one to watch from home, since it is streamed."
+ },
+ "also": [
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "Combined service",
+   "where": "Sojourn Midtown",
+   "note": "One service instead of two that Sunday",
+   "url": "https://sojournmidtown.com/visit"
+  }
+ ],
+ "story": {
+  "title": "A German parish church with a second life",
+  "paras": [
+   "The brick Gothic church on South Shelby Street was built for St. Vincent de Paul, a parish of German Catholic families. The cornerstone went down in 1886 and the building was finished in 1888. Its architect, D. X. Murphy, had a firm that also designed the twin spires at Churchill Downs. It has two matching towers, rose windows and a vaulted ceiling, and it was put on the National Register of Historic Places in 1984.",
+   "The Catholic parish closed in the 1990s. Sojourn worships here now, and the state's historical marker says the restored church helped bring the Shelby Park neighborhood back. The congregation describes itself as a multiethnic family and cares a good deal about art: there is a gallery in the building, and its music draws on gospel, bluegrass, folk and rock, some of it written by members."
+  ],
+  "source": {
+   "label": "Kentucky Historical Society: St. Vincent de Paul Parish",
+   "url": "https://history.ky.gov/markers/st-vincent-de-paul-parish"
+  },
+  "sources": [
+   {
+    "label": "Kentucky Historical Society marker",
+    "url": "https://history.ky.gov/markers/st-vincent-de-paul-parish"
+   },
+   {
+    "label": "National Register nomination",
+    "url": "https://npgallery.nps.gov/GetAsset/20ab7be1-9aa0-44cf-b767-f1041b42578f"
+   },
+   {
+    "label": "Sojourn Midtown: Watch or Visit",
+    "url": "https://sojournmidtown.com/visit"
+   },
+   {
+    "label": "Sojourn Midtown: Arts and Culture",
+    "url": "https://sojournmidtown.com/arts"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "The lot next to the church is for visitors, families and people with disabilities. Avoid the lot marked Don't Use across Shelby at Gwendolyn Street.",
+   "src": {
+    "label": "Sojourn Midtown: Parking Map",
+    "url": "https://sojournmidtown.com/Content/Church-Midtown/Parking_Map_Web.pdf"
+   }
+  },
+  {
+   "h": "Newborns",
+   "p": "Mothers with babies 12 weeks and under have a private room at the back of the balcony, with sound and a view of the service.",
+   "src": {
+    "label": "Sojourn Kids",
+    "url": "https://sojournmidtown.com/kids"
+   }
+  },
+  {
+   "h": "What to wear",
+   "p": "Whatever is comfortable. For many people here that means jeans.",
+   "src": {
+    "label": "Watch or Visit",
+    "url": "https://sojournmidtown.com/visit"
+   }
+  },
+  {
+   "h": "Watch from home",
+   "p": "The 11 PM service is on the church's livestream.",
+   "src": {
+    "label": "Christmas Eve Services",
+    "url": "https://sojournmidtown.com/event?EventOccurrenceId=2267"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "At 5 PM there is Sojourn Kids for ages 5 and under. On a first visit, look for the spot for first time families, where someone will check you in and walk your child to the right room. Children under 2 usually go to the first floor nursery, and the rest upstairs by stairs or elevator."
+  ],
+  "links": [
+   {
+    "label": "Sojourn Kids",
+    "url": "https://sojournmidtown.com/kids"
+   },
+   {
+    "label": "Family pre registration",
+    "url": "https://sojournmidtown.com/FamilyPreRegistration"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is there childcare at Sojourn Midtown on Christmas Eve?",
+   "Yes, at 5 PM, for children 5 and under. Older children sit with their families."
+  ],
+  [
+   "Why does the listing say St. Vincent's?",
+   "That is the building. It was St. Vincent de Paul Catholic Church before Sojourn, at 1207 S. Shelby Street."
+  ],
+  [
+   "Can we stream a Christmas Eve service?",
+   "The 11 PM is the one the church is streaming."
+  ],
+  [
+   "Is there church the Sunday after Christmas?",
+   "Yes, one combined service at 11 AM on December 27."
+  ]
+ ],
+ "ready": [
+  "Look at the parking map before you leave",
+  "For kids' check in, look for the first time families area"
+ ],
+ "evidence": {
+  "story": "https://history.ky.gov/markers/st-vincent-de-paul-parish",
+  "transit": "https://sojournmidtown.com/Content/Church-Midtown/Parking_Map_Web.pdf",
+  "know": "https://sojournmidtown.com/kids"
+ },
+ "checked": "2026-12-21"
+}

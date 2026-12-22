@@ -1,0 +1,136 @@
+{
+ "slug": "hope-city-church-kingsway-campus-edmonton-ab",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://hopecity.ca/christmas",
+  "quote": "Kingsway: Dec 24: 4pm, 6pm",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:05",
+    "name": "Christmas at Hope City",
+    "note": "Free, no tickets; childcare for ages 3 and under",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "19:05",
+    "name": "Christmas at Hope City",
+    "note": "Free, no tickets; childcare for ages 3 and under",
+    "tags": [
+     "family",
+     "candlelight"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Childcare is for ages 3 and under; our page says 2 and under. The church says the service lasts 65 minutes and includes a candlelight moment.",
+ "transit": "Every Hope City campus has free parking on site.",
+ "svc_notes": {
+  "16:00": "Familiar songs, a carol sing, a candlelight moment and the Christmas story, in about 65 minutes. Childcare for ages 3 and under.",
+  "18:00": "The same service again, with the same childcare."
+ },
+ "story": {
+  "title": "The campus that opened in the autumn of 2020",
+  "paras": [
+   "Hope City started out in 1976 as Mill Woods Pentecostal Assembly, when a few families who had prayed for direction dedicated a building on open prairie at the edge of southeast Edmonton. It took the name Hope City in 2018, the year it opened a second campus at Terwillegar. More than 6,500 people now gather across the church each week.",
+   "Kingsway is the youngest of its three campuses. It opened in the fall of 2020, a hard season to begin anything, while much of church life was still online. Matt Baker, who had come from the Toronto area with his family three years earlier, became its campus pastor. On an ordinary Sunday there is one service here, at 10 AM, with a live band and the sermon on video from Mill Woods."
+  ],
+  "source": {
+   "label": "Hope City: About Us",
+   "url": "https://hopecity.ca/about"
+  },
+  "sources": [
+   {
+    "label": "Kingsway campus",
+    "url": "https://hopecity.ca/kingsway/"
+   },
+   {
+    "label": "Plan a Visit",
+    "url": "https://hopecity.ca/visit"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Doors",
+   "p": "They open 30 minutes ahead. Seats are first come, first served, and the church suggests being there 15 minutes before the start.",
+   "src": {
+    "label": "Christmas at Hope City",
+    "url": "https://hopecity.ca/christmas"
+   }
+  },
+  {
+   "h": "Tickets",
+   "p": "None needed, and there is no charge.",
+   "src": {
+    "label": "Christmas at Hope City",
+    "url": "https://hopecity.ca/christmas"
+   }
+  },
+  {
+   "h": "Crowds",
+   "p": "The church's list of its busiest Christmas services names Mill Woods and Terwillegar times only. It says all other times have usually had the most room.",
+   "src": {
+    "label": "Christmas at Hope City",
+    "url": "https://hopecity.ca/christmas"
+   }
+  },
+  {
+   "h": "Clothes",
+   "p": "Dress up or come as you are. Both are normal here, the church says.",
+   "src": {
+    "label": "Christmas at Hope City",
+    "url": "https://hopecity.ca/christmas"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "Children are invited to sit through the service with their families. Childcare is there for those 3 and under who cannot manage it. First timers can register a child online beforehand to save time at the desk."
+  ],
+  "links": [
+   {
+    "label": "Pre register your kids",
+    "url": "https://hopecity.ca/FamilyPreRegistration"
+   },
+   {
+    "label": "Christmas FAQ",
+    "url": "https://hopecity.ca/christmas"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "How long is Christmas at Hope City?",
+   "The church says 65 minutes, and suggests allowing extra time to park and find seats."
+  ],
+  [
+   "Is there childcare at Kingsway on Christmas Eve?",
+   "Yes, for children 3 and under, and you can pre register."
+  ],
+  [
+   "Will Kingsway be packed?",
+   "It is not on the church's list of busiest services, which are all at the two larger campuses."
+  ],
+  [
+   "Is there a service on Christmas Day?",
+   "The Christmas page lists nothing for December 25 at any campus."
+  ]
+ ],
+ "ready": [
+  "Pre register children 3 and under for childcare"
+ ],
+ "evidence": {
+  "story": "https://hopecity.ca/about",
+  "transit": "https://hopecity.ca/visit",
+  "know": "https://hopecity.ca/christmas"
+ },
+ "checked": "2026-12-21"
+}

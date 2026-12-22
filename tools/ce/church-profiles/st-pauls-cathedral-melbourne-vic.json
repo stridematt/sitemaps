@@ -1,0 +1,182 @@
+{
+ "slug": "st-pauls-cathedral-melbourne-vic",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://cathedral.org.au/christmas/",
+  "quote": "First Eucharist of Christmas | 9pm 24 December",
+  "services": [
+   {
+    "time": "15:00",
+    "end": "",
+    "name": "Christmas Eve Children's Service",
+    "note": "Stories, music and activities for all ages",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:00",
+    "end": "",
+    "name": "Christmas Carol Service",
+    "note": "Lessons and carols with the Cathedral Choir; also online",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "First Eucharist of Christmas",
+    "note": "Cathedral Choir; also online",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Midnight Mass",
+    "note": "Carols led by the Open Door Gospel Singers",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times match. Christmas Day services are missing from our page.",
+ "transit": "Flinders Street Station is directly opposite, and trams 1, 3/3a, 5, 6, 16, 64, 67, 70, 72, 75 and the City Circle stop outside, inside the Free Tram Zone. The cathedral has no parking; Flinders Gate and Federation Square car parks are the nearest.",
+ "svc_notes": {
+  "15:00": "The one made for children: the birth of Jesus told through stories, music and activities, with a nativity story.",
+  "18:00": "Readings and carols led by the Cathedral Choir, with traditional carols for everyone to sing. The Dean, Andreas Loewe, preaches.",
+  "21:00": "The first communion service of Christmas, with the Cathedral Choir singing and the Dean preaching.",
+  "23:00": "Holy Communion with carols led by the Open Door Gospel Singers. The Archbishop of Melbourne leads and the Dean preaches."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Holy Communion (Book of Common Prayer)",
+   "where": "St Paul's Cathedral",
+   "note": "A traditional service with carols",
+   "url": "https://cathedral.org.au/christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Choral Eucharist",
+   "where": "St Paul's Cathedral",
+   "note": "Led by the Archbishop of Melbourne",
+   "url": "https://cathedral.org.au/christmas/"
+  },
+  {
+   "when": "Fri, Dec 25 · 1:00 PM",
+   "what": "Chinese Christmas Day Service",
+   "where": "St Paul's Cathedral",
+   "note": "Carols and Christmas readings",
+   "url": "https://cathedral.org.au/christmas/"
+  }
+ ],
+ "story": {
+  "title": "Butterfield's cathedral, drawn from the other side of the world",
+  "paras": [
+   "Christians were meeting on this corner in 1836, when Dr Alexander Thomson led the first public services in Melbourne here. The site then spent years as a corn market. A bluestone parish church followed, consecrated in 1852 and pulled down in 1885 to make way for the cathedral. William Butterfield, the English architect, never came to see it. He sent drawings instead, some of them life size, packed with instructions.",
+   "The cathedral was consecrated on 22 January 1891, eleven years after its foundation stone was laid. The three spires came later, from 1926, to a design by John Barr of Sydney. Listen for the bells before a service: there are thirteen, cast at Whitechapel in 1889 and given by Thomas Dyer Edwardes. The cathedral says its regular congregation comes from more than 25 nations."
+  ],
+  "source": {
+   "label": "St Paul's Cathedral: History",
+   "url": "https://cathedral.org.au/about-us/history/"
+  },
+  "sources": [
+   {
+    "label": "St Paul's Cathedral: History",
+    "url": "https://cathedral.org.au/about-us/history/"
+   },
+   {
+    "label": "Cathedral Bells",
+    "url": "https://cathedral.org.au/worship/music/cathedral-bells/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Queues and warmth",
+   "p": "The cathedral says there may be a queue for its larger services. It gets quite warm when full, so wear layers.",
+   "src": {
+    "label": "What to expect this Christmas",
+    "url": "https://cathedral.org.au/christmas/what-to-expect-at-the-cathedral-this-christmas/"
+   }
+  },
+  {
+   "h": "Food and drink",
+   "p": "A bottle of water is fine. No other food or drink is allowed inside.",
+   "src": {
+    "label": "What to expect this Christmas",
+    "url": "https://cathedral.org.au/christmas/what-to-expect-at-the-cathedral-this-christmas/"
+   }
+  },
+  {
+   "h": "Access and toilets",
+   "p": "A ramp leads into the main church from street level. Accessible toilets are in the building next door, reached by ramp and lift.",
+   "src": {
+    "label": "What to expect this Christmas",
+    "url": "https://cathedral.org.au/christmas/what-to-expect-at-the-cathedral-this-christmas/"
+   }
+  },
+  {
+   "h": "Nearest public toilets",
+   "p": "The cathedral has no public toilets of its own for visitors. It points people across to Federation Square.",
+   "src": {
+    "label": "Visitor FAQs",
+    "url": "https://cathedral.org.au/explore/visitor-faqs/"
+   }
+  },
+  {
+   "h": "The offering",
+   "p": "There is a collection, by cash, card or electronic giving. The cathedral says it relies on gifts from visitors and its congregation.",
+   "src": {
+    "label": "What to expect this Christmas",
+    "url": "https://cathedral.org.au/christmas/what-to-expect-at-the-cathedral-this-christmas/"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 3 PM service is the children's one, with music and a nativity story, and the cathedral says children are welcome at all the others too. You will be handed an order of service with every word and tune, so a reading child can follow along."
+  ],
+  "links": [
+   {
+    "label": "What to expect this Christmas",
+    "url": "https://cathedral.org.au/christmas/what-to-expect-at-the-cathedral-this-christmas/"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can we watch the St Paul's Christmas Eve services online?",
+   "Yes. The cathedral links online versions of the 6 PM carol service and the 9 PM First Eucharist from its Christmas page."
+  ],
+  [
+   "Is there parking at St Paul's Cathedral, Melbourne?",
+   "No. Flinders Gate and Federation Square car parks are the closest, and trams outside are free within the city zone."
+  ],
+  [
+   "Is there a Chinese service at Christmas?",
+   "Yes, at 1 PM on Christmas Day, with carols and Bible readings."
+  ],
+  [
+   "What if we do not know the words?",
+   "The order of service you are given at the door has all the words and music, and the cathedral says to join in as much or as little as you like."
+  ]
+ ],
+ "ready": [
+  "Bring water, and dress in layers",
+  "Plan on a train or tram, since there is no parking"
+ ],
+ "evidence": {
+  "story": "https://cathedral.org.au/about-us/history/",
+  "transit": "https://cathedral.org.au/christmas/what-to-expect-at-the-cathedral-this-christmas/",
+  "know": "https://cathedral.org.au/christmas/what-to-expect-at-the-cathedral-this-christmas/"
+ },
+ "checked": "2026-12-21"
+}

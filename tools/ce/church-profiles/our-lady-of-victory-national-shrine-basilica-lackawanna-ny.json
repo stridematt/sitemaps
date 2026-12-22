@@ -1,0 +1,191 @@
+{
+ "slug": "our-lady-of-victory-national-shrine-basilica-lackawanna-ny",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.olvbasilica.org/christmas",
+  "quote": "CHRISTMAS EVE MASSES (Thursday, Dec. 24): Vigil Masses at 4 p.m. and 6:30 p.m.",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Vigil Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "",
+    "name": "Vigil Mass",
+    "note": "St. Joseph's Collegiate Institute Varsity Singers",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right. Our tradition field is empty: it is a Catholic basilica. The word Free as the note on the 6:30 PM Mass should be replaced by the visiting singers, and nothing on the church's page marks that Mass as the family one.",
+ "tradition": "Catholic",
+ "transit": "The church says there is ample parking behind the shrine, reached from South Park Avenue, Route 62.",
+ "svc_notes": {
+  "18:30": "The Varsity Singers of St. Joseph's Collegiate Institute sing during this Mass."
+ },
+ "also": [
+  {
+   "when": "Daily to Mon, Jan 4 · 6:45 AM to 7 PM",
+   "what": "Nativity set exhibit",
+   "where": "Lower level of the shrine",
+   "note": "More than 100 sets from around the world; free",
+   "url": "https://www.olvbasilica.org/christmas"
+  },
+  {
+   "when": "Daily to Mon, Jan 4 · 6:45 AM to 7 PM",
+   "what": "Sacred Stories in Glass, a stained glass exhibit",
+   "where": "Lower level of the shrine",
+   "note": "Free",
+   "url": "https://www.olvbasilica.org/christmas"
+  },
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "",
+   "note": "Choral prelude from 11:30 PM",
+   "url": "https://www.olvbasilica.org/christmas"
+  },
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.olvbasilica.org/christmas"
+  },
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.olvbasilica.org/christmas"
+  },
+  {
+   "when": "Fri, Dec 25 · 12:00 PM",
+   "what": "Christmas Day Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.olvbasilica.org/christmas"
+  },
+  {
+   "when": "Thu, Dec 31 · 4:30 PM",
+   "what": "Vigil Mass for Mary the Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://www.olvbasilica.org/christmas"
+  },
+  {
+   "when": "Fri, Jan 1 · 8:00 AM",
+   "what": "New Year's Day Mass",
+   "where": "",
+   "note": "Also at noon",
+   "url": "https://www.olvbasilica.org/christmas"
+  },
+  {
+   "when": "Sat, Jan 2",
+   "what": "Kids Night Under the Dome",
+   "where": "",
+   "note": "Free; register online",
+   "url": "https://www.olvbasilica.org/christmas"
+  }
+ ],
+ "story": {
+  "title": "Father Baker's shrine, paid off by Christmas 1925",
+  "paras": [
+   "Father Nelson Baker was 74 when fire damaged his parish church, St. Patrick's, in 1916. Rather than rebuild its spire he decided to put up a shrine to compare with the great churches of Europe. He began with no money set aside and asked for help by mail. The cornerstone was laid in August 1921, and by Christmas 1925 the building was finished and paid for. Rome named it a minor basilica in July 1926. Father Baker's remains have rested here since 1999.",
+   "Give children something to look for, because there is plenty. The church puts the number of angels in the art between 2,000 and 2,500. The painted dome is 80 feet across, there are 46 kinds and colors of marble, and each Station of the Cross was carved with life sized figures from one block. The inside has been restored over the past five years, with new lighting that shows the dome clearly."
+  ],
+  "source": {
+   "label": "History of the shrine",
+   "url": "https://www.olvbasilica.org/history-of-the-shrine"
+  },
+  "sources": [
+   {
+    "label": "Art and architecture",
+    "url": "https://www.olvbasilica.org/art-architecture"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Parking",
+   "p": "Go behind the shrine, entering from South Park Avenue.",
+   "src": {
+    "label": "Visitor information",
+    "url": "https://www.olvbasilica.org/visitor-information"
+   }
+  },
+  {
+   "h": "Access",
+   "p": "Ramps and an elevator make the basilica wheelchair accessible.",
+   "src": {
+    "label": "Visitor information",
+    "url": "https://www.olvbasilica.org/visitor-information"
+   }
+  },
+  {
+   "h": "Nativity sets",
+   "p": "The display on the lower level is free and all new this year, so past visitors will see different sets.",
+   "src": {
+    "label": "Christmas at OLV",
+    "url": "https://www.olvbasilica.org/christmas"
+   }
+  },
+  {
+   "h": "Admission",
+   "p": "There is no charge to visit, and people of any faith may come in.",
+   "src": {
+    "label": "Visitor information",
+    "url": "https://www.olvbasilica.org/visitor-information"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "On January 2 the basilica holds Kids Night Under the Dome. Children bring a blanket or sleeping bag for carols, coloring, a scavenger hunt, pizza and cocoa. It is free, and you register online. The nativity sets downstairs make a good stop before or after Mass."
+  ],
+  "links": [
+   {
+    "label": "Christmas at OLV",
+    "url": "https://www.olvbasilica.org/christmas"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "What time does Midnight Mass music start?",
+   "The choral prelude begins at 11:30 PM."
+  ],
+  [
+   "Who sings at the 6:30 PM Mass?",
+   "The Varsity Singers from St. Joseph's Collegiate Institute."
+  ],
+  [
+   "Can we see the nativity sets on Christmas Eve?",
+   "The church says the exhibit is open every day through January 4, from 6:45 AM to 7 PM."
+  ],
+  [
+   "How many angels are in the basilica?",
+   "Between 2,000 and 2,500, by the church's estimate."
+  ]
+ ],
+ "ready": [
+  "Leave time for the nativity sets on the lower level before 7 PM"
+ ],
+ "evidence": {
+  "story": "https://www.olvbasilica.org/history-of-the-shrine",
+  "transit": "https://www.olvbasilica.org/visitor-information",
+  "know": "https://www.olvbasilica.org/christmas"
+ },
+ "checked": "2026-12-21"
+}

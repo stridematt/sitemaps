@@ -1,0 +1,154 @@
+{
+ "slug": "cathedral-of-st-john-the-baptist-charleston-sc",
+ "times": {
+  "status": "changed",
+  "source_url": "https://charlestoncathedral.com/",
+  "quote": "4:00pm Vigil Mass 7:00pm Solemn Christmas Mass 9:00pm Vigil Mass in Spanish",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Vigil Mass",
+    "note": "The bishop's calendar calls this the Children's Mass",
+    "tags": [
+     "family",
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "19:00",
+    "end": "",
+    "name": "Solemn Christmas Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Vigil Mass in Spanish",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": "Spanish"
+   },
+   {
+    "time": "23:15",
+    "end": "",
+    "name": "Choral Christmas prelude and Midnight Mass",
+    "note": "Choral music first, then Midnight Mass",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Our page had only the two Masses on the bishop's calendar, 4 PM and 11:30 PM. The cathedral's own 2026 Christmas notice, a picture on its home page (https://charlestoncathedral.com/wp-content/uploads/2026/12/Christmas-at-Cathedral-2.jpg), lists 4 PM, 7 PM, 9 PM in Spanish, and a choral prelude at 11:15 PM followed by Midnight Mass. The bishop's calendar still says 11:30 PM for the late Mass, so follow the cathedral. The 'may add more Masses' fact can go.",
+ "transit": "The cathedral is at 120 Broad Street, on the corner of Legare. It says parking is free for all Christmas Masses in the city garage at 93 Queen Street.",
+ "svc_notes": {
+  "16:00": "A vigil Mass listed on the bishop's calendar as the Christmas Children's Mass.",
+  "19:00": "A Solemn Mass, the more formal of the evening Masses.",
+  "21:00": "Celebrated in Spanish.",
+  "23:15": "Begins with a choral prelude of Christmas music, then goes straight into Midnight Mass."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 10:00 AM",
+   "what": "Christmas Day Mass",
+   "where": "Cathedral of St. John the Baptist",
+   "note": "The only Mass listed for Christmas Day",
+   "url": "https://charlestoncathedral.com/"
+  },
+  {
+   "when": "Thu, Dec 31 · 4:00 PM",
+   "what": "Vigil Mass for Mary, Mother of God",
+   "where": "Cathedral of St. John the Baptist",
+   "note": "",
+   "url": "https://charlestoncathedral.com/"
+  },
+  {
+   "when": "Fri, Jan 1 · 10:00 AM",
+   "what": "Mass for Mary, Mother of God",
+   "where": "Cathedral of St. John the Baptist",
+   "note": "",
+   "url": "https://charlestoncathedral.com/"
+  }
+ ],
+ "story": {
+  "title": "Burned in 1861, rebuilt in brownstone, given its spire a century late",
+  "paras": [
+   "Charleston's first Catholic bishop, John England, bought this corner in 1821 and blessed a house on it as a chapel named for St. Finbar of Cork. The first cathedral followed in 1854, with room for 1,200 people. It stood only seven years. The fire of December 11, 1861 took it along with much of the city, and the parish raised money for 45 years to replace it.",
+   "The present church, of Connecticut brownstone, rose on the old foundation from a cornerstone laid in 1890. There was no money for the spire the design called for, so it went without one until a modern campaign added the steeple and three bells, 103 years late by the cathedral's count. Inside, fourteen large windows follow the life of Christ, beginning with the Nativity, and Bishop England is buried in the crypt below."
+  ],
+  "source": {
+   "label": "Cathedral of St. John the Baptist, history",
+   "url": "https://charlestoncathedral.com/history/"
+  },
+  "sources": [
+   {
+    "label": "Bishop's 2026 calendar",
+    "url": "https://charlestondiocese.org/bishop-jacques-fabre-jeune-cs/calendar/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Overflow seating",
+   "p": "All Christmas Masses are shown live downstairs in the lower church for people who do not get a seat upstairs.",
+   "src": {
+    "label": "Cathedral 2026 Christmas notice",
+    "url": "https://charlestoncathedral.com/wp-content/uploads/2026/12/Christmas-at-Cathedral-2.jpg"
+   }
+  },
+  {
+   "h": "Parking",
+   "p": "The city garage at 93 Queen Street is free for Christmas Masses, the cathedral says. On ordinary days a code from its parking page covers three hours.",
+   "src": {
+    "label": "Cathedral parking page",
+    "url": "https://charlestoncathedral.com/parking/"
+   }
+  },
+  {
+   "h": "Music",
+   "p": "The choir leans toward Gregorian chant and Renaissance choral music, and on some feasts players from the Charleston Symphony join in. The pipe organ is a 31 rank instrument by Bedient.",
+   "src": {
+    "label": "Music at the Cathedral",
+    "url": "https://charlestoncathedral.com/music-at-the-cathedral/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Is there a Christmas Eve Mass in Spanish?",
+   "Yes, the 9 PM vigil Mass is in Spanish."
+  ],
+  [
+   "What happens if the cathedral is full?",
+   "The Masses are broadcast to the lower church, which the cathedral uses as overflow seating."
+  ],
+  [
+   "Why do some listings say 11:30 PM for the late Mass?",
+   "That time is on the bishop's calendar. The cathedral's own notice says the choral prelude begins at 11:15 PM and Midnight Mass follows it."
+  ],
+  [
+   "Can we look around the building?",
+   "Yes. The cathedral says visitors can join a tour after any weekend Mass."
+  ]
+ ],
+ "ready": [
+  "Head for the garage at 93 Queen Street for free Christmas parking",
+  "Ask for the lower church if the main floor is full"
+ ],
+ "evidence": {
+  "story": "https://charlestoncathedral.com/history/",
+  "transit": "https://charlestoncathedral.com/parking/",
+  "know": "https://charlestoncathedral.com/wp-content/uploads/2026/12/Christmas-at-Cathedral-2.jpg"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://charlestoncathedral.com/"
+}

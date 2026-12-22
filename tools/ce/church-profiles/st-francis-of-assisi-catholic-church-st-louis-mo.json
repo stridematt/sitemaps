@@ -1,0 +1,149 @@
+{
+ "slug": "st-francis-of-assisi-catholic-church-st-louis-mo",
+ "times": {
+  "status": "changed",
+  "source_url": "https://www.sfastl.org/o/sfas/page/mass-times/",
+  "quote": "December 24th: 4pm Christmas Vigil 11:30pm Prelude to Midnight Mass",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Christmas Vigil Mass",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "23:30",
+    "end": "",
+    "name": "Prelude to Midnight Mass",
+    "note": "Music before the midnight Mass",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "The 4 PM Vigil is right. The church's 2026 schedule and its December 20 bulletin also list music at 11:30 PM before Midnight Mass. A 7:45 AM Mass that day is the ordinary Thursday Mass, not a Christmas Mass, so it is left out of the services.",
+ "tradition": "Catholic",
+ "area": "Oakville",
+ "transit": "The church is at 4556 Telegraph Road in Oakville. Its site does not post parking or entrance details; the parish office is at 314-487-5736.",
+ "svc_notes": {
+  "16:00": "The Vigil Mass, which the parish says counts for the Christmas holy day.",
+  "23:30": "The bulletin calls it a music prelude, held in the church before Mass at midnight."
+ },
+ "also": [
+  {
+   "when": "Christmas Eve night · midnight",
+   "what": "Midnight Mass",
+   "where": "",
+   "note": "Music from 11:30 PM",
+   "url": "https://www.sfastl.org/o/sfas/page/mass-times/"
+  },
+  {
+   "when": "Fri, Dec 25 · 7:00 AM and 9:00 AM",
+   "what": "Christmas Day Masses",
+   "where": "",
+   "note": "",
+   "url": "https://www.sfastl.org/o/sfas/page/mass-times/"
+  },
+  {
+   "when": "Sun, Dec 27 · 9:00 AM",
+   "what": "Sunday Mass with Children's Liturgy",
+   "where": "",
+   "note": "",
+   "url": "https://container.parishesonline.com/bulletins/01/1643/20261220B.pdf"
+  },
+  {
+   "when": "Thu, Dec 31 · 4:00 PM",
+   "what": "Vigil Mass for Mary, Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://www.sfastl.org/o/sfas/page/mass-times/"
+  },
+  {
+   "when": "Fri, Jan 1 · 10:00 AM and 12:00 PM",
+   "what": "Masses for Mary, Mother of God",
+   "where": "",
+   "note": "",
+   "url": "https://www.sfastl.org/o/sfas/page/mass-times/"
+  }
+ ],
+ "story": {
+  "title": "A centennial Christmas in Oakville",
+  "paras": [
+   "This is a birthday year at St. Francis of Assisi. The parish site has been celebrating 100 years of SFA with a centennial picnic and keepsake ornaments, and the bulletin marks a Jubilee Year of St. Francis that runs until January 10, 2027. So this is the parish's Christmas in both a centennial and a jubilee.",
+   "The church shares its Telegraph Road home with a parish school, and family groups fill the ministry list: scouts, American Heritage Girls, Vacation Bible School, an athletic association and a mothers' prayer group. There is a community garden, a fish fry and an adult choir too. In mid December families were asked to bring the baby Jesus from their own Nativity sets to Mass for a blessing, a custom the parish calls Bambinelli Weekend."
+  ],
+  "source": {
+   "label": "St. Francis of Assisi parish",
+   "url": "https://www.sfastl.org/o/sfas"
+  },
+  "sources": [
+   {
+    "label": "St. Francis of Assisi parish",
+    "url": "https://www.sfastl.org/o/sfas"
+   },
+   {
+    "label": "Bulletin, December 20, 2026",
+    "url": "https://container.parishesonline.com/bulletins/01/1643/20261220B.pdf"
+   },
+   {
+    "label": "Ministry list",
+    "url": "https://www.sfastl.org/o/sfas/page/ministry-list"
+   },
+   {
+    "label": "Mass times",
+    "url": "https://www.sfastl.org/o/sfas/page/mass-times/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which Mass counts",
+   "p": "The 7:45 AM Mass on December 24 is the regular weekday Mass and does not fulfill the Christmas obligation, the parish says. The 4 PM Mass does.",
+   "src": {
+    "label": "Mass times",
+    "url": "https://www.sfastl.org/o/sfas/page/mass-times/"
+   }
+  },
+  {
+   "h": "Offering",
+   "p": "A second collection is taken at all Christmas Masses.",
+   "src": {
+    "label": "December 20 bulletin",
+    "url": "https://container.parishesonline.com/bulletins/01/1643/20261220B.pdf"
+   }
+  },
+  {
+   "h": "Office hours",
+   "p": "The parish office closes early on Christmas Eve and is shut on Christmas Day.",
+   "src": {
+    "label": "December 20 bulletin",
+    "url": "https://container.parishesonline.com/bulletins/01/1643/20261220B.pdf"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Does the 7:45 AM Mass on December 24 count for Christmas?",
+   "No. The parish says it is the regular Thursday Mass. The 4 PM Vigil is the first that counts."
+  ],
+  [
+   "Is there a Midnight Mass?",
+   "Yes, at midnight, with music from 11:30 PM."
+  ],
+  [
+   "What time are the Christmas Day Masses?",
+   "7 AM and 9 AM. There is no 11 AM Mass on the Christmas schedule, unlike on a Sunday."
+  ]
+ ],
+ "evidence": {
+  "story": "https://www.sfastl.org/o/sfas",
+  "transit": "https://www.sfastl.org/o/sfas",
+  "know": "https://www.sfastl.org/o/sfas/page/mass-times/"
+ },
+ "checked": "2026-12-21",
+ "church_site": "https://www.sfastl.org/o/sfas"
+}

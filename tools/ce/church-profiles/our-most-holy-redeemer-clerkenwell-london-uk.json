@@ -1,0 +1,156 @@
+{
+ "slug": "our-most-holy-redeemer-clerkenwell-london-uk",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.holyredeemerclerkenwell.com/",
+  "quote": "Christmas Eve Family Crib Service at 4 PM; Midnight Mass at 11 PM",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "",
+    "name": "Family Crib Service",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "22:30",
+    "end": "",
+    "name": "Carol singing before Midnight Mass",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "23:00",
+    "end": "",
+    "name": "Solemn Mass in the Night (Midnight Mass)",
+    "note": "",
+    "tags": [
+     "communion"
+    ],
+    "lang": ""
+   }
+  ]
+ },
+ "fixes": "Times are right, from the weekly news sheet for Sunday 20 December 2026 on the church's home page. Do not use the church's own Christmas and Advent pages: they still show 4:30 PM, 11 PM and 11:30 PM from 2024 and 2025. Our address lacks the postcode.",
+ "area": "Clerkenwell",
+ "svc_notes": {
+  "22:30": "Half an hour of carols that leads straight into Mass.",
+  "23:00": "A solemn Mass in the catholic tradition of the Church of England. The church is known for its incense, bells and vestments."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 11:00 AM",
+   "what": "Solemn Mass of Christmas Day",
+   "where": "",
+   "note": "",
+   "url": "https://www.holyredeemerclerkenwell.com/"
+  },
+  {
+   "when": "Sat, Dec 26 · 10:00 AM",
+   "what": "Low Mass for St Stephen's Day",
+   "where": "",
+   "note": "",
+   "url": "https://www.holyredeemerclerkenwell.com/"
+  },
+  {
+   "when": "Sun, Dec 27 · 11:00 AM",
+   "what": "Solemn Mass for the Holy Family",
+   "where": "",
+   "note": "No 5 PM Mass until 10 January",
+   "url": "https://www.holyredeemerclerkenwell.com/"
+  },
+  {
+   "when": "Sun, Jan 3 · 11:00 AM",
+   "what": "Solemn Mass",
+   "where": "",
+   "note": "",
+   "url": "https://www.holyredeemerclerkenwell.com/"
+  }
+ ],
+ "story": {
+  "title": "A piece of Florence on Exmouth Market",
+  "paras": [
+   "This church was built to look Italian on purpose. Its first vicar, Father Eyre, did not want the cheap Gothic that was popular at the time. He asked John Dando Sedding, architect of Holy Trinity Sloane Street, for something stately, and Sedding took Brunelleschi's Santo Spirito in Florence as his model for the inside. It was consecrated in October 1888. The words on the front, Christo Liberatori, mean To Christ the Redeemer.",
+   "Henry Wilson, who had worked with Sedding on the design, looked after additions for nearly fifty years, including the bell tower in 1906. Look for the great canopy over the altar, which is mostly wood, and an organ by Willis with parts that came from the Chapel Royal at Windsor. A chapel finished in 1922 remembers the dead of the First World War."
+  ],
+  "source": {
+   "label": "Heritage leaflet (PDF)",
+   "url": "https://www.holyredeemerclerkenwell.com/s/Heritage-leaflet.pdf"
+  },
+  "sources": [
+   {
+    "label": "About Holy Redeemer",
+    "url": "https://www.holyredeemerclerkenwell.com/about"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Checking times",
+   "p": "The current times are on the weekly news sheet on the home page. The separate Christmas page on the same site is out of date.",
+   "src": {
+    "label": "Holy Redeemer home page",
+    "url": "https://www.holyredeemerclerkenwell.com/"
+   }
+  },
+  {
+   "h": "Tradition",
+   "p": "The parish is Church of England but worships in the catholic tradition, so expect Mass with ceremony.",
+   "src": {
+    "label": "About Holy Redeemer",
+    "url": "https://www.holyredeemerclerkenwell.com/about"
+   }
+  },
+  {
+   "h": "Contact",
+   "p": "The parish office is at 24 Exmouth Market, telephone 020 7837 1861.",
+   "src": {
+    "label": "Contact Holy Redeemer",
+    "url": "https://www.holyredeemerclerkenwell.com/contact"
+   }
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "On Sundays there is a children's area for younger ones, and Sunday school in term time for primary school ages. In past years children were invited to come to the crib service as an angel or a shepherd. This year's sheet gives only the time, so ask the office about costumes."
+  ],
+  "links": [
+   {
+    "label": "Services at Holy Redeemer",
+    "url": "https://www.holyredeemerclerkenwell.com/services"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Is Our Most Holy Redeemer in Clerkenwell Roman Catholic?",
+   "No. It is a Church of England parish that worships in the catholic tradition, under the care of the Bishop of Fulham."
+  ],
+  [
+   "What time is Midnight Mass at Holy Redeemer Clerkenwell this year?",
+   "11 PM, after carols from 10:30 PM. Older pages on the church's site show a later start from past years."
+  ],
+  [
+   "Is there Mass on Boxing Day at Holy Redeemer?",
+   "Yes, a Low Mass at 10 AM on Saturday 26 December."
+  ]
+ ],
+ "ready": [
+  "Use the news sheet on the church's home page to check times, not its Christmas page"
+ ],
+ "evidence": {
+  "story": "https://www.holyredeemerclerkenwell.com/s/Heritage-leaflet.pdf",
+  "know": "https://www.holyredeemerclerkenwell.com/"
+ },
+ "checked": "2026-12-21",
+ "address_line": "Exmouth Market, London EC1R 4QE",
+ "place": {
+  "street": "Exmouth Market",
+  "postal": "EC1R 4QE"
+ }
+}

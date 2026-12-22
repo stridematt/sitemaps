@@ -1,0 +1,112 @@
+{
+ "slug": "star-of-the-sea-catholic-church-virginia-beach-va",
+ "times": {
+  "status": "confirmed",
+  "source_url": "https://www.staroftheseaparish.com/series/christmas-mass-with-childrens-pageant/",
+  "quote": "4:00 PM - 5:00 PM Christmas Mass with Childrens Pageant",
+  "services": [
+   {
+    "time": "16:00",
+    "end": "17:00",
+    "name": "Christmas Mass with Children's Pageant",
+    "note": "",
+    "tags": [
+     "family"
+    ],
+    "lang": ""
+   },
+   {
+    "time": "18:30",
+    "end": "19:30",
+    "name": "Christmas Mass by Life Teen",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   },
+   {
+    "time": "21:00",
+    "end": "",
+    "name": "Christmas Mass with the Choir",
+    "note": "",
+    "tags": [],
+    "lang": ""
+   }
+  ]
+ },
+ "story": {
+  "title": "A beach chapel from 1915",
+  "paras": [
+   "Father Philip Brennan, the first pastor, laid the cornerstone of the chapel on June 4, 1915, when Virginia Beach was still a small resort. Later pastors tended to stay: Father Nicholas Habets for twelve years, Father Raymond McIntyre for fourteen.",
+   "The church stands on Pacific Avenue, one street back from the oceanfront hotels, an easy walk for anyone staying at the beach over Christmas. In the days before Christmas the parish also keeps Simbang Gabi, the Filipino novena of Masses, and it runs a school and a social outreach that opens several mornings a week."
+  ],
+  "source": {
+   "label": "Star of the Sea, history",
+   "url": "https://www.staroftheseaparish.com/about-star-of-the-sea/"
+  },
+  "sources": [
+   {
+    "label": "Parish calendar",
+    "url": "https://www.staroftheseaparish.com/calendar/"
+   }
+  ]
+ },
+ "know": [
+  {
+   "h": "Which Mass is which",
+   "p": "4 PM has the children's pageant, 6:30 PM is led by the Life Teen youth group and 9 PM has the parish choir.",
+   "src": {
+    "label": "https://www.staroftheseaparish.com/series/christmas-mass-with-childrens-pageant/",
+    "url": "https://www.staroftheseaparish.com/series/christmas-mass-with-childrens-pageant/"
+   }
+  },
+  {
+   "h": "Christmas morning",
+   "p": "Masses at 8 and 10 AM on December 25.",
+   "src": {
+    "label": "https://www.staroftheseaparish.com/calendar/",
+    "url": "https://www.staroftheseaparish.com/calendar/"
+   }
+  }
+ ],
+ "faq_extra": [
+  [
+   "Which Mass has the Christmas pageant at Star of the Sea?",
+   "The 4 PM Mass on Christmas Eve. The parish lists it for one hour."
+  ],
+  [
+   "Is there a Mass for teenagers?",
+   "The 6:30 PM Mass is led by Life Teen, the parish youth group."
+  ],
+  [
+   "Is it close to the oceanfront?",
+   "Yes, the church is at 1404 Pacific Avenue, one street in from the beachfront."
+  ]
+ ],
+ "svc_notes": {
+  "16:00": "Children of the parish put on the pageant.",
+  "18:30": "Led by the Life Teen youth group.",
+  "21:00": "The late Mass, with the parish choir."
+ },
+ "also": [
+  {
+   "when": "Fri, Dec 25 · 8:00 AM",
+   "what": "Christmas Mass",
+   "where": "",
+   "note": "Also at 10 AM",
+   "url": "https://www.staroftheseaparish.com/calendar/"
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 4 PM Mass is the one with the children's pageant."
+  ],
+  "links": [
+   {
+    "label": "Pageant Mass",
+    "url": "https://www.staroftheseaparish.com/series/christmas-mass-with-childrens-pageant/"
+   }
+  ]
+ },
+ "checked": "2026-12-21"
+}
