@@ -448,3 +448,7 @@ subscribe button to youtube and link to express page".
 - **GA4:** `popup_variant` `express1`, `promotion_id` `christmas_express_popup`, `passpop_click` with `link`
   `subscribe` or `express`, and new `passpop_video_play`. GA4 counts clicks to YouTube, not subscriptions.
 - The gift card is in git at commit 92c456b (`worker/src/passpop.js`).
+
+**Matt's own event names (Dec 21 2026).** `rally_pop_up_yt` is sent when someone presses Subscribe on YouTube, and
+`rally_pop_up_click` when someone presses Open the Christmas Eve Express. Both carry `page_type`, `device`, `link_url`
+and `time_open_s`. `passpop_click` is still sent for both, so do not add the three together. Views are `passpop_view`.
