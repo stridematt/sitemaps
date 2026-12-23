@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T21:23Z",
+ "generated": "2026-12-23T00:24Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -25950,18 +25950,10 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-union-passenger-terminal-louisiana",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
-   "museum_address": {
-    "name": "New Orleans Union Passenger Terminal",
-    "streetAddress": "1001 Loyola Avenue",
-    "addressLocality": "New Orleans",
-    "addressRegion": "LA",
-    "postalCode": "70113",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -52770,10 +52762,18 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-hope-railroad-pennsylvania",
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
+   "museum_address": {
+    "name": "New Hope Railroad",
+    "streetAddress": "32 West Bridge Street",
+    "addressLocality": "New Hope",
+    "addressRegion": "PA",
+    "postalCode": "18938",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -70402,10 +70402,19 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
-   "lat": null,
-   "lng": null,
+   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
+   "lat": 41.78513,
+   "lng": -107.22465,
    "image": null,
+   "museum_address": {
+    "name": "Historic Rawlins Union Pacific Depot",
+    "streetAddress": "400 W. Front Street",
+    "addressLocality": "Rawlins",
+    "addressRegion": "WY",
+    "postalCode": "82301",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -75967,6 +75976,12 @@
     54
    ]
   ],
+  "/christmas-events/casper-wy": [
+   [
+    "wy-cheyenne",
+    86
+   ]
+  ],
   "/christmas-events/casselberry-fl": [
    [
     "fl-sebring-santa-express",
@@ -81399,11 +81414,11 @@
     87
    ],
    [
-    "co-golden",
-    110
+    "wy-cheyenne",
+    90
    ],
    [
-    "co-georgetown-day",
+    "co-golden",
     110
    ]
   ],
@@ -86083,6 +86098,12 @@
    [
     "nc-spencer",
     63
+   ]
+  ],
+  "/christmas-events/rock-springs-wy": [
+   [
+    "wy-cheyenne",
+    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -94142,12 +94163,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/new-orleans-union-passenger-terminal-louisiana",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -95716,6 +95732,10 @@
      "Strasburg Rail Road"
     ],
     [
+     "/museums/new-hope-railroad-pennsylvania",
+     "New Hope Railroad"
+    ],
+    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -95746,10 +95766,6 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
-    ],
-    [
-     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
-     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -96536,11 +96552,6 @@
      13
     ],
     [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
-    ],
-    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -96549,12 +96560,17 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
+    ],
+    [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/historic-rawlins-union-pacific-depot-wyoming",
      "Union Pacific Railroad"
     ]
    ],
