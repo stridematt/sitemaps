@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:24Z",
+ "generated": "2026-12-24T00:23Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -52770,18 +52770,10 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": "/museums/new-hope-railroad-pennsylvania",
+   "museum": null,
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
-   "museum_address": {
-    "name": "New Hope Railroad",
-    "streetAddress": "32 West Bridge Street",
-    "addressLocality": "New Hope",
-    "addressRegion": "PA",
-    "postalCode": "18938",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -95720,10 +95712,6 @@
      "Strasburg Rail Road"
     ],
     [
-     "/museums/new-hope-railroad-pennsylvania",
-     "New Hope Railroad"
-    ],
-    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -95754,6 +95742,10 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
+    ],
+    [
+     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
+     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
