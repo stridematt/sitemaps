@@ -38,7 +38,10 @@ t("language pages: the events panel, Christmas Eve box, book card and Black Frid
   const cut = '<section class="mcx" id="mc-events"><section>near</section></section><script id="mcx-js">s</script><!--/mcx--><section class="mc-stop"><div>e</div></section>';
   const f = A + cut + "<h2>B</h2>" + '<div class="rtt-post__cta"><p>book</p></div><!--rtt-bf-row--><a>bf</a><!--/rtt-bf-row-->' + Z;
   assert.equal(langPageTrim(f, P), A.replace('<style id="mcx-css">x</style>', "") + "<h2>B</h2>" + Z);
-  assert.equal(langPageTrim(f, LEAN_PATH), f); assert.equal(langPageTrim(f, "/blog/french"), f);
+  const hub = langPageTrim(f, LEAN_PATH); assert.ok(!hub.includes("rtt-bf-row") && hub.includes('id="mc-events"') && hub.includes("rtt-post__cta"));
+  const more = '<h2 id="mc-more">Celebrate with kids</h2><ul class="hx-more">';
+  assert.ok(!langPageTrim(A + more + "</ul>" + Z, P).includes("mc-more")); assert.ok(langPageTrim(A + more + "<li>x</li></ul>" + Z, P).includes("mc-more"));
+  assert.equal(langPageTrim(f, "/blog/french"), f);
 });
 t("no keep entry is empty", () => { for (const k of KEEP) assert.ok(k.length > 6, k); });
 console.log(`${n} passed`);
