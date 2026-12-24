@@ -219,7 +219,7 @@ export const LH_JS = `<script data-cfasync="false" id="rtt-lh-js">(function(w,d)
 if(!g||w.rttNoAds||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode"))return;
 var c=[].slice.call(g.querySelectorAll(":scope>.mc-hc")),GAP=Math.max(900,Math.round((w.innerHeight||800)*1.1)),s=[],at=[],i;if(c.length<12)return;
 var p=c.map(function(e){return e.offsetTop}),end=g.offsetTop+g.offsetHeight,last=g.offsetTop+600-GAP;
-for(i=1;i<c.length&&at.length<18;i++)if(p[i]>p[i-1]&&p[i]-last>=GAP&&end-p[i]>=500){at.push(c[i]);last=p[i]}
+for(i=1;i<c.length&&at.length<18;i++)if(p[i]>p[i-1]&&p[i]-last>=GAP&&end-p[i]>=500&&c[i].previousElementSibling===c[i-1]){at.push(c[i]);last=p[i]}
 at.forEach(function(e){var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-ad-slot";a.setAttribute("aria-label","Advertisement");g.insertBefore(a,e);s.push(a)});
 function fit(){var n=0,all=!c.some(function(e){return e.hidden}),cols=w.getComputedStyle(g).gridTemplateColumns.split(" ").length,k=g.children;
 for(var j=0;j<k.length;j++){var e=k[j];if(s.indexOf(e)<0){if(!e.hidden)n++;continue}
