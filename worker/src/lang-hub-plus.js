@@ -17,7 +17,12 @@
      card in the browser: greeting, how to say it, a name if wanted, and Rally's train from this page's own scene; share
      it, save it, or copy the words. Nothing typed leaves the device. The room for the "Live on Christmas Eve" row, which
      the hero's script adds late, is kept, so the page no longer jumps.
-   GA4: mc_hear, mc_copy, mc_star, mc_stars_open, mc_share, mc_surprise, mc_game_start, mc_game_done, mc_print, mc_spot_next, mc_card_open, mc_card_share, mc_card_save.
+   - (Matt: "make it better", again) "It is Christmas Day in Japan now, 3:12 AM": from 36 hours before December 25 begins in
+     a place until it ends there, the first screen follows Christmas around the world by the clock (ZONES; only places
+     that keep December 25). On computers the hero shows the card for the greeting on screen. Cards and game scores are
+     shared with a link back; #card-<language> opens the card maker. The empty space above the hero is gone. On phones the
+     events list has ad slots a screen and a bit apart (it had none in 12,000px).
+   GA4: mc_hear, mc_copy, mc_star, mc_stars_open, mc_share, mc_surprise, mc_game_start, mc_game_done, mc_print, mc_spot_next, mc_card_open, mc_card_share, mc_card_save, mc_game_share.
    Every card, link and event guide stays in the page. A piece that is not found is left as it was.
    Off switch: PLUS_ON. test/langhubplus.test.mjs */
 export const PLUS_ON = true;
@@ -25,6 +30,8 @@ export const PLUS_PATH = "/merry-christmas-in-different-languages";
 export const TTS = {"afrikaans":"af-ZA","amharic":"am-ET","arabic":"ar-SA","armenian":"hy-AM","bengali":"bn-IN","bosnian":"bs-BA","bulgarian":"bg-BG","burmese":"my-MM","cantonese":"zh-HK","catalan":"ca-ES","croatian":"hr-HR","czech":"cs-CZ","danish":"da-DK","dutch":"nl-NL","estonian":"et-EE","finnish":"fi-FI","french":"fr-FR","galician":"gl-ES","german":"de-DE","greek":"el-GR","gujarati":"gu-IN","hebrew":"he-IL","hindi":"hi-IN","hungarian":"hu-HU","icelandic":"is-IS","indonesian":"id-ID","italian":"it-IT","japanese":"ja-JP","javanese":"jv-ID","kannada":"kn-IN","khmer":"km-KH","korean":"ko-KR","latvian":"lv-LV","lithuanian":"lt-LT","malay":"ms-MY","malayalam":"ml-IN","chinese":"zh-CN","marathi":"mr-IN","nepali":"ne-NP","norwegian":"nb-NO","persian":"fa-IR","polish":"pl-PL","portuguese":"pt-BR","punjabi":"pa-IN","romanian":"ro-RO","russian":"ru-RU","serbian":"sr-RS","sinhala":"si-LK","slovak":"sk-SK","slovenian":"sl-SI","spanish":"es-ES","swahili":"sw-KE","swedish":"sv-SE","tagalog":"fil-PH","tamil":"ta-IN","telugu":"te-IN","thai":"th-TH","turkish":"tr-TR","ukrainian":"uk-UA","urdu":"ur-PK","vietnamese":"vi-VN","zulu":"zu-ZA"};
 const QUICK = ["spanish", "french", "german", "italian", "portuguese", "japanese", "korean", "hawaiian"];
 const GAME_AFTER = 8;
+// east to west: language, place, time zone. Not here: places whose main church keeps January 6 or 7
+export const ZONES = [["samoan", "Samoa", "Pacific/Apia"], ["tongan", "Tonga", "Pacific/Tongatapu"], ["maori", "New Zealand", "Pacific/Auckland"], ["fijian", "Fiji", "Pacific/Fiji"], ["tok-pisin", "Papua New Guinea", "Pacific/Port_Moresby"], ["japanese", "Japan", "Asia/Tokyo"], ["korean", "South Korea", "Asia/Seoul"], ["tagalog", "the Philippines", "Asia/Manila"], ["cantonese", "Hong Kong", "Asia/Hong_Kong"], ["indonesian", "Indonesia", "Asia/Jakarta"], ["vietnamese", "Vietnam", "Asia/Ho_Chi_Minh"], ["hindi", "India", "Asia/Kolkata"], ["swahili", "Kenya", "Africa/Nairobi"], ["finnish", "Finland", "Europe/Helsinki"], ["greek", "Greece", "Europe/Athens"], ["romanian", "Romania", "Europe/Bucharest"], ["zulu", "South Africa", "Africa/Johannesburg"], ["polish", "Poland", "Europe/Warsaw"], ["german", "Germany", "Europe/Berlin"], ["italian", "Italy", "Europe/Rome"], ["french", "France", "Europe/Paris"], ["swedish", "Sweden", "Europe/Stockholm"], ["dutch", "the Netherlands", "Europe/Amsterdam"], ["spanish", "Spain", "Europe/Madrid"], ["portuguese", "Portugal", "Europe/Lisbon"], ["irish", "Ireland", "Europe/Dublin"], ["icelandic", "Iceland", "Atlantic/Reykjavik"], ["haitian-creole", "Haiti", "America/Port-au-Prince"], ["hawaiian", "Hawaii", "Pacific/Honolulu"]];
 
 const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ENV = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7.500l7.500 6 7.500-6"/></svg>';
@@ -68,7 +75,7 @@ export const PLUS_CSS = `<style id="rtt-lx-css">
 #rtt-mc-hub .lx-say{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;padding:11px 16px;border-radius:16px;background:#fff6dd;color:#4a3710;font-weight:700;font-size:16px;line-height:1.4}
 #rtt-mc-hub .lx-say button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#13224a;color:#fff;font-weight:800;font-size:15px}
 #mc-grid.lx-mine>.mc-hc:not(.is-star),#mc-grid.lx-mine>aside,#mc-grid.lx-mine>.lx-game{display:none!important}
-#rtt-mc-hub .lx-game{grid-column:1/-1;box-sizing:border-box;margin:6px 0;padding:26px 28px;border-radius:26px;color:#fff;background:radial-gradient(1.500px 1.500px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1.200px 1.200px at 78% 16%,#fff 50%,transparent 51%),radial-gradient(1.500px 1.500px at 90% 62%,#fff 50%,transparent 51%),radial-gradient(1.200px 1.200px at 46% 10%,#fff 50%,transparent 51%),radial-gradient(1.200px 1.200px at 30% 84%,#fff 50%,transparent 51%),linear-gradient(160deg,#0e1836,#1f3266)}
+#rtt-mc-hub .lx-game{scroll-margin-top:calc(var(--lx-top,62px) + 84px);grid-column:1/-1;box-sizing:border-box;margin:6px 0;padding:26px 28px;border-radius:26px;color:#fff;background:radial-gradient(1.500px 1.500px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1.200px 1.200px at 78% 16%,#fff 50%,transparent 51%),radial-gradient(1.500px 1.500px at 90% 62%,#fff 50%,transparent 51%),radial-gradient(1.200px 1.200px at 46% 10%,#fff 50%,transparent 51%),radial-gradient(1.200px 1.200px at 30% 84%,#fff 50%,transparent 51%),linear-gradient(160deg,#0e1836,#1f3266)}
 #rtt-mc-hub .lx-game h2{margin:0 0 6px!important;font-size:clamp(23px,4vw,31px)!important;line-height:1.15!important;color:#fff!important}
 #rtt-mc-hub .lx-game p{margin:0 0 14px!important;color:#dfe6fb!important;font-size:17px!important;line-height:1.5!important}
 #rtt-mc-hub .lx-game .lx-k{margin:0 0 6px!important;font-size:12.500px!important;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffc857!important}
@@ -90,7 +97,22 @@ export const PLUS_CSS = `<style id="rtt-lx-css">
 #rtt-mc-hub .mc-hero .mc-g__s{max-width:46ch}
 #rtt-mc-hub .lx-spot{position:relative;z-index:3;box-sizing:border-box;max-width:660px;margin:14px 0 16px;padding:18px 20px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.22);background:rgba(10,18,44,.62)}
 #rtt-mc-hub .lx-spot p{margin:0!important}
-#rtt-mc-hub .lx-spot__in{min-height:112px;transition:opacity .25s}
+#page .content-wrapper:has(#rtt-mc-hub){padding-top:20px!important}
+#rtt-mc-hub .lx-top{position:relative;z-index:3}
+#rtt-mc-hub .lx-pv{display:none}
+#rtt-mc-hub .lx-now{display:flex;align-items:center;gap:8px;min-height:24px;font-size:15px!important;line-height:1.35!important;font-weight:800;color:#ffd9d2!important}
+#rtt-mc-hub .lx-now:not(:empty)::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#ff5a4d}
+#rtt-mc-hub .lx-now.soon{color:#dfe6fb!important}
+#rtt-mc-hub .lx-now.soon::before{background:#ffc857!important}
+@media (min-width:1000px){
+#rtt-mc-hub .lx-top{display:grid;grid-template-columns:minmax(0,1fr) 212px;gap:44px;align-items:start;padding-right:26px}
+#rtt-mc-hub .lx-top .lx-spot{max-width:none;margin-right:0}
+#rtt-mc-hub .lx-pv{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:212px;margin-top:8px;transform:rotate(3deg);transition:transform .2s}
+#rtt-mc-hub .lx-pv:hover{transform:rotate(0) scale(1.03)}
+#rtt-mc-hub .lx-pv:focus-visible{outline:3px solid #ee7b6c;outline-offset:4px}
+#rtt-mc-hub .lx-pv canvas{display:block;width:212px;height:265px;border-radius:12px;border:3px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+}
+#rtt-mc-hub .lx-spot__in{box-sizing:border-box;height:144px;overflow:hidden;transition:opacity .25s}
 #rtt-mc-hub .lx-spot__in.sw{opacity:0}
 #rtt-mc-hub .lx-spot__l a{color:#ffc857!important;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 #rtt-mc-hub .lx-spot .lx-spot__g{font-size:clamp(29px,6vw,44px)!important;line-height:1.2!important;font-weight:800;color:#fff!important;overflow-wrap:anywhere}
@@ -99,6 +121,7 @@ export const PLUS_CSS = `<style id="rtt-lx-css">
 #rtt-mc-hub .lx-sb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;font-weight:800;font-size:16px;color:#fff;border:2px solid rgba(255,255,255,.4)}
 #rtt-mc-hub .lx-sb svg{width:22px;height:22px}
 #rtt-mc-hub .lx-sb[hidden]{display:none!important}
+#rtt-mc-hub .lx-w2{display:none}
 #rtt-mc-hub .lx-sb.lx-h{background:#ffc857;border-color:#ffc857;color:#13224a}
 #rtt-mc-hub .lx-sb:focus-visible{outline:3px solid #ee7b6c;outline-offset:2px}
 #lx-card{box-sizing:border-box;width:min(860px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:26px;background:#fffdf8;color:#2b2622;font-family:Nunito,system-ui,sans-serif;font-size:16px}
@@ -140,8 +163,11 @@ export const PLUS_CSS = `<style id="rtt-lx-css">
 #rtt-mc-hub .lx-game{padding:22px 18px}
 #rtt-mc-hub .mc-hero:not(:has(.xn-live))::after{height:122px}
 #rtt-mc-hub .lx-spot{padding:14px 16px 16px;margin:12px 0}
-#rtt-mc-hub .lx-spot__b{gap:8px}
-#rtt-mc-hub .lx-sb{padding:0 15px;font-size:15.500px;flex:1 1 auto}
+#rtt-mc-hub .lx-spot__in{height:164px}
+#rtt-mc-hub .lx-spot__b{gap:8px;flex-wrap:nowrap}
+#rtt-mc-hub .lx-spot .lx-sb{padding:0 6px;font-size:15.500px;flex:1 1 0;min-width:0;gap:6px}
+#rtt-mc-hub .lx-spot .lx-w1{display:none}
+#rtt-mc-hub .lx-spot .lx-w2{display:inline}
 #rtt-mc-hub .mc-hero .mc-btns .mc-btn.alt{display:none!important}
 #lx-card .lx-cw{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
 #lx-card canvas{width:min(100%,27dvh);margin:0 auto}
@@ -149,7 +175,10 @@ export const PLUS_CSS = `<style id="rtt-lx-css">
 html.lx #rtt-mc-hub .mc-ev:not(.is-open):not(:target) .mc-ev__ci{display:none!important}
 html.lx #rtt-mc-hub .mc-ev:not(.is-open):not(:target) .lx-more{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;color:#b8443a;text-decoration:underline;text-underline-offset:3px}
 }
+@media (max-width:379px){#rtt-mc-hub .lx-spot__in{height:178px}}
 @media (prefers-reduced-motion:reduce){#rtt-mc-hub .lx-h.on{animation:none}}
+#rtt-mc-hub .mc-evgrid>aside.rtt-ad--mv{margin:0 0 14px;text-align:center;break-inside:avoid}
+#mc-ev.lx-f>aside.rtt-ad--mv{display:none!important}
 html.lx-stuck .rtl-ms{display:none!important}
 #lx-print{display:none}
 @media print{html.lx-pr>body>*:not(#lx-print){display:none!important}html.lx-pr>body>#lx-print{display:block!important;font:13px/1.35 system-ui,"Noto Sans",sans-serif;color:#000}#lx-print h1{font-size:21px;margin:0 0 3px}#lx-print p{margin:0 0 10px}#lx-print table{width:100%;border-collapse:collapse}#lx-print td,#lx-print th{border:1px solid #bbb;padding:4px 7px;text-align:left}#lx-print tr{break-inside:avoid}#lx-print a{color:#000;text-decoration:none}}
@@ -174,23 +203,25 @@ cards.forEach(function(c){var on=!!S[c.dataset.k],b=c.querySelector(".lx-s");c.c
 var mine=g.classList.contains("lx-mine");say.hidden=!n&&!mine;if(say.hidden)return;var next=[5,10,25,50,103].find(function(x){return x>n});
 say.firstChild.textContent=!n?"Tap the star on a card when you can say it. Your languages show up here.":n===cards.length?"You can say Merry Christmas in every language here.":"You can say Merry Christmas in "+n+(n===1?" language":" languages")+". Next goal: "+next+".";say.lastChild.hidden=!n}
 function toggle(k){if(S[k])delete S[k];else{S[k]=1;ga("mc_star",{language:k,total:count()})}try{localStorage.setItem(K,JSON.stringify(Object.keys(S)))}catch(e){}paint()}
+var URL0="https://www.rallytakesthetrain.com/merry-christmas-in-different-languages";
+function send(t,u,b){if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else copy(t+" "+u,function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1600)})}
 function copy(t,done){function old(){var a=d.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";d.body.appendChild(a);a.select();try{d.execCommand("copy");done()}catch(e){}a.remove()}
 try{navigator.clipboard.writeText(t).then(done,old)}catch(e){old()}}
 function mine(on){g.classList.toggle("lx-mine",on);num.parentNode.setAttribute("aria-pressed",on);paint()}
 function clear(){mine(false);var all=d.querySelector('.mc-f[data-r=""]');if(q&&q.value){q.value="";q.dispatchEvent(new Event("input"))}if(all&&all.getAttribute("aria-pressed")!=="true")all.click()}
 function up(){var t=d.getElementById("lx-list").getBoundingClientRect().top;if(t<0)w.scrollTo(0,w.scrollY+t-top()+1)}
-function filt(){if(g.classList.contains("lx-mine"))mine(false);if(game)game.hidden=cards.some(function(c){return c.hidden});up()}
+function filt(){if(g.classList.contains("lx-mine"))mine(false);var some=cards.some(function(c){return c.hidden}),ev=d.getElementById("mc-ev");if(game)game.hidden=some;if(ev)ev.classList.toggle("lx-f",some);up()}
 hub.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;var x=by[b.dataset.k];
 if(b.classList.contains("lx-h")&&x){speak(x,b);if(b.closest(".lx-spot"))hold=1;ga("mc_hear",{language:x.k,place:b.closest(".lx-spot")?"spot":b.closest(".lx-q")?"quick":b.closest(".lx-game")?"game":"card"})}
 else if(b.id==="lx-next-s"){hold=1;spot(1);ga("mc_spot_next",{language:cur})}
-else if(b.id==="lx-card-s"){hold=1;openCard(cur,"spot")}
+else if(b.id==="lx-card-s"||b.classList.contains("lx-pv")){hold=1;openCard(cur,"spot")}
 else if(b.classList.contains("lx-c")&&x)openCard(x.k,"list")
 else if(b.classList.contains("lx-s")&&x)toggle(x.k);
 else if(b.id==="lx-mine"){var on=!g.classList.contains("lx-mine");if(on)clear();mine(on);up();if(on)ga("mc_stars_open",{total:count()})}
 else if(b.id==="lx-sur"){clear();if(game)game.hidden=false;var p=cards.filter(function(c){return !S[c.dataset.k]});if(!p.length)p=cards;var vo=p.filter(function(c){return voice(c.dataset.v)});if(vo.length)p=vo;var c=p[Math.floor(Math.random()*p.length)],y=by[c.dataset.k];
 c.scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"});c.classList.add("lx-hit");setTimeout(function(){c.classList.remove("lx-hit")},3200);speak(y,c.querySelector(".lx-h"));c.querySelector("a").focus({preventScroll:true});ga("mc_surprise",{language:y.k})}
-else if(b.id==="lx-share"){var n=count(),t="I can say Merry Christmas in "+n+(n===1?" language":" languages")+". How many can you say?",u="https://www.rallytakesthetrain.com/merry-christmas-in-different-languages";ga("mc_share",{total:n});
-if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else copy(t+" "+u,function(){b.textContent="Copied";setTimeout(function(){b.textContent="Share"},1600)})}
+else if(b.id==="lx-share"){var n=count(),t="I can say Merry Christmas in "+n+(n===1?" language":" languages")+". How many can you say?",u=URL0;ga("mc_share",{total:n});send(t,u,b)}
+else if(b.id==="lx-gs"){ga("mc_game_share",{score:G.ok});send("I got "+G.ok+" of 5 in Guess the language, Merry Christmas edition. Can you beat me?",URL0+"#lx-game",b)}
 else if(b.id==="lx-print-b")prt();
 else if(b.classList.contains("lx-more"))b.closest(".mc-ev").classList.add("is-open");
 else if(b.classList.contains("lx-play"))play();
@@ -202,10 +233,25 @@ function top(){var h=d.getElementById("header");return h?Math.max(0,Math.round(h
 function setTop(){var h=d.getElementById("header");if(h)R.style.setProperty("--lx-top",h.offsetHeight+"px")}
 setTop();try{new ResizeObserver(setTop).observe(d.getElementById("header"))}catch(e){}
 // the first screen: one greeting at a time
-var sp=d.getElementById("lx-spot"),cur="spanish",hold=0,seq=${JSON.stringify(QUICK)}.filter(function(k){return by[k]}),si=0;
+var sp=d.getElementById("lx-spot"),cur="spanish",hold=0,seq=${JSON.stringify(QUICK)}.filter(function(k){return by[k]}),si=0,ZN=${JSON.stringify(ZONES)},zo={},now=sp&&sp.querySelector(".lx-now"),pv=d.querySelector(".lx-pv"),big=!!(w.matchMedia&&w.matchMedia("(min-width:1000px)").matches);
+// how long until December 25 begins there (ms; negative once it has), by that place's own clock
+function wait(z){try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:z,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});
+return Date.UTC(o.year,11,25)-Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)}catch(e){return null}}
+function timely(m){return m!==null&&m<=1296e5&&m>-864e5}
+ZN.forEach(function(z){zo[z[0]]=z});
+(function(){var on=ZN.map(function(z){return [z[0],wait(z[2])]}).filter(function(a){return by[a[0]]&&timely(a[1])});if(!on.length)return;var a=on.filter(function(x){return x[1]<=0}).sort(function(p,q){return q[1]-p[1]}),b=on.filter(function(x){return x[1]>0}).sort(function(p,q){return p[1]-q[1]});
+seq=a.slice(0,6).concat(b.slice(0,a.length?4:10),a.slice(6),b.slice(a.length?4:10)).map(function(x){return x[0]});cur=seq[0]})();
+function when(k){var z=zo[k],m=z?wait(z[2]):null;if(!now)return;if(!timely(m)){now.textContent="";return}now.classList.toggle("soon",m>0);
+if(m<=0){var t="";try{t=", "+new Intl.DateTimeFormat("en-US",{timeZone:z[2],hour:"numeric",minute:"2-digit"}).format(new Date())}catch(e){}now.textContent="It is Christmas Day in "+z[1]+" now"+t}
+else{var n=Math.round(m/6e4),h=Math.floor(n/60);now.textContent="Christmas starts in "+z[1]+" in "+(h?h+" h ":"")+(n%60)+" min"}}
+// the box keeps one height, so nothing below it moves: a long greeting gets smaller type
+function fitSpot(){var i=sp.querySelector(".lx-spot__in"),t=i.querySelector(".lx-spot__g"),p=i.querySelector(".lx-spot__p"),z;t.style.removeProperty("font-size");p.style.removeProperty("font-size");z=parseFloat(w.getComputedStyle(t).fontSize)||30;
+while(i.scrollHeight>i.clientHeight+1&&z>17){z-=1.500;t.style.setProperty("font-size",z+"px","important");if(z<24)p.style.setProperty("font-size","15px","important")}}
 function spot(step){if(!sp)return;si+=step;if(si>=seq.length)seq.push(mix(Object.keys(by).filter(function(k){return seq.indexOf(k)<0&&by[k].t.length<26}))[0]||seq[0]);cur=seq[si]||seq[0];var x=by[cur],i=sp.querySelector(".lx-spot__in"),h=sp.querySelector(".lx-h");
-i.classList.add("sw");setTimeout(function(){var a=i.querySelector("a"),t=i.querySelector(".lx-spot__g");a.textContent=x.n;a.setAttribute("href",x.h);t.textContent=x.t;t.lang=x.l;t.dir="auto";t.style.textAlign="left";i.querySelector(".lx-spot__p").textContent=(x.m?x.m+". ":"")+x.p;h.dataset.k=x.k;h.hidden=!voice(x.v);i.classList.remove("sw")},step?230:0)}
+i.classList.add("sw");setTimeout(function(){var a=i.querySelector("a"),t=i.querySelector(".lx-spot__g");a.textContent=x.n;a.setAttribute("href",x.h);t.textContent=x.t;t.lang=x.l;t.dir="auto";t.style.textAlign="left";i.querySelector(".lx-spot__p").textContent=(x.m?x.m+". ":"")+x.p;h.dataset.k=x.k;h.hidden=!voice(x.v);when(cur);mini();fitSpot();i.classList.remove("sw")},step?230:0)}
 if(sp&&!calm())setInterval(function(){if(hold||d.hidden||w.scrollY>500||sp.contains(d.activeElement)||sp.matches(":hover"))return;spot(1)},4200);
+if(sp)spot(0);setInterval(function(){when(cur)},2e4);
+function mini(){if(big&&pv)paintCard(pv.querySelector("canvas"),by[cur],"night","")}
 // Make a card: drawn here, nothing is sent anywhere
 var C=null,ck="spanish",th="night",art=null,TH={night:["#0b1430","#27407c","#ffffff","#ffc857","#dfe6fb"],red:["#7d1219","#b5282c","#fff8ea","#ffd36b","#ffe6d2"],snow:["#cfe2f3","#f6fbff","#13224a","#b8443a","#3b4a70"]},CARS=["translate(689.7 87.9) rotate(-1.7) scale(1.45)", "translate(611.6 88.1) rotate(1.4) scale(1.45)", "translate(540.7 84.9) rotate(3.7) scale(1.45)"];
 function dlg(){if(C)return;C=d.createElement("dialog");C.id="lx-card";C.setAttribute("aria-labelledby","lx-ct");
@@ -216,14 +262,17 @@ var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File
 C.querySelector("[data-do=share]").hidden=!can;if(!can)C.querySelector("[data-do=save]").classList.add("go");
 C.addEventListener("click",function(e){if(e.target===C||e.target.closest(".lx-cx")){C.close();return}var b=e.target.closest("button");if(!b)return;if(b.dataset.th){th=b.dataset.th;draw();return}var x=by[ck],f=b.dataset.do;if(!f)return;
 if(f==="copy"){copy(x.t,function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1600)});ga("mc_copy",{language:x.k});return}
-C.querySelector("canvas").toBlob(function(bl){if(!bl)return;var nm="merry-christmas-in-"+x.k+".png";if(f==="share"){ga("mc_card_share",{language:x.k,look:th});navigator.share({files:[new File([bl],nm,{type:"image/png"})]}).catch(function(){})}
+C.querySelector("canvas").toBlob(function(bl){if(!bl)return;var nm="merry-christmas-in-"+x.k+".png";if(f==="share"){ga("mc_card_share",{language:x.k,look:th});navigator.share({files:[new File([bl],nm,{type:"image/png"})],text:x.t+". That is Merry Christmas in "+x.n+". Make your own: "+URL0}).catch(function(){})}
 else{ga("mc_card_save",{language:x.k,look:th});var a=d.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;d.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9000)}},"image/png")})}
 function openCard(k,from){ck=k;dlg();C.querySelector("select").value=k;C.showModal();C.scrollTop=0;draw();ga("mc_card_open",{language:k,place:from});
-if(!art){art=1;var v=d.querySelector("#mc-events svg.mcx__scene");if(v){v=v.cloneNode(true);v.setAttribute("xmlns","http://www.w3.org/2000/svg");v.setAttribute("viewBox","395 0 400 190");v.setAttribute("preserveAspectRatio","xMidYMax meet");v.setAttribute("width","1080");v.setAttribute("height","513");v.removeAttribute("class");
-[].forEach.call(v.querySelectorAll(".xn-car"),function(c,i){if(CARS[i])c.setAttribute("transform",CARS[i])});var im=new Image();im.onload=function(){art=im;draw()};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(v))}}
+loadArt();
 try{Promise.all([d.fonts.load("600 90px Fraunces"),d.fonts.load("800 40px Nunito")]).then(draw,draw)}catch(e){}}
+function loadArt(){if(art)return;art=1;var v=d.querySelector("#mc-events svg.mcx__scene");if(v){v=v.cloneNode(true);v.setAttribute("xmlns","http://www.w3.org/2000/svg");v.setAttribute("viewBox","395 0 400 190");v.setAttribute("preserveAspectRatio","xMidYMax meet");v.setAttribute("width","1080");v.setAttribute("height","513");v.removeAttribute("class");
+[].forEach.call(v.querySelectorAll(".xn-car"),function(c,i){if(CARS[i])c.setAttribute("transform",CARS[i])});var im=new Image();im.onload=function(){art=im;draw();mini()};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(v))}}
 function lines(c,t,W){var o=[],l="";t.split(" ").forEach(function(z){var n=l?l+" "+z:z;if(l&&c.measureText(n).width>W){o.push(l);l=z}else l=n});if(l)o.push(l);return o}
-function draw(){if(!C)return;var x=by[ck],cv=C.querySelector("canvas"),c=cv.getContext("2d"),T=TH[th],W=1080,H=1350,g2=c.createLinearGradient(0,0,0,H),i,sz,ls;g2.addColorStop(0,T[0]);g2.addColorStop(1,T[1]);c.direction="ltr";c.globalAlpha=1;c.fillStyle=g2;c.fillRect(0,0,W,H);
+function draw(){if(!C)return;var x=by[ck],cv=C.querySelector("canvas"),fr=C.querySelector("#lx-cf").value.trim();paintCard(cv,x,th,fr);
+cv.setAttribute("aria-label","Card preview: "+x.t+", Merry Christmas in "+x.n+(fr?", from "+fr:""));[].forEach.call(C.querySelectorAll("[data-th]"),function(b){b.setAttribute("aria-pressed",b.dataset.th===th)})}
+function paintCard(cv,x,th,fr){var c=cv.getContext("2d"),T=TH[th],W=1080,H=1350;c.setTransform(cv.width/W,0,0,cv.height/H,0,0);var g2=c.createLinearGradient(0,0,0,H),i,sz,ls;g2.addColorStop(0,T[0]);g2.addColorStop(1,T[1]);c.direction="ltr";c.globalAlpha=1;c.fillStyle=g2;c.fillRect(0,0,W,H);
 var s=7;function rn(){s=(s*16807)%2147483647;return s/2147483647}c.fillStyle=th==="snow"?"#fff":th==="red"?"#ffe6d2":"#fff";for(i=0;i<210;i++){c.globalAlpha=.25+rn()*.65;var ax=rn()*W,ay=rn()*900,ar=1.500+rn()*(th==="night"?2.600:5);if(ay>170&&ay<820&&Math.abs(ax-540)<460)continue;c.beginPath();c.arc(ax,ay,ar,0,7);c.fill()}c.globalAlpha=1;
 c.strokeStyle=th==="snow"?"#3b4a70":"rgba(0,0,0,.55)";c.lineWidth=4;c.beginPath();c.moveTo(-20,22);for(i=0;i<4;i++)c.quadraticCurveTo(i*280+120,120,i*280+260,22);c.stroke();var bl=["#f26b5e","#ffc857","#5fbf8f","#7db7e8","#f08fb0"];
 for(i=0;i<16;i++){var u=((i%4)+.5)/4,q0=i<4?-20:(Math.floor(i/4)-1)*280+260,q1=Math.floor(i/4)*280+260,qx=Math.floor(i/4)*280+120,X=(1-u)*(1-u)*q0+2*(1-u)*u*qx+u*u*q1,Y=(1-u)*(1-u)*22+2*(1-u)*u*120+u*u*22;c.fillStyle=bl[i%5];c.beginPath();c.ellipse(X,Y+17,11,16,0,0,7);c.fill()}
@@ -232,9 +281,8 @@ c.textAlign="center";c.textBaseline="alphabetic";c.fillStyle=T[3];c.font='800 32
 for(sz=132;sz>44;sz-=4){c.font="600 "+sz+'px Fraunces,"Noto Serif",Georgia,serif';ls=lines(c,x.t,930);if(ls.length*sz*1.180<=330&&ls.every(function(l){return c.measureText(l).width<=930}))break}
 var top0=270+(330-ls.length*sz*1.180)/2+sz*.860;c.fillStyle=T[2];c.direction=x.r==="rtl"?"rtl":"ltr";ls.forEach(function(l,i){c.fillText(l,W/2,top0+i*sz*1.180)});c.direction="ltr";
 c.fillStyle=T[4];c.font="700 36px Nunito,system-ui,sans-serif";ls=lines(c,"Say it like this: "+x.p,900).slice(0,2);ls.forEach(function(l,i){c.fillText(l,W/2,658+i*46,960)});
-var fr=C.querySelector("#lx-cf").value.trim();if(fr){c.fillStyle=T[3];c.font="600 50px Fraunces,Georgia,serif";c.fillText("From "+fr,W/2,ls.length>1?790:760,960)}
-c.fillStyle="#3b4a70";c.font="700 27px Nunito,system-ui,sans-serif";c.fillText("rallytakesthetrain.com",W/2,H-34);
-cv.setAttribute("aria-label","Card preview: "+x.t+", Merry Christmas in "+x.n+(fr?", from "+fr:""));[].forEach.call(C.querySelectorAll("[data-th]"),function(b){b.setAttribute("aria-pressed",b.dataset.th===th)})}
+if(fr){c.fillStyle=T[3];c.font="600 50px Fraunces,Georgia,serif";c.fillText("From "+fr,W/2,ls.length>1?790:760,960)}
+c.fillStyle="#3b4a70";c.font="700 27px Nunito,system-ui,sans-serif";c.fillText("rallytakesthetrain.com",W/2,H-34)}
 // phones: the Christmas Live strip under the header steps aside while the search bar is stuck there
 var list=d.getElementById("lx-list"),tick=0;function stuck(){tick=0;var b=list.getBoundingClientRect(),t=top();R.classList.toggle("lx-stuck",b.top<=t+44&&b.bottom>t+120)}
 w.addEventListener("scroll",function(){if(!tick){tick=1;w.requestAnimationFrame(stuck)}},{passive:true});
@@ -249,10 +297,15 @@ box.innerHTML='<p class="lx-k">Question '+(G.i+1)+' of 5</p><h2 tabindex="-1">Wh
 box.querySelector("h2").focus({preventScroll:true})}
 function answer(b){var x=by[G.qs[G.i]],ok=b.dataset.o===x.k;[].forEach.call(box.querySelectorAll(".lx-o"),function(o){o.disabled=true;if(o.dataset.o===x.k)o.classList.add("y")});if(ok)G.ok++;else{b.classList.add("n");G.miss.push(x.k)}
 G.i++;box.querySelector(".lx-f").innerHTML='<span>'+(ok?"Yes, that is ":"That one is ")+esc(x.n)+'. Say it like this: '+esc(x.p)+'</span><button type="button" class="lx-go lx-next">'+(G.i<5?"Next question":"See my score")+'</button>';box.querySelector(".lx-next").focus({preventScroll:true})}
-function end(){var n=G.ok;ga("mc_game_done",{score:n});box.innerHTML='<p class="lx-k">Guess the language</p><h2 tabindex="-1">You got '+n+' of 5</h2><p>'+(n===5?"Rally tips his Santa hat to you.":n>2?"Nicely done. Rally is wagging his tail.":"These are tricky. Every round is different, so try again.")+'</p>'+(G.miss.length?'<p>Learn the ones you missed:</p><div class="lx-m">'+G.miss.map(function(k){return '<a href="'+by[k].h+'">Merry Christmas in '+esc(by[k].n)+'</a>'}).join("")+'</div>':'')+'<button type="button" class="lx-go lx-play">Play again</button>';box.querySelector("h2").focus({preventScroll:true})}
+function end(){var n=G.ok;ga("mc_game_done",{score:n});box.innerHTML='<p class="lx-k">Guess the language</p><h2 tabindex="-1">You got '+n+' of 5</h2><p>'+(n===5?"Rally tips his Santa hat to you.":n>2?"Nicely done. Rally is wagging his tail.":"These are tricky. Every round is different, so try again.")+'</p>'+(G.miss.length?'<p>Learn the ones you missed:</p><div class="lx-m">'+G.miss.map(function(k){return '<a href="'+by[k].h+'">Merry Christmas in '+esc(by[k].n)+'</a>'}).join("")+'</div>':'')+'<button type="button" class="lx-go lx-play">Play again</button> <button type="button" class="lx-sb" id="lx-gs">Challenge a friend</button>';box.querySelector("h2").focus({preventScroll:true})}
 function prt(){var t=d.querySelector("#rtt-mc-hub table.mc-t");if(!t)return;var o=d.getElementById("lx-print");if(o)o.remove();o=d.createElement("div");o.id="lx-print";o.innerHTML="<h1>Merry Christmas in "+cards.length+" languages</h1><p>rallytakesthetrain.com. The part in capital letters is the one to say louder.</p>";o.appendChild(t.cloneNode(true));d.body.appendChild(o);R.classList.add("lx-pr");ga("mc_print");
 var off=function(){R.classList.remove("lx-pr");w.removeEventListener("afterprint",off)};w.addEventListener("afterprint",off);w.print()}
-function late(){[].forEach.call(d.querySelectorAll("#mc-ev .mc-ev"),function(s){var n=s.querySelectorAll(".mc-ev__ci li").length;if(!n||s.querySelector(".lx-more"))return;var b=d.createElement("button");b.type="button";b.className="lx-more";b.textContent="Show "+n+(n===1?" city":" cities");s.appendChild(b)})}
+function late(){[].forEach.call(d.querySelectorAll("#mc-ev .mc-ev"),function(s){var n=s.querySelectorAll(".mc-ev__ci li").length;if(!n||s.querySelector(".lx-more"))return;var b=d.createElement("button");b.type="button";b.className="lx-more";b.textContent="Show "+n+(n===1?" city":" cities");s.appendChild(b)});
+var ev=d.getElementById("mc-ev"),l=ev?[].slice.call(ev.querySelectorAll(":scope>.mc-ev")):[];
+if(l.length>12&&w.innerWidth<768&&!w.rttNoAds&&!R.classList.contains("rtt-adfree")&&!R.classList.contains("rtt-kids-mode")){var gap=Math.max(900,Math.round((w.innerHeight||800)*1.1)),y0=l.map(function(e){return e.offsetTop}),last=y0[0],at=[],end=ev.offsetTop+ev.offsetHeight;
+l.forEach(function(e,i){if(i&&y0[i]-last>=gap&&end-y0[i]>600){at.push(e);last=y0[i]}});at.forEach(function(e){var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-ad-slot";a.setAttribute("aria-label","Advertisement");ev.insertBefore(a,e)})}
+if(big&&pv){var go=function(){loadArt();mini()};try{d.fonts.load("600 90px Fraunces").then(go,go)}catch(e){go()}}
+var m=/^#card(?:-([a-z-]+))?$/.exec(location.hash);if(m)openCard(by[m[1]]?m[1]:cur,"link")}
 paint();wire();setTimeout(wire,800);if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",late);else late();
 })(window,document);</script>`;
 
@@ -292,7 +345,7 @@ export function langHubPlus(html, path) {
     const ad = (before.match(/<aside class="rtt-ad rtt-ad--mv mv-ad-slot rtt-lh-top"[^>]*><\/aside>/) || [])[0], he = ad ? before.indexOf("</section>", before.indexOf('<section class="mc-hero"')) : -1;
     if (he > 0) { before = before.replace(ad, ""); before = before.slice(0, he + 10) + ad + before.slice(he + 10); }
     const sx = info.spanish;
-    if (sx) before = before.replace(/(<section class="mc-hero"[\s\S]*?)(<div class="mc-btns">)/, (m, a1, b1) => a1 + `<div class="lx-spot" id="lx-spot"><div class="lx-spot__in"><p class="lx-spot__l"><a href="${sx.href}">${sx.name}</a></p><p class="lx-spot__g" lang="es">${sx.b.replace(/<[^>]+>/g, "")}</p><p class="lx-spot__p">${sx.p}</p></div><div class="lx-spot__b"><button type="button" class="lx-sb lx-h" data-k="spanish" hidden>${SPK}Hear it</button><button type="button" class="lx-sb" id="lx-card-s">${ENV}Make a card</button><button type="button" class="lx-sb" id="lx-next-s">Next</button></div></div>` + b1);
+    if (sx) before = before.replace(/(<section class="mc-hero"[\s\S]*?)(<div class="mc-btns">)/, (m, a1, b1) => a1 + `<div class="lx-top"><div class="lx-spot" id="lx-spot"><div class="lx-spot__in"><p class="lx-now"></p><p class="lx-spot__l"><a href="${sx.href}">${sx.name}</a></p><p class="lx-spot__g" lang="es">${sx.b.replace(/<[^>]+>/g, "")}</p><p class="lx-spot__p">${sx.p}</p></div><div class="lx-spot__b"><button type="button" class="lx-sb lx-h" data-k="spanish" hidden aria-label="Hear it">${SPK}<span class="lx-w1">Hear it</span><span class="lx-w2">Hear</span></button><button type="button" class="lx-sb" id="lx-card-s" aria-label="Make a card">${ENV}<span class="lx-w1">Make a card</span><span class="lx-w2">Card</span></button><button type="button" class="lx-sb" id="lx-next-s">Next</button></div></div><button type="button" class="lx-pv" aria-label="Make this card"><canvas width="636" height="795"></canvas></button></div>` + b1);
     after = after.replace('<details class="mc-tbl">', '<div class="lx-pr"><button type="button" class="lx-go" id="lx-print-b">Print the list</button></div><details class="mc-tbl">');
     return s.slice(0, h) + PLUS_CSS + before + bar + open + cards.join("") + "</div>" + mid + "</div>" + PLUS_JS + after;
   } catch (e) { console.log("lang hub plus", e && e.message); return s; }
