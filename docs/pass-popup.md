@@ -509,3 +509,7 @@ trailer, a button to HBO Max on Prime Video and a button to the history of the H
 - **The card waits for a full-screen ad** (`ins[id*="interstitial"]`) to close. An ad that opens after the card can still cover it.
 - **GA4:** new `passpop_video_end` and `passpop_video_error` (`code`); `passpop_video_play` has `method` `tap` or `youtube`.
 - **The trailer starts at 17 seconds** (`PASSPOP_START`), when the train is on the screen (Matt). "Turn on sound" goes back to that moment.
+
+**Dec 24 2026 (Matt: "make the button get 7 day hbo max free trial").** `popup_variant` is `hp3`. The button says "Get 7 Day HBO Max Free
+Trial", with who it is for and that it renews under it. Amazon starts and stops this offer: when it ends, set `PASSPOP_TRIAL` to `false`
+and the button goes back to "Get HBO Max on Prime Video".
