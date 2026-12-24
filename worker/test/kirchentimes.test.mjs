@@ -27,3 +27,19 @@ test("a page already updated by hand, and other pages, stay as they are", () => 
   const q = `<a href="${D}${s}"><b>St. Petri</b>${tg("23:00")}</a><a href="${D}x-de">${tg("23:00")}</a>`, o = kirchenTimes(q, D + "y-de");
   assert.equal(o, `<a href="${D}${s}"><b>St. Petri</b>${tg("22:00")}</a><a href="${D}x-de">${tg("23:00")}</a>`);
 });
+test("German calendars: late service added, cancelled one gone, calendar buttons follow the new time", () => {
+  let s = "christuskirche-utting-de", o = kirchenTimes(page(s, "Christuskirche Utting", ["15:00", "16:30", "18:00"]).replace('18:00 Uhr"></head>', '18:00 Uhr, 24. Dezember 2026"></head>').replace("</p><p class", `</p><p>Der späteste Gottesdienst: Christvesper um ${tg("18:00")}.</p><p class`), D + s);
+  assert.deepEqual(ev(o), ["15:00", "16:30", "18:00", "22:00"]); assert.match(o, /Der späteste Gottesdienst: Christmette um <time[^>]*>22:00/); assert.match(o, /15:00 Uhr bis 22:00 Uhr/);
+  s = "matthaus-kirche-wardenburg-de"; o = kirchenTimes(page(s, "Matthäus-Kirche", ["15:00", "16:15", "18:00"]), D + s);
+  assert.deepEqual(ev(o), ["15:00", "16:15"]); assert.match(o, /<title>Matthäus-Kirche: 2 Gottesdienste/); assert.match(o, /entfällt/);
+  const c = `<article class="c2-card"><a href="${D}stadtkirche-roth-de">x</a><a class="c2-btn" href="g?dates=20261224T100000Z%2F20261224T110000Z&x">Google, 11:00 Uhr</a><b>${tg("15:00")}</b></article>`;
+  o = kirchenTimes(c, "/gottesdienste-heiligabend-deutschland/roth-de"); assert.match(o, /dates=20261224T090000Z%2F20261224T100000Z/); assert.match(o, /Google, 10:00 Uhr/); assert.match(o, /15:00 Uhr/);
+});
+test("every correction is well formed", () => {
+  const T = /^([01]\d|2[0-3]):[0-5]\d$/;
+  for (const [s, c] of Object.entries(TIMES)) {
+    assert.match(s, /^[a-z0-9-]+$/); assert.ok(c.name && c.note, s); assert.doesNotMatch(c.note, /[–—!]/, s);
+    for (const [a, b] of Object.entries(c.move || {})) assert.ok(T.test(a) && T.test(b) && a !== b, s);
+    for (const [t, n] of c.add || []) assert.ok(T.test(t) && n && !/[<>&]/.test(n), s);
+  }
+});

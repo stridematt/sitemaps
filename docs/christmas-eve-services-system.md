@@ -582,6 +582,10 @@ Mediavine slots, one church at a time: only a slug with an entry in `PAGES` chan
 
 ### Mecklenburg-Vorpommern times checked on Dec 24 2026
 
+On the same morning every German church page (5,227) was read and the 3,700 or so built from eight regional church calendars were
+compared with 11,335 Dec 24 entries exported that day. The differences are in `worker/src/kirchen-times-de.js` (152 churches: moved,
+added, no longer listed, one cancelled) and use the same code as below.
+
 `worker/src/kirchen-times.js` corrects nine church pages, and the pages that repeat their times, after a comparison of all 219 pages
 that use kirche-mv.de with that site's own export (the "csv" link under its day listing: name, time, church, town). 198 matched for
 Dec 24, 9 have only Christmas Day services. Only Dec 24 was compared. An entry whose old times are no longer on the page does nothing.
