@@ -279,6 +279,10 @@ French page, phone size, 4x CPU slowdown, two runs each: Mediavine's settings re
 390px with the new code: no script errors, no sideways scroll, no two slots within 600px, quiz and Hear it buttons there.
 Real ads filled on the French and Japanese pages at phone and computer sizes.
 
+**Trimmed the same night.** Matt: "remove all of these sections from all of the language pages": the events panel
+(`#mc-events`), the Christmas Eve box, the book card and the Black Friday row, by `langPageTrim` in `lang-hub-lean.js`.
+The posts in Squarespace still hold them. Pages are shorter, so they carry fewer ad slots.
+
 ## Launch day: AdSense off (Dec 18 2026)
 
 Mediavine (Dec 18): "Looks like you're all set to launch your Mediavine ads. Feel free to remove any existing ads at

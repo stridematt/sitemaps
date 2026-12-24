@@ -1,6 +1,6 @@
 // The Merry Christmas languages hub without site-wide code (Dec 23 2026): src/lang-hub-lean.js
 import assert from "node:assert/strict";
-import { langHubLean, LEAN_PATH, KEEP } from "../src/lang-hub-lean.js";
+import { langHubLean, langPageTrim, LEAN_PATH, KEEP } from "../src/lang-hub-lean.js";
 let n = 0; const t = (name, f) => { f(); n++; console.log("ok " + name); };
 const AD = `<script>if(/[?&]rtt_ads=(off|on)(?:&|$)/.exec(location.search)){}</script><script>var K='rtt-consent-v1',O='rtt-optout-v1',PC='x';</script>`
   + `<script>var KP=['/coloring-pages','/x'];</script><script>st.id='rtt-eu-one';</script><script>var MARK='RTT Ad-Free Season Pass member page', K='rtt-adfree';</script>`
@@ -32,6 +32,13 @@ t("language pages get the same treatment; archives and other posts do not", () =
   assert.ok(o.includes('id="rtt-lean-js"') && !o.includes("commerce-1") && !o.includes("rtt-passpop") && o.includes("pageOwn()"));
   assert.equal(langHubLean(page(), "/merry-christmas/french"), page());
   for (const p of ["/merry-christmas", "/merry-christmas/category/europe", "/blog/french"]) assert.equal(langHubLean(own, p), own);
+});
+t("language pages: the events panel, Christmas Eve box, book card and Black Friday row are out, the rest stays", () => {
+  const P = "/merry-christmas/french", A = '<main id="page"><style id="mcx-css">x</style><div id="rtt-post-merry-christmas-french"><h2>A</h2>', Z = '<div class="rtt-post__faq">q</div><h2>Sources</h2></div></main>';
+  const cut = '<section class="mcx" id="mc-events"><section>near</section></section><script id="mcx-js">s</script><!--/mcx--><section class="mc-stop"><div>e</div></section>';
+  const f = A + cut + "<h2>B</h2>" + '<div class="rtt-post__cta"><p>book</p></div><!--rtt-bf-row--><a>bf</a><!--/rtt-bf-row-->' + Z;
+  assert.equal(langPageTrim(f, P), A.replace('<style id="mcx-css">x</style>', "") + "<h2>B</h2>" + Z);
+  assert.equal(langPageTrim(f, LEAN_PATH), f); assert.equal(langPageTrim(f, "/blog/french"), f);
 });
 t("no keep entry is empty", () => { for (const k of KEEP) assert.ok(k.length > 6, k); });
 console.log(`${n} passed`);

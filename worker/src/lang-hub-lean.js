@@ -111,3 +111,22 @@ export function langHubLean(html, path) {
     return head + before + main + after + LEAN_LATE + s.slice(end);
   } catch (e) { console.log("lang hub lean", e && e.message); return s; }
 }
+
+/* Dec 23 2026 (Matt, with screenshots: "remove all of these sections from all of the language pages"): on every
+   /merry-christmas/<language>, the "Find a Christmas event near you" panel (#mc-events: country guides, Next stop: real
+   trains, its snow script and styles), "Say it with Rally on Christmas Eve", the book card and the Black Friday row.
+   They are still in the Squarespace posts; to bring one back, delete its line. The hub keeps its own. */
+const TRIM = [
+  /<style id="mcx-css">[\s\S]*?<\/style>/,
+  /(?:<!--mcx-->)?<section class="mcx" id="mc-events"[\s\S]*?<!--\/mcx-->/,
+  /<section class="mc-stop"[\s\S]*?<\/section>/,
+  /<div class="rtt-post__cta">(?:(?!<div\b)[\s\S])*?<\/div>/,
+  /<!--rtt-bf-row-->[\s\S]*?<!--\/rtt-bf-row-->/,
+];
+export function langPageTrim(html, path) {
+  const s = String(html || "");
+  if (!LEAN_PAGE.test(path || "")) return s;
+  const a = s.indexOf('id="rtt-post-merry-christmas-'), z = s.indexOf("</main>", a), m = s.lastIndexOf("<main", a);
+  if (a < 0 || z < 0 || m < 0) return s;
+  return s.slice(0, m) + TRIM.reduce((x, re) => x.replace(re, ""), s.slice(m, z)) + s.slice(z);
+}
