@@ -106,6 +106,7 @@ jobs:
           node --no-warnings test/guidepage.test.mjs || rc=1
           node --no-warnings test/church.test.mjs || rc=1
           node --no-warnings test/guidewatch.test.mjs || rc=1
+          node test/langpageplus.test.mjs || rc=1   # Dec 23 2026: the language pages: slowly, cards, stars, next language
           node test/langhubplus.test.mjs || rc=1   # Dec 23 2026: the languages hub: hear, copy, stars, game, print
           node test/langhublean.test.mjs || rc=1   # Dec 23 2026: the Merry Christmas languages hub without site-wide code
           node test/mvevents.test.mjs || rc=1   # Dec 21 2026: at least five Mediavine slots on every /christmas-events/ page
