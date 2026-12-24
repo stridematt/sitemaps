@@ -33,9 +33,83 @@ const GAME_AFTER = 8;
 // east to west: language, place, time zone. Not here: places whose main church keeps January 6 or 7
 export const ZONES = [["samoan", "Samoa", "Pacific/Apia"], ["tongan", "Tonga", "Pacific/Tongatapu"], ["maori", "New Zealand", "Pacific/Auckland"], ["fijian", "Fiji", "Pacific/Fiji"], ["tok-pisin", "Papua New Guinea", "Pacific/Port_Moresby"], ["japanese", "Japan", "Asia/Tokyo"], ["korean", "South Korea", "Asia/Seoul"], ["tagalog", "the Philippines", "Asia/Manila"], ["cantonese", "Hong Kong", "Asia/Hong_Kong"], ["indonesian", "Indonesia", "Asia/Jakarta"], ["vietnamese", "Vietnam", "Asia/Ho_Chi_Minh"], ["hindi", "India", "Asia/Kolkata"], ["swahili", "Kenya", "Africa/Nairobi"], ["finnish", "Finland", "Europe/Helsinki"], ["greek", "Greece", "Europe/Athens"], ["romanian", "Romania", "Europe/Bucharest"], ["zulu", "South Africa", "Africa/Johannesburg"], ["polish", "Poland", "Europe/Warsaw"], ["german", "Germany", "Europe/Berlin"], ["italian", "Italy", "Europe/Rome"], ["french", "France", "Europe/Paris"], ["swedish", "Sweden", "Europe/Stockholm"], ["dutch", "the Netherlands", "Europe/Amsterdam"], ["spanish", "Spain", "Europe/Madrid"], ["portuguese", "Portugal", "Europe/Lisbon"], ["irish", "Ireland", "Europe/Dublin"], ["icelandic", "Iceland", "Atlantic/Reykjavik"], ["haitian-creole", "Haiti", "America/Port-au-Prince"], ["hawaiian", "Hawaii", "Pacific/Honolulu"]];
 
-const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const ENV = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7.500l7.500 6 7.500-6"/></svg>';
-const STR = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>';
+export const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+export const ENV = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7.500l7.500 6 7.500-6"/></svg>';
+export const STR = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>';
+
+// shared with the language pages (src/lang-page-plus.js)
+export const CARD_CSS = `#lx-card{box-sizing:border-box;width:min(860px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:26px;background:#fffdf8;color:#2b2622;font-family:Nunito,system-ui,sans-serif;font-size:16px}
+#lx-card::backdrop{background:rgba(9,14,32,.72)}
+#lx-card *{box-sizing:border-box}
+#lx-card .lx-cw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px;align-items:start}
+#lx-card canvas{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(19,34,74,.25)}
+#lx-card h2{margin:0 44px 14px 0;font-family:Fraunces,Georgia,serif;font-size:27px;line-height:1.15;color:#13224a}
+#lx-card label{display:block;margin:0 0 5px;font-weight:800}
+#lx-card select,#lx-card input{display:block;width:100%;height:50px;margin:0 0 14px;padding:0 14px;border:2px solid #e0d8ce;border-radius:14px;background:#fff;color:inherit;font:inherit;font-size:16px}
+#lx-card fieldset{margin:0 0 16px;padding:0;border:0}
+#lx-card legend{margin:0 0 6px;padding:0;font-weight:800}
+#lx-card .lx-th{display:flex;gap:10px}
+#lx-card .lx-th button{all:unset;cursor:pointer;width:64px;height:48px;border-radius:14px;border:3px solid #fff;box-shadow:0 0 0 2px #d8d0c6}
+#lx-card .lx-th button[aria-pressed=true]{box-shadow:0 0 0 3px #13224a}
+#lx-card .lx-cb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0 0 10px;border-radius:999px;border:2px solid #13224a;color:#13224a;font-weight:800;font-size:17px;text-align:center}
+#lx-card .lx-cb[hidden]{display:none}
+#lx-card .lx-cb.go{background:#13224a;color:#fff}
+#lx-card .lx-cx{all:unset;cursor:pointer;position:absolute;top:14px;right:14px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#efe8de;color:#13224a;font-size:26px;line-height:1}
+#lx-card :is(button,select,input):focus-visible{outline:3px solid #ee7b6c;outline-offset:2px}
+#lx-card small{display:block;font-size:14px;line-height:1.45;color:#5f5650}
+@media (max-width:767px){
+#lx-card .lx-cw{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+#lx-card canvas{width:min(100%,27dvh);margin:0 auto}
+#lx-card h2{font-size:23px;margin-bottom:0}
+}`;
+// calm, ga, voice, send, copy, esc. Needs w, d
+export const UTIL_JS = `function calm(){return !!(w.matchMedia&&w.matchMedia("(prefers-reduced-motion:reduce)").matches)}
+function ga(n,p){try{w.gtag&&w.gtag("event",n,p||{})}catch(e){}}
+function voice(tag){var v=[];try{v=w.speechSynthesis.getVoices()}catch(e){}if(!tag||!v.length)return null;var t=tag.toLowerCase(),b=t.split("-")[0],z=function(x){return x.lang.replace("_","-").toLowerCase()};
+return v.find(function(x){return z(x)===t})||v.find(function(x){return z(x).split("-")[0]===b&&b!=="zh"})||null}
+function send(t,u,b){if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else copy(t+" "+u,function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1600)})}
+function copy(t,done){function old(){var a=d.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";d.body.appendChild(a);a.select();try{d.execCommand("copy");done()}catch(e){}a.remove()}
+try{navigator.clipboard.writeText(t).then(done,old)}catch(e){old()}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}`;
+// when December 25 begins in a place, and how to say it
+export const WHEN_JS = `// how long until December 25 begins there (ms; negative once it has), by that place's own clock
+function wait(z){try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:z,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});
+return Date.UTC(o.year,11,25)-Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)}catch(e){return null}}
+function timely(m){return m!==null&&m<=1296e5&&m>-864e5}
+function says(z,m){if(m<=0){var t="";try{t=", "+new Intl.DateTimeFormat("en-US",{timeZone:z[2],hour:"numeric",minute:"2-digit"}).format(new Date())}catch(e){}return "It is Christmas Day in "+z[1]+" now"+t}
+var n=Math.round(m/6e4),h=Math.floor(n/60);return "Christmas starts in "+z[1]+" in "+(h?h+" h ":"")+(n%60)+" min"}`;
+// the card maker. Needs w, d, UTIL_JS, by (k: t words, l lang, r dir, n language, p sounds, w meaning), OPT [[k, label]], OPTL, URL0, mini
+export const CARD_JS = `// Make a card: drawn here, nothing is sent anywhere
+var C=null,ck="",th="night",art=null,TH={night:["#0b1430","#27407c","#ffffff","#ffc857","#dfe6fb"],red:["#7d1219","#b5282c","#fff8ea","#ffd36b","#ffe6d2"],snow:["#cfe2f3","#f6fbff","#13224a","#b8443a","#3b4a70"]},CARS=["translate(689.7 87.9) rotate(-1.7) scale(1.45)", "translate(611.6 88.1) rotate(1.4) scale(1.45)", "translate(540.7 84.9) rotate(3.7) scale(1.45)"];
+function dlg(){if(C)return;C=d.createElement("dialog");C.id="lx-card";C.setAttribute("aria-labelledby","lx-ct");
+C.innerHTML='<button type="button" class="lx-cx" aria-label="Close">&times;</button><div class="lx-cw"><div><canvas width="1080" height="1350" role="img"></canvas></div><div><h2 id="lx-ct">Make a Christmas card</h2><label for="lx-cl">'+OPTL+'</label><select id="lx-cl">'+OPT.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'}).join("")+'</select><label for="lx-cf">From (if you like)</label><input id="lx-cf" type="text" maxlength="36" autocomplete="off" placeholder="The Garcia family"><fieldset><legend>Look</legend><div class="lx-th"><button type="button" data-th="night" aria-label="Night sky" style="background:linear-gradient(#0b1430,#27407c)"></button><button type="button" data-th="red" aria-label="Christmas red" style="background:linear-gradient(#7d1219,#b5282c)"></button><button type="button" data-th="snow" aria-label="Snowy day" style="background:linear-gradient(#cfe2f3,#f6fbff)"></button></div></fieldset><button type="button" class="lx-cb go" data-do="share">Send the card</button><button type="button" class="lx-cb" data-do="save">Save the picture</button><button type="button" class="lx-cb" data-do="copy">Copy the words</button><small>The card is made on your device. The name you type is not sent to us.</small></div></div>';
+d.body.appendChild(C);
+C.querySelector("#lx-cl").addEventListener("change",function(){ck=this.value;draw()});C.querySelector("#lx-cf").addEventListener("input",draw);
+var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File(["a"],"a.png",{type:"image/png"})]}))}catch(e){}
+C.querySelector("[data-do=share]").hidden=!can;if(!can)C.querySelector("[data-do=save]").classList.add("go");
+C.addEventListener("click",function(e){if(e.target===C||e.target.closest(".lx-cx")){C.close();return}var b=e.target.closest("button");if(!b)return;if(b.dataset.th){th=b.dataset.th;draw();return}var x=by[ck],f=b.dataset.do;if(!f)return;
+if(f==="copy"){copy(x.t,function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1600)});ga("mc_copy",{language:x.k});return}
+C.querySelector("canvas").toBlob(function(bl){if(!bl)return;var nm=((x.w||"Merry Christmas")+" in "+x.n).toLowerCase().replace(/[^a-z]+/g,"-").replace(/-$/,"")+".png";if(f==="share"){ga("mc_card_share",{language:x.k,look:th});navigator.share({files:[new File([bl],nm,{type:"image/png"})],text:x.t+". That is "+(x.w||"Merry Christmas").replace(/^A /,"a ")+" in "+x.n+". Make your own: "+URL0}).catch(function(){})}
+else{ga("mc_card_save",{language:x.k,look:th});var a=d.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;d.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9000)}},"image/png")})}
+function openCard(k,from){ck=k;dlg();C.querySelector("select").value=k;C.showModal();C.scrollTop=0;draw();ga("mc_card_open",{language:k,place:from});
+loadArt();
+try{Promise.all([d.fonts.load("600 90px Fraunces"),d.fonts.load("800 40px Nunito")]).then(draw,draw)}catch(e){}}
+function loadArt(){if(art)return;art=1;var v=(d.querySelector("#mc-events svg.mcx__scene")||d.querySelector("svg.xn-scene"));if(v){v=v.cloneNode(true);v.setAttribute("xmlns","http://www.w3.org/2000/svg");v.setAttribute("viewBox","395 0 400 190");v.setAttribute("preserveAspectRatio","xMidYMax meet");v.setAttribute("width","1080");v.setAttribute("height","513");v.removeAttribute("class");
+[].forEach.call(v.querySelectorAll(".xn-car"),function(c,i){if(CARS[i])c.setAttribute("transform",CARS[i])});var im=new Image();im.onload=function(){art=im;draw();mini()};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(v))}}
+function lines(c,t,W){var o=[],l="";t.split(" ").forEach(function(z){var n=l?l+" "+z:z;if(l&&c.measureText(n).width>W){o.push(l);l=z}else l=n});if(l)o.push(l);return o}
+function draw(){if(!C)return;var x=by[ck],cv=C.querySelector("canvas"),fr=C.querySelector("#lx-cf").value.trim();paintCard(cv,x,th,fr);
+cv.setAttribute("aria-label","Card preview: "+x.t+", "+(x.w||"Merry Christmas")+" in "+x.n+(fr?", from "+fr:""));[].forEach.call(C.querySelectorAll("[data-th]"),function(b){b.setAttribute("aria-pressed",b.dataset.th===th)})}
+function paintCard(cv,x,th,fr){var c=cv.getContext("2d"),T=TH[th],W=1080,H=1350;c.setTransform(cv.width/W,0,0,cv.height/H,0,0);var g2=c.createLinearGradient(0,0,0,H),i,sz,ls;g2.addColorStop(0,T[0]);g2.addColorStop(1,T[1]);c.direction="ltr";c.globalAlpha=1;c.fillStyle=g2;c.fillRect(0,0,W,H);
+var s=7;function rn(){s=(s*16807)%2147483647;return s/2147483647}c.fillStyle=th==="snow"?"#fff":th==="red"?"#ffe6d2":"#fff";for(i=0;i<210;i++){c.globalAlpha=.25+rn()*.65;var ax=rn()*W,ay=rn()*900,ar=1.500+rn()*(th==="night"?2.600:5);if(ay>170&&ay<820&&Math.abs(ax-540)<460)continue;c.beginPath();c.arc(ax,ay,ar,0,7);c.fill()}c.globalAlpha=1;
+c.strokeStyle=th==="snow"?"#3b4a70":"rgba(0,0,0,.55)";c.lineWidth=4;c.beginPath();c.moveTo(-20,22);for(i=0;i<4;i++)c.quadraticCurveTo(i*280+120,120,i*280+260,22);c.stroke();var bl=["#f26b5e","#ffc857","#5fbf8f","#7db7e8","#f08fb0"];
+for(i=0;i<16;i++){var u=((i%4)+.5)/4,q0=i<4?-20:(Math.floor(i/4)-1)*280+260,q1=Math.floor(i/4)*280+260,qx=Math.floor(i/4)*280+120,X=(1-u)*(1-u)*q0+2*(1-u)*u*qx+u*u*q1,Y=(1-u)*(1-u)*22+2*(1-u)*u*120+u*u*22;c.fillStyle=bl[i%5];c.beginPath();c.ellipse(X,Y+17,11,16,0,0,7);c.fill()}
+if(art&&art!==1)c.drawImage(art,0,H-513,W,513);else{c.fillStyle="#fff";c.beginPath();c.moveTo(0,1180);c.quadraticCurveTo(400,1080,1080,1190);c.lineTo(1080,1350);c.lineTo(0,1350);c.fill()}
+c.textAlign="center";c.textBaseline="alphabetic";c.fillStyle=T[3];c.font='800 32px Nunito,system-ui,sans-serif';try{c.letterSpacing="5px"}catch(e){}c.fillText(((x.w||"Merry Christmas")+" in "+x.n).toUpperCase(),W/2,212,980);try{c.letterSpacing="0px"}catch(e){}
+for(sz=132;sz>44;sz-=4){c.font="600 "+sz+'px Fraunces,"Noto Serif",Georgia,serif';ls=lines(c,x.t,930);if(ls.length*sz*1.180<=330&&ls.every(function(l){return c.measureText(l).width<=930}))break}
+var top0=270+(330-ls.length*sz*1.180)/2+sz*.860;c.fillStyle=T[2];c.direction=x.r==="rtl"?"rtl":"ltr";ls.forEach(function(l,i){c.fillText(l,W/2,top0+i*sz*1.180)});c.direction="ltr";
+c.fillStyle=T[4];c.font="700 36px Nunito,system-ui,sans-serif";ls=lines(c,"Say it like this: "+x.p,900).slice(0,2);ls.forEach(function(l,i){c.fillText(l,W/2,658+i*46,960)});
+if(fr){c.fillStyle=T[3];c.font="600 50px Fraunces,Georgia,serif";c.fillText("From "+fr,W/2,ls.length>1?790:760,960)}
+c.fillStyle="#3b4a70";c.font="700 27px Nunito,system-ui,sans-serif";c.fillText("rallytakesthetrain.com",W/2,H-34)}`;
 
 export const PLUS_CSS = `<style id="rtt-lx-css">
 #rtt-mc-hub .lx-q{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
@@ -124,25 +198,7 @@ export const PLUS_CSS = `<style id="rtt-lx-css">
 #rtt-mc-hub .lx-w2{display:none}
 #rtt-mc-hub .lx-sb.lx-h{background:#ffc857;border-color:#ffc857;color:#13224a}
 #rtt-mc-hub .lx-sb:focus-visible{outline:3px solid #ee7b6c;outline-offset:2px}
-#lx-card{box-sizing:border-box;width:min(860px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:26px;background:#fffdf8;color:#2b2622;font-family:Nunito,system-ui,sans-serif;font-size:16px}
-#lx-card::backdrop{background:rgba(9,14,32,.72)}
-#lx-card *{box-sizing:border-box}
-#lx-card .lx-cw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px;align-items:start}
-#lx-card canvas{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(19,34,74,.25)}
-#lx-card h2{margin:0 44px 14px 0;font-family:Fraunces,Georgia,serif;font-size:27px;line-height:1.15;color:#13224a}
-#lx-card label{display:block;margin:0 0 5px;font-weight:800}
-#lx-card select,#lx-card input{display:block;width:100%;height:50px;margin:0 0 14px;padding:0 14px;border:2px solid #e0d8ce;border-radius:14px;background:#fff;color:inherit;font:inherit;font-size:16px}
-#lx-card fieldset{margin:0 0 16px;padding:0;border:0}
-#lx-card legend{margin:0 0 6px;padding:0;font-weight:800}
-#lx-card .lx-th{display:flex;gap:10px}
-#lx-card .lx-th button{all:unset;cursor:pointer;width:64px;height:48px;border-radius:14px;border:3px solid #fff;box-shadow:0 0 0 2px #d8d0c6}
-#lx-card .lx-th button[aria-pressed=true]{box-shadow:0 0 0 3px #13224a}
-#lx-card .lx-cb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0 0 10px;border-radius:999px;border:2px solid #13224a;color:#13224a;font-weight:800;font-size:17px;text-align:center}
-#lx-card .lx-cb[hidden]{display:none}
-#lx-card .lx-cb.go{background:#13224a;color:#fff}
-#lx-card .lx-cx{all:unset;cursor:pointer;position:absolute;top:14px;right:14px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#efe8de;color:#13224a;font-size:26px;line-height:1}
-#lx-card :is(button,select,input):focus-visible{outline:3px solid #ee7b6c;outline-offset:2px}
-#lx-card small{display:block;font-size:14px;line-height:1.45;color:#5f5650}
+${CARD_CSS}
 #rtt-mc-hub .lx-pr{margin:0 0 12px}
 #rtt-mc-hub .lx-pr .lx-go{background:#13224a;color:#fff;box-shadow:none}
 #rtt-mc-hub .lx-more{display:none}
@@ -169,9 +225,6 @@ export const PLUS_CSS = `<style id="rtt-lx-css">
 #rtt-mc-hub .lx-spot .lx-w1{display:none}
 #rtt-mc-hub .lx-spot .lx-w2{display:inline}
 #rtt-mc-hub .mc-hero .mc-btns .mc-btn.alt{display:none!important}
-#lx-card .lx-cw{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
-#lx-card canvas{width:min(100%,27dvh);margin:0 auto}
-#lx-card h2{font-size:23px;margin-bottom:0}
 html.lx #rtt-mc-hub .mc-ev:not(.is-open):not(:target) .mc-ev__ci{display:none!important}
 html.lx #rtt-mc-hub .mc-ev:not(.is-open):not(:target) .lx-more{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;color:#b8443a;text-decoration:underline;text-underline-offset:3px}
 }
@@ -186,12 +239,9 @@ html.lx-stuck .rtl-ms{display:none!important}
 
 export const PLUS_JS = `<script data-cfasync="false" id="rtt-lx-js">(function(w,d){
 var R=d.documentElement,g=d.getElementById("mc-grid"),hub=d.getElementById("rtt-mc-hub"),q=d.getElementById("mc-q");if(!g||!hub)return;R.classList.add("lx");
-var cards=[].slice.call(g.querySelectorAll(":scope>.mc-hc")),by={},K="rtt-mc-stars",S={},say=d.getElementById("lx-say"),num=d.getElementById("lx-n"),game=d.getElementById("lx-game");
-function calm(){return !!(w.matchMedia&&w.matchMedia("(prefers-reduced-motion:reduce)").matches)}
-function ga(n,p){try{w.gtag&&w.gtag("event",n,p||{})}catch(e){}}
-cards.forEach(function(c){var b=c.querySelector("b"),m=c.querySelector("em"),a=c.querySelector(".mc-hc__l");by[c.dataset.k]={k:c.dataset.k,c:c,n:c.querySelector("small").textContent,t:b.textContent,l:b.lang,r:b.dir,m:m?m.textContent:"",p:c.querySelector("i").textContent,v:c.dataset.v||"",h:a.getAttribute("href")}});
-function voice(tag){var v=[];try{v=w.speechSynthesis.getVoices()}catch(e){}if(!tag||!v.length)return null;var t=tag.toLowerCase(),b=t.split("-")[0],z=function(x){return x.lang.replace("_","-").toLowerCase()};
-return v.find(function(x){return z(x)===t})||v.find(function(x){return z(x).split("-")[0]===b&&b!=="zh"})||null}
+var OPT=[],OPTL="Language",cards=[].slice.call(g.querySelectorAll(":scope>.mc-hc")),by={},K="rtt-mc-stars",S={},say=d.getElementById("lx-say"),num=d.getElementById("lx-n"),game=d.getElementById("lx-game");
+${UTIL_JS}
+cards.forEach(function(c){var b=c.querySelector("b"),m=c.querySelector("em"),a=c.querySelector(".mc-hc__l");by[c.dataset.k]={k:c.dataset.k,c:c,n:c.querySelector("small").textContent,t:b.textContent,l:b.lang,r:b.dir,m:m?m.textContent:"",p:c.querySelector("i").textContent,v:c.dataset.v||"",h:a.getAttribute("href")};OPT.push([c.dataset.k,by[c.dataset.k].n])});
 function wire(){[].forEach.call(hub.querySelectorAll(".lx-h"),function(b){var x=by[b.dataset.k];b.hidden=!(x&&voice(x.v))})}
 function speak(x,btn){var v=voice(x.v);if(!v)return false;try{w.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(x.t);u.voice=v;u.lang=v.lang;u.rate=.8;
 if(btn){btn.classList.add("on");u.onend=u.onerror=function(){btn.classList.remove("on")}}w.speechSynthesis.speak(u)}catch(e){return false}return true}
@@ -204,9 +254,6 @@ var mine=g.classList.contains("lx-mine");say.hidden=!n&&!mine;if(say.hidden)retu
 say.firstChild.textContent=!n?"Tap the star on a card when you can say it. Your languages show up here.":n===cards.length?"You can say Merry Christmas in every language here.":"You can say Merry Christmas in "+n+(n===1?" language":" languages")+". Next goal: "+next+".";say.lastChild.hidden=!n}
 function toggle(k){if(S[k])delete S[k];else{S[k]=1;ga("mc_star",{language:k,total:count()})}try{localStorage.setItem(K,JSON.stringify(Object.keys(S)))}catch(e){}paint()}
 var URL0="https://www.rallytakesthetrain.com/merry-christmas-in-different-languages";
-function send(t,u,b){if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else copy(t+" "+u,function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1600)})}
-function copy(t,done){function old(){var a=d.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";d.body.appendChild(a);a.select();try{d.execCommand("copy");done()}catch(e){}a.remove()}
-try{navigator.clipboard.writeText(t).then(done,old)}catch(e){old()}}
 function mine(on){g.classList.toggle("lx-mine",on);num.parentNode.setAttribute("aria-pressed",on);paint()}
 function clear(){mine(false);var all=d.querySelector('.mc-f[data-r=""]');if(q&&q.value){q.value="";q.dispatchEvent(new Event("input"))}if(all&&all.getAttribute("aria-pressed")!=="true")all.click()}
 function up(){var t=d.getElementById("lx-list").getBoundingClientRect().top;if(t<0)w.scrollTo(0,w.scrollY+t-top()+1)}
@@ -234,16 +281,11 @@ function setTop(){var h=d.getElementById("header");if(h)R.style.setProperty("--l
 setTop();try{new ResizeObserver(setTop).observe(d.getElementById("header"))}catch(e){}
 // the first screen: one greeting at a time
 var sp=d.getElementById("lx-spot"),cur="spanish",hold=0,seq=${JSON.stringify(QUICK)}.filter(function(k){return by[k]}),si=0,ZN=${JSON.stringify(ZONES)},zo={},now=sp&&sp.querySelector(".lx-now"),pv=d.querySelector(".lx-pv"),big=!!(w.matchMedia&&w.matchMedia("(min-width:1000px)").matches);
-// how long until December 25 begins there (ms; negative once it has), by that place's own clock
-function wait(z){try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:z,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});
-return Date.UTC(o.year,11,25)-Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)}catch(e){return null}}
-function timely(m){return m!==null&&m<=1296e5&&m>-864e5}
+${WHEN_JS}
 ZN.forEach(function(z){zo[z[0]]=z});
 (function(){var on=ZN.map(function(z){return [z[0],wait(z[2])]}).filter(function(a){return by[a[0]]&&timely(a[1])});if(!on.length)return;var a=on.filter(function(x){return x[1]<=0}).sort(function(p,q){return q[1]-p[1]}),b=on.filter(function(x){return x[1]>0}).sort(function(p,q){return p[1]-q[1]});
 seq=a.slice(0,6).concat(b.slice(0,a.length?4:10),a.slice(6),b.slice(a.length?4:10)).map(function(x){return x[0]});cur=seq[0]})();
-function when(k){var z=zo[k],m=z?wait(z[2]):null;if(!now)return;if(!timely(m)){now.textContent="";return}now.classList.toggle("soon",m>0);
-if(m<=0){var t="";try{t=", "+new Intl.DateTimeFormat("en-US",{timeZone:z[2],hour:"numeric",minute:"2-digit"}).format(new Date())}catch(e){}now.textContent="It is Christmas Day in "+z[1]+" now"+t}
-else{var n=Math.round(m/6e4),h=Math.floor(n/60);now.textContent="Christmas starts in "+z[1]+" in "+(h?h+" h ":"")+(n%60)+" min"}}
+function when(k){var z=zo[k],m=z?wait(z[2]):null;if(!now)return;now.classList.toggle("soon",m>0);now.textContent=timely(m)?says(z,m):""}
 // the box keeps one height, so nothing below it moves: a long greeting gets smaller type
 function fitSpot(){var i=sp.querySelector(".lx-spot__in"),t=i.querySelector(".lx-spot__g"),p=i.querySelector(".lx-spot__p"),z;t.style.removeProperty("font-size");p.style.removeProperty("font-size");z=parseFloat(w.getComputedStyle(t).fontSize)||30;
 while(i.scrollHeight>i.clientHeight+1&&z>17){z-=1.500;t.style.setProperty("font-size",z+"px","important");if(z<24)p.style.setProperty("font-size","15px","important")}}
@@ -252,44 +294,13 @@ i.classList.add("sw");setTimeout(function(){var a=i.querySelector("a"),t=i.query
 if(sp&&!calm())setInterval(function(){if(hold||d.hidden||w.scrollY>500||sp.contains(d.activeElement)||sp.matches(":hover"))return;spot(1)},4200);
 if(sp)spot(0);setInterval(function(){when(cur)},2e4);
 function mini(){if(big&&pv)paintCard(pv.querySelector("canvas"),by[cur],"night","")}
-// Make a card: drawn here, nothing is sent anywhere
-var C=null,ck="spanish",th="night",art=null,TH={night:["#0b1430","#27407c","#ffffff","#ffc857","#dfe6fb"],red:["#7d1219","#b5282c","#fff8ea","#ffd36b","#ffe6d2"],snow:["#cfe2f3","#f6fbff","#13224a","#b8443a","#3b4a70"]},CARS=["translate(689.7 87.9) rotate(-1.7) scale(1.45)", "translate(611.6 88.1) rotate(1.4) scale(1.45)", "translate(540.7 84.9) rotate(3.7) scale(1.45)"];
-function dlg(){if(C)return;C=d.createElement("dialog");C.id="lx-card";C.setAttribute("aria-labelledby","lx-ct");
-C.innerHTML='<button type="button" class="lx-cx" aria-label="Close">&times;</button><div class="lx-cw"><div><canvas width="1080" height="1350" role="img"></canvas></div><div><h2 id="lx-ct">Make a Christmas card</h2><label for="lx-cl">Language</label><select id="lx-cl">'+cards.map(function(c){var x=by[c.dataset.k];return '<option value="'+x.k+'">'+esc(x.n)+'</option>'}).join("")+'</select><label for="lx-cf">From (if you like)</label><input id="lx-cf" type="text" maxlength="36" autocomplete="off" placeholder="The Garcia family"><fieldset><legend>Look</legend><div class="lx-th"><button type="button" data-th="night" aria-label="Night sky" style="background:linear-gradient(#0b1430,#27407c)"></button><button type="button" data-th="red" aria-label="Christmas red" style="background:linear-gradient(#7d1219,#b5282c)"></button><button type="button" data-th="snow" aria-label="Snowy day" style="background:linear-gradient(#cfe2f3,#f6fbff)"></button></div></fieldset><button type="button" class="lx-cb go" data-do="share">Send the card</button><button type="button" class="lx-cb" data-do="save">Save the picture</button><button type="button" class="lx-cb" data-do="copy">Copy the words</button><small>The card is made on your device. The name you type is not sent to us.</small></div></div>';
-d.body.appendChild(C);
-C.querySelector("#lx-cl").addEventListener("change",function(){ck=this.value;draw()});C.querySelector("#lx-cf").addEventListener("input",draw);
-var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File(["a"],"a.png",{type:"image/png"})]}))}catch(e){}
-C.querySelector("[data-do=share]").hidden=!can;if(!can)C.querySelector("[data-do=save]").classList.add("go");
-C.addEventListener("click",function(e){if(e.target===C||e.target.closest(".lx-cx")){C.close();return}var b=e.target.closest("button");if(!b)return;if(b.dataset.th){th=b.dataset.th;draw();return}var x=by[ck],f=b.dataset.do;if(!f)return;
-if(f==="copy"){copy(x.t,function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1600)});ga("mc_copy",{language:x.k});return}
-C.querySelector("canvas").toBlob(function(bl){if(!bl)return;var nm="merry-christmas-in-"+x.k+".png";if(f==="share"){ga("mc_card_share",{language:x.k,look:th});navigator.share({files:[new File([bl],nm,{type:"image/png"})],text:x.t+". That is Merry Christmas in "+x.n+". Make your own: "+URL0}).catch(function(){})}
-else{ga("mc_card_save",{language:x.k,look:th});var a=d.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;d.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9000)}},"image/png")})}
-function openCard(k,from){ck=k;dlg();C.querySelector("select").value=k;C.showModal();C.scrollTop=0;draw();ga("mc_card_open",{language:k,place:from});
-loadArt();
-try{Promise.all([d.fonts.load("600 90px Fraunces"),d.fonts.load("800 40px Nunito")]).then(draw,draw)}catch(e){}}
-function loadArt(){if(art)return;art=1;var v=d.querySelector("#mc-events svg.mcx__scene");if(v){v=v.cloneNode(true);v.setAttribute("xmlns","http://www.w3.org/2000/svg");v.setAttribute("viewBox","395 0 400 190");v.setAttribute("preserveAspectRatio","xMidYMax meet");v.setAttribute("width","1080");v.setAttribute("height","513");v.removeAttribute("class");
-[].forEach.call(v.querySelectorAll(".xn-car"),function(c,i){if(CARS[i])c.setAttribute("transform",CARS[i])});var im=new Image();im.onload=function(){art=im;draw();mini()};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(v))}}
-function lines(c,t,W){var o=[],l="";t.split(" ").forEach(function(z){var n=l?l+" "+z:z;if(l&&c.measureText(n).width>W){o.push(l);l=z}else l=n});if(l)o.push(l);return o}
-function draw(){if(!C)return;var x=by[ck],cv=C.querySelector("canvas"),fr=C.querySelector("#lx-cf").value.trim();paintCard(cv,x,th,fr);
-cv.setAttribute("aria-label","Card preview: "+x.t+", Merry Christmas in "+x.n+(fr?", from "+fr:""));[].forEach.call(C.querySelectorAll("[data-th]"),function(b){b.setAttribute("aria-pressed",b.dataset.th===th)})}
-function paintCard(cv,x,th,fr){var c=cv.getContext("2d"),T=TH[th],W=1080,H=1350;c.setTransform(cv.width/W,0,0,cv.height/H,0,0);var g2=c.createLinearGradient(0,0,0,H),i,sz,ls;g2.addColorStop(0,T[0]);g2.addColorStop(1,T[1]);c.direction="ltr";c.globalAlpha=1;c.fillStyle=g2;c.fillRect(0,0,W,H);
-var s=7;function rn(){s=(s*16807)%2147483647;return s/2147483647}c.fillStyle=th==="snow"?"#fff":th==="red"?"#ffe6d2":"#fff";for(i=0;i<210;i++){c.globalAlpha=.25+rn()*.65;var ax=rn()*W,ay=rn()*900,ar=1.500+rn()*(th==="night"?2.600:5);if(ay>170&&ay<820&&Math.abs(ax-540)<460)continue;c.beginPath();c.arc(ax,ay,ar,0,7);c.fill()}c.globalAlpha=1;
-c.strokeStyle=th==="snow"?"#3b4a70":"rgba(0,0,0,.55)";c.lineWidth=4;c.beginPath();c.moveTo(-20,22);for(i=0;i<4;i++)c.quadraticCurveTo(i*280+120,120,i*280+260,22);c.stroke();var bl=["#f26b5e","#ffc857","#5fbf8f","#7db7e8","#f08fb0"];
-for(i=0;i<16;i++){var u=((i%4)+.5)/4,q0=i<4?-20:(Math.floor(i/4)-1)*280+260,q1=Math.floor(i/4)*280+260,qx=Math.floor(i/4)*280+120,X=(1-u)*(1-u)*q0+2*(1-u)*u*qx+u*u*q1,Y=(1-u)*(1-u)*22+2*(1-u)*u*120+u*u*22;c.fillStyle=bl[i%5];c.beginPath();c.ellipse(X,Y+17,11,16,0,0,7);c.fill()}
-if(art&&art!==1)c.drawImage(art,0,H-513,W,513);else{c.fillStyle="#fff";c.beginPath();c.moveTo(0,1180);c.quadraticCurveTo(400,1080,1080,1190);c.lineTo(1080,1350);c.lineTo(0,1350);c.fill()}
-c.textAlign="center";c.textBaseline="alphabetic";c.fillStyle=T[3];c.font='800 32px Nunito,system-ui,sans-serif';try{c.letterSpacing="5px"}catch(e){}c.fillText(("Merry Christmas in "+x.n).toUpperCase(),W/2,212,980);try{c.letterSpacing="0px"}catch(e){}
-for(sz=132;sz>44;sz-=4){c.font="600 "+sz+'px Fraunces,"Noto Serif",Georgia,serif';ls=lines(c,x.t,930);if(ls.length*sz*1.180<=330&&ls.every(function(l){return c.measureText(l).width<=930}))break}
-var top0=270+(330-ls.length*sz*1.180)/2+sz*.860;c.fillStyle=T[2];c.direction=x.r==="rtl"?"rtl":"ltr";ls.forEach(function(l,i){c.fillText(l,W/2,top0+i*sz*1.180)});c.direction="ltr";
-c.fillStyle=T[4];c.font="700 36px Nunito,system-ui,sans-serif";ls=lines(c,"Say it like this: "+x.p,900).slice(0,2);ls.forEach(function(l,i){c.fillText(l,W/2,658+i*46,960)});
-if(fr){c.fillStyle=T[3];c.font="600 50px Fraunces,Georgia,serif";c.fillText("From "+fr,W/2,ls.length>1?790:760,960)}
-c.fillStyle="#3b4a70";c.font="700 27px Nunito,system-ui,sans-serif";c.fillText("rallytakesthetrain.com",W/2,H-34)}
+${CARD_JS}
 // phones: the Christmas Live strip under the header steps aside while the search bar is stuck there
 var list=d.getElementById("lx-list"),tick=0;function stuck(){tick=0;var b=list.getBoundingClientRect(),t=top();R.classList.toggle("lx-stuck",b.top<=t+44&&b.bottom>t+120)}
 w.addEventListener("scroll",function(){if(!tick){tick=1;w.requestAnimationFrame(stuck)}},{passive:true});
 // the game: only greetings that belong to one language here
 var seen={},pool,G;cards.forEach(function(c){var t=by[c.dataset.k].t.toLowerCase();seen[t]=(seen[t]||0)+1});pool=Object.keys(by).filter(function(k){return seen[by[k].t.toLowerCase()]===1});
 function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 var box=game&&game.querySelector(".lx-in");
 function play(){G={i:0,ok:0,miss:[],qs:mix(pool).slice(0,5)};ga("mc_game_start");ask()}
 function ask(){if(G.i>=5)return end();var x=by[G.qs[G.i]],o=mix([x.k].concat(mix(pool.filter(function(k){return k!==x.k})).slice(0,3)));
