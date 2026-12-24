@@ -530,3 +530,6 @@ harry potter widget with all of the same features as the pop up". `src/hp-box.js
 between the same two ad slots, in the page's language (15 languages, `src/hp-words.js`; the book's own title in each). In other languages the
 premiere is shown in the visitor's own time. `placement` is `eve_page_box`. The terms say it is a US offer, everywhere. Rally's stream after
 a church link (`rally-out.js`) is unchanged. `HP_ON = false` brings the live box back until `LIVE_END`.
+
+**Dec 24 2026 (Matt: "hbo max free trial (eligible prime accounts)").** The button says "HBO Max Free Trial" with "(eligible Prime accounts)" under
+it, in the pop-up and every box, in all 15 languages. No length: Amazon changes it. `popup_variant` is `hp4`. `PASSPOP_TRIAL` is still the off switch.
