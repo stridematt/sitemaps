@@ -597,3 +597,9 @@ Test: `node --no-warnings worker/test/kirchentimes.test.mjs`.
 with messes.info, asked per postcode for the 24th and 25th (`/horaires/<postcode> noel 24-12-2026`). UK: 611 pages compared with
 their achurchnearyou.com events list. It runs before the church layer, so UK pages in the New York design are built from the
 corrected post; `eveTimesNote` adds the note there.
+
+### Dec 24 2026, later: Sweden, the US, Canada and churches in the wrong town
+- `eve-times-data.js` also holds Sweden (compared with svenskakyrkan.se) and US and Canadian churches whose own page gives other times today. `tongueOf` reads each American page's zone and way to write a time.
+- `church-wrong-town.js`: 64 churches filed under a town of the same name in another state (Arlington, Virginia in the Arlington, Texas guide). They leave the wrong guide, and their page gets the right town and time zone. A card with no page of its own is dropped when its address names the same town in another state (`away` in `eve-from-page.js`).
+- `rightZone` in `eve-times.js`: 18 Canadian pages outside British Columbia that said Pacific Time.
+- `tools/ce/out/dec24-fixes.sql`: the four churches whose times come from the database.

@@ -5,7 +5,10 @@
 //   - add the story, before you go, families, service notes, other Christmas events, questions and parking the page never had
 //   - replace the Dec 24 services when the church's site gives different times today, and move the "checked" date
 //   - correct an address, website, town, state or time zone the page has wrong
-import { PROFILES } from "./church-profiles-list.js";
+import { PROFILES as LIST } from "./church-profiles-list.js";
+import { WRONG_TOWN, rightTown } from "./church-wrong-town.js";
+const PROFILES = { ...LIST };
+for (const id of Object.keys(WRONG_TOWN)) PROFILES[id] = { ...rightTown(id), ...PROFILES[id] };
 
 const EVE = "2026-12-24";
 const fm = (t) => { const [h, m] = t.split(":").map(Number); return ((h + 11) % 12 + 1) + ":" + String(m).padStart(2, "0") + " " + (h < 12 ? "AM" : "PM"); };
@@ -50,10 +53,10 @@ export function withProfile(input) {
 // A city guide read from its own body: the same corrected services, church by church
 export function guideServices(churches, services, guidePath) {
   let out = services;
-  // a church filed under the wrong town leaves that town's guide
+  // a church filed under the wrong town leaves that town's guide (away: the address on its card is a town of that name in another state)
   for (let i = churches.length - 1; i >= 0; i--) {
     const c = churches[i], p = c.page_path && PROFILES[c.page_path.replace(/^.*\//, "")];
-    if (p && p.city && guidePath && p.city.path !== guidePath && churches.length > 1) { churches.splice(i, 1); out = out.filter((s) => s.church_id !== c.church_id); }
+    if (((p && p.city && guidePath && p.city.path !== guidePath) || c.away) && churches.length > 1) { churches.splice(i, 1); out = out.filter((s) => s.church_id !== c.church_id); }
   }
   for (const c of churches) {
     const id = c.page_path ? c.page_path.replace(/^.*\//, "") : "", p = PROFILES[id];
