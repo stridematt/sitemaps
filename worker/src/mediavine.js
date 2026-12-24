@@ -101,8 +101,8 @@ if(!r||r===d.body)return null;
 if(/\\brtt-post\\b/.test(r.className||"")&&r.parentElement&&r.parentElement.querySelectorAll(":scope > .rtt-post").length>1)r=r.parentElement;
 return {r:r,h:h.filter(function(x){return r.contains(x)})}}
 var CITY=!!d.querySelector("section.rtt-pe-ride");
-var EVE=/^\\/(churches|christmas-eve-services)[a-z-]*(\\/.+)?$/.test(P)&&!d.querySelector(".cp.mv-dual-edge");
-function heads(){if(EVE){var n=headsIn(700,8);return n<5?n+headsIn(320,5-n):n}
+var EVE=(w.rttEve||/^\\/(churches|christmas-eve-services)[a-z-]*(\\/.+)?$/.test(P))&&!d.querySelector(".cp.mv-dual-edge");
+function heads(){if(EVE){var h=display(),n=h<10?headsIn(700,Math.min(8,10-h)):0;return h+n<5?n+headsIn(320,5-h-n):n}
 return headsIn()}
 function headsIn(gap,max){if(!(EVE||CITY||LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&(!display()||d.querySelector(".rtt-post.flal")))))return 0;
 var o=root();if(!o)return 0;var r=o.r,GAP=gap||Math.max(900,Math.round((w.innerHeight||800)*1.1)),top=y(r),last=top,made=0,NEAR=CITY?GAP:gap?gap-20:GAP/2,MAX=max||(CITY?6:10);
@@ -110,7 +110,7 @@ var ads=[].map.call(d.querySelectorAll("aside.rtt-ad,aside.rtt-vb"),y);
 for(var i=0;i<o.h.length&&made<MAX;i++){var a=o.h[i];if(a.closest("[data-mv-skip],.rtt-post__box--support,.rtt-lc")||/\\b(988|crisis)\\b|more than a hard day/i.test(a.textContent))continue;
 if(CITY){while(a.parentElement&&a.parentElement!==r)a=a.parentElement;if(a.matches("section.rtt-pe-ride"))continue}
 else while(a.parentElement&&a.parentElement!==r&&a.parentElement.firstElementChild===a&&!a.parentElement.matches("aside,nav,a,button,li,details"))a=a.parentElement;
-var t=y(a);if(t-top<500||t-last<GAP||isAd(a.previousElementSibling))continue;
+var t=y(a);if(t-top<500||t-last<GAP||isAd(a.previousElementSibling)||(EVE&&a.previousElementSibling&&/\\bhero\\b/.test(a.previousElementSibling.className)))continue;
 var near=false;for(var k=0;k<ads.length;k++)if(Math.abs(ads[k]-t)<NEAR){near=true;break}
 if(near)continue;a.parentElement.insertBefore(mk(),a);last=t;made++}
 return made}
@@ -193,12 +193,12 @@ export function mvOrganizer(html, p) {
    guides). The form page had only the bottom banner: its body (.cevf) has no church cards or long sections for the
    site's slot scripts to work with. Two slots, outside the form so no ad sits by a field or the send button: one after
    the intro, as on the guides, and one after the questions. The first keeps its room so the form does not jump. */
-export const CHF_PATH = "/update-christmas-eve-service";
+export const CHF_PATH = "/update-christmas-eve-service", CHF_ADD = "/add-christmas-eve-service";
 export const CHF_CSS = '<style id="rtt-chf-mv">.cevf>aside.rtt-ad.rtt-ad--mv{margin:26px 0!important;text-align:center}'
   + 'html:not(.rtt-adfree):not(.rtt-kids-mode) .cevf>aside.rtt-ad.rtt-chf-top{min-height:275px!important;margin:26px 0!important}</style>';
 export function mvChurchForm(html, p) {
   const out = String(html || "");
-  if (p !== CHF_PATH || out.includes('id="rtt-chf-mv"')) return out;
+  if ((p !== CHF_PATH && p !== CHF_ADD) || out.includes('id="rtt-chf-mv"')) return out;
   const root = out.indexOf('<div class="cevf"'), top = out.indexOf('<div id="cf-done"', root), faq = out.indexOf('<section class="faq"', top);
   const end = faq > 0 ? out.indexOf("</section>", faq) : -1, h = out.indexOf("</head>");
   if (root < 0 || top < 0 || end < 0 || h < 0 || h > root) return out;   // the page was rebuilt: leave it alone

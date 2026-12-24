@@ -574,3 +574,18 @@ Matt: "make sure this page has ads on it, it is getting the most traffic" (/upda
 the city guides. It had only the bottom banner. `mvChurchForm` in `worker/src/mediavine.js` adds two `mv-ad-slot`
 containers to the served page: after the intro (with 275px kept so the form does not jump when the ad fills) and after
 the questions. None inside the form. /add-christmas-eve-service uses the same template and is not changed.
+
+## The Christmas Eve section (Dec 24 2026)
+
+Matt: "remove the house ads across the entire christmas eve section of the site and make sure all pages are optimized for
+mediavine in bulk". `worker/src/eve-ads.js` runs on every page `isEveSection` knows (about 21,400 pages, 49 folders), as it is served.
+
+- Out: the Rally banner's loader, the house promos, book, Prime, Audible and gift cards (`MV_NOHOUSE`), the header's old
+  AdSense v3 and extras placement code, and the Dec 20 "Christmas Eve services Mediavine slots" header script (two sets of slots met).
+- The book reader moves from under the title to the foot of the page (`BOOK_LAST`).
+- Slots are in the page, between whole sections or whole church cards: 5 to 10, widest spacing that still gives five. The heading
+  script in `mediavine.js` tops up to 10 (`window.rttEve`) and never puts one straight after a title block.
+- On a computer the content sits in one `mv-dual-edge` wrapper, at most 1000px wide (860px on state and tradition pages).
+- Fewer than five by nature: folder index pages with only a few posts, empty page 2s, and a few very short town lists.
+- `/add-christmas-eve-service` gets the update form's two slots (`mvChurchForm`), outside the form.
+- Test: `node --no-warnings worker/test/eveads.test.mjs`.

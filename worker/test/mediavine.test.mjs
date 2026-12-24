@@ -197,7 +197,8 @@ await t("church update form (Dec 21 2026): a slot after the intro and one after 
   assert.equal(sl[0].previousElementSibling.className, "steps"); assert.equal(sl[0].nextElementSibling.id, "cf-done");
   assert.equal(sl[1].previousElementSibling.className, "faq"); for (const a of sl) assert.equal(a.parentElement.className, "cevf");
   assert.equal(mvChurchForm(o, CHF_PATH), o);
-  assert.equal(mvChurchForm(F, "/add-christmas-eve-service"), F);
+  assert.equal(mvChurchForm(F, "/some-other-form"), F);
+  assert.equal((mvChurchForm(F, "/add-christmas-eve-service").match(/<aside class="rtt-ad rtt-ad--mv/g) || []).length, 2);   // Dec 24 2026: the add form too
   assert.equal(mvChurchForm(page("<main></main>"), CHF_PATH), page("<main></main>"));
 });
 await t("languages hub (Dec 23 2026): a slot above the search, slots between whole rows of cards, and filters never leave two ads together", async () => {

@@ -8,7 +8,8 @@ import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, liveBelow, homeFind } from "./livelink.js";
 import { addKirkus, isKirkusPath } from "./kirkus.js";
 import { cookieSlim } from "./cookiebar.js";
-import { mvInject, serveAdsTxt, ADS_MV_URL } from "./mediavine.js";   // Dec 13 2026: Mediavine targeting (docs/mediavine.md)
+import { eveAds } from "./eve-ads.js";   // Dec 24 2026: the Christmas Eve section carries no house ads, and its Mediavine slots are in the page
+import { mvInject, serveAdsTxt, ADS_MV_URL, MV_NOHOUSE } from "./mediavine.js";   // Dec 13 2026: Mediavine targeting (docs/mediavine.md)
 import { noSticky } from "./nosticky.js";
 import { hubPill } from "./hubpill.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
@@ -12018,6 +12019,7 @@ function noAdTips(html) {
 }
 function siteDietOnly(html, p) {
   const mu = MUSEUM_PATH_RE.test(p);
+  if (isEveSection(p)) { try { html = eveAds(html, MV_NOHOUSE); } catch (e) { console.log("eve ads", e && e.message); } }
   return mvInject(cookieSlim(noSticky(noAdTips(html))).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
     for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? (mu && sig === "var PROMOS=[" ? noBookPromo(m) : m) : "";
