@@ -463,3 +463,7 @@ and `time_open_s`. `passpop_click` is still sent for both, so do not add the thr
 - **Storage:** `rpp-live-*`, so people who closed the Dec 21 card see this one once.
 - **GA4:** `popup_variant` is `live1`. `rally_pass_pop` is sent each time the pop-up opens (`passpop_view` is still sent
   with it, so use one or the other).
+
+**Later that night (Matt: "make it better").** `popup_variant` is `live2`. A countdown to takeoff (9:15 UTC on Dec 24, from
+the Express page's own data), then "Rally is on his way". A line for the visitor's own time zone: he arrives just after
+midnight there, going into Christmas Day. A "Turn on sound" button (GA4 `passpop_sound`). A night sky round the video.

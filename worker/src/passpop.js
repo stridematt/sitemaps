@@ -47,7 +47,10 @@ export const PASSPOP_SKIP = /^\/(config|cart|checkout|commerce|account|s|api|sta
    card opens (a picture to tap instead for visitors who ask for reduced motion or less data). New storage names
    (rpp-live-*), so people who closed the first YouTube card still hear that it is live. It ends when Rally's trip does,
    4 AM Pacific on Christmas Day. The Short card is in git (commit eb3b2722). */
-export const PASSPOP_VARIANT = "live1";
+/* Dec 23 2026, later (Matt: "make it better"): the takeoff countdown (then "On his way"), when Rally reaches the visitor's
+   own time zone (the tracker's rule: just after midnight there), a sound button, and a night sky round the video. */
+export const PASSPOP_TAKEOFF = Date.UTC(2026, 11, 24, 9, 15);
+export const PASSPOP_VARIANT = "live2";
 export const PASSPOP_VIDEO = "vcYo67UEvMc";
 export const PASSPOP_SUB = "https://www.youtube.com/@rallytakesthetrain?sub_confirmation=1";
 export const PASSPOP_EXPRESS = "/christmas-eve-tracker";
@@ -59,10 +62,10 @@ export const PASSPOP_OWN = /^\/christmas-eve-tracker(\/|$)/;   // already there:
 export const PASSPOP_CARD = `<div class="rpp-c rpp-w" role="dialog" aria-modal="true" aria-labelledby="rpp-h" aria-describedby="rpp-n" tabindex="-1" lang="en">`
   + `<span class="rpp-grab" aria-hidden="true"></span>`
   + `<button type="button" class="rpp-x" aria-label="Close">\u00d7</button>`
-  + `<div class="rpp-v"><button type="button" class="rpp-play" aria-label="Play the live stream"><img src="https://i.ytimg.com/vi/${PASSPOP_VIDEO}/hq720.jpg" width="1280" height="720" alt="" decoding="async"><span class="rpp-tri" aria-hidden="true"></span></button></div>`
-  + `<div class="rpp-b"><p class="rpp-lv"><span aria-hidden="true"></span>Live now</p>`
+  + `<div class="rpp-v"><button type="button" class="rpp-play" aria-label="Play the live stream"><img src="https://i.ytimg.com/vi/${PASSPOP_VIDEO}/hq720.jpg" width="1280" height="720" alt="" decoding="async"><span class="rpp-tri" aria-hidden="true"></span></button><button type="button" class="rpp-snd" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Turn on sound</button></div>`
+  + `<div class="rpp-b"><p class="rpp-lv"><b><span aria-hidden="true"></span>Live now</b><i class="rpp-tk"></i></p>`
   + `<h2 id="rpp-h">Track Santa\u2019s helper Rally the corgi live this Christmas Eve</h2>`
-  + `<p class="rpp-n" id="rpp-n"><b>On Rally\u2019s Christmas Eve Express.</b> See where he is now and learn Merry Christmas, landmarks and fun facts from 104 countries.</p>`
+  + `<p class="rpp-n" id="rpp-n"><b>On Rally\u2019s Christmas Eve Express.</b> <i>229 cities in 104 countries, with Merry Christmas and a fun fact along the way.</i> <span class="rpp-wh"></span></p>`
   + `<a class="rpp-go" href="${PASSPOP_SUB}" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#b3202a"/></svg>Subscribe on YouTube<span class="rpp-sr"> (opens in a new tab)</span></a>`
   + `<a class="rpp-free" href="${PASSPOP_EXPRESS}" data-google-vignette="false">Open the Christmas Eve Express</a>`
   + `<button type="button" class="rpp-no">Not now</button></div>`
@@ -115,12 +118,17 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-free{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;margin:10px 0 0;padding:8px 14px;border:2px solid #1f5d3a;background:#fff;box-shadow:none;border-radius:999px;color:#1f5d3a!important;font:800 15.5px/1.25 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none!important;touch-action:manipulation;transition:background .15s}.rpp-free:hover{background:#eef5ef}`
   + `.rpp-no{display:block;width:100%;min-height:44px;border:0;background:transparent;color:#4f4740;font:700 14.5px/1 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}`
   // the YouTube card (Dec 21 2026; widescreen for the live stream since Dec 23): the video on top, the words and buttons under it
-  + `.rpp-w{width:min(100%,520px);padding:50px 22px 8px}`
-  + `.rpp-v{aspect-ratio:16/9;margin:0 0 14px;border-radius:14px;overflow:hidden;background:#0b1230;box-shadow:0 0 0 3px #fff,0 0 0 5px #1f5d3a,0 14px 26px -16px rgba(43,38,34,.7)}.rpp-v iframe{display:block;width:100%;height:100%;border:0}`
+  + `.rpp-w{width:min(100%,540px);padding:0 22px 8px}`
+  // the night sky behind the badge and the video, full width of the card
+  + `.rpp-w:after{content:"";position:absolute;z-index:0;left:0;right:0;top:9px;height:calc(50px + (min(100vw - 40px,540px) - 44px)*.33);background:radial-gradient(1.5px 1.5px at 12% 24%,#fff 99%,transparent),radial-gradient(1px 1px at 27% 58%,#fff 99%,transparent),radial-gradient(2px 2px at 46% 14%,#ffd76a 99%,transparent),radial-gradient(1px 1px at 63% 40%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 74% 12%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 97% 52%,#ffd76a 99%,transparent),radial-gradient(1px 1px at 2.5% 66%,#fff 99%,transparent),linear-gradient(#0b1230,#1b2c5e)}`
+  + `.rpp-w>*{z-index:1}.rpp-w .rpp-x{z-index:2;top:12px;color:#fff}.rpp-w .rpp-x:focus-visible{outline-color:#ffd76a}.rpp-w .rpp-grab{background:rgba(255,255,255,.5)}`
+  + `.rpp-v{position:relative;aspect-ratio:16/9;margin:62px 0 14px;border-radius:14px;overflow:hidden;background:#0b1230;box-shadow:0 0 0 2px #ffd76a,0 16px 30px -14px rgba(11,18,48,.8)}.rpp-v iframe{display:block;width:100%;height:100%;border:0}`
+  + `.rpp-snd{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border:0;border-radius:999px;background:#fff;color:#14203f;font:800 14.5px/1 Nunito,system-ui,sans-serif;box-shadow:0 6px 16px -4px rgba(0,0,0,.6);cursor:pointer;touch-action:manipulation}.rpp-snd[hidden]{display:none}.rpp-snd:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}`
   + `.rpp-play{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}.rpp-play img{display:block;width:100%;height:100%;object-fit:cover}`
   + `.rpp-tri{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#b3202a;box-shadow:0 0 0 3px #fff,0 10px 20px -6px rgba(0,0,0,.6)}.rpp-tri:after{content:"";position:absolute;left:23px;top:17px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}`
   + `.rpp-play:focus-visible{outline:4px solid #2b2622;outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}`
-  + `.rpp-lv{position:absolute;left:20px;top:17px;display:flex;align-items:center;gap:7px;margin:0!important;padding:4px 11px;border-radius:999px;background:#b3202a;color:#fff!important;font:800 13px/1.2 Nunito,system-ui,sans-serif}.rpp-lv span{width:8px;height:8px;border-radius:50%;background:#fff}`
+  + `.rpp-lv{position:absolute;z-index:1;left:22px;top:21px;display:flex;align-items:center;gap:10px;margin:0!important;color:#fff!important;font:800 14px/1.2 Nunito,system-ui,sans-serif}.rpp-lv b{display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:#b3202a;color:#fff;font-weight:800}.rpp-lv span{width:8px;height:8px;border-radius:50%;background:#fff;animation:rpp-pl 1.6s ease-in-out infinite}.rpp-lv i{font-style:normal;color:#ffd76a;font-variant-numeric:tabular-nums}@keyframes rpp-pl{50%{opacity:.35}}`
+  + `.rpp-wh{display:block;margin-top:7px;font-weight:800;color:#8c1c24}.rpp-wh:empty{display:none}.rpp-w .rpp-n i{font-style:normal}`
   + `.rpp-w h2{margin:0 0 6px;font-size:27px;line-height:1.12;white-space:normal}.rpp-w .rpp-n{margin-bottom:12px!important;font-size:16px;line-height:1.4}.rpp-w .rpp-n b{display:inline;margin:0}`
   + `.rpp-go svg{flex:none;margin-right:4px}.rpp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`
   // the second card: the email question
@@ -140,14 +148,15 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-n{text-align:left;font-size:16px;line-height:1.45;margin-bottom:14px!important}.rpp-n b{margin-top:6px}`
   + `.rpp-go{min-height:56px;font-size:18px}.rpp-free{min-height:52px;font-size:16px}.rpp-no{min-height:48px;font-size:15px}}`
   + `@media (max-width:359px){.rpp-c{padding-left:14px;padding-right:14px}.rpp-top{gap:9px;margin-right:36px}.rpp-top img{flex-basis:40px;width:40px;height:40px;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f5d3a}.rpp-n{font-size:15.5px}.rpp-go{font-size:17px}.rpp-free{font-size:15px}}`
-  + `@media (max-width:640px){.rpp-w{width:100%;padding:54px 16px calc(4px + env(safe-area-inset-bottom))}.rpp-lv{left:16px;top:22px}.rpp-w h2{font-size:clamp(21px,6.2vw,25px);white-space:normal}.rpp-w .rpp-n{font-size:15.5px}}`
-  + `@media (max-width:640px) and (max-height:640px){.rpp-w .rpp-go,.rpp-w .rpp-free{min-height:46px;padding-top:6px;padding-bottom:6px}.rpp-w .rpp-n{font-size:14.5px}.rpp-w .rpp-no{min-height:44px}}`
-  + `@media (min-width:641px) and (max-height:700px){.rpp-w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 22px;align-items:center;width:min(100%,780px)}.rpp-v{margin:0}.rpp-w h2{font-size:23px}}`
-  + `@media (min-width:641px) and (max-height:480px){.rpp-w .rpp-n{display:none}}`
+  + `@media (max-width:640px){.rpp-w{width:100%;padding:0 16px calc(4px + env(safe-area-inset-bottom))}.rpp-w:after{height:calc(56px + (100vw - 32px)*.33)}.rpp-v{margin-top:68px}.rpp-lv{left:16px;top:27px}.rpp-w .rpp-x{top:16px}.rpp-w h2{font-size:clamp(21px,6.2vw,25px);white-space:normal}.rpp-w .rpp-n{font-size:15.5px}}`
+  + `@media (max-width:640px) and (max-height:700px){.rpp-w .rpp-go,.rpp-w .rpp-free{min-height:46px;padding-top:6px;padding-bottom:6px}.rpp-w .rpp-n{font-size:14.5px}.rpp-w .rpp-no{min-height:44px}.rpp-w .rpp-n i{display:none}}`
+  + `@media (max-width:640px) and (max-height:600px){.rpp-v{margin-top:62px;height:138px;aspect-ratio:auto}.rpp-w:after{height:120px}}`
+  + `@media (min-width:641px) and (max-height:740px){.rpp-w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 24px;align-items:center;width:min(100%,800px);padding:64px 22px 14px}.rpp-w:after{height:48px}.rpp-v{margin:0}.rpp-w h2{font-size:24px}}`
+  + `@media (min-width:641px) and (max-height:480px){.rpp-w{padding-top:62px;padding-bottom:6px}.rpp-w .rpp-n{display:none}}`
   // short screens (a phone on its side, 200% zoom): the picture goes, the two buttons sit side by side
   + `@media (max-height:480px){.rpp-n2{display:none}.rpp-l{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.rpp-h2{margin-bottom:8px!important;font-size:22px!important}.rpp-i{height:48px;margin-bottom:8px}.rpp-sm{margin-top:6px!important;font-size:12.5px}.rpp-top img{display:none}.rpp-top{margin-bottom:6px}.rpp-n{margin-bottom:10px!important;text-align:left}.rpp-n b{display:inline;margin:0}.rpp-go,.rpp-free{min-height:48px}.rpp-free{margin-top:8px}.rpp-no{min-height:44px}}`
-  + `@media (prefers-reduced-motion:reduce){.rpp,.rpp-c,.rpp-go{transition:none!important}.rpp-c{transform:none!important}}`
-  + `@media (forced-colors:active){.rpp-c:before{display:none}.rpp-c{border:2px solid CanvasText}.rpp-go{border:2px solid ButtonText}}`
+  + `@media (prefers-reduced-motion:reduce){.rpp,.rpp-c,.rpp-go{transition:none!important}.rpp-lv span{animation:none!important}.rpp-c{transform:none!important}}`
+  + `@media (forced-colors:active){.rpp-c:before,.rpp-w:after{display:none}.rpp-w .rpp-x{color:ButtonText}.rpp-c{border:2px solid CanvasText}.rpp-go{border:2px solid ButtonText}}`
   + `html.rtt-adfree .rpp,html.rtt-kids-mode .rpp{display:none!important}`
   + `</style>`;
 
@@ -179,7 +188,7 @@ function note(how){var n=+(LS("rpp-live-closes")||0);LS("rpp-live-closes",String
 function close(how){if(!root||root.hidden)return;
 if(stage==="offer"&&how!=="click"){note(how);if(ASK&&how!=="escape"&&!LS("rpp-email")&&!(+(LS("rpp-asked")||0)>Date.now()-30*864e5)){ask(how);return}}
 else if(stage==="ask"){LS("rpp-asked",String(Date.now()));ev("passpop_ask_close",{method:how,time_open_s:secs()})}
-root.classList.remove("on");var r=root,fr=r.querySelector("iframe");if(fr)fr.remove();setTimeout(function(){r.hidden=true},260);D.removeEventListener("keydown",key,true);behind(false);
+root.classList.remove("on");var r=root,fr=r.querySelector("iframe");if(fr)fr.remove();clearInterval(tick);setTimeout(function(){r.hidden=true},260);D.removeEventListener("keydown",key,true);behind(false);
 try{if(last&&last.focus&&D.contains(last))last.focus({preventScroll:true})}catch(e){}}
 function card(html){var c=root.firstChild;c.style.transform="";c.classList.remove("rpp-w");c.innerHTML=html;c.scrollTop=0;try{c.focus({preventScroll:true})}catch(e){}return c}
 function ask(how){stage="ask";var c=card(${JSON.stringify(PASSPOP_ASK)});ev("passpop_ask_view",{from:how});c.querySelector(".rpp-f").addEventListener("submit",send)}
@@ -199,17 +208,28 @@ add("time_on_page_s",Math.round((Date.now()-t0)/1000));add("lead_id",Date.now().
 ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid","fbclid","ttclid"].forEach(function(k){add(k,qp(k))});add("ga_client_id",(ck("_ga").match(/\\d+\\.\\d+$/)||[""])[0]);
 ev("passpop_email",{time_open_s:secs()});
 try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive:true}).then(go,go)}catch(x){try{navigator.sendBeacon(HOOK,b)}catch(y){}go()}setTimeout(go,1800)}
-function play(b,auto){var f=D.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/${PASSPOP_VIDEO}?autoplay=1&playsinline=1&rel=0"+(auto?"&mute=1":"");f.title="Rally\u2019s Christmas Eve Express, live on YouTube";f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.setAttribute("allowfullscreen","");
-b.replaceWith(f);if(auto)return;try{f.focus({preventScroll:true})}catch(e){}ev("passpop_video_play",{video_id:"${PASSPOP_VIDEO}",time_open_s:secs()})}
-function key(e){if(e.key==="Escape"){e.preventDefault();close("escape")}else if(e.key==="Tab"&&root){var f=root.querySelectorAll("a[href],button,iframe,input:not(.rpp-hp)"),a=f[0],z=f[f.length-1],c=root.firstChild;if(e.shiftKey&&(D.activeElement===a||D.activeElement===c)){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}}
+var SKEW=0,tick=null;function now(){return Date.now()+SKEW}
+function when(){var d=new Date(now()),y=d.getFullYear(),m=d.getMonth(),n=d.getDate();if(y!==2026||m!==11)return "";return n===23?"He reaches your time zone just after midnight tomorrow night.":n===24?"He reaches your time zone just after midnight tonight.":n===25?"He has already been to your time zone. See where he is now.":""}
+function paint(){var t=root&&root.querySelector(".rpp-tk"),q=root&&root.querySelector(".rpp-wh");if(!t){clearInterval(tick);return}var s=Math.ceil((${PASSPOP_TAKEOFF}-now())/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;
+t.textContent=s<=0?"Rally is on his way":s<3600?"Takeoff in "+m+"m "+("0"+s%60).slice(-2)+"s":s<86400?"Takeoff in "+h+"h "+m+"m":"";var x=when();if(q.textContent!==x)q.textContent=x}
+// some browsers (iPhones) pause a video that a page button unmutes: if that happens, go back to playing without sound; the player's own sound button still works
+function sound(b){var f=root.querySelector("iframe"),o="https://www.youtube-nocookie.com",st=null;if(!f||!f.contentWindow)return;
+function say(m){try{f.contentWindow.postMessage(JSON.stringify(m),o)}catch(e){}}function run(c){say({event:"command",func:c,args:[]})}
+function hear(e){if(e.origin!==o)return;try{var d=JSON.parse(e.data);if(d.info&&d.info.playerState!==undefined)st=d.info.playerState}catch(x){}}
+W.addEventListener("message",hear);say({event:"listening",id:1});run("unMute");run("playVideo");
+setTimeout(function(){W.removeEventListener("message",hear);if(st===2){run("mute");run("playVideo")}},1500);
+b.hidden=true;try{root.firstChild.focus({preventScroll:true})}catch(e){}ev("passpop_sound",{time_open_s:secs()})}
+function play(b,auto){var f=D.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/${PASSPOP_VIDEO}?autoplay=1&playsinline=1&rel=0"+(auto?"&mute=1&enablejsapi=1&origin="+encodeURIComponent(location.origin):"");f.title="Rally\u2019s Christmas Eve Express, live on YouTube";f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.setAttribute("allowfullscreen","");
+b.replaceWith(f);if(auto){f.addEventListener("load",function(){var z=root.querySelector(".rpp-snd");if(z)z.hidden=false});return}try{f.focus({preventScroll:true})}catch(e){}ev("passpop_video_play",{video_id:"${PASSPOP_VIDEO}",time_open_s:secs()})}
+function key(e){if(e.key==="Escape"){e.preventDefault();close("escape")}else if(e.key==="Tab"&&root){var f=root.querySelectorAll("a[href],button:not([hidden]),iframe,input:not(.rpp-hp)"),a=f[0],z=f[f.length-1],c=root.firstChild;if(e.shiftKey&&(D.activeElement===a||D.activeElement===c)){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}}
 function drag(c){var y0=null,dy=0;c.addEventListener("touchstart",function(e){y0=c.scrollTop<=0&&e.touches.length===1&&!e.target.closest("a,button,input")?e.touches[0].clientY:null;dy=0},{passive:true});
 c.addEventListener("touchmove",function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0)c.style.transform="translateY("+dy+"px)"},{passive:true});
 c.addEventListener("touchend",function(){if(y0===null)return;c.style.transform="";if(dy>90)close("swipe");y0=null},{passive:true})}
 function open(){if(done||off())return;done=1;SS("rpp-live-shown","1");last=D.activeElement;tOpen=Date.now();
 root=D.createElement("div");root.className="rpp";root.innerHTML=${JSON.stringify(PASSPOP_CARD)};D.body.appendChild(root);behind(true);
-var still=(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches)||(navigator.connection&&navigator.connection.saveData);if(!still)play(root.querySelector(".rpp-play"),1);
+paint();tick=setInterval(paint,1000);var still=(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches)||(navigator.connection&&navigator.connection.saveData);if(!still)play(root.querySelector(".rpp-play"),1);
 if(BASE.device==="phone"&&!(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches))drag(root.firstChild);
-root.addEventListener("click",function(e){var t=e.target,pl=t.closest(".rpp-play");if(pl)return play(pl);if(t===root)return close("outside");if(t.closest(".rpp-x"))return close("x");if(t.closest(".rpp-no"))return close("not_now");
+root.addEventListener("click",function(e){var t=e.target,pl=t.closest(".rpp-play");if(pl)return play(pl);var sn=t.closest(".rpp-snd");if(sn)return sound(sn);if(t===root)return close("outside");if(t.closest(".rpp-x"))return close("x");if(t.closest(".rpp-no"))return close("not_now");
 var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-live-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link:a.classList.contains("rpp-go")?"subscribe":"express",link_url:a.getAttribute("href"),time_open_s:secs()});ev(a.classList.contains("rpp-go")?"rally_pop_up_yt":"rally_pop_up_click",{link_url:a.getAttribute("href"),time_open_s:secs()});promo("select_promotion");if(a.target==="_blank")setTimeout(function(){close("click")},0)}});
 D.addEventListener("keydown",key,true);
 requestAnimationFrame(function(){root.classList.add("on");try{root.firstChild.focus({preventScroll:true})}catch(e){}});
