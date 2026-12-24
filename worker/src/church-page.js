@@ -47,7 +47,7 @@ function sunset(lat, lon, dateStr, tz) {
   return Math.round(((UT + tz + 24) % 24) * 60);
 }
 
-const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;700;800&display=swap';
+export const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;700;800&display=swap';
 export const MV_SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';
 export const CHURCH_CSS = `.cp aside.mv-ad-slot:has(*){margin:30px 0 0;text-align:center;overflow:hidden}.cp .cp-notes{margin:0;padding:0 0 0 20px}.cp .cp-notes li{margin:0 0 8px}.blog-item-inner-wrapper:has(.cp){width:auto!important;max-width:940px!important;margin-left:auto!important;margin-right:auto!important}.cp-pend-near{padding:28px var(--gx,22px) 6px}.cp-pend-near h2{font-size:clamp(23px,4.6vw,30px);margin:0 0 8px}.cp-pend-near .cp-lead{margin:0 0 12px}
 .cp{--ink:#2b2622;--mut:#6f655d;--bg:#fbf5ea;--card:#fffdf8;--paper:#f7efe0;--line:#e8dccb;--red:#b8443a;--red2:#c2463f;--gold:#f2c14e;--green:#1e6b3a;font:17px/1.65 Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);max-width:900px;margin:0 auto;padding:0 0 64px}

@@ -564,3 +564,18 @@ phrases) and writes `worker/src/church-profiles-list.js`; `church-profiles.js` m
 
 The UK, Ireland, Canada, Australia and New Zealand city pages are still the old design and print the times in their own body, so a
 changed time there needs an edit to that page too.
+
+## German church pages in the New York design (Dec 24 2026)
+
+`worker/src/kirchen-page.js` redraws a page in `/kirchen-in-deutschland/` in German with the New York layout and six
+Mediavine slots, one church at a time: only a slug with an entry in `PAGES` changes. First one:
+`kirche-bredenfelde-woldegk-ot-bredenfelde-de`.
+
+- Its old 16:30 time was wrong. The parish calendar has that service in the church in Hinrichshagen and none in Bredenfelde
+  on Dec 24. `linkFix` corrects the pages that link to it (small-towns list, churches nearby).
+- The site-wide house ad opened a blank box 2,675px tall above the service times on this template. The redesigned page drops
+  its loader. The other German pages still have it, and have no in-content Mediavine slots (`EVE` in `mediavine.js` only
+  matches the English folders).
+- To add a church: read the parish's own calendar first and check the building, not just the parish name. kirche-mv.de lists a
+  service under the parish, and the church can be in another village.
+- Test: `node --no-warnings worker/test/kirchen.test.mjs`.
