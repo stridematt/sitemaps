@@ -736,9 +736,9 @@
  "de-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
-  "checked": "2026-12-18",
+  "checked": "2026-12-24",
   "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "On sale: on December 18 seats were left on December 26 at 8:30 pm, on December 27 and 28 at 7:00 and 8:30 pm and on every train December 29 to 31; December 18, 19, 20 and 23 were waitlist only (checked December 18, 2026)",
+  "tickets": "On sale: seats available Dec 26 at 8:30 pm, Dec 27 and 28 at 7:00 and 8:30 pm, Dec 29 and 30 at 7:00 pm, and Dec 31 (last night) at 5:30 and 7:00 pm (checked December 24, 2026)",
   "price": "Adults $20; seniors $19; children 2 to 12 $18; toddlers on a lap free",
   "price_low": 18,
   "price_high": 20,
@@ -1312,9 +1312,9 @@
  "ca-griffith-park-holiday-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
-  "checked": "2026-12-21",
+  "checked": "2026-12-24",
   "note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale through January 3, 2027 (closed December 24, 25 and 31); on the night of December 21 the booking calendar had December 22 and 23 sold out, then seats at 6:00, 7:00 and 8:00 pm on December 26, every entry time on December 27, and 5:00, 6:00 and 7:00 pm on December 28 (checked December 21, 2026)",
+  "tickets": "Seats available Dec 26 to Jan 3 (closed Dec 31): Sat Dec 26 at 7 and 8 pm (5 and 6 pm sold out), then 5 to 8 pm most nights (checked December 24, 2026)",
   "price": "General Entry $17.17 per person including fees (December 7 price); babies 18 months and younger free",
   "price_low": 17.17,
   "price_high": 17.17,
