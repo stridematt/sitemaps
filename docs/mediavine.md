@@ -241,6 +241,30 @@ leaves few cards above a slot, that slot steps aside so two ads never meet. Pass
 Tried on the live page in Chrome at desktop size: the top slot and all three grid slots filled with real ads. On a
 390px frame the positions were right (17 grid slots, no sideways scroll); ads filling on a real phone was not tested.
 
+## Merry Christmas languages hub: no site-wide code, ads start first (Dec 23 2026)
+
+Matt: "make the page faster and make sure there is no shared code on it so it loads the ads faster".
+`worker/src/lang-hub-lean.js`, last step of `siteDiet`, for /merry-christmas-in-different-languages only. The file's
+header says what stays, what goes and how to switch it off (`LEAN_ON`). It is a keep list: new code injection does not
+reach this page unless it is added to `KEEP`.
+
+Two things held the ads back, and they apply to every other page too: Mediavine's tag sat below the outside stylesheets
+in `<head>`, and Chrome holds an ordinary async script until the page is parsed. Here the ad code comes first and the
+tag has `fetchPriority='high'`.
+
+Measured in Chrome, phone size, 4x CPU slowdown, page as served against the new one (two runs each):
+
+| | Before | After |
+|---|---|---|
+| Mediavine starts (its settings request) | 2.5 to 2.7 s | 0.4 to 0.5 s |
+| Google's ad script requested | 3.0 to 3.1 s | 1.2 s |
+| Page load event | 7.8 to 7.9 s | 4.5 to 5.0 s |
+| JavaScript (unpacked) | 6.1 MB | 0.9 to 1.4 MB |
+| HTML (unpacked) | 1,000 KB | 572 KB |
+
+Same ad slots filled before and after on phone and computer sizes. Also checked: search, menus, language filter, cookie
+choice, account link, pass holders (no Mediavine request), a Paris visitor.
+
 ## Launch day: AdSense off (Dec 18 2026)
 
 Mediavine (Dec 18): "Looks like you're all set to launch your Mediavine ads. Feel free to remove any existing ads at
