@@ -235,7 +235,7 @@ var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-live-until",String(Date.now
 D.addEventListener("keydown",key,true);
 requestAnimationFrame(function(){root.classList.add("on");try{root.firstChild.focus({preventScroll:true})}catch(e){}});
 ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});ev("rally_pass_pop",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}
-var iv=setInterval(function(){if(done||off()){clearInterval(iv);return}if(D.hidden)return;if(busy()){lastBusy=Date.now();return}
+var iv=setInterval(function(){if(done||off()||W.__lvOn){clearInterval(iv);return}if(D.hidden)return;if(busy()){lastBusy=Date.now();return}
 if(Date.now()-t0>=CFG.afterSeconds*1000&&Date.now()-lastBusy>=CFG.quietSeconds*1000&&far()){clearInterval(iv);open()}},1000);
 })(window,document);</script>`;
 

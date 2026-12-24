@@ -53,23 +53,53 @@ ${L} a:focus-visible{outline:3px solid #ee7b6c;outline-offset:2px}
 </style>`;
 
 // straight after the box, so a copy of the page kept past LIVE_END drops the box before it is drawn
-export const LIVE_JS = `<script data-cfasync="false" id="rtt-lv-js">(function(w,d){var R=d.getElementById("rtt-lv");if(!R)return;if(Date.now()>${LIVE_END}){R.remove();var x=d.querySelector(".mc-hero .lv-go");if(x)x.remove();return}
+export const LIVE_JS = `<script data-cfasync="false" id="rtt-lv-js">(function(w,d){var R=d.getElementById("rtt-lv");if(!R)return;if(Date.now()>${LIVE_END}){var y=R.nextElementSibling;if(y&&/rtt-eve-top2/.test(y.className))y.remove();R.remove();var x=d.querySelector(".mc-hero .lv-go");if(x)x.remove();return}
 var V=R.querySelector(".lv-v"),Y=R.querySelector(".lv-y"),N=R.querySelector(".lv-n"),B=[].slice.call(R.querySelectorAll(".lv-b a"));
 function play(id,place){var b=B.filter(function(x){return x.dataset.id===id})[0],n=b.querySelector("b").textContent,f=d.createElement("iframe");
-f.title="Rally live on YouTube in "+n;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";
-V.textContent="";V.appendChild(f);B.forEach(function(x){if(x===b)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current")});Y.href=b.href;N.textContent="Playing in "+n;
+f.title=(R.querySelector("h2").lastChild.textContent||"Rally live").trim()+", "+n;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";
+V.textContent="";V.appendChild(f);B.forEach(function(x){if(x===b)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current")});Y.href=b.href;N.textContent=(R.dataset.play||"Playing in {n}").replace("{n}",n);w.__lvOn=1;
 var r=V.getBoundingClientRect(),h=d.getElementById("header"),t=h?Math.max(0,h.getBoundingClientRect().bottom):0;if(r.top<t||r.bottom>w.innerHeight)w.scrollBy({top:r.top-t-12,behavior:w.matchMedia&&w.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
-try{w.gtag&&w.gtag("event","mc_live",{language:n.toLowerCase(),place:place,page:location.pathname})}catch(e){}}
+try{w.gtag&&w.gtag("event","mc_live",{language:b.dataset.k,place:place,page:location.pathname})}catch(e){}}
 R.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-id]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();play(a.dataset.id,a.classList.contains("lv-p")?"video":"button")});
 var G=d.querySelector(".mc-hero .lv-go");if(G)G.addEventListener("click",function(e){e.preventDefault();play((R.querySelector(".lv-b [aria-current]")||B[0]).dataset.id,"hero")});
 })(window,document);</script>`;
 
-export function liveBox(key) {
-  const on = STREAMS.find((x) => x[0] === key) || STREAMS[0];
+/* Dec 24 2026 (Matt, with a screenshot of this box: "i want this card added under every h1 section ... with an ad above it and
+   below it on the christmas eve services page ... have the option to choose the language but be written in the language of that
+   page"). eve-ads.js puts it on every Christmas Eve page that has the banner. Words per language: badge, headline, button, the
+   small line over a language, the six languages (STREAMS order), under the video, YouTube link, while playing. */
+export const LIVE_WORDS = {
+  en: ["LIVE", "Rally is helping Santa deliver presents to the children of the world", "Watch live", "Watch live in", ["English", "Spanish", "French", "German", "Portuguese", "Japanese"], "Tap a language", "Open in YouTube", "Playing in {n}"],
+  de: ["LIVE", "Rally hilft dem Weihnachtsmann, den Kindern der Welt Geschenke zu bringen", "Live ansehen", "Live ansehen auf", ["Englisch", "Spanisch", "Französisch", "Deutsch", "Portugiesisch", "Japanisch"], "Sprache wählen", "Auf YouTube öffnen", "Läuft auf {n}"],
+  fr: ["EN DIRECT", "Rally aide le Père Noël à apporter des cadeaux aux enfants du monde entier", "Regarder en direct", "Regarder en direct en", ["anglais", "espagnol", "français", "allemand", "portugais", "japonais"], "Choisissez une langue", "Ouvrir dans YouTube", "Lecture en {n}"],
+  es: ["EN VIVO", "Rally ayuda a Santa Claus a llevar regalos a los niños de todo el mundo", "Ver en vivo", "Ver en vivo en", ["inglés", "español", "francés", "alemán", "portugués", "japonés"], "Elige un idioma", "Abrir en YouTube", "Reproduciendo en {n}"],
+  pt: ["AO VIVO", "Rally está ajudando o Papai Noel a levar presentes às crianças do mundo", "Assistir ao vivo", "Assistir ao vivo em", ["inglês", "espanhol", "francês", "alemão", "português", "japonês"], "Escolha um idioma", "Abrir no YouTube", "Reproduzindo em {n}"],
+  it: ["IN DIRETTA", "Rally aiuta Babbo Natale a portare i regali ai bambini di tutto il mondo", "Guarda in diretta", "Guarda in diretta in", ["inglese", "spagnolo", "francese", "tedesco", "portoghese", "giapponese"], "Scegli una lingua", "Apri su YouTube", "In riproduzione in {n}"],
+  nl: ["LIVE", "Rally helpt de Kerstman cadeautjes te brengen naar kinderen over de hele wereld", "Kijk live", "Kijk live in het", ["Engels", "Spaans", "Frans", "Duits", "Portugees", "Japans"], "Kies een taal", "Openen in YouTube", "Speelt in het {n}"],
+  sv: ["LIVE", "Rally hjälper tomten att dela ut julklappar till världens barn", "Se live", "Se live på", ["engelska", "spanska", "franska", "tyska", "portugisiska", "japanska"], "Välj språk", "Öppna i YouTube", "Spelas på {n}"],
+  nb: ["DIREKTE", "Rally hjelper julenissen med å levere gaver til barn over hele verden", "Se direkte", "Se direkte på", ["engelsk", "spansk", "fransk", "tysk", "portugisisk", "japansk"], "Velg språk", "Åpne i YouTube", "Spilles på {n}"],
+  da: ["LIVE", "Rally hjælper julemanden med at bringe gaver ud til børn i hele verden", "Se live", "Se live på", ["engelsk", "spansk", "fransk", "tysk", "portugisisk", "japansk"], "Vælg sprog", "Åbn i YouTube", "Afspilles på {n}"],
+  fi: ["SUORANA", "Rally auttaa joulupukkia viemään lahjoja maailman lapsille", "Katso suorana", "Katso suorana", ["englanniksi", "espanjaksi", "ranskaksi", "saksaksi", "portugaliksi", "japaniksi"], "Valitse kieli", "Avaa YouTubessa", "Toistetaan {n}"],
+  pl: ["NA ŻYWO", "Rally pomaga Mikołajowi rozwozić prezenty dzieciom na całym świecie", "Oglądaj na żywo", "Oglądaj na żywo", ["po angielsku", "po hiszpańsku", "po francusku", "po niemiecku", "po portugalsku", "po japońsku"], "Wybierz język", "Otwórz w YouTube", "Odtwarzanie {n}"],
+  cs: ["ŽIVĚ", "Rally pomáhá Santovi rozvážet dárky dětem po celém světě", "Sledovat živě", "Sledovat živě", ["anglicky", "španělsky", "francouzsky", "německy", "portugalsky", "japonsky"], "Vyberte jazyk", "Otevřít na YouTube", "Přehrává se {n}"],
+  ro: ["ÎN DIRECT", "Rally îl ajută pe Moș Crăciun să ducă daruri copiilor din toată lumea", "Vezi în direct", "Vezi în direct în", ["engleză", "spaniolă", "franceză", "germană", "portugheză", "japoneză"], "Alege o limbă", "Deschide în YouTube", "Se redă în {n}"],
+  ja: ["ライブ", "ラリーがサンタを手伝い、世界中の子どもたちにプレゼントを届けています", "ライブを見る", "ライブを見る", ["英語", "スペイン語", "フランス語", "ドイツ語", "ポルトガル語", "日本語"], "言語を選ぶ", "YouTubeで開く", "{n}で再生中"],
+};
+const OWN = { es: "spanish", fr: "french", de: "german", pt: "portuguese", ja: "japanese" };
+export function liveBox(key, lang) {
+  const on = STREAMS.find((x) => x[0] === (key || OWN[lang])) || STREAMS[0], W = LIVE_WORDS[lang] || LIVE_WORDS.en, name = (x) => W[4][STREAMS.indexOf(x)];
   const ext = 'target="_blank" rel="noopener"';
-  return `<section id="rtt-lv" aria-labelledby="lv-h"><h2 id="lv-h"><span>LIVE</span>Rally is helping Santa deliver presents to the children of the world</h2><div class="lv-g"><div class="lv-v"><a class="lv-p" data-id="${on[2]}" href="${watch(on[2])}" ${ext} aria-label="Watch Rally live in ${on[1]}"><img src="https://i.ytimg.com/vi/${on[2]}/hq720.jpg" alt="" width="1280" height="720" decoding="async"><b>${PLAY}Watch live</b></a></div>`
-    + `<div class="lv-b">${STREAMS.map((x) => `<a data-id="${x[2]}" href="${watch(x[2])}" ${ext}${x === on ? ' aria-current="true"' : ""}>${PLAY}<span><small>Watch live in</small> <b>${x[1]}</b></span></a>`).join("")}</div></div>`
-    + `<p class="lv-o"><span class="lv-n" aria-live="polite">Tap a language</span><a class="lv-y" href="${watch(on[2])}" ${ext}>Open in YouTube</a></p></section>`;
+  return `<section id="rtt-lv"${lang ? ` lang="${lang}"` : ""} data-play="${W[7]}" aria-labelledby="lv-h"><h2 id="lv-h"><span>${W[0]}</span>${W[1]}</h2><div class="lv-g"><div class="lv-v"><a class="lv-p" data-id="${on[2]}" href="${watch(on[2])}" ${ext} aria-label="${W[3]} ${name(on)}"><img src="https://i.ytimg.com/vi/${on[2]}/hq720.jpg" alt="" width="1280" height="720" decoding="async"${lang ? ' loading="lazy" fetchpriority="low"' : ""}><b>${PLAY}${W[2]}</b></a></div>`
+    + `<div class="lv-b">${STREAMS.map((x) => `<a data-id="${x[2]}" data-k="${x[0]}" href="${watch(x[2])}" ${ext}${x === on ? ' aria-current="true"' : ""}>${PLAY}<span><small>${W[3]}</small> <b>${name(x)}</b></span></a>`).join("")}</div></div>`
+    + `<p class="lv-o"><span class="lv-n" aria-live="polite">${W[5]}</span><a class="lv-y" href="${watch(on[2])}" ${ext}>${W[6]}</a></p></section>`;
+}
+
+const EVE_LV = `<style id="rtt-lv-eve">${L}{clear:both;width:min(100%,1000px);max-width:none;margin:22px auto!important;text-align:left;font:600 17px/1.4 Nunito,system-ui,sans-serif}${L} h2{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:0!important;text-align:left!important;text-transform:none!important}${L} h2 span{white-space:nowrap}${L} .lv-b a b{overflow-wrap:break-word}${L} p.lv-o{max-width:none!important}@container (max-width:519px){${L} .lv-b{grid-template-columns:repeat(2,minmax(0,1fr))}${L} .lv-p b{font-size:16px;min-height:46px;padding:0 15px 0 9px}}</style>`;
+// for a Christmas Eve page: the box in the page's own language ("de-CH" is de), "" once Christmas is over
+export function eveLive(tongue, now = Date.now()) {
+  if (!LIVE_ON || now >= LIVE_END) return "";
+  let l = String(tongue || "en").toLowerCase().slice(0, 2); if (l === "no" || l === "nn") l = "nb";
+  return LIVE_CSS + EVE_LV + liveBox("", LIVE_WORDS[l] ? l : "en") + LIVE_JS;
 }
 
 export function langLive(html, path, now = Date.now()) {

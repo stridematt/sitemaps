@@ -14,6 +14,7 @@
    4. On a computer the content is at most 1000px wide in one mv-dual-edge wrapper, so there is room for side ads.
    A page whose markup cannot be followed is left as it is apart from 1 (the script in mediavine.js still adds slots before
    its headings). docs/mediavine.md, test/eveads.test.mjs */
+import { eveLive } from "./lang-live.js";
 const SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';
 export const BOOK_LAST = true;
 export const EVE_MIN = 5, EVE_MAX = 10;
@@ -108,7 +109,7 @@ export function places(html, list, dead) {
   let best = [];
   // inside a list of questions only when the page has no five other places
   for (const [gap, faq] of [[900, 0], [650, 0], [450, 0], [300, 0], [180, 0], [450, 1], [180, 1], [60, 1]]) {
-    const got = []; let at = gap > 450 ? 450 - gap : 0;   // the first slot can come after one real block
+    const got = []; let at = 0;   // a slot already sits right above the page's text
     for (const s of spots) if ((faq || !s.faq) && got.length < EVE_MAX && s.y - at >= gap) { got.push(s.at); at = s.y; }
     if (got.length > best.length) best = got;
     if (best.length >= EVE_MIN) break;
@@ -148,13 +149,15 @@ function nearMe(html) {
 /* Dec 24 2026 (Matt, with a screenshot: "we need an ad on all christmas eve services pages between the section where the h1 / trees
    are and the section below"): one slot straight under the night-sky banner, with its room kept so nothing jumps when it fills.
    Pages with no banner (folder index pages, the add form) have no such place. */
-const TOP = SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-eve-top"');
+const TOP = SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-eve-top"'), TOP2 = SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-eve-top rtt-eve-top2"');
+/* Later on Dec 24 (Matt): Rally's live card goes under that slot, in the page's language, with another slot under the card. */
+const tongue = (html) => (/<div\b(?=[^>]*\bclass="(?:[^"]*\s)?(?:cev2|cev|cp)[\s"])[^>]*\blang="([a-zA-Z-]+)"/.exec(html) || [])[1];
 function topSlot(html) {
   const m = /<div\b[^>]*\bclass="blog-item-top-wrapper[^"]*"[^>]*>|<div\b[^>]*\bid="xn-night"[^>]*>/.exec(html);
   if (!m || html.includes("rtt-eve-top")) return html;
   const k = kids(html, m.index + m[0].length); if (!k) return html;
-  const e = html.indexOf(">", k.end) + 1;
-  return html.slice(0, e) + TOP + html.slice(e);
+  const e = html.indexOf(">", k.end) + 1, card = eveLive(tongue(html));
+  return html.slice(0, e) + TOP + (card ? card + TOP2 : "") + html.slice(e);
 }
 
 export function eveAds(html, noHouse = "") {
