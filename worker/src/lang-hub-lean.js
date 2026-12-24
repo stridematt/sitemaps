@@ -74,13 +74,25 @@ else setTimeout(function(){if(typeof w.__tcfapi!=="function")P.open()},8000);
 const BLOCK = /<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g;
 const nearTop = (attrs, body) => attrs + " " + body.slice(0, 900);
 
-export function langHubLean(html, path) {
+/* Dec 24 2026 (Matt: "let's make sure these pages are loading fast so that we can serve ads. can you make sure none are using
+   shared code"): the whole Christmas Eve section, about 21,400 pages, gets the same treatment (eve = true, from siteDiet).
+   Their own scripts and styles are all inside <main>. EVE_KEEP adds what the section needs outside it; pages that are not in
+   English keep the footer's translator too (EVE_LANG). docs/mediavine.md */
+export const EVE_KEEP = ['id="rtt-eve-mv"', 'id="rtt-eve-flag"'];
+const EVE_LANG = ['id="rtt-ft-i18n"'];
+const EVE_OWN = /class="(?:[^"]*\s)?(?:cev2|cev|cevf|cp|blog-list)[\s"]|id="rtt-christmas-eve-services"/;
+// the page-turning book reader on church pages (45 KB of markup, styles and script in every page): its cover instead
+const READER = /<!--RTT_HOME_BOOK-->[\s\S]*?<!--\/RTT_HOME_BOOK-->/g;
+const COVER = '<img src="/img/book/image/upload/c_limit,f_auto,q_auto,w_400/rally-takes-the-train.png" width="400" height="400" loading="lazy" decoding="async" alt="Rally Takes the Train" style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 10px 26px rgba(43,38,34,.22)">';
+export function langHubLean(html, path, eve = false) {
   const s = String(html || "");
-  const own = OWN(path || "");
+  const own = eve ? "eve" : OWN(path || "");
   if (!LEAN_ON || !own || s.includes('id="rtt-lean-js"')) return s;
   try {
     const he = s.indexOf("</head>"), ms = s.indexOf('<main id="page"'), me = s.indexOf("</main>", ms), end = s.lastIndexOf("</body>");
-    if (he < 0 || ms < he || me < 0 || end < me || !s.slice(ms, me).includes(own)) return s;
+    if (he < 0 || ms < he || me < 0 || end < me || !(eve ? EVE_OWN.test(s.slice(ms, me)) : s.slice(ms, me).includes(own))) return s;
+    const foreign = eve && (/\bclass="[^"]*\b(?:cev2|cev|cp)\b[^"]*"[^>]*\blang="(?!en)/.test(s.slice(ms, me)) || /\bdata-ke-lang="(?!en)/.test(s.slice(ms, me)));
+    const keep = eve ? KEEP.concat(EVE_KEEP, foreign ? EVE_LANG : []) : KEEP;
     const first = FIRST.map(() => "");
     const clean = (part) => part
       .replace(BLOCK, (m, tag, attrs, body) => {
@@ -89,7 +101,7 @@ export function langHubLean(html, path) {
         const i = tag === "script" ? FIRST.findIndex((sig) => body.includes(sig)) : -1;
         if (i > -1) { if (!first[i]) first[i] = m; return ""; }
         const t = nearTop(attrs, body);
-        return KEEP.some((sig) => t.includes(sig) || (tag === "script" && !sig.startsWith("id=") && body.includes(sig))) ? m : "";
+        return keep.some((sig) => t.includes(sig) || (tag === "script" && !sig.startsWith("id=") && body.includes(sig))) ? m : "";
       })
       .replace(/<link\b[^>]*rel=["']?stylesheet[^>]*>/gi, (m) => (KEEP_CSS.test(m) ? m : ""))
       .replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, "")
@@ -101,7 +113,9 @@ export function langHubLean(html, path) {
     const te = fo + wrap.index + wrap[0].length;
     let head = clean(s.slice(0, he));
     const before = clean(s.slice(he, ms)), after = clean(s.slice(me, te)) + (clean(s.slice(te, end)).match(BLOCK) || []).join("\n");
-    const main = s.slice(ms, me).replace(BLOCK, (m, tag, attrs, body) => (DROP_IN_MAIN.some((sig) => body.includes(sig)) ? "" : m));
+    const main = eve
+      ? s.slice(ms, me).replace(READER, COVER)   // any other copy of the reader keeps its script
+      : s.slice(ms, me).replace(BLOCK, (m, tag, attrs, body) => (DROP_IN_MAIN.some((sig) => body.includes(sig)) ? "" : m));
     if (MUST.some((i) => !first[i])) { console.log("lang hub lean: ad code not found, page left as it was"); return s; }
     // Chrome holds an ordinary async script until the whole page is parsed; a high priority one runs as soon as it arrives
     first[5] = first[5].replace("s.async=true;", "s.async=true;s.fetchPriority='high';");
