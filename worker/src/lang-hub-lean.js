@@ -38,7 +38,7 @@ const MUST = [0, 2, 4, 5];
 export const KEEP = [
   // styles
   "@font-face", ":root { --rh-ink", ":root{--rh-ink", "/* Header nav: keep the Buy The Book", ".rtl-ms em{", "#rtt-cy,.rh-bar--bf",
-  'id="rh-gifts-nav"', 'id="rtt-min12"', 'id="rtt-cc-slim"', 'id="rtt-mv-css"', 'id="rtt-lh-mv"', 'id="rtt-lgp-mv"', 'id="rtt-xh-css"', 'id="rtt-ss-css0"', 'id="rtt-hn-css"',
+  'id="rh-gifts-nav"', 'id="rtt-min12"', 'id="rtt-cc-slim"', 'id="rtt-mv-css"', 'id="rtt-lh-mv"', 'id="rtt-lgp-mv"', 'id="rtt-lx-css"', 'id="rtt-xh-css"', 'id="rtt-ss-css0"', 'id="rtt-hn-css"',
   'id="rtt-mm2-css"', 'id="rtt-no-ad-tips"', "/* Safety net for pass holders", "--grid-gutter", "transform-vars", ".rtt-ft {", ".rtt-ft{",
   // scripts
   "reserveSpaceForHeader.js", "var SK='rtt-nav-v2'", "localStorage.setItem('rtt_notrack'", "gtag('config', 'G-XZGK9M350Q'", "if(w.__rtlMm",
