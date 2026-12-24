@@ -10,7 +10,7 @@
    - The player is a picture until it is tapped (as in passpop.js), so the page is as fast as before. Every button is a
      real YouTube link, so they work without script too.
    - The box leaves by itself at LIVE_END, when Christmas Day is over in Hawaii. The row stays gone.
-   A stream restarted on YouTube gets a new address: change its id in STREAMS (and PASSPOP_VIDEO for the English one).
+   A stream restarted on YouTube gets a new address: change its id in STREAMS.
    Off switch: LIVE_ON. test/langlive.test.mjs    GA4: mc_live {language, place, page} */
 export const LIVE_ON = true;
 export const LIVE_END = Date.UTC(2026, 11, 26, 10);
