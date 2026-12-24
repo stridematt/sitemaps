@@ -70567,7 +70567,7 @@
    "price_low": 17.17,
    "price_high": 17.17,
    "free": false,
-   "tickets": "On sale through January 3, 2027 (closed December 24, 25 and 31); on the night of December 21 the booking calendar had December 22 and 23 sold out, then seats at 6:00, 7:00 and 8:00 pm on December 26, every entry time on December 27, and 5:00, 6:00 and 7:00 pm on December 28 (checked December 21, 2026)",
+   "tickets": "Seats available Dec 26 to Jan 3 (closed Dec 31): Sat Dec 26 at 7 and 8 pm (5 and 6 pm sold out), then 5 to 8 pm most nights (checked December 24, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 18 months and under free with a paid adult",
@@ -70796,7 +70796,8 @@
      "19:00"
     ],
     "2026-12-26": [
-     "17:00"
+     "17:00",
+     "18:00"
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
@@ -70816,7 +70817,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar on December 14, 2026: entry times 5:00, 6:00 and 7:00 pm Monday to Thursday, plus 8:00 pm Friday to Sunday. Ticket price $17.17 including fees, unchanged from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
-   "status_checked": "2026-12-21",
+   "status_checked": "2026-12-24",
    "cp_addr": "4400 Crystal Springs Dr, Los Angeles, CA 90027",
    "cp_rec": {
     "text": "Ride past thousands of holiday lights, then stop at the open-air photo area for your family’s Christmas picture. It’s the photo you’ll keep coming back to."
