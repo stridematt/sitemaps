@@ -596,3 +596,17 @@ mediavine in bulk". `worker/src/eve-ads.js` runs on every page `isEveSection` kn
 
 Dec 23 2026, late: on the languages hub and the language pages Rally's live video (`src/lang-live.js`) sits between the
 hero and the top slot, so that slot is on screen while the video plays. The video leaves by itself at `LIVE_END`.
+
+### No shared code on the Christmas Eve pages (Dec 24 2026)
+
+Matt: "make sure these pages are loading fast so that we can serve ads ... make sure none are using shared code". The language pages'
+keep list (`src/lang-hub-lean.js`) now runs on every `isEveSection` page (third argument of `langHubLean`, from `siteDiet`).
+
+- Page code about 330 KB on average in a sample of 145 pages (it was 630 to 730 KB); outside scripts 21 or 22 before, 1 or 2 after (Google
+  Analytics, and a church page's own file). About 4 MB of Squarespace scripts and the 412 KB `rtt-site-v1.js` no longer load.
+- The ad code runs first in `<head>`, above the stylesheets, and Mediavine's tag is high priority.
+- Gone with the shared code: the pop-ups, the email gate on outside links, the planner pill and bell, the Meta, TikTok and Tag Manager tags,
+  the page-turning book reader (its cover stays). Pages not in English keep the footer translator (`rtt-ft-i18n`).
+- `/christmas-eve-services-near-me` is still about 1.3 MB: that is its own list of every city.
+- Not covered: the empty second pages of a few folders. Test: `langhublean`.
+

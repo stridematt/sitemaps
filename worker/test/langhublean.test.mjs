@@ -43,5 +43,16 @@ t("language pages: the events panel, Christmas Eve box, book card and Black Frid
   assert.ok(!langPageTrim(A + more + "</ul>" + Z, P).includes("mc-more")); assert.ok(langPageTrim(A + more + "<li>x</li></ul>" + Z, P).includes("mc-more"));
   assert.equal(langPageTrim(f, "/blog/french"), f);
 });
+t("Christmas Eve section: the same treatment on every template, its own scripts kept, the footer translator only where needed", () => {
+  const mk = (m) => page().replace('<div id="mc-grid"></div>', m).replace('<script id="rtt-passpop">', '<script id="rtt-ft-i18n">tr()</script><style id="rtt-eve-mv">a{}</style><script id="rtt-passpop">');
+  const de = '<div class="mv-dual-edge cev2" lang="de-DE"><div class="ch"><!--RTT_HOME_BOOK--><section id="rtt-look-inside">reader</section><script>getElementById(\'rtt-look-inside\')</script><!--/RTT_HOME_BOOK--></div></div>';
+  const o = langHubLean(mk(de), "/kirchen-in-deutschland/x", true);
+  for (const gone of ["commerce-1", "/site.js", "rtt-passpop", "Sign up", "rtt-look-inside"]) assert.ok(!o.includes(gone), gone);
+  for (const kept of ["pageOwn()", 'id="rtt-ft-i18n"', 'id="rtt-eve-mv"', 'id="rtt-mv-js"', 'id="rtt-lean-js"', "rally-takes-the-train.png"]) assert.ok(o.includes(kept), kept);
+  for (const m of ['<div class="cp mv-dual-edge" id="c3v2"></div>', '<div class="ke-gated cev2 c2q"></div>', '<div class="mv-dual-edge cev"></div>', '<div class="blog-list x"></div>', '<article class="rtt-lp" id="rtt-christmas-eve-services"></article>', '<div class="cevf"></div>']) {
+    const e = langHubLean(mk(m), "/christmas-eve-services/x", true); assert.ok(e.includes('id="rtt-lean-js"') && !e.includes('id="rtt-ft-i18n"'), m);
+  }
+  const other = mk('<div class="empty"></div>'); assert.equal(langHubLean(other, "/churches/x", true), other); assert.equal(langHubLean(mk(de), "/blog/x"), mk(de));
+});
 t("no keep entry is empty", () => { for (const k of KEEP) assert.ok(k.length > 6, k); });
 console.log(`${n} passed`);
