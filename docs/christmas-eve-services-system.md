@@ -590,3 +590,10 @@ added, no longer listed, one cancelled) and use the same code as below.
 that use kirche-mv.de with that site's own export (the "csv" link under its day listing: name, time, church, town). 198 matched for
 Dec 24, 9 have only Christmas Day services. Only Dec 24 was compared. An entry whose old times are no longer on the page does nothing.
 Test: `node --no-warnings worker/test/kirchentimes.test.mjs`.
+
+## Dec 24 2026: France and the UK checked against today's calendars
+
+`worker/src/eve-times.js` (code) and `worker/src/eve-times-data.js` (one line per church that differs). France: 3,698 pages compared
+with messes.info, asked per postcode for the 24th and 25th (`/horaires/<postcode> noel 24-12-2026`). UK: 611 pages compared with
+their achurchnearyou.com events list. It runs before the church layer, so UK pages in the New York design are built from the
+corrected post; `eveTimesNote` adds the note there.
