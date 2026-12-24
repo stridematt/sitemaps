@@ -205,6 +205,36 @@ export function mvChurchForm(html, p) {
   const slot = (c) => `<aside class="rtt-ad rtt-ad--mv mv-ad-slot${c}" aria-label="Advertisement"></aside>`, z = end + "</section>".length;
   return out.slice(0, h) + CHF_CSS + out.slice(h, top) + slot(" rtt-chf-top") + out.slice(top, z) + slot("") + out.slice(z);
 }
+/* Dec 23 2026 (Matt: "we need ads towards the top of the page at the most engaging part"): the Merry Christmas languages
+   hub. Its first Mediavine slot was about 6,700px down, under the whole grid of language cards, because the site's slot
+   scripts look for headings and the grid has none. Now: one slot between the quick answer and the language search, with
+   its room kept so the search box does not jump, and slots in the grid between whole rows of cards, the first about 600px
+   in, then a screen and a bit apart. The search and the region buttons hide cards, so a slot with little left above it
+   steps aside then and two ads never meet. test/mediavine.test.mjs */
+export const LH_PATH = "/merry-christmas-in-different-languages";
+export const LH_CSS = '<style id="rtt-lh-mv">#mc-grid{grid-auto-flow:row dense}#mc-grid>aside.rtt-ad--mv{grid-column:1/-1;min-width:0;text-align:center}'
+  + '#mc-grid>aside.rtt-lh-out{display:none!important}'
+  + 'html:not(.rtt-adfree):not(.rtt-kids-mode) #rtt-mc-hub>aside.rtt-ad.rtt-lh-top{min-height:275px!important;margin:0 0 22px!important;text-align:center}</style>';
+export const LH_JS = `<script data-cfasync="false" id="rtt-lh-js">(function(w,d){var g=d.getElementById("mc-grid"),H=d.documentElement;
+if(!g||w.rttNoAds||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode"))return;
+var c=[].slice.call(g.querySelectorAll(":scope>.mc-hc")),GAP=Math.max(900,Math.round((w.innerHeight||800)*1.1)),s=[],at=[],i;if(c.length<12)return;
+var p=c.map(function(e){return e.offsetTop}),end=g.offsetTop+g.offsetHeight,last=g.offsetTop+600-GAP;
+for(i=1;i<c.length&&at.length<18;i++)if(p[i]>p[i-1]&&p[i]-last>=GAP&&end-p[i]>=500){at.push(c[i]);last=p[i]}
+at.forEach(function(e){var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-ad-slot";a.setAttribute("aria-label","Advertisement");g.insertBefore(a,e);s.push(a)});
+function fit(){var n=0,all=!c.some(function(e){return e.hidden}),cols=w.getComputedStyle(g).gridTemplateColumns.split(" ").length,k=g.children;
+for(var j=0;j<k.length;j++){var e=k[j];if(s.indexOf(e)<0){if(!e.hidden)n++;continue}
+var ok=all||n>=Math.max(6,cols*3);e.classList.toggle("rtt-lh-out",!ok);if(ok)n=0}}
+var q=d.getElementById("mc-q");if(q)q.addEventListener("input",function(){setTimeout(fit,0)});
+[].forEach.call(d.querySelectorAll(".mc-f"),function(b){b.addEventListener("click",function(){setTimeout(fit,0)})});
+})(window,document);</script>`;
+export function mvLangHub(html, p) {
+  const out = String(html || "");
+  if (p !== LH_PATH || out.includes('id="rtt-lh-mv"')) return out;
+  const h = out.indexOf("</head>"), root = out.indexOf('id="rtt-mc-hub"'), top = out.indexOf('<div class="mc-hub-tools"', root);
+  const none = out.indexOf('id="mc-none"', top), end = none > 0 ? out.lastIndexOf("<p", none) : -1;
+  if (h < 0 || root < h || top < 0 || end < top) return out;   // the page was rebuilt: leave it alone
+  return out.slice(0, h) + LH_CSS + out.slice(h, top) + MV_SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-lh-top"') + out.slice(top, end) + LH_JS + out.slice(end);
+}
 /* 5. Mediavine's privacy policy language (launch checklist), placed on /privacy under "Third-party sites and services",
       before "Our email list", with a line in the page's contents list. */
 export const PP_BEFORE = '<h2 id="email">';
@@ -310,7 +340,7 @@ export function mvInject(html, p) {
   let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
   if (!out.includes('id="rtt-mv-af"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_AF + out.slice(h); }
-  out = mvNoHouse(mvPrivacy(mvChurchForm(mvOrganizer(out, p), p), p));   // Dec 18 2026: city guides carry no house ads
+  out = mvNoHouse(mvPrivacy(mvLangHub(mvChurchForm(mvOrganizer(out, p), p), p), p));   // Dec 18 2026: city guides carry no house ads
   if (MV_OFF_PATHS.has(p)) return mvOff(out, p);   // Dec 18 2026: no Mediavine ads on the 27 advertised train pages
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);

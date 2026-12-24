@@ -230,6 +230,17 @@ one-column lists (`ul.rtt-rcs`, `ul.rtt-wk__list`), where the slot is a list row
 keeps its own six. A slot is a place Mediavine may use: it fills them as the reader scrolls and by its own density
 rules, so a page can show fewer ads than it has slots. Tests: `test/mvevents.test.mjs`.
 
+## Merry Christmas languages hub: ads at the top (Dec 23 2026)
+
+Matt: "we need ads towards the top of the page at the most engaging part". On /merry-christmas-in-different-languages the
+first in-content slot was about 6,700px down on a computer and 19,000px down on a phone, under the whole grid of 103
+language cards, because `heads()` only looks at headings. `mvLangHub` in `mediavine.js` adds one slot between the quick
+answer and the language search (275px kept for it, so the search box does not jump) and slots between whole rows of
+cards: the first about 600px into the grid, then a screen and a bit apart, at most 18. When a search or region button
+leaves few cards above a slot, that slot steps aside so two ads never meet. Pass holders and the kids view get none.
+Tried on the live page in Chrome at desktop size: the top slot and all three grid slots filled with real ads. On a
+390px frame the positions were right (17 grid slots, no sideways scroll); ads filling on a real phone was not tested.
+
 ## Launch day: AdSense off (Dec 18 2026)
 
 Mediavine (Dec 18): "Looks like you're all set to launch your Mediavine ads. Feel free to remove any existing ads at
