@@ -452,3 +452,14 @@ subscribe button to youtube and link to express page".
 **Matt's own event names (Dec 21 2026).** `rally_pop_up_yt` is sent when someone presses Subscribe on YouTube, and
 `rally_pop_up_click` when someone presses Open the Christmas Eve Express. Both carry `page_type`, `device`, `link_url`
 and `time_open_s`. `passpop_click` is still sent for both, so do not add the three together. Views are `passpop_view`.
+
+## Dec 23 2026: live (Matt: "we're live")
+
+- **Card:** "Live now", the live stream https://youtube.com/live/vcYo67UEvMc, "Track Santa's helper Rally the corgi live
+  this Christmas Eve", "On Rally's Christmas Eve Express", and the same two buttons.
+- **The stream starts muted when the card opens** (never before, so pages are no heavier). Visitors who ask for reduced
+  motion or less data get the picture and tap it. `passpop_video_play` counts those taps only.
+- **Ends** at 4 AM Pacific on Christmas Day, when Rally's trip is over (`PASSPOP_END`).
+- **Storage:** `rpp-live-*`, so people who closed the Dec 21 card see this one once.
+- **GA4:** `popup_variant` is `live1`. `rally_pass_pop` is sent each time the pop-up opens (`passpop_view` is still sent
+  with it, so use one or the other).

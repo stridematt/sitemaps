@@ -17,12 +17,12 @@ for (const p of ["/", "/california-events/los-angeles/best-christmas-activities"
 for (const p of ["/christmas-eve-tracker", "/christmas-eve-tracker/"]) assert.equal(passpopInject(page, p), page, "not on the Express page itself: " + p);
 assert.notEqual(passpopInject(page, "/best-christmas-gifts-for-kids"), page, "the gift guides show it now");
 const card = new JSDOM(PASSPOP_CARD).window.document;
-assert.equal(card.querySelector("h2").textContent, "Ride along on Rally\u2019s Christmas Eve Express");
-assert.equal(card.querySelectorAll(".rpp-k li").length, 4);
+assert.equal(card.querySelector("h2").textContent, "Track Santa\u2019s helper Rally the corgi live this Christmas Eve");
+assert.match(card.querySelector("#rpp-n").textContent, /^On Rally\u2019s Christmas Eve Express\./); assert.equal(PASSPOP_VIDEO, "vcYo67UEvMc", "the live stream");
 { const g = card.querySelector("a.rpp-go"); assert.equal(g.getAttribute("href"), PASSPOP_SUB); assert.match(PASSPOP_SUB, /@rallytakesthetrain\?sub_confirmation=1$/); assert.match(g.textContent, /^Subscribe on YouTube/); assert.equal(g.target, "_blank"); assert.equal(g.rel, "noopener"); }
 assert.equal(card.querySelector("a.rpp-free").getAttribute("href"), PASSPOP_EXPRESS); assert.equal(PASSPOP_EXPRESS, "/christmas-eve-tracker");
-assert.equal(card.querySelectorAll("a[href],button").length, 5); assert.equal(card.querySelectorAll("iframe").length, 0, "the player loads only when tapped");
-assert.equal(PASSPOP_END, Date.parse("2026-12-26T00:00:00-08:00")); assert.equal(PASSPOP_ASK_ON, false);
+assert.equal(card.querySelectorAll("a[href],button").length, 5); assert.equal(card.querySelectorAll("iframe").length, 0, "no player until the card opens");
+assert.equal(PASSPOP_END, Date.parse("2026-12-25T04:00:00-08:00")); assert.equal(PASSPOP_ASK_ON, false);
 // accessibility: a named, described dialog; no tiny targets
 { const dlg = card.querySelector("[role=dialog]"); assert.equal(dlg.getAttribute("aria-labelledby"), "rpp-h"); assert.ok(card.getElementById("rpp-h")); assert.ok(card.getElementById(dlg.getAttribute("aria-describedby")));
   assert.equal(card.querySelector(".rpp-x").getAttribute("aria-label"), "Close"); assert.equal(card.querySelector("img").getAttribute("alt"), "");
@@ -48,14 +48,16 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300, en
   const { w, d, card } = await run();
   assert.ok(card && card.classList.contains("on"), "opens");
   const view = w.__ev.find((e) => e[1] === "passpop_view")[2];
-  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "express1"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
+  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "live1"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
+  assert.equal(w.__ev.filter((e) => e[1] === "rally_pass_pop").length, 1, "Matt's name for a view, once");
+  assert.match(card.querySelector("iframe").src, /vcYo67UEvMc\?.*autoplay=1.*&mute=1$/, "the stream starts muted"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_video_play"), "starting by itself is not a play");
   assert.ok(w.__ev.some((e) => e[1] === "view_promotion" && e[2].promotion_id === "christmas_express_popup" && e[2].creative_name === PASSPOP_VARIANT));
   assert.ok(w.dataLayer.some((e) => e.event === "rpp_passpop_view" && e.popup_variant === PASSPOP_VARIANT));
   assert.ok(d.querySelector("main").hasAttribute("inert")); assert.ok(!card.hasAttribute("inert")); assert.ok(d.documentElement.classList.contains("rpp-lock")); assert.equal(d.activeElement, card.firstChild);
   card.querySelector(".rpp-no").click();
-  const until = +w.localStorage.getItem("rpp-yt-until"); assert.ok(Math.abs(until - Date.now() - 3 * 864e5) < 60000, "3 days");
+  const until = +w.localStorage.getItem("rpp-live-until"); assert.ok(Math.abs(until - Date.now() - 3 * 864e5) < 60000, "3 days");
   const cl = w.__ev.find((e) => e[1] === "passpop_close")[2]; assert.equal(cl.method, "not_now"); assert.ok(cl.time_open_s >= 0); assert.equal(cl.popup_variant, PASSPOP_VARIANT);
-  assert.ok(!card.classList.contains("on"), "closes at once, no email question"); assert.equal(w.localStorage.getItem("rpp-yt-closes"), "1");
+  assert.ok(!card.classList.contains("on"), "closes at once, no email question"); assert.equal(w.localStorage.getItem("rpp-live-closes"), "1");
   assert.ok(!d.querySelector("main").hasAttribute("inert")); assert.ok(!d.documentElement.classList.contains("rpp-lock"));
   w.close();
 }
@@ -74,15 +76,15 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
 { const { card, w } = await run({ scroll: false }); assert.ok(card && card.classList.contains("on"), "opens without scrolling"); assert.equal(w.__ev.find((e) => e[1] === "passpop_view")[2].scroll_pct, 0); w.close(); }
 { const { card, w } = await run({ path: "/christmas-train-rides/ohio" }); assert.equal(card, null, "never on a train page, even if the script were there"); w.close(); }
 { const { card, w } = await run({ before: (w, d) => d.documentElement.classList.add("rtt-adfree") }); assert.equal(card, null, "never for a pass holder"); w.close(); }
-{ const { card, w } = await run({ before: (w) => w.localStorage.setItem("rpp-yt-until", String(Date.now() + 5000)) }); assert.equal(card, null, "snoozed"); w.close(); }
+{ const { card, w } = await run({ before: (w) => w.localStorage.setItem("rpp-live-until", String(Date.now() + 5000)) }); assert.equal(card, null, "snoozed"); w.close(); }
 { const { card, w } = await run({ before: (w, d) => { const g = d.createElement("div"); g.setAttribute("aria-modal", "true"); g.getBoundingClientRect = () => ({ width: 300, height: 300 }); d.body.appendChild(g); } }); assert.equal(card, null, "waits while another dialog (the gift pop-up) is open"); w.close(); }
 { // the button: 30 days, and the click is counted, with which link it was
   const { w, card } = await run();
   card.querySelector(".rpp-go").addEventListener("click", (e) => e.preventDefault()); card.querySelector(".rpp-go").click();
-  assert.ok(+w.localStorage.getItem("rpp-yt-until") - Date.now() > 29 * 864e5);
+  assert.ok(+w.localStorage.getItem("rpp-live-until") - Date.now() > 29 * 864e5);
   const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; assert.equal(w.__ev.filter((e) => e[1] === "rally_pop_up_yt").length, 1); assert.ok(!w.__ev.some((e) => e[1] === "rally_pop_up_click")); assert.equal(ck.link, "subscribe"); assert.equal(ck.link_url, PASSPOP_SUB); assert.ok(ck.time_open_s >= 0); assert.equal(ck.page_type, "other");
   assert.ok(w.__ev.some((e) => e[1] === "select_promotion" && e[2].promotion_id === "christmas_express_popup")); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close"), "a click is not a close");
-  await new Promise((r) => setTimeout(r, 20)); assert.ok(!card.classList.contains("on"), "YouTube opened in a new tab, so the card goes"); assert.ok(+w.localStorage.getItem("rpp-yt-until") - Date.now() > 29 * 864e5, "still 30 days"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close")); w.close();
+  await new Promise((r) => setTimeout(r, 20)); assert.ok(!card.classList.contains("on"), "YouTube opened in a new tab, so the card goes"); assert.ok(+w.localStorage.getItem("rpp-live-until") - Date.now() > 29 * 864e5, "still 30 days"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close")); w.close();
 }
 { // the second link: the Express page, a plain link, counted the same way
   const { w, card } = await run(); let nav = true;
@@ -91,9 +93,9 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
 }
 { const { card, w } = await run({ path: "/christmas-eve-tracker" }); assert.equal(card, null, "not on the Express page, even if the script were there"); w.close(); }
 { const { card, w } = await run({ ended: true }); assert.equal(card, null, "over after Christmas Day"); w.close(); }
-{ const { card, w } = await run({ before: (w) => w.localStorage.setItem("rpp-until", String(Date.now() + 9e8)) }); assert.ok(card, "closing the old gift card does not hide this one"); w.close(); }
-{ // the video: a picture until tapped, then the player; closing takes the player away so the sound stops
-  const { w, card } = await run(); card.querySelector(".rpp-play img").click();
+{ const { card, w } = await run({ before: (w) => { w.localStorage.setItem("rpp-until", String(Date.now() + 9e8)); w.localStorage.setItem("rpp-yt-until", String(Date.now() + 9e8)); } }); assert.ok(card, "closing an earlier card does not hide this one"); w.close(); }
+{ // reduced motion: a picture until tapped, then the player, with sound; closing takes the player away so the sound stops
+  const { w, card } = await run({ before: (w) => { w.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) }); } }); assert.equal(card.querySelector("iframe"), null); card.querySelector(".rpp-play img").click(); assert.ok(!/mute=1/.test(card.querySelector("iframe").src));
   const f = card.querySelector("iframe"); assert.ok(f.src.startsWith("https://www.youtube-nocookie.com/embed/" + PASSPOP_VIDEO + "?")); assert.ok(f.title); assert.ok(!card.querySelector(".rpp-play")); assert.ok(w.__ev.some((e) => e[1] === "passpop_video_play"));
   card.querySelector(".rpp-x").click(); assert.equal(card.querySelector("iframe"), null); w.close();
 }
@@ -129,7 +131,7 @@ const submit = (w, form) => form.dispatchEvent(new w.Event("submit", { bubbles: 
   assert.equal(b.get("page"), "/california-events/los-angeles/best-christmas-activities"); assert.equal(b.get("page_type"), "guide"); assert.equal(b.get("lang"), "en"); assert.equal(b.get("consent"), PASSPOP_CONSENT); assert.ok(b.get("lead_id") && b.get("submitted_at"));
   assert.equal(card.querySelector("h2").textContent, "Check your inbox."); assert.equal(card.querySelector(".rpp-to").textContent, "mom@example.com.");
   assert.equal(card.querySelector("a.rpp-go").getAttribute("href"), "/best-christmas-gifts-for-kids");
-  assert.equal(w.localStorage.getItem("rpp-email"), "1"); assert.ok(+w.localStorage.getItem("rpp-yt-until") - Date.now() > 29 * 864e5);
+  assert.equal(w.localStorage.getItem("rpp-email"), "1"); assert.ok(+w.localStorage.getItem("rpp-live-until") - Date.now() > 29 * 864e5);
   assert.ok(w.__ev.some((e) => e[1] === "passpop_email")); assert.ok(!w.__ev.some((e) => e[1] === "generate_lead"), "generate_lead makes a header script send them to Christmas Live");
   assert.ok(!w.__ev.some((e) => e[1] === "passpop_click"), "sending is not a link click");
   card.querySelector(".rpp-no").click(); assert.ok(!card.classList.contains("on")); w.close(); }

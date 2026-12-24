@@ -42,11 +42,16 @@ export const PASSPOP_SKIP = /^\/(config|cart|checkout|commerce|account|s|api|sta
    The Short is a picture until it is tapped, then YouTube's own player (youtube-nocookie), so the pop-up adds nothing to
    page weight. Its own storage names (rpp-yt-*), so someone who closed the gift card still sees this one once. It stops
    by itself after Christmas Day (PASSPOP_END, midnight Pacific). Not shown on the Express page itself. */
-export const PASSPOP_VARIANT = "express1";
-export const PASSPOP_VIDEO = "8sVoLDLMmd8";
+/* Dec 23 2026 (Matt: "update the pop up to say track Santa's helper rally the corgi live this christmas eve on Rally's
+   Christmas Eve Express and embed the actual video", the live stream, "we're live"). The stream starts muted when the
+   card opens (a picture to tap instead for visitors who ask for reduced motion or less data). New storage names
+   (rpp-live-*), so people who closed the first YouTube card still hear that it is live. It ends when Rally's trip does,
+   4 AM Pacific on Christmas Day. The Short card is in git (commit eb3b2722). */
+export const PASSPOP_VARIANT = "live1";
+export const PASSPOP_VIDEO = "vcYo67UEvMc";
 export const PASSPOP_SUB = "https://www.youtube.com/@rallytakesthetrain?sub_confirmation=1";
 export const PASSPOP_EXPRESS = "/christmas-eve-tracker";
-export const PASSPOP_END = Date.UTC(2026, 11, 26, 8);
+export const PASSPOP_END = Date.UTC(2026, 11, 25, 12);
 export const PASSPOP_GIFTS = "/best-christmas-gifts-for-kids";
 export const PASSPOP_DECOR = "/gift-guides/best-christmas-decorations";
 export const PASSPOP_OWN = /^\/christmas-eve-tracker(\/|$)/;   // already there: no pop-up
@@ -54,14 +59,10 @@ export const PASSPOP_OWN = /^\/christmas-eve-tracker(\/|$)/;   // already there:
 export const PASSPOP_CARD = `<div class="rpp-c rpp-w" role="dialog" aria-modal="true" aria-labelledby="rpp-h" aria-describedby="rpp-n" tabindex="-1" lang="en">`
   + `<span class="rpp-grab" aria-hidden="true"></span>`
   + `<button type="button" class="rpp-x" aria-label="Close">\u00d7</button>`
-  + `<div class="rpp-v"><button type="button" class="rpp-play" aria-label="Play the video, 41 seconds"><img src="https://i.ytimg.com/vi/${PASSPOP_VIDEO}/oardefault.jpg" width="1080" height="1920" alt="" decoding="async"><span class="rpp-tri" aria-hidden="true"></span></button></div>`
-  + `<div class="rpp-b"><h2 id="rpp-h">Ride along on Rally\u2019s Christmas Eve Express</h2>`
-  + `<p class="rpp-n" id="rpp-n">Follow Rally the corgi live as he delivers presents to 229 cities. Free to watch on YouTube.</p>`
-  + `<div class="rpp-k"><h3>What kids learn on the way</h3><ul>`
-  + `<li><b>Languages:</b> Merry Christmas at every stop</li>`
-  + `<li><b>Geography:</b> landmarks in 104 countries</li>`
-  + `<li><b>Time zones:</b> watch midnight circle the globe</li>`
-  + `<li><b>Culture:</b> a Christmas fact for each country</li></ul></div>`
+  + `<div class="rpp-v"><button type="button" class="rpp-play" aria-label="Play the live stream"><img src="https://i.ytimg.com/vi/${PASSPOP_VIDEO}/hq720.jpg" width="1280" height="720" alt="" decoding="async"><span class="rpp-tri" aria-hidden="true"></span></button></div>`
+  + `<div class="rpp-b"><p class="rpp-lv"><span aria-hidden="true"></span>Live now</p>`
+  + `<h2 id="rpp-h">Track Santa\u2019s helper Rally the corgi live this Christmas Eve</h2>`
+  + `<p class="rpp-n" id="rpp-n"><b>On Rally\u2019s Christmas Eve Express.</b> See where he is now and learn Merry Christmas, landmarks and fun facts from 104 countries.</p>`
   + `<a class="rpp-go" href="${PASSPOP_SUB}" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#b3202a"/></svg>Subscribe on YouTube<span class="rpp-sr"> (opens in a new tab)</span></a>`
   + `<a class="rpp-free" href="${PASSPOP_EXPRESS}" data-google-vignette="false">Open the Christmas Eve Express</a>`
   + `<button type="button" class="rpp-no">Not now</button></div>`
@@ -113,14 +114,14 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-go:focus-visible,.rpp-x:focus-visible,.rpp-no:focus-visible,.rpp-free:focus-visible{outline:3px solid #2b2622;outline-offset:2px}`
   + `.rpp-free{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;margin:10px 0 0;padding:8px 14px;border:2px solid #1f5d3a;background:#fff;box-shadow:none;border-radius:999px;color:#1f5d3a!important;font:800 15.5px/1.25 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none!important;touch-action:manipulation;transition:background .15s}.rpp-free:hover{background:#eef5ef}`
   + `.rpp-no{display:block;width:100%;min-height:44px;border:0;background:transparent;color:#4f4740;font:700 14.5px/1 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}`
-  // Dec 21 2026: the YouTube card. Two columns on computers; on phones the video sits beside the headline and grows when played
-  + `.rpp-w{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 24px;align-items:center;width:min(100%,680px);padding:30px 24px 14px}`
-  + `.rpp-v{aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#14251c;box-shadow:0 0 0 3px #fff,0 0 0 6px #1f5d3a,0 16px 30px -16px rgba(43,38,34,.7)}.rpp-v iframe{display:block;width:100%;height:100%;border:0}`
+  // the YouTube card (Dec 21 2026; widescreen for the live stream since Dec 23): the video on top, the words and buttons under it
+  + `.rpp-w{width:min(100%,520px);padding:50px 22px 8px}`
+  + `.rpp-v{aspect-ratio:16/9;margin:0 0 14px;border-radius:14px;overflow:hidden;background:#0b1230;box-shadow:0 0 0 3px #fff,0 0 0 5px #1f5d3a,0 14px 26px -16px rgba(43,38,34,.7)}.rpp-v iframe{display:block;width:100%;height:100%;border:0}`
   + `.rpp-play{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}.rpp-play img{display:block;width:100%;height:100%;object-fit:cover}`
   + `.rpp-tri{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#b3202a;box-shadow:0 0 0 3px #fff,0 10px 20px -6px rgba(0,0,0,.6)}.rpp-tri:after{content:"";position:absolute;left:23px;top:17px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}`
   + `.rpp-play:focus-visible{outline:4px solid #2b2622;outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}`
-  + `.rpp-w h2{margin:0 26px 8px 0;font-size:28px;white-space:normal}.rpp-w .rpp-n{margin-bottom:12px!important;font-size:16px;line-height:1.4}`
-  + `.rpp-k h3{margin:0 0 6px;font:800 15px/1.2 Nunito,system-ui,sans-serif;letter-spacing:0;color:#1f5d3a}.rpp-k ul{margin:0 0 14px;padding:0;list-style:none}.rpp-k li{position:relative;margin:0 0 5px;padding:0 0 0 22px;font:600 15px/1.35 Nunito,system-ui,sans-serif;color:#2b2622}.rpp-k li:before{content:"";position:absolute;left:4px;top:3px;width:5px;height:10px;border:solid #1f5d3a;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}.rpp-k li b{font-weight:800}`
+  + `.rpp-lv{position:absolute;left:20px;top:17px;display:flex;align-items:center;gap:7px;margin:0!important;padding:4px 11px;border-radius:999px;background:#b3202a;color:#fff!important;font:800 13px/1.2 Nunito,system-ui,sans-serif}.rpp-lv span{width:8px;height:8px;border-radius:50%;background:#fff}`
+  + `.rpp-w h2{margin:0 0 6px;font-size:27px;line-height:1.12;white-space:normal}.rpp-w .rpp-n{margin-bottom:12px!important;font-size:16px;line-height:1.4}.rpp-w .rpp-n b{display:inline;margin:0}`
   + `.rpp-go svg{flex:none;margin-right:4px}.rpp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`
   // the second card: the email question
   + `.rpp-h2{margin:6px 40px 10px 0!important;font-size:clamp(23px,6.2vw,28px)!important;white-space:normal!important}.rpp-to{display:block!important;margin:2px 0 0!important;color:#2b2622!important;overflow-wrap:anywhere}`
@@ -139,10 +140,10 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-n{text-align:left;font-size:16px;line-height:1.45;margin-bottom:14px!important}.rpp-n b{margin-top:6px}`
   + `.rpp-go{min-height:56px;font-size:18px}.rpp-free{min-height:52px;font-size:16px}.rpp-no{min-height:48px;font-size:15px}}`
   + `@media (max-width:359px){.rpp-c{padding-left:14px;padding-right:14px}.rpp-top{gap:9px;margin-right:36px}.rpp-top img{flex-basis:40px;width:40px;height:40px;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f5d3a}.rpp-n{font-size:15.5px}.rpp-go{font-size:17px}.rpp-free{font-size:15px}}`
-  + `@media (max-width:640px){.rpp-w{width:100%;grid-template-columns:112px minmax(0,1fr);gap:0 16px;padding:32px 16px calc(4px + env(safe-area-inset-bottom))}.rpp-b{display:contents}.rpp-b>*{grid-column:1/-1}.rpp-v{grid-column:1;grid-row:1/3;margin:3px 0 16px 5px}.rpp-w h2{grid-column:2;grid-row:1;align-self:end;margin:0 24px 6px 0;font-size:clamp(20px,5.9vw,24px);white-space:normal}.rpp-w .rpp-n{grid-column:2;grid-row:2;align-self:start;font-size:15px}.rpp-tri{transform:scale(.8)}`
-  + `.rpp-w.rpp-on .rpp-v{grid-column:1/-1;grid-row:1;justify-self:center;width:auto;height:min(56dvh,480px);margin:6px 0 16px}.rpp-w.rpp-on h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.rpp-w.rpp-on .rpp-n,.rpp-w.rpp-on .rpp-k{display:none}}`
-  + `@media (max-width:640px) and (max-height:640px){.rpp-w{grid-template-columns:84px minmax(0,1fr)}.rpp-k h3{display:none}.rpp-k li{font-size:14px;margin-bottom:3px}.rpp-k ul{margin-bottom:10px}}`
-  + `@media (min-width:641px) and (max-height:600px){.rpp-w{grid-template-columns:150px 1fr;padding-top:24px;padding-bottom:16px}.rpp-k{display:none}.rpp-w h2{font-size:24px}}`
+  + `@media (max-width:640px){.rpp-w{width:100%;padding:54px 16px calc(4px + env(safe-area-inset-bottom))}.rpp-lv{left:16px;top:22px}.rpp-w h2{font-size:clamp(21px,6.2vw,25px);white-space:normal}.rpp-w .rpp-n{font-size:15.5px}}`
+  + `@media (max-width:640px) and (max-height:640px){.rpp-w .rpp-go,.rpp-w .rpp-free{min-height:46px;padding-top:6px;padding-bottom:6px}.rpp-w .rpp-n{font-size:14.5px}.rpp-w .rpp-no{min-height:44px}}`
+  + `@media (min-width:641px) and (max-height:700px){.rpp-w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 22px;align-items:center;width:min(100%,780px)}.rpp-v{margin:0}.rpp-w h2{font-size:23px}}`
+  + `@media (min-width:641px) and (max-height:480px){.rpp-w .rpp-n{display:none}}`
   // short screens (a phone on its side, 200% zoom): the picture goes, the two buttons sit side by side
   + `@media (max-height:480px){.rpp-n2{display:none}.rpp-l{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.rpp-h2{margin-bottom:8px!important;font-size:22px!important}.rpp-i{height:48px;margin-bottom:8px}.rpp-sm{margin-top:6px!important;font-size:12.5px}.rpp-top img{display:none}.rpp-top{margin-bottom:6px}.rpp-n{margin-bottom:10px!important;text-align:left}.rpp-n b{display:inline;margin:0}.rpp-go,.rpp-free{min-height:48px}.rpp-free{margin-top:8px}.rpp-no{min-height:44px}}`
   + `@media (prefers-reduced-motion:reduce){.rpp,.rpp-c,.rpp-go{transition:none!important}.rpp-c{transform:none!important}}`
@@ -165,7 +166,7 @@ function kind(){return P==="/"?"home":/\\/this-weekend$/.test(P)?"weekend":/-eve
 var BASE={popup_variant:${JSON.stringify(PASSPOP_VARIANT)},page_type:kind(),device:W.matchMedia&&W.matchMedia("(max-width:640px)").matches?"phone":"computer",promo:"none"};
 function ev(n,p){var o={},k;for(k in BASE)o[k]=BASE[k];for(k in (p||{}))o[k]=p[k];try{if(W.gtag)W.gtag("event",n,o)}catch(e){}try{var dl={event:"rpp_"+n};for(k in o)dl[k]=o[k];(W.dataLayer=W.dataLayer||[]).push(dl)}catch(e){}}
 function promo(n){try{if(W.gtag)W.gtag("event",n,{promotion_id:"christmas_express_popup",promotion_name:"Christmas Eve Express on YouTube pop-up",creative_name:BASE.popup_variant,creative_slot:BASE.page_type})}catch(e){}}
-if(off()||SS("rpp-yt-shown")||+(LS("rpp-yt-until")||0)>Date.now())return;
+if(off()||SS("rpp-live-shown")||+(LS("rpp-live-until")||0)>Date.now())return;
 var t0=Date.now(),lastBusy=Date.now(),root=null,last=null,done=0,tOpen=0,hid=[],stage="offer",ASK=${PASSPOP_ASK_ON?"true":"false"},HOOK=${JSON.stringify(PASSPOP_HOOK)};
 function secs(){return Math.round((Date.now()-tOpen)/1000)}
 function busy(){var f=D.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return true;
@@ -174,20 +175,20 @@ return [].some.call(D.querySelectorAll('#ke-gate,#rtt-af-ask,#rxp.on,.rtb.open,.
 function pct(){var h=Math.max(1,E.scrollHeight-W.innerHeight);return Math.max(0,Math.min(1,(W.pageYOffset||E.scrollTop||0)/h))}
 function far(){return pct()>=CFG.scroll||E.scrollHeight<=W.innerHeight*1.5}
 function behind(on){if(on){[].forEach.call(D.body.children,function(el){if(el===root||el.tagName==="SCRIPT"||el.tagName==="STYLE"||el.id==="cmpwrapper"||el.hasAttribute("inert"))return;el.setAttribute("inert","");hid.push(el)});E.classList.add("rpp-lock")}else{hid.forEach(function(el){el.removeAttribute("inert")});hid=[];E.classList.remove("rpp-lock")}}
-function note(how){var n=+(LS("rpp-yt-closes")||0);LS("rpp-yt-closes",String(n+1));LS("rpp-yt-until",String(Date.now()+CFG.snoozeDays[Math.min(n,CFG.snoozeDays.length-1)]*864e5));ev("passpop_close",{method:how,time_open_s:secs()})}
+function note(how){var n=+(LS("rpp-live-closes")||0);LS("rpp-live-closes",String(n+1));LS("rpp-live-until",String(Date.now()+CFG.snoozeDays[Math.min(n,CFG.snoozeDays.length-1)]*864e5));ev("passpop_close",{method:how,time_open_s:secs()})}
 function close(how){if(!root||root.hidden)return;
 if(stage==="offer"&&how!=="click"){note(how);if(ASK&&how!=="escape"&&!LS("rpp-email")&&!(+(LS("rpp-asked")||0)>Date.now()-30*864e5)){ask(how);return}}
 else if(stage==="ask"){LS("rpp-asked",String(Date.now()));ev("passpop_ask_close",{method:how,time_open_s:secs()})}
 root.classList.remove("on");var r=root,fr=r.querySelector("iframe");if(fr)fr.remove();setTimeout(function(){r.hidden=true},260);D.removeEventListener("keydown",key,true);behind(false);
 try{if(last&&last.focus&&D.contains(last))last.focus({preventScroll:true})}catch(e){}}
-function card(html){var c=root.firstChild;c.style.transform="";c.classList.remove("rpp-w","rpp-on");c.innerHTML=html;c.scrollTop=0;try{c.focus({preventScroll:true})}catch(e){}return c}
+function card(html){var c=root.firstChild;c.style.transform="";c.classList.remove("rpp-w");c.innerHTML=html;c.scrollTop=0;try{c.focus({preventScroll:true})}catch(e){}return c}
 function ask(how){stage="ask";var c=card(${JSON.stringify(PASSPOP_ASK)});ev("passpop_ask_view",{from:how});c.querySelector(".rpp-f").addEventListener("submit",send)}
 function qp(k){try{return new URLSearchParams(location.search).get(k)||""}catch(e){return ""}}
 function ck(k){var m=D.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?m[1]:""}
 function send(e){e.preventDefault();var f=e.target,em=f.querySelector(".rpp-i"),er=f.querySelector(".rpp-er"),bt=f.querySelector(".rpp-send"),email=(em.value||"").trim().toLowerCase();
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){em.setAttribute("aria-invalid","true");er.textContent="Please enter a valid email.";em.focus();ev("passpop_email_error",{});return}
 em.removeAttribute("aria-invalid");er.textContent="";if(bt.disabled)return;bt.disabled=true;bt.textContent="One moment\u2026";
-var fin=0,go=function(){if(fin)return;fin=1;stage="thanks";LS("rpp-email","1");LS("rpp-yt-until",String(Date.now()+CFG.clickDays*864e5));var c=card(${JSON.stringify(PASSPOP_THANKS)});c.querySelector(".rpp-to").textContent=email+"."};
+var fin=0,go=function(){if(fin)return;fin=1;stage="thanks";LS("rpp-email","1");LS("rpp-live-until",String(Date.now()+CFG.clickDays*864e5));var c=card(${JSON.stringify(PASSPOP_THANKS)});c.querySelector(".rpp-to").textContent=email+"."};
 if(f.querySelector(".rpp-hp").value){go();return}
 var b=new URLSearchParams(),add=function(k,v){if(v!==undefined&&v!==null&&v!=="")b.set(k,v)};
 add("email",email);add("lang","en");add("locale",E.getAttribute("lang")||"en-US");add("page",location.pathname);add("page_url",location.origin+location.pathname);add("page_title",D.title);add("page_type",BASE.page_type);
@@ -198,20 +199,21 @@ add("time_on_page_s",Math.round((Date.now()-t0)/1000));add("lead_id",Date.now().
 ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid","fbclid","ttclid"].forEach(function(k){add(k,qp(k))});add("ga_client_id",(ck("_ga").match(/\\d+\\.\\d+$/)||[""])[0]);
 ev("passpop_email",{time_open_s:secs()});
 try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive:true}).then(go,go)}catch(x){try{navigator.sendBeacon(HOOK,b)}catch(y){}go()}setTimeout(go,1800)}
-function play(b){var f=D.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/${PASSPOP_VIDEO}?autoplay=1&playsinline=1&rel=0";f.title="Rally\u2019s Christmas Eve Express, a 41 second video";f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.setAttribute("allowfullscreen","");
-root.firstChild.classList.add("rpp-on");b.replaceWith(f);root.firstChild.scrollTop=0;try{f.focus({preventScroll:true})}catch(e){}ev("passpop_video_play",{video_id:"${PASSPOP_VIDEO}",time_open_s:secs()})}
+function play(b,auto){var f=D.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/${PASSPOP_VIDEO}?autoplay=1&playsinline=1&rel=0"+(auto?"&mute=1":"");f.title="Rally\u2019s Christmas Eve Express, live on YouTube";f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.setAttribute("allowfullscreen","");
+b.replaceWith(f);if(auto)return;try{f.focus({preventScroll:true})}catch(e){}ev("passpop_video_play",{video_id:"${PASSPOP_VIDEO}",time_open_s:secs()})}
 function key(e){if(e.key==="Escape"){e.preventDefault();close("escape")}else if(e.key==="Tab"&&root){var f=root.querySelectorAll("a[href],button,iframe,input:not(.rpp-hp)"),a=f[0],z=f[f.length-1],c=root.firstChild;if(e.shiftKey&&(D.activeElement===a||D.activeElement===c)){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}}
 function drag(c){var y0=null,dy=0;c.addEventListener("touchstart",function(e){y0=c.scrollTop<=0&&e.touches.length===1&&!e.target.closest("a,button,input")?e.touches[0].clientY:null;dy=0},{passive:true});
 c.addEventListener("touchmove",function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0)c.style.transform="translateY("+dy+"px)"},{passive:true});
 c.addEventListener("touchend",function(){if(y0===null)return;c.style.transform="";if(dy>90)close("swipe");y0=null},{passive:true})}
-function open(){if(done||off())return;done=1;SS("rpp-yt-shown","1");last=D.activeElement;tOpen=Date.now();
+function open(){if(done||off())return;done=1;SS("rpp-live-shown","1");last=D.activeElement;tOpen=Date.now();
 root=D.createElement("div");root.className="rpp";root.innerHTML=${JSON.stringify(PASSPOP_CARD)};D.body.appendChild(root);behind(true);
+var still=(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches)||(navigator.connection&&navigator.connection.saveData);if(!still)play(root.querySelector(".rpp-play"),1);
 if(BASE.device==="phone"&&!(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches))drag(root.firstChild);
 root.addEventListener("click",function(e){var t=e.target,pl=t.closest(".rpp-play");if(pl)return play(pl);if(t===root)return close("outside");if(t.closest(".rpp-x"))return close("x");if(t.closest(".rpp-no"))return close("not_now");
-var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-yt-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link:a.classList.contains("rpp-go")?"subscribe":"express",link_url:a.getAttribute("href"),time_open_s:secs()});ev(a.classList.contains("rpp-go")?"rally_pop_up_yt":"rally_pop_up_click",{link_url:a.getAttribute("href"),time_open_s:secs()});promo("select_promotion");if(a.target==="_blank")setTimeout(function(){close("click")},0)}});
+var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-live-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link:a.classList.contains("rpp-go")?"subscribe":"express",link_url:a.getAttribute("href"),time_open_s:secs()});ev(a.classList.contains("rpp-go")?"rally_pop_up_yt":"rally_pop_up_click",{link_url:a.getAttribute("href"),time_open_s:secs()});promo("select_promotion");if(a.target==="_blank")setTimeout(function(){close("click")},0)}});
 D.addEventListener("keydown",key,true);
 requestAnimationFrame(function(){root.classList.add("on");try{root.firstChild.focus({preventScroll:true})}catch(e){}});
-ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}
+ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});ev("rally_pass_pop",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}
 var iv=setInterval(function(){if(done||off()){clearInterval(iv);return}if(D.hidden)return;if(busy()){lastBusy=Date.now();return}
 if(Date.now()-t0>=CFG.afterSeconds*1000&&Date.now()-lastBusy>=CFG.quietSeconds*1000&&far()){clearInterval(iv);open()}},1000);
 })(window,document);</script>`;
