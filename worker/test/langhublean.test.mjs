@@ -14,7 +14,7 @@ const page = (ad = AD) => `<html><head><meta charset="utf-8"><title>T</title><li
   + `<div id="popup">Sign up</div><template><b>gate</b></template><script src="/site.js"></script><script id="rtt-mv-js">slots()</script><script id="rtt-passpop">pop()</script></body></html>`;
 t("only the keep list, the page's own code and structured data stay", () => {
   const o = langHubLean(page(), LEAN_PATH);
-  for (const gone of ["commerce-1", "nobody listed", "/site.js", "rtt-passpop", "Sign up", "gate"]) assert.ok(!o.includes(gone), gone);
+  for (const gone of ["commerce-1", "nobody listed", "/site.js", "Sign up", "gate"]) assert.ok(!o.includes(gone), gone);
   for (const kept of ["site.css", "gtag/js", 'id="rtt-hn"', 'id="rtt-hn-css"', "pageOwn()", '{"a":1}', 'id="rtt-mv-js"', 'class="rtt-ft"', "canonical", 'id="rtt-lean-js"']) assert.ok(o.includes(kept), kept);
 });
 t("the ad code runs first, in order, before any stylesheet, and Mediavine's tag is high priority", () => {
@@ -29,7 +29,7 @@ t("other pages, a second pass, and a page whose ad code, footer or grid is missi
 });
 t("language pages get the same treatment; archives and other posts do not", () => {
   const own = page().replace('id="mc-grid"', 'id="rtt-post-merry-christmas-french"'), o = langHubLean(own, "/merry-christmas/french");
-  assert.ok(o.includes('id="rtt-lean-js"') && !o.includes("commerce-1") && !o.includes("rtt-passpop") && o.includes("pageOwn()"));
+  assert.ok(o.includes('id="rtt-lean-js"') && !o.includes("commerce-1") && o.includes("rtt-passpop") && o.includes("pageOwn()"));
   assert.equal(langHubLean(page(), "/merry-christmas/french"), page());
   for (const p of ["/merry-christmas", "/merry-christmas/category/europe", "/blog/french"]) assert.equal(langHubLean(own, p), own);
 });
@@ -47,7 +47,7 @@ t("Christmas Eve section: the same treatment on every template, its own scripts 
   const mk = (m) => page().replace('<div id="mc-grid"></div>', m).replace('<script id="rtt-passpop">', '<script id="rtt-ft-i18n">tr()</script><style id="rtt-eve-mv">a{}</style><script id="rtt-passpop">');
   const de = '<div class="mv-dual-edge cev2" lang="de-DE"><div class="ch"><!--RTT_HOME_BOOK--><section id="rtt-look-inside">reader</section><script>getElementById(\'rtt-look-inside\')</script><!--/RTT_HOME_BOOK--></div></div>';
   const o = langHubLean(mk(de), "/kirchen-in-deutschland/x", true);
-  for (const gone of ["commerce-1", "/site.js", "rtt-passpop", "Sign up", "rtt-look-inside"]) assert.ok(!o.includes(gone), gone);
+  for (const gone of ["commerce-1", "/site.js", "Sign up", "rtt-look-inside"]) assert.ok(!o.includes(gone), gone);
   for (const kept of ["pageOwn()", 'id="rtt-ft-i18n"', 'id="rtt-eve-mv"', 'id="rtt-mv-js"', 'id="rtt-lean-js"', "rally-takes-the-train.png"]) assert.ok(o.includes(kept), kept);
   for (const m of ['<div class="cp mv-dual-edge" id="c3v2"></div>', '<div class="ke-gated cev2 c2q"></div>', '<div class="mv-dual-edge cev"></div>', '<div class="blog-list x"></div>', '<article class="rtt-lp" id="rtt-christmas-eve-services"></article>', '<div class="cevf"></div>']) {
     const e = langHubLean(mk(m), "/christmas-eve-services/x", true); assert.ok(e.includes('id="rtt-lean-js"') && !e.includes('id="rtt-ft-i18n"'), m);

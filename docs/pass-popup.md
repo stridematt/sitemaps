@@ -471,3 +471,10 @@ midnight there, going into Christmas Day. A "Turn on sound" button (GA4 `passpop
 **Dec 23 2026, 10:54 PM.** The main button is "Watch live on YouTube" and opens the stream (`PASSPOP_WATCH`, built from
 `PASSPOP_VIDEO`); it was Subscribe. `popup_variant` is `live3`. `rally_pop_up_yt` now counts presses of this button, and
 `passpop_click` has `link` `watch`.
+
+## Dec 24 2026: on the Christmas Eve and language pages too, and the live stream after a church link
+
+- The pop-up is on `KEEP` in `src/lang-hub-lean.js`, so the pages served without the site-wide code have it again.
+- `src/rally-out.js`: on every Christmas Eve page, a tap on a church's site or directions opens in a new tab and our tab turns into
+  Rally's live stream (the page's language where there is a stream). Our tab stays on our site; it is not sent to youtube.com
+  by itself. Once a visit. Ends with the pop-up at `PASSPOP_END`. Off switch: `RALLY_OUT_ON`.
