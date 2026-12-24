@@ -84,6 +84,9 @@
 // and below it in the phone menu. It is not in Squarespace's navigation, so the script adds it, copying the Christmas
 // Events item so it looks the same. From 920 to 1199px it reads "Experiences"; from 800 to 919px (where the row is
 // full) it moves into More.
+// Dec 24 2026 (Matt: "the header still has christmas experiences, it should be harry potter christmas instead and link to
+// the harry potter article"): the slot now reads "Harry Potter Christmas" and goes to the article; "Harry Potter" from 920
+// to 1199px. The /experiences page stays published; it is only off the header. The name XP is kept.
 /* Dec 14 2026 (Matt: "switch my christmas guide to Christmas Eve Countdown and link to /christmas-eve-tracker", then "in
    header swap Rally's Christmas Countdown with Decorating? and link to /gift-guides/best-christmas-decorations", then "i
    dont like the star how about a countdown timer to christmas eve instead calculated against the users local time zone
@@ -105,8 +108,8 @@ const TRAINS = { href: "/christmas-train-rides", was: "Christmas Train Rides", l
    https://www.rallytakesthetrain.com/christmas-grief"): the same row slot (and phone menu item) now reads "Christmas Grief"
    and goes to the Christmas grief hub. The name DECOR is kept so the slot's code and docs stay easy to follow. */
 const DECOR = { href: "/christmas-grief", label: "Christmas Grief" };
-const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/experiences", DECOR.href, "/best-christmas-gifts-for-kids"];
-const XP = { href: "/experiences", label: "Christmas Experiences" };
+const XP = { href: "/blog/how-to-watch-harry-potter", label: "Harry Potter Christmas" };
+const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", XP.href, DECOR.href, "/best-christmas-gifts-for-kids"];
 // The ad-free pass sale's last day, Pacific time (the /ad-free sale banner ends at 2026-12-11T00:00 -08:00)
 export const SALE_LAST = ["2026-12-10T00:00:00-08:00", "2026-12-11T00:00:00-08:00"];
 
@@ -138,7 +141,7 @@ export const HN_HTML = `<style id="rtt-hn-css">
    seconds and then back to black rotating so people want to click it". Black, red, green, 3 seconds each, and a soft
    pulse, in the header row and the phone menu. The color is -webkit-text-fill-color because Squarespace and menu.js set
    the link color with !important, which an animation cannot override. transform only: nothing around it moves. Still on
-   /experiences itself (aria-current) and for visitors who ask for reduced motion. */
+   the linked page itself (aria-current) and for visitors who ask for reduced motion. */
 @keyframes rtthnxp{0%,31%{-webkit-text-fill-color:#2b2622}33.3%,64%{-webkit-text-fill-color:#b8443a}66.6%,97%{-webkit-text-fill-color:#1a7f45}100%{-webkit-text-fill-color:#2b2622}}
 @keyframes rtthnxpp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes rtthnxpm{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
@@ -283,9 +286,9 @@ function kind(it){var a=it.querySelector("a");if(!a)return "";var p=path(a);if(/
 function track(n,o){try{w.gtag&&w.gtag("event",n,o||{})}catch(e){}}
 var XP=${JSON.stringify(XP)};
 function xpFrom(ev,where){var it=ev.cloneNode(true),a=it.querySelector("a");if(!a)return null;it.classList.remove("header-nav-item--active");it.classList.remove("header-menu-nav-item--active");a.setAttribute("href",XP.href);a.removeAttribute("aria-current");
-var c=a.querySelector(".header-menu-nav-item-content");if(c)c.textContent=XP.label;else a.innerHTML=where==="nav"?'<span class="rtt-hn-cx">Christmas&nbsp;</span>Experiences':XP.label;
+var c=a.querySelector(".header-menu-nav-item-content");if(c)c.textContent=XP.label;else a.innerHTML=where==="nav"?'Harry Potter<span class="rtt-hn-cx">&nbsp;Christmas</span>':XP.label;
 if(path(a)===location.pathname.replace(/\\/+$/,"")){it.classList.add(where==="menu"?"header-menu-nav-item--active":"header-nav-item--active");a.setAttribute("aria-current","page")}
-a.addEventListener("click",function(){track("nav_experiences_click",{where:where})});it.setAttribute("data-hn-xp",where);return it}
+a.addEventListener("click",function(){track("nav_harry_potter_click",{where:where})});it.setAttribute("data-hn-xp",where);return it}
 function addXp(kids,where){var ev=null,has=false;kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a)return;var p=path(a);if(p==="/christmas-events-for-kids")ev=x;if(p===XP.href)has=true});
 if(!ev||has)return null;var it=xpFrom(ev,where);if(it)ev.parentNode.insertBefore(it,ev.nextSibling);return it}
 var EN=/^en/i.test(R.lang||"en");
