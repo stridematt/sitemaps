@@ -1,0 +1,118 @@
+[
+{
+"find": "Magical Forest tickets are sold for one date only, and Opportunity Village expects the nights through December 23 to sell out.",
+"replace": "Magical Forest tickets are sold for one date only."
+},
+{
+"find": "The library crafts and story times, the Reindeer Winterfest and Henderson’s Noon Year’s Eve are free.",
+"replace": "The library crafts and story times and Henderson’s Noon Year’s Eve are free."
+},
+{
+"find": "library crafts and story times, the Reindeer Winterfest (December 21) and Noon Year’s Eve in Henderson (December 31)",
+"replace": "library crafts and story times and Noon Year’s Eve in Henderson (December 31)"
+},
+{
+"find": "Santa, a free reindeer party and skates under the lights",
+"replace": "Santa and skates under the lights"
+},
+{
+"find": "Monday, December 21, on the west and northwest side of the valley.",
+"replace": "Thursday, December 24, Christmas Eve, on the west side of the valley."
+},
+{
+"dropLi": "A free party from 4:30 to 6 pm at 5591 N Cimarron Road"
+},
+{
+"find": "so we’d check its calendar for the 21st.",
+"replace": "so we’d check its calendar for the 24th."
+},
+{
+"find": "Who-ville, the Nutcracker and the Magical Forest",
+"replace": "The Nutcracker and the Magical Forest"
+},
+{
+"find": "Tuesday, December 22, when we’d want everyone together from lunch to lights. The first two stops face each other across Symphony Park downtown, and the third is about 15 minutes west on Oakey Boulevard.",
+"replace": "Saturday, December 26, when we’d want everyone together from lunch to lights. The Smith Center is in Symphony Park downtown, and the Magical Forest is about 15 minutes west on Oakey Boulevard."
+},
+{
+"dropLi": "Grinch crafts, an Ozobot coding trail through Who-ville"
+},
+{
+"find": "Gates open at 5:30, and through December 23 the park stays open to 9:30 pm.",
+"replace": "Gates open at 5:30, and the park stays open to 9:30 pm."
+},
+{
+"find": "Wednesday, December 23, with the sitter booked.",
+"replace": "Saturday, December 26, with the sitter booked."
+},
+{
+"find": "The real Santa trains run out of Boulder City, about half an hour southeast, and the longer rides",
+"replace": "Boulder City’s Santa trains, about half an hour southeast, are done for 2026, and the longer rides"
+},
+{
+"find": "The Santa trains in Boulder City",
+"replace": "The railroad museum in Boulder City"
+},
+{
+"dropLi": "The museum listed every holiday train as sold out. We’d plan around one of the other rides"
+},
+{
+"dropLi": "A 30-minute ride at 5 or 7 pm to Santa’s Railyard"
+},
+{
+"find": "Its Santa Train heads toward Henderson and back on December weekends; the museum says every 2026 holiday train is sold out.",
+"replace": "Its Santa Train heads toward Henderson and back on December weekends, and every 2026 holiday train sold out."
+},
+{
+"find": "The Santa Train runs on Saturdays and Sundays through December 20, 2026 at the Nevada State Railroad Museum in Boulder City. Departures are at 9 am, 10:30 am, 12 pm, 1:30 pm and 3 pm.",
+"replace": "It is over for 2026. The Nevada State Railroad Museum in Boulder City ran its Santa Train on December weekends, and every holiday train sold out."
+},
+{
+"find": "Tickets are $12 per person, or $6 for museum members. Space is limited, so the museum suggests booking early.",
+"replace": "Tickets were $12 per person, or $6 for museum members, and every 2026 train sold out."
+},
+{
+"find": "lists 19 Christmas events for kids in and around Las Vegas",
+"replace": "lists 12 Christmas events for kids in and around Las Vegas"
+},
+{
+"find": "Yes, 7 on this page are free. Two worth planning around: the Reindeer Winterfest at Cimarron Rose Community Center (Dec 21) and the Nightmare Before Christmas Pajama Night at Centennial Hills Library (Dec 23).",
+"replace": "Yes, 3 on this page are free: the holiday crafts and the story times at the North Las Vegas libraries, and Henderson’s Noon Year’s Eve on Dec 31."
+},
+{
+"find": "Yes, 4 on this page. Families usually start",
+"replace": "Yes. Families usually start"
+},
+{
+"find": "The library programs and the Reindeer Winterfest are free.",
+"replace": "The library programs and Henderson’s Noon Year’s Eve are free."
+},
+{
+"find": " Santa Express Pass $40 for up to 6 people.",
+"replace": ""
+},
+{
+"find": "at 9:30 pm every night through December 23 and from December 26 to 30,",
+"replace": "at 9:30 pm every night from December 26 to 30,"
+},
+{
+"find": "Santa sits in the garden every evening from 5 pm through Wednesday, December 23, and leaves after that. A $40 Santa Express Pass books a set time with him for up to six people.",
+"replace": ""
+},
+{
+"find": "Santa’s line is cut off at 9 pm sharp, so see him first and walk the cactus paths after.",
+"replace": "No reservations are needed on any night, so it is an easy stop after dinner."
+},
+{
+"find": "Santa Chalet at Downtown Summerlin, Reindeer Winterfest at Cimarron Rose Community Center and Rock Rink and Holiday Train at Downtown Summerlin, on Monday, December 21, 2026.",
+"replace": "Santa Chalet at Downtown Summerlin and Rock Rink and Holiday Train at Downtown Summerlin, on Thursday, December 24, 2026."
+},
+{
+"find": "Merry Who-lidays at DISCOVERY Children’s Museum, George Balanchine’s The Nutcracker and Magical Forest at Opportunity Village, on Tuesday, December 22, 2026.",
+"replace": "George Balanchine’s The Nutcracker and Magical Forest at Opportunity Village, on Saturday, December 26, 2026."
+},
+{
+"find": "Bellagio Conservatory, Cowboy Christmas at Firelight Barn and Holiday Cactus Garden Lights at Ethel M, on Wednesday, December 23, 2026.",
+"replace": "Bellagio Conservatory, Cowboy Christmas at Firelight Barn and Holiday Cactus Garden Lights at Ethel M, on Saturday, December 26, 2026."
+}
+]

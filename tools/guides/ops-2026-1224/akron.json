@@ -1,0 +1,184 @@
+[
+{
+"find": "start at the library’s Holiday Open House at the Ellet Community Center on December 21, where Santa visits from 1 to 3, then go to",
+"replace": "save one of the last nights, December 26 or 27, for"
+},
+{
+"find": "a booked tour of Castle Noel , which has a lift for anyone who should skip the stairs, and the drive-thru lights",
+"replace": "the drive-thru lights"
+},
+{
+"find": "popular dates can sell out; Hale Farm sells its lantern tours ahead online only; and the Cuyahoga Valley Scenic Railroad lists its 2026 North Pole Adventure as sold out.",
+"replace": "popular dates can sell out. Hale Farm sells its lantern tours ahead online only."
+},
+{
+"find": "The Lock 3 Santa visits, the Holiday Lane scenes",
+"replace": "The Holiday Lane scenes"
+},
+{
+"find": "Wild Lights, Deck the Hall at Stan Hywet and Castle Noel in Medina lead the list above.",
+"replace": "Wild Lights, Deck the Hall at Stan Hywet and Lock 3 Winterblast lead the list above."
+},
+{
+"find": "Yes. The Downtown Ice Rink in Cuyahoga Falls, Santa at Lock 3 on December 23 and the library programs on December 21 are free.",
+"replace": "Yes. The Downtown Ice Rink in Cuyahoga Falls is free, and so are Holiday Lane and Archie at Lock 3."
+},
+{
+"find": "Santa at a library open house, then Wild Lights",
+"replace": "A quiet afternoon, then Wild Lights"
+},
+{
+"find": "Monday, December 21, the first day of winter break for a lot of families, with one stop after lunch and one at dusk.",
+"replace": "Saturday, December 26, one of the last two nights of Wild Lights, with a quiet afternoon first and the lights at dusk."
+},
+{
+"dropLi": "The library brings Santa, a craft and holiday activities to 2449 Wedgewood Drive"
+},
+{
+"find": "With school-age kids, the Holiday Party at the Firestone Park Branch Library runs noon to 3 the same day for grades K to 8, free with registration. For a quieter evening, the Winter Solstice Stroll in Twinsburg follows a luminary-lit quarter mile trail from 6:30 to 8:30 pm.",
+"replace": "For a private visit with Santa, the zoo’s Santa Express Tour adds an elf-led golf cart ride and a 15 minute meet-and-greet before the gates open. It must be booked at least 48 hours ahead."
+},
+{
+"find": "Holiday Open House at the Ellet Community Center and Wild Lights at the Akron Zoo, on Monday, December 21, 2026.",
+"replace": "Wild Lights at the Akron Zoo, on Saturday, December 26, 2026."
+},
+{
+"find": "Castle Noel, then lights from the car in Medina",
+"replace": "Lights from the car in Medina"
+},
+{
+"find": "Wednesday, December 23, west of Akron in Medina. The castle has a lift and the evening happens from a warm car,",
+"replace": "Sunday, December 27, closing night for the fairgrounds lights, west of Akron in Medina. The evening happens from a warm car,"
+},
+{
+"dropLi": "December 23 is its last day before Christmas, so we’d book the slot"
+},
+{
+"find": "Weeknight hours are 6 to 9 pm at the Medina County Fairgrounds",
+"replace": "Sunday hours are 6 to 9 pm at the Medina County Fairgrounds"
+},
+{
+"find": "Castle Noel and Stars, Stripes, and Christmas Lights Drive-Thru, on Wednesday, December 23, 2026.",
+"replace": "Stars, Stripes, and Christmas Lights Drive-Thru, on Sunday, December 27, 2026."
+},
+{
+"find": "Tuesday, December 22, at Stan Hywet Hall & Gardens on North Portage Path.",
+"replace": "Monday, December 28, at Stan Hywet Hall & Gardens on North Portage Path."
+},
+{
+"find": "and Gingerbread at Molly’s, on Tuesday, December 22, 2026.",
+"replace": "and Gingerbread at Molly’s, on Monday, December 28, 2026."
+},
+{
+"find": " Its Peninsula depot sells this season’s North Pole Adventure ornament.",
+"replace": ""
+},
+{
+"find": "The North Pole Adventure and Orrville’s depot",
+"replace": "Orrville’s depot and the Seville streetcars"
+},
+{
+"find": "One trip north up I-77, and a restored depot southwest in Wayne County.",
+"replace": "A restored depot southwest in Wayne County, and a streetcar museum in Seville."
+},
+{
+"dropLi": "A 90-minute evening ride from Rockside Station with milk, a cookie, a letter to Santa"
+},
+{
+"find": "the Downtown Ice Rink in Cuyahoga Falls (through January 4), Santa at Lock 3 (December 23) and the library’s Holiday Open House (December 21)",
+"replace": "the Downtown Ice Rink in Cuyahoga Falls (through January 4) and Holiday Lane at Lock 3 (through February 15)"
+},
+{
+"find": "Deck the Hall at Stan Hywet (4 to 8 pm through December 23) and Santa’s Winter Workshop at Sippo Lake Park in Canton (December 22)",
+"replace": "the Santa Express Tour at Wild Lights (December 26 and 27, booked 48 hours ahead)"
+},
+{
+"find": "Santa leaves Lock 3 and Stan Hywet after the 23rd, but the lights",
+"replace": "Santa has left Lock 3 and Stan Hywet, but the lights"
+},
+{
+"dropLi": "the castle is open all year apart from January 15 to February 15"
+},
+{
+"find": "In Akron, Castle Noel plans for it on purpose, and the second list holds outings that stay calm simply because of how they work.",
+"replace": "In Akron, the list below holds outings that stay calm simply because of how they work."
+},
+{
+"find": "and the railroad lists the 2026 season as sold out.",
+"replace": "and its 2026 season sold out."
+},
+{
+"dropLi": "Free visits on Holiday Lane, Wednesdays through December 23"
+},
+{
+"find": "decorated by decade, with Santa through December 23",
+"replace": "decorated by decade"
+},
+{
+"find": "Lock 3 is closed Mondays and Tuesdays except December 21, 22, 28 and 29;",
+"replace": "Lock 3 is closed Mondays and Tuesdays except December 28 and 29;"
+},
+{
+"dropFaq": "When can kids visit Santa at Lock 3 in 2026?"
+},
+{
+"find": "remaining Wild Lights nights run 5 to 9 pm on December 20 to 23 and 26 and 27, 2026.",
+"replace": "remaining Wild Lights nights run 5 to 9 pm on December 26 and 27, 2026."
+},
+{
+"find": " Santa visits from 4 to 8 pm through December 23.",
+"replace": ""
+},
+{
+"find": "The remaining 2026 dates are December 20 to 23 and 26 to 28,",
+"replace": "The remaining 2026 dates are December 26 to 28,"
+},
+{
+"find": "The evenings left are December 20 to 23 and 26 to 28, 2026.",
+"replace": "The evenings left are December 26 to 28, 2026."
+},
+{
+"find": "Kids can see Santa at the library’s Holiday Open House at the Ellet Community Center (Dec 21), Santa’s Winter Workshop at Sippo Lake Park in Canton (Dec 22), Deck the Hall at Stan Hywet (4 to 8 pm through Dec 23) and Visit With Santa at Lock 3 (Dec 23).",
+"replace": "Santa’s visits at Deck the Hall and Lock 3 are over for 2026. On Wild Lights’ last nights, Dec 26 and 27, the Akron Zoo’s Santa Express Tour includes a private meet-and-greet with Santa, booked at least 48 hours ahead."
+},
+{
+"find": "lists 20 Christmas events for kids in and around Akron",
+"replace": "lists 9 Christmas events for kids in and around Akron"
+},
+{
+"find": "Deck the Hall at Stan Hywet (through Dec 30) and Castle Noel in Medina (through Dec 23).",
+"replace": "Deck the Hall at Stan Hywet (through Dec 30) and Lock 3 Winterblast (through Feb 15)."
+},
+{
+"find": "Yes. The Downtown Ice Rink in Cuyahoga Falls is free all season, Santa visits Lock 3 for free on Wednesday, Dec 23, and the library’s Holiday Open House and Holiday Party on Dec 21 are free.",
+"replace": "Yes. The Downtown Ice Rink in Cuyahoga Falls is free all season, and Holiday Lane and Archie the Talking Snowman at Lock 3 are free whenever the rink is open."
+},
+{
+"find": "Start with the library’s Holiday Open House at the Ellet Community Center (Dec 21) and Santa’s Winter Workshop at Sippo Lake Park in Canton (Dec 22). Santa is also at Deck the Hall from 4 to 8 pm through Dec 23 and at Lock 3 on Wednesday, Dec 23.",
+"replace": "The Akron Zoo’s Santa Express Tour at Wild Lights includes a private 15 minute meet-and-greet with Santa on the last nights, Dec 26 and 27; book it at least 48 hours ahead. Santa’s visits at Deck the Hall and Lock 3 are over for 2026."
+},
+{
+"find": "Yes. A Christmas Carol at Greystone Hall plays its last shows through Dec 20, and the Firestone Park Branch Library’s Holiday Party (Dec 21) is free for grades K to 8 with registration.",
+"replace": "Not anymore this season; the last shows, including A Christmas Carol at Greystone Hall, have ended. For an indoor afternoon, Tropical Holiday at the Cleveland Botanical Garden runs through Jan 3."
+},
+{
+"find": "Yes. The Winter Solstice Stroll in Twinsburg (Dec 21) is a naturalist-led walk on a luminary-lit trail with the Mother Deer tale.",
+"replace": "Not as separate listings anymore; the December story times have ended. Tropical Holiday at the Cleveland Botanical Garden has a storybook scavenger hunt through Jan 3."
+},
+{
+"find": "Yes, 8 events run on Christmas Eve or later.",
+"replace": "Yes, 9 events run on Christmas Eve or later."
+},
+{
+"find": "Yes for Wild Lights, Deck the Hall, Castle Noel, the Hale Farm lantern tours and the North Pole Adventure. The Cuyahoga Falls rink, Santa at Lock 3 and the library programs are free, though some library programs need registration.",
+"replace": "Yes for Wild Lights, Deck the Hall, Tropical Holiday and the Hale Farm lantern tours. The Cuyahoga Falls rink is free, and the Giant Gingerbread House Building at the library needs registration."
+},
+{
+"find": " Breakfast with Santa on December 20 needs its own registration, and Storytime with Santa is sold out for 2026.",
+"replace": ""
+},
+{
+"find": "Visits with Santa run through December 23, and the evening also includes",
+"replace": "The evening includes"
+}
+]

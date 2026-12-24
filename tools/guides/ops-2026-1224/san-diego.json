@@ -1,0 +1,129 @@
+[
+ {
+  "find": "about 80 lighted boats on the bay,",
+  "replace": "about 80 lighted boats that sailed the bay on two December Sundays,"
+ },
+ {
+  "find": "Lightscape, Christmas at Gaylord Pacific and the North Pole Limited in Campo sell tickets ahead",
+  "replace": "Lightscape and Christmas at Gaylord Pacific sell tickets ahead"
+ },
+ {
+  "find": "The Bay Parade of Lights and the Lightshow Spectacular in Coronado are free.",
+  "replace": "The Lightshow Spectacular in Coronado and Christmas in Old Town are free."
+ },
+ {
+  "find": "North Pole Limited, Old Town Trolley Holiday Sights and Festive Nights Tour and Jungle Bells",
+  "replace": "Old Town Trolley Holiday Sights and Festive Nights Tour and Jungle Bells"
+ },
+ {
+  "find": "Yes. 4 of the 25 events on this page are free.",
+  "replace": "Yes. 2 of the 18 events on this page are free."
+ },
+ {
+  "find": ", the county’s oldest railroad building in National City, and a Santa train in the backcountry at Campo.",
+  "replace": " and the county’s oldest railroad building in National City."
+ },
+ {
+  "find": "The Polar Express in Perris, and a toddler train in Irvine",
+  "replace": "The Polar Express in Perris"
+ },
+ {
+  "find": "North into Riverside and Orange counties.",
+  "replace": "North into Riverside County."
+ },
+ {
+  "dropLi": "A short park loop with a stop at the North Pole to see Santa"
+ },
+ {
+  "find": ", including the San Diego Bay Parade of Lights, the Lightshow Spectacular",
+  "replace": ": the Lightshow Spectacular"
+ },
+ {
+  "find": "18 chances still ahead, including the Jingle Belle Family Cruise with Santa on Mission Bay (December 20 to 24) and Holiday Wonderland (through December 23)",
+  "replace": "the Jingle Belle Family Cruise with Santa on Mission Bay (through December 24) and Jungle Bells at the San Diego Zoo (through January 3)"
+ },
+ {
+  "find": "Lightscape at the San Diego Botanic Garden (through January 3), Jungle Bells at the San Diego Zoo (through January 3) and the San Diego Bay Parade of Lights (December 20)",
+  "replace": "Lightscape at the San Diego Botanic Garden and Jungle Bells at the San Diego Zoo, both through January 3"
+ },
+ {
+  "find": "Two warnings: the Bay Parade of Lights and the North Pole Limited are over by December 20, and Jingle Jets ends on Wednesday the 30th.",
+  "replace": "One warning: Jingle Jets ends on Wednesday the 30th."
+ },
+ {
+  "find": "The 56th parade sails from Shelter Island",
+  "replace": "The 56th parade sailed from Shelter Island"
+ },
+ {
+  "find": "its North Pole Limited carries Santa and Mrs. Claus.",
+  "replace": "its North Pole Limited carried Santa and Mrs. Claus through December 20 this season."
+ },
+ {
+  "find": "About 80 lighted boats on two Sunday nights, the last on December 20, 2026, free to watch.",
+  "replace": "About 80 lighted boats on two Sunday nights, free to watch. This season’s last sailing was December 20, 2026."
+ },
+ {
+  "find": "stays open until 8 pm from December 19 to January 3",
+  "replace": "stays open until 8 pm through January 3"
+ },
+ {
+  "find": "December 19 to January 3",
+  "replace": "through January 3"
+ },
+ {
+  "find": "Yes. The North Pole Limited leaves the 1916 Campo Depot, about an hour east of San Diego, on Fridays, Saturdays and Sundays through December 20, 2026. Santa and Mrs. Claus visit every passenger on the 90-minute ride, and Classic Coach starts at $30 for adults and $15 for ages 1 to 17.",
+  "replace": "Not anymore this season. The North Pole Limited ran from the 1916 Campo Depot, about an hour east of San Diego, on Fridays, Saturdays and Sundays through December 20, 2026, with Santa and Mrs. Claus visiting every passenger on the 90-minute ride."
+ },
+ {
+  "find": "Select nights: Dec 20 to 23 and Dec 26 to Jan 3;",
+  "replace": "Select nights: Dec 26 to Jan 3;"
+ },
+ {
+  "find": "Santa is at the park from noon to 8 pm through December 23, with short breaks.",
+  "replace": ""
+ },
+ {
+  "find": "has confirmed 25 Christmas events for kids in San Diego for the 2026 season, and 4 of them are free. Good places to start: Jungle Bells at the San Diego Zoo (Dec 19 to Jan 3), the San Diego Bay Parade of Lights (Dec 20) and Lightscape in Encinitas (through Jan 3).",
+  "replace": "has confirmed 18 Christmas events for kids in San Diego for the 2026 season, and 2 of them are free. Good places to start: Jungle Bells at the San Diego Zoo and Lightscape in Encinitas, both through Jan 3."
+ },
+ {
+  "find": "Yes. 4 of the 25 Christmas events for kids in San Diego confirmed for 2026 are free. Two worth planning around: the San Diego Bay Parade of Lights (Dec 20) and the Lightshow Spectacular at the Hotel del Coronado (through Jan 3).",
+  "replace": "Yes. 2 of the 18 Christmas events for kids in San Diego confirmed for 2026 are free: the Lightshow Spectacular at the Hotel del Coronado (through Jan 3) and Christmas in Old Town at Fiesta de Reyes (through Jan 6)."
+ },
+ {
+  "find": "11 Christmas events in San Diego this season include a visit with Santa. Start with the Jingle Belle Family Cruise with Santa on Mission Bay (Dec 20 to 24) and Holiday Wonderland (through Dec 23).",
+  "replace": "Many Christmas events in San Diego this season include a visit with Santa. Start with the Jingle Belle Family Cruise with Santa on Mission Bay (through Dec 24) and Jungle Bells at the San Diego Zoo (through Jan 3)."
+ },
+ {
+  "find": "and Jungle Bells at the San Diego Zoo (Dec 19 to Jan 3). Shows sell out",
+  "replace": "and Jungle Bells at the San Diego Zoo (through Jan 3). Shows sell out"
+ },
+ {
+  "find": "including Lightscape in Encinitas (through Jan 3) and the San Diego Bay Parade of Lights (Dec 20).",
+  "replace": "including Lightscape in Encinitas and the Lightshow Spectacular in Coronado, both through Jan 3."
+ },
+ {
+  "find": "For most of the 25 Christmas events for kids in San Diego, yes: 21 are ticketed or paid",
+  "replace": "For most of the 18 Christmas events for kids in San Diego, yes: 16 are ticketed or paid"
+ },
+ {
+  "find": "Santa portraits in an alpine chalet run Friday to Sunday from 1 to 7 pm through December 20 as a Santa Photos add-on.",
+  "replace": ""
+ },
+ {
+  "find": "Book a Friday to Sunday afternoon slot if you want the Santa portrait, and dress in layers since it gets cool",
+  "replace": "Dress in layers, since it gets cool"
+ },
+ {
+  "find": "Bahia Resort Hotel dock December 20 to 24, 2026,",
+  "replace": "Bahia Resort Hotel dock through December 24, 2026,"
+ },
+ {
+  "find": "On December 21 and 22, SeaWorld penguins visit the Fountain Patio 30 minutes before boarding.",
+  "replace": ""
+ },
+ {
+  "find": "Pick a December 21 or 22 sailing and arrive 30 minutes early to meet the SeaWorld penguins first.",
+  "replace": "Every guest needs a ticket whatever their age, so count the baby too, and park free at Ventura Cove."
+ }
+]

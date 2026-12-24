@@ -1,0 +1,18 @@
+[
+ {"find": "Our free version is a walk down Candy Cane Lane in El Segundo.", "replace": ""},
+ {"find": "while Candy Cane Lane and most tree lightings are free and walk-in.", "replace": "while the snowfall at The Grove and Sparkle DTLA are free and walk-in."},
+ {"find": "Christmas village · Santa portraits through Dec 20", "replace": "Christmas village"},
+ {"find": "Yes. 7 of the 34 events on this page are free", "replace": "Yes. 5 of the 31 events on this page are free"},
+ {"find": "Our free version: walk Candy Cane Lane in El Segundo (nightly through December 23, 5 to 10 pm, free shuttle), then walk out on the Manhattan Beach Pier ten minutes south. Total cost: nothing.", "replace": "Our free version: skip the rink and keep Las Posadas and Sparkle DTLA, which are both free."},
+ {"find": "Las Posadas at Olvera Street, Candy Cane Lane in El Segundo and Sparkle DTLA Nightly Light Show", "replace": "Las Posadas at Olvera Street and Sparkle DTLA Nightly Light Show"},
+ {"find": "7 chances still ahead, including Santa's Workshop at The Grove and North Pole Railway at Travel Town (both through December 24)", "replace": "Santa's Workshop at The Grove and North Pole Railway at Travel Town, both through December 24"},
+ {"find": "L.A. Zoo Lights (through January 10), Enchant Christmas Los Angeles in Arcadia (through December 27) and Candy Cane Lane in El Segundo (through December 23)", "replace": "L.A. Zoo Lights (through January 10) and Enchant Christmas Los Angeles in Arcadia (through December 27)"},
+ {"find": "has confirmed 34 Christmas events for kids in Los Angeles for the 2026 season, and 7 of them are free.", "replace": "has confirmed 31 Christmas events for kids in Los Angeles for the 2026 season, and 5 of them are free."},
+ {"find": "Yes. 6 of the 33 Christmas events for kids in Los Angeles confirmed for 2026 are free. Two worth planning around: Las Posadas on Olvera Street (Dec 16 to 24) and Candy Cane Lane in El Segundo (through Dec 23).", "replace": "Yes. 5 of the 31 Christmas events for kids in Los Angeles confirmed for 2026 are free. Two worth planning around: Las Posadas on Olvera Street (Dec 16 to 24) and Sparkle DTLA Nightly Light Show (through Dec 31)."},
+ {"find": "8 Christmas events in Los Angeles this season include a visit with Santa.", "replace": "Many Christmas events in Los Angeles this season include a visit with Santa."},
+ {"find": "including Enchant Christmas Los Angeles in Arcadia (Nov 20 to Dec 27) and Candy Cane Lane in El Segundo (Dec 12 to 23).", "replace": "including Enchant Christmas Los Angeles in Arcadia (Nov 20 to Dec 27) and L.A. Zoo Lights (Nov 20 to Jan 10)."},
+ {"find": "For most of the 34 Christmas events for kids in Los Angeles, yes: 27 are ticketed or paid", "replace": "For most of the 31 Christmas events for kids in Los Angeles, yes: 26 are ticketed or paid"},
+ {"find": "All 34 events on this page list dates", "replace": "All 31 events on this page list dates"},
+ {"find": "Seven of the events on this page are free.", "replace": "Five of the events on this page are free."},
+ {"find": ", and weekday matinees like Tuesday, December 22 at 1:30 pm fit around a nap.", "replace": ", and weekday matinees fit around a nap."}
+]

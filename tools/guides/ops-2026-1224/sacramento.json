@@ -1,0 +1,169 @@
+[
+ {
+  "find": "THE POLAR EXPRESS leaves the rebuilt Central Pacific depot four times an evening, and on weekend nights the balconies of K Street put on the free Theatre of Lights a few steps away.",
+  "replace": "The rebuilt Central Pacific depot still stands by the water, and the balconies of K Street put on the free Theatre of Lights a few steps away, with a last show on Christmas Eve."
+ },
+ {
+  "find": "the Letters to Santa station at Holidays on K Street, a stop on the Southside Santa Parade and the",
+  "replace": "the"
+ },
+ {
+  "find": "skating at the Downtown Sacramento Ice Rink and an evening Nutcracker two days before Christmas.",
+  "replace": "skating at the Downtown Sacramento Ice Rink and dinner downtown."
+ },
+ {
+  "find": "Book THE POLAR EXPRESS before anything else.",
+  "replace": "Book the Festive Christmas Train and the Imaginarium ahead."
+ },
+ {
+  "find": "It is the priciest ticket here and evenings go first. Theatre of Lights, the Southside Santa Parades and Noon Year’s Eve at the Crocker are free.",
+  "replace": "Theatre of Lights and Noon Year’s Eve at the Crocker are free."
+ },
+ {
+  "find": "THE POLAR EXPRESS Train Ride, Theatre of Lights and the Imaginarium at Cal Expo lead",
+  "replace": "Theatre of Lights and the Imaginarium at Cal Expo lead"
+ },
+ {
+  "find": "Yes. 4 of the 24 events on this page are free.",
+  "replace": "Yes. 3 of the 11 events on this page are free."
+ },
+ {
+  "find": "Old Sacramento, a Santa parade stop and Theatre of Lights",
+  "replace": "Old Sacramento and Theatre of Lights"
+ },
+ {
+  "find": "Sunday, December 20, the last weekend of the Old Sacramento program, with one short drive across town in the late afternoon.",
+  "replace": "Christmas Eve, the last Theatre of Lights show of the season."
+ },
+ {
+  "dropLi": "Lawn games, pop-up vendors and a Letters to Santa station"
+ },
+ {
+  "dropLi": "Santa’s first stop on Sunday is McClatchy Park at 5 pm"
+ },
+ {
+  "find": "A fifteen minute drive back from the park gets us there in time.",
+  "replace": ""
+ },
+ {
+  "find": "If Sunday is full, Theatre of Lights plays again at 6:30 pm on December 23 and Christmas Eve.",
+  "replace": "The show starts at 6:30 pm. Stand in the middle of K Street, and bring your own chairs if you like."
+ },
+ {
+  "find": "A Christmas Sunday in Sacramento with kids",
+  "replace": "A Christmas Eve in Sacramento with kids"
+ },
+ {
+  "find": "Holidays on K Street in Old Sacramento, a Santa stop on the Southside Santa Parade at McClatchy Park and Theatre of Lights on K Street, Sunday, December 20.",
+  "replace": "Lunch in Old Sacramento, a rest at home and Theatre of Lights on K Street on Christmas Eve."
+ },
+ {
+  "find": "Tuesday, December 22, with school out for everyone: a matinee downtown, then out to Cal Expo once it is dark.",
+  "replace": "Christmas Eve, with school out for everyone: the last matinee downtown at 2 pm, then out to Cal Expo once it is dark."
+ },
+ {
+  "find": "then the Imaginarium light walk at Cal Expo, Tuesday, December 22.",
+  "replace": "then the Imaginarium light walk at Cal Expo, on Christmas Eve."
+ },
+ {
+  "find": "Skating downtown, then the Nutcracker",
+  "replace": "Skating and dinner downtown"
+ },
+ {
+  "find": "Wednesday, December 23, all downtown. We’d book the sitter for 4.",
+  "replace": "All downtown. We’d book the sitter for 4."
+ },
+ {
+  "find": "A few blocks from the theater, with time for dessert.",
+  "replace": "A few blocks from the rink, with time for dessert."
+ },
+ {
+  "dropLi": "The Sacramento Ballet’s evening show at the SAFE Credit Union Performing Arts Center"
+ },
+ {
+  "find": "On Sunday, December 20, we’d swap the ballet for A Christmas Carol at the UC Davis Health Pavilion, its 1:30 pm matinee on the last day of the run; children under 4 are not admitted, which makes it a date for us.",
+  "replace": "For more lights after dinner, we’d drive out to the Imaginarium at Cal Expo, nightly through January 4."
+ },
+ {
+  "find": "Skating at the Downtown Sacramento Ice Rink, dinner downtown and an evening Nutcracker, Wednesday, December 23.",
+  "replace": "Skating at the Downtown Sacramento Ice Rink and dinner downtown."
+ },
+ {
+  "find": "No city on this site has more Christmas trains within a short drive. One leaves from the California State Railroad Museum, one crosses the river from West Sacramento, and one is pulled by miniature steam engines in a park.",
+  "replace": "This season’s last Christmas train near Sacramento is the River Fox Train, which crosses the river from West Sacramento through Christmas Eve."
+ },
+ {
+  "find": "THE POLAR EXPRESS and the River Fox Train",
+  "replace": "The River Fox Train and the railroad museum"
+ },
+ {
+  "dropLi": "From the Central Pacific Passenger Station along the Sacramento River. Departures at 3:30"
+ },
+ {
+  "find": ", including Theatre of Lights in Old Sacramento and the Southside Santa Parades",
+  "replace": ": Theatre of Lights in Old Sacramento, the Davis Food Co-op Christmas Eve Holiday Meal and Noon Year’s Eve at the Crocker"
+ },
+ {
+  "find": "13 chances still ahead, including THE POLAR EXPRESS Train Ride (through December 21) and the Festive Christmas Train in West Sacramento (through December 24)",
+  "replace": "5 chances still ahead, including the Festive Christmas Train in West Sacramento and Santa’s Wonderland at Bass Pro Shops Rocklin (both through December 24)"
+ },
+ {
+  "find": "a few blocks from the depot where THE POLAR EXPRESS boards.",
+  "replace": "a few blocks from the depot where THE POLAR EXPRESS boarded this season."
+ },
+ {
+  "find": "Evening trains from the Central Pacific depot through December 21.",
+  "replace": "Evening trains from the Central Pacific depot each December; this year’s last ran December 21."
+ },
+ {
+  "dropFaq": "When does THE POLAR EXPRESS run in Sacramento in 2026?"
+ },
+ {
+  "find": "13 questions",
+  "replace": "12 questions"
+ },
+ {
+  "find": "Sunday, December 20, plus December 23 and 24, 2026, at 6:30 pm on K Street",
+  "replace": "The last show this season is Thursday, December 24, 2026, at 6:30 pm on K Street"
+ },
+ {
+  "find": "Theatre of Lights plays at 6:30 pm on Sunday, December 20, plus December 23 and 24, 2026, and it is free.",
+  "replace": "Theatre of Lights has its last 2026 show at 6:30 pm on Thursday, December 24, and it is free."
+ },
+ {
+  "find": "Matinees are at 2 pm on December 20, 22, 23 and 24, and evening shows at 7 pm on December 22 and 23.",
+  "replace": "The last show is the 2 pm matinee on December 24."
+ },
+ {
+  "find": "lists 24 Christmas events for kids in and around Sacramento that are still ahead this season, and 4 of them are free. Good places to start: THE POLAR EXPRESS Train Ride (to Dec 21), Theatre of Lights (to Dec 24) and the Imaginarium at Cal Expo (to Jan 4).",
+  "replace": "lists 11 Christmas events for kids in and around Sacramento that are still ahead this season, and 3 of them are free. Good places to start: Theatre of Lights (to Dec 24) and the Imaginarium at Cal Expo (to Jan 4)."
+ },
+ {
+  "find": "Yes. 4 of the 24 Christmas events for kids in and around Sacramento are free. Two worth planning around: Theatre of Lights in Old Sacramento (to Dec 24) and the Southside Santa Parades (Dec 20).",
+  "replace": "Yes. 3 of the 11 Christmas events for kids in and around Sacramento are free. Two worth planning around: Theatre of Lights in Old Sacramento (to Dec 24) and Noon Year’s Eve: A Free Family Festival (Dec 31)."
+ },
+ {
+  "find": "13 Christmas events in and around Sacramento still include a visit with Santa. Start with THE POLAR EXPRESS Train Ride (to Dec 21) and the Festive Christmas Train in West Sacramento (to Dec 24).",
+  "replace": "5 Christmas events in and around Sacramento still include a visit with Santa. Start with the Festive Christmas Train in West Sacramento and Santa’s Wonderland at Bass Pro Shops Rocklin (both to Dec 24)."
+ },
+ {
+  "find": "Yes, six this season. Families usually start",
+  "replace": "Yes. Families usually start"
+ },
+ {
+  "find": "There are three Christmas light shows in and around Sacramento still ahead this year: Imaginarium at Cal Expo (to Jan 4), Theatre of Lights (to Dec 24) and Wild Nights and Holiday Lights at the Folsom Zoo Sanctuary (to Dec 22).",
+  "replace": "Christmas light shows still ahead in and around Sacramento this year include Imaginarium at Cal Expo (to Jan 4) and Theatre of Lights (to Dec 24)."
+ },
+ {
+  "find": "For most of the 24 Christmas events for kids in and around Sacramento, yes: 20 are ticketed or paid",
+  "replace": "For most of the 11 Christmas events for kids in and around Sacramento, yes: 8 are ticketed or paid"
+ },
+ {
+  "find": "The last weekend show is Sunday, December 20, 2026, with extra shows on December 23 and 24. Friday and Saturday have showings at 6:30 and 7:30 pm, Sunday at 6:30 pm.",
+  "replace": "The last show is Thursday, December 24, 2026, at 6:30 pm."
+ },
+ {
+  "find": "Matinees start at 2 pm on Dec 12, 13, 19, 20, 22, 23 and 24, and evening shows start at 7 pm on Dec 12, 18, 19, 22 and 23.",
+  "replace": "The last show is the 2 pm matinee on Dec 24."
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "find": "the Polar Express leaves from the old B&O roundhouse yard, and firehouse style",
+  "replace": "the old B&O roundhouse holds the Holiday Festival of Trains, and firehouse style"
+ },
+ {
+  "find": "For our train lovers, Santa’s Streetcar rolls on Falls Road every December weekend through the 20th.",
+  "replace": "For our train lovers, the Reindeer Railway at the B&O runs December 28 to 31."
+ },
+ {
+  "find": "we’d book The Polar Express at the B&O Railroad Museum for one of its last rides through December 22, or walk the Maryland Holiday Light Spectacular at the Timonium fairgrounds, where Santa sits in the middle of the trail every night through December 23.",
+  "replace": "we’d walk the Maryland Holiday Light Spectacular at the Timonium fairgrounds, open nightly through December 30 except Christmas Day."
+ },
+ {
+  "find": "The Polar Express sells seats by class and date, Symphony of Lights sells",
+  "replace": "Symphony of Lights sells"
+ },
+ {
+  "find": "Holiday Festival of Trains, The Polar Express Train Ride and Santa’s Streetcar lead the list above.",
+  "replace": "Holiday Festival of Trains, Reindeer Railway Train Rides and Noon Year’s Eve lead the list above."
+ },
+ {
+  "find": "Yes. 7 of the 27 events on this page are free.",
+  "replace": "Yes. 4 of the 19 events on this page are free."
+ },
+ {
+  "find": "Sunday, December 20, without leaving Druid Hill Park",
+  "replace": "Sunday, December 27, the last night of Charm City Lights, without leaving Druid Hill Park"
+ },
+ {
+  "dropLi": "Santa in the Farmyard Meeting Barn On the zoo’s Frozen Wild weekend"
+ },
+ {
+  "find": "Holly-Days and Brunch with the Grinch at the Maryland Zoo, then Charm City Lights, all in Druid Hill Park.",
+  "replace": "Holly-Days at the Maryland Zoo, then Charm City Lights, all in Druid Hill Park, Sunday, December 27."
+ },
+ {
+  "find": "Streetcars, lunch on the Avenue and 34th Street at dusk in Hampden",
+  "replace": "Lunch on the Avenue and 34th Street at dusk in Hampden"
+ },
+ {
+  "find": "Sunday, December 20, the last day of Santa’s Streetcar, all within a mile of the Avenue in Hampden.",
+  "replace": "Any day through New Year’s Day, all within a mile of the Avenue in Hampden."
+ },
+ {
+  "dropLi": "Santa’s Streetcar at the Baltimore Streetcar Museum At 1901 Falls Road"
+ },
+ {
+  "find": ", a ten minute walk from the streetcars.",
+  "replace": "."
+ },
+ {
+  "find": "Short on walking legs? We’d swap the streetcars for Holly-Days: Frozen Wild at the zoo the same morning, where Santa visits in the Farmyard Meeting Barn from 11 am to 1 pm.",
+  "replace": "For a train stop first, the Fire Museum of Maryland train garden in Lutherville is open Saturdays 10 am to 4 pm, Sundays noon to 4 pm, and December 28 to 30."
+ },
+ {
+  "find": "Santa’s Streetcar on Falls Road and the Hampden Holiday Market, then the Miracle on 34th Street lights.",
+  "replace": "Lunch on the Avenue in Hampden, then the Miracle on 34th Street lights."
+ },
+ {
+  "find": "and you can still ride a real streetcar with Santa.",
+  "replace": "and Santa’s Streetcar ran on Falls Road through December 20."
+ },
+ {
+  "dropLi": "Northern Central Railway Santa Express"
+ },
+ {
+  "find": "Santa trains in Walkersville, New Freedom and Cumberland",
+  "replace": "Santa trains in Walkersville and Cumberland"
+ },
+ {
+  "find": "7 chances still ahead, including Santa’s Streetcar (through December 20) and the Maryland Holiday Light Spectacular (through December 23)",
+  "replace": "still ahead at Upperco Yuletide Village (through December 30) and on select nights at Lights on the Bay (through January 3)"
+ },
+ {
+  "find": "Restored Baltimore streetcars with Santa, weekends through December 20.",
+  "replace": "Restored Baltimore streetcars with Santa on December weekends."
+ },
+ {
+  "find": "It is closed Mondays and Tuesdays except December 21 and 22, closed on Christmas Day, and closes at 5 pm on Christmas Eve.",
+  "replace": "It closes at 5 pm on Christmas Eve and is closed on Christmas Day."
+ },
+ {
+  "find": "Each day has a theme, including Frozen Wild with Santa on December 20, a Kwanzaa Celebration",
+  "replace": "Each day has a theme, including a Kwanzaa Celebration"
+ },
+ {
+  "dropFaq": "How much is the Polar Express at the B&O Railroad Museum in 2026?"
+ },
+ {
+  "find": "Not through December 22, when the museum is open only to Polar Express ticket holders. On other days it is open 10 am to 4 pm",
+  "replace": "The Polar Express days ended on December 22, and on those days the museum was open only to ticket holders. Now it is open 10 am to 4 pm"
+ },
+ {
+  "find": "lists 27 Christmas events for kids in and around Baltimore that are still ahead this season, and 7 of them are free",
+  "replace": "lists 19 Christmas events for kids in and around Baltimore that are still ahead this season, and 4 of them are free"
+ },
+ {
+  "find": "and The Polar Express at the B&O Railroad Museum (to Dec 22).",
+  "replace": "and the Holiday Festival of Trains at the B&O (to Dec 31)."
+ },
+ {
+  "find": "Yes. 7 of the 27 Christmas events",
+  "replace": "Yes. 4 of the 19 Christmas events"
+ },
+ {
+  "find": "Holiday at Harborview during Christmas week (Dec 20 to 24)",
+  "replace": "Holiday at Harborview (to Dec 24)"
+ },
+ {
+  "find": "Seven Christmas events in and around Baltimore still include a visit with Santa. Start with Santa’s Streetcar (to Dec 20) and the Maryland Holiday Light Spectacular, where Santa is on the trail through Dec 23.",
+  "replace": "Santa is still out in and around Baltimore. Start with Upperco Yuletide Village (to Dec 30) and Lights on the Bay, where Santa drops by on select nights (to Jan 3)."
+ },
+ {
+  "find": "Yes, six this season. Families usually start with Holiday Pops (Dec 20) and ’Twas the Night Before by Cirque du Soleil (to Dec 27).",
+  "replace": "Yes. Families usually start with ’Twas the Night Before by Cirque du Soleil (to Dec 27) and CHARMZ: The Other Reindeer at Baltimore Center Stage (to Dec 27)."
+ },
+ {
+  "find": "There are six Christmas light displays in and around Baltimore",
+  "replace": "There are Christmas light displays in and around Baltimore"
+ },
+ {
+  "find": "Try Evening Story Time: Holiday Story Time in Perry Hall (Dec 21) and the Winter Celebration Family Storytime at the Northwood library (Dec 21).",
+  "replace": "Try the 1 pm storytime at the Penguin Education Center on the Maryland Zoo’s Wildly Jolly Sensory Day (Dec 27)."
+ },
+ {
+  "find": "For most of the 27 Christmas events for kids in and around Baltimore, yes: 20 are ticketed",
+  "replace": "For most of the 19 Christmas events for kids in and around Baltimore, yes: 15 are ticketed"
+ },
+ {
+  "find": "with five days of Christmas from December 20 to 24, 2026, starting with Breakfast with Santa on December 20.",
+  "replace": "with Christmas through December 24, 2026."
+ },
+ {
+  "find": "Kids get Santa's Workshop crafts, photo studios, a Grinch meet and greet, storytime with Mrs. Claus and a Christmas Eve caroling concert.",
+  "replace": "Kids got Santa's Workshop crafts, photo studios, a Grinch meet and greet and storytime with Mrs. Claus, and the week ends with a Christmas Eve caroling concert."
+ },
+ {
+  "find": "Santa and Mrs. Claus are there every open night through December 23 with no reservation and no extra charge. ",
+  "replace": ""
+ }
+]

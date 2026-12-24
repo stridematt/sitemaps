@@ -1,0 +1,110 @@
+[
+{
+"find": "on December 22 or 29, then spend the evening",
+"replace": "on December 29, then spend the evening"
+},
+{
+"find": "The Sarasota Ballet’s Nutcracker at the Opera House, December 20 to 22, or early entry at Selby’s lights",
+"replace": "early entry at Selby’s lights"
+},
+{
+"find": "This page lists 27 events, each checked against the host.",
+"replace": "This page lists 17 events, each checked against the host."
+},
+{
+"dropLi": "Dec 22 North Pole Express"
+},
+{
+"dropLi": "North Pole Express Sarasota"
+},
+{
+"find": "Tuesday, December 22, from Anna Maria Island back to University Town Center.",
+"replace": "Tuesday, December 29, from Anna Maria Island back to University Town Center."
+},
+{
+"find": "A short, seated hour with Santa suits the youngest, and it repeats on Tuesday, December 29.",
+"replace": "A short, seated hour with Santa suits the youngest."
+},
+{
+"find": "Want a quiet afternoon too? The Hawaiian Shirts Ukulele Band plays Gulf Gate Library from 2 to 3 pm the same day, first come, first seated.",
+"replace": "Rather end the day on the bay? Holiday Nights on the Bayfront at The Ringling runs 5 to 8 pm the same evening."
+},
+{
+"find": "Family Storytime with Santa in Holmes Beach, The Rink at UTC and Dazzling Light Shows at UTC, on Tuesday, December 22, 2026.",
+"replace": "Family Storytime with Santa in Holmes Beach, The Rink at UTC and Dazzling Light Shows at UTC, on Tuesday, December 29, 2026."
+},
+{
+"find": "A Nutcracker matinee, then Selby’s lights",
+"replace": "Selby’s lights and a Nutcracker"
+},
+{
+"find": "Monday, December 21, downtown, with the sitter booked for the afternoon.",
+"replace": "Tuesday, December 29, downtown, with the sitter booked for the evening."
+},
+{
+"dropLi": "At the Sarasota Opera House, 61 North Pineapple Avenue. Tickets run $40 to $95"
+},
+{
+"find": "For a play instead, A Christmas Carol at Venice Theatre runs through December 22, $35 for adults.",
+"replace": "For a show first, the Nutcracker Magical Christmas Ballet plays the Van Wezel at 3 pm the same day, $50 to $209."
+},
+{
+"find": "The Sarasota Ballet’s Nutcracker and Lights in Bloom at Selby Gardens, on Monday, December 21, 2026.",
+"replace": "Lights in Bloom at Selby Gardens, on Tuesday, December 29, 2026."
+},
+{
+"find": "A night train in Parrish and a depot in Venice",
+"replace": "A railroad museum in Parrish and a depot in Venice"
+},
+{
+"dropLi": "New for 2026 and run in daylight, which suits early sleepers"
+},
+{
+"find": "The U.S. Sugar railroad behind the Santa Express, which also runs from Clewiston on Lake Okeechobee.",
+"replace": "The U.S. Sugar railroad that runs from Clewiston on Lake Okeechobee."
+},
+{
+"find": "Family Storytime with Santa in Holmes Beach (December 22 and 29)",
+"replace": "Family Storytime with Santa in Holmes Beach (December 29)"
+},
+{
+"find": "Yes, the North Pole Express at the Florida Railroad Museum in Parrish, in Manatee County. It runs select evenings through December 22, 2026, mostly at 5:15 and 7:15 pm. The train rides",
+"replace": "Not anymore this season. The closest, the North Pole Express at the Florida Railroad Museum in Parrish, in Manatee County, has finished for 2026. The train rides"
+},
+{
+"find": "(through Dec 24, with set times booked online), Festive Photos with Santa on Lakewood Ranch Main Street (Tuesday, Dec 22) and Family Storytime with Santa at the Island Branch Library in Holmes Beach (Dec 22 and 29).",
+"replace": "(through Dec 24, with set times booked online) and Family Storytime with Santa at the Island Branch Library in Holmes Beach (Dec 29)."
+},
+{
+"find": "lists 27 Christmas events for kids in and around Sarasota",
+"replace": "lists 17 Christmas events for kids in and around Sarasota"
+},
+{
+"find": "and Festive Photos with Santa on Lakewood Ranch Main Street (Tuesday, Dec 22). Book",
+"replace": "and Family Storytime with Santa in Holmes Beach (Dec 29). Book"
+},
+{
+"find": "Yes, 12 on this page. Families usually start with Wonderland Circus (through Jan 2) and The Sarasota Ballet’s Nutcracker at the Opera House (Dec 20 to 22).",
+"replace": "Yes. Families usually start with Wonderland Circus (through Jan 2) and the Nutcracker Magical Christmas Ballet at the Van Wezel (Dec 29)."
+},
+{
+"find": "are both on Tuesdays, Dec 22 and 29, from 10 to 11 am.",
+"replace": "are both on Tuesday, Dec 29, from 10 to 11 am."
+},
+{
+"find": "Yes for the circuses, the ballets, Lights in Bloom and the North Pole Express.",
+"replace": "Yes for the circuses, the Nutcracker and Lights in Bloom."
+},
+{
+"find": "the calendar lists it on Mondays, December 21 and 28.",
+"replace": "the calendar lists it on Monday, December 28."
+},
+{
+"find": "It is listed for Tuesdays, December 22 and 29, from 10:00 to 11:00 am.",
+"replace": "It is listed for Tuesday, December 29, from 10:00 to 11:00 am."
+},
+{
+"find": "On December 22 and 29 the library also lists",
+"replace": "On December 29 the library also lists"
+}
+]

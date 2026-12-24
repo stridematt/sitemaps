@@ -1,0 +1,101 @@
+[
+{
+"dropLi": "with a horse-drawn carriage and cocoa by the fire, or a Twinkle and Toast"
+},
+{
+"find": "is our backup, with Santa at his North Pole station and snow",
+"replace": "is our backup, with snow"
+},
+{
+"find": "ZooLights at Reid Park Zoo and Yuletide at Old Tucson lead the list above.",
+"replace": "ZooLights at Reid Park Zoo and LightsUp at Tucson Botanical Gardens lead the list above."
+},
+{
+"find": "LightsUp says it sells out, and Old Tucson sells Yuletide by the night.",
+"replace": "LightsUp says it sells out."
+},
+{
+"find": ", ZooLights at Reid Park Zoo, and Yuletide in the old western town at Old Tucson.",
+"replace": " and ZooLights at Reid Park Zoo."
+},
+{
+"find": "and the far west side for a night on our own.",
+"replace": "and the botanical gardens for a night on our own."
+},
+{
+"find": "Tuesday, December 22, in midtown.",
+"replace": "In midtown."
+},
+{
+"find": "light tunnels, the 40-foot tree that changes color to music, and Santa.",
+"replace": "light tunnels and the 40-foot tree that changes color to music."
+},
+{
+"find": "Yuletide at the West Pole in Old Tucson",
+"replace": "LightsUp at the botanical gardens"
+},
+{
+"find": "Wednesday, December 23, on the far west side, out Kinney Road. It is Yuletide’s last night of the season.",
+"replace": "Any Tuesday to Sunday evening through January 10, on Alvernon Way in midtown."
+},
+{
+"dropLi": "Gates open at 5, and each night starts with Santa and Mrs."
+},
+{
+"dropLi": "The night ends with the Holiday Light Show before the park closes at 10."
+},
+{
+"find": "A carriage ride and a fire",
+"replace": "LightsUp at Tucson Botanical Gardens"
+},
+{
+"find": "Old Tucson runs horse-drawn carriage rides and an open fire for s’mores. The Hot Cocoa and Hot Cider Bar pours mulled wine for guests 21 and up.",
+"replace": "More than a million lights, dancing trees and glowing luminarias in grand chandeliers. Edna’s Eatery serves holiday cookies and hot cocoa, and the last ticket is sold at 9 pm."
+},
+{
+"find": "Closer to midtown, LightsUp at Tucson Botanical Gardens holds a Twinkle and Toast cocktail night the same evening, 6 to 9 pm, among more than a million lights and luminaria chandeliers.",
+"replace": "Book ahead, because the gardens say nights can sell out."
+},
+{
+"dropLi": "light the tree at the West Pole each night through December 23"
+},
+{
+"dropLi": "Meet Santa: ZooLights at Reid Park Zoo and Yuletide"
+},
+{
+"find": "lists 12 Christmas events for kids in and around Tucson",
+"replace": "lists 8 Christmas events for kids in and around Tucson"
+},
+{
+"find": "ZooLights at Reid Park Zoo (through Jan 3) and Yuletide at Old Tucson (through Dec 23). Each one",
+"replace": "ZooLights at Reid Park Zoo (through Jan 3) and LightsUp at Tucson Botanical Gardens (through Jan 10). Each one"
+},
+{
+"find": "Start with ZooLights at Reid Park Zoo, where Santa has a North Pole station, and Yuletide at Old Tucson, where Santa and Mrs. Claus light the tree each night through Dec 23. The Arizona Inn’s Cookie Decorating and a Visit from Santa is Sunday, Dec 20, with reservations.",
+"replace": "Santa’s last night at ZooLights at Reid Park Zoo and at Yuletide at Old Tucson was Dec 23, so none of the events still on this page has a Santa visit. ZooLights keeps its lights and falling snow going with Encore Nights Dec 26 to 30."
+},
+{
+"find": "Ballet Tucson’s Nutcracker plays the Linda Ronstadt Music Hall through Sunday, Dec 20, and Season of Light",
+"replace": "Season of Light"
+},
+{
+"find": "(through Jan 3), LightsUp at Tucson Botanical Gardens (through Jan 10) and Yuletide at Old Tucson (through Dec 23) are all",
+"replace": "(through Jan 3) and LightsUp at Tucson Botanical Gardens (through Jan 10) are all"
+},
+{
+"find": "Yes for ZooLights, Yuletide, LightsUp, Season of Light and the Nutcracker.",
+"replace": "Yes for ZooLights, LightsUp and Season of Light."
+},
+{
+"find": "The last Shopping Night is December 20, and Santa's last night is December 23.",
+"replace": "Santa's last night was December 23."
+},
+{
+"find": "Season of Light at Flandrau and Winterhaven Festival of Lights, on Tuesday, December 22, 2026.",
+"replace": "Season of Light at Flandrau and Winterhaven Festival of Lights, in midtown Tucson."
+},
+{
+"find": "Yuletide at Old Tucson and Holiday Light Show, on Wednesday, December 23, 2026.",
+"replace": "LightsUp at Tucson Botanical Gardens, any Tuesday to Sunday evening through January 10, 2027."
+}
+]

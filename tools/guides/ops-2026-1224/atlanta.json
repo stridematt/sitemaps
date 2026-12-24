@@ -1,0 +1,119 @@
+[
+ {
+  "find": "Out in the suburbs we added the Christkindlmarket at Bulloch Hall in Roswell and the drive-through lights in Marietta.",
+  "replace": "Out in the suburbs we added the Christkindl Market in Lawrenceville and the drive-through lights in Marietta."
+ },
+ {
+  "find": "the Sparkle Village at City Springs and the Christkindlmarket in Roswell.",
+  "replace": "the Sparkle Village at City Springs and the Christkindl Market in Lawrenceville."
+ },
+ {
+  "find": "6 of the 29 events on this page are free",
+  "replace": "4 of the 23 events on this page are free"
+ },
+ {
+  "find": "See all 6 free events",
+  "replace": "See all 4 free events"
+ },
+ {
+  "find": "Breakfast with Santa under the whale sharks, then snow indoors",
+  "replace": "Whale sharks and a 40-foot tree, then snow indoors"
+ },
+ {
+  "find": "We’d pick Sunday, December 20 and ride MARTA",
+  "replace": "We’d pick Saturday, December 26 and ride MARTA"
+ },
+ {
+  "dropLi": "Wake Up with Santa at Georgia Aquarium Breakfast with Santa"
+ },
+ {
+  "find": "Stay in the building. WinterTide fills",
+  "replace": "Start at Georgia Aquarium. WinterTide fills"
+ },
+ {
+  "find": "If the breakfast is sold out, we’d swap it for a visit to Santa at Phipps Plaza, there through December 23.",
+  "replace": "WinterTide also has a photo with Santa in Santa’s North Pole Village, included with aquarium admission."
+ },
+ {
+  "find": "Wake Up with Santa and WinterTide at Georgia Aquarium, then Snow Days and the puppet show at the Children’s Museum of Atlanta on Sunday, December 13.",
+  "replace": "WinterTide at Georgia Aquarium, then Snow Days and the puppet show at the Children’s Museum of Atlanta on Saturday, December 26."
+ },
+ {
+  "find": "We’d go Sunday, December 20, and pack a warm layer",
+  "replace": "We’d go Sunday, December 27, and pack a warm layer"
+ },
+ {
+  "find": "Stone Mountain Christmas with its parade, tree lighting and drone show on Saturday, December 19.",
+  "replace": "Stone Mountain Christmas with its parade, tree lighting and drone show on Sunday, December 27."
+ },
+ {
+  "find": "Santa’s North Pole office visits run through December 24. The park’s site said",
+  "replace": "The park’s site said"
+ },
+ {
+  "find": "Call the sitter for Wednesday, December 23.",
+  "replace": "Call the sitter for one of the last nights before the show closes on December 27."
+ },
+ {
+  "find": "on a late Night Light ticket on Friday, December 11.",
+  "replace": "on a late Night Light ticket, before the show closes on December 27."
+ },
+ {
+  "find": "For a Sunday matinee instead,",
+  "replace": "For a matinee instead,"
+ },
+ {
+  "dropLi": "Roswell Christkindlmarket Roswell The free Christmas market"
+ },
+ {
+  "dropLi": "North Pole Express at Heart of Dixie Railroad Museum"
+ },
+ {
+  "find": "Blue Ridge, Chattanooga and Calera",
+  "replace": "Blue Ridge and Chattanooga"
+ },
+ {
+  "find": " Alabama runs on Central time, an hour behind Atlanta.",
+  "replace": ""
+ },
+ {
+  "find": ", including the Roswell Christkindlmarket at Bulloch Hall, Dunwoody Holiday Lights at Brook Run Park and the Atlanta Christkindl Market in Lawrenceville",
+  "replace": ", including Dunwoody Holiday Lights at Brook Run Park, the Atlanta Christkindl Market in Lawrenceville and Hillcrest Sparkle Village"
+ },
+ {
+  "find": "12 chances still ahead, including Wake Up with Santa at Georgia Aquarium (December 20) and Santa at Phipps Plaza (through December 23)",
+  "replace": "still ahead at WinterTide at Georgia Aquarium (through January 3) and at Santa’s North Pole office at Stone Mountain Christmas (through December 24)"
+ },
+ {
+  "find": "8 Christmas shows and 10 light displays",
+  "replace": "Christmas shows, light displays and model trains"
+ },
+ {
+  "find": "In Roswell, a second Christkindlmarket fills the grounds of Bulloch Hall through December 23, also free.",
+  "replace": "In Roswell, a second Christkindlmarket filled the grounds of Bulloch Hall through December 23."
+ },
+ {
+  "find": "lists 29 Christmas events for kids in and around Atlanta that are still ahead this season, and 6 of them are free",
+  "replace": "lists 23 Christmas events for kids in and around Atlanta that are still ahead this season, and 4 of them are free"
+ },
+ {
+  "find": "Yes. 6 of the 29 Christmas events for kids in and around Atlanta are free. Two worth planning around: the Roswell Christkindlmarket at Bulloch Hall (to Dec 23) and",
+  "replace": "Yes. 4 of the 23 Christmas events for kids in and around Atlanta are free. Two worth planning around: the Atlanta Christkindl Market in Lawrenceville (to Dec 24) and"
+ },
+ {
+  "find": "12 Christmas events in and around Atlanta still include a visit with Santa. Start with Wake Up with Santa at Georgia Aquarium (Dec 20) and Santa at Phipps Plaza (to Dec 23).",
+  "replace": "Several Christmas events in and around Atlanta still include a visit with Santa. Start with WinterTide at Georgia Aquarium (to Jan 3) and Santa’s North Pole office at Stone Mountain Christmas (to Dec 24)."
+ },
+ {
+  "find": "Yes, eight this season.",
+  "replace": "Yes."
+ },
+ {
+  "find": "There are 10 Christmas light displays in and around Atlanta",
+  "replace": "There are Christmas light displays in and around Atlanta"
+ },
+ {
+  "find": "For most of the 29 Christmas events for kids in and around Atlanta, yes: 23 are ticketed",
+  "replace": "For most of the 23 Christmas events for kids in and around Atlanta, yes: 19 are ticketed"
+ }
+]

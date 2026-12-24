@@ -1,0 +1,118 @@
+[
+ {
+  "find": ", an ‘L’ train with Santa riding on a flatcar, and a zoo",
+  "replace": " and a zoo"
+ },
+ {
+  "find": "Lincoln Park Zoo, the CTA Holiday Train,",
+  "replace": "Lincoln Park Zoo,"
+ },
+ {
+  "find": "and CTA Holiday Train and Holiday Bus lead the list above",
+  "replace": "lead the list above"
+ },
+ {
+  "find": "Illumination: Tree Lights at The Morton Arboretum, Winterland at Gallagher Way and Christkindlmarket Wrigleyville lead",
+  "replace": "Illumination: Tree Lights at The Morton Arboretum and Winterland at Gallagher Way and Christkindlmarket Wrigleyville lead"
+ },
+ {
+  "find": "Yes. 12 of the 41 events on this page are free.",
+  "replace": "Yes. 8 of the 30 events on this page are free."
+ },
+ {
+  "find": "50 trees, the Joffrey and the Holiday Train",
+  "replace": "50 trees and the Joffrey"
+ },
+ {
+  "find": "a seat for everyone at the ballet, and one train ride the whole group can share.",
+  "replace": "and a seat for everyone at the ballet."
+ },
+ {
+  "dropLi": "It runs November 27 to December 22 on a published schedule that moves between the lines"
+ },
+ {
+  "find": "a lit-up ‘L’ train with Santa on board, a trolley museum",
+  "replace": "a trolley museum"
+ },
+ {
+  "find": "Here are 8, sorted by how far you have to go.",
+  "replace": "Here they are, sorted by how far you have to go."
+ },
+ {
+  "find": "The Holiday Train and two little ones",
+  "replace": "A little train and the heritage fleet"
+ },
+ {
+  "find": "The Holiday Train comes to you, on a normal fare.",
+  "replace": ""
+ },
+ {
+  "dropLi": "Santa rides an open flatcar; the schedule rotates through the lines"
+ },
+ {
+  "ldDropName": "CTA Holiday Train and Holiday Bus"
+ },
+ {
+  "find": "9 places still ahead, including Santaland at Macy's State Street and Santa Photos at Skydeck Chicago (both through December 24) and ZooLights (through December 23)",
+  "replace": "Santaland at Macy's State Street and Santa Photos at Skydeck Chicago, both through December 24"
+ },
+ {
+  "find": "In 2026 the Holiday Train runs November 27 to December 22 on a schedule that moves between the lines, and riding costs a normal fare.",
+  "replace": "In 2026 the Holiday Train ran November 27 to December 22 on a schedule that moved between the lines, and riding cost a normal fare."
+ },
+ {
+  "find": "The train runs November 27 to December 22 and the bus November 24 to December 21, at normal CTA fares.",
+  "replace": "This season the train ran November 27 to December 22 and the bus November 24 to December 21, at normal CTA fares."
+ },
+ {
+  "dropFaq": "When does the CTA Holiday Train run in 2026?"
+ },
+ {
+  "find": "Santa still rides the Holiday Train in an open flatcar through December 22.",
+  "replace": "Santa rode the Holiday Train in an open flatcar through December 22."
+ },
+ {
+  "find": "Ride the CTA Holiday Train in the city, the $5 Holiday Train",
+  "replace": "Ride the $5 Holiday Train"
+ },
+ {
+  "find": "For trains, the CTA Holiday Train.",
+  "replace": "For trains, the $5 Holiday Train at Winterland by Wrigley Field."
+ },
+ {
+  "find": "Yes. The Allstate CTA Holiday Train runs on a different rail line each day from November 27 to December 22, 2026, and the Holiday Bus runs from November 24 to December 21, both as part of regular service with normal fares. The CTA holiday fleet page shows which line it is on each day.",
+  "replace": "Not anymore this season. The Allstate CTA Holiday Train ran on a different rail line each day from November 27 to December 22, 2026, and the Holiday Bus ran from November 24 to December 21, both as part of regular service with normal fares."
+ },
+ {
+  "find": "lists 41 Christmas events for kids still to come in Chicago this season, and 12 of them are free.",
+  "replace": "lists 30 Christmas events for kids still to come in Chicago this season, and 8 of them are free."
+ },
+ {
+  "find": ", Winterland at Gallagher Way and Christkindlmarket Wrigleyville (through Dec 31) and CTA Holiday Train and Holiday Bus (through Dec 22).",
+  "replace": " and Winterland at Gallagher Way and Christkindlmarket Wrigleyville (through Dec 31)."
+ },
+ {
+  "find": "Yes. 12 of the 41 Christmas events for kids still to come",
+  "replace": "Yes. 8 of the 30 Christmas events for kids still to come"
+ },
+ {
+  "find": "13 Christmas events still to come in Chicago include a visit with Santa.",
+  "replace": "Many Christmas events still to come in Chicago include a visit with Santa."
+ },
+ {
+  "find": "For most of the 41 Christmas events for kids still to come in Chicago, yes: 29 are ticketed or paid",
+  "replace": "For most of the 30 Christmas events for kids still to come in Chicago, yes: 22 are ticketed or paid"
+ },
+ {
+  "find": "Santa is in the Pepper Family Wildlife Center nightly from 4:30 to 9 pm through December 23, with professional photos for sale.",
+  "replace": ""
+ },
+ {
+  "find": "the morning show on December 23 at 10:30 am",
+  "replace": "an afternoon show, such as December 24 or December 27 at 1 pm,"
+ },
+ {
+  "find": "14 questions",
+  "replace": "13 questions"
+ }
+]

@@ -1,0 +1,123 @@
+[
+ {
+  "find": "to the Polar Express in Galveston,",
+  "replace": "to Holiday in the Gardens at Moody Gardens in Galveston,"
+ },
+ {
+  "find": "Zoo Lights sells tickets by date, The Polar Express in Galveston and the Nutcracker weekend matinees go first, while Holiday on the Harbor in Kingwood and the Uptown",
+  "replace": "Zoo Lights sells tickets by date and the Nutcracker weekend matinees go first, while the Uptown"
+ },
+ {
+  "find": "The 8 events Houston families look for first.",
+  "replace": "The 4 events Houston families look for first."
+ },
+ {
+  "find": "1 of the 22 events on this page is free.",
+  "replace": "The Uptown lights on Post Oak Boulevard and Market Street in Lights in The Woodlands are on public streets with no ticket."
+ },
+ {
+  "find": "Santa is in his workshop at the zoo through December 23, and Fridays",
+  "replace": "Fridays"
+ },
+ {
+  "find": "On Sunday, December 20, swap the morning for Snow Flurry at the Houston Museum of Natural Science, just across Hermann Park: real snow on Sundial Plaza with timed entry from 9 am, $20 a guest.",
+  "replace": "For real snow, Children’s Museum Houston has Polar Palooza Real Snow Days from December 26 to 29, included with admission."
+ },
+ {
+  "find": "With kids in kindergarten and up, Junie B. in Jingle Bells, Batman Smells at Main Street Theater is a gentler first show; its last performances are Sunday, December 20, at 12:30 and 3:30 pm, $26 to $38.",
+  "replace": "With kids 6 and up, A Christmas Carol at the Alley Theatre is another show with a seat for everyone, through December 27."
+ },
+ {
+  "find": "and take The Polar Express from Galveston’s 1932 depot",
+  "replace": "and visit Galveston’s 1932 depot"
+ },
+ {
+  "find": "The Polar Express on the island",
+  "replace": "Railroad museums in Galveston, Rosenberg and Katy"
+ },
+ {
+  "find": "Book early: weekend departures go first.",
+  "replace": "Three museums for a train day any time of year."
+ },
+ {
+  "dropLi": "An hour-long ride from the 1932 Union Depot"
+ },
+ {
+  "find": "1 free event",
+  "replace": "No-ticket lights"
+ },
+ {
+  "find": ": Holiday on the Harbor at Kings Harbor Waterfront Village (December 20), plus the Uptown lights on Post Oak Boulevard on public streets",
+  "replace": ": the Uptown lights on Post Oak Boulevard and Market Street in Lights in The Woodlands, both on public streets"
+ },
+ {
+  "find": "7 chances still ahead, including ",
+  "replace": ""
+ },
+ {
+  "find": "Visit by December 23 for a $10 photo with Santa.",
+  "replace": ""
+ },
+ {
+  "find": "on December 20 and 22 to 24, 2026, with seating from 8:30 am",
+  "replace": "on December 24, 2026, with seating from 8:30 am"
+ },
+ {
+  "find": "Book early for the December 22 to 24 dates, when school is out; Eventbrite",
+  "replace": "Eventbrite"
+ },
+ {
+  "find": "Through December 23 there is a daily tree lighting and confetti party at 12:30 pm, with extra lightings at 12:30 and 3 pm on Christmas Eve.",
+  "replace": "On Christmas Eve there are tree lightings and confetti parties at 12:30 and 3 pm."
+ },
+ {
+  "find": " like Merry Grinchmas on December 23",
+  "replace": ""
+ },
+ {
+  "find": ", The Polar Express from the Galveston Railroad Museum, about an hour away, or",
+  "replace": " or"
+ },
+ {
+  "find": "For trains, the Hermann Park Railroad and The Polar Express in Galveston.",
+  "replace": "For trains, the Hermann Park Railroad and the model trains at Second Baptist Woodway."
+ },
+ {
+  "dropFaq": "When is The Polar Express Train Ride in Galveston in 2026?"
+ },
+ {
+  "dropFaq": "What is included with The Polar Express Train Ride in Galveston?"
+ },
+ {
+  "find": "lists 22 Christmas events for kids in and around Houston",
+  "replace": "lists 18 Christmas events for kids in and around Houston"
+ },
+ {
+  "find": "Holiday on the Harbor at Kings Harbor Waterfront Village in Kingwood is free on Sunday, Dec 20, and the Uptown",
+  "replace": "The Uptown"
+ },
+ {
+  "find": "7 events on this page still include Santa.",
+  "replace": "Several events on this page still include Santa."
+ },
+ {
+  "find": "(Dec 20 and 22 to 24)",
+  "replace": "(Dec 24)"
+ },
+ {
+  "find": "Yes, 4 on this page.",
+  "replace": "Yes, 3 on this page."
+ },
+ {
+  "find": "For most of the 22 Christmas events for kids in Houston, yes: 18 are ticketed or paid, and timed entry",
+  "replace": "For most of the 18 Christmas events for kids in Houston, yes, and timed entry"
+ },
+ {
+  "find": "The church adds extra hours: December 20 until 1:30 pm, December 24",
+  "replace": "The church adds extra hours: December 24"
+ },
+ {
+  "find": "on December 19 to 24 and December 26 to 29, 2026",
+  "replace": "on December 24 and December 26 to 29, 2026"
+ }
+]

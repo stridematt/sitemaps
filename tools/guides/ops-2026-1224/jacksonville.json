@@ -1,0 +1,158 @@
+[
+ {
+  "find": "and candlelit Luminaria night in Riverside and Avondale to the First Coast Nutcracker downtown and St. Augustine’s Nights of Lights",
+  "replace": "to St. Augustine’s Nights of Lights"
+ },
+ {
+  "find": ", and the First Coast Nutcracker plays the Moran Theater downtown through December 20 with the Jacksonville Symphony in the pit, a lovely way for all of us to sit together for a while.",
+  "replace": "."
+ },
+ {
+  "find": "we’d choose Luminaria night on Sunday, December 20, when Riverside and Avondale line their streets with candles, or a timed ticket to",
+  "replace": "we’d choose a timed ticket to"
+ },
+ {
+  "find": ", the Santa Brunch at Congaree and Penn and Luminaria at The Cummer Museum lead the list above.",
+  "replace": " leads the list above."
+ },
+ {
+  "find": "Yes. 6 of the 24 events on this page are free.",
+  "replace": "Yes. 4 of the 12 events on this page are free."
+ },
+ {
+  "find": "Gingerbread at the library, then an evening skate",
+  "replace": "An evening skate in Riverside"
+ },
+ {
+  "find": "Monday, December 21, the first weekday of winter break: a free craft hour in Mandarin, a quiet afternoon, and the rink in Riverside once the sun drops.",
+  "replace": "A quiet afternoon, then the rink in Riverside once the sun drops."
+ },
+ {
+  "dropLi": "The Mandarin Branch Library hands out the houses and the candy"
+ },
+ {
+  "find": "The gingerbread house rides home on someone’s lap, and everyone gets a quiet couple of hours before the evening.",
+  "replace": "Everyone gets a quiet couple of hours before the evening."
+ },
+ {
+  "find": "A gingerbread house party at the Mandarin Branch Library, then skating at JAX Artist Walk on Ice in Riverside, on Monday, December 21.",
+  "replace": "An afternoon rest, then skating at JAX Artist Walk on Ice in Riverside."
+ },
+ {
+  "find": "A Northside brunch with Santa and ZOOLights",
+  "replace": "A Northside evening at ZOOLights"
+ },
+ {
+  "find": "Monday, December 21, the day we’d plan for the cousins and grandparents, all on the Northside. A late brunch, a real break in the afternoon, and the zoo after dark:",
+  "replace": "The day we’d plan for the cousins and grandparents, all on the Northside. A real break in the afternoon, and the zoo after dark:"
+ },
+ {
+  "dropLi": "Brunch with Santa from 11 am to 2 pm at the farm on Old Kings Road"
+ },
+ {
+  "find": "Santa Brunch at Congaree and Penn and ZOOLights at the Jacksonville Zoo, both on the Northside, on Monday, December 21.",
+  "replace": "ZOOLights at the Jacksonville Zoo on the Northside, after a rest in the afternoon."
+ },
+ {
+  "find": "Luminaria night in Riverside and Avondale",
+  "replace": "Glowing Gardens and dinner"
+ },
+ {
+  "find": "Sunday, December 20, the one night a year these old riverfront neighborhoods light their streets with candles. We’d book the sitter early and wear walking shoes, because this is the one night of the season we would hate to miss.",
+  "replace": "Luminaria night was December 20 this year, so for the rest of the season we’d book the sitter and a timed entry at Glowing Gardens, then find dinner on the way home."
+ },
+ {
+  "dropLi": "Start on the museum’s front lawn on Riverside Avenue"
+ },
+ {
+  "dropLi": "Riverside Avondale Preservation has lit the district by candlelight for 42 years."
+ },
+ {
+  "find": "Dinner in Avondale",
+  "replace": "Dinner on the way home"
+ },
+ {
+  "find": "Finish at one of the restaurants in Avondale, a short walk from the brightest blocks.",
+  "replace": "Finish somewhere on the way home from the Arboretum."
+ },
+ {
+  "find": "On any other night:",
+  "replace": "Before dinner:"
+ },
+ {
+  "find": "Luminaria at The Cummer Museum, then a walk through the candlelit Riverside Avondale Luminaria and dinner in Avondale on Sunday, December 20.",
+  "replace": "Glowing Gardens at the Jacksonville Arboretum, then dinner on the way home."
+ },
+ {
+  "find": "now run at the Beaches, just over the Georgia line",
+  "replace": "now run just over the Georgia line"
+ },
+ {
+  "find": "The Beaches and the old Terminal",
+  "replace": "The old Terminal"
+ },
+ {
+  "find": "December 5, December 12 and December 18 to 24 at noon, 2, 4 and 6 pm (no noon train December 18, no 6 pm train December 24).",
+  "replace": "December 24 at noon, 2 and 4 pm."
+ },
+ {
+  "find": "Deck the Chairs at Jacksonville Beach and Luminaria at The Cummer Museum",
+  "replace": "Deck the Chairs at Jacksonville Beach and the Live from the Library: Jamstone Magic shows"
+ },
+ {
+  "find": "5 chances still ahead, including Brunch with Santa at Tulua in Jacksonville Beach (December 20) and the Santa Brunch at Congaree and Penn (December 21)",
+  "replace": "Santa is at ZOOLights for photos on select nights through January 3"
+ },
+ {
+  "find": "The 2026 Luminaria on December 20 is the 42nd, and The Cummer Museum opens its front lawn the same evening.",
+  "replace": "The 2026 Luminaria on December 20 was the 42nd, and The Cummer Museum opened its front lawn the same evening."
+ },
+ {
+  "find": "This year’s four performances end on Sunday, December 20 at the Moran Theater.",
+  "replace": "This year’s four performances ended on Sunday, December 20 at the Moran Theater."
+ },
+ {
+  "find": "Candlelit streets in Riverside and Avondale on Sunday, December 20.",
+  "replace": "Candlelit streets in Riverside and Avondale on one Sunday each December; this year it was December 20."
+ },
+ {
+  "find": "Sunday, December 20, 2026, the 42nd year Riverside Avondale Preservation has lit",
+  "replace": "This year it was Sunday, December 20, 2026, the 42nd year Riverside Avondale Preservation has lit"
+ },
+ {
+  "find": "The Cummer Museum holds its own Luminaria evening",
+  "replace": "The Cummer Museum held its own Luminaria evening"
+ },
+ {
+  "find": "lists 24 Christmas events for kids in and around Jacksonville that are still ahead this season, and 6 of them are free. Good places to start: ZOOLights (to Jan 3), the Riverside Avondale Luminaria (Dec 20) and Nights of Lights in St. Augustine (to Jan 18).",
+  "replace": "lists 12 Christmas events for kids in and around Jacksonville that are still ahead this season, and 4 of them are free. Good places to start: ZOOLights (to Jan 3) and Nights of Lights in St. Augustine (to Jan 18)."
+ },
+ {
+  "find": "Yes. 6 of the 24 Christmas events for kids in and around Jacksonville are free. Two worth planning around: Deck the Chairs at Jacksonville Beach (to Jan 1) and the Gingerbread House Decorating Party at the Mandarin Branch Library (Dec 21).",
+  "replace": "Yes. 4 of the 12 Christmas events for kids in and around Jacksonville are free. Two worth planning around: Deck the Chairs at Jacksonville Beach (to Jan 1) and Nights of Lights in St. Augustine (to Jan 18)."
+ },
+ {
+  "find": "Five Christmas events in and around Jacksonville still include a visit with Santa. Start with Brunch with Santa at Tulua in Jacksonville Beach (Dec 20) and the Santa Brunch at Congaree and Penn (Dec 21). Breakfasts with Santa usually sell out first, so book those as soon as you pick a date.",
+  "replace": "One Christmas event still on this page includes Santa: ZOOLights at the Jacksonville Zoo, where Santa is on hand for photos on select nights through Jan 3. The zoo links a separate booking for a visit with him."
+ },
+ {
+  "find": "Yes, six this season. Families usually start with the First Coast Nutcracker (to Dec 20) and the free JamStone Magic library shows (Dec 29).",
+  "replace": "Yes. Families usually start with the free JamStone Magic library shows (Dec 29)."
+ },
+ {
+  "find": "There are 11 Christmas light displays in and around Jacksonville this year",
+  "replace": "There are plenty of Christmas light displays in and around Jacksonville this year"
+ },
+ {
+  "find": " and the Family Storytime there on Dec 23.",
+  "replace": "."
+ },
+ {
+  "find": "For most of the 24 Christmas events for kids in and around Jacksonville, yes: 18 are ticketed or paid",
+  "replace": "For most of the 12 Christmas events for kids in and around Jacksonville, yes: 8 are ticketed or paid"
+ },
+ {
+  "find": "A holiday market with more than 25 local vendors runs through December 20.",
+  "replace": ""
+ }
+]

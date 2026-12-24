@@ -1,0 +1,17 @@
+[
+{"find":"at the Heritage Center and dinner downtown, or the Holly Jolly Concert in Lake Forest on December 20.","replace":"at the Heritage Center and dinner downtown."},
+{"find":"Reserve the breakfasts first.","replace":"Reserve Santa first."},
+{"find":"Lambs Farm runs set seatings, and its last ones are on Sunday, December 20.","replace":"Bass Pro’s free Santa photos need a reservation, and slots open seven days ahead."},
+{"find":"Tuesday, December 22, all in Gurnee,","replace":"Thursday, December 24, Christmas Eve, all in Gurnee,"},
+{"find":"Santa’s Wonderland at Bass Pro Shops and Snowland at Great Wolf Lodge, on Tuesday, December 22, 2026.","replace":"Santa’s Wonderland at Bass Pro Shops and Snowland at Great Wolf Lodge, on Thursday, December 24, 2026."},
+{"find":"Wednesday, December 23, about 20 minutes southwest of Waukegan.","replace":"Saturday, December 26, about 20 minutes southwest of Waukegan."},
+{"find":"Grayslake Giving Trees at the Heritage Center and Museum, on Wednesday, December 23, 2026.","replace":"Grayslake Giving Trees at the Heritage Center and Museum, on Saturday, December 26, 2026."},
+{"find":"If Sunday, December 20 works, the Holly Jolly Concert with the Lake Forest Civic Orchestra plays the Gorton Center at 1 and 4 pm, $27.50 a person.","replace":"Entry is free, and $1 tickets buy a vote for a favorite tree, so we’d bring a few dollar bills."},
+{"find":"and two of the best museum Santa trains in Illinois are about 45 minutes west.","replace":"and so have two of the best museum Santa trains in Illinois, about 45 minutes west."},
+{"find":"All about 35 miles away.","replace":"All about 35 miles away. Both museums have finished their Santa rides for 2026, so we’d save them for next season."},
+{"dropLi":"Weekends from 10:30 am on century-old electric cars along the Fox River."},
+{"dropLi":"December weekends, with departures from 11:30 am to 7 pm."},
+{"find":"Santa’s Trolley Express at the Fox River Trolley Museum in South Elgin, through December 20, and the Happy Holiday Railway at the Illinois Railway Museum in Union, through December 21, each about 35 miles away.","replace":"The closest ones, Santa’s Trolley Express at the Fox River Trolley Museum in South Elgin and the Happy Holiday Railway at the Illinois Railway Museum in Union, each about 35 miles away, have finished for 2026."},
+{"find":"lists 10 Christmas events for kids in and around Waukegan","replace":"lists 6 Christmas events for kids in and around Waukegan"},
+{"find":"For Snowland, the Polar Express movie and the Santa breakfasts, yes.","replace":"For Snowland and the Polar Express movie, yes."}
+]

@@ -1,0 +1,12 @@
+[
+{"find":"Pablo’s train at Lamy, then the garden lights in Santa Fe","replace":"Pablo’s train at Lamy, then farolitos in Santa Fe"},
+{"find":"Wednesday, December 23, an hour north to Lamy and on to Museum Hill in Santa Fe. One sit-down ride, one easy garden walk, and everyone home by bedtime.","replace":"Thursday, December 24, Christmas Eve, an hour north to Lamy and on to Santa Fe. One sit-down ride, one easy walk under the farolitos, and everyone home by bedtime."},
+{"dropLi":"December 23 is the last night before the Christmas break."},
+{"find":"Rather stay in town? The","replace":"After lunch, the Christmas Eve Farolito Walk on Canyon Road starts at sundown, about 5 pm, and it is free. We’d park downtown and walk up before dark so the kids see the first farolitos lit. Rather stay in town? The"},
+{"find":"Pablo’s Holiday Express at Sky Railway and La Luz de las Noches at the Santa Fe Botanical Garden, on Wednesday, December 23, 2026.","replace":"Pablo’s Holiday Express at Sky Railway and the Christmas Eve Farolito Walk on Canyon Road, on Thursday, December 24, 2026."},
+{"find":"Tuesday, December 22, along the river side of the city","replace":"Sunday, December 27, along the river side of the city"},
+{"find":"River of Lights and Trolley of Lights, on Tuesday, December 22, 2026.","replace":"River of Lights and Trolley of Lights, on Sunday, December 27, 2026."},
+{"dropLi":"A holiday market inside the old locomotive shops, 10 am to 4 pm on its last day."},
+{"find":"lists 13 Christmas events for kids in and around Albuquerque","replace":"lists 10 Christmas events for kids in and around Albuquerque"},
+{"find":"Yes. The last Nutcracker performances are on Sunday, Dec 20:","replace":"Not anymore this season. The last Nutcracker performances were on Sunday, Dec 20:"}
+]

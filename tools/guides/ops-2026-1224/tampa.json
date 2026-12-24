@@ -1,0 +1,137 @@
+[
+{
+"find": "toward downtown for Santa’s storytime at the Glazer, and end at Winter Village next door.",
+"replace": "toward downtown, and end at Winter Village in Curtis Hixon Park."
+},
+{
+"find": "the December 22 matinee of Next Generation Ballet’s Nutcracker at the Straz, then a walk along the Riverwalk lights.",
+"replace": "a Sunday matinee at Tampa Theatre, then a walk along the Riverwalk lights."
+},
+{
+"find": "Santa at the aquarium, a yellow streetcar and Santa again at the Glazer",
+"replace": "Santa at the aquarium, a yellow streetcar and Winter Village"
+},
+{
+"find": "Monday, December 21, from Channelside to Curtis Hixon Park,",
+"replace": "Saturday, December 26, from Channelside to Curtis Hixon Park,"
+},
+{
+"find": "Santa is in every day through December 24. Our kids",
+"replace": "Santa is in every day from December 26 to January 3. Our kids"
+},
+{
+"dropLi": "Santa joins the group for storytime from noon to 3, followed by a craft."
+},
+{
+"find": "Next door to the museum and free to walk in, open noon to 9.",
+"replace": "Free to walk in, open noon to 9."
+},
+{
+"find": "Movie lovers can swap the afternoon for Elf at Tampa Theatre on Tuesday, December 22 at 3:45 pm, in the grand old movie palace on Franklin Street.",
+"replace": "Movie lovers can come back the next afternoon for The Lion, the Witch and the Wardrobe at Tampa Theatre, Sunday, December 27 at 3 pm, in the grand old movie palace on Franklin Street."
+},
+{
+"find": "Christmas Tidings at The Florida Aquarium, Santa Meet & Greet at the Glazer Children’s Museum and Winter Village at Curtis Hixon Waterfront Park, on Monday, December 21, 2026.",
+"replace": "Christmas Tidings at The Florida Aquarium and Winter Village at Curtis Hixon Waterfront Park, on Saturday, December 26, 2026."
+},
+{
+"find": "Wednesday, December 23, east on I-4 in Plant City.",
+"replace": "Thursday, December 24, Christmas Eve, east on I-4 in Plant City."
+},
+{
+"find": "Christmas at Dinosaur World and Christmas Lane at the Florida Strawberry Festival Grounds, on Wednesday, December 23, 2026.",
+"replace": "Christmas at Dinosaur World and Christmas Lane at the Florida Strawberry Festival Grounds, on Thursday, December 24, 2026."
+},
+{
+"find": "A ballet matinee and the Riverwalk lights",
+"replace": "An old movie and the Riverwalk lights"
+},
+{
+"find": "Tuesday, December 22, along the Riverwalk from the Straz Center.",
+"replace": "Sunday, December 27, downtown along the Riverwalk."
+},
+{
+"dropLi": "The last of six performances, in Morsani Hall."
+},
+{
+"find": "Prefer an old movie? Tampa Theatre shows It’s a Wonderful Life as part of its Holiday Classics series, with showings through December 23.",
+"replace": "Before dark, Tampa Theatre shows The Lion, the Witch and the Wardrobe at 3 pm as part of its Holiday Classics series, a short walk from the river."
+},
+{
+"find": "Next Generation Ballet’s Nutcracker at the Straz Center and Holiday Spectacular on the Tampa Riverwalk, on Tuesday, December 22, 2026.",
+"replace": "Holiday Spectacular on the Tampa Riverwalk and the Holiday Classics Movie Series at Tampa Theatre, on Sunday, December 27, 2026."
+},
+{
+"dropLi": "Sunday, December 20, 10 to 11:30 am, with low lighting, no music and a private photo visit"
+},
+{
+"find": "except December 23 to 25",
+"replace": "except December 24 and 25",
+"max": 2
+},
+{
+"find": "Plant Museum, closed December 23 to 25.",
+"replace": "Plant Museum, closed December 24 and 25."
+},
+{
+"dropLi": "The big one for little train fans: 45 minutes to a campfire North Pole"
+},
+{
+"find": "Rally’s page on the museum railroad behind the North Pole Express.",
+"replace": "Rally’s page on the museum railroad in Parrish."
+},
+{
+"dropLi": "Two hours round trip with carols and cookies; Santa boards midway"
+},
+{
+"dropLi": "The same Sugar Express ride through the cane fields, with two dates right before Christmas."
+},
+{
+"find": "Our page on the working sugar railroad behind both Santa trains.",
+"replace": "Our page on the working sugar railroad in Clewiston."
+},
+{
+"find": "Sebring, Clewiston and Williston",
+"replace": "Clewiston and Williston"
+},
+{
+"find": "The Florida Railroad Museum’s North Pole Express leaves Parrish on select evenings through December 22, 2026, most nights at 5:15 and 7:15 pm. Closer in, Christmas Lane",
+"replace": "Christmas Lane"
+},
+{
+"find": "Thu to Sun through Dec 20, then daily Dec 21 to 27",
+"replace": "daily through Dec 27"
+},
+{
+"find": "lists 19 Christmas events for kids in and around Tampa",
+"replace": "lists 14 Christmas events for kids in and around Tampa"
+},
+{
+"find": "Yes, 7 on this page. Families usually start with Next Generation Ballet’s Nutcracker at the Straz (through Dec 22) and the Holiday Classics Movie Series at Tampa Theatre (through Jan 3).",
+"replace": "Yes. Families usually start with the Holiday Classics Movie Series at Tampa Theatre (through Jan 3)."
+},
+{
+"find": "There are 9 Christmas light displays in and around Tampa on this page, including",
+"replace": "Several Christmas light displays in and around Tampa are on this page, including"
+},
+{
+"find": "Yes. Santa Meet & Greet at the Glazer Children’s Museum (Dec 21) starts with a story with Santa, and the New River Branch Library in Wesley Chapel has a Santa Claus and Mrs. Claus Holiday Storytime Special (Dec 23).",
+"replace": "Not as separate listings anymore; the December story times have ended. The Gingerbread Village at the Glazer Children’s Museum runs through Dec 31 with museum admission."
+},
+{
+"find": " including the Santa Meet & Greet on December 21.",
+"replace": "."
+},
+{
+"find": "The mall also offers Silent Santa on Sunday, December 20, from 10 to 11:30 am, for children with autism or other special needs, with low lighting, no music and a private photo visit.",
+"replace": ""
+},
+{
+"find": " Elf (2003) plays again on Tuesday, December 22 at 3:45 pm.",
+"replace": ""
+},
+{
+"find": "It's a Wonderful Life (1946) plays through December 23, and The Chronicles",
+"replace": "The Chronicles"
+}
+]

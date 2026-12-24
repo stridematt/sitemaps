@@ -1,0 +1,151 @@
+[
+ {
+  "find": ", where Santa visits through December 23.",
+  "replace": "."
+ },
+ {
+  "find": "East Troy’s Santa trains need an advance ticket for every rider, and the Grand Geneva trolley says",
+  "replace": "The Grand Geneva trolley says"
+ },
+ {
+  "find": "Santa’s Workshop in Cedarburg and the downtown Holiday Lights Festival cost nothing.",
+  "replace": "Candy Cane Lane in West Allis and the downtown Holiday Lights Festival cost nothing."
+ },
+ {
+  "find": "Show all 12 picks, trains, Santa visits and free events",
+  "replace": "Show more picks, trains, Santa visits and free events"
+ },
+ {
+  "find": "The last trains run on Sunday, December 20, 2026.",
+  "replace": "The 2026 Christmas trains ended on Sunday, December 20."
+ },
+ {
+  "find": "Santa’s Workshop in Cedarburg is free on Monday, December 21, 5 to 8 pm, and the downtown Holiday Lights Festival",
+  "replace": "Candy Cane Lane in West Allis is free through December 25, and the downtown Holiday Lights Festival"
+ },
+ {
+  "find": "The museum’s last December, the Domes and Santa’s final night at Wild Lights",
+  "replace": "The museum’s last December, the Domes and Wild Lights"
+ },
+ {
+  "find": "Wednesday, December 23, from downtown to the south side",
+  "replace": "Monday, December 28, from downtown to the south side"
+ },
+ {
+  "find": "December 23 is the last night Santa visits Wild Lights.",
+  "replace": ""
+ },
+ {
+  "find": "With a child who finds big crowds hard, swap the zoo for My First Ballet: The Nutcracker the night before, Tuesday, December 22 at 6 pm, with some house lights up and relaxed rules.",
+  "replace": "With a child who finds big crowds hard, skip the zoo and stay longer at the Domes instead."
+ },
+ {
+  "find": "Wild Lights at the Milwaukee County Zoo, on Wednesday, December 23, 2026.",
+  "replace": "Wild Lights at the Milwaukee County Zoo, on Monday, December 28, 2026."
+ },
+ {
+  "find": "Book the sitter for the evening of Tuesday, December 22.",
+  "replace": "Book the sitter for Christmas Eve, the last day of the run, and check the curtain time first."
+ },
+ {
+  "find": "The chandeliers on Wisconsin Avenue, on Tuesday, December 22, 2026.",
+  "replace": "The chandeliers on Wisconsin Avenue, on Thursday, December 24, 2026."
+ },
+ {
+  "find": "where old electric interurban cars still carry kids out to Santa.",
+  "replace": "where old electric interurban cars carry kids out to Santa each December."
+ },
+ {
+  "dropLi": "Electric railcars to Santa’s Workshop and back"
+ },
+ {
+  "find": "East Troy’s Santa trains and the Caledonia Holiday Train",
+  "replace": "East Troy’s railroad and the Caledonia Holiday Train"
+ },
+ {
+  "find": "Two real rides southwest and south of the city. Both want tickets bought before you leave home.",
+  "replace": "A real ride south of the city and the East Troy museum to the southwest. Buy Holiday Train tickets before you leave home."
+ },
+ {
+  "dropLi": "A 40-minute ride with Santa, treats and a light show"
+ },
+ {
+  "dropLi": "A 1950s trolley with Santa boarding at the North Pole stop"
+ },
+ {
+  "find": "Northern Illinois Santa rides and two Wisconsin rail museums",
+  "replace": "Two Wisconsin rail museums"
+ },
+ {
+  "find": "Santa’s Workshop in Cedarburg (December 21) and the Holiday Lights Festival",
+  "replace": "Candy Cane Lane in West Allis (through December 25) and the Holiday Lights Festival"
+ },
+ {
+  "find": "Wild Lights at the zoo (through December 23) and Enchantment in the Park in West Bend (through December 24)",
+  "replace": "Enchantment in the Park in West Bend (through December 24) and the Carnival of Lights in Caledonia (through January 30)"
+ },
+ {
+  "find": "Here are the adapted shows first, then outings that stay gentle on their own.",
+  "replace": "The adapted shows have passed, so here are outings that stay gentle on their own."
+ },
+ {
+  "dropLi": "with some house lights up, doors open and relaxed rules"
+ },
+ {
+  "dropLi": "Daytime and evening rides to Santa’s Workshop"
+ },
+ {
+  "find": "Santa visits Wild Lights on select nights through December 23.",
+  "replace": "Santa’s visits here ended on December 23."
+ },
+ {
+  "find": "Santa visits through December 23.",
+  "replace": ""
+ },
+ {
+  "dropFaq": "When do the East Troy Christmas trains run in 2026?"
+ },
+ {
+  "dropFaq": "How much are tickets for the East Troy Christmas train?"
+ },
+ {
+  "find": "The East Troy Railroad Museum runs its last daytime Christmas trains to Santa’s Workshop on Sunday, December 20, 2026.",
+  "replace": ""
+ },
+ {
+  "find": "lists 16 Christmas events for kids in and around Milwaukee",
+  "replace": "lists 10 Christmas events for kids in and around Milwaukee"
+ },
+ {
+  "find": "Santa’s Workshop in Cedarburg is free on Monday, Dec 21, 5 to 8 pm, and the Holiday Lights",
+  "replace": "Candy Cane Lane in West Allis is free through Dec 25, and the Holiday Lights"
+ },
+ {
+  "find": "Start with Wild Lights at the zoo, where Santa visits through Dec 23, and Enchantment in the Park in West Bend (through Dec 24). Santa’s Workshop in Cedarburg has one evening left, Dec 21.",
+  "replace": "Start with Enchantment in the Park in West Bend (through Dec 24). The Wisconsin Christmas Carnival of Lights in Caledonia also has a Santa stop along the drive."
+ },
+ {
+  "find": "Yes. Storytime with Santa at Discovery World is on Sunday, Dec 20, 11 am to 1:30 pm, free with museum admission.",
+  "replace": "The story times on this page have ended for the year. Discovery World is open 9 am to 4 pm through the holiday break."
+ },
+ {
+  "find": "Yes, 9 events run on Christmas Eve or later.",
+  "replace": "Yes, 10 events run on Christmas Eve or later."
+ },
+ {
+  "find": "Yes for the shows, Wild Lights, the brunches with Santa and the East Troy train.",
+  "replace": "Yes for the shows, Wild Lights and the Grand Geneva trolley."
+ },
+ {
+  "find": "Friday to Sunday and December 21 to 24,",
+  "replace": "Friday to Sunday and December 24,"
+ },
+ {
+  "find": "My First Ballet on Dec 22 has relaxed house rules and 50% off children's tickets with reduced price adult tickets.",
+  "replace": "Saturday’s 2 and 7:30 pm shows are the last two of the season, with the live orchestra."
+ },
+ {
+  "find": "Its remaining 2026 tours run Sunday, December 20, and Saturday and Sunday, December 26 and 27,",
+  "replace": "Its remaining 2026 tours run Saturday and Sunday, December 26 and 27,"
+ }
+]

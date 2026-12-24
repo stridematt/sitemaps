@@ -1,0 +1,15 @@
+[
+ {"find": "free photos with Santa at Here Comes Santa at Hudson Yards on weekday evenings,", "replace": "free Selfies with Santa at Brookfield Place through December 24,"},
+ {"find": "Santa brunches, the Santa cruise and the best seats for the Rockettes go first, while most tree lightings are free and walk-in.", "replace": "Santa brunches and the best seats for the Rockettes go first, while the Grand Central train show and the Saks windows are free and walk-in."},
+ {"find": "13 of the 34 events on this page are free", "replace": "11 of the 29 events on this page are free", "min": 3, "max": 3},
+ {"find": "On a Sunday until December 27, swap", "replace": "On Sunday, December 27, swap"},
+ {"find": ", Selfies with Santa at Brookfield Place (through December 24) and Here Comes Santa at Hudson Yards (weekdays through December 23)", "replace": " and Selfies with Santa at Brookfield Place (through December 24)"},
+ {"find": "We have 32 Christmas events for kids in New York City on this page, and 12 of them are free.", "replace": "We have 29 Christmas events for kids in New York City on this page, and 11 of them are free."},
+ {"find": "and Holiday Nostalgia Rides (Nov 29 to Dec 27).", "replace": "and Holiday Nostalgia Rides (through Dec 27)."},
+ {"find": "7 Christmas events in New York City this season include a visit with Santa.", "replace": "6 Christmas events in New York City this season include a visit with Santa."},
+ {"find": "For most of the 34 events on this page, yes: 21 are ticketed or paid", "replace": "For most of the 29 events on this page, yes: 18 are ticketed or paid"},
+ {"find": "Through December 23 it’s open 10 am to 8 pm, and on Christmas Eve 10 am to 6 pm.", "replace": "On Christmas Eve it’s open 10 am to 6 pm."},
+ {"find": "Seatings start at 10 am on December 22, and at 8:30 or 10:30 am on December 23 and 24.", "replace": "Seatings on December 24 are at 8:30 or 10:30 am."},
+ {"find": "American Girl hosted Santa Brunch at its New York store on December 20, from 8:45 to 10 am: 60 minutes, ages 3 and up, $55 per guest.", "replace": ""},
+ {"find": "is a week of music, silly sweaters and holiday art making on December 22, 23, 24 and 26.", "replace": "is music, silly sweaters and holiday art making on December 24 and 26."}
+]

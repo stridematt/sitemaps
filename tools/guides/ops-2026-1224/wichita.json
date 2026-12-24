@@ -1,0 +1,152 @@
+[
+ {
+  "find": ", and Exploration Place hosts Passport to Santa a few minutes away on the west bank",
+  "replace": ""
+ },
+ {
+  "find": "the puppet show at the Westlink library, Illuminations at Botanica and Passport to Santa at Exploration Place sit",
+  "replace": "Illuminations at Botanica and the Westlink library’s Indoor Snow Day on December 30 sit"
+ },
+ {
+  "find": "for the Christmas dinner on December 23 and the lights afterward, and stop for free Santa photos at Cabela’s on the way out of town.",
+  "replace": "for Pancakes with Santa on Christmas Eve morning, or for the lights from December 26 to 30."
+ },
+ {
+  "find": ", Watson’s VIP package needs registration for every person including adults, and Passport to Santa gives each family its Santa time when you arrive",
+  "replace": ""
+ },
+ {
+  "find": "The 8 events Wichita, KS families look for first.",
+  "replace": "The one Wichita, KS families look for first."
+ },
+ {
+  "find": "Illuminations at Botanica, Passport to Santa at Exploration Place and A Country Christmas",
+  "replace": "Illuminations at Botanica, Santa's Wonderland at Cabela's and A Country Christmas"
+ },
+ {
+  "find": "A puppet show, a garden of lights and Santa by the river",
+  "replace": "A garden of lights by the river"
+ },
+ {
+  "find": "Tuesday, December 22, starting at a west side library and ending on the west bank of the Arkansas River.",
+  "replace": "Wednesday, December 30, a slow day at home and an evening on the west bank of the Arkansas River."
+ },
+ {
+  "dropLi": "At the Westlink Branch Library, 8515 Bekemeyer St"
+ },
+ {
+  "dropLi": "A few minutes down the river at 300 N McLean Blvd"
+ },
+ {
+  "find": "Too much walking for little legs? Skip the gardens and give the whole evening to Passport to Santa , which is indoors at Exploration Place.",
+  "replace": "Want an indoor start? The Westlink Branch Library’s Indoor Snow Day runs 2:30 to 4 pm that afternoon, for grades K to 5."
+ },
+ {
+  "find": "Christmas Puppet Show, Illuminations at Botanica and Passport to Santa at Exploration Place, on Tuesday, December 22, 2026.",
+  "replace": "Illuminations at Botanica, on Wednesday, December 30, 2026."
+ },
+ {
+  "find": "Santa photos, then supper and lights on a Towanda farm",
+  "replace": "Pancakes and Santa photos on Christmas Eve"
+ },
+ {
+  "find": "Wednesday, December 23, heading east out of Wichita",
+  "replace": "Thursday, December 24, heading east out of Wichita"
+ },
+ {
+  "dropLi": "In the Boot Scootin’ Barn"
+ },
+ {
+  "dropLi": "Walk the lights after dinner"
+ },
+ {
+  "find": "Can’t make Wednesday? The same farm serves Pancakes with Santa on Christmas Eve morning, with",
+  "replace": "Start the morning at the farm: Fulton Valley Farms serves Pancakes with Santa, with"
+ },
+ {
+  "find": "Santa’s Wonderland at Cabela’s, Christmas Dinner at Fulton Valley Farms and A Country Christmas at Fulton Valley Farms, on Wednesday, December 23, 2026.",
+  "replace": "Pancakes with Santa at Fulton Valley Farms and Santa’s Wonderland at Cabela’s, on Thursday, December 24, 2026."
+ },
+ {
+  "find": "but there is a park train to the North Pole, a yard of real engines on Douglas Avenue, and a proper Santa train in Abilene.",
+  "replace": "but there is a yard of real engines on Douglas Avenue and a heritage railroad in Abilene."
+ },
+ {
+  "find": "A park train to the North Pole and a Santa Fe steam engine",
+  "replace": "A Santa Fe steam engine and the railroad story"
+ },
+ {
+  "dropLi": "Watson’s Christmas Express O.J. Watson Park"
+ },
+ {
+  "dropLi": "The tree farm’s kids’ train runs during Santa’s hours"
+ },
+ {
+  "find": "Maize, Towanda and a million mile engine in Newton",
+  "replace": "Towanda and a million mile engine in Newton"
+ },
+ {
+  "dropLi": "Not a real train, but the right movie"
+ },
+ {
+  "dropLi": "Antique coaches lit for Christmas leave the 1887 Rock Island Depot"
+ },
+ {
+  "find": "Passport to Santa at Exploration Place (through December 23) and Pancakes",
+  "replace": "Santa’s Wonderland at Cabela’s (through December 24) and Pancakes"
+ },
+ {
+  "find": "open every day from December 20 through January 2",
+  "replace": "open every day through January 2"
+ },
+ {
+  "find": "From December 20 it opens daily.",
+  "replace": "It now opens daily."
+ },
+ {
+  "find": "reaches its 52nd year at Century II this December",
+  "replace": "reached its 52nd year at Century II this December"
+ },
+ {
+  "find": "Wednesday to Sunday nights through December 20.",
+  "replace": "finished for this year."
+ },
+ {
+  "find": "on weekends through December 20.",
+  "replace": ", finished for this year."
+ },
+ {
+  "dropFaq": "When is Wild Lights at the Sedgwick County Zoo in 2026?"
+ },
+ {
+  "dropFaq": "When is Ballet Wichita’s Nutcracker in 2026?"
+ },
+ {
+  "find": "lists 19 Christmas events for kids in and around Wichita, KS",
+  "replace": "lists 10 Christmas events for kids in and around Wichita, KS"
+ },
+ {
+  "find": ", Passport to Santa at Exploration Place (through Dec 23) and",
+  "replace": " and"
+ },
+ {
+  "find": "Start with Passport to Santa at Exploration Place (Dec 20 to 23) and Santa’s Wonderland",
+  "replace": "Start with Santa’s Wonderland"
+ },
+ {
+  "find": "Yes. Ballet Wichita’s Nutcracker has its last show at Century II on Sunday, Dec 20 at 2 pm, and the Westlink library’s Christmas Puppet Show is Tuesday, Dec 22. In Hutchinson, the Fox Theatre screens The Polar Express on Dec 23.",
+  "replace": "Not anymore this year: Ballet Wichita’s Nutcracker and the library puppet show have finished. For a calm indoor hour, try Gingerbread Man storytime at the Alford library (Dec 29)."
+ },
+ {
+  "find": "There are 8 Christmas light displays",
+  "replace": "There are 5 Christmas light displays"
+ },
+ {
+  "find": "Try the Christmas Puppet Show at the Westlink library (Dec 22) and Gingerbread Man",
+  "replace": "Try Gingerbread Man"
+ },
+ {
+  "find": "Illuminations, Passport to Santa, A Country Christmas and the Fulton Valley dinner and pancakes all sell",
+  "replace": "Illuminations, A Country Christmas and the Fulton Valley pancakes all sell"
+ }
+]

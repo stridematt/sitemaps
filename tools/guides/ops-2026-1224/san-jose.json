@@ -1,0 +1,107 @@
+[
+ {
+  "find": "the movie-themed rooms of the Ainsley House, lunch on Campbell Avenue",
+  "replace": "lunch on Campbell Avenue"
+ },
+ {
+  "find": "The movie-themed rooms of the Ainsley House in Campbell, lunch on Campbell Avenue",
+  "replace": "Lunch on Campbell Avenue"
+ },
+ {
+  "find": "Yes. 3 of the 19 events on this page are free",
+  "replace": "Yes. 3 of the 16 events on this page are free",
+  "min": 2,
+  "max": 2
+ },
+ {
+  "find": "We’d pick Tuesday, December 22 or Wednesday, December 23.",
+  "replace": ""
+ },
+ {
+  "find": "On Sunday, December 20, the same plan works with the 11 am Nutcracker.",
+  "replace": "The last My Very First Nutcracker is Sunday, December 27 at 11 am. Santa leaves the park after Christmas Eve, but the displays and the lights stay up."
+ },
+ {
+  "find": "Campbell’s movie house and Willow Glen by pedicab",
+  "replace": "Lunch in Campbell and Willow Glen by pedicab"
+ },
+ {
+  "find": "Sunday, December 20, the last day of the Ainsley House show, lines up both stops.",
+  "replace": ""
+ },
+ {
+  "dropLi": "The Tudor house beside the Campbell Library"
+ },
+ {
+  "find": "A short walk from the Ainsley House, and the Downtown Campbell light rail station is close by.",
+  "replace": "The Downtown Campbell light rail station is close by."
+ },
+ {
+  "find": "on December 20 and 22 to 25, 2026, with time slots",
+  "replace": "on December 24 and 25, 2026, with time slots"
+ },
+ {
+  "find": "so the Los Gatos and Santa Cruz rides are the ones still bookable, so we’d book those early.",
+  "replace": "so the Los Gatos train is the one still bookable, and we’d book it early."
+ },
+ {
+  "find": "Every night through December 23, then again December 26 and 27, 6 to 9 pm, and closed December 24 and 25.",
+  "replace": "December 26 and 27, 6 to 9 pm, after closing December 24 and 25."
+ },
+ {
+  "dropLi": "Every day through December 23, with trains at 5 and 6:30 pm"
+ },
+ {
+  "find": "Two Polar Express rides and the Wine Train",
+  "replace": "Two Polar Express rides"
+ },
+ {
+  "dropLi": "Evening trains through the season and afternoon trains December 21 to 23"
+ },
+ {
+  "find": "6 chances still ahead, including Christmas in the Park",
+  "replace": "Christmas in the Park"
+ },
+ {
+  "find": "6 Christmas shows and 9 Christmas light displays",
+  "replace": "Christmas shows and Christmas light displays"
+ },
+ {
+  "find": "on Sunday, December 20 at 2 pm, Tuesday, December 22 and Wednesday, December 23 at 2 pm, Saturday, December 26",
+  "replace": "on Saturday, December 26"
+ },
+ {
+  "find": "at 11 am on December 20, 22, 23 and 27, 2026 at the California Theatre.",
+  "replace": "with its last show at 11 am on December 27, 2026 at the California Theatre."
+ },
+ {
+  "find": "runs its Holiday Train through December 23 and on December 26 and 27, 6 to 9 pm, for $10. Roaring Camp’s Santa Cruz Holiday Lights Train runs from the Boardwalk through December 23.",
+  "replace": "runs its Holiday Train on December 26 and 27, 6 to 9 pm, for $10."
+ },
+ {
+  "find": "We have 19 Christmas events for kids in and around San Jose",
+  "replace": "We have 16 Christmas events for kids in and around San Jose"
+ },
+ {
+  "find": "6 Christmas events in and around San Jose this season include a visit with Santa.",
+  "replace": "Several Christmas events in and around San Jose this season include a visit with Santa."
+ },
+ {
+  "find": "Yes, 6 this season. Families usually start",
+  "replace": "Yes. Families usually start"
+ },
+ {
+  "find": "There are 9 Christmas light displays in and around San Jose on this page",
+  "replace": "There are plenty of Christmas light displays in and around San Jose on this page"
+ },
+ {
+  "find": "(Dec 20 to 27)",
+  "replace": "(December 27)",
+  "min": 2,
+  "max": 2
+ },
+ {
+  "find": "For most of the 19 Christmas events for kids in San Jose, yes: 16 are ticketed or paid",
+  "replace": "For most of the 16 Christmas events for kids in San Jose, yes: 13 are ticketed or paid"
+ }
+]

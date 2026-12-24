@@ -1,0 +1,187 @@
+[
+ {
+  "find": "carols sung from a lit-up boat to families around a beach bonfire, a model train",
+  "replace": "a model train"
+ },
+ {
+  "find": "from the Christmas Ships and WildLanterns to Pacific Northwest Ballet’s Nutcracker",
+  "replace": "from WildLanterns to Pacific Northwest Ballet’s Nutcracker"
+ },
+ {
+  "find": "we’d book a Christmas Ship sailing from Lake Union Park and listen to the choir from the deck, then ride the streetcar down to the Gingerbread Village at the Sheraton. On a cheaper night we’d skip the boat, because the city lights free bonfires at the parks where the ships stop.",
+  "replace": "we’d have an unhurried dinner downtown, then walk over to the free Gingerbread Village at the Sheraton."
+ },
+ {
+  "find": ", and the Northwest Railway Museum’s Santa trains are already fully booked.",
+  "replace": "."
+ },
+ {
+  "find": "The Winter Train, the Christmas Ship bonfires and Snowflake Lane cost nothing",
+  "replace": "The Winter Train, Snowflake Lane and the Gingerbread Village cost nothing"
+ },
+ {
+  "find": "Yes. 16 of the 37 events on this page are free.",
+  "replace": "Yes. 14 of the 28 events on this page are free.",
+  "min": 2,
+  "max": 2
+ },
+ {
+  "find": "On a smaller budget, we’d swap the zoo for a Christmas Ship bonfire at a waterfront park before the last sailing on December 23; volunteers pour free hot drinks if you bring a mug, so we’d pack one for everybody.",
+  "replace": "On a smaller budget, we’d swap the zoo for ShoreLights at the Park at Town Center in Shoreline, which is free."
+ },
+ {
+  "find": "The Christmas Ship and a gingerbread town downtown",
+  "replace": "Dinner and a gingerbread town downtown"
+ },
+ {
+  "find": "Book the sitter for Wednesday, December 23, when the Christmas Ship makes its last Seattle sailings from Lake Union Park. The South Lake Union streetcar links the dock to Westlake, so the night needs no parking.",
+  "replace": "Book the sitter and ride the South Lake Union streetcar to Westlake, so the night needs no parking."
+ },
+ {
+  "dropLi": "The December 23 grand finale sails from Lake Union Park"
+ },
+ {
+  "find": "Take the streetcar to Westlake and eat somewhere",
+  "replace": "Eat somewhere"
+ },
+ {
+  "find": "A Christmas Ship cruise from Pier 55, dinner downtown and the Gingerbread Village",
+  "replace": "Dinner downtown and the Gingerbread Village"
+ },
+ {
+  "find": "The real Santa trains in the Snoqualmie Valley are fully booked for 2026, so this year",
+  "replace": "The Santa trains in the Snoqualmie Valley are done for 2026, so this year"
+ },
+ {
+  "find": "The Tacoma train festival and the Snoqualmie Valley Santa trains",
+  "replace": "The Tacoma train festival and the Snoqualmie depot"
+ },
+ {
+  "find": "The Northwest Railway Museum shows its last North Pole Limited trains, on December 20, as fully booked, so check its page for returned seats before promising anyone a ride. We never promise a train until the tickets are in hand.",
+  "replace": "The Northwest Railway Museum’s North Pole Limited finished its 2026 trips on December 20, so this year the Tacoma festival is the one to plan around."
+ },
+ {
+  "dropLi": "A short ride to the Railway History Campus and Santa in a restored chapel car"
+ },
+ {
+  "find": "Steam below Mount Rainier and the Chehalis Polar Express",
+  "replace": "The railroads at Mount Rainier and Chehalis"
+ },
+ {
+  "dropLi": "A 75-minute holiday story train with Santa and Mrs. Claus"
+ },
+ {
+  "dropLi": "Washington’s licensed Polar Express. The railroad’s page now advertises 2027 tickets"
+ },
+ {
+  "find": "10 chances still ahead, including Santa at the Space Needle (through December 23) and Christmas Towne at Westlake Center (through December 24)",
+  "replace": "Christmas Towne at Westlake Center (through December 24) and Santa’s Yurt at Swansons Nursery (through December 27)"
+ },
+ {
+  "find": "Snowflake Lane in Bellevue every night through December 24, and the Christmas Ship Festival through December 23",
+  "replace": "Snowflake Lane in Bellevue every night through December 24"
+ },
+ {
+  "dropLi": "December 23 and 31, a free library program."
+ },
+ {
+  "find": "This year the Christmas Ship Festival sails through December 23, and Seattle Parks lights free bonfires at 13 of the stops.",
+  "replace": "This year the Christmas Ship Festival sailed through December 23, and Seattle Parks lit free bonfires at 13 of the stops."
+ },
+ {
+  "find": "and runs the North Pole Limited from North Bend, fully booked through its last 2026 trips on December 20.",
+  "replace": "and ran the North Pole Limited from North Bend this year, fully booked through its last 2026 trips on December 20."
+ },
+ {
+  "find": "The Occidental Square rink stays open through Sunday, December 20, 2026",
+  "replace": "The Occidental Square rink stayed open through Sunday, December 20, 2026"
+ },
+ {
+  "find": "Sailings and beach bonfires through December 23, 2026.",
+  "replace": "Sailings and beach bonfires every December; this year’s last was December 23."
+ },
+ {
+  "find": "In 2026 Seattle Parks lights free bonfires at 13 of the park stops between November 27 and December 23.",
+  "replace": "In 2026 Seattle Parks lit free bonfires at 13 of the park stops between November 27 and December 23."
+ },
+ {
+  "dropFaq": "Where are the free Christmas Ship bonfires in Seattle in 2026?"
+ },
+ {
+  "find": "20 questions",
+  "replace": "19 questions"
+ },
+ {
+  "find": "Yes. A free holiday rink in Occidental Square in Pioneer Square welcomed 2,800 skaters in December 2025. In 2026 it runs through December 20",
+  "replace": "Not this late in the season. A free holiday rink in Occidental Square in Pioneer Square welcomed 2,800 skaters in December 2025. In 2026 it ran through December 20"
+ },
+ {
+  "find": "The Northwest Railway Museum’s North Pole Limited, which ends December 20, shows as fully booked on the museum’s page.",
+  "replace": "Not this season. The Northwest Railway Museum’s North Pole Limited ended December 20 and was fully booked."
+ },
+ {
+  "dropFaq": "When is the North Pole Limited Santa train near Seattle in 2026?"
+ },
+ {
+  "dropFaq": "Where does the North Pole Limited board?"
+ },
+ {
+  "dropFaq": "How much are North Pole Limited tickets?"
+ },
+ {
+  "find": "We have 37 Christmas events for kids in and around Seattle on this page, and 16 of them are free.",
+  "replace": "We have 28 Christmas events for kids in and around Seattle on this page, and 14 of them are free."
+ },
+ {
+  "find": "10 Christmas events in and around Seattle this season still include Santa. Start with Santa at the Space Needle (through Dec 23) and",
+  "replace": "Several Christmas events in and around Seattle this season still include Santa. Start with Christmas Towne at Westlake Center (through Dec 24) and"
+ },
+ {
+  "find": "Yes, 14 this season. Families usually start",
+  "replace": "Yes. Families usually start"
+ },
+ {
+  "find": "There are 13 Christmas light displays in and around Seattle on this page",
+  "replace": "There are plenty of Christmas light displays in and around Seattle on this page"
+ },
+ {
+  "find": "but Family Hygge Time at the Greenwood Library runs December 23 and 31, and the Lake City Library has a free Winter Break CRAFT-ernoon from December 22.",
+  "replace": "but the Greenwood Library has a free New Year's Eve party on December 31, and the Lake City Library has a free Winter Break CRAFT-ernoon on December 29 and 30."
+ },
+ {
+  "find": "For most of the 37 events on this page, yes: 21 are ticketed or paid",
+  "replace": "For most of the 28 events on this page, yes: 14 are ticketed or paid"
+ },
+ {
+  "find": "On select Sundays from November 29 to December 20, Storytime with Santa runs 11 am to 2 pm with hot chocolate, cookies, coloring and a North Pole Post Office, and Santa reads from noon to 1 pm.",
+  "replace": ""
+ },
+ {
+  "find": "For kids, the daytime Storytime with Santa Sundays fit better than evenings; look for Jolly Jimothy",
+  "replace": "Look for Jolly Jimothy"
+ },
+ {
+  "find": "on December 22, 23, 29 and 30, 2026, from 3 to 4:30 pm",
+  "replace": "on December 29 and 30, 2026, from 3 to 4:30 pm"
+ },
+ {
+  "find": "From November 27 to December 20, costumed visitors appear between 4 and 8 pm. Mr. and Mrs. Claus come on Fridays, Saturdays and Sundays, the Grinch on Saturdays and Sundays, Buddy the Elf on Fridays and the Ice Queen on Thursdays. Visits are first come, first served.",
+  "replace": ""
+ },
+ {
+  "find": "is out December 19, 20, 26 and 27,",
+  "replace": "is out December 26 and 27,"
+ },
+ {
+  "find": "On December 21 and 22 at 10 am, the National Model Railroad Association runs a hands-on workshop for kids 8 to 12, limited to the first 20 each day.",
+  "replace": ""
+ },
+ {
+  "find": "Family Hygge Time is Wednesday, December 23, from noon to 4 pm, and a New Year's Eve party is Thursday",
+  "replace": "A New Year's Eve party is Thursday"
+ },
+ {
+  "find": "Hygge Time offers puzzles, board games, reading, coloring and a winter craft, and the New Year's party has",
+  "replace": "The New Year's party has"
+ }
+]

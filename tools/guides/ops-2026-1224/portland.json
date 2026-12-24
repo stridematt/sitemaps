@@ -1,0 +1,80 @@
+[
+{
+"find": "Monday, December 21, the first day of winter break, starting on the east side of the Willamette.",
+"replace": "Sunday, December 27, the last day of the Holiday Express, starting on the east side of the Willamette."
+},
+{
+"find": "OMSI On Ice, The Holiday Express and ZooLights at the Oregon Zoo, on Monday, December 21, 2026.",
+"replace": "OMSI On Ice, The Holiday Express and ZooLights at the Oregon Zoo, on Sunday, December 27, 2026."
+},
+{
+"find": "Tuesday, December 22, on the east side. We’d bring umbrellas",
+"replace": "Tuesday, December 29, on the east side. We’d bring umbrellas"
+},
+{
+"find": "Christmas Festival of Lights at The Grotto and A Christmas Carol at Portland Playhouse, on Tuesday, December 22, 2026.",
+"replace": "Christmas Festival of Lights at The Grotto and A Christmas Carol at Portland Playhouse, on Tuesday, December 29, 2026."
+},
+{
+"find": "The last sailing of the 2026 season is Sunday, December 20. Most sailings start at 7 pm and last about two hours,",
+"replace": "The 2026 season ended with its last sailing on Sunday, December 20. Most sailings started at 7 pm and lasted about two hours,"
+},
+{
+"find": "About 80 lit boats on two rivers,",
+"replace": "About 80 lit boats on two rivers; the 2026 sailings ran"
+},
+{
+"find": "Peacock Lane (through December 31), the Christmas Ships Parade (through December 20) and the Winterfest lights",
+"replace": "Peacock Lane (through December 31) and the Winterfest lights"
+},
+{
+"find": "Peacock Lane is free nightly through Dec 31, the Christmas Ships Parade is free to watch through Dec 20, and the Winterfest lights",
+"replace": "Peacock Lane is free nightly through Dec 31, and the Winterfest lights"
+},
+{
+"find": "Peacock Lane, the Christmas Ships and the Winterfest lights in Sandy are free",
+"replace": "Peacock Lane and the Winterfest lights in Sandy are free"
+},
+{
+"find": "lists 26 Christmas events for kids in and around Portland, OR",
+"replace": "lists 19 Christmas events for kids in and around Portland, OR"
+},
+{
+"find": "Yes, 11 on this page. Families usually start",
+"replace": "Yes. Families usually start"
+},
+{
+"find": "Yes, 18 events run on Christmas Eve or later.",
+"replace": "Yes, 19 events run on Christmas Eve or later."
+},
+{
+"dropLi": "through a rock tunnel above the Lewis River to Moulton Station"
+},
+{
+"find": "A Christmas Ships trolley and a Santa train in Yacolt",
+"replace": "The Chelatchie Prairie line in Yacolt"
+},
+{
+"dropLi": "About an hour along Tillamook Bay to Rockaway Beach and back"
+},
+{
+"dropLi": "Weekend and late December departures at 11 am, 1 pm and 3 pm in the Willamette Valley"
+},
+{
+"find": "Hood River, the coast at Garibaldi and Lebanon",
+"replace": "Hood River and the coast at Garibaldi"
+},
+{
+"dropLi": "Sensory Night at Lan Su Chinese Garden Sunday, December 20"
+},
+{
+"find": "Free family nights fill the calendar, and the Shortest Day Walkway scavenger hunt on December 21 is still ahead.",
+"replace": "Walking the lit park is free."
+},
+{
+"dropLi": "Kids Holiday Dance Party Beaverton"
+},
+{
+"dropLi": "Holiday Storytime Beaverton"
+}
+]

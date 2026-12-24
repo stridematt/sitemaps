@@ -1,0 +1,143 @@
+[
+ {
+  "find": "the Rankin-Bass movie marathon at the West Fresno Branch, then the pajama steam train nights at Hillcrest Tree Farm in Reedley.",
+  "replace": "the holiday steam train at Fish Camp, about an hour up Highway 41."
+ },
+ {
+  "find": "carriage rides in Old Town Clovis, a Kearney Mansion tour, then the drive down Christmas Tree Lane.",
+  "replace": "a Kearney Mansion tour, then the drive down Christmas Tree Lane."
+ },
+ {
+  "find": "The Lane, Santa photos at Fashion Fair, the carriage rides in Old Town Clovis and the movie marathon at the West Fresno Branch all cost nothing.",
+  "replace": "The Lane and Santa photos at Fashion Fair both cost nothing."
+ },
+ {
+  "find": "5 of the 18 events on this page are free",
+  "replace": "2 of the 9 events on this page are free"
+ },
+ {
+  "find": "the library and the pajama train with our kids, Kearney and the Lane",
+  "replace": "pajamas and the Lane with our kids, Kearney and the Lane"
+ },
+ {
+  "find": "Holiday movies at the library, then a pajama steam train",
+  "replace": "Pajamas on for Christmas Tree Lane"
+ },
+ {
+  "find": "Monday, December 21, the first weekday of winter break: a free morning in town, a rest, then pajamas on for a drive out to Reedley.",
+  "replace": "Thursday, December 24, Christmas Eve: pajamas on after dinner for a slow drive down the Lane."
+ },
+ {
+  "dropLi": "Holiday movies at the West Fresno Branch"
+ },
+ {
+  "dropLi": "Pajama Christmas steam train nights at Hillcrest Tree Farm"
+ },
+ {
+  "dropLi": "Holiday horse-drawn carriage rides in Clovis"
+ },
+ {
+  "find": "11 pm",
+  "replace": "11 PM",
+  "min": 1
+ },
+ {
+  "find": "1 pm",
+  "replace": "6 pm",
+  "max": 1
+ },
+ {
+  "find": "11 PM",
+  "replace": "11 pm"
+ },
+ {
+  "find": "Lunch and a rest",
+  "replace": "Christmas Tree Lane"
+ },
+ {
+  "find": "Home for lunch and a quiet afternoon, because the train runs after dark.",
+  "replace": "Free, by car, on North Van Ness Boulevard, lit from 6 pm every night through Christmas. Cocoa goes in the cup holders."
+ },
+ {
+  "find": "For a free evening instead, we’d drive Christmas Tree Lane on North Van Ness, lit from 6 pm every night through Christmas.",
+  "replace": "Photos with Santa at Fashion Fair are free through December 24 if you want a stop before dark."
+ },
+ {
+  "find": "A Rankin-Bass holiday movie marathon at the West Fresno Branch Library, then Pajama Christmas steam train nights at Hillcrest Tree Farm in Reedley, Monday, December 21.",
+  "replace": "A drive down Christmas Tree Lane in pajamas, Thursday, December 24."
+ },
+ {
+  "find": "Carriages in Clovis, a mansion and the Lane",
+  "replace": "A mansion tour, then the Lane"
+ },
+ {
+  "find": "Sunday, December 20, from Old Town Clovis to Kearney Park to Fig Garden, an easy pace for the grandparents.",
+  "replace": "From Kearney Park to Fig Garden, an easy pace for the grandparents. Kearney tours run Fridays to Sundays and the Lane closes after Christmas Day, so check the mansion’s calendar first."
+ },
+ {
+  "find": "For a night at the ballet instead, World Ballet Company’s Nutcracker plays the Saroyan Theatre on December 21 and 22 at 7 pm.",
+  "replace": "Kearney tours also start at noon and 1:30, if the grandparents would rather go early."
+ },
+ {
+  "find": "Carriage rides in Old Town Clovis, a Kearney Mansion Christmas tour and a drive down Christmas Tree Lane, Sunday, December 20.",
+  "replace": "A Kearney Mansion Christmas tour and a drive down Christmas Tree Lane."
+ },
+ {
+  "find": "Or wait for World Ballet Company’s Nutcracker at the Saroyan on December 21 or 22.",
+  "replace": "ZooLights runs 5 to 9 pm, so dinner can come first if you’d rather."
+ },
+ {
+  "find": "To Dec 20",
+  "replace": "Done for 2026"
+ },
+ {
+  "find": "Weekends only; coach $85 with fees. Book early if you are set on it.",
+  "replace": "It ran on weekends through December 20, coach $85 with fees. We’d book early next year."
+ },
+ {
+  "find": ", including Christmas Tree Lane, Photos with Santa at Fashion Fair and the carriage rides in Old Town Clovis",
+  "replace": ": Christmas Tree Lane and Photos with Santa at Fashion Fair"
+ },
+ {
+  "find": "7 chances still ahead, including Photos with Santa at Fashion Fair (through December 24) and Storytime with Santa in Hanford (December 23)",
+  "replace": "still ahead at Photos with Santa at Fashion Fair and Photos with Santa at Visalia Mall (both through December 24)"
+ },
+ {
+  "find": "At Railtown 1897 in Jamestown, about two hours north, on weekends through December 20, 2026, at $85 a seat.",
+  "replace": "At Railtown 1897 in Jamestown, about two hours north. In 2026 it ran on weekends through December 20, at $85 a seat."
+ },
+ {
+  "dropFaq": "When is World Ballet Company’s The Nutcracker in Fresno in 2026?"
+ },
+ {
+  "dropFaq": "Where is the Saroyan Theatre in Fresno?"
+ },
+ {
+  "find": "lists 18 Christmas events for kids in and around Fresno that are still ahead this season, and 5 of them are free",
+  "replace": "lists 9 Christmas events for kids in and around Fresno that are still ahead this season, and 2 of them are free"
+ },
+ {
+  "find": "Yes. 5 of the 18 Christmas events",
+  "replace": "Yes. 2 of the 9 Christmas events"
+ },
+ {
+  "find": "Seven Christmas events in and around Fresno still include a visit with Santa. Start with Photos with Santa at Fashion Fair (to Dec 24) and Storytime with Santa in Hanford (Dec 23).",
+  "replace": "Santa visits are still ahead in and around Fresno. Start with Photos with Santa at Fashion Fair and Photos with Santa at Visalia Mall (both to Dec 24)."
+ },
+ {
+  "find": "Yes, four this season. Families usually start with World Ballet Company’s Nutcracker at the Saroyan Theatre (Dec 21 and 22). Shows sell out closer to Christmas, so grab seats early if you have a date in mind.",
+  "replace": "World Ballet Company’s Nutcracker played the Saroyan Theatre on December 21 and 22. For the rest of the break, Christmas at Kearney: Sounds of the Season keeps the mansion dressed for the holidays through January 3."
+ },
+ {
+  "find": "There are six Christmas light displays in and around Fresno",
+  "replace": "There are Christmas light displays in and around Fresno"
+ },
+ {
+  "find": "For most of the 18 Christmas events for kids in and around Fresno, yes: 13 are ticketed",
+  "replace": "For most of the 9 Christmas events for kids in and around Fresno, yes: 7 are ticketed"
+ },
+ {
+  "find": "Kids can visit Santa's workshop and tell him their wishes, with photos available to buy that night. Santa is there through December 23. ",
+  "replace": ""
+ }
+]

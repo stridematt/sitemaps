@@ -1,0 +1,161 @@
+[
+ {
+  "find": "Opera House, Lightscape glows",
+  "replace": "Opera House, and Lightscape glows"
+ },
+ {
+  "find": ", and a Victorian London waits just over the county line at the Cow Palace.",
+  "replace": "."
+ },
+ {
+  "find": "from the Fairmont gingerbread house to the Dickens Fair and Glow at the Exploratorium",
+  "replace": "from the Fairmont gingerbread house to Glow at the Exploratorium"
+ },
+ {
+  "find": "an early dinner near Yerba Buena, Smuin’s The Christmas Ballet at 7:30 pm, then a walk up to the Union Square tree after the curtain.",
+  "replace": "an early dinner near Yerba Buena, then a walk up to the Union Square tree and the rink."
+ },
+ {
+  "find": ", the Dickens Fair has no box office at the door, and every 2026 seat",
+  "replace": ", and every 2026 seat"
+ },
+ {
+  "find": "Lightscape, ZooLights and the Great Dickens Christmas Fair lead",
+  "replace": "Lightscape and ZooLights lead"
+ },
+ {
+  "find": "Yes. 3 of the 26 events on this page are free.",
+  "replace": "Yes. 2 of the 18 events on this page are free.",
+  "min": 2,
+  "max": 2
+ },
+ {
+  "find": "A Nutcracker story, light art on the pier and a skate in Union Square",
+  "replace": "Light art on the pier and a skate in Union Square"
+ },
+ {
+  "find": "Tuesday, December 22, the first full week of winter break. Everything here",
+  "replace": "Everything here"
+ },
+ {
+  "dropLi": "A free drop-in story time at 155 Winston Drive"
+ },
+ {
+  "find": "Nutcracker Storytime at the Merced Branch Library, Glow at the Exploratorium on Pier 15 and",
+  "replace": "Glow at the Exploratorium on Pier 15 and"
+ },
+ {
+  "find": "Wednesday, December 23, downhill all day:",
+  "replace": "Thursday, December 24, downhill all day:"
+ },
+ {
+  "find": "San Francisco Ballet’s Nutcracker plays at 2 pm that day too",
+  "replace": "San Francisco Ballet’s Nutcracker plays at 4 pm that day"
+ },
+ {
+  "find": "Dinner in SoMa and Smuin’s Christmas Ballet",
+  "replace": "Dinner in SoMa and the Union Square tree"
+ },
+ {
+  "find": "Tuesday, December 22. We’d book the sitter",
+  "replace": "We’d book the sitter"
+ },
+ {
+  "find": "We’d eat early so nobody is checking the time before the curtain.",
+  "replace": ""
+ },
+ {
+  "dropLi": "The evening show at the Blue Shield of California Theater"
+ },
+ {
+  "find": "9:45 pm",
+  "replace": "After dinner"
+ },
+ {
+  "find": "Union Square after the show",
+  "replace": "Union Square after dinner"
+ },
+ {
+  "find": "An early dinner near Yerba Buena, Smuin’s The Christmas Ballet and the Union Square tree after the show.",
+  "replace": "An early dinner near Yerba Buena, then the Union Square tree and rink lit up."
+ },
+ {
+  "find": "Our splurge version: the 7 pm Nutcracker at the War Memorial Opera House that same night,",
+  "replace": "Our splurge version: add the 7 pm Nutcracker at the War Memorial Opera House on Saturday, December 26,"
+ },
+ {
+  "find": "a lit train through Niles Canyon, a Santa train in the Napa vineyards and a little steam train inside the Dickens Fair.",
+  "replace": "a lit train through Niles Canyon and a little steam train in Los Gatos."
+ },
+ {
+  "find": "Cable cars, streetcars and a steam train at the Cow Palace",
+  "replace": "Cable cars and streetcars"
+ },
+ {
+  "dropLi": "A miniature live steam train gives rides inside the Victoria Station lobby"
+ },
+ {
+  "dropLi": "Daytime Santa trips run December 21, 22 and 23"
+ },
+ {
+  "dropLi": "Every day through December 23, leaving at 5 or 6:30 pm"
+ },
+ {
+  "find": "Every night through December 23, plus December 26 and 27, from 6 to 9 pm.",
+  "replace": "December 26 and 27, from 6 to 9 pm."
+ },
+ {
+  "dropLi": "Wednesdays to Mondays through December 21, with coach seats"
+ },
+ {
+  "find": ", including the Fairmont gingerbread house, the Holiday Light Spectacular in San Rafael and Nutcracker Storytime at the Merced Branch Library",
+  "replace": ": the Fairmont gingerbread house and the Holiday Light Spectacular in San Rafael"
+ },
+ {
+  "find": "6 chances still ahead, including the Santa Train on the Napa Valley Wine Train (December 21 to 23) and Holly Jolly Pops with the SF Symphony (December 23)",
+  "replace": "Letters to Santa at The Ritz-Carlton (through December 25) and WinterFest at Six Flags Discovery Kingdom (through January 3)"
+ },
+ {
+  "dropLi": "Smuin’s The Christmas Ballet, audio described"
+ },
+ {
+  "find": "Weekends at the Cow Palace through December 20.",
+  "replace": "Weekends at the Cow Palace, which ended December 20 this year."
+ },
+ {
+  "find": "Yes. The fair lists Punch and Judy puppet shows",
+  "replace": "Yes. This season the fair listed Punch and Judy puppet shows"
+ },
+ {
+  "find": "Children under 5 get in free.",
+  "replace": "Children under 5 got in free."
+ },
+ {
+  "find": "The Napa Valley Wine Train runs daytime Santa trains on December 21, 22 and 23, 2026, and the Dickens Fair has a miniature steam train ride. Every 2026 seat on the Niles Canyon Train of Lights is taken. Further out, Roaring Camp runs a Holiday Lights Train through December 23.",
+  "replace": "The Holiday Train at Billy Jones Wildcat Railroad in Los Gatos runs December 26 and 27, from 6 to 9 pm. Every 2026 seat on the Niles Canyon Train of Lights is taken."
+ },
+ {
+  "find": "We have 26 Christmas events for kids in and around San Francisco on this page, and 3 of them are free.",
+  "replace": "We have 18 Christmas events for kids in and around San Francisco on this page, and 2 of them are free."
+ },
+ {
+  "find": "6 Christmas events in and around San Francisco this season still include Santa. Start with Letters to Santa at The Ritz-Carlton (through Dec 25) and the Santa Train on the Napa Valley Wine Train (Dec 21 to 23).",
+  "replace": "Several Christmas events in and around San Francisco this season still include Santa. Start with Letters to Santa at The Ritz-Carlton (through Dec 25) and WinterFest at Six Flags Discovery Kingdom (through Jan 3)."
+ },
+ {
+  "find": "Yes, 15 this season. Families usually start",
+  "replace": "Yes. Families usually start"
+ },
+ {
+  "find": "There are 18 Christmas light displays and tree lightings in and around San Francisco this year,",
+  "replace": "There are plenty of Christmas light displays in and around San Francisco this year,"
+ },
+ {
+  "find": "Yes. Library story times are usually free and walk-in",
+  "replace": "Most have wrapped up for 2026. Library story times are usually free and walk-in"
+ },
+ {
+  "find": "For most of the 26 Christmas events for kids in San Francisco, yes: 23 are ticketed or paid",
+  "replace": "For most of the 18 Christmas events for kids in San Francisco, yes: 16 are ticketed or paid"
+ }
+]

@@ -1,0 +1,189 @@
+[
+ {
+  "find": "and the Cleveland Orchestra gives its holiday concerts at Severance.",
+  "replace": "."
+ },
+ {
+  "find": "and the Cuyahoga Valley’s North Pole train finish the list.",
+  "replace": "finishes the list."
+ },
+ {
+  "find": ", then two free Santa stops, at Cabela’s in Avon and Finwood Estate in Elyria.",
+  "replace": "."
+ },
+ {
+  "find": ", then the Cleveland Orchestra holiday concert next door at Severance",
+  "replace": ", then Wild Winter Lights at the zoo on one of its select evenings"
+ },
+ {
+  "find": "dinner in Chagrin Falls and the Wassail Christmas Concert at Chagrin Valley Little Theatre.",
+  "replace": "dinner in Chagrin Falls, then the Country Lights Drive-Thru in Kirtland from a warm car."
+ },
+ {
+  "find": "Free shows the library branches and Tower City’s weekend Santa.",
+  "replace": "Free shows Tower City’s weekend Santa and the Kirtland events."
+ },
+ {
+  "find": "Book the train first.",
+  "replace": "Book the zoo lights first."
+ },
+ {
+  "find": "The North Pole Adventure has two departures a night and ends December 22.",
+  "replace": ""
+ },
+ {
+  "find": "The 8 events Cleveland families look for first.",
+  "replace": "The 2 events Cleveland families look for first."
+ },
+ {
+  "find": "North Pole Adventure, Wild Winter Lights and Tropical Holiday lead the list above.",
+  "replace": "Wild Winter Lights, Tower City for the Holidays and Tropical Holiday lead the list above."
+ },
+ {
+  "find": "Holiday at Finwood Estate and Candy Land at Penitentiary Glen are all free.",
+  "replace": "Candy Land at Penitentiary Glen and the Historic Kirtland Nativity Exhibit are all free."
+ },
+ {
+  "find": "The first event on this page is North Pole Adventure on November 13,",
+  "replace": "The first event on this page is Wild Winter Lights on November 18,"
+ },
+ {
+  "find": "The last days before Christmas are how we would spend Cleveland: Crocker Park and two free Santa stops out west with our kids,",
+  "replace": "Here is how we would spend Cleveland: Crocker Park out west with our kids,"
+ },
+ {
+  "find": "A little train, Santa’s House and two free Santa stops out west",
+  "replace": "A little train and Santa’s House out west"
+ },
+ {
+  "find": "Tuesday, December 22, all on the west side, from Westlake to Elyria. Dress for the cold, since two of the stops are outdoors.",
+  "replace": "Thursday, December 24, at Crocker Park in Westlake. Dress for the cold, since the train is outdoors."
+ },
+ {
+  "dropLi": "Both evening stops are free and a short drive apart"
+ },
+ {
+  "dropLi": "Free, at 35685 Chester Rd, as part of Cabela’s Santa’s Wonderland"
+ },
+ {
+  "dropLi": "At 799 N Abbe Rd in Elyria, free, with donations welcome"
+ },
+ {
+  "find": "Elf Express Train at Crocker Park, Santa’s House at Crocker Park, Christmas Tales with Santa at Cabela’s in Avon and Holiday at Finwood Estate, on Tuesday, December 22, 2026.",
+  "replace": "Elf Express Train at Crocker Park and Santa’s House at Crocker Park, on Thursday, December 24, 2026."
+ },
+ {
+  "find": "A glasshouse afternoon and the Orchestra at Severance",
+  "replace": "A glasshouse afternoon in University Circle"
+ },
+ {
+  "find": "Wednesday, December 23, in University Circle, where the Botanical Garden and Severance sit a short walk apart, so the grandparents barely have to walk.",
+  "replace": "Saturday, December 26, in University Circle, an easy indoor afternoon for the grandparents and cousins."
+ },
+ {
+  "find": "December 23 falls in the garden’s special holiday hours, so we’d check them before we go.",
+  "replace": "Break week has special holiday hours, so we’d check them before we go."
+ },
+ {
+  "dropLi": "In Mandel Concert Hall at Severance, 11001 Euclid Ave"
+ },
+ {
+  "find": "With little ones who won’t last an evening concert, swap Severance for Wild Winter Lights at Cleveland Metroparks Zoo on one of its select evenings through December 30,",
+  "replace": "For an evening out, Wild Winter Lights at Cleveland Metroparks Zoo runs on select evenings through December 30,"
+ },
+ {
+  "find": "Tropical Holiday at the Cleveland Botanical Garden and Holiday Concert with The Cleveland Orchestra, on Wednesday, December 23, 2026.",
+  "replace": "Tropical Holiday at the Cleveland Botanical Garden, on Saturday, December 26, 2026."
+ },
+ {
+  "find": "Dinner by the falls and the Wassail concert",
+  "replace": "Dinner by the falls and lights from the car"
+ },
+ {
+  "find": "Tuesday, December 22. We’d book the sitter for 5 and spend the evening in Chagrin Falls.",
+  "replace": "Saturday, December 26. We’d book the sitter for 5, eat in Chagrin Falls and drive to Kirtland for the lights."
+ },
+ {
+  "find": "Chagrin Valley Little Theatre is on River Street, so we’d eat within walking distance and leave the car parked.",
+  "replace": "We’d find a table near the falls on River Street and take our time."
+ },
+ {
+  "dropLi": "The 40 piece Chagrin Studio Orchestra"
+ },
+ {
+  "find": "For a bigger hall, The Cleveland Orchestra plays its holiday concert at Severance the same night at 7:30 pm.",
+  "replace": "After dinner, the Country Lights Drive-Thru at the Farmpark in Kirtland runs 6 to 8:30 pm on December 26 and 27."
+ },
+ {
+  "find": "Chagrin Orchestra Wassail Christmas Concert, on Tuesday, December 22, 2026.",
+  "replace": "Dinner in Chagrin Falls and Country Lights Drive-Thru in Kirtland, on Saturday, December 26, 2026."
+ },
+ {
+  "find": "Cleveland has a full Christmas train 15 minutes from downtown: the Cuyahoga Valley Scenic Railroad boards at Rockside Station in Independence.",
+  "replace": "Cleveland has a full scenic railroad 15 minutes from downtown: the Cuyahoga Valley Scenic Railroad, which boards at Rockside Station in Independence."
+ },
+ {
+  "find": "Into the national park after dark, the ride we’d book first.",
+  "replace": "Rockside Station’s Christmas rides ended on December 22 this year, so for now we’d head to Peninsula."
+ },
+ {
+  "dropLi": "Departures at 5 and 7:55 pm, back 90 minutes later"
+ },
+ {
+  "find": ", Holiday at Finwood Estate in Elyria (through December 22) and",
+  "replace": " and"
+ },
+ {
+  "find": "North Pole Adventure (through December 22), Santa’s House",
+  "replace": "Santa’s House"
+ },
+ {
+  "find": "Its holiday concerts fill eight dates in December 2026.",
+  "replace": "Its holiday concerts filled eight dates in December 2026."
+ },
+ {
+  "dropLi": "At the Mimi Ohio Theatre to December 20"
+ },
+ {
+  "dropLi": "From Rockside Station to December 22"
+ },
+ {
+  "dropFaq": "When are the Cleveland Orchestra holiday concerts?"
+ },
+ {
+  "find": "lists 27 Christmas events for kids in and around Cleveland",
+  "replace": "lists 13 Christmas events for kids in and around Cleveland"
+ },
+ {
+  "find": "Good places to start: North Pole Adventure (through Dec 22), Wild Winter Lights",
+  "replace": "Good places to start: Wild Winter Lights"
+ },
+ {
+  "find": "Yes, 8 on this page are free. Two worth planning around: Holiday at Finwood Estate in Elyria (nightly through Dec 22, with Santa) and Noon Year’s Eve",
+  "replace": "Yes, 5 on this page are free. Two worth planning around: Bruce the Spruce’s Forest at Tower City (weekends through Dec 31) and Noon Year’s Eve"
+ },
+ {
+  "find": ", or ride to the North Pole Adventure on the Cuyahoga Valley Scenic Railroad (through Dec 22). Christmas Tales with Santa at Cabela’s in Avon is free on Tuesday, Dec 22.",
+  "replace": ". Photos with Santa at SouthPark Mall in Strongsville also runs through Dec 24."
+ },
+ {
+  "find": "Yes. A Christmas Carol and The Nutcracker play Playhouse Square through Dec 20, and The Cleveland Orchestra’s holiday concerts run through Dec 23. Shows sell out closer to Christmas, so grab seats early if you have a date in mind.",
+  "replace": "The big stage shows have closed for the year. Tower City has a free Noon Year’s Eve for kids on Dec 31, 10 am to 1 pm."
+ },
+ {
+  "find": "There are 7 Christmas light displays",
+  "replace": "There are 5 Christmas light displays"
+ },
+ {
+  "find": "The library story times on this page have ended. Christmas Tales with Santa at Cabela’s in Avon is the one still ahead, free on Tuesday, Dec 22 at 5 pm.",
+  "replace": "The story times on this page have ended for the year. For little ones, Candy Land: Wild About Winter at Penitentiary Glen runs through Jan 3."
+ },
+ {
+  "find": "Yes for the shows, the zoo lights, the Farmpark nights and the North Pole Adventure train. Many Santa visits here are free, including Christmas Tales with Santa at Cabela’s in Avon and Holiday at Finwood Estate in Elyria.",
+  "replace": "Yes for the zoo lights, the Farmpark nights and Tropical Holiday. Tower City’s weekend Santa and the Kirtland events are free."
+ },
+ {
+  "find": "Tower City, Playhouse Square, Severance and the glasshouse are all under a roof",
+  "replace": "Tower City and the glasshouse are both under a roof"
+ }
+]

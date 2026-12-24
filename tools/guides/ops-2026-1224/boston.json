@@ -1,0 +1,86 @@
+[
+ {
+  "find": "The 8 events Boston families look for first.",
+  "replace": "The one Boston families look for first."
+ },
+ {
+  "find": "4 of the 18 events on this page are free.",
+  "replace": "3 of the 13 events on this page are free.",
+  "min": 2,
+  "max": 2
+ },
+ {
+  "find": "Wednesday, December 23, Symphony Hall in the morning",
+  "replace": "Thursday, December 24, Symphony Hall in the morning"
+ },
+ {
+  "find": "For a free night closer to home, the Medford Public Library’s Family Gingerbread Cookie Decorating is Monday, December 21, with sessions at 6 and 7 pm and registration required.",
+  "replace": "For a free night instead, the La Salette Festival of Lights in Attleboro is open every night from 5 to 9 pm."
+ },
+ {
+  "find": "Monday, December 21, the longest night of the year, which suits a solstice show.",
+  "replace": "Saturday, December 26, a few nights after the longest night of the year, which still suits a solstice show."
+ },
+ {
+  "dropLi": "The licensed Polar Express in the Blackstone Valley"
+ },
+ {
+  "find": "and the Woonsocket Polar Express",
+  "replace": "and the Lowell streetcars"
+ },
+ {
+  "dropLi": "Journey to the North Pole on the Conway Scenic Railroad"
+ },
+ {
+  "find": "5 chances still ahead, including ",
+  "replace": ""
+ },
+ {
+  "find": "Sundays, December 20 and 27, 3:30",
+  "replace": "Sunday, December 27, 3:30"
+ },
+ {
+  "find": "plus a few extra days around December 21 and 28",
+  "replace": "plus extra days on December 28 and 29"
+ },
+ {
+  "find": "the remaining Sundays, December 20 and 27",
+  "replace": "the last remaining Sunday, December 27"
+ },
+ {
+  "find": "On Friday, Saturday and Sunday nights through December 20, and on December 22 and 23, Santa sits in the Animal Discovery Center for short visits. It costs $5 a guest, card only, and you take your own photos.",
+  "replace": "Santa’s visits here ended on December 23."
+ },
+ {
+  "find": "The matinees left are December 20, 23 and 24, at 11 am",
+  "replace": "The last matinee is December 24, at 11 am"
+ },
+ {
+  "find": "lists 18 Christmas events for kids in and around Boston that are still ahead this season, and 4 of them are free",
+  "replace": "lists 13 Christmas events for kids in and around Boston that are still ahead this season, and 3 of them are free"
+ },
+ {
+  "find": "5 events on this page still include a visit with Santa.",
+  "replace": "Several events on this page still include a visit with Santa."
+ },
+ {
+  "find": "(Dec 20, 23 and 24) and ZooLights at Stone Zoo in Stoneham (Santa through Dec 23)",
+  "replace": "(Dec 24) and Edaville’s Winter Wonderland in Carver (weekends through Dec 27)"
+ },
+ {
+  "find": "Yes, 7 on this page.",
+  "replace": "Yes, 4 on this page."
+ },
+ {
+  "find": "For most of the 18 Christmas events for kids in Boston, yes: 14 are ticketed or paid",
+  "replace": "For most of the 13 Christmas events for kids in Boston, yes: 10 are ticketed or paid"
+ },
+ {
+  "find": "in the Seaport on Wednesday, December 23.",
+  "replace": "in the Seaport on Thursday, December 24."
+ },
+ {
+  "find": "at Sanders Theatre on Monday, December 21.",
+  "replace": "at Sanders Theatre on Saturday, December 26."
+ }
+]

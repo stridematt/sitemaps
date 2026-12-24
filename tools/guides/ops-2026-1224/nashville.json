@@ -1,0 +1,118 @@
+[
+ {
+  "find": "that means breakfast with Santa at Opry Mills and then",
+  "replace": "that means"
+ },
+ {
+  "find": "then curl up for a free movie under blankets at Screenings on the Steps at W Nashville.",
+  "replace": "then dinner in the Gulch on the way home."
+ },
+ {
+  "find": ", and then the last Nutcracker matinees on December 26 and 27. Christmas on the Cumberland in Clarksville costs nothing, and neither does a movie on the Spanish Steps at W Nashville.",
+  "replace": ", and then the last Nutcracker matinees on December 26 and 27. Christmas on the Cumberland in Clarksville costs nothing, and neither does Winter Wonderland at J. Travis Price Park in Springfield."
+ },
+ {
+  "find": "Yes. 4 of the 24 events on this page are free.",
+  "replace": "Yes. 2 of the 15 events on this page are free."
+ },
+ {
+  "find": "Santa at breakfast and a walk through Home Alone in ice",
+  "replace": "A walk through Home Alone in ice"
+ },
+ {
+  "find": "We’d pick Sunday, December 20, the last Breakfast with Santa at Opry Mills, and keep the whole morning within a few hundred yards.",
+  "replace": "We’d pick Saturday, December 26 and keep the whole morning within a few hundred yards."
+ },
+ {
+  "dropLi": "Breakfast with Santa at Rainforest Cafe At Opry Mills"
+ },
+ {
+  "find": "opens at 5 pm, and Santa is there every night through Christmas Eve.",
+  "replace": "opens at 5 pm every night through January 3."
+ },
+ {
+  "find": "Breakfast with Santa at Rainforest Cafe in Opry Mills, then ice! featuring Home Alone at Gaylord Opryland on Sunday, December 20.",
+  "replace": "ice! featuring Home Alone and A Country Christmas at Gaylord Opryland on Saturday, December 26."
+ },
+ {
+  "find": "If the cousins come before Christmas instead, Nashville Rep’s Frozen at TPAC’s Polk Theater plays its last show Sunday, December 20 at 2 pm, tickets from $38.50.",
+  "replace": "For the youngest cousins, Ken Ludwig’s ’Twas the Night Before Christmas plays its final weekend at Nashville Children’s Theatre through December 27."
+ },
+ {
+  "find": "Cheekwood’s lights and the Grinch on the Spanish Steps",
+  "replace": "Cheekwood’s lights and dinner in the Gulch"
+ },
+ {
+  "find": "Call the sitter for Monday, December 21, our pick for a night out. The gardens are west of town near Belle Meade, and the movie is in the Gulch on the way back",
+  "replace": "Call the sitter for Monday, December 28, our pick for a night out. The gardens are west of town near Belle Meade, and the Gulch is on the way back"
+ },
+ {
+  "find": "eat near 12th Avenue South before the film,",
+  "replace": "eat near 12th Avenue South,"
+ },
+ {
+  "dropLi": "Screenings on the Steps: How the Grinch Stole Christmas"
+ },
+ {
+  "find": "If that Monday does not work for us, the same series closes with Elf on Wednesday, December 23, 7 to 9 pm.",
+  "replace": "On another night, the FrankTown Festival of Lights in Franklin runs nightly 5 to 9 pm through December 31, about half an hour away."
+ },
+ {
+  "find": "Holiday LIGHTS at Cheekwood, dinner in the Gulch and How the Grinch Stole Christmas at Screenings on the Steps on Monday, December 21.",
+  "replace": "Holiday LIGHTS at Cheekwood, then dinner in the Gulch on Monday, December 28."
+ },
+ {
+  "find": "so the holiday rides still running are a drive away in Chattanooga and Kentucky.",
+  "replace": "so the holiday ride still running is the Holiday Lights Train, a drive away in Chattanooga."
+ },
+ {
+  "dropLi": "North Pole Limited at Tennessee Valley Railroad Museum"
+ },
+ {
+  "dropLi": "Santa Claus Express at Kentucky Railway Museum"
+ },
+ {
+  "find": ", including Christmas on the Cumberland in Clarksville and Screenings on the Steps at W Nashville",
+  "replace": ": Christmas on the Cumberland in Clarksville and Winter Wonderland at J. Travis Price Park in Springfield"
+ },
+ {
+  "find": "11 chances still ahead, including Breakfast with Santa at Rainforest Cafe (December 20) and Santa every night at Glow Wild (through December 24)",
+  "replace": "still ahead at Glow Wild (every night through December 24), the FrankTown Festival of Lights (through December 31) and The Dancing Lights of Christmas (through January 3)"
+ },
+ {
+  "find": "The host says weekends and the nights through December 23 bring long waits, and the other nights have little or none.",
+  "replace": "The host says weekends bring long waits, and the other nights have little or none."
+ },
+ {
+  "find": "The host says weekends and the nights through December 23 bring long waits, and Saturdays are the busiest.",
+  "replace": "The host says weekends bring long waits, and Saturdays are the busiest."
+ },
+ {
+  "find": "The shows still ahead are December 20 at 2 pm, December 21 to 23 at 2 and 7 pm, December 24 at 2 pm, and 2 pm matinees",
+  "replace": "The shows still ahead are December 24 at 2 pm and 2 pm matinees"
+ },
+ {
+  "find": "lists 24 Christmas events for kids in and around Nashville that are still ahead this season, and 4 of them are free",
+  "replace": "lists 15 Christmas events for kids in and around Nashville that are still ahead this season, and 2 of them are free"
+ },
+ {
+  "find": "Yes. 4 of the 24 Christmas events for kids in and around Nashville are free. Two worth planning around: Christmas on the Cumberland in Clarksville (to Jan 2) and Screenings on the Steps: Elf at W Nashville (Dec 23).",
+  "replace": "Yes. 2 of the 15 Christmas events for kids in and around Nashville are free: Christmas on the Cumberland in Clarksville (to Jan 2) and Winter Wonderland at J. Travis Price Park in Springfield (to Dec 27)."
+ },
+ {
+  "find": "11 Christmas events in and around Nashville still include a visit with Santa. Start with Glow Wild at Nashville Zoo, where Santa visits nightly through Dec 24, and Santa Land at The Streets of Indian Lake in Hendersonville (to Dec 23).",
+  "replace": "Santa is still out in and around Nashville. Start with Glow Wild at Nashville Zoo, where Santa visits nightly through Dec 24, and the free Santa photos at the FrankTown Festival of Lights in Franklin (to Dec 31)."
+ },
+ {
+  "find": "Yes, six this season.",
+  "replace": "Yes."
+ },
+ {
+  "find": "There are ten Christmas light displays in and around Nashville still ahead this year, including Holly Jolly Festival of Lights in Eagleville (to Dec 23) and",
+  "replace": "There are Christmas light displays in and around Nashville still ahead this year, including Holiday LIGHTS at Cheekwood (to Jan 3) and"
+ },
+ {
+  "find": "For most of the 24 Christmas events for kids in and around Nashville, yes: 20 are ticketed",
+  "replace": "For most of the 15 Christmas events for kids in and around Nashville, yes: 13 are ticketed"
+ }
+]

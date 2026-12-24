@@ -1,0 +1,203 @@
+[
+ {
+  "find": "Mega Cavern. Beary Happy Holidays has its last day on Sunday, December 20, with bear enrichment and a scavenger hunt, and Lights Under Louisville is a few minutes away on Taylor Avenue, so the drive between them is too short for anyone to fall asleep.",
+  "replace": "Mega Cavern. Lights Under Louisville is right there on Taylor Avenue, open daily through January 2."
+ },
+ {
+  "find": "at Whitney Hall on West Main, with the Louisville Orchestra in the pit for most shows, then",
+  "replace": "has closed for the year, so we’d take everyone to"
+ },
+ {
+  "find": "after dark with everyone in one car. A live orchestra followed by a warm car is something every generation in our family could agree on.",
+  "replace": "after dark in one car, since one vehicle pass covers the whole car."
+ },
+ {
+  "find": "Buy the cave and the ballet ahead.",
+  "replace": "Buy the cave ahead."
+ },
+ {
+  "find": ", and the New Haven Santa trains sell by the seat",
+  "replace": ""
+ },
+ {
+  "find": "The library story times cost nothing at all, and we’d build our weeknights around those.",
+  "replace": "The library story time on December 28 costs nothing at all."
+ },
+ {
+  "find": "The 8 events Louisville families look for first. Every date is checked against the host. Tap one for times, cost and a parent tip.",
+  "replace": "Every date on this page is checked against the host. Tap any event for times, cost and a parent tip."
+ },
+ {
+  "find": "Lights Under Louisville, the Brown-Forman Nutcracker and Christmas at Kentucky Kingdom lead the list above.",
+  "replace": "Lights Under Louisville, Christmas at Kentucky Kingdom and Gardens Aglimmer are the big ones on this page."
+ },
+ {
+  "find": "3 of the 19 events on this page are free",
+  "replace": "1 of the 8 events on this page is free",
+  "min": 2,
+  "max": 2
+ },
+ {
+  "find": ", all at Louisville Free Public Library branches: Storytime with Santa Pat (Dec 21), Family Art Day: The Grinch’s Ornament Party (Dec 22) and Milk and Cookies Family Storytime (Dec 28)",
+  "replace": ": Milk and Cookies Family Storytime at the Southwest Regional Library (Dec 28)"
+ },
+ {
+  "find": "Bears, Santa and a cave full of lights",
+  "replace": "A cave full of lights"
+ },
+ {
+  "find": "Sunday, December 20, all within a couple of miles of Trevilian Way.",
+  "replace": "Saturday, December 26, all within a couple of miles of Trevilian Way."
+ },
+ {
+  "find": "so we’d pack layers for the zoo.",
+  "replace": "so we’d pack layers."
+ },
+ {
+  "dropLi": "Santa and Mrs. Claus are in the zoo from 10 am to 2 pm"
+ },
+ {
+  "find": "With kids 6 and up, we’d swap the zoo for Nutcracker on Ice at Iceland Sports Complex, 1:30 or 4:30 pm the same day, from $20.",
+  "replace": ""
+ },
+ {
+  "find": "Beary Happy Holidays with Santa at the Louisville Zoo, then the Christmas Express tour of Lights Under Louisville in the Mega Cavern under the zoo, or Nutcracker on Ice for older kids.",
+  "replace": "The Christmas Express tour of Lights Under Louisville in the Mega Cavern under the zoo, on Saturday, December 26."
+ },
+ {
+  "find": "A Nutcracker matinee and the cave by car",
+  "replace": "An early dinner and the cave by car"
+ },
+ {
+  "find": "Sunday, December 20, for when Grandma and Grandpa are in town. The Kentucky Center is on West Main Street, so we’d park once downtown, then end",
+  "replace": "Sunday, December 27, for when Grandma and Grandpa are in town. We’d eat early downtown, then end"
+ },
+ {
+  "dropLi": "Val Caniparoli’s production runs about 1 hour 45 minutes"
+ },
+ {
+  "find": "If Sunday is full, the Monday, December 21 show at 3 pm is the No Shush performance, with recorded music and room for little ones to wiggle.",
+  "replace": "For a show first, A Christmas Story: The Musical in Clarksville has a Sunday matinee at 1:30 pm."
+ },
+ {
+  "find": "A Brown-Forman Nutcracker matinee at Whitney Hall, then Lights Under Louisville by car on Sunday, December 20.",
+  "replace": "An early dinner downtown, then Lights Under Louisville by car on Sunday, December 27."
+ },
+ {
+  "find": "Tuesday, December 22. Get a sitter",
+  "replace": "Saturday, December 26. Get a sitter"
+ },
+ {
+  "find": "at Derby Dinner Playhouse on Tuesday, December 22.",
+  "replace": "at Derby Dinner Playhouse on Saturday, December 26."
+ },
+ {
+  "find": "trackless trains, model villages and an old L&N dining car",
+  "replace": "a trackless train and an old L&N dining car"
+ },
+ {
+  "find": "Trackless trains and a Kinkade village",
+  "replace": "A trackless train at Paristown"
+ },
+ {
+  "dropLi": "Thomas Kinkade Village and Train Exhibit at Blackacre"
+ },
+ {
+  "dropLi": "Train rides in the Family Activities Park, 6 to 10 pm"
+ },
+ {
+  "find": "Charlestown and La Grange",
+  "replace": "La Grange and Bardstown"
+ },
+ {
+  "find": "Short drives up the Indiana side or out into Oldham County.",
+  "replace": "Short drives out into Oldham County or down to Bardstown."
+ },
+ {
+  "dropLi": "About 90 minutes on the old L&N line along the Rolling Fork"
+ },
+ {
+  "dropLi": "A 9:45 am train to Gethsemane"
+ },
+ {
+  "find": "1 free events",
+  "replace": "1 free event"
+ },
+ {
+  "find": ", including Storytime with Santa Pat at the Western Library and Milk and Cookies Family Storytime",
+  "replace": ": Milk and Cookies Family Storytime on December 28"
+ },
+ {
+  "find": "10 chances still ahead, including Storytime with Santa Pat (December 21) and Photos",
+  "replace": "Photos"
+ },
+ {
+  "find": "The Nutcracker closes on the 21st and A Christmas Carol on the 20th, but",
+  "replace": "The Nutcracker and A Christmas Carol have closed, but"
+ },
+ {
+  "find": "Two Louisville hosts still have a quieter session ahead this December, and the second list holds outings we’d pick",
+  "replace": "The quieter sessions this December have passed, so these are outings we’d pick"
+ },
+ {
+  "find": "the orchestra is back for",
+  "replace": "the orchestra came back for"
+ },
+ {
+  "find": ", through December 21.",
+  "replace": ", which ended December 21.",
+  "max": 1
+ },
+ {
+  "find": "Pet Photos with Santa are offered every Monday through December 21.",
+  "replace": "Pet Photos with Santa ran on Mondays through December 21."
+ },
+ {
+  "find": "Santa’s last night at the Family Activities Park is Sunday, December 20, and the park opens once more on Tuesday, December 22. Live reindeer visit Greenway Park on Tuesday, December 22.",
+  "replace": "The City Square show plays nightly through January 1, and you can watch it from the car with the radio on 87.9 FM."
+ },
+ {
+  "find": "Yes, in 2026 it plays Tchaikovsky live at every show except the No Shush performance on Monday, December 21 at 3 pm, which uses recorded music, as the Sensory Friendly show on December 13 did.",
+  "replace": "Yes, in 2026 it played Tchaikovsky live at every show except the Sensory Friendly show on December 13 and the No Shush performance on December 21, which used recorded music."
+ },
+ {
+  "find": "runs its last Santa Claus Express and evening North Pole Express rides of 2026 on Sunday, December 20, at $28 a seat for ages 2 and up.",
+  "replace": "ran its last Santa Claus Express and evening North Pole Express rides of 2026 on Sunday, December 20."
+ },
+ {
+  "find": "and the Family Activities Park has train rides for $8, mini golf and free Santa and Grinch visits Thursdays to Sundays through December 20.",
+  "replace": "and the Family Activities Park had train rides, mini golf and free Santa and Grinch visits through December 22."
+ },
+ {
+  "find": "lists 19 Christmas events for kids in and around Louisville that are still ahead this season, and 3 of them are free",
+  "replace": "lists 8 Christmas events for kids in and around Louisville that are still ahead this season, and 1 of them is free"
+ },
+ {
+  "find": ", the Brown-Forman Nutcracker (through Dec 21) and",
+  "replace": " and"
+ },
+ {
+  "find": "10 events on this page still include Santa.",
+  "replace": "Several events on this page still include Santa."
+ },
+ {
+  "find": "Storytime with Santa Pat at the Western Library (Dec 21) and Photos",
+  "replace": "Photos"
+ },
+ {
+  "find": "Yes, 4 on this page. Families usually start with the Brown-Forman Nutcracker at Whitney Hall (through Dec 21) and",
+  "replace": "Yes, 1 on this page:"
+ },
+ {
+  "find": "Try Storytime with Santa Pat at the Western Library (Dec 21) and Milk and Cookies Family Storytime at the Southwest Regional Library (Dec 28). Both are free.",
+  "replace": "Try Milk and Cookies Family Storytime at the Southwest Regional Library (Dec 28). It is free."
+ },
+ {
+  "find": "For most of the 19 Christmas events for kids in Louisville, yes: 16 are ticketed or paid",
+  "replace": "For most of the 8 Christmas events for kids in Louisville, yes: 7 are ticketed or paid"
+ },
+ {
+  "find": "The library programs on this page are free.",
+  "replace": "The library story time on this page is free."
+ }
+]

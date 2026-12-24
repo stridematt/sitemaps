@@ -1,0 +1,161 @@
+[
+ {
+  "find": "Cape Coral would be our first stop. The village at Cape Christian is free to walk in and has Santa, a snow slide and a $5 train every night but Monday until December 23. A snow slide this far south is the kind of surprise our kids would never stop talking about.",
+  "replace": "Santa at Edison Mall would be our first stop, through Christmas Eve, with a set time booked online."
+ },
+ {
+  "find": "Santa brings up the mall, the Cape Christian village and the dolphin cruise",
+  "replace": "Santa brings up the mall and the dolphin cruise"
+ },
+ {
+  "find": "The twelve names Fort Myers families search for most.",
+  "replace": "The names Fort Myers families search for most."
+ },
+ {
+  "find": "Show all 12 picks, trains, Santa visits and free events",
+  "replace": "Show more picks, trains, Santa visits and free events"
+ },
+ {
+  "find": "51st Annual Holiday Nights Celebration, Christmas Village at Cape Christian and Johnsonville Night Lights in the Garden lead",
+  "replace": "51st Annual Holiday Nights Celebration, Johnsonville Night Lights in the Garden and Holiday Lights lead"
+ },
+ {
+  "find": "1 of the 10 events on this page is free",
+  "replace": "1 of the 8 events on this page is free"
+ },
+ {
+  "find": "then a snow slide in Cape Coral",
+  "replace": "on Christmas Eve"
+ },
+ {
+  "find": "Tuesday, December 22, Fort Myers in the afternoon and over the Caloosahatchee to Cape Coral for the evening.",
+  "replace": "Thursday, December 24, Santa’s last day at Edison Mall, 9 am to 5 pm."
+ },
+ {
+  "dropLi": "Cross the Midpoint or Cape Coral bridge"
+ },
+ {
+  "dropLi": "Free to walk in, 6 to 9 pm, every night but Monday through December 23"
+ },
+ {
+  "find": "lets one child 3 to 12 in free with each paying adult on December 21 to 23, 6:30 pm.",
+  "replace": "plays its last shows on December 26 and 27."
+ },
+ {
+  "find": "Sunday, December 20, in south Fort Myers",
+  "replace": "Sunday, December 27, in south Fort Myers"
+ },
+ {
+  "find": ", a holiday train in Cape Coral and a real Santa train out in the cane fields.",
+  "replace": ". This year Cape Coral and the cane fields had holiday trains too, and both ended before Christmas."
+ },
+ {
+  "find": "Across the river in Cape Coral, a short, sweet ride for little ones.",
+  "replace": "Across the river in Cape Coral, a short ride for little ones. It ran through December 23 this year."
+ },
+ {
+  "find": "Nightly to Dec 23, not Mondays",
+  "replace": "Ended December 23"
+ },
+ {
+  "find": "Clewiston, Sebring, Parrish and Venice",
+  "replace": "Clewiston, Parrish and Venice"
+ },
+ {
+  "find": "Real trains with Santa aboard, each well over an hour from Fort Myers.",
+  "replace": "Rail museums and an old depot, each well over an hour from Fort Myers."
+ },
+ {
+  "dropLi": "Clewiston’s Santa Express through the cane"
+ },
+ {
+  "dropLi": "Sebring’s new Santa Express"
+ },
+ {
+  "dropLi": "North Pole Express in Parrish"
+ },
+ {
+  "find": "4 chances still ahead, including ",
+  "replace": ""
+ },
+ {
+  "find": "Monday to Wednesday, December 21 to 23, one child gets in free with each paying adult in general admission.",
+  "replace": ""
+ },
+ {
+  "find": "The evenings left in 2026 are December 20, 26 and 27",
+  "replace": "The evenings left in 2026 are December 26 and 27"
+ },
+ {
+  "find": ". December 21 to 23: one child 3 to 12 free with each paying adult (general admission)",
+  "replace": ""
+ },
+ {
+  "find": "Every night through December 23, 2026, and again from December 26 through January 3, from",
+  "replace": "Every night from December 26, 2026 through January 3, 2027, from"
+ },
+ {
+  "find": "The nights left are December 20, 26 and 27, 2026",
+  "replace": "The nights left are December 26 and 27, 2026"
+ },
+ {
+  "find": "have their last nights on December 20, 26 and 27.",
+  "replace": "have their last nights on December 26 and 27."
+ },
+ {
+  "find": "In Cape Coral, Christmas Village at Cape Christian has a $5 train through a 200 foot light tunnel through December 23.",
+  "replace": ""
+ },
+ {
+  "find": "Yes, east of Fort Myers in Clewiston. The last Santa Express rides of 2026 are December 22 and 23 at 1 and 4 pm, a two hour",
+  "replace": "Yes, east of Fort Myers in Clewiston, but the 2026 Santa Express rides are over. The last ones ran December 22 and 23, a two hour"
+ },
+ {
+  "find": "A deluxe coach seat costs",
+  "replace": "A deluxe coach seat cost"
+ },
+ {
+  "find": ", at Christmas Village at Cape Christian in Cape Coral through December 23, and on",
+  "replace": " and on"
+ },
+ {
+  "find": "lists 10 Christmas events for kids in and around Fort Myers",
+  "replace": "lists 8 Christmas events for kids in and around Fort Myers"
+ },
+ {
+  "find": ", Christmas Village at Cape Christian (through Dec 23) and",
+  "replace": " and"
+ },
+ {
+  "find": ", and Christmas Village at Cape Christian is free to walk in through December 23, with a $5 train for kids",
+  "replace": ""
+ },
+ {
+  "find": "4 events on this page still include Santa.",
+  "replace": "Several events on this page still include Santa."
+ },
+ {
+  "find": " and Christmas Village at Cape Christian in Cape Coral (through Dec 23)",
+  "replace": ""
+ },
+ {
+  "find": "Yes, 2 on this page.",
+  "replace": "Yes, 1 on this page."
+ },
+ {
+  "find": ", and Holidays and Harmony plays the Peace River gardens in Punta Gorda on Dec 20",
+  "replace": ""
+ },
+ {
+  "find": "There are 6 Christmas light displays",
+  "replace": "There are 5 Christmas light displays"
+ },
+ {
+  "find": "For most of the 10 Christmas events for kids in Fort Myers, yes: 9 are ticketed or paid.",
+  "replace": "For most of the 8 Christmas events for kids in Fort Myers, yes: 7 are ticketed or paid."
+ },
+ {
+  "find": ", then Christmas Village at Cape Christian in Cape Coral on Tuesday, December 22.",
+  "replace": " on Thursday, December 24."
+ }
+]

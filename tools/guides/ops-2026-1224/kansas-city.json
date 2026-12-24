@@ -1,0 +1,143 @@
+[
+ {
+  "find": "one long Sunday downtown, with a seat",
+  "replace": "one long day downtown, with a seat"
+ },
+ {
+  "find": "an evening Nutcracker at the Kauffman Center on Tuesday, December 22, with a walk under the Plaza lights afterward. If the ballet is sold out, it is A Christmas Carol at KC Rep’s Spencer Theatre instead.",
+  "replace": "dinner in the Crossroads and a late walk under the Plaza lights, which stay on until 3 am."
+ },
+ {
+  "find": "Holiday Reflections, Holiday Reflections and Classic Holiday Movies",
+  "replace": "Holiday Reflections and Classic Holiday Movies"
+ },
+ {
+  "find": "Santa, skating and trains at Crown Center and Union Station",
+  "replace": "Skating and trains at Crown Center and Union Station"
+ },
+ {
+  "find": "Wednesday, December 23, all on Grand Boulevard",
+  "replace": "Saturday, December 26, all on Grand Boulevard"
+ },
+ {
+  "dropLi": "Santa at Destination North Pole In the Crown Center Showplace"
+ },
+ {
+  "find": "From December 21 tickets are $14 every day,",
+  "replace": "Tickets are $14 every day through January 4,"
+ },
+ {
+  "find": "Theatre for Young America’s Great Christmas Cookie Bake-Off plays its last week at City Stage inside Union Station, $15 a seat, and the Coterie’s Pigeon holiday show is across the street at Crown Center. Both post their showtimes on their own sites.",
+  "replace": "the Coterie’s Pigeon holiday show is across the street at Crown Center through December 31. It posts its showtimes on its own site."
+ },
+ {
+  "find": "Santa at Destination North Pole and the Ice Terrace at Crown Center, then Holiday Reflections and the Model Train Gallery at Union Station.",
+  "replace": "The Ice Terrace at Crown Center, then Holiday Reflections and the Model Train Gallery at Union Station, Saturday, December 26."
+ },
+ {
+  "find": "Sunday, December 20, from the Crossroads to the Country Club Plaza. Everyone gets a seat",
+  "replace": "Thursday, December 24, Christmas Eve, from the Crossroads to the Country Club Plaza. Everyone gets a seat"
+ },
+ {
+  "find": " This matinee is one of the Family VIP dates: $204 a seat buys center mezzanine seats, a private suite with treats and a costumed character visit at intermission.",
+  "replace": ""
+ },
+ {
+  "find": " For a big group we’d look hard at the Family VIP date, since a private room makes intermission easy with little ones.",
+  "replace": ""
+ },
+ {
+  "find": "If Sunday is booked, the ballet also has 2 pm matinees on Tuesday and Wednesday, December 22 and 23. Or skip the drive,",
+  "replace": "You can also skip the drive,"
+ },
+ {
+  "find": "and it runs until midnight on Sundays.",
+  "replace": "and on December 24 it runs 7 am to 11 pm."
+ },
+ {
+  "find": "An evening Nutcracker, then the Plaza lights",
+  "replace": "A long dinner, then the Plaza lights"
+ },
+ {
+  "find": "Tuesday, December 22, from the Crossroads to the Country Club Plaza. It is one of the last evening curtains of the run, so we’d book the sitter the minute we had seats.",
+  "replace": "Saturday, December 26, from the Crossroads to the Country Club Plaza."
+ },
+ {
+  "dropLi": "Kansas City Ballet’s The Nutcracker The evening show"
+ },
+ {
+  "find": "Dinner near the Kauffman Center",
+  "replace": "A long dinner in the Crossroads"
+ },
+ {
+  "find": "The Crossroads is a short walk from the theater. We’d eat early and slowly,",
+  "replace": "No curtain to make, so we’d eat slowly,"
+ },
+ {
+  "find": "If the ballet is sold out, the Luminary Walk’s Electric Glow nights run December 20 to 23, 5 to 8 pm, $12 with limited capacity, or there is A Christmas Carol at KC Rep, about 1 hour 40 minutes with one intermission.",
+  "replace": "To start earlier, the Luminary Walk’s last Electric Glow night is that Saturday, 5 to 8 pm, $12 with limited capacity."
+ },
+ {
+  "find": "Kansas City Ballet’s evening Nutcracker at the Kauffman Center, then a walk under the Country Club Plaza lights.",
+  "replace": "Dinner in the Crossroads, then a walk under the Country Club Plaza lights, Saturday, December 26."
+ },
+ {
+  "dropLi": "The Cowtown Santa Express"
+ },
+ {
+  "find": "Santa trains in Abilene and two Polar Express rides",
+  "replace": "Two Polar Express rides"
+ },
+ {
+  "find": "7 chances still ahead, including Santa at Destination North Pole (through December 24) and Colonial Santa in Raytown (December 21)",
+  "replace": "still ahead at Santa Visits at Destination North Pole and Meet Santa at Zona Rosa (both through December 24)"
+ },
+ {
+  "find": "December 20 to 23 and 26, 5 to 8 pm: electric lights only",
+  "replace": "Saturday, December 26, 5 to 8 pm: electric lights only"
+ },
+ {
+  "find": "lists 24 Christmas events for kids in and around Kansas City, MO that are still ahead this season, and 7 of them are free",
+  "replace": "lists 18 Christmas events for kids in and around Kansas City, MO that are still ahead this season, and 4 of them are free"
+ },
+ {
+  "find": "Yes. 7 of the 24 events on this page are free. Two worth planning around: Colonial Santa at the Raytown Branch (Dec 21) and Storytime with Santa and Mrs. Claus at the North Oak Branch (Dec 22).",
+  "replace": "Yes. 4 of the 18 events on this page are free. Two worth planning around: Christmas in the Park at Longview Lake (through Dec 31) and Glow North at Zona Rosa (through Jan 30)."
+ },
+ {
+  "find": "7 events on this page still include a visit with Santa. Start with",
+  "replace": "Santa is on this page through Christmas Eve. Start with"
+ },
+ {
+  "find": "Yes, 6 on this page.",
+  "replace": "Yes."
+ },
+ {
+  "find": "There are 10 Christmas light displays in and around",
+  "replace": "There are Christmas light displays in and around"
+ },
+ {
+  "find": "Yes. Mid-Continent Public Library has Colonial Santa at the Raytown Branch (Dec 21), Storytime with Santa and Mrs. Claus at the North Oak Branch (Dec 22) and a Santa and Mrs. Claus storytime at the Green Hills Library Center (Dec 23). The library asks families to register for each one.",
+  "replace": "Mid-Continent Public Library’s storytimes with Santa at the Raytown, North Oak and Green Hills branches ended by December 23. For a story on stage, The Pigeon Gets a Big Time Holiday Extravaganza plays the Coterie through Dec 31."
+ },
+ {
+  "find": "For most of the 24 Christmas events for kids in Kansas City, MO, yes: 17 are ticketed or paid, and some free events ask you to reserve ahead. The library visits with Santa need registration, while the drive-through lights",
+  "replace": "For most of the 18 Christmas events for kids in Kansas City, MO, yes: 14 are ticketed or paid, and some free events ask you to reserve ahead. The drive-through lights"
+ },
+ {
+  "find": "General admission is $12 Monday through Thursday and $14 Friday through Sunday and every day from December 21 on, plus",
+  "replace": "General admission is $14 every day through January 4, plus"
+ },
+ {
+  "find": "Monday to Thursday he is there from 3 to 7 pm, Friday and Saturday from 11 am to 7 pm with a break from 3 to 3:30 pm, and Sunday from 12 to 6 pm. Through December 23 the hours run 11 am to 8 pm daily.",
+  "replace": "On Christmas Eve he is there from 9 am to 4 pm."
+ },
+ {
+  "find": "The nights left are the Electric Glow nights, December 20 to 23 and 26: electric lights only",
+  "replace": "The night left is the last Electric Glow night, December 26: electric lights only"
+ },
+ {
+  "find": "7 of the 24 events on this page are free.",
+  "replace": "4 of the 18 events on this page are free."
+ }
+]

@@ -1,0 +1,168 @@
+[
+ {
+  "find": "at the Kravis between December 22 and 27, then a short walk",
+  "replace": "at the Kravis on December 24, 26 or 27, then a short walk"
+ },
+ {
+  "find": "run through December 23 and again on December 26 and 27, with carolers",
+  "replace": "run again on December 26 and 27, with carolers"
+ },
+ {
+  "find": "5 of the 21 events on this page are free",
+  "replace": "4 of the 12 events on this page are free"
+ },
+ {
+  "find": "See all 5 free events",
+  "replace": "See all 4 free events"
+ },
+ {
+  "dropLi": "Santa Claus Is Coming to Town story time Stories, songs and a craft"
+ },
+ {
+  "dropLi": "Lunch and a rest"
+ },
+ {
+  "dropLi": "Winter Cookie Lab The Okeechobee Boulevard Branch"
+ },
+ {
+  "find": "A Christmas story time, a cookie lab, snow after dark",
+  "replace": "Snow after dark, then Sandi"
+ },
+ {
+  "find": "Monday, December 21, the first weekday of winter break: Palm Beach in the morning, the library after lunch, downtown at night.",
+  "replace": "Monday, December 28, with school still out: downtown after dark."
+ },
+ {
+  "find": "A Christmas story time at The Society of the Four Arts, a Winter Cookie Lab at the Okeechobee Boulevard Branch, then the CityPlace snowfall and Sandi’s light shows on Monday, December 21.",
+  "replace": "The CityPlace snowfall and Sandi’s light shows on Monday, December 28."
+ },
+ {
+  "find": "Wednesday, December 23, all within a mile",
+  "replace": "Thursday, December 24, all within a mile"
+ },
+ {
+  "find": "on the waterfront, Wednesday, December 23.",
+  "replace": "on the waterfront, Thursday, December 24."
+ },
+ {
+  "find": "11 am to 2 pm",
+  "replace": "11 am to 2 PM"
+ },
+ {
+  "find": "before 2 pm",
+  "replace": "before 2 PM"
+ },
+ {
+  "find": "9 am to 12 pm",
+  "replace": "9 am to 12 PM"
+ },
+ {
+  "find": "2 pm",
+  "replace": "1 pm",
+  "max": 1
+ },
+ {
+  "find": "11 am to 2 PM",
+  "replace": "11 am to 2 pm"
+ },
+ {
+  "find": "before 2 PM",
+  "replace": "before 2 pm"
+ },
+ {
+  "find": "9 am to 12 PM",
+  "replace": "9 am to 12 pm"
+ },
+ {
+  "find": "runs until about 3:25",
+  "replace": "runs until about 2:25"
+ },
+ {
+  "find": "With teenagers in the group, the Mandel Public Library’s Grinch vs Elf movie marathon runs from noon to 3:30 the same day for grades 6 to 12.",
+  "replace": "Running late? The 7:30 and 8:30 snowfalls are the same show."
+ },
+ {
+  "find": "Tuesday, December 22. We’d do Palm Beach first",
+  "replace": "Saturday, December 26. We’d do Palm Beach first"
+ },
+ {
+  "find": "Sandi’s show on the waterfront, Tuesday, December 22.",
+  "replace": "Sandi’s show on the waterfront, Saturday, December 26."
+ },
+ {
+  "find": "How the Grinch Stole Christmas at 7:30 the same night, and Whitehall runs its evening tours again on December 23, 26 and 27.",
+  "replace": "How the Grinch Stole Christmas at 7 the same night, and Whitehall runs its evening tours again on December 27."
+ },
+ {
+  "find": "Cane field Santa trains and a Miami rail yard",
+  "replace": "A cane field railroad and a Miami rail yard"
+ },
+ {
+  "find": "Real Santa trains leave from Clewiston and Sebring; the biggest collection",
+  "replace": "The Clewiston and Sebring Santa trains are done for 2026; the biggest collection"
+ },
+ {
+  "dropLi": "Clewiston’s cane field Santa Express"
+ },
+ {
+  "dropLi": "Sebring’s Santa Express"
+ },
+ {
+  "find": "3 chances still ahead, including Holiday Magic at The Gardens Mall (through December 24) and a Christmas story time at The Society of the Four Arts (December 21)",
+  "replace": "2 chances still ahead, Holiday Magic at The Gardens Mall and Photos with Santa in Wellington (both through December 24)"
+ },
+ {
+  "find": "7 Christmas shows, including Dr. Seuss’ How the Grinch Stole Christmas at the Kravis (December 22 to 27)",
+  "replace": "Dr. Seuss’ How the Grinch Stole Christmas at the Kravis (through December 27)"
+ },
+ {
+  "find": "both through Christmas Eve, and at the Santa Claus Is Coming to Town story time at The Society of the Four Arts on December 21.",
+  "replace": "both through Christmas Eve."
+ },
+ {
+  "find": "lists 21 Christmas events for kids in and around West Palm Beach that are still ahead this season, and 5 of them are free",
+  "replace": "lists 12 Christmas events for kids in and around West Palm Beach that are still ahead this season, and 4 of them are free"
+ },
+ {
+  "find": "How the Grinch Stole Christmas at the Kravis (Dec 22 to 27)",
+  "replace": "How the Grinch Stole Christmas at the Kravis (through Dec 27)",
+  "min": 2,
+  "max": 2
+ },
+ {
+  "find": "Yes. 5 of the 21 Christmas events",
+  "replace": "Yes. 4 of the 12 Christmas events"
+ },
+ {
+  "find": "Three Christmas events in and around West Palm Beach still include a visit with Santa. Start with Holiday Magic at The Gardens Mall (to Dec 24) and the Santa Claus Is Coming to Town story time at The Society of the Four Arts (Dec 21).",
+  "replace": "Two Christmas events in and around West Palm Beach still include a visit with Santa: Holiday Magic at The Gardens Mall and Photos with Santa in Wellington (both to Dec 24)."
+ },
+ {
+  "find": "Yes, seven this season.",
+  "replace": "Yes."
+ },
+ {
+  "find": "There are five Christmas light shows in and around",
+  "replace": "There are Christmas light shows in and around"
+ },
+ {
+  "find": "Try the Santa Claus Is Coming to Town story time at The Society of the Four Arts (Dec 21) and the Noon Year’s Pajama Party",
+  "replace": "Try the Noon Year’s Pajama Party"
+ },
+ {
+  "find": "For most of the 21 Christmas events for kids in and around West Palm Beach, yes: 16 are ticketed",
+  "replace": "For most of the 12 Christmas events for kids in and around West Palm Beach, yes: 8 are ticketed"
+ },
+ {
+  "find": "Through December 23 and again on December 26 and 27, 2026, with tours",
+  "replace": "On December 26 and 27, 2026, with tours"
+ },
+ {
+  "find": "Hours shift through the season: from December 21 to 23 the set is open 9:00 a.m. to 8:00 p.m., closing at 4:00 p.m. on December 24.",
+  "replace": "On December 24 the set is open 9:00 a.m. to 4:00 p.m."
+ },
+ {
+  "find": "Nine performances fill December 22 to 27, 2026, in the Alexander W. Dreyfoos Concert Hall at the Kravis Center, with none on Christmas Day. The run opens at 7:30 pm on December 22, adds matinees on December 23 and 24, and has 11:00 am and 3:00 pm shows on both December 26 and 27.",
+  "replace": "The last shows are in the Alexander W. Dreyfoos Concert Hall at the Kravis Center: a 1:00 pm matinee on December 24, none on Christmas Day, 11:00 am and 3:00 pm shows on both December 26 and 27, and a 7:00 pm show on December 26."
+ }
+]

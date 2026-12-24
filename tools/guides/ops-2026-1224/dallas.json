@@ -1,0 +1,108 @@
+[
+ {
+  "find": "For a free Santa, Richardson’s Santa’s Village at Huffhines Park has free photos with Santa through Sunday, December 20.",
+  "replace": ""
+ },
+ {
+  "find": "Our no-ticket version is a walk through the Texas Christkindl Market in Arlington, free to enter through December 23.",
+  "replace": ""
+ },
+ {
+  "find": "Santa’s Village in Richardson and the Texas Christkindl Market in Arlington are free.",
+  "replace": "The Holiday Kids Movie of the Week at the MLK Jr. Library is free."
+ },
+ {
+  "find": "1 free events",
+  "replace": "1 free event"
+ },
+ {
+  "find": ", including the Texas Christkindl Market in Arlington and Santa’s Village at Huffhines Park in Richardson",
+  "replace": ": the Holiday Kids Movie of the Week at the MLK Jr. Library, with its last showing on December 29"
+ },
+ {
+  "find": "8 chances still ahead, including ",
+  "replace": ""
+ },
+ {
+  "find": "The 8 events Dallas families look for first.",
+  "replace": "The one Dallas families look for first."
+ },
+ {
+  "find": "Pick Tuesday, December 22 for the last train story time.",
+  "replace": ""
+ },
+ {
+  "find": ", and Choo-Choo Tales and Tunes, a story and music morning, has its last morning at 9:45 am on Tuesday, December 22",
+  "replace": ""
+ },
+ {
+  "find": "For a show instead of a play, Cirque Musica Holiday Wonderland is at the Winspear, a short walk from the Wyly, on December 21, 22 and 23 at 7:30 pm.",
+  "replace": "If an evening show is too late, A Christmas Carol also has a 2 pm matinee on most dates."
+ },
+ {
+  "find": "Elf on Tuesday, December 22 runs from 5 to 6:30 pm.",
+  "replace": ""
+ },
+ {
+  "find": "Elf on December 22 and 8-Bit Christmas on December 29 are the two showings left",
+  "replace": "8-Bit Christmas on December 29, at 4:30 pm, is the last showing left"
+ },
+ {
+  "find": "Two warnings: Santaland and the Christkindl Market close before Christmas, and",
+  "replace": "Two warnings: Santaland closes after Christmas Eve, and"
+ },
+ {
+  "find": "runs daily through December 23, 2026 and again from December 26 to 30",
+  "replace": "has no rides on December 24 and 25 and runs again from December 26 to 30, 2026,"
+ },
+ {
+  "find": "20 Christmas events for kids in and around Dallas that are still ahead this season, and 4 of them are free",
+  "replace": "11 Christmas events for kids in and around Dallas that are still ahead this season, and 1 of them is free"
+ },
+ {
+  "find": "4 of the 20 events on this page are free.",
+  "replace": "1 of the 11 events on this page is free.",
+  "min": 2,
+  "max": 2
+ },
+ {
+  "find": "Two worth planning around: the Texas Christkindl Market in Arlington (through Dec 23) and the Holiday Kids Movie of the Week at the MLK Jr. Library (Dec 22 and 29). Some free events still need a reservation, so check the host’s page before you go.",
+  "replace": "It is the Holiday Kids Movie of the Week at the MLK Jr. Library, with its last showing on Dec 29. Check the library’s listing before you go."
+ },
+ {
+  "find": "8 events on this page still include a visit with Santa.",
+  "replace": "Several events on this page still include a visit with Santa."
+ },
+ {
+  "find": "and Santa’s Village at Huffhines Park in Richardson, free through Dec 20",
+  "replace": "and Santa’s North Pole Express in Grapevine (Dec 26 to 30)"
+ },
+ {
+  "find": "Yes, 5 on this page. Families usually",
+  "replace": "Yes. Families usually"
+ },
+ {
+  "find": " and Cirque Musica Holiday Wonderland at the Winspear (Dec 21 to 23)",
+  "replace": ""
+ },
+ {
+  "find": "There are 6 Christmas light displays",
+  "replace": "There are several Christmas light displays"
+ },
+ {
+  "find": "The Trains at NorthPark hold Choo-Choo Tales and Tunes at 9:45 am on Tuesday, Dec 22, and Christmas at Gaylord Texan",
+  "replace": "Christmas at Gaylord Texan"
+ },
+ {
+  "find": "20 Christmas events for kids in Dallas, yes: 16 are ticketed or paid, and some free events ask you to reserve ahead",
+  "replace": "11 Christmas events for kids in Dallas, yes: 10 are ticketed or paid"
+ },
+ {
+  "find": "The library programs and the Christkindl Market are free.",
+  "replace": "The library movie night is free."
+ },
+ {
+  "find": "held at 9:45 am, with the last one on Tuesday, December 22.",
+  "replace": "held at 9:45 am, and this season’s last one was on Tuesday, December 22."
+ }
+]

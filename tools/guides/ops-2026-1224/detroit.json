@@ -1,0 +1,109 @@
+[
+{
+"find": "Michigan Central, Santa on Woodward and the zoo lights",
+"replace": "Michigan Central and the zoo lights"
+},
+{
+"find": "Tuesday, December 22, from Corktown to downtown and out to Royal Oak after dark.",
+"replace": "Saturday, December 26, from Corktown out to Royal Oak after dark."
+},
+{
+"find": "so we’d dress the kids for standing outside in line, extra socks in the bag.",
+"replace": "so we’d dress the kids for a cold evening walk, extra socks in the bag."
+},
+{
+"dropLi": "Free photos with Santa at 1208 Woodward, with longer weekday hours through December 23."
+},
+{
+"find": "In Royal Oak, 5 to 9 pm on weeknights, and Santa appears on every event night.",
+"replace": "In Royal Oak, 5 to 10:30 pm on Saturdays."
+},
+{
+"find": "Rather stay in the car tonight? Wayne County LightFest in Hines Park opens a bonus night on Tuesday, December 22, 6 to 10 pm, $5 a car.",
+"replace": "Rather stay downtown? The free Holly Trolley runs between four downtown stops on Saturdays, noon to 8 pm."
+},
+{
+"find": "Winter at The Station at Michigan Central, Santa at Winter Wonders, Hudson’s Detroit and Wild Lights at the Detroit Zoo, on Tuesday, December 22, 2026.",
+"replace": "Winter at The Station at Michigan Central and Wild Lights at the Detroit Zoo, on Saturday, December 26, 2026."
+},
+{
+"find": "Wednesday, December 23. Downtown and the Fox",
+"replace": "Saturday, December 26. Downtown and the Fox"
+},
+{
+"find": "Our cheaper version: drive the five miles of Wayne County LightFest in Hines Park the same night, $5 a car, with the heat on.",
+"replace": "Our cheaper version: skip the show, walk Beacon Park and ride the free Holly Trolley, which runs until 8 pm on Saturdays."
+},
+{
+"find": "Golden Holiday Winter Lighting at Beacon Park and ’Twas the Night Before by Cirque du Soleil, on Wednesday, December 23, 2026.",
+"replace": "Golden Holiday Winter Lighting at Beacon Park and ’Twas the Night Before by Cirque du Soleil, on Saturday, December 26, 2026."
+},
+{
+"find": " Admission is free on Sunday, December 20, the last of its free December Sundays.",
+"replace": ""
+},
+{
+"find": " Admission is free on Sunday, December 20, 2026.",
+"replace": ""
+},
+{
+"find": "and the steam one in Owosso is already sold out.",
+"replace": "and the steam one in Owosso is done for 2026."
+},
+{
+"dropLi": "The steam engine whose drawings shaped the train in The Polar Express. Sold out for 2026"
+},
+{
+"find": "The closest ones are done or sold out for 2026: the North Pole Express behind Pere Marquette 1225 in Owosso runs through December 20 and is sold out.",
+"replace": "The closest ones are done for 2026, including the North Pole Express behind Pere Marquette 1225 in Owosso."
+},
+{
+"find": "The LightFest is open Wednesday to Sunday, 6 to 10 pm, from November 19 to December 24, 2026, along five miles of Hines Park. It is closed Mondays and Tuesdays, except bonus nights on December 21 and 22.",
+"replace": "The LightFest runs through Thursday, December 24, 2026, 6 to 10 pm, along five miles of Hines Park. Christmas Eve is its last night."
+},
+{
+"find": "Holiday Nights has its remaining 2026 nights on December 20 to 23 and 26 to 28,",
+"replace": "Holiday Nights has its remaining 2026 nights on December 26 to 28,"
+},
+{
+"find": "Santa visits every night through December 23.",
+"replace": "Santa’s last night was December 23."
+},
+{
+"find": "has its last evenings on December 20 to 23 and December 26 to 30, 2026.",
+"replace": "has its last evenings on December 26 to 30, 2026."
+},
+{
+"find": "lists 20 Christmas events for kids in and around Detroit",
+"replace": "lists 15 Christmas events for kids in and around Detroit"
+},
+{
+"find": "Start with Winter Wonders at Hudson’s Detroit on Woodward (free, through Dec 24) and Wild Lights at the Detroit Zoo, where Santa appears every event night through Jan 3. Supper with Santa at Greenfield Village runs through Dec 28.",
+"replace": "Start with Winter Wonders at Hudson’s Detroit on Woodward, free through Dec 24, with Christmas Eve hours of noon to 4 pm. After Christmas, Supper with Santa at Greenfield Village runs Dec 26 to 28."
+},
+{
+"find": "Wild Lights at the Detroit Zoo (through January 3) and Supper with Santa at Greenfield Village (through December 28)",
+"replace": "Winter Wonders at Hudson’s Detroit (through December 24) and Supper with Santa at Greenfield Village (through December 28)"
+},
+{
+"find": "We would aim for a weekday before Christmas Eve, when Santa sits noon to 6 pm Monday to Thursday.",
+"replace": "Christmas Eve is the last day, noon to 4 pm."
+},
+{
+"find": "weekdays before Christmas Eve are the quietest. Wayne County LightFest is another calm option, seen entirely from the car.",
+"replace": "Christmas Eve, noon to 4 pm, is the last day. Wayne County LightFest is another calm option on Christmas Eve, seen entirely from the car."
+},
+{
+"find": " The host lists longer weekday hours through December 23.",
+"replace": ""
+},
+{
+"dropLi": "Santa Saturdays Rochester"
+},
+{
+"dropLi": "Hot Cocoa and Photos with Santa at Hey Lay Lai"
+},
+{
+"dropLi": "Wild Lights at the Detroit Zoo Royal Oak"
+}
+]

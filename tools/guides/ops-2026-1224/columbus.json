@@ -1,0 +1,82 @@
+[
+{
+"find": "Conservatory Aglow strongly recommends reserving, and My First Nutcracker is already sold out for 2026.",
+"replace": "Conservatory Aglow strongly recommends reserving."
+},
+{
+"find": "Yes. 3 of the 10 events on this page are free",
+"replace": "Yes. 3 of the 8 events on this page are free"
+},
+{
+"find": "lists 10 Christmas events for kids in and around Columbus, OH",
+"replace": "lists 8 Christmas events for kids in and around Columbus, OH"
+},
+{
+"find": "Start with Photos with Santa at Easton Town Center (through Dec 24) and Wildlights at the Columbus Zoo (through Jan 3). Book a time",
+"replace": "Photos with Santa at Easton Town Center runs through Dec 24, Christmas Eve. Book a time"
+},
+{
+"find": "plays the Ohio Theatre through Dec 27, and My First Nutcracker, a one hour sensory friendly version, is on Dec 22 and 23 but already sold out.",
+"replace": "plays the Ohio Theatre through Dec 27."
+},
+{
+"find": "Photos with Santa at Easton (through December 24) and Wildlights at the Columbus Zoo (through January 3)",
+"replace": "Photos with Santa at Easton (through December 24)"
+},
+{
+"find": "Yes. The Hocking Valley Scenic Railway in Nelsonville has run its Santa Train for decades, about two hours round trip to East Logan, with adults $26 and children 3 to 12 $21 in 2026.",
+"replace": "Not anymore this season. The Hocking Valley Scenic Railway in Nelsonville has run its Santa Train for decades, about two hours round trip to East Logan, and its 2026 runs are over."
+},
+{
+"find": "on Wander Nights Santa sits in the building",
+"replace": "on Wander Nights Santa sat in the building"
+},
+{
+"find": "A German market in Dublin, then the fountain at night",
+"replace": "The Scioto Mile fountain at night"
+},
+{
+"find": "Wednesday, December 23. We’d line up a sitter",
+"replace": "Any night through February 14. We’d line up a sitter"
+},
+{
+"dropLi": "In Riverside Crossing Park in downtown Dublin, open 4 to 9 pm on Wednesdays"
+},
+{
+"find": "A short drive to the riverfront: 75 wrapped trees",
+"replace": "Down on the riverfront: 75 wrapped trees"
+},
+{
+"find": "Christkindlmarkt Dublin and Wanderlights at the Scioto Mile Fountain, on Wednesday, December 23, 2026.",
+"replace": "Wanderlights at the Scioto Mile Fountain, any night through February 14, 2027."
+},
+{
+"find": "and real Santa trains in the hills to the southeast",
+"replace": "and heritage railroads in the hills to the southeast"
+},
+{
+"dropLi": "The last run is Sunday, December 20, at 1 pm: 40 minutes on the old Glass Rock Spur"
+},
+{
+"find": "A Santa train in Mount Perry and a trolley museum in Worthington",
+"replace": "A trolley museum in Worthington"
+},
+{
+"dropLi": "About two hours round trip to East Logan in heated coaches, Santa visiting every child."
+},
+{
+"dropLi": "An hour and 15 minutes through Warren County with Santa on board."
+},
+{
+"find": "Santa spends the season in the Polar Frontier area of the zoo, and the zoo notes he is not available for photos after December 23.",
+"replace": ""
+},
+{
+"find": "Plan a Santa photo before December 23. Tickets are sold",
+"replace": "Tickets are sold"
+},
+{
+"find": "Go on a Wander Night if your kids want to see Santa, and ride the free trolley",
+"replace": "Ride the free trolley"
+}
+]

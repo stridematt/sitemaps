@@ -1,0 +1,143 @@
+[
+ {
+  "find": "On Sunday, December 20 the Patio Planters hand out candles at the gates of Jackson Square for carols, as they have since 1946, and on Christmas Eve families",
+  "replace": "On Christmas Eve families"
+ },
+ {
+  "find": "Loyola Avenue. Scuba Claus swims in the aquarium tunnel through December 23, and",
+  "replace": "Loyola Avenue. The aquarium’s holiday decorations stay up through January 3, and"
+ },
+ {
+  "find": "at the Orpheum on Sunday afternoon, December 20, a long dinner in the Quarter, then candles and carols in Jackson Square at 7.",
+  "replace": "has closed for the year, so we’d book a long Réveillon dinner in the Quarter instead, then walk the oaks in City Park."
+ },
+ {
+  "find": "Free shows the caroling in Jackson Square and the Kenner village.",
+  "replace": "Free shows the Kenner village."
+ },
+ {
+  "find": "The caroling and the Kenner village cost nothing;",
+  "replace": "The Kenner village costs nothing;"
+ },
+ {
+  "find": "The 8 events New Orleans families look for first.",
+  "replace": "The one New Orleans families look for first."
+ },
+ {
+  "find": "2 of the 20 events on this page are free.",
+  "replace": "1 of the 13 events on this page is free."
+ },
+ {
+  "find": "Scuba Claus in the morning, a golden ticket by afternoon",
+  "replace": "The aquarium in the morning, a golden ticket by afternoon"
+ },
+ {
+  "find": "Tuesday, December 22, from the foot of Canal Street",
+  "replace": "Monday, December 28, from the foot of Canal Street"
+ },
+ {
+  "find": "Mid December highs sit in the mid 60s",
+  "replace": "Late December highs sit in the low 60s"
+ },
+ {
+  "find": "Scuba Claus dives in the Maya Tunnel from 10:30 to 11:30, Penguin Santa appears at 10:30 and 2:30 that week, and Santa poses in The Cove from 10 to 4 with breaks at noon and 2:30.",
+  "replace": "The Snowflake Lobby and the holiday decorations stay up through January 3."
+ },
+ {
+  "find": "Book early, since the week before Christmas fills first.",
+  "replace": "The train’s own site offers $10 off the 10 am, noon and 2 pm departures on December 28 to 31."
+ },
+ {
+  "find": "Older kids who would sit for a ballet? The Nutcracker has a 2 pm show at the Orpheum the same Tuesday, with more than 120 local children in the cast.",
+  "replace": "Older kids who want more? NOLA ChristmasFest on a weekday is $25, with ice skating and rides included."
+ },
+ {
+  "find": "Holidays at Audubon Aquarium with Scuba Claus and Santa, the Rampart and Loyola streetcar, then The Polar Express at Union Passenger Terminal, or The Nutcracker at the Orpheum.",
+  "replace": "Holidays at Audubon Aquarium, the Rampart and Loyola streetcar, then The Polar Express at Union Passenger Terminal on Monday, December 28."
+ },
+ {
+  "find": "The Nutcracker, Réveillon and candles in Jackson Square",
+  "replace": "Réveillon and lights in the oaks"
+ },
+ {
+  "find": "Sunday, December 20, from the Orpheum on Roosevelt Way into the French Quarter. We would leave the car at the hotel and walk.",
+  "replace": "Sunday, December 27, a long dinner in the French Quarter, then the oaks in City Park."
+ },
+ {
+  "dropLi": "New Orleans Ballet Theatre’s company with Tchaikovsky’s score"
+ },
+ {
+  "dropLi": "The Patio Planters hand out candles and songbooks at the gates, and the whole square sings"
+ },
+ {
+  "find": "Want lights instead? Sunday at Celebration in the Oaks runs 5 to 9",
+  "replace": "After dinner, Celebration in the Oaks runs 5 to 9 on Sunday"
+ },
+ {
+  "find": "The Nutcracker matinee at the Orpheum, a Réveillon dinner, then Caroling in Jackson Square, or Celebration in the Oaks.",
+  "replace": "A Réveillon dinner in the French Quarter, then Celebration in the Oaks on Sunday, December 27."
+ },
+ {
+  "dropLi": "is the last of its five nights"
+ },
+ {
+  "find": "1 free events",
+  "replace": "1 free event"
+ },
+ {
+  "find": "Caroling in Jackson Square (December 20) and Kenner’s",
+  "replace": "Kenner’s"
+ },
+ {
+  "find": "9 chances still ahead, including ",
+  "replace": ""
+ },
+ {
+  "find": " and Scuba Claus at Audubon Aquarium (through December 23)",
+  "replace": " and NOLA ChristmasFest (through January 2)"
+ },
+ {
+  "find": "ChristmasFest only opens on December 23, so it is fresh for the break",
+  "replace": "ChristmasFest opened on December 23, so it is fresh for the break"
+ },
+ {
+  "find": "December 21 to 23 fall on Monday to Wednesday.",
+  "replace": "December 28 to 30 fall on Monday to Wednesday."
+ },
+ {
+  "find": "This year it is",
+  "replace": "This year it was"
+ },
+ {
+  "find": "Scuba Claus dives in the Maya Tunnel from 10:30 to 11:30 am through December 23, 2026. It is included with aquarium admission.",
+  "replace": "Scuba Claus dove in the Maya Tunnel from 10:30 to 11:30 am through December 23, 2026. The aquarium’s holiday decorations stay up through January 3, included with admission."
+ },
+ {
+  "find": "lists 20 Christmas events for kids in and around New Orleans that are still ahead this season, and 2 of them are free",
+  "replace": "lists 13 Christmas events for kids in and around New Orleans that are still ahead this season, and 1 of them is free"
+ },
+ {
+  "find": "Caroling in Jackson Square is free on Sunday, Dec 20, and Kenner’s Magical Christmas Village is free nightly through Dec 31.",
+  "replace": "Kenner’s Magical Christmas Village is free nightly through Dec 31."
+ },
+ {
+  "find": "9 events on this page still include Santa.",
+  "replace": "Several events on this page still include Santa."
+ },
+ {
+  "find": "Yes, 6 on this page. Families usually start with The Nutcracker at the Orpheum (through Dec 23) and The Polar Express",
+  "replace": "Yes, 2 on this page. Families usually start with The Polar Express"
+ },
+ {
+  "find": ", and the Terrytown Library’s Kitchen Kids party is Dec 22",
+  "replace": ""
+ },
+ {
+  "find": "For most of the 20 Christmas events for kids in New Orleans, yes: 18 are ticketed or paid, and teas and breakfasts with Santa fill up first.",
+  "replace": "For most of the 13 Christmas events for kids in New Orleans, yes: 12 are ticketed or paid."
+ },
+ {
+  "find": "Caroling in Jackson Square and Kenner’s village are free.",
+  "replace": "Kenner’s village is free."
+ }
+]
