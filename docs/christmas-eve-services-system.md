@@ -222,7 +222,8 @@ site's own bottom bar ("My Christmas plan"), so the church page's bars sit besid
 
 Things the renderer does that you should not undo:
 
-- Only "Pick your service" starts open. Other sections are collapsed with a one-line teaser and ads between them.
+- Every section and question starts open (Dec 24 2026; it was only "Pick your service"). Folded, there were 95px of page between
+  two ads, and Mediavine fills by the length of the page. Each section can still be folded.
 - Calendar: each service has a Google Calendar link built on the server (correct time zone; a service with no
   published end time gets one hour and the invite says the end is an estimate; an 11 PM service ends the next day).
 - The checklist is built only from that church's rows. Do not add generic items.

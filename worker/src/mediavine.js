@@ -102,7 +102,7 @@ if(/\\brtt-post\\b/.test(r.className||"")&&r.parentElement&&r.parentElement.quer
 return {r:r,h:h.filter(function(x){return r.contains(x)})}}
 var CITY=!!d.querySelector("section.rtt-pe-ride");
 var EVE=(w.rttEve||/^\\/(churches|christmas-eve-services)[a-z-]*(\\/.+)?$/.test(P))&&!d.querySelector(".cp.mv-dual-edge");
-function heads(){if(EVE){var h=display(),n=h<10?headsIn(700,Math.min(8,10-h)):0;return h+n<5?n+headsIn(320,5-h-n):n}
+function heads(){if(EVE){var h=display(),n=h<16?headsIn(620,Math.min(8,16-h)):0;return h+n<5?n+headsIn(320,5-h-n):n}
 return headsIn()}
 function headsIn(gap,max){if(!(EVE||CITY||LIST.test(P)||(/^\\/blog\\/[^\\/]+$/.test(P)&&(!display()||d.querySelector(".rtt-post.flal")))))return 0;
 var o=root();if(!o)return 0;var r=o.r,GAP=gap||Math.max(900,Math.round((w.innerHeight||800)*1.1)),top=y(r),last=top,made=0,NEAR=CITY?GAP:gap?gap-20:GAP/2,MAX=max||(CITY?6:10);

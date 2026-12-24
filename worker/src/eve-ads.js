@@ -17,7 +17,7 @@
 import { eveLive } from "./lang-live.js";
 const SLOT = '<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>';
 export const BOOK_LAST = true;
-export const EVE_MIN = 5, EVE_MAX = 10;
+export const EVE_MIN = 5, EVE_MAX = 36;
 
 // site-wide header blocks that only serve house ads or the retired AdSense
 const BLOCKS = [
@@ -94,7 +94,15 @@ export function places(html, list, dead) {
         continue;
       }
     }
-    seq.push({ tag: b.tag, cls: b.cls, s: b.s, e: b.e, w: tall(html.slice(b.s, b.e)) });
+    // a long section of questions, or of small groups under their own headings: the gaps between whole ones count as places too
+    if (b.tag === "section" && tall(html.slice(b.s, b.e)) > 1000) {
+      const q = (kids(html, b.inner) || { list: [] }).list, cut = (n) => n > 1 && q[n].tag !== "aside" && (q[n].tag === "details" ? q[n - 1].tag === "details" : q[n].tag === "h3" && !/^(h[1-6]|aside)$/.test(q[n - 1].tag));
+      if (q.filter((_, n) => cut(n)).length > 2) {
+        q.forEach((c, n) => seq.push({ tag: n ? c.tag === "details" ? "details" : "div" : "section", cls: n ? "" : b.cls, s: n ? c.s : b.s, w: tall(html.slice(c.s, c.e)) * (c.tag === "details" ? 0.6 : 1), skip: n > 0 && !cut(n) }));
+        continue;
+      }
+    }
+    seq.push({ tag: b.tag, cls: b.cls, s: b.s, e: b.e, w: tall(html.slice(b.s, b.e)) * (b.tag === "details" ? 0.6 : 1) });
   }
   let first = seq.findIndex((b) => /^(section|div|article)$/.test(b.tag) && !HERO.test(b.cls));
   if (first < 0) return [];
@@ -107,8 +115,8 @@ export function places(html, list, dead) {
   const last = seq.filter((b) => b.tag === "section" && b.e).pop();   // after the last section (a line of small print may follow)
   if (last && last.e > seq[first].s && seq.slice(seq.indexOf(last) + 1).every((b) => b.tag === "p")) spots.push({ at: last.e, y });
   let best = [];
-  // inside a list of questions only when the page has no five other places
-  for (const [gap, faq] of [[900, 0], [650, 0], [450, 0], [300, 0], [180, 0], [450, 1], [180, 1], [60, 1]]) {
+  // about one to a phone screen and a bit; tighter only when that gives fewer than five
+  for (const [gap, faq] of [[620, 1], [450, 1], [300, 0], [180, 0], [300, 1], [180, 1], [60, 1]]) {
     const got = []; let at = 0;   // a slot already sits right above the page's text
     for (const s of spots) if ((faq || !s.faq) && got.length < EVE_MAX && s.y - at >= gap) { got.push(s.at); at = s.y; }
     if (got.length > best.length) best = got;
@@ -180,6 +188,9 @@ export function eveAds(html, noHouse = "") {
         k = kids(out, from);
       }
       if (k) {
+        // the questions start open: their answers are the page's text, and folded they left slots 70px apart
+        const end = k.end, open = out.slice(from, end).replace(/<details>(?=\s*<summary)/g, "<details open>");
+        out = out.slice(0, from) + open + out.slice(end); k = kids(out, from);
         const at = places(out, k.list), cut = k.list.filter((b) => DEAD.test(b.cls));
         const ed = at.map((x) => [x, x, SLOT]).concat(cut.map((b) => [b.s, b.e, ""])).sort((a, b) => b[0] - a[0] || b[1] - a[1]);
         for (const [s, e, t] of ed) out = out.slice(0, s) + t + out.slice(e);

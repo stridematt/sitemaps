@@ -355,12 +355,12 @@ export function renderChurch(input) {
   const AD_ATTR = { c: 'ca-pub-9969492367151468', s: '8923300643', k: '-hh+z+68-1u-8p' };
 
   const faq = [
-    [isMass ? 'What time is Christmas Eve Mass at ' + nm + ' in 2026?' : 'What time are ' + poss(nm) + ' Christmas Eve services in 2026?', (svc.length === 1 ? 'Just one, at ' + fm(first.time) : (svc.length === 2 ? 'Two' : svc.length) + ': ' + list(times)) + '.'],
+    [isMass ? 'What time is Christmas Eve Mass at ' + nm + ' in 2026?' : 'What time are ' + poss(nm) + ' Christmas Eve services in 2026?', (svc.length === 1 ? 'Just one, at ' + fm(first.time) : (svc.length === 2 ? 'Two' : 'There are ' + svc.length) + ': ' + list(times)) + '.'],
     ...kids.filter(s => s !== first || svc.length > 1).slice(0, 2).map(s => ['When is ' + s.name + ' at ' + nm + '?', fm(s.time) + ' on Christmas Eve. ' + (s.blurb || nm + ' marks it as the service for families with children.')]),
     ...candle.filter(s => kids.indexOf(s) < 0).slice(0, 1).map(s => ['When is ' + s.name + ' at ' + nm + '?', fm(s.time) + ' on Christmas Eve, by candlelight. ' + (s.blurb || '')]),
     ...spanish.slice(0, 1).map(s => ['When is ' + poss(nm) + ' ' + s.lang + ' service on Christmas Eve?', s.name + ' at ' + fm(s.time) + '.']),
     svc.length > 1 && kids.indexOf(last) < 0 && candle.indexOf(last) < 0 ? ['What is ' + poss(nm) + ' last service of the night?', last.name + ', ' + fm(last.time) + '.'] : null,
-    ['Where is ' + ch.name + '?', addr + (prof.area ? ', in ' + prof.area : '') + '.'],
+    ['Where is ' + ch.name + '?', addr + (prof.area && !addr.includes(prof.area) ? ', in ' + prof.area : '') + '.'],
     ...(prof.faq_extra || [])
   ].filter((q, i, all) => q && all.findIndex(o => o && o[0] === q[0]) === i).map(q => [q[0], q[1].trim()]);
 
@@ -407,14 +407,15 @@ export function renderChurch(input) {
     .map((c, i) => '<button type="button" class="cp-chip" data-filter="' + c[0] + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + c[1] + '</button>').join('');
   const also = (prof.also || []).map(a => '<li><b>' + esc(a.when) + '</b><span>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.what) + '</a>' : esc(a.what)) + (a.where || a.note ? ' <i>' + (a.where ? 'at ' + esc(a.where) : '') + (a.where && a.note ? ' · ' : '') + esc(a.note || '') + '</i>' : '') + '</span></li>').join('');
   const nearHtml = near.map(n => '<li><a href="' + (n.page || '#') + '"' + (n.page ? '' : ' aria-disabled="true"') + '><b>' + esc(shortName(n.name)) + '</b>' + (pg && n.times && n.times.length ? '<span>' + esc(n.times.join(' · ')) + '</span>' : '') + (n.km == null ? '' : '<i>' + (/^(US|GB)$/.test(prof.country || 'US') ? miles(n.km).toFixed(1) + ' mi' : n.km.toFixed(1) + ' km') + '</i>') + '</a></li>').join('');
-  const faqHtml = faq.map(q => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('');
+  const faqHtml = faq.map(q => '<details open><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('');
   const liveVid = vids.find(v => v.kind === 'livestream');
   const emb = prof.embed && prof.embed.src ? prof.embed : null;
   const data = { ad: AD_ATTR, live: { ch: prof.stream && prof.stream.channel_id && /youtube\.com|youtu\.be/.test(prof.stream.channel_url || 'youtube.com') ? prof.stream.channel_id : '', v: liveVid ? liveVid.id : '', vs: liveVid ? liveVid.published : '', vn: liveVid ? liveVid.seconds : 0, l: vids.filter(v => v.kind === 'livestream').map(v => ({ v: v.id, s: v.published, n: v.seconds })), e: emb && emb.live ? emb.src : '', alt: prof.stream ? (prof.stream.videos_url || prof.stream.channel_url || '') : '' }, svc: svc.map(s => ({ d: s.date, t: s.time, e: endOf(s).t, x: endOf(s).d, ee: endOf(s).est ? 1 : 0, n: s.name, f: s.f.family ? 1 : 0, c: s.f.candle ? 1 : 0, g: s.lang, s: s.stream ? 1 : 0, l: s.l[0] })), map: mapUrl, url, slug: churchId, off: prof.tz_offset, church: ch.name, addr, sun, tz: prof.tz_label, tzid: prof.tzid };
 
   const sunLabel = sun == null ? '' : fm(String(Math.floor(sun / 60)).padStart(2, '0') + ':' + String(sun % 60).padStart(2, '0'));
   const alt = { title: 'Watercolor portrait of Rally the corgi from the picture book Rally Takes the Train', p5: 'Watercolor illustration of Rally the corgi trotting down the aisle of a red train', cover: 'Cover of the picture book Rally Takes the Train, a corgi peeking out of a red train window' };
-  const sec = (id, title, inner, lead, tease, open) => '<details class="cp-sec"' + (open ? ' open' : '') + '><summary><div class="cp-sh"><h2 id="' + id + '">' + esc(title) + '</h2>' + (tease ? '<p class="cp-tease">' + esc(tease) + '</p>' : '') + '</div></summary>' + (lead ? '<p class="cp-lead">' + esc(lead) + '</p>' : '') + inner + '</details>';
+  // every section starts open (Dec 24 2026): folded, they put 95px of page between two ads, and Mediavine fills by the length of the page
+  const sec = (id, title, inner, lead, tease) => '<details class="cp-sec" open><summary><div class="cp-sh"><h2 id="' + id + '">' + esc(title) + '</h2>' + (tease ? '<p class="cp-tease">' + esc(tease) + '</p>' : '') + '</div></summary>' + (lead ? '<p class="cp-lead">' + esc(lead) + '</p>' : '') + inner + '</details>';
   const cite = o => { const l = o ? [o.source].concat(o.sources || []).filter(x => x && x.url) : []; return l.length ? '<p class="cp-cite">From ' + l.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + '</a>').join(', ') + '.</p>' : ''; };
   const story = prof.story ? sec('cp-s', prof.story.title, '<div class="cp-story">' + para(prof.story.paras) + cite(prof.story) + '</div>', '', clip((prof.story.paras || [])[0], 125)) : '';
   const know = (prof.know || []).length ? sec('cp-k', 'Before you go', '<div class="cp-two">' + prof.know.map(k => '<div class="cp-box"><h3>' + esc(k.h) + '</h3><p>' + esc(k.p) + '</p></div>').join('') + '</div>', '', prof.know.map(k => k.h).join(' · ')) : '';
@@ -446,7 +447,7 @@ export function renderChurch(input) {
   const who = [['soon', 'Next one'], kids.length ? ['kids', 'Little kids · ' + fm(kids[0].time)] : null, candle.length ? ['candle', 'Candlelight · ' + fm(candle[0].time)] : null, spanish.length ? ['spanish', 'En español · ' + fm(spanish[0].time)] : null, ].filter(Boolean);
   const PICK = '<div class="cp-find"><p class="cp-eye">' + (svc.length > 1 ? svc.length + (isMass ? ' Masses at ' : ' services at ') + esc(nm) : esc(nm)) + '</p><h3>Who is coming with you?</h3><div class="cp-who" role="group" aria-label="Who is coming">' + who.map(w => '<button type="button" data-w="' + w[0] + '" aria-pressed="false">' + w[1] + '</button>').join('') + '</div><div id="cp-rec" class="cp-rec" aria-live="polite" hidden></div></div>';
   // The checklist is built only from this church's own confirmed details, so every item is true for this page.
-  const ckItems = [...(prof.ready || []), candle.length ? list([...new Set(candle.map(s => s.name))]) + ' at ' + list([...new Set(candle.map(s => fm(s.time)))]) + ' is by candlelight, so come early for a seat' : null, 'On Dec 23, look at ' + prof.website_label + ' for any change from ' + nm, (prof.stream && prof.stream.channel_url) ? 'If you stay home: watch with ' + (prof.stream.channel_name || nm) + ' online' : null].filter(Boolean);
+  const ckItems = [...(prof.ready || []), candle.length ? list([...new Set(candle.map(s => s.name))]) + ' at ' + list([...new Set(candle.map(s => fm(s.time)))]) + ' is by candlelight, so come early for a seat' : null, 'Before you leave, look at ' + prof.website_label + ' for any change from ' + nm, (prof.stream && prof.stream.channel_url) ? 'If you stay home: watch with ' + (prof.stream.channel_name || nm) + ' online' : null].filter(Boolean);
   const MAGIC = sec('cp-m', 'Before Christmas Eve at ' + nm, '<div class="cp-box"><div class="cp-prog"><i id="cp-prog"></i></div><p class="cp-progt" id="cp-progt"></p><ul class="cp-ck">' + ckItems.map(t => '<li><label><input type="checkbox"><span>' + esc(t) + '</span></label></li>').join('') + '</ul></div>', '', clip(ckItems[0], 70));
   const appleUrl = 'https://maps.apple.com/?daddr=' + encodeURIComponent(ch.name + ', ' + addr), transitUrl = mapUrl + '&travelmode=transit';
   const GET = sec('cp-p', 'Getting to ' + nm, '<div class="cp-two"><div class="cp-box"><h3>' + esc(ch.street) + '</h3>' + (ch.street === addr ? '' : '<p>' + esc(addr) + '</p>') + (prof.transit ? '<p>' + esc(prof.transit) + '</p>' : '') + '<p class="cp-links" style="margin-top:12px"><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Directions to ' + esc(nm) + '</a><a class="cp-link" href="' + esc(transitUrl) + '" target="_blank" rel="noopener">Transit</a><a class="cp-link" href="' + esc(appleUrl) + '" target="_blank" rel="noopener">Apple Maps</a></p>' + (prof.train_tip ? '<p>' + esc(prof.train_tip) + '</p>' : '') + '</div>' + (prof.stream || !prof.watch ? '' : '<div class="cp-box"><h3>Watching from home?</h3><p>' + esc(prof.watch.note) + '</p><p><a href="' + esc(prof.watch.url) + '" target="_blank" rel="noopener">' + esc(prof.watch.label) + '</a></p></div>') + CONTACT + '</div><p class="cp-links" style="margin-top:12px"><a class="cp-link" href="/update-christmas-eve-service?city=' + esc(city) + '">Spotted a change at ' + esc(nm) + '? Tell us</a></p>', '', ch.street + (prof.area ? ', ' + prof.area : ''));
@@ -507,11 +508,11 @@ export function renderPending(input) {
   const title = !(/\bNYC\b|New York/.test(nm) && place === 'NYC') && (nm + ' Christmas Eve 2026, ' + place).length <= 60 ? nm + ' Christmas Eve 2026, ' + place : nm + ' Christmas Eve 2026';
   const description = (nm + ' has not posted its 2026 Christmas Eve times yet' + (checked ? ' (checked ' + checked.replace(/, \d{4}$/, '') + ')' : '') + '. Address, directions and the nearest churches with confirmed times.').slice(0, 155);
   const mapUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ch.name + ', ' + addr);
-  const sec = (id, t, inner, tease) => '<details class="cp-sec"><summary><div class="cp-sh"><h2 id="' + id + '">' + esc(t) + '</h2>' + (tease ? '<p class="cp-tease">' + esc(tease) + '</p>' : '') + '</div></summary>' + inner + '</details>';
+  const sec = (id, t, inner, tease) => '<details class="cp-sec" open><summary><div class="cp-sh"><h2 id="' + id + '">' + esc(t) + '</h2>' + (tease ? '<p class="cp-tease">' + esc(tease) + '</p>' : '') + '</div></summary>' + inner + '</details>';
   const nearHtml = near.map(n => '<li><a href="' + (n.page || '#') + '"><b>' + esc(shortName(n.name)) + '</b><span>' + esc(n.times.join(' · ')) + '</span><i>' + miles(n.km).toFixed(1) + ' mi</i></a></li>').join('');
   const faq = [
     ['When is Christmas Eve at ' + ch.name + ' in 2026?', nm + ' has not posted its 2026 Christmas Eve times' + (checked ? ' as of ' + checked : '') + '. This page shows them as soon as it does' + (siteLabel ? '; ' + siteLabel + ' is the place to check' : '') + '.'],
-    ['Where is ' + ch.name + '?', addr + (prof.area ? ', in ' + prof.area : '') + '.'],
+    ['Where is ' + ch.name + '?', addr + (prof.area && !addr.includes(prof.area) ? ', in ' + prof.area : '') + '.'],
     near[0] ? ['Which church nearby has confirmed Christmas Eve times?', shortName(near[0].name) + ', ' + miles(near[0].km).toFixed(1) + ' miles away: ' + near[0].times.join(', ') + '.'] : null,
   ].filter(Boolean);
   const orgId = url + '#church';
@@ -534,7 +535,7 @@ export function renderPending(input) {
     MV_SLOT + (story ? story + MV_SLOT : '') +
     sec('cp-p', 'Getting to ' + nm, '<div class="cp-box"><h3>' + esc(ch.street || nm) + '</h3><p>' + esc(addr) + '</p>' + (prof.transit ? '<p>' + esc(prof.transit) + '</p>' : '') + '<p class="cp-links" style="margin-top:12px"><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Directions to ' + esc(nm) + '</a><a class="cp-link" href="' + esc(mapUrl + '&travelmode=transit') + '" target="_blank" rel="noopener">Transit</a></p></div>', prof.area || ch.locality) +
     MV_SLOT +
-    sec('cp-f', nm + ' on Christmas Eve: your questions', faq.map(q => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join(''), clip2(faq[0][0], 80)) + MV_SLOT +
+    sec('cp-f', nm + ' on Christmas Eve: your questions', faq.map(q => '<details open><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join(''), clip2(faq[0][0], 80)) + MV_SLOT +
     '</div><p class="cp-fine">Rally lists ' + esc(nm) + ' for free and endorses no church.</p></div>';
   return { block, head: { title, description, canonical: url, jsonld: ld }, h1 };
 }

@@ -106,8 +106,17 @@ test("the newest Christmas Eve service plays first, and database videos stay on 
 test("Mediavine: at least five slots on every church page and city guide, never two side by side, and no AdSense", async () => {
   const slots = (b) => (b.match(/<aside class="rtt-ad rtt-ad--mv mv-ad-slot"/g) || []).length;
   for (const b of [(await churchFromPage(church(full), "first-aurora-il", {})).block, (await churchFromPage(dublin(), DUB, {}, "churches-ireland")).block, (await guideFromPage(city(rows), "/christmas-eve-services/aurora-il", {})).block, (await guideFromPage(city("").replace(/c2q-st ok/g, "c2q-st lk"), "/christmas-eve-services/aurora-il", {})).block]) {
-    assert.ok(slots(b) >= 5, String(slots(b))); assert.doesNotMatch(b, /<\/aside>\s*<aside/); assert.match(b, /class="cp[^"]*mv-dual-edge"/); assert.doesNotMatch(b.replace(/<script>[\s\S]*?<\/script>/g, ""), /adsbygoogle|googlesyndication/);
+    assert.ok(slots(b) + 2 >= 5, String(slots(b)));   // eve-ads.js adds two under the banner
+    assert.doesNotMatch(b, /<\/aside>\s*<aside/); assert.match(b, /class="cp[^"]*mv-dual-edge"/); assert.doesNotMatch(b.replace(/<script>[\s\S]*?<\/script>/g, ""), /adsbygoogle|googlesyndication/);
   }
+});
+
+test("a long guide: slots inside its list of times and its church cards, everything open, and only whole rows between them", async () => {
+  const many = Array.from({ length: 20 }, (_, i) => card(10 + i, "t-methodist times", "Church " + String.fromCharCode(65 + i), `United Methodist · ${i} Main Street, Aurora, IL 60505`, "ok", "5:00 PM"));
+  const tr = many.map((_, i) => row(`2026-12-24T${String(13 + (i >> 2)).padStart(2, "0")}:00:00-06:00`, "x", "Church " + String.fromCharCode(65 + i), "Service", "")).join("");
+  const html = city(rows + tr).replace('<details class="c2q-all">', many.join("") + '<details class="c2q-all">'), b = (await guideFromPage(html, "/christmas-eve-services/aurora-il", {})).block;
+  assert.match(b, /<\/ol><aside class="rtt-ad rtt-ad--mv mv-ad-slot"[^>]*><\/aside><ol class="cg-slots">/); assert.match(b, /<\/ul><aside class="rtt-ad rtt-ad--mv mv-ad-slot"[^>]*><\/aside><ul class="cg-cards">/);
+  assert.doesNotMatch(b, /<\/aside>\s*<aside|<details>|<details class="cp-sec">/); assert.equal((b.match(/<li class="cg-card/g) || []).length, 23); assert.equal((b.match(/<li data-f=/g) || []).length, 22);
 });
 
 test("church profiles: a researched church shows its own story and today's times, on its page and in its city guide", async () => {

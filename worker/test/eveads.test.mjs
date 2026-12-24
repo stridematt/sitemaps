@@ -31,6 +31,12 @@ test("a long list of churches gets slots between whole cards", () => {
   const o = eveAds(page(`<div class="ke-gated cev2 c2q"><section class="c2q-hero">${txt(50)}</section><section class="c2q-sec"><h2>List</h2><div><div>x</div></div><div>${card.repeat(14)}</div></section><section class="c2q-sec">${txt(90)}</section><section class="c2q-sec">${txt(90)}</section><section class="c2q-sec">${txt(90)}</section></div>`));
   assert.match(o, /<\/article><aside class="rtt-ad rtt-ad--mv mv-ad-slot"[^>]*><\/aside><article/); assert.ok(count(o) <= EVE_MAX);
 });
+test("questions start open, and a long list of them or of small groups has slots between whole ones", () => {
+  const q = `<details><summary>${txt(8)}</summary><p>${txt(40)}</p></details>`, g = `<h3>${txt(4)}</h3><div class="cl">${txt(50)}</div>`;
+  const o = eveAds(page(`<div class="cev"><nav class="crumbs">x</nav><section class="q-sec">${txt(120)}</section><section class="grp"><h2>G</h2>${g.repeat(12)}</section><section class="faq"><h2>Q</h2>${q.repeat(12)}</section><section>${txt(90)}</section></div>`));
+  assert.doesNotMatch(o, /<details>/); assert.match(o, /<\/details><aside class="rtt-ad rtt-ad--mv[^>]*><\/aside><details open>/); assert.match(o, /<\/div><aside class="rtt-ad rtt-ad--mv[^>]*><\/aside><h3>/);
+  assert.doesNotMatch(o, /<\/h[23]><aside|<\/aside>\s*<aside/);
+});
 test("Squarespace post lists get slots between posts", () => {
   const o = eveAds(page(`<div class="blog-list x">${'<article class="hentry category-x blog-item "><p>y</p></article>'.repeat(20)}</div>`));
   assert.ok(count(o) >= EVE_MIN, String(count(o)));
