@@ -637,5 +637,6 @@ keep list (`src/lang-hub-lean.js`) now runs on every `isEveSection` page (third 
 
 Banner, slot (`rtt-eve-top`), live card, slot (`rtt-eve-top2`), page. The card is the languages hub's box (`src/lang-live.js`, `eveLive`),
 written in the page's language (`LIVE_WORDS`, 15 languages) with a button for each of the six streams. It leaves by itself at `LIVE_END`,
-with the slot under it. Folder index pages have no banner and no card. While someone watches in the card, the pop-up and the
+with the slot under it. Folder index pages have no banner and no card. Later on Dec 24 the Harry Potter box took its place
+(`src/hp-box.js`, words in `src/hp-words.js`), until Feb 8 2027. While someone watches in the card, the pop-up and the
 church link's stream view stay away (`window.__lvOn`).

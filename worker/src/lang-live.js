@@ -12,9 +12,10 @@
    - The box leaves by itself at LIVE_END, when Christmas Day is over in Hawaii. The row stays gone.
    A stream restarted on YouTube gets a new address: change its id in STREAMS.
    Dec 24 2026 (Matt): on the hub and the language pages the Harry Potter box (hp-box.js) is in its place, and the hub's Watch Rally
-   live button is gone. The live box stays on the Christmas Eve pages (eveLive).
+   live button is gone. Later that day (Matt: "swap it on every christmas eve page too") eveLive gives the Harry Potter box as well;
+   with HP_ON = false the live box is back there until LIVE_END.
    Off switch: LIVE_ON. test/langlive.test.mjs    GA4: mc_live {language, place, page} */
-import { HP_ON, HP_END, HP_CSS, HP_HTML, HP_JS } from "./hp-box.js";
+import { HP_ON, HP_END, HP_CSS, HP_EVE, HP_HTML, HP_JS, hpBox } from "./hp-box.js";
 export const LIVE_ON = true;
 export const LIVE_END = Date.UTC(2026, 11, 26, 10);
 export const STREAMS = [["english", "English", "vcYo67UEvMc"], ["spanish", "Spanish", "xjeJCwVCr3A"], ["french", "French", "b63o9AQzu-A"], ["german", "German", "sArJD6OyT5I"], ["portuguese", "Portuguese", "RK1wi1iG-TA"], ["japanese", "Japanese", "6T8seU8dXK0"]];
@@ -100,8 +101,10 @@ export function liveBox(key, lang) {
 const EVE_LV = `<style id="rtt-lv-eve">${L}{clear:both;width:min(100%,1000px);max-width:none;margin:22px auto!important;text-align:left;font:600 17px/1.4 Nunito,system-ui,sans-serif}${L} h2{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:0!important;text-align:left!important;text-transform:none!important}${L} h2 span{white-space:nowrap}${L} .lv-b a b{overflow-wrap:break-word}${L} p.lv-o{max-width:none!important}@container (max-width:519px){${L} .lv-b{grid-template-columns:repeat(2,minmax(0,1fr))}${L} .lv-p b{font-size:16px;min-height:46px;padding:0 15px 0 9px}}</style>`;
 // for a Christmas Eve page: the box in the page's own language ("de-CH" is de), "" once Christmas is over
 export function eveLive(tongue, now = Date.now()) {
-  if (!LIVE_ON || now >= LIVE_END) return "";
+  const hp = HP_ON && now < HP_END;
+  if (!hp && (!LIVE_ON || now >= LIVE_END)) return "";
   let l = String(tongue || "en").toLowerCase().slice(0, 2); if (l === "no" || l === "nn") l = "nb";
+  if (hp) return HP_CSS + HP_EVE + hpBox(l, "eve_page_box") + HP_JS;
   return LIVE_CSS + EVE_LV + liveBox("", LIVE_WORDS[l] ? l : "en") + LIVE_JS;
 }
 
