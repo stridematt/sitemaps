@@ -579,3 +579,10 @@ Mediavine slots, one church at a time: only a slug with an entry in `PAGES` chan
 - To add a church: read the parish's own calendar first and check the building, not just the parish name. kirche-mv.de lists a
   service under the parish, and the church can be in another village.
 - Test: `node --no-warnings worker/test/kirchen.test.mjs`.
+
+### Mecklenburg-Vorpommern times checked on Dec 24 2026
+
+`worker/src/kirchen-times.js` corrects nine church pages, and the pages that repeat their times, after a comparison of all 219 pages
+that use kirche-mv.de with that site's own export (the "csv" link under its day listing: name, time, church, town). 198 matched for
+Dec 24, 9 have only Christmas Day services. Only Dec 24 was compared. An entry whose old times are no longer on the page does nothing.
+Test: `node --no-warnings worker/test/kirchentimes.test.mjs`.
