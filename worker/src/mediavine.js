@@ -235,6 +235,19 @@ export function mvLangHub(html, p) {
   if (h < 0 || root < h || top < 0 || end < top) return out;   // the page was rebuilt: leave it alone
   return out.slice(0, h) + LH_CSS + out.slice(h, top) + MV_SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-lh-top"') + out.slice(top, end) + LH_JS + out.slice(end);
 }
+/* Dec 23 2026 (Matt: "give each of the language pages the speed and ads upgrade"): the pages in /merry-christmas/<language>.
+   Their first slot was before the first heading, under the table of contents (about 1,480px down on a phone). Now one
+   slot sits right under the "Hear it" card, the part people use most, with its room kept; the slots before headings
+   (heads) space themselves from it. test/mediavine.test.mjs */
+export const LP_RE = /^\/merry-christmas\/[a-z0-9-]+$/;
+export const LP_CSS = '<style id="rtt-lgp-mv">html:not(.rtt-adfree):not(.rtt-kids-mode) .rtt-mc>aside.rtt-ad.rtt-lgp-top{min-height:275px!important;margin:0 0 26px!important;text-align:center}</style>';
+export function mvLangPage(html, p) {
+  const out = String(html || "");
+  if (!LP_RE.test(p) || out.includes('id="rtt-lgp-mv"')) return out;
+  const h = out.indexOf("</head>"), root = out.indexOf('id="rtt-post-merry-christmas-'), hero = out.indexOf('class="mc-hero', root), tl = out.indexOf('<div class="rtt-post__tldr"', hero);
+  if (h < 0 || root < h || hero < 0 || tl < 0) return out;   // the page was rebuilt: leave it alone
+  return out.slice(0, h) + LP_CSS + out.slice(h, tl) + MV_SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-lgp-top"') + out.slice(tl);
+}
 /* 5. Mediavine's privacy policy language (launch checklist), placed on /privacy under "Third-party sites and services",
       before "Our email list", with a line in the page's contents list. */
 export const PP_BEFORE = '<h2 id="email">';
@@ -340,7 +353,7 @@ export function mvInject(html, p) {
   let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
   if (!out.includes('id="rtt-mv-af"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_AF + out.slice(h); }
-  out = mvNoHouse(mvPrivacy(mvLangHub(mvChurchForm(mvOrganizer(out, p), p), p), p));   // Dec 18 2026: city guides carry no house ads
+  out = mvNoHouse(mvPrivacy(mvLangPage(mvLangHub(mvChurchForm(mvOrganizer(out, p), p), p), p), p));   // Dec 18 2026: city guides carry no house ads
   if (MV_OFF_PATHS.has(p)) return mvOff(out, p);   // Dec 18 2026: no Mediavine ads on the 27 advertised train pages
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);

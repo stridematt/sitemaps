@@ -27,5 +27,11 @@ t("other pages, a second pass, and a page whose ad code, footer or grid is missi
   const o = langHubLean(page(), LEAN_PATH); assert.equal(langHubLean(o, LEAN_PATH), o);
   for (const p of [page(AD.replace("RTT Ad-Free Season Pass member page", "x")), page().replace("footer-sections", "x"), page().replace("mc-grid", "x")]) assert.equal(langHubLean(p, LEAN_PATH), p);
 });
+t("language pages get the same treatment; archives and other posts do not", () => {
+  const own = page().replace('id="mc-grid"', 'id="rtt-post-merry-christmas-french"'), o = langHubLean(own, "/merry-christmas/french");
+  assert.ok(o.includes('id="rtt-lean-js"') && !o.includes("commerce-1") && !o.includes("rtt-passpop") && o.includes("pageOwn()"));
+  assert.equal(langHubLean(page(), "/merry-christmas/french"), page());
+  for (const p of ["/merry-christmas", "/merry-christmas/category/europe", "/blog/french"]) assert.equal(langHubLean(own, p), own);
+});
 t("no keep entry is empty", () => { for (const k of KEEP) assert.ok(k.length > 6, k); });
 console.log(`${n} passed`);

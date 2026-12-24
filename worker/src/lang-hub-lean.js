@@ -1,5 +1,5 @@
 /* Dec 23 2026 (Matt: "make the page faster and make sure there is no shared code on it so it loads the ads faster"):
-   the Merry Christmas languages hub is served without the site-wide code. Measured before: 1 MB of HTML, about 700 KB of
+   the Merry Christmas languages hub (and, the same evening, the language pages) is served without the site-wide code. Measured before: 1 MB of HTML, about 700 KB of
    it site-wide scripts and styles, plus about 4 MB of Squarespace scripts (commerce, accounts, dates) and the 412 KB
    rtt-site-v1.js. Mediavine's tag sat 119 KB down the head, after the outside stylesheets, and a browser does not run a
    script until the stylesheets above it have arrived, so ads waited for all of that.
@@ -20,6 +20,9 @@
    as it was. test/langhublean.test.mjs */
 export const LEAN_ON = true;
 export const LEAN_PATH = "/merry-christmas-in-different-languages";
+// Dec 23 2026 (Matt: "give each of the language pages the speed and ads upgrade"): and every /merry-christmas/<language>
+const LEAN_PAGE = /^\/merry-christmas\/[a-z0-9-]+$/;
+const OWN = (p) => (p === LEAN_PATH ? 'id="mc-grid"' : LEAN_PAGE.test(p) ? 'id="rtt-post-merry-christmas-' : "");
 
 // moved to the top of <head>, in this order
 export const FIRST = [
@@ -35,7 +38,7 @@ const MUST = [0, 2, 4, 5];
 export const KEEP = [
   // styles
   "@font-face", ":root { --rh-ink", ":root{--rh-ink", "/* Header nav: keep the Buy The Book", ".rtl-ms em{", "#rtt-cy,.rh-bar--bf",
-  'id="rh-gifts-nav"', 'id="rtt-min12"', 'id="rtt-cc-slim"', 'id="rtt-mv-css"', 'id="rtt-lh-mv"', 'id="rtt-ss-css0"', 'id="rtt-hn-css"',
+  'id="rh-gifts-nav"', 'id="rtt-min12"', 'id="rtt-cc-slim"', 'id="rtt-mv-css"', 'id="rtt-lh-mv"', 'id="rtt-lgp-mv"', 'id="rtt-xh-css"', 'id="rtt-ss-css0"', 'id="rtt-hn-css"',
   'id="rtt-mm2-css"', 'id="rtt-no-ad-tips"', "/* Safety net for pass holders", "--grid-gutter", "transform-vars", ".rtt-ft {", ".rtt-ft{",
   // scripts
   "reserveSpaceForHeader.js", "var SK='rtt-nav-v2'", "localStorage.setItem('rtt_notrack'", "gtag('config', 'G-XZGK9M350Q'", "if(w.__rtlMm",
@@ -73,10 +76,11 @@ const nearTop = (attrs, body) => attrs + " " + body.slice(0, 900);
 
 export function langHubLean(html, path) {
   const s = String(html || "");
-  if (!LEAN_ON || path !== LEAN_PATH || s.includes('id="rtt-lean-js"')) return s;
+  const own = OWN(path || "");
+  if (!LEAN_ON || !own || s.includes('id="rtt-lean-js"')) return s;
   try {
     const he = s.indexOf("</head>"), ms = s.indexOf('<main id="page"'), me = s.indexOf("</main>", ms), end = s.lastIndexOf("</body>");
-    if (he < 0 || ms < he || me < 0 || end < me || !s.slice(ms, me).includes('id="mc-grid"')) return s;
+    if (he < 0 || ms < he || me < 0 || end < me || !s.slice(ms, me).includes(own)) return s;
     const first = FIRST.map(() => "");
     const clean = (part) => part
       .replace(BLOCK, (m, tag, attrs, body) => {
