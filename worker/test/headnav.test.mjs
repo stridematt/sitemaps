@@ -64,21 +64,21 @@ const dom = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rally
 const { window } = dom, d = window.document;
 const calls = []; window.gtag = (a, b) => calls.push(b);
 await new Promise((r) => setTimeout(r, 50));
-const txt = (els) => [...els].map((e) => e.textContent.trim().replace(/\s*(?:\d+d )?\d\d:\d\d(?::\d\d)?$/, ""));   // without the tracker link's timer
+const txt = (els) => [...els].map((e) => e.textContent.trim().replace(/\s*(?:(?:\d+d )?\d\d:\d\d(?::\d\d)?|It's Christmas Eve!)$/, ""));   // without the tracker link's timer
 
 assert.ok(d.documentElement.classList.contains("rtt-hn"));
 // desktop: four main sections in order, then More; Live beside the search
 const list = d.querySelector(".header-display-desktop .header-nav-list");
 // Dec 9 2026 (Matt): "Remove Ads" closes the centre row, before More, and links to the ad-free pass page
-assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas\u00a0Experiences", "Christmas Grief", "Christmas Gifts For Kids", "Christmas Countdown - Watch Live"]);
+assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Trains - Almost Sold Out", "Christmas Events", "Harry Potter\u00a0Christmas", "Christmas Grief", "Christmas Gifts For Kids", "Christmas Countdown - Watch Live"]);
 // Dec 17 2026 (Matt): the slot that was "Decorating?" is "Christmas Grief" to the grief hub
 assert.equal(list.querySelector('a[href="/christmas-grief"]').textContent, "Christmas Grief");
 assert.equal(list.querySelectorAll('a[href="/christmas-eve-tracker"]').length, 1, "the tracker is on the row once, as the last link (Dec 16 2026)");
 // Dec 10 2026 (Matt): Christmas Experiences right after Christmas Events, a copy of its item; short label and a copy in More for narrow widths
 { const xr = list.querySelector(":scope > .rtt-hn-xp-row > a");
-  assert.equal(xr.getAttribute("href"), "/experiences");
+  assert.equal(xr.getAttribute("href"), "/blog/how-to-watch-harry-potter");
   assert.ok(xr.querySelector(".rtt-hn-cx"), "'Christmas ' can drop at narrower widths");
-  assert.equal(xr.querySelector(".rtt-hn-cx").textContent, "Christmas\u00a0", "a space Squarespace's flex link cannot collapse (Dec 10 2026: it read ChristmasExperiences)");
+  assert.equal(xr.querySelector(".rtt-hn-cx").textContent, "\u00a0Christmas", "a space Squarespace's flex link cannot collapse (Dec 10 2026: it read ChristmasExperiences)");
   assert.match(HN_HTML, /@media \(min-width:800px\) and \(max-width:919px\)\{html\.rtt-hn #header \.rtt-hn-xp-row\{display:none!important\}/); }
 // Dec 16 2026 (Matt): that slot is the tracker, "Christmas Countdown - Watch Live"; the pill before Christmas Live is the pass
 const afA = list.querySelector(":scope > .rtt-hn-tw > a");
@@ -90,7 +90,7 @@ afA.addEventListener("click", (e) => e.preventDefault()); afA.click();
 assert.ok(calls.includes("nav_countdown_click"));
 assert.ok(d.querySelector(".rtt-hn-live a[href*='christmas-live']"), "Christmas Live sits in row 1");
 const more = d.querySelector(".rtt-hn-more > button"), pop = d.querySelector(".rtt-hn-pop");
-assert.deepEqual(txt(pop.querySelectorAll("a")), ["Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
+assert.deepEqual(txt(pop.querySelectorAll("a")), ["Harry Potter Christmas", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
 assert.ok(pop.querySelector('[data-plan-nav="more"]').classList.contains("rtt-plan-more") && !pop.querySelector(".rtt-plan-nav"), "the plan sits in More as a plain link, not a pill");
 assert.ok(pop.querySelector(".rtt-hn-xp-more"), "the More copy only shows from 800 to 919px");
 assert.equal(more.getAttribute("aria-expanded"), "false"); assert.ok(pop.hidden);
@@ -107,8 +107,8 @@ d.body.click(); assert.ok(pop.hidden, "a click elsewhere closes it");
 // phone menu: main sections first, then More
 const wrap = d.querySelector(".header-menu-nav-wrapper");
 assert.deepEqual([...wrap.children].map((x) => x.classList.contains("rtt-hn-h") ? "#" + x.textContent : x.hasAttribute("data-cd-nav") ? "COUNTDOWN" : x.textContent.trim()),
-  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Christmas Experiences", "Christmas Grief", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Get Christmas Event Lifetime Pass", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
-assert.equal(wrap.querySelector('a[href="/experiences"]').textContent.trim(), "Christmas Experiences", "phone menu: below Christmas Events");
+  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Harry Potter Christmas", "Christmas Grief", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Get Christmas Event Lifetime Pass", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+assert.equal(wrap.querySelector('a[href="/blog/how-to-watch-harry-potter"]').textContent.trim(), "Harry Potter Christmas", "phone menu: below Christmas Events");
 assert.equal(wrap.querySelector("[data-pass-nav] a").getAttribute("href"), "/ad-free");
 assert.equal(wrap.querySelector("[data-cd-nav] a").getAttribute("href"), "/christmas-eve-tracker");
 assert.ok(wrap.querySelector("[data-cd-nav]").textContent.startsWith("Christmas Countdown - Watch Live"));
@@ -226,7 +226,7 @@ assert.ok(l2.firstElementChild.querySelector("a[href*='christmas-live']"), "Live
 assert.ok(!dom2.window.document.querySelector(".rtt-hn-live"));
 // ... and Remove Ads is the first link in its More menu, where there is room
 assert.ok(!l2.querySelector(":scope > .rtt-hn-tw"));
-assert.deepEqual([...dom2.window.document.querySelectorAll(".rtt-hn-pop a")].map((a) => a.textContent.trim().replace(/\s*(?:\d+d )?\d\d:\d\d(?::\d\d)?$/, "")), ["Christmas Countdown - Watch Live", "Christmas Experiences", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
+assert.deepEqual([...dom2.window.document.querySelectorAll(".rtt-hn-pop a")].map((a) => a.textContent.trim().replace(/\s*(?:(?:\d+d )?\d\d:\d\d(?::\d\d)?|It's Christmas Eve!)$/, "")), ["Christmas Countdown - Watch Live", "Harry Potter Christmas", "Train Museums", "Free Lesson Plans", "Our Story", "Blog", "Start my Christmas plan"]);
 // a narrower computer with the search layout: the link moves into More, and back when the window widens
 { let narrow = true, onChange = null;
   const dom3 = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true,

@@ -32,7 +32,7 @@ const core = (w) => w.document.querySelector('script[src*="rtt-plan-core"]');
   assert.ok(row, "computer header: the plan is the last link in More");
   assert.equal(row.textContent, "Start my Christmas plan");
   const menu = d.querySelector('.header-menu [data-plan-nav="menu"]');
-  assert.ok(menu && menu.nextElementSibling.hasAttribute("data-pass-nav") && menu.previousElementSibling.hasAttribute("data-cd-nav") && menu.previousElementSibling.previousElementSibling.textContent === "Christmas Experiences", "phone menu: countdown then the plan after the main sections, before Remove Ads");
+  assert.ok(menu && menu.nextElementSibling.hasAttribute("data-pass-nav") && menu.previousElementSibling.hasAttribute("data-cd-nav") && menu.previousElementSibling.previousElementSibling.textContent === "Harry Potter Christmas", "phone menu: countdown then the plan after the main sections, before Remove Ads");
   assert.equal(menu.textContent, "Start my Christmas plan");
   row.click();
   assert.ok(core(w), "a click loads the planner");
