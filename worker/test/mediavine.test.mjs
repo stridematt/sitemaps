@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { createHash } from "node:crypto";
 import { MV_PRIVACY } from "../src/mediavine-privacy.js";
-import { mvInject, mvPrivacy, mvOrganizer, mvChurchForm, CHF_PATH, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
+import { mvInject, mvPrivacy, mvOrganizer, mvChurchForm, CHF_PATH, mvLangHub, LH_PATH, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -199,6 +199,25 @@ await t("church update form (Dec 21 2026): a slot after the intro and one after 
   assert.equal(mvChurchForm(o, CHF_PATH), o);
   assert.equal(mvChurchForm(F, "/add-christmas-eve-service"), F);
   assert.equal(mvChurchForm(page("<main></main>"), CHF_PATH), page("<main></main>"));
+});
+await t("languages hub (Dec 23 2026): a slot above the search, slots between whole rows of cards, and filters never leave two ads together", async () => {
+  const card = (i) => `<a class="mc-hc" data-n="${i}">c</a>`, F = page('<div id="rtt-mc-hub"><section class="mc-hero"></section><div class="rtt-post__tldr"></div>\n<div class="mc-hub-tools"><input id="mc-q"><button class="mc-f">Asia</button></div>\n<div class="mc-hubgrid" id="mc-grid">' + Array.from({ length: 100 }, (_, i) => card(i)).join("") + '</div><p id="mc-none" hidden></p></div>');
+  const o = mvInject(F, LH_PATH);
+  assert.equal(mvLangHub(o, LH_PATH), o); assert.equal(mvLangHub(F, "/merry-christmas/french"), F);
+  assert.equal(mvLangHub(page("<main></main>"), LH_PATH), page("<main></main>"));
+  const run = (cls) => { const dom = new JSDOM(o.replace("<html", `<html class="${cls}"`), { url: "https://www.rallytakesthetrain.com" + LH_PATH, runScripts: "dangerously", beforeParse(w) {   // 4 columns, 200px rows
+    Object.defineProperty(w.HTMLElement.prototype, "offsetTop", { get() { return this.dataset.n ? 1000 + 200 * Math.floor(this.dataset.n / 4) : 1000; } });
+    Object.defineProperty(w.HTMLElement.prototype, "offsetHeight", { get() { return this.id === "mc-grid" ? 5000 : 200; } });
+    const cs = w.getComputedStyle.bind(w); w.getComputedStyle = (e) => e.id === "mc-grid" ? { gridTemplateColumns: "1px 1px 1px 1px" } : cs(e); } }); return dom.window; };
+  const w = run("x"), d = w.document, top = d.querySelector(".rtt-lh-top"), sl = [...d.querySelectorAll("#mc-grid>aside.mv-ad-slot")];
+  assert.equal(top.previousElementSibling.className, "rtt-post__tldr"); assert.equal(top.nextElementSibling.className, "mc-hub-tools");
+  assert.deepEqual(sl.map((a) => +a.nextElementSibling.dataset.n), [12, 32, 52, 72]);
+  d.querySelectorAll(".mc-hc").forEach((c, i) => { c.hidden = i % 10 !== 0; }); d.querySelector(".mc-f").click(); await new Promise((r) => setTimeout(r, 20));
+  assert.ok(sl.every((a) => a.classList.contains("rtt-lh-out")));
+  d.querySelectorAll(".mc-hc").forEach((c) => { c.hidden = false; }); d.querySelector("#mc-q").dispatchEvent(new w.Event("input")); await new Promise((r) => setTimeout(r, 20));
+  assert.ok(sl.every((a) => !a.classList.contains("rtt-lh-out")));
+  const f = run("rtt-adfree"); assert.equal(f.document.querySelectorAll("#mc-grid>aside").length, 0);
+  f.close(); w.close();
 });
 await t("pass holders and the kids view: body gets mv-ad-free, and loses it when the class goes; every page, the homepage too", async () => {
   for (const path of ["/", "/blog/x"]) {
