@@ -613,3 +613,10 @@ keep list (`src/lang-hub-lean.js`) now runs on every `isEveSection` page (third 
 - `/christmas-eve-services-near-me` is still about 1.3 MB: that is its own list of every city.
 - Not covered: the empty second pages of a few folders. Test: `langhublean`.
 
+
+## Dec 24 2026: Rally's live card under the banner on Christmas Eve pages
+
+Banner, slot (`rtt-eve-top`), live card, slot (`rtt-eve-top2`), page. The card is the languages hub's box (`src/lang-live.js`, `eveLive`),
+written in the page's language (`LIVE_WORDS`, 15 languages) with a button for each of the six streams. It leaves by itself at `LIVE_END`,
+with the slot under it. Folder index pages have no banner and no card. While someone watches in the card, the pop-up and the
+church link's stream view stay away (`window.__lvOn`).

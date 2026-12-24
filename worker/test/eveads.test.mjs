@@ -1,6 +1,7 @@
 // The Christmas Eve section: no house ads, Mediavine slots in the page (src/eve-ads.js)
 import test from "node:test";
 import assert from "node:assert/strict";
+import { LIVE_END } from "../src/lang-live.js";
 import { readFileSync } from "node:fs";
 import { eveAds, kids, EVE_MIN, EVE_MAX } from "../src/eve-ads.js";
 import { mvInject, MV_NOHOUSE, MV_JS } from "../src/mediavine.js";
@@ -48,9 +49,12 @@ test("the near me page: slots before its main parts and inside its two long list
   assert.equal(count(o), 5 + 6 + 5); assert.doesNotMatch(o, /<\/aside>\s*<aside/);
 });
 test("one slot straight under the banner, before the page's first section, once; none where there is no banner", () => {
+  // until LIVE_END Rally's live card and a second slot follow it: taken out here, checked below
+  const bare = (h) => h.replace(/<style id="rtt-lv-css">[\s\S]*?rtt-eve-top2"[^>]*><\/aside>/, "");
   const bn = '<div class="blog-item-top-wrapper"><div class="blog-item-title"><h1>T</h1></div></div>', o = eveAds(church.replace('<div class="cev2"', bn + '<div class="blog-item-content e-content"><div class="cev2"').replace("</body>", "</div></body>"));
-  assert.match(o, /<h1>T<\/h1><\/div><\/div><aside class="rtt-ad rtt-ad--mv mv-ad-slot rtt-eve-top"[^>]*><\/aside><div class="blog-item-content/);
+  if (Date.now() < LIVE_END) assert.match(o, /rtt-eve-top"[^>]*><\/aside><style id="rtt-lv-css">[\s\S]*<section id="rtt-lv"[\s\S]*<\/script><aside class="[^"]*rtt-eve-top2"[^>]*><\/aside><div class="blog-item-content/);
+  assert.match(bare(o), /<h1>T<\/h1><\/div><\/div><aside class="rtt-ad rtt-ad--mv mv-ad-slot rtt-eve-top"[^>]*><\/aside><div class="blog-item-content/);
   assert.equal((o.match(/ rtt-eve-top"/g) || []).length, 1); assert.ok(!/ rtt-eve-top"/.test(eveAds(church)));
   const near = eveAds(page('<article id="rtt-christmas-eve-services"><div id="xn-night"><h1>N</h1></div><div id="find">f</div><section id="by-state"></section></article>'));
-  assert.match(near, /<\/h1><\/div><aside class="[^"]*rtt-eve-top"[^>]*><\/aside><div id="find">/);
+  assert.match(bare(near), /<\/h1><\/div><aside class="[^"]*rtt-eve-top"[^>]*><\/aside><div id="find">/);
 });

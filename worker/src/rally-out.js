@@ -11,6 +11,7 @@
      stream. The words are in the page's language.
    - "Back to the service times" (or the X, or Escape) puts the page back exactly where it was, and it does not come up again that
      visit, so someone comparing churches is interrupted once. The site's pop-up does not open in the same visit either.
+   - Not shown to someone already watching in the live card at the top of the page.
    - Left alone: calendar, YouTube, Amazon and share links, and clicks with a modifier key or the middle button.
    Ends with the stream's pop-up (PASSPOP_END). Off switch: RALLY_OUT_ON. test/rallyout.test.mjs
    GA4: rally_out_view, rally_out_play, rally_out_sound, rally_out_yt, rally_out_close {language, link_type} */
@@ -61,7 +62,7 @@ function play(sound){if(!R)return;var v=R.querySelector(".rout-v"),f=D.createEle
 function seen(){if(D.hidden||played)return;D.removeEventListener("visibilitychange",seen);if(R)play(0)}
 function close(){if(!R)return;R.remove();R=null;D.removeEventListener("visibilitychange",seen);D.removeEventListener("keydown",key,true);hid.forEach(function(x){x.removeAttribute("inert")});hid=[];E.classList.remove("rout-on");SS("rtt-rout-off","1");ev("rally_out_close");try{if(last)last.focus({preventScroll:true})}catch(e){}}
 function key(e){if(e.key==="Escape"){e.preventDefault();close()}}
-function open(a){if(R||SS("rtt-rout-off"))return;lang=tongue();last=a;played=0;var t=TX[lang],v=ID[lang]||ID.en;SS("rpp-live-shown","1");
+function open(a){if(R||W.__lvOn||SS("rtt-rout-off"))return;lang=tongue();last=a;played=0;var t=TX[lang],v=ID[lang]||ID.en;SS("rpp-live-shown","1");
 R=D.createElement("div");R.className="rout";R.tabIndex=-1;R.setAttribute("role","dialog");R.setAttribute("aria-modal","true");R.setAttribute("aria-labelledby","rout-h");R.lang=lang;
 R.innerHTML='<div class="rout-c"><button type="button" class="rout-x">\\u00d7</button><p class="rout-l"></p><h2 id="rout-h"></h2><p class="rout-n"></p><div class="rout-v"><img alt="" src="https://i.ytimg.com/vi/'+v+'/hq720.jpg"></div><div class="rout-b"><button type="button" class="rout-s"></button><a class="rout-y" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+v+'"></a><button type="button" class="rout-k"></button></div></div>';
 [".rout-l","h2",".rout-n",".rout-s",".rout-y",".rout-k"].forEach(function(s,i){R.querySelector(s).textContent=t[i]});if(kind==="directions")R.querySelector(".rout-n").textContent=t[2].replace(/^[^.\u3002]*[.\u3002]\s*/,"");R.querySelector(".rout-x").setAttribute("aria-label",t[5]);
