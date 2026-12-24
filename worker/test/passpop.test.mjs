@@ -21,7 +21,7 @@ assert.equal(card.querySelector("h2").textContent, "Track Santa\u2019s helper Ra
 assert.match(card.querySelector("#rpp-n").textContent, /^On Rally\u2019s Christmas Eve Express\./); assert.equal(PASSPOP_VIDEO, "vcYo67UEvMc", "the live stream");
 { const g = card.querySelector("a.rpp-go"); assert.equal(g.getAttribute("href"), PASSPOP_SUB); assert.match(PASSPOP_SUB, /@rallytakesthetrain\?sub_confirmation=1$/); assert.match(g.textContent, /^Subscribe on YouTube/); assert.equal(g.target, "_blank"); assert.equal(g.rel, "noopener"); }
 assert.equal(card.querySelector("a.rpp-free").getAttribute("href"), PASSPOP_EXPRESS); assert.equal(PASSPOP_EXPRESS, "/christmas-eve-tracker");
-assert.equal(card.querySelectorAll("a[href],button").length, 5); assert.equal(card.querySelectorAll("iframe").length, 0, "no player until the card opens");
+assert.equal(card.querySelectorAll("a[href],button").length, 6); assert.equal(card.querySelectorAll("iframe").length, 0, "no player until the card opens");
 assert.equal(PASSPOP_END, Date.parse("2026-12-25T04:00:00-08:00")); assert.equal(PASSPOP_ASK_ON, false);
 // accessibility: a named, described dialog; no tiny targets
 { const dlg = card.querySelector("[role=dialog]"); assert.equal(dlg.getAttribute("aria-labelledby"), "rpp-h"); assert.ok(card.getElementById("rpp-h")); assert.ok(card.getElementById(dlg.getAttribute("aria-describedby")));
@@ -33,8 +33,8 @@ assert.equal(card.querySelector("[role=dialog]").getAttribute("aria-modal"), "tr
 assert.ok(PASSPOP_CSS.includes("html.rtt-adfree .rpp,html.rtt-kids-mode .rpp{display:none!important}"));
 
 // how it behaves, in a browser-like page with a fast clock
-async function run({ path = "/our-story", before, scroll = true, wait = 1300, ended = false, askOn = false } = {}) {
-  const fast = PASSPOP_JS.replace(JSON.stringify(PASSPOP_CFG), JSON.stringify({ ...PASSPOP_CFG, afterSeconds: 0.2, quietSeconds: 0.2 })).replace("},1000);", "},100);").replace("END=" + PASSPOP_END, "END=" + (ended ? 1 : 9e15)).replace("ASK=false", "ASK=" + askOn);
+async function run({ path = "/our-story", before, scroll = true, wait = 1300, ended = false, askOn = false, at = 0 } = {}) {
+  const fast = PASSPOP_JS.replace(JSON.stringify(PASSPOP_CFG), JSON.stringify({ ...PASSPOP_CFG, afterSeconds: 0.2, quietSeconds: 0.2 })).replace("},1000);", "},100);").replace("END=" + PASSPOP_END, "END=" + (ended ? 1 : 9e15)).replace("ASK=false", "ASK=" + askOn).replace("SKEW=0", "SKEW=" + (at ? at - Date.now() : 0));
   assert.notEqual(fast, PASSPOP_JS);
   const dom = new JSDOM(page.replace("</head>", PASSPOP_CSS + "</head>"), { url: "https://www.rallytakesthetrain.com" + path, runScripts: "outside-only", pretendToBeVisual: true });
   const w = dom.window, d = w.document; w.__ev = []; w.gtag = (...a) => w.__ev.push(a);
@@ -48,9 +48,9 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300, en
   const { w, d, card } = await run();
   assert.ok(card && card.classList.contains("on"), "opens");
   const view = w.__ev.find((e) => e[1] === "passpop_view")[2];
-  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "live1"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
+  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "live2"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
   assert.equal(w.__ev.filter((e) => e[1] === "rally_pass_pop").length, 1, "Matt's name for a view, once");
-  assert.match(card.querySelector("iframe").src, /vcYo67UEvMc\?.*autoplay=1.*&mute=1$/, "the stream starts muted"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_video_play"), "starting by itself is not a play");
+  assert.match(card.querySelector("iframe").src, /vcYo67UEvMc\?.*autoplay=1.*&mute=1&enablejsapi=1/, "the stream starts muted"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_video_play"), "starting by itself is not a play");
   assert.ok(w.__ev.some((e) => e[1] === "view_promotion" && e[2].promotion_id === "christmas_express_popup" && e[2].creative_name === PASSPOP_VARIANT));
   assert.ok(w.dataLayer.some((e) => e.event === "rpp_passpop_view" && e.popup_variant === PASSPOP_VARIANT));
   assert.ok(d.querySelector("main").hasAttribute("inert")); assert.ok(!card.hasAttribute("inert")); assert.ok(d.documentElement.classList.contains("rpp-lock")); assert.equal(d.activeElement, card.firstChild);
@@ -98,6 +98,15 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
   const { w, card } = await run({ before: (w) => { w.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) }); } }); assert.equal(card.querySelector("iframe"), null); card.querySelector(".rpp-play img").click(); assert.ok(!/mute=1/.test(card.querySelector("iframe").src));
   const f = card.querySelector("iframe"); assert.ok(f.src.startsWith("https://www.youtube-nocookie.com/embed/" + PASSPOP_VIDEO + "?")); assert.ok(f.title); assert.ok(!card.querySelector(".rpp-play")); assert.ok(w.__ev.some((e) => e[1] === "passpop_video_play"));
   card.querySelector(".rpp-x").click(); assert.equal(card.querySelector("iframe"), null); w.close();
+}
+{ // the countdown, then "on his way"; and when he reaches the visitor's own time zone
+  const T = Date.parse("2026-12-24T09:15:00Z"), local = (d, h) => new Date(2026, 11, d, h).getTime();
+  for (const [at, want] of [[T - 3 * 36e5 - 6e4 * 26 - 500, /^Takeoff in 3h 26m$/], [T - 10 * 6e4, /^Takeoff in (10m 00|9m 5\d)s$/], [T + 6e4, /^Rally is on his way$/]]) { const { w, card } = await run({ at }); assert.match(card.querySelector(".rpp-tk").textContent, want); w.close(); }
+  for (const [at, want] of [[local(23, 20), /midnight tomorrow night/], [local(24, 12), /midnight tonight/], [local(25, 1), /already been/]]) { const { w, card } = await run({ at }); assert.match(card.querySelector(".rpp-wh").textContent, want); w.close(); }
+}
+{ // the sound button: tells the player, then goes away
+  const { w, card } = await run(); const b = card.querySelector(".rpp-snd"), said = []; b.hidden = false; card.querySelector("iframe").contentWindow.postMessage = (m) => said.push(JSON.parse(m).func || JSON.parse(m).event); b.click();
+  assert.deepEqual(said, ["listening", "unMute", "playVideo"]); assert.ok(b.hidden); assert.ok(card.classList.contains("on")); assert.ok(w.__ev.some((e) => e[1] === "passpop_sound")); w.close();
 }
 console.log("passpop ok");
 { // the bell's slim strip stays until closed: it must not hold the card back for ever; a hidden dialog must not either
