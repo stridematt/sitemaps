@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { createHash } from "node:crypto";
 import { MV_PRIVACY } from "../src/mediavine-privacy.js";
-import { mvInject, mvPrivacy, mvOrganizer, mvChurchForm, CHF_PATH, mvLangHub, LH_PATH, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
+import { mvInject, mvPrivacy, mvOrganizer, mvChurchForm, CHF_PATH, mvLangHub, LH_PATH, mvLangPage, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -218,6 +218,12 @@ await t("languages hub (Dec 23 2026): a slot above the search, slots between who
   assert.ok(sl.every((a) => !a.classList.contains("rtt-lh-out")));
   const f = run("rtt-adfree"); assert.equal(f.document.querySelectorAll("#mc-grid>aside").length, 0);
   f.close(); w.close();
+});
+await t("language pages (Dec 23 2026): one slot right under the Hear it card, once; other pages untouched", () => {
+  const F = page('<div id="rtt-post-merry-christmas-french" class="rtt-post rtt-mc"><section class="mc-hero"><button>Hear it</button></section>\n<div class="rtt-post__tldr"></div><nav class="rtt-post__toc"></nav></div>');
+  const P = "/merry-christmas/french", o = mvInject(F, P), sl = [...new JSDOM(o).window.document.querySelectorAll(".rtt-lgp-top")];
+  assert.equal(sl.length, 1); assert.equal(sl[0].previousElementSibling.className, "mc-hero"); assert.equal(sl[0].nextElementSibling.className, "rtt-post__tldr");
+  assert.equal(mvLangPage(o, P), o); assert.equal(mvLangPage(F, "/blog/french"), F); assert.equal(mvLangPage(page("<main></main>"), P), page("<main></main>"));
 });
 await t("pass holders and the kids view: body gets mv-ad-free, and loses it when the class goes; every page, the homepage too", async () => {
   for (const path of ["/", "/blog/x"]) {

@@ -265,6 +265,20 @@ Measured in Chrome, phone size, 4x CPU slowdown, page as served against the new 
 Same ad slots filled before and after on phone and computer sizes. Also checked: search, menus, language filter, cookie
 choice, account link, pass holders (no Mediavine request), a Paris visitor.
 
+## The 103 language pages: the same upgrade (Dec 23 2026, late evening)
+
+Matt: "Now give each of the language pages the speed and ads upgrade". Every /merry-christmas/<language>:
+
+- **Ads:** `mvLangPage` in `mediavine.js` adds a slot right under the "Hear it" card (275px kept for it), about 870 to
+  1,190px down on a phone; the first one was at about 1,480px, under the table of contents. The slots before headings
+  space themselves from it, so a page now has 6 or 7.
+- **Speed:** `lang-hub-lean.js` covers these pages too (same keep list, same off switch).
+
+French page, phone size, 4x CPU slowdown, two runs each: Mediavine's settings request 2.3 s to 0.5 to 0.6 s, load event
+6.1 to 6.7 s down to 2.3 to 3.9 s, JavaScript 6.1 MB to 0.9 to 1.4 MB, layout shift 0.06 to 0. All 103 pages were opened at
+390px with the new code: no script errors, no sideways scroll, no two slots within 600px, quiz and Hear it buttons there.
+Real ads filled on the French and Japanese pages at phone and computer sizes.
+
 ## Launch day: AdSense off (Dec 18 2026)
 
 Mediavine (Dec 18): "Looks like you're all set to launch your Mediavine ads. Feel free to remove any existing ads at
