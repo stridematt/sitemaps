@@ -65,6 +65,7 @@ import { museumLean } from "./museum-lean.js";
 import { langHubLean, langPageTrim } from "./lang-hub-lean.js";
 import { langHubPlus } from "./lang-hub-plus.js";
 import { langPagePlus } from "./lang-page-plus.js";
+import { langLive } from "./lang-live.js";
 import { stripAds } from "./topstrip.js";
 import { audibleOffer } from "./audibleoffer.js";   // Dec 11 2026: the Audible card says 4 months for $0.99 a month   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { afStatus } from "./adfree-gate.js";   // Dec 12 2026: the pass page's paywall is never a 200
@@ -12056,7 +12057,7 @@ function siteDiet(html, path) {
   const dieted = passpopInject(groupInject(giftpopInject(inviteInject(popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p), p), p), p), p);   // Dec 16 2026: the pass pop-up, never on Christmas train pages (src/passpop.js)   // Dec 15 2026: invite groups on event pages and guides (src/group/index.js)   // Dec 13 2026: the Christmas gift pop-up on every page (src/giftpop/index.js)   // Dec 11 2026: Invite a friend on every guide (src/invite.js)   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
   // Dec 18 2026 (Mediavine launch): AdSense off and its remnants out, here, because some pages are built outside the
   // main path and only share this step (/experiences came out with AdSense still on it). src/adsense-off.js
-  try { return langHubLean(langPagePlus(langHubPlus(langPageTrim(cmpClear(asScrub(adsenseOff(dieted))), p), p), p), p); } catch (e) { console.log("adsense off (diet)", e && e.message); return dieted; }   // cmpClear: Mediavine's privacy box stays tappable under our pop-ups (src/cmp-clear.js)
+  try { return langLive(langHubLean(langPagePlus(langHubPlus(langPageTrim(cmpClear(asScrub(adsenseOff(dieted))), p), p), p), p), p); } catch (e) { console.log("adsense off (diet)", e && e.message); return dieted; }   // cmpClear: Mediavine's privacy box stays tappable under our pop-ups (src/cmp-clear.js)
      // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
      // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }

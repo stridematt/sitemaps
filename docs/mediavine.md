@@ -589,3 +589,8 @@ mediavine in bulk". `worker/src/eve-ads.js` runs on every page `isEveSection` kn
 - Fewer than five by nature: folder index pages with only a few posts, empty page 2s, and a few very short town lists.
 - `/add-christmas-eve-service` gets the update form's two slots (`mvChurchForm`), outside the form.
 - Test: `node --no-warnings worker/test/eveads.test.mjs`.
+
+## Rally's live video on the languages pages (Dec 23 2026)
+
+Dec 23 2026, late: on the languages hub and the language pages Rally's live video (`src/lang-live.js`) sits between the
+hero and the top slot, so that slot is on screen while the video plays. The video leaves by itself at `LIVE_END`.
