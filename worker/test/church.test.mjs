@@ -140,14 +140,14 @@ await t('calendar: every service has a prefilled Google Calendar link (with the 
   assert.doesNotMatch(CHURCH_JS, /\(h\+1\)%24/, 'the old end-time bug (an 11 PM service ending at midnight the same day) is gone');
 });
 
-await t('removed: bingo, the book-selling train section and the bottom picture; sections start collapsed with teasers', async () => {
+await t('removed: bingo, the book-selling train section and the bottom picture; sections start open', async () => {
   const r = await renderChurchPage(env, TRIN);
   assert.doesNotMatch(r.block, /bingo|Bingo|cp-rally|cp-train|Signed copy|signed copy/);
   assert.doesNotMatch(CHURCH_JS + CHURCH_CSS, /bingo|cp-rally|cp-train/);
   const secs = [...r.block.matchAll(/<details class="cp-sec"( open)?>/g)];
   assert.ok(secs.length >= 8);
-  assert.equal(secs.filter((m) => m[1]).length, 1, 'only "Pick your service" starts open');
-  assert.equal((r.block.match(/class="cp-tease"/g) || []).length, secs.length - 1, 'every collapsed section has a teaser');
+  assert.equal(secs.filter((m) => m[1]).length, secs.length, 'every section starts open: folded, two ads met with 95px of page between them');
+  assert.equal((r.block.match(/class="cp-tease"/g) || []).length, secs.length - 1, 'every section but the times has a teaser');
   assert.ok((r.block.match(/<aside class="rtt-ad rtt-ad--mv mv-ad-slot"/g) || []).length >= 5, 'at least five Mediavine slots');
   assert.doesNotMatch(r.block, /<\/aside>\s*<aside/, 'never two slots side by side');
   assert.doesNotMatch(r.block.replace(/<details class="cp-sec"[\s\S]*?<\/details>/g, ''), /googlesyndication/, 'no AdSense on the page');
@@ -159,7 +159,7 @@ await t('checklist is built only from this church\'s data', async () => {
   const items = (x) => [...x.block.matchAll(/<input type="checkbox"><span>(.*?)<\/span>/g)].map((m) => m[1]);
   assert.ok(!items(t1).some((x) => /warm coat|quiet book|Bring a friend|weather/.test(x)), 'no filler');
   assert.ok(items(t1).some((x) => /at 11:00 PM is by candlelight/.test(x)), 'candlelight line names the service');
-  assert.ok(items(t1).some((x) => /trinitywallstreet\.org|trinitychurchnyc|On Dec 23, look at/.test(x)), 'the church\'s own site, by name');
+  assert.ok(items(t1).some((x) => /trinitywallstreet\.org|trinitychurchnyc|Before you leave, look at/.test(x)), 'the church\'s own site, by name');
   assert.ok(items(t1).some((x) => /^If you stay home: /.test(x)));
   assert.ok(!items(t1).some((x) => /^Pick your service and add it/.test(x)), 'no line every page repeats');
   assert.ok(!items(b1).some((x) => /Wall Street|trinitychurchnyc/.test(x)), 'nothing from another church');

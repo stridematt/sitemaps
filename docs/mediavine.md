@@ -595,6 +595,22 @@ mediavine in bulk". `worker/src/eve-ads.js` runs on every page `isEveSection` kn
 - `/add-christmas-eve-service` gets the update form's two slots (`mvChurchForm`), outside the form.
 - Test: `node --no-warnings worker/test/eveads.test.mjs`.
 
+### More ads, better spaced (Dec 24 2026, later)
+
+Matt: "make the ad experience better so we show more ads". Every slot on a live church page was filling already; what held
+ads back was the page. Most sections were folded, so five of a church page's ads sat 95px apart, and Mediavine fills by
+the length of the page (about 30% of it on a phone).
+
+- **Church pages and guides (New York design):** every section and question starts open. A guide's list of times has a slot
+  after about seven rows, and its church cards after six (whole rows on a computer). A filter that hides rows hides the
+  slots that would then meet (`GUIDE_JS`).
+- **State, tradition and other pages (`eve-ads.js`):** questions start open; slots about 620px apart (it was 900), also
+  between the questions and between the small groups of a long section; at most 36 a page (`EVE_MAX`, was 10).
+- A short guide no longer gets a slot on each side of its jump links (they were 18px apart).
+
+Measured at 390px on 23 US church pages and guides, before and after: page text 3,373px to 5,920px, the usual gap between
+slots 164px to 606px, slots 8.5 to 9.4. Texas: 8 slots to 21, longest stretch without one 24,000px to 4,500px.
+
 ## Rally's live video on the languages pages (Dec 23 2026)
 
 Dec 23 2026, late: on the languages hub and the language pages Rally's live video (`src/lang-live.js`) sits between the
