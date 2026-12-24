@@ -11,13 +11,13 @@
    class that is there changes nothing. Church pages (.cp) carry the banner code too but are left alone. */
 
 export function xhSettle(html) {
-  if (!html || html.indexOf('id="rtt-xh-js-cev"') < 0 || html.indexOf('class="cp"') > -1) return html;
+  if (!html || html.indexOf('id="rtt-xh-js-cev"') < 0 || /<div class="cp[ "]/.test(html)) return html;
   const tw = '<div class="blog-item-top-wrapper">';
   const ti = html.indexOf(tw);
   if (ti < 0 || /<div class="blog-item-top-wrapper xh-/.test(html)) return html;
   let out = html, meta = "", eb = false;
   // the guide's first eyebrow, if it is the first thing in <div class="cev"> (styles before it are fine)
-  const ci = out.indexOf('<div class="cev"');
+  const ci = out.search(/<div class="cev(?: mv-dual-edge)?"/);
   if (ci > -1) {
     const open = out.indexOf(">", ci) + 1, ki = out.indexOf('<p class="k"', open);
     // a direct child: everything before it inside the guide is closed again (the breadcrumb <nav>, styles)
