@@ -603,3 +603,8 @@ corrected post; `eveTimesNote` adds the note there.
 - `church-wrong-town.js`: 64 churches filed under a town of the same name in another state (Arlington, Virginia in the Arlington, Texas guide). They leave the wrong guide, and their page gets the right town and time zone. A card with no page of its own is dropped when its address names the same town in another state (`away` in `eve-from-page.js`).
 - `rightZone` in `eve-times.js`: 18 Canadian pages outside British Columbia that said Pacific Time.
 - `tools/ce/out/dec24-fixes.sql`: the four churches whose times come from the database.
+
+### Dec 24 2026, second US pass (7:30 AM Pacific)
+- Every US and Canadian church page with Dec 24 times was read again: source page, home page and the Christmas pages it links to. Pages that need a browser were opened in one; sites that refuse automated visits were checked through search results.
+- `MISPLACED` in `church-wrong-town.js`: churches whose address had been looked up by name alone and came back as another church. A page whose address ends in ", United States" came from that lookup: check it against the church's own site before trusting it.
+- Calendars that draw times in the visitor's own time zone (Church Center, Google Calendar embeds) can look hours off when read by a machine. Check the zone before correcting.

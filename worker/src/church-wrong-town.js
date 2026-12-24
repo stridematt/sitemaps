@@ -69,7 +69,76 @@ export const WRONG_TOWN = {
   "trinity-united-methodist-church-gainesville-ga": ["Gainesville", "/christmas-eve-services/gainesville-fl", "Eastern"],
   "walker-chapel-united-methodist-church-arlington-tx": ["Arlington", "/christmas-eve-services/arlington-va", "Eastern"]
 };
+// Dec 24 2026, later that morning: churches whose address was looked up by name alone and came back as another church of that name
+// (St. Augustine Parish in Beaver Falls, Pennsylvania shown at a St. Augustine in Midlothian, Illinois). The times were always read on the
+// site of the church named here. Addresses from the churches' own sites; an empty street means only the town is certain.
+//   church: [town, page of the town, time zone, street, state, zip, note]
+export const MISPLACED = {
+  "aldersgate-church-nashville-tn": ["Lubbock", "/christmas-eve-services/lubbock-tx", "Central", "10306 Indiana Ave", "TX", ""],
+  "all-saints-parish-hillsboro-us": ["Butler", "/churches/smaller-towns-pa", "Eastern", "128 N. McKean St.", "PA", "16001", "parish office; Masses are at more than one church"],
+  "blessed-trinity-parish-new-orleans-us": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "3198 Schieck Street", "PA", "15227", "parish office; Masses are at more than one church"],
+  "catawba-methodist-church-east-lansing-mi": ["Catawba", "/churches/smaller-towns-sc", "Eastern", "4785 College Road", "SC", "29704"],
+  "christ-episcopal-church-new-brunswick-nj": ["Dover", "/christmas-eve-services/dover-de", "Eastern", "501 South State Street", "DE", "19901"],
+  "christ-the-king-parish-kansas-city-us": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "342 Dorseyville Rd", "PA", "15215", "parish office; Masses are at more than one church"],
+  "city-of-light-church-aurora-co": ["Aurora", "/christmas-eve-services/aurora-il", "Central", "724 Pennsylvania Ave", "IL", "60506"],
+  "corpus-christi-parish-chatham-us": ["Bridgeville", "/christmas-eve-services/bridgeville-pa", "Eastern", "212 Station Street", "PA", "15017", "parish office; Masses are at more than one church"],
+  "crossroads-baptist-church-memphis-tn": ["Warrior", "/churches/smaller-towns-al", "Central", "801 State Hwy 160", "AL", "35180"],
+  "divine-mercy-parish-trenton-pa": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "202 Stanwix St.", "PA", "15222", "parish office; Masses are at more than one church"],
+  "fellowship-church-ga-forsyth-us": ["Rome", "/churches/smaller-towns-ga", "Eastern", "314 Burnett Ferry Rd SW", "GA", "30165"],
+  "first-baptist-church-of-lafayette-in": ["Lafayette", "/christmas-eve-services/lafayette-la", "Central", "1100 Lee Ave", "LA", "70501"],
+  "first-presbyterian-church-of-lancaster-tx": ["Lancaster", "/christmas-eve-services/lancaster-oh", "Eastern", "222 North Broad Street", "OH", "43130"],
+  "friendship-community-church-washington-dc": ["Washington", "/christmas-eve-services/washington-pa", "Eastern", "1090 Weirich Avenue", "PA", "15301"],
+  "heritage-baptist-church-salt-lake-city-ut": ["Annapolis", "/christmas-eve-services/annapolis-md", "Eastern", "1740 Forest Drive", "MD", "21401"],
+  "holy-family-catholic-community-middletown-md": ["Fond du Lac", "/churches/smaller-towns-wi", "Central", "271 Fourth Street Way", "WI", "54937"],
+  "holy-family-parish-san-jose-ca": ["Plum", "/churches/smaller-towns-pa", "Eastern", "444 Holy Family Way", "PA", "15239", "parish office; Masses are at more than one church"],
+  "holy-spirit-parish-central-falls-us": ["New Castle", "/churches/smaller-towns-pa", "Eastern", "910 S. Mercer St.", "PA", "16101", "parish office; Masses are at more than one church"],
+  "immaculate-heart-of-mary-parish-concord-us": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "3058 Brereton Street", "PA", "15219"],
+  "kingdom-church-twin-falls-us": ["Gilbert", "/christmas-eve-services/gilbert-az", "Arizona", "75 W. Olive Ave", "AZ", "85233"],
+  "leavenworth-church-of-the-nazarene-leavenworth-ks": ["Leavenworth", "/christmas-eve-services/leavenworth-wa", "Pacific", "111 Ski Hill Drive", "WA", "98826"],
+  "linwood-community-church-detroit-mi": ["Linwood", "/churches/smaller-towns-nj", "Eastern", "1838 Shore Rd", "NJ", "08221"],
+  "lord-of-life-lutheran-church-indianapolis-in": ["Bismarck", "/christmas-eve-services/bismarck-nd", "Central", "1143 N 26th St.", "ND", "58501"],
+  "mosaic-church-clarksville-in": ["Clarksville", "/christmas-eve-services/clarksville-tn", "Central", "1020 Garrettsburg Rd", "TN", "37042"],
+  "new-covenant-bible-church-moreno-valley-ca": ["Cedar Rapids", "/christmas-eve-services/cedar-rapids-ia", "Central", "3090 N Center Point Rd", "IA", "52411"],
+  "new-hope-church-atlanta-ga": ["Greenwood", "/christmas-eve-services/greenwood-in", "Eastern", "5307 W Fairview Rd", "IN", "46142"],
+  "our-lady-of-perpetual-help-parish-glenview-us": ["Glenshaw", "/churches/smaller-towns-pa", "Eastern", "2510 Middle Road", "PA", "15116", "parish office; Masses are at more than one church"],
+  "our-lady-of-the-lakes-parish-new-milford-us": ["West Deer Township", "/churches/smaller-towns-pa", "Eastern", "", "PA", ""],
+  "our-lady-queen-of-peace-catholic-church-arlington-tx": ["Arlington", "/christmas-eve-services/arlington-va", "Eastern", "2700 South 19th Street", "VA", "22204"],
+  "our-redeemer-lutheran-church-houston-tx": ["Santa Barbara", "/christmas-eve-services/santa-barbara-ca", "Pacific", "770 Vala Drive", "CA", "93111"],
+  "paramount-baptist-church-washington-va": ["Hagerstown", "/christmas-eve-services/hagerstown-md", "Eastern", "13234 Marsh Pike", "MD", "21742"],
+  "resurrection-parish-keystone-us": ["Bethel Park", "/churches/smaller-towns-pa", "Eastern", "126 Fort Couch Road", "PA", "15241", "parish office; Masses are at more than one church"],
+  "saint-helen-catholic-church-chicago-il": ["Riverside", "/churches/smaller-towns-oh", "Eastern", "605 Granville Place", "OH", "45431"],
+  "saint-margaret-mary-church-north-college-hill-oh": ["Crescent", "/churches/smaller-towns-ok", "Central", "", "OK", ""],
+  "saint-michaels-episcopal-church-trenton-pa": ["Orlando", "/christmas-eve-services/orlando-fl", "Eastern", "2499 N. Westmoreland Drive", "FL", "32804"],
+  "saint-paul-episcopal-church-columbia-md": ["Columbia", "/churches/smaller-towns-pa", "Eastern", "340 Locust Street", "PA", "17512"],
+  "st-andrew-the-apostle-parish-new-orleans-us": ["Donora", "/churches/smaller-towns-pa", "Eastern", "1 Park Manor Road", "PA", "15033", "parish office; Masses are at more than one church"],
+  "st-augustine-parish-midlothian-us": ["Beaver Falls", "/churches/smaller-towns-pa", "Eastern", "116 Thorndale Drive", "PA", "15010", "parish office; Masses are at more than one church"],
+  "st-benedict-the-moor-parish-milwaukee-us": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "", "PA", ""],
+  "st-charles-catholic-church-arlington-tx": ["Arlington", "/christmas-eve-services/arlington-va", "Eastern", "3304 Washington Blvd", "VA", "22201"],
+  "st-francis-de-sales-parish-chicago-in": ["Akron", "/christmas-eve-services/akron-oh", "Eastern", "4019 Manchester Road", "OH", "44319"],
+  "st-johns-episcopal-church-washington-va": ["Roanoke", "/christmas-eve-services/roanoke-va", "Eastern", "1 Mountain Ave SW", "VA", "24016"],
+  "st-johns-lutheran-church-bloomington-in": ["Bloomington", "/christmas-eve-services/bloomington-il", "Central", "1617 East Emerson Street", "IL", "61701"],
+  "st-joseph-the-worker-parish-nottawa-township-us": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "2001 Ardmore Blvd", "PA", "15221"],
+  "st-jude-parish-montgomery-us": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "310 Shady Ave", "PA", "15206", "parish office; Masses are at more than one church"],
+  "st-katharine-drexel-parish-boston-us": ["Bentleyville", "/churches/smaller-towns-pa", "Eastern", "", "PA", ""],
+  "st-luke-the-evangelist-parish-newton-us": ["Ambridge", "/churches/smaller-towns-pa", "Eastern", "725 Glenwood Ave", "PA", "15003", "parish office; Masses are at more than one church"],
+  "st-mark-the-evangelist-londonderry-us": ["Cranberry Township", "/churches/smaller-towns-pa", "Eastern", "7076 Franklin Road", "PA", "16066"],
+  "st-mary-magdalene-parish-willowick-us": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "509 South Dallas Avenue", "PA", "15208", "parish office; Masses are at more than one church"],
+  "st-matthew-parish-national-park-pa": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "3616 Mt. Troy Rd", "PA", "15212", "parish office; Masses are at more than one church"],
+  "st-matthias-parish-milwaukee-us": ["Waynesburg", "/churches/smaller-towns-pa", "Eastern", "232 East High Street", "PA", "15370", "parish office; Masses are at more than one church"],
+  "st-michael-and-all-angels-episcopal-church-cincinnati-oh": ["Corona del Mar", "/churches/smaller-towns-ca", "Pacific", "3233 Pacific View Drive", "CA", "92625"],
+  "st-michael-the-archangel-parish-kailua-us": ["Pittsburgh", "/christmas-eve-services/pittsburgh-pa", "Eastern", "311 Washington Road", "PA", "15216", "parish office; Masses are at more than one church"],
+  "st-therese-catholic-church-fort-wayne-in": ["Deephaven", "/churches/smaller-towns-mn", "Central", "18323 Minnetonka Blvd.", "MN", "55391"],
+  "st-thomas-newman-center-tucson-az": ["Grand Forks", "/christmas-eve-services/grand-forks-nd", "Central", "410 Cambridge St", "ND", "58203"],
+  "st-thomas-the-apostle-parish-amarillo-us": ["West Mifflin", "/churches/smaller-towns-pa", "Eastern", "", "PA", ""],
+  "ste-anne-detroit-mi": ["Mackinac Island", "/churches/smaller-towns-mi", "Eastern", "", "MI", ""],
+  "the-church-at-severn-run-odenton-md": ["Severn", "/churches/smaller-towns-md", "Eastern", "8187 Telegraph Road", "MD", "21144"],
+  "the-summit-church-durham-nc": ["Bozeman", "/christmas-eve-services/bozeman-mt", "Mountain", "921 W. Mendenhall", "MT", "59715"],
+  "third-baptist-church-st-louis-mo": ["Owensboro", "/christmas-eve-services/owensboro-ky", "Central", "527 Allen Street", "KY", "42303"],
+  "university-christian-church-compton-us": ["Manhattan", "/christmas-eve-services/manhattan-ks", "Central", "", "KS", ""],
+  "zion-united-church-of-christ-indianapolis-us": ["Tonawanda", "/churches/smaller-towns-ny", "Eastern", "15 Koenig Circle", "NY", "14150"]
+};
 const ZONE = { Eastern: ["-05:00", "America/New_York"], Central: ["-06:00", "America/Chicago"], Mountain: ["-07:00", "America/Denver"], Arizona: ["-07:00", "America/Phoenix"], Pacific: ["-08:00", "America/Los_Angeles"] };
+Object.assign(WRONG_TOWN, MISPLACED);
 // address parts for the pages whose address line the reader cannot split
 const PLACE = {
   "life-church-germantown-md": { street: "W164N11325 Squire Dr", locality: "Germantown", region: "WI", postal: "" },
@@ -78,7 +147,7 @@ const PLACE = {
 };
 export const rightTown = (id) => {
   const w = Object.hasOwn(WRONG_TOWN, id) ? WRONG_TOWN[id] : null; if (!w) return null;
-  return { city: { name: w[0], path: w[1] }, zone: { off: ZONE[w[2]][0], tzid: ZONE[w[2]][1], label: w[2] === "Arizona" ? "Mountain" : w[2] }, ...(PLACE[id] ? { place: PLACE[id] } : {}) };
+  return { city: { name: w[0], path: w[1] }, zone: { off: ZONE[w[2]][0], tzid: ZONE[w[2]][1], label: w[2] === "Arizona" ? "Mountain" : w[2] }, ...(PLACE[id] ? { place: PLACE[id] } : w.length > 3 ? { place: { street: w[3], locality: w[0], region: w[4], postal: w[5], lat: null, lng: null } } : {}), ...(w[6] ? { address_line: w[3] + ", " + w[0] + ", " + w[4] + " " + w[5] + " (" + w[6] + ")" } : {}) };
 };
 // the page as Squarespace holds it, for the few the design above does not read (Christmas Day only): the zone's name and offset, the
 // guide its trail of links names, and no "nearby" list from the other state
