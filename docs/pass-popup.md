@@ -478,3 +478,24 @@ midnight there, going into Christmas Day. A "Turn on sound" button (GA4 `passpop
 - `src/rally-out.js`: on every Christmas Eve page, a tap on a church's site or directions opens in a new tab and our tab turns into
   Rally's live stream (the page's language where there is a stream). Our tab stays on our site; it is not sent to youtube.com
   by itself. Once a visit. Ends with the pop-up at `PASSPOP_END`. Off switch: `RALLY_OUT_ON`.
+
+## Dec 24 2026: the new Harry Potter series (replaces the live stream card)
+
+Matt: "update the site wide pop up from Rally's Christmas Express to Harry Potter ... Only available on HBO Max", with the
+trailer, a button to HBO Max on Prime Video and a button to the history of the Hogwarts Express. Then: "add a countdown timer".
+
+- **Card:** HBO Max's official trailer (https://www.youtube.com/watch?v=5wUzpKCAD6k, starts muted, "Turn on sound" restarts it),
+  the title, a countdown in hours, minutes and seconds, **Get HBO Max on Prime Video** (affiliate tag `rallytakesthe-20`,
+  `rel="sponsored"`, Amazon Associate line under it, skips the email gate) and "The history of the Hogwarts Express"
+  (https://www.rallytakesthetrain.com/blog/how-to-watch-harry-potter).
+- **Countdown:** to `PASSPOP_PREMIERE`, midnight Pacific / 3 AM Eastern on Dec 25, one moment worldwide. Then it goes away and the
+  words become "is now streaming"; from Jan 3 they say new episodes come every Sunday.
+- **Wording:** "Streaming only on HBO Max", because the series also airs on the HBO channel.
+- **Where and when:** as before (15 seconds, once a visit, never on Christmas train pages, for pass holders or in the kids view). Not on
+  the post it links to, nor on the Christmas Eve tracker.
+- **Ends** at midnight Pacific after the last episode, Feb 7 2027 (`PASSPOP_END`).
+- **Storage:** `rpp-hp-*`, so people who closed the live card see this one once.
+- **GA4:** `popup_variant` `hp1`, `promotion_id` `harry_potter_hbo_popup`. The HBO button sends `passpop_click` (`link` `hbo_max`),
+  `hbo_max_click` and `affiliate_click` with `placement` `sitewide_popup`; the second button `passpop_click` with `link`
+  `hogwarts_express`. `rally_pop_up_yt` and `rally_pop_up_click` are no longer sent. `rally_pass_pop` still counts openings.
+- `src/rally-out.js` (the live stream after a church link) is unchanged and now has its own end, `RALLY_OUT_END`.

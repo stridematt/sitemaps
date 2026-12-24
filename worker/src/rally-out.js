@@ -13,10 +13,11 @@
      visit, so someone comparing churches is interrupted once. The site's pop-up does not open in the same visit either.
    - Not shown to someone already watching in the live card at the top of the page.
    - Left alone: calendar, YouTube, Amazon and share links, and clicks with a modifier key or the middle button.
-   Ends with the stream's pop-up (PASSPOP_END). Off switch: RALLY_OUT_ON. test/rallyout.test.mjs
+   Ends with Rally's trip (RALLY_OUT_END). Off switch: RALLY_OUT_ON. test/rallyout.test.mjs
    GA4: rally_out_view, rally_out_play, rally_out_sound, rally_out_yt, rally_out_close {language, link_type} */
 import { STREAMS } from "./lang-live.js";
-import { PASSPOP_END } from "./passpop.js";
+// its own end since Dec 24 2026: the pop-up moved on to Harry Potter, the stream still ends at 4 AM Pacific on Christmas Day
+export const RALLY_OUT_END = Date.UTC(2026, 11, 25, 12);
 export const RALLY_OUT_ON = true;
 const id = (k) => STREAMS.find((s) => s[0] === k)[2];
 export const RALLY_OUT_IDS = { en: id("english"), es: id("spanish"), fr: id("french"), de: id("german"), pt: id("portuguese"), ja: id("japanese") };
@@ -48,7 +49,7 @@ export const RALLY_OUT_CSS = `<style id="rtt-rout-css">`
   + `.rout-s{background:#ffc857;color:#13224a}.rout-b .rout-s[hidden]{display:none}.rout-y{background:#b3202a;color:#fff!important}.rout-k{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)!important}`
   + `.rout-x{position:absolute;top:8px;right:8px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;font:400 30px/1 system-ui,sans-serif;cursor:pointer}.rout :is(a,button):focus-visible{outline:3px solid #ffd76a;outline-offset:2px}`
   + `html.rout-on,html.rout-on body{overflow:hidden!important}</style>`;
-export const RALLY_OUT_JS = `<script id="rtt-rout" data-cfasync="false">(function(W,D){if(W.__rout||W.top!==W||Date.now()>=${PASSPOP_END})return;W.__rout=1;
+export const RALLY_OUT_JS = `<script id="rtt-rout" data-cfasync="false">(function(W,D){if(W.__rout||W.top!==W||Date.now()>=${RALLY_OUT_END})return;W.__rout=1;
 var ID=${JSON.stringify(RALLY_OUT_IDS)},TX=${JSON.stringify(RALLY_OUT_WORDS)},E=D.documentElement,R=null,hid=[],last=null,kind="",lang="en",played=0;
 function SS(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
 function ev(n){try{if(W.gtag)W.gtag("event",n,{language:lang,link_type:kind})}catch(e){}}
@@ -62,7 +63,7 @@ function play(sound){if(!R)return;var v=R.querySelector(".rout-v"),f=D.createEle
 function seen(){if(D.hidden||played)return;D.removeEventListener("visibilitychange",seen);if(R)play(0)}
 function close(){if(!R)return;R.remove();R=null;D.removeEventListener("visibilitychange",seen);D.removeEventListener("keydown",key,true);hid.forEach(function(x){x.removeAttribute("inert")});hid=[];E.classList.remove("rout-on");SS("rtt-rout-off","1");ev("rally_out_close");try{if(last)last.focus({preventScroll:true})}catch(e){}}
 function key(e){if(e.key==="Escape"){e.preventDefault();close()}}
-function open(a){if(R||W.__lvOn||SS("rtt-rout-off"))return;lang=tongue();last=a;played=0;var t=TX[lang],v=ID[lang]||ID.en;SS("rpp-live-shown","1");
+function open(a){if(R||W.__lvOn||SS("rtt-rout-off"))return;lang=tongue();last=a;played=0;var t=TX[lang],v=ID[lang]||ID.en;SS("rpp-hp-shown","1");
 R=D.createElement("div");R.className="rout";R.tabIndex=-1;R.setAttribute("role","dialog");R.setAttribute("aria-modal","true");R.setAttribute("aria-labelledby","rout-h");R.lang=lang;
 R.innerHTML='<div class="rout-c"><button type="button" class="rout-x">\\u00d7</button><p class="rout-l"></p><h2 id="rout-h"></h2><p class="rout-n"></p><div class="rout-v"><img alt="" src="https://i.ytimg.com/vi/'+v+'/hq720.jpg"></div><div class="rout-b"><button type="button" class="rout-s"></button><a class="rout-y" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+v+'"></a><button type="button" class="rout-k"></button></div></div>';
 [".rout-l","h2",".rout-n",".rout-s",".rout-y",".rout-k"].forEach(function(s,i){R.querySelector(s).textContent=t[i]});if(kind==="directions")R.querySelector(".rout-n").textContent=t[2].replace(/^[^.\u3002]*[.\u3002]\s*/,"");R.querySelector(".rout-x").setAttribute("aria-label",t[5]);
@@ -72,7 +73,7 @@ try{R.focus({preventScroll:true})}catch(e){}ev("rally_out_view");
 D.addEventListener("visibilitychange",seen);setTimeout(seen,1200)}
 // before the browser follows the link: links that would leave in this tab open in a new one
 D.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("main a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-kind=type(a);if(!kind||SS("rtt-rout-off")||Date.now()>=${PASSPOP_END})return;if(a.target!=="_blank"){a.target="_blank";a.relList.add("noopener")}setTimeout(function(){open(a)},0)});
+kind=type(a);if(!kind||SS("rtt-rout-off")||Date.now()>=${RALLY_OUT_END})return;if(a.target!=="_blank"){a.target="_blank";a.relList.add("noopener")}setTimeout(function(){open(a)},0)});
 })(window,document);</script>`;
 export function rallyOut(html) {
   if (!RALLY_OUT_ON || !html || html.includes('id="rtt-rout"')) return html;
