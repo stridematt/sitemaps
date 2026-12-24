@@ -1,7 +1,7 @@
 // The pass pop-up (src/passpop.js, Dec 16 2026). Run: node test/passpop.test.mjs
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_GIFTS, PASSPOP_DECOR, PASSPOP_VARIANT, PASSPOP_ASK, PASSPOP_THANKS, PASSPOP_HOOK, PASSPOP_CONSENT, PASSPOP_HBO, PASSPOP_POST, PASSPOP_PREMIERE, PASSPOP_VIDEO, PASSPOP_END, PASSPOP_ASK_ON } from "../src/passpop.js";
+import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_GIFTS, PASSPOP_DECOR, PASSPOP_VARIANT, PASSPOP_ASK, PASSPOP_THANKS, PASSPOP_HOOK, PASSPOP_CONSENT, PASSPOP_HBO, PASSPOP_BTN, PASSPOP_TRIAL, PASSPOP_POST, PASSPOP_PREMIERE, PASSPOP_VIDEO, PASSPOP_END, PASSPOP_ASK_ON } from "../src/passpop.js";
 const page = '<html><head><title>x</title></head><body><main style="height:4000px">hi</main></body></html>';
 
 // where it goes: never on a Christmas train page (Matt: "do not show on any christmas trains pages"), nor on buying pages
@@ -19,7 +19,7 @@ assert.notEqual(passpopInject(page, "/best-christmas-gifts-for-kids"), page, "th
 const card = new JSDOM(PASSPOP_CARD).window.document;
 assert.equal(card.querySelector("h2").textContent, "Harry Potter and the Philosopher\u2019s Stone premieres Christmas Day");
 assert.match(card.querySelector(".rpp-lv").textContent, /only on HBO Max/); assert.equal(PASSPOP_VIDEO, "5wUzpKCAD6k", "HBO Max's trailer");
-{ const g = card.querySelector("a.rpp-go"); assert.equal(g.getAttribute("href"), PASSPOP_HBO); assert.equal(PASSPOP_HBO, "https://www.amazon.com/gp/video/channel/b828553f-5962-4bdb-a807-5e962b9c4cf4?tag=rallytakesthe-20"); assert.match(g.textContent, /^Get HBO Max on Prime Video/); assert.equal(g.target, "_blank"); assert.equal(g.rel, "sponsored noopener"); assert.ok(g.hasAttribute("data-ke-skip")); assert.match(card.querySelector(".rpp-ds").textContent, /Amazon Associate/); }
+{ const g = card.querySelector("a.rpp-go"); assert.equal(g.getAttribute("href"), PASSPOP_HBO); assert.equal(PASSPOP_HBO, "https://www.amazon.com/gp/video/channel/b828553f-5962-4bdb-a807-5e962b9c4cf4?tag=rallytakesthe-20"); assert.ok(g.textContent.startsWith(PASSPOP_BTN)); assert.equal(/Free Trial/.test(PASSPOP_BTN), PASSPOP_TRIAL); assert.equal(/new subscribers.*unless you cancel/.test(card.querySelector(".rpp-ds").textContent), PASSPOP_TRIAL, "the trial terms sit by the button"); assert.equal(g.target, "_blank"); assert.equal(g.rel, "sponsored noopener"); assert.ok(g.hasAttribute("data-ke-skip")); assert.match(card.querySelector(".rpp-ds").textContent, /Amazon Associate/); }
 assert.equal(card.querySelector("a.rpp-free").getAttribute("href"), PASSPOP_POST); assert.equal(PASSPOP_POST, "/blog/how-to-watch-harry-potter");
 assert.equal(card.querySelectorAll("a[href],button").length, 6); assert.equal(card.querySelectorAll("iframe").length, 0, "no player until the card opens");
 assert.equal(PASSPOP_END, Date.parse("2027-02-08T00:00:00-08:00")); assert.equal(PASSPOP_ASK_ON, false);
@@ -48,7 +48,7 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300, en
   const { w, d, card } = await run();
   assert.ok(card && card.classList.contains("on"), "opens");
   const view = w.__ev.find((e) => e[1] === "passpop_view")[2];
-  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "hp2"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
+  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "hp3"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
   assert.equal(w.__ev.filter((e) => e[1] === "rally_pass_pop").length, 1, "Matt's name for a view, once");
   assert.match(card.querySelector("iframe").src, /5wUzpKCAD6k\?.*autoplay=1.*&mute=1&enablejsapi=1/, "the trailer starts muted"); assert.match(card.querySelector("iframe").src, /start=17&/, "at the train"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_video_play"), "starting by itself is not a play");
   assert.ok(w.__ev.some((e) => e[1] === "view_promotion" && e[2].promotion_id === "harry_potter_hbo_popup" && e[2].creative_name === PASSPOP_VARIANT));

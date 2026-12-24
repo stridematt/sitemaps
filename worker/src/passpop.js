@@ -59,7 +59,12 @@ export const PASSPOP_WEEKLY = Date.UTC(2027, 0, 4, 1);   // episode 3, Jan 3 at 
 // Dec 24 2026, later (Matt: "mobile optimize it to drive engagement"): hp2. On phones the trailer runs edge to edge with the countdown
 // attached under it, and the sheet is shorter. The picture stays up until YouTube says the trailer is playing, comes back when it ends
 // (in place of YouTube's own suggestions), and covers YouTube's error screen. The card waits for a full-screen ad to be closed.
-export const PASSPOP_VARIANT = "hp2";
+export const PASSPOP_VARIANT = "hp3";
+// Dec 24 2026 (Matt: "make the button get 7 day hbo max free trial"). Amazon starts and stops this offer: set to false the day it ends and
+// the button goes back to "Get HBO Max on Prime Video".
+export const PASSPOP_TRIAL = true;
+export const PASSPOP_BTN = PASSPOP_TRIAL ? "Get 7 Day HBO Max Free Trial" : "Get HBO Max on Prime Video";
+export const PASSPOP_TERMS = PASSPOP_TRIAL ? "On Prime Video, for new subscribers. Renews monthly unless you cancel. " : "";
 export const PASSPOP_VIDEO = "5wUzpKCAD6k";
 export const PASSPOP_START = 17;   // seconds: the train is on the screen (Matt, Dec 24 2026)
 export const PASSPOP_HBO = "https://www.amazon.com/gp/video/channel/b828553f-5962-4bdb-a807-5e962b9c4cf4?tag=rallytakesthe-20";
@@ -77,8 +82,8 @@ export const PASSPOP_CARD = `<div class="rpp-c rpp-w" role="dialog" aria-modal="
   + `<h2 id="rpp-h">Harry Potter and the Philosopher\u2019s Stone <span class="rpp-st">premieres Christmas Day</span></h2>`
   + `<div class="rpp-cd" role="timer" aria-label="Time until the premiere"><em>Premieres in</em><span><b class="rpp-ch">00</b> hr</span><span><b class="rpp-cm">00</b> min</span><span><b class="rpp-cs">00</b> sec</span></div>`
   + `<p class="rpp-n" id="rpp-n">Two episodes at midnight Pacific, 3 AM Eastern.</p>`
-  + `<a class="rpp-go" href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="sitewide_popup">Get HBO Max on Prime Video<span class="rpp-sr"> (opens in a new tab)</span></a>`
-  + `<p class="rpp-ds">As an Amazon Associate we earn from qualifying purchases.</p>`
+  + `<a class="rpp-go" href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="sitewide_popup">${PASSPOP_BTN}<span class="rpp-sr"> (opens in a new tab)</span></a>`
+  + `<p class="rpp-ds">${PASSPOP_TERMS}As an Amazon Associate we earn from qualifying purchases.</p>`
   + `<a class="rpp-free" href="${PASSPOP_POST}" data-google-vignette="false">The history of the Hogwarts Express</a>`
   + `<button type="button" class="rpp-no">Not now</button></div>`
   + `</div>`;
@@ -162,7 +167,7 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-go{min-height:56px;font-size:18px}.rpp-free{min-height:52px;font-size:16px}.rpp-no{min-height:48px;font-size:15px}}`
   + `@media (max-width:359px){.rpp-c{padding-left:14px;padding-right:14px}.rpp-top{gap:9px;margin-right:36px}.rpp-top img{flex-basis:40px;width:40px;height:40px;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f5d3a}.rpp-n{font-size:15.5px}.rpp-go{font-size:17px}.rpp-free{font-size:15px}.rpp-w .rpp-lv{gap:6px;font-size:12px}.rpp-w .rpp-lv b{padding:4px 8px}}`
   + `@media (max-width:640px){.rpp-w{width:100%;padding:0 16px calc(4px + env(safe-area-inset-bottom))}.rpp-w:after{height:51px}.rpp-v{margin:60px -16px 0;border-radius:0;box-shadow:none}.rpp-snd{left:12px;top:auto;bottom:12px;min-height:48px;padding:0 18px 0 13px;background:#ffd76a;font-size:16px}.rpp-w .rpp-b{display:flex;flex-direction:column}.rpp-w .rpp-cd{order:-1;align-items:baseline;justify-content:center;gap:9px;margin:0 -16px;padding:9px 6px;background:#14203f;color:#fff}.rpp-w .rpp-cd[hidden]{display:none}.rpp-w .rpp-cd em,.rpp-w .rpp-cd span{flex:none;display:inline;padding:0;background:none;font:700 13.5px/1.2 Nunito,system-ui,sans-serif}.rpp-w .rpp-cd b{display:inline;font-size:18px}.rpp-w .rpp-go{position:relative;overflow:hidden}.rpp-w .rpp-go:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:rpp-sh 1.1s ease-out 2.5s 2 both}@keyframes rpp-sh{to{left:120%}}.rpp-lv{left:16px;top:27px}.rpp-w .rpp-x{top:16px}.rpp-w h2{margin-top:12px;font-size:clamp(21px,6.2vw,25px);white-space:normal}.rpp-w .rpp-n{font-size:15px}}`
-  + `@media (max-width:640px) and (max-height:700px){.rpp-w .rpp-go,.rpp-w .rpp-free{min-height:46px;padding-top:6px;padding-bottom:6px}.rpp-w .rpp-n{font-size:14.5px;margin-bottom:10px!important}.rpp-w .rpp-no{min-height:44px}.rpp-ds{margin-top:4px!important;font-size:12px}}`
+  + `@media (max-width:640px) and (max-height:700px){.rpp-c.rpp-w{max-height:95dvh}.rpp-w .rpp-go,.rpp-w .rpp-free{min-height:46px;padding-top:6px;padding-bottom:6px}.rpp-w .rpp-n{font-size:14.5px;margin-bottom:10px!important}.rpp-w .rpp-no{min-height:44px}.rpp-ds{margin-top:4px!important;font-size:12px}}`
   + `@media (max-width:640px) and (max-height:660px){.rpp-v{height:156px;aspect-ratio:auto}}`
   + `@media (max-width:640px) and (max-height:600px){.rpp-v{height:138px;aspect-ratio:auto}.rpp-w .rpp-n{display:none}.rpp-w .rpp-free{margin-top:6px}.rpp-w h2{margin-bottom:10px;font-size:20px}}`
   + `@media (min-width:641px) and (max-height:740px){.rpp-w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 24px;align-items:center;width:min(100%,800px);padding:64px 22px 14px}.rpp-w:after{height:48px}.rpp-v{margin:0}.rpp-w h2{font-size:24px}}`
@@ -256,7 +261,7 @@ root=D.createElement("div");root.className="rpp";root.innerHTML=${JSON.stringify
 tick=setInterval(paint,1000);paint();var still=(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches)||(navigator.connection&&navigator.connection.saveData);if(!still)play(root.querySelector(".rpp-play"),1);
 if(BASE.device==="phone"&&!(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches))drag(root.firstChild);
 root.addEventListener("click",function(e){var t=e.target,pl=t.closest(".rpp-play");if(pl)return play(pl);var sn=t.closest(".rpp-snd");if(sn)return sound(sn);if(t===root)return close("outside");if(t.closest(".rpp-x"))return close("x");if(t.closest(".rpp-no"))return close("not_now");
-var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-hp-until",String(Date.now()+CFG.clickDays*864e5));var hb=a.classList.contains("rpp-go");ev("passpop_click",{link:hb?"hbo_max":"hogwarts_express",link_url:a.getAttribute("href"),time_open_s:secs()});if(hb)["hbo_max_click","affiliate_click"].forEach(function(n){ev(n,{placement:"sitewide_popup",link_placement:"sitewide_popup",item:"hbo_max_prime_video",store:"amazon",link_text:"Get HBO Max on Prime Video",transport_type:"beacon"})});promo("select_promotion");if(a.target==="_blank")setTimeout(function(){close("click")},0)}});
+var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-hp-until",String(Date.now()+CFG.clickDays*864e5));var hb=a.classList.contains("rpp-go");ev("passpop_click",{link:hb?"hbo_max":"hogwarts_express",link_url:a.getAttribute("href"),time_open_s:secs()});if(hb)["hbo_max_click","affiliate_click"].forEach(function(n){ev(n,{placement:"sitewide_popup",link_placement:"sitewide_popup",item:"hbo_max_prime_video",store:"amazon",link_text:${JSON.stringify(PASSPOP_BTN)},transport_type:"beacon"})});promo("select_promotion");if(a.target==="_blank")setTimeout(function(){close("click")},0)}});
 D.addEventListener("keydown",key,true);
 requestAnimationFrame(function(){root.classList.add("on");try{root.firstChild.focus({preventScroll:true})}catch(e){}});
 ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});ev("rally_pass_pop",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}

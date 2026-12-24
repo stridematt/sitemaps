@@ -616,6 +616,9 @@ slots 164px to 606px, slots 8.5 to 9.4. Texas: 8 slots to 21, longest stretch wi
 Dec 23 2026, late: on the languages hub and the language pages Rally's live video (`src/lang-live.js`) sits between the
 hero and the top slot, so that slot is on screen while the video plays. The video leaves by itself at `LIVE_END`.
 
+Dec 24 2026 (Matt): the Harry Potter box (`src/hp-box.js`) is in its place, in the same spot, on the hub and all 103 language pages. Its trailer
+loads only after the page has loaded and the box is on screen. It leaves at `PASSPOP_END` (Feb 8 2027). docs/pass-popup.md
+
 ### No shared code on the Christmas Eve pages (Dec 24 2026)
 
 Matt: "make sure these pages are loading fast so that we can serve ads ... make sure none are using shared code". The language pages'

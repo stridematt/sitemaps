@@ -11,7 +11,10 @@
      real YouTube link, so they work without script too.
    - The box leaves by itself at LIVE_END, when Christmas Day is over in Hawaii. The row stays gone.
    A stream restarted on YouTube gets a new address: change its id in STREAMS.
+   Dec 24 2026 (Matt): on the hub and the language pages the Harry Potter box (hp-box.js) is in its place, and the hub's Watch Rally
+   live button is gone. The live box stays on the Christmas Eve pages (eveLive).
    Off switch: LIVE_ON. test/langlive.test.mjs    GA4: mc_live {language, place, page} */
+import { HP_ON, HP_END, HP_CSS, HP_HTML, HP_JS } from "./hp-box.js";
 export const LIVE_ON = true;
 export const LIVE_END = Date.UTC(2026, 11, 26, 10);
 export const STREAMS = [["english", "English", "vcYo67UEvMc"], ["spanish", "Spanish", "xjeJCwVCr3A"], ["french", "French", "b63o9AQzu-A"], ["german", "German", "sArJD6OyT5I"], ["portuguese", "Portuguese", "RK1wi1iG-TA"], ["japanese", "Japanese", "6T8seU8dXK0"]];
@@ -108,10 +111,8 @@ export function langLive(html, path, now = Date.now()) {
   try {
     const h = s.indexOf("</head>"), hs = s.indexOf('<section class="mc-hero"', h), he = s.indexOf("</section>", hs), z = s.indexOf("</main>", he);
     if (h < 0 || hs < 0 || he < 0 || z < 0) return s;
-    const live = now < LIVE_END, cut = he + 10;
-    let top = s.slice(h, cut);
-    if (live && !k) top = top.replace(/(<div class="mc-btns">)<a class="mc-btn"( href="\/christmas-eve-tracker"[^>]*>)(\s*(?:&#128642;|\u{1F682})?\s*)([^<]*)<\/a>/u, (m, a, b, i, t) => `${a}<a class="mc-btn lv-go" href="#rtt-lv" style="text-decoration:none!important">&#9654;&#65038; <span class="lv-w1">Watch Rally live</span><span class="lv-w2">Watch live</span></a><a class="mc-btn alt lv-t"${b}${i}<span class="lv-w1">${t}</span><span class="lv-w2">Follow Rally</span></a>`);
+    const hp = HP_ON && now < HP_END, cut = he + 10, top = s.slice(h, cut);
     const body = s.slice(cut).replace("p.appendChild(a); top.appendChild(p);", "p.appendChild(a);");   // the row
-    return s.slice(0, h) + ROW_CSS + (live ? LIVE_CSS : "") + top + (live ? liveBox(k) + LIVE_JS : "") + body;
+    return s.slice(0, h) + ROW_CSS + (hp ? HP_CSS : "") + top + (hp ? HP_HTML + HP_JS : "") + body;
   } catch (e) { console.log("lang live", e && e.message); return s; }
 }
