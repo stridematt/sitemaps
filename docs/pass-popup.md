@@ -499,3 +499,13 @@ trailer, a button to HBO Max on Prime Video and a button to the history of the H
   `hbo_max_click` and `affiliate_click` with `placement` `sitewide_popup`; the second button `passpop_click` with `link`
   `hogwarts_express`. `rally_pop_up_yt` and `rally_pop_up_click` are no longer sent. `rally_pass_pop` still counts openings.
 - `src/rally-out.js` (the live stream after a church link) is unchanged and now has its own end, `RALLY_OUT_END`.
+
+**Dec 24 2026, later (Matt: "mobile optimize it to drive engagement").** `popup_variant` is `hp2`.
+
+- **Phones:** the trailer runs edge to edge, the countdown is one line attached under it, the sheet is about 100px shorter, the sound
+  button is bigger and yellow, and a light passes over the main button twice (not with "reduce motion").
+- **The picture stays up until the trailer plays** (YouTube's own signal), comes back when it ends instead of YouTube's suggestions, and
+  covers YouTube's error screen; then a tap opens the trailer on YouTube. If the player sends no signals at all, it is shown after 4 seconds.
+- **The card waits for a full-screen ad** (`ins[id*="interstitial"]`) to close. An ad that opens after the card can still cover it.
+- **GA4:** new `passpop_video_end` and `passpop_video_error` (`code`); `passpop_video_play` has `method` `tap` or `youtube`.
+- **The trailer starts at 17 seconds** (`PASSPOP_START`), when the train is on the screen (Matt). "Turn on sound" goes back to that moment.

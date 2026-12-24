@@ -48,9 +48,9 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300, en
   const { w, d, card } = await run();
   assert.ok(card && card.classList.contains("on"), "opens");
   const view = w.__ev.find((e) => e[1] === "passpop_view")[2];
-  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "hp1"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
+  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "hp2"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
   assert.equal(w.__ev.filter((e) => e[1] === "rally_pass_pop").length, 1, "Matt's name for a view, once");
-  assert.match(card.querySelector("iframe").src, /5wUzpKCAD6k\?.*autoplay=1.*&mute=1&enablejsapi=1/, "the trailer starts muted"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_video_play"), "starting by itself is not a play");
+  assert.match(card.querySelector("iframe").src, /5wUzpKCAD6k\?.*autoplay=1.*&mute=1&enablejsapi=1/, "the trailer starts muted"); assert.match(card.querySelector("iframe").src, /start=17&/, "at the train"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_video_play"), "starting by itself is not a play");
   assert.ok(w.__ev.some((e) => e[1] === "view_promotion" && e[2].promotion_id === "harry_potter_hbo_popup" && e[2].creative_name === PASSPOP_VARIANT));
   assert.ok(w.dataLayer.some((e) => e.event === "rpp_passpop_view" && e.popup_variant === PASSPOP_VARIANT));
   assert.ok(d.querySelector("main").hasAttribute("inert")); assert.ok(!card.hasAttribute("inert")); assert.ok(d.documentElement.classList.contains("rpp-lock")); assert.equal(d.activeElement, card.firstChild);
@@ -96,7 +96,7 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
 { const { card, w } = await run({ before: (w) => { w.localStorage.setItem("rpp-until", String(Date.now() + 9e8)); w.localStorage.setItem("rpp-live-until", String(Date.now() + 9e8)); } }); assert.ok(card, "closing an earlier card does not hide this one"); w.close(); }
 { // reduced motion: a picture until tapped, then the player, with sound; closing takes the player away so the sound stops
   const { w, card } = await run({ before: (w) => { w.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) }); } }); assert.equal(card.querySelector("iframe"), null); card.querySelector(".rpp-play img").click(); assert.ok(!/mute=1/.test(card.querySelector("iframe").src));
-  const f = card.querySelector("iframe"); assert.ok(f.src.startsWith("https://www.youtube-nocookie.com/embed/" + PASSPOP_VIDEO + "?")); assert.ok(f.title); assert.ok(!card.querySelector(".rpp-play")); assert.ok(w.__ev.some((e) => e[1] === "passpop_video_play"));
+  const f = card.querySelector("iframe"); assert.ok(f.src.startsWith("https://www.youtube-nocookie.com/embed/" + PASSPOP_VIDEO + "?")); assert.ok(f.title); assert.ok(w.__ev.some((e) => e[1] === "passpop_video_play"));
   card.querySelector(".rpp-x").click(); assert.equal(card.querySelector("iframe"), null); w.close();
 }
 { // the countdown to the premiere (midnight Pacific), then "now streaming", then the weekly episodes
@@ -107,6 +107,18 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
   o = await see(Date.UTC(2027, 0, 10)); assert.match(o.n, /every Sunday through February 7/);
   { const { w, card } = await run({ at: T - 900, wait: 2600 }); assert.ok(card.querySelector(".rpp-cd").hidden, "turns over while open"); w.close(); }
 }
+{ // the picture covers the player until the trailer plays, comes back when it ends, and hides YouTube's error screen
+  const O = "https://www.youtube-nocookie.com", { w, card } = await run(), v = card.querySelector(".rpp-v"), f = () => card.querySelector("iframe");
+  const tell = (d) => w.dispatchEvent(new w.MessageEvent("message", { origin: O, source: f().contentWindow, data: JSON.stringify(d) }));
+  assert.ok(card.querySelector(".rpp-play")); assert.ok(!v.classList.contains("on")); assert.ok(card.querySelector(".rpp-snd").hidden);
+  tell({ event: "infoDelivery", info: { playerState: 3 } }); assert.ok(!v.classList.contains("on"), "still loading");
+  tell({ event: "infoDelivery", info: { playerState: 1 } }); assert.ok(v.classList.contains("on")); assert.equal(card.querySelector(".rpp-snd").hidden, false);
+  tell({ event: "infoDelivery", info: { playerState: 0 } }); assert.ok(!v.classList.contains("on")); assert.equal(f(), null); assert.ok(card.querySelector(".rpp-snd").hidden); assert.ok(w.__ev.some((e) => e[1] === "passpop_video_end"));
+  card.querySelector(".rpp-play").click(); assert.ok(!/mute=1/.test(f().src), "a tap plays with sound");
+  tell({ event: "onError", info: 150 }); assert.equal(f(), null); assert.ok(!v.classList.contains("on"));
+  let to = ""; w.open = (u) => { to = u; }; card.querySelector(".rpp-play").click(); assert.equal(to, "https://www.youtube.com/watch?v=" + PASSPOP_VIDEO + "&t=17s"); w.close();
+}
+{ const { card, w } = await run({ before: (w, d) => { const g = d.createElement("ins"); g.id = "gpt_unit_/1/x/interstitial_0"; g.getBoundingClientRect = () => ({ width: 390, height: 780 }); d.body.appendChild(g); } }); assert.equal(card, null, "waits for a full-screen ad to be closed"); w.close(); }
 { // the sound button: tells the player, then goes away
   const { w, card } = await run(); const b = card.querySelector(".rpp-snd"), said = []; b.hidden = false; card.querySelector("iframe").contentWindow.postMessage = (m) => said.push(JSON.parse(m).func || JSON.parse(m).event); b.click();
   assert.deepEqual(said, ["listening", "unMute", "seekTo", "playVideo"]); assert.ok(b.hidden); assert.ok(card.classList.contains("on")); assert.ok(w.__ev.some((e) => e[1] === "passpop_sound")); w.close();
