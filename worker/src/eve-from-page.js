@@ -8,6 +8,7 @@ import { renderGuide, GUIDE_TRADITIONS } from "./guide-page.js";
 import { renderChurch } from "./church-page.js";
 import { churchAssets, crumbsFor, US_STATES } from "./church-edge.js";
 import { withVideos } from "./church-videos.js";
+import { rightTown } from "./church-wrong-town.js";
 import { withProfile, guideServices, profileOf } from "./church-profiles.js";
 
 const ORIGIN = "https://www.rallytakesthetrain.com";
@@ -97,6 +98,7 @@ export function readCityPage(html, path) {
     // the page prints one address line; the structured parts are used when the list has them
     const m = /^(.*?),\s*([^,]+),\s*([A-Z]{2})\s+(\d{5})/.exec(o.address || "");
     const c = { church_id: o.page ? o.page.replace(/^.*\//, "") : slugify(name) + "-" + id, name, short_name: null, page_path: o.page || null, status: "live", street: a.streetAddress && a.addressLocality ? a.streetAddress : m ? m[1] : a.streetAddress || o.address || "", locality: a.addressLocality || (m ? m[2] : cityCrumb[0]), region: a.addressRegion || (m ? m[3] : region), postal_code: a.postalCode || (m ? m[4] : ""), website: web(o.website) || web(f.url && !String(f.url).startsWith(ORIGIN) ? f.url : ""), area: o.area && o.area !== cityCrumb[0] ? o.area : "", lat: f.geo ? f.geo.latitude : null, lng: f.geo ? f.geo.longitude : null, denomination: o.denomination, prof: { tradition: o.tradition }, last: o.last || "", directions: o.address || "" };
+    if (m && m[3] !== region && US_STATES[m[3]] && nameKey(m[2]) === nameKey(cityCrumb[0])) c.away = true;
     churches.push(c); byKey.set(k, c); return c;
   };
   const addService = (c, date, time, title, note, iso) => {
@@ -251,6 +253,7 @@ export function readChurchPage(html, churchId, folder = "churches") {
   const near = [];
   if (!P.city) for (const m of one(/<div class="near">([\s\S]*?)<\/div>/, body).matchAll(/<a href="(\/churches(?:-[a-z-]+)?\/[a-z0-9-]+)"[^>]*><b>([\s\S]*?)<\/b>([\s\S]*?)<\/a>/g)) {
     const km = /([\d.]+) km away/.exec(m[3]), times = [...new Set([...m[3].matchAll(/<time datetime="2026-12-24T[^"]*">([^<]*)<\/time>/g)].map((x) => abroad ? clock(text(x[1])) : text(x[1])))];
+    if (rightTown(m[1].replace(/^.*\//, ""))) continue;   // a church of that town's name in another state (church-wrong-town.js)
     near.push({ slug: m[1].replace(/^.*\//, ""), name: text(m[2]), page: m[1], km: km ? +km[1] : null, times });
   }
   const sub = text(one(/<p class="sub">([\s\S]*?)<\/p>/, body)).split(" · "), trad = text(one(/<th scope="row">Tradition<\/th><td>([\s\S]*?)<\/td>/, body));

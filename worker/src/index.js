@@ -36,6 +36,7 @@ import { bannerNote as _bn, churchLayer } from "./church-edge.js";
 import { cityGuideLayer, tidyGuidePost, NYC_GUIDE } from "./city-guide-edge.js";
 import { patchAbroadGuide } from "./church-profiles.js";
 import { kirchenLayer } from "./kirchen-page.js";
+import { eveTimes, eveTimesNote } from "./eve-times.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
 import { vfSection, vfTermFromPath } from "./viator-fallback.js";
 import { RF_CSS, rfGuideHtml, rfLinksHtml, rfLiveCities } from "./region-footer.js";
@@ -14213,11 +14214,13 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
           let out = mdRobots(slimStyles(html));
           // Dec 4 2026: church pages built from the database (src/church-edge.js), only for churches flagged design='edge1' (or ?rtt-edge=1 to preview)
           let churchHow = null, churchPrev = false;
+          try { out = eveTimes(out, new URL(req.url).pathname); } catch (e) { console.log("eve times", e && e.message); }   // Dec 24 2026: France, UK and Sweden checked against today's church calendars, before the church layer reads the page (eve-times.js)
           try { if (/^\/churches(-ireland|-uk|-new-zealand|-canada|-australia)?\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const cl = await churchLayer(out, new URL(req.url), env, ctx, env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id); out = cl.html; churchHow = cl.how; churchPrev = !!cl.preview; var churchErr = cl.err || null; } } catch (e) { console.log("church layer", e && e.message); }
           // Dec 4 2026: city guides kept in step with the database for cities that opt in (src/city-guide-edge.js)
           let guideHow = null;
           try { if (/^\/christmas-eve-services\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const gl = await cityGuideLayer(out, new URL(req.url), env, ctx); out = gl.html; guideHow = gl.how; if (gl.preview) churchPrev = true; }
             if (NYC_GUIDE.test(new URL(req.url).pathname) && !/^guide-edge/.test(guideHow || "")) { try { out = tidyGuidePost(out); } catch (e) { console.log("guide tidy", e && e.message); } } } catch (e) { console.log("guide layer", e && e.message); }
+          try { out = eveTimesNote(out, new URL(req.url).pathname); } catch (e) {}
           try { out = patchAbroadGuide(out, new URL(req.url).pathname); } catch (e) { console.log("abroad guide", e && e.message); }   // Dec 21 2026: corrected church times (church-profiles.js)
           try { out = kirchenLayer(out, new URL(req.url).pathname); } catch (e) { console.log("kirchen page", e && e.message); }   // Dec 24 2026: German church pages, redesigned one at a time (kirchen-page.js)
           try { out = wkInbound(out, new URL(req.url).pathname); } catch (e) { console.log("wk inbound", e && e.message); }
