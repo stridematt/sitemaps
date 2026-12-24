@@ -513,3 +513,15 @@ trailer, a button to HBO Max on Prime Video and a button to the history of the H
 **Dec 24 2026 (Matt: "make the button get 7 day hbo max free trial").** `popup_variant` is `hp3`. The button says "Get 7 Day HBO Max Free
 Trial", with who it is for and that it renews under it. Amazon starts and stops this offer: when it ends, set `PASSPOP_TRIAL` to `false`
 and the button goes back to "Get HBO Max on Prime Video".
+
+## Dec 24 2026: the same card as a box on the Merry Christmas pages
+
+Matt: replace Rally's live video on https://www.rallytakesthetrain.com/merry-christmas-in-different-languages and all 103 language pages with "a
+harry potter widget with all of the same features as the pop up". `src/hp-box.js`, placed by `src/lang-live.js`.
+
+- Trailer, countdown, both buttons, terms and dates are imported from `passpop.js`: change them there and both follow.
+- The trailer starts muted from 0:17 two seconds after the page has loaded, when half of it is on screen, and pauses when scrolled away.
+- Once a visitor has seen the box, the pop-up does not open on that page.
+- The hub's "Watch Rally live" button is gone; its link to the Christmas Eve tracker is back as it was. The live box stays on the Christmas Eve pages.
+- GA4: `hp_box_view`, `hp_box_play`, `hp_box_sound`, `hp_box_end`, `hp_box_error`, `hp_box_click`; the HBO button also sends `hbo_max_click` and
+  `affiliate_click` with `placement` `language_page_box`. Off switch: `HP_ON`.
