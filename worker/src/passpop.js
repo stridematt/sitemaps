@@ -50,9 +50,10 @@ export const PASSPOP_SKIP = /^\/(config|cart|checkout|commerce|account|s|api|sta
 /* Dec 23 2026, later (Matt: "make it better"): the takeoff countdown (then "On his way"), when Rally reaches the visitor's
    own time zone (the tracker's rule: just after midnight there), a sound button, and a night sky round the video. */
 export const PASSPOP_TAKEOFF = Date.UTC(2026, 11, 24, 9, 15);
-export const PASSPOP_VARIANT = "live2";
+// Dec 23 2026, 10:54 PM (Matt: "change main button from subscribe to watch live on youtube")
+export const PASSPOP_VARIANT = "live3";
 export const PASSPOP_VIDEO = "vcYo67UEvMc";
-export const PASSPOP_SUB = "https://www.youtube.com/@rallytakesthetrain?sub_confirmation=1";
+export const PASSPOP_WATCH = "https://www.youtube.com/watch?v=" + PASSPOP_VIDEO;
 export const PASSPOP_EXPRESS = "/christmas-eve-tracker";
 export const PASSPOP_END = Date.UTC(2026, 11, 25, 12);
 export const PASSPOP_GIFTS = "/best-christmas-gifts-for-kids";
@@ -66,7 +67,7 @@ export const PASSPOP_CARD = `<div class="rpp-c rpp-w" role="dialog" aria-modal="
   + `<div class="rpp-b"><p class="rpp-lv"><b><span aria-hidden="true"></span>Live now</b><i class="rpp-tk"></i></p>`
   + `<h2 id="rpp-h">Track Santa\u2019s helper Rally the corgi live this Christmas Eve</h2>`
   + `<p class="rpp-n" id="rpp-n"><b>On Rally\u2019s Christmas Eve Express.</b> <i>229 cities in 104 countries, with Merry Christmas and a fun fact along the way.</i> <span class="rpp-wh"></span></p>`
-  + `<a class="rpp-go" href="${PASSPOP_SUB}" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#b3202a"/></svg>Subscribe on YouTube<span class="rpp-sr"> (opens in a new tab)</span></a>`
+  + `<a class="rpp-go" href="${PASSPOP_WATCH}" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#b3202a"/></svg>Watch live on YouTube<span class="rpp-sr"> (opens in a new tab)</span></a>`
   + `<a class="rpp-free" href="${PASSPOP_EXPRESS}" data-google-vignette="false">Open the Christmas Eve Express</a>`
   + `<button type="button" class="rpp-no">Not now</button></div>`
   + `</div>`;
@@ -230,7 +231,7 @@ root=D.createElement("div");root.className="rpp";root.innerHTML=${JSON.stringify
 paint();tick=setInterval(paint,1000);var still=(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches)||(navigator.connection&&navigator.connection.saveData);if(!still)play(root.querySelector(".rpp-play"),1);
 if(BASE.device==="phone"&&!(W.matchMedia&&W.matchMedia("(prefers-reduced-motion:reduce)").matches))drag(root.firstChild);
 root.addEventListener("click",function(e){var t=e.target,pl=t.closest(".rpp-play");if(pl)return play(pl);var sn=t.closest(".rpp-snd");if(sn)return sound(sn);if(t===root)return close("outside");if(t.closest(".rpp-x"))return close("x");if(t.closest(".rpp-no"))return close("not_now");
-var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-live-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link:a.classList.contains("rpp-go")?"subscribe":"express",link_url:a.getAttribute("href"),time_open_s:secs()});ev(a.classList.contains("rpp-go")?"rally_pop_up_yt":"rally_pop_up_click",{link_url:a.getAttribute("href"),time_open_s:secs()});promo("select_promotion");if(a.target==="_blank")setTimeout(function(){close("click")},0)}});
+var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-live-until",String(Date.now()+CFG.clickDays*864e5));ev("passpop_click",{link:a.classList.contains("rpp-go")?"watch":"express",link_url:a.getAttribute("href"),time_open_s:secs()});ev(a.classList.contains("rpp-go")?"rally_pop_up_yt":"rally_pop_up_click",{link_url:a.getAttribute("href"),time_open_s:secs()});promo("select_promotion");if(a.target==="_blank")setTimeout(function(){close("click")},0)}});
 D.addEventListener("keydown",key,true);
 requestAnimationFrame(function(){root.classList.add("on");try{root.firstChild.focus({preventScroll:true})}catch(e){}});
 ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});ev("rally_pass_pop",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}

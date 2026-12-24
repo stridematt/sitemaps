@@ -467,3 +467,7 @@ and `time_open_s`. `passpop_click` is still sent for both, so do not add the thr
 **Later that night (Matt: "make it better").** `popup_variant` is `live2`. A countdown to takeoff (9:15 UTC on Dec 24, from
 the Express page's own data), then "Rally is on his way". A line for the visitor's own time zone: he arrives just after
 midnight there, going into Christmas Day. A "Turn on sound" button (GA4 `passpop_sound`). A night sky round the video.
+
+**Dec 23 2026, 10:54 PM.** The main button is "Watch live on YouTube" and opens the stream (`PASSPOP_WATCH`, built from
+`PASSPOP_VIDEO`); it was Subscribe. `popup_variant` is `live3`. `rally_pop_up_yt` now counts presses of this button, and
+`passpop_click` has `link` `watch`.

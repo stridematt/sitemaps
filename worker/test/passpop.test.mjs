@@ -1,7 +1,7 @@
 // The pass pop-up (src/passpop.js, Dec 16 2026). Run: node test/passpop.test.mjs
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_GIFTS, PASSPOP_DECOR, PASSPOP_VARIANT, PASSPOP_ASK, PASSPOP_THANKS, PASSPOP_HOOK, PASSPOP_CONSENT, PASSPOP_SUB, PASSPOP_EXPRESS, PASSPOP_VIDEO, PASSPOP_END, PASSPOP_ASK_ON } from "../src/passpop.js";
+import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_GIFTS, PASSPOP_DECOR, PASSPOP_VARIANT, PASSPOP_ASK, PASSPOP_THANKS, PASSPOP_HOOK, PASSPOP_CONSENT, PASSPOP_WATCH, PASSPOP_EXPRESS, PASSPOP_VIDEO, PASSPOP_END, PASSPOP_ASK_ON } from "../src/passpop.js";
 const page = '<html><head><title>x</title></head><body><main style="height:4000px">hi</main></body></html>';
 
 // where it goes: never on a Christmas train page (Matt: "do not show on any christmas trains pages"), nor on buying pages
@@ -19,7 +19,7 @@ assert.notEqual(passpopInject(page, "/best-christmas-gifts-for-kids"), page, "th
 const card = new JSDOM(PASSPOP_CARD).window.document;
 assert.equal(card.querySelector("h2").textContent, "Track Santa\u2019s helper Rally the corgi live this Christmas Eve");
 assert.match(card.querySelector("#rpp-n").textContent, /^On Rally\u2019s Christmas Eve Express\./); assert.equal(PASSPOP_VIDEO, "vcYo67UEvMc", "the live stream");
-{ const g = card.querySelector("a.rpp-go"); assert.equal(g.getAttribute("href"), PASSPOP_SUB); assert.match(PASSPOP_SUB, /@rallytakesthetrain\?sub_confirmation=1$/); assert.match(g.textContent, /^Subscribe on YouTube/); assert.equal(g.target, "_blank"); assert.equal(g.rel, "noopener"); }
+{ const g = card.querySelector("a.rpp-go"); assert.equal(g.getAttribute("href"), PASSPOP_WATCH); assert.equal(PASSPOP_WATCH, "https://www.youtube.com/watch?v=vcYo67UEvMc"); assert.match(g.textContent, /^Watch live on YouTube/); assert.equal(g.target, "_blank"); assert.equal(g.rel, "noopener"); }
 assert.equal(card.querySelector("a.rpp-free").getAttribute("href"), PASSPOP_EXPRESS); assert.equal(PASSPOP_EXPRESS, "/christmas-eve-tracker");
 assert.equal(card.querySelectorAll("a[href],button").length, 6); assert.equal(card.querySelectorAll("iframe").length, 0, "no player until the card opens");
 assert.equal(PASSPOP_END, Date.parse("2026-12-25T04:00:00-08:00")); assert.equal(PASSPOP_ASK_ON, false);
@@ -48,7 +48,7 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300, en
   const { w, d, card } = await run();
   assert.ok(card && card.classList.contains("on"), "opens");
   const view = w.__ev.find((e) => e[1] === "passpop_view")[2];
-  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "live2"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
+  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "live3"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
   assert.equal(w.__ev.filter((e) => e[1] === "rally_pass_pop").length, 1, "Matt's name for a view, once");
   assert.match(card.querySelector("iframe").src, /vcYo67UEvMc\?.*autoplay=1.*&mute=1&enablejsapi=1/, "the stream starts muted"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_video_play"), "starting by itself is not a play");
   assert.ok(w.__ev.some((e) => e[1] === "view_promotion" && e[2].promotion_id === "christmas_express_popup" && e[2].creative_name === PASSPOP_VARIANT));
@@ -82,7 +82,7 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
   const { w, card } = await run();
   card.querySelector(".rpp-go").addEventListener("click", (e) => e.preventDefault()); card.querySelector(".rpp-go").click();
   assert.ok(+w.localStorage.getItem("rpp-live-until") - Date.now() > 29 * 864e5);
-  const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; assert.equal(w.__ev.filter((e) => e[1] === "rally_pop_up_yt").length, 1); assert.ok(!w.__ev.some((e) => e[1] === "rally_pop_up_click")); assert.equal(ck.link, "subscribe"); assert.equal(ck.link_url, PASSPOP_SUB); assert.ok(ck.time_open_s >= 0); assert.equal(ck.page_type, "other");
+  const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; assert.equal(w.__ev.filter((e) => e[1] === "rally_pop_up_yt").length, 1); assert.ok(!w.__ev.some((e) => e[1] === "rally_pop_up_click")); assert.equal(ck.link, "watch"); assert.equal(ck.link_url, PASSPOP_WATCH); assert.ok(ck.time_open_s >= 0); assert.equal(ck.page_type, "other");
   assert.ok(w.__ev.some((e) => e[1] === "select_promotion" && e[2].promotion_id === "christmas_express_popup")); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close"), "a click is not a close");
   await new Promise((r) => setTimeout(r, 20)); assert.ok(!card.classList.contains("on"), "YouTube opened in a new tab, so the card goes"); assert.ok(+w.localStorage.getItem("rpp-live-until") - Date.now() > 29 * 864e5, "still 30 days"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close")); w.close();
 }
