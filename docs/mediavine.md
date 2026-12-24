@@ -585,6 +585,9 @@ mediavine in bulk". `worker/src/eve-ads.js` runs on every page `isEveSection` kn
 - The book reader moves from under the title to the foot of the page (`BOOK_LAST`).
 - Slots are in the page, between whole sections or whole church cards: 5 to 10, widest spacing that still gives five. The heading
   script in `mediavine.js` tops up to 10 (`window.rttEve`) and never puts one straight after a title block.
+- One slot sits straight under the night-sky banner on every page that has one (Matt, Dec 24: "between the section where the h1 /
+  trees are and the section below"), with 275px kept for it (`rtt-eve-top`). Folder index pages and the add form have no banner.
+- The banner is at most 1000px wide on a computer. It was as wide as the screen at a fixed height, which cropped the train away.
 - On a computer the content sits in one `mv-dual-edge` wrapper, at most 1000px wide (860px on state and tradition pages).
 - Fewer than five by nature: folder index pages with only a few posts, empty page 2s, and a few very short town lists.
 - `/christmas-eve-services-near-me` has its own places (`nearMe`): its main parts, and inside the browse list and the A to Z of

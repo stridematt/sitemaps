@@ -33,7 +33,11 @@ export const EVE_CSS = '<style id="rtt-eve-mv">.rtt-house-ad,.rtt-ad-gifts,aside
   + 'aside.rtt-ad.rtt-ad--mv:has(*){margin:28px auto!important;max-width:100%;text-align:center;overflow:hidden}'
   + 'aside.rtt-ad.rtt-ad--mv{border:0!important;background:none!important;box-shadow:none!important;padding:0!important}aside.rtt-ad.rtt-ad--mv:not(:has(*)){margin:0!important;height:0!important;min-height:0!important}'
   + 'aside.rtt-ad.rtt-ad--mv{grid-column:1/-1;flex:0 0 100%}'
-  + '@media(min-width:1200px){.cev2.c2q.mv-dual-edge,.cev2>.ch.mv-dual-edge{width:auto!important;max-width:1000px!important;margin-left:auto!important;margin-right:auto!important}.blog-item-inner-wrapper:has(.cev.mv-dual-edge){width:auto!important;max-width:860px!important;margin-left:auto!important;margin-right:auto!important}}</style>'
+  + 'html:not(.rtt-adfree):not(.rtt-kids-mode) aside.rtt-ad.rtt-ad--mv.rtt-eve-top{display:block!important;height:auto!important;min-height:275px!important;margin:22px auto!important;clear:both}'
+  // the banner was as wide as the screen with a fixed height, so its scene was zoomed until only a tree was left on a big screen
+  + '@media(min-width:1000px){html:root body.view-item.xh-cev.xh-cev .blog-item-top-wrapper.blog-item-top-wrapper.blog-item-top-wrapper{box-sizing:border-box!important;width:100%!important;max-width:1000px!important;margin:22px auto!important;padding-left:56px!important;padding-right:56px!important;border-radius:22px!important;--xh-scene:176px}}'
+  + '@media(min-width:768px){.blog-item-inner-wrapper:has(.cev.mv-dual-edge){width:auto!important;max-width:860px!important;margin-left:auto!important;margin-right:auto!important}}'
+  + '@media(min-width:1200px){.cev2.c2q.mv-dual-edge,.cev2>.ch.mv-dual-edge{width:auto!important;max-width:1000px!important;margin-left:auto!important;margin-right:auto!important}}</style>'
   + '<script data-cfasync="false" id="rtt-eve-flag">window.rttEve=1;document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest("[class*=chips]")))return;'
   + 'setTimeout(function(){[].forEach.call(document.querySelectorAll(".c2-card+aside.rtt-ad--mv,.ch+aside.rtt-ad--mv"),function(a){var p=a.previousElementSibling,n=0;while(p&&!/rtt-ad/.test(p.className)){if(p.offsetHeight)n++;p=p.previousElementSibling}a.style.display=n>1?"":"none"})},300)},true)</script>';   // a filter hides cards: a slot with fewer than two left above it steps aside
 
@@ -141,6 +145,18 @@ function nearMe(html) {
   return within(html, "all-cities", every(/<\/details>(?=\s*<details\b[^>]*class="xn-az__c")/g, 18, 12));
 }
 
+/* Dec 24 2026 (Matt, with a screenshot: "we need an ad on all christmas eve services pages between the section where the h1 / trees
+   are and the section below"): one slot straight under the night-sky banner, with its room kept so nothing jumps when it fills.
+   Pages with no banner (folder index pages, the add form) have no such place. */
+const TOP = SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-eve-top"');
+function topSlot(html) {
+  const m = /<div\b[^>]*\bclass="blog-item-top-wrapper[^"]*"[^>]*>|<div\b[^>]*\bid="xn-night"[^>]*>/.exec(html);
+  if (!m || html.includes("rtt-eve-top")) return html;
+  const k = kids(html, m.index + m[0].length); if (!k) return html;
+  const e = html.indexOf(">", k.end) + 1;
+  return html.slice(0, e) + TOP + html.slice(e);
+}
+
 export function eveAds(html, noHouse = "") {
   let out = String(html);
   if (out.includes('id="rtt-eve-mv"') || !out.includes("</head>")) return out;
@@ -164,12 +180,13 @@ export function eveAds(html, noHouse = "") {
         const at = places(out, k.list), cut = k.list.filter((b) => DEAD.test(b.cls));
         const ed = at.map((x) => [x, x, SLOT]).concat(cut.map((b) => [b.s, b.e, ""])).sort((a, b) => b[0] - a[0] || b[1] - a[1]);
         for (const [s, e, t] of ed) out = out.slice(0, s) + t + out.slice(e);
-        if (!/\bmv-dual-edge\b/.test(out.slice(m.index, from))) out = out.slice(0, m.index) + m[0].replace(/\bclass="/, 'class="mv-dual-edge ') + out.slice(from);
+        if (!/\bmv-dual-edge\b/.test(out.slice(m.index, from))) out = out.slice(0, m.index) + m[0].replace(/\bclass="([^"]*)"/, 'class="$1 mv-dual-edge"') + out.slice(from);
       }
     } else if (!m) out = nearMe(lists(out));
   }
   // "See more churches" folds the rest of a long list: a slot after every fourth card in there, seen only once it is opened
   out = out.replace(/<details\b[^>]*class="[^"]*\bc2q-more-ch\b[\s\S]*?<\/details>/g, (d) => { let n = 0, made = 0; return d.replace(/<\/article>(\s*)(?=<article class="c2-card")/g, (a) => (++n % 4 === 0 && made++ < 8 ? a + SLOT : a)); });
+  if (/\bclass="(?:[^"]*\s)?(?:cev2|cev|cp)[\s"]|id="rtt-christmas-eve-services"/.test(out)) out = topSlot(out);
   const h = out.indexOf("</head>"), be = /<body\b[^>]*>/.exec(out);
   const [css, js] = String(noHouse).split("\n<script");
   if (js && be && be.index > h) { const p = be.index + be[0].length; out = out.slice(0, p) + "<script" + js + out.slice(p); }

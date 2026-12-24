@@ -17,7 +17,7 @@ test("house ads and the dead AdSense code leave the page", () => {
   assert.equal(eveAds(o, MV_NOHOUSE), o, "a second pass changes nothing");
 });
 test("a church page: five or more slots, never beside each other or after the title block, the book last, all text kept", () => {
-  const o = eveAds(church), b = o.slice(o.indexOf('<div class="cev2"')), k = kids(b, b.indexOf('class="mv-dual-edge ch">') + 24).list.filter((x) => x.tag !== "script");
+  const o = eveAds(church), b = o.slice(o.indexOf('<div class="cev2"')), k = kids(b, b.indexOf('class="ch mv-dual-edge">') + 24).list.filter((x) => x.tag !== "script");
   const s = k.map((x) => /mv-ad-slot/.test(x.cls));
   assert.ok(count(o) >= EVE_MIN && count(o) <= EVE_MAX, String(count(o)));
   assert.ok(!s[0] && !s[1], "no slot around the title block"); assert.ok(!s.some((x, i) => x && s[i + 1]));
@@ -46,4 +46,11 @@ test("wiring: the whole section runs it, and the slot script knows these pages",
 test("the near me page: slots before its main parts and inside its two long lists", () => {
   const o = eveAds(page(`<article id="rtt-christmas-eve-services"><section id="xn-results">r</section><section id="map">m</section><section id="by-state"><h2>Browse</h2>${'<h3 class="xn-grp">A</h3><ul class="xn-list"><li>x</li></ul>'.repeat(21)}</section></article><article><section id="faq">q</section><section id="all-cities">${'<details class="xn-az__c"><summary>s</summary></details>'.repeat(100)}</section></article>`));
   assert.equal(count(o), 5 + 6 + 5); assert.doesNotMatch(o, /<\/aside>\s*<aside/);
+});
+test("one slot straight under the banner, before the page's first section, once; none where there is no banner", () => {
+  const bn = '<div class="blog-item-top-wrapper"><div class="blog-item-title"><h1>T</h1></div></div>', o = eveAds(church.replace('<div class="cev2"', bn + '<div class="blog-item-content e-content"><div class="cev2"').replace("</body>", "</div></body>"));
+  assert.match(o, /<h1>T<\/h1><\/div><\/div><aside class="rtt-ad rtt-ad--mv mv-ad-slot rtt-eve-top"[^>]*><\/aside><div class="blog-item-content/);
+  assert.equal((o.match(/ rtt-eve-top"/g) || []).length, 1); assert.ok(!/ rtt-eve-top"/.test(eveAds(church)));
+  const near = eveAds(page('<article id="rtt-christmas-eve-services"><div id="xn-night"><h1>N</h1></div><div id="find">f</div><section id="by-state"></section></article>'));
+  assert.match(near, /<\/h1><\/div><aside class="[^"]*rtt-eve-top"[^>]*><\/aside><div id="find">/);
 });
