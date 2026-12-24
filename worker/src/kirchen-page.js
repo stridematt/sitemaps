@@ -10,6 +10,7 @@
    test/kirchen.test.mjs, docs/christmas-eve-services-system.md */
 import { CHURCH_CSS, MV_SLOT, FONTS_URL } from "./church-page.js";
 import { applyChurchPage } from "./church-edge.js";
+import { kirchenTimes } from "./kirchen-times.js";
 
 const ORIGIN = "https://www.rallytakesthetrain.com";
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -159,5 +160,5 @@ export function kirchenLayer(html, path) {
     return j > 0 ? out.slice(0, i) + out.slice(j + HOUSE[1].length) : out;
   }
   for (const s of Object.keys(PAGES)) if (PAGES[s].linkFix && html.includes(DIR + s)) html = PAGES[s].linkFix(html, DIR + s);
-  return html;
+  return kirchenTimes(html, p);
 }
