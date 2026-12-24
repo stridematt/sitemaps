@@ -14,7 +14,9 @@
       banner is the fallback if that never loads.
 
    Kept: header, menu and search, footer, Google Analytics, privacy choices, the pass check, Mediavine.
-   Not on this page any more: the pop-ups (pass, email, gift, Christmas Live, boarding pass), the bell, the planner pill,
+   Dec 24 2026 (Matt: "yes i want that pop up on all"): the Christmas Eve Express pop-up (passpop.js) is back, here and on
+   the Christmas Eve pages.
+   Not on this page any more: the other pop-ups (email, gift, Christmas Live, boarding pass), the bell, the planner pill,
    the phone invite bar, the Meta, TikTok and Tag Manager tags, Squarespace's own visit count and cart script.
    Off switch: LEAN_ON = false. If a piece it needs is missing (the page or the header was rebuilt), the page is served
    as it was. test/langhublean.test.mjs */
@@ -43,7 +45,7 @@ export const KEEP = [
   // scripts
   "reserveSpaceForHeader.js", "var SK='rtt-nav-v2'", "localStorage.setItem('rtt_notrack'", "gtag('config', 'G-XZGK9M350Q'", "if(w.__rtlMm",
   'getElementById("gdprVerifier")', "document.querySelector('.rtt-ft')", 'id="rtt-free-link"', 'id="rtt-ft-bf"', 'id="rtt-mv-af"', 'id="rtt-mv-js"',
-  'id="rtt-lh-js"', 'id="rtt-mm2"', 'id="rtt-ss0"', 'id="rtt-hn"', 'type="speculationrules"',
+  'id="rtt-lh-js"', 'id="rtt-passpop"', 'id="rtt-passpop-css"', 'id="rtt-mm2"', 'id="rtt-ss0"', 'id="rtt-hn"', 'type="speculationrules"',
 ];
 const KEEP_SRC = /googletagmanager\.com\/gtag\/js|\/cdn-cgi\//;
 const KEEP_CSS = /versioned-site-css|versioned-assets\/[^"']*static\.css|\/custom-css\//;
@@ -78,7 +80,7 @@ const nearTop = (attrs, body) => attrs + " " + body.slice(0, 900);
    shared code"): the whole Christmas Eve section, about 21,400 pages, gets the same treatment (eve = true, from siteDiet).
    Their own scripts and styles are all inside <main>. EVE_KEEP adds what the section needs outside it; pages that are not in
    English keep the footer's translator too (EVE_LANG). docs/mediavine.md */
-export const EVE_KEEP = ['id="rtt-eve-mv"', 'id="rtt-eve-flag"'];
+export const EVE_KEEP = ['id="rtt-eve-mv"', 'id="rtt-eve-flag"', 'id="rtt-rout"', 'id="rtt-rout-css"'];
 const EVE_LANG = ['id="rtt-ft-i18n"'];
 const EVE_OWN = /class="(?:[^"]*\s)?(?:cev2|cev|cevf|cp|blog-list)[\s"]|id="rtt-christmas-eve-services"/;
 // the page-turning book reader on church pages (45 KB of markup, styles and script in every page): its cover instead

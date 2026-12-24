@@ -52,6 +52,7 @@ import { GUIDE_VOICE, GUIDE_VOICE_UNTIL } from "./guide-voice.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
+import { rallyOut } from "./rally-out.js";   // Dec 24 2026: a tap on a church link turns our tab into Rally's live stream
 import { passpopInject } from "./passpop.js";   // Dec 16 2026: the pass pop-up (docs/pass-popup.md)
 import { adsenseOff, asScrub, AS_SINCE } from "./adsense-off.js";
 import { cmpClear } from "./cmp-clear.js";   // Dec 18 2026   // Dec 18 2026: AdSense off at Mediavine launch
@@ -12020,7 +12021,7 @@ function noAdTips(html) {
 }
 function siteDietOnly(html, p) {
   const mu = MUSEUM_PATH_RE.test(p);
-  if (isEveSection(p)) { try { html = eveAds(html, MV_NOHOUSE); } catch (e) { console.log("eve ads", e && e.message); } }
+  if (isEveSection(p)) { try { html = eveAds(html, MV_NOHOUSE); html = rallyOut(html); } catch (e) { console.log("eve ads", e && e.message); } }
   return mvInject(cookieSlim(noSticky(noAdTips(html))).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
     for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? (mu && sig === "var PROMOS=[" ? noBookPromo(m) : m) : "";
