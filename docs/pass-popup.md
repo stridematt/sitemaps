@@ -522,6 +522,11 @@ harry potter widget with all of the same features as the pop up". `src/hp-box.js
 - Trailer, countdown, both buttons, terms and dates are imported from `passpop.js`: change them there and both follow.
 - The trailer starts muted from 0:17 two seconds after the page has loaded, when half of it is on screen, and pauses when scrolled away.
 - Once a visitor has seen the box, the pop-up does not open on that page.
-- The hub's "Watch Rally live" button is gone; its link to the Christmas Eve tracker is back as it was. The live box stays on the Christmas Eve pages.
+- The hub's "Watch Rally live" button is gone; its link to the Christmas Eve tracker is back as it was.
 - GA4: `hp_box_view`, `hp_box_play`, `hp_box_sound`, `hp_box_end`, `hp_box_error`, `hp_box_click`; the HBO button also sends `hbo_max_click` and
   `affiliate_click` with `placement` `language_page_box`. Off switch: `HP_ON`.
+
+**Dec 24 2026, later (Matt: "swap it on every christmas eve page too").** `eveLive` gives the same box on every Christmas Eve page with a banner,
+between the same two ad slots, in the page's language (15 languages, `src/hp-words.js`; the book's own title in each). In other languages the
+premiere is shown in the visitor's own time. `placement` is `eve_page_box`. The terms say it is a US offer, everywhere. Rally's stream after
+a church link (`rally-out.js`) is unchanged. `HP_ON = false` brings the live box back until `LIVE_END`.

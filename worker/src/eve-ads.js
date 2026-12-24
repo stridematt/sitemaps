@@ -158,7 +158,8 @@ function nearMe(html) {
    are and the section below"): one slot straight under the night-sky banner, with its room kept so nothing jumps when it fills.
    Pages with no banner (folder index pages, the add form) have no such place. */
 const TOP = SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-eve-top"'), TOP2 = SLOT.replace('mv-ad-slot"', 'mv-ad-slot rtt-eve-top rtt-eve-top2"');
-/* Later on Dec 24 (Matt): Rally's live card goes under that slot, in the page's language, with another slot under the card. */
+/* Later on Dec 24 (Matt): a card goes under that slot, in the page's language, with another slot under the card: first Rally's live
+   card, now the Harry Potter box (hp-box.js, until HP_END). */
 const tongue = (html) => (/<div\b(?=[^>]*\bclass="(?:[^"]*\s)?(?:cev2|cev|cp)[\s"])[^>]*\blang="([a-zA-Z-]+)"/.exec(html) || [])[1];
 function topSlot(html) {
   const m = /<div\b[^>]*\bclass="blog-item-top-wrapper[^"]*"[^>]*>|<div\b[^>]*\bid="xn-night"[^>]*>/.exec(html);

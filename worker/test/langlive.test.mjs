@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { langLive, eveLive, LIVE_WORDS, STREAMS, LIVE_END, LIVE_JS } from "../src/lang-live.js";
-import { HP_END } from "../src/hp-box.js";
+import { HP_END, hpBox } from "../src/hp-box.js";
+import { HP_WORDS } from "../src/hp-words.js";
+import { HP_END as END2 } from "../src/hp-box.js";
 const HUB = "/merry-christmas-in-different-languages", NOW = LIVE_END - 1e6;
 const doc = '<html><head></head><body><main id="page"><section class="mc-hero"><h1>x</h1></section><aside class="rtt-ad"></aside><p>keep</p></main><script>p.appendChild(a); top.appendChild(p);</script></body></html>';
 const first = (h) => (h.match(/class="lv-p" data-id="([^"]+)"/) || [])[1];
@@ -21,8 +23,10 @@ test("after the last episode the box is gone and so is the row; other pages are 
   assert.equal(langLive(doc, "/christmas-eve-tracker", NOW), doc); assert.equal(langLive("<p>x</p>", HUB, NOW), "<p>x</p>");
   new Function(LIVE_JS.replace(/^<script[^>]*>|<\/script>$/g, ""));
 });
-test("Christmas Eve pages: the box is written in the page's language and starts on its stream", () => {
-  const o = eveLive("de-CH", NOW); assert.match(o, /Live ansehen auf<\/small> <b>Französisch/); assert.equal(first(o), "sArJD6OyT5I"); assert.doesNotMatch(o, /Watch live in|Tap a language/);
-  assert.equal(first(eveLive("sv-SE", NOW)), "vcYo67UEvMc"); assert.match(eveLive("nn-NO", NOW), /DIREKTE/); assert.match(eveLive(undefined, NOW), /Tap a language/); assert.equal(eveLive("de", LIVE_END), "");
+test("Christmas Eve pages: the Harry Potter box, in the page's language", () => {
+  const o = eveLive("de-CH", NOW); assert.match(o, /lang="de"/); assert.match(o, /Harry Potter und der Stein der Weisen/); assert.match(o, /data-aff="eve_page_box"/); assert.doesNotMatch(o, /Rally|Christmas Day|new subscribers/);
+  assert.match(eveLive("nn-NO", NOW), /de vises stein/); assert.match(eveLive(undefined, NOW), /premieres Christmas Day/); assert.match(eveLive("ko", NOW), /premieres Christmas Day/); assert.equal(eveLive("de", HP_END), ""); assert.equal(END2, HP_END);
+  assert.deepEqual(Object.keys(HP_WORDS).sort(), Object.keys(LIVE_WORDS).filter((k) => k !== "en").sort());
+  for (const [k, w] of Object.entries(HP_WORDS)) { assert.equal(w.length, 22, k); assert.ok(w.every(Boolean), k); assert.doesNotMatch(w.join(" "), /[!"<>\u2013\u2014]/, k); assert.ok(hpBox(k).includes(w[15]), k + ": the trial terms are there"); }
   for (const [k, w] of Object.entries(LIVE_WORDS)) { assert.equal(w.length, 8, k); assert.equal(w[4].length, STREAMS.length, k); assert.ok(w[7].includes("{n}"), k); assert.doesNotMatch(w.flat().join(" "), /[!"<>–—]/, k); }
 });

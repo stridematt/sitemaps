@@ -64,7 +64,7 @@ export const PASSPOP_VARIANT = "hp3";
 // the button goes back to "Get HBO Max on Prime Video".
 export const PASSPOP_TRIAL = true;
 export const PASSPOP_BTN = PASSPOP_TRIAL ? "Get 7 Day HBO Max Free Trial" : "Get HBO Max on Prime Video";
-export const PASSPOP_TERMS = PASSPOP_TRIAL ? "On Prime Video, for new subscribers. Renews monthly unless you cancel. " : "";
+export const PASSPOP_TERMS = PASSPOP_TRIAL ? "US offer on Prime Video for new subscribers. Renews monthly unless you cancel. " : "";
 export const PASSPOP_VIDEO = "5wUzpKCAD6k";
 export const PASSPOP_START = 17;   // seconds: the train is on the screen (Matt, Dec 24 2026)
 export const PASSPOP_HBO = "https://www.amazon.com/gp/video/channel/b828553f-5962-4bdb-a807-5e962b9c4cf4?tag=rallytakesthe-20";
@@ -265,7 +265,7 @@ var a=t.closest("a.rpp-go,a.rpp-free");if(a){LS("rpp-hp-until",String(Date.now()
 D.addEventListener("keydown",key,true);
 requestAnimationFrame(function(){root.classList.add("on");try{root.firstChild.focus({preventScroll:true})}catch(e){}});
 ev("passpop_view",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});ev("rally_pass_pop",{time_on_page_s:Math.round((Date.now()-t0)/1000),scroll_pct:Math.round(pct()*100)});promo("view_promotion")}
-var iv=setInterval(function(){if(done||off()||W.__lvOn){clearInterval(iv);return}if(D.hidden)return;if(busy()){lastBusy=Date.now();return}
+var iv=setInterval(function(){if(done||off()||W.__lvOn||W.__hpSeen){clearInterval(iv);return}if(D.hidden)return;if(busy()){lastBusy=Date.now();return}
 if(Date.now()-t0>=CFG.afterSeconds*1000&&Date.now()-lastBusy>=CFG.quietSeconds*1000&&far()){clearInterval(iv);open()}},1000);
 })(window,document);</script>`;
 
