@@ -106,6 +106,7 @@ jobs:
           node --no-warnings test/guidepage.test.mjs || rc=1
           node --no-warnings test/church.test.mjs || rc=1
           node --no-warnings test/guidewatch.test.mjs || rc=1
+          node test/langhublean.test.mjs || rc=1   # Dec 23 2026: the Merry Christmas languages hub without site-wide code
           node test/mvevents.test.mjs || rc=1   # Dec 21 2026: at least five Mediavine slots on every /christmas-events/ page
           node --no-warnings test/evefrompage.test.mjs || rc=1   # Dec 21 2026: city guides and church pages read from their own body, New York design
           exit $rc

@@ -1,0 +1,31 @@
+// The Merry Christmas languages hub without site-wide code (Dec 23 2026): src/lang-hub-lean.js
+import assert from "node:assert/strict";
+import { langHubLean, LEAN_PATH, KEEP } from "../src/lang-hub-lean.js";
+let n = 0; const t = (name, f) => { f(); n++; console.log("ok " + name); };
+const AD = `<script>if(/[?&]rtt_ads=(off|on)(?:&|$)/.exec(location.search)){}</script><script>var K='rtt-consent-v1',O='rtt-optout-v1',PC='x';</script>`
+  + `<script>var KP=['/coloring-pages','/x'];</script><script>st.id='rtt-eu-one';</script><script>var MARK='RTT Ad-Free Season Pass member page', K='rtt-adfree';</script>`
+  + `<script>var s=d.createElement('script');s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';</script>`;
+const page = (ad = AD) => `<html><head><meta charset="utf-8"><title>T</title><link rel="canonical" href="x">`
+  + `<script defer src="//assets.squarespace.com/universal/scripts-compressed/commerce-1.js"></script><link rel="stylesheet" href="//assets.squarespace.com/universal/styles-compressed/commerce-1.css">`
+  + `<link rel="stylesheet" href="https://static1.squarespace.com/static/versioned-site-css/1/site.css">${ad}<script async src="https://www.googletagmanager.com/gtag/js?id=G"></script>`
+  + `<script>/* a new site-wide block nobody listed */ popup()</script><script id="rtt-hn">nav()</script><style id="rtt-hn-css">a{}</style></head>`
+  + `<body><header id="header"><button class="header-burger-btn"></button></header><main id="page" class="c"><div id="mc-grid"></div><script>pageOwn()</script></main>`
+  + `<footer class="sections" id="footer-sections"><section><footer class="rtt-ft">f</footer><script type="application/ld+json">{"a":1}</script></section></footer> </div>`
+  + `<div id="popup">Sign up</div><template><b>gate</b></template><script src="/site.js"></script><script id="rtt-mv-js">slots()</script><script id="rtt-passpop">pop()</script></body></html>`;
+t("only the keep list, the page's own code and structured data stay", () => {
+  const o = langHubLean(page(), LEAN_PATH);
+  for (const gone of ["commerce-1", "nobody listed", "/site.js", "rtt-passpop", "Sign up", "gate"]) assert.ok(!o.includes(gone), gone);
+  for (const kept of ["site.css", "gtag/js", 'id="rtt-hn"', 'id="rtt-hn-css"', "pageOwn()", '{"a":1}', 'id="rtt-mv-js"', 'class="rtt-ft"', "canonical", 'id="rtt-lean-js"']) assert.ok(o.includes(kept), kept);
+});
+t("the ad code runs first, in order, before any stylesheet, and Mediavine's tag is high priority", () => {
+  const o = langHubLean(page(), LEAN_PATH), at = ["rtt_ads=", "KP=['/coloring-pages'", "rtt-consent-v1", "rtt-eu-one", "RTT Ad-Free Season Pass", "scripts.mediavine.com/tags/", "site.css"].map((x) => o.indexOf(x));
+  assert.deepEqual(at, [...at].sort((a, b) => a - b)); assert.ok(at[0] > o.indexOf('charset="utf-8"'));
+  assert.equal(o.split("scripts.mediavine.com/tags/").length, 2); assert.ok(o.includes("s.fetchPriority='high'"));
+});
+t("other pages, a second pass, and a page whose ad code, footer or grid is missing are left as they are", () => {
+  assert.equal(langHubLean(page(), "/merry-christmas/french"), page());
+  const o = langHubLean(page(), LEAN_PATH); assert.equal(langHubLean(o, LEAN_PATH), o);
+  for (const p of [page(AD.replace("RTT Ad-Free Season Pass member page", "x")), page().replace("footer-sections", "x"), page().replace("mc-grid", "x")]) assert.equal(langHubLean(p, LEAN_PATH), p);
+});
+t("no keep entry is empty", () => { for (const k of KEEP) assert.ok(k.length > 6, k); });
+console.log(`${n} passed`);
