@@ -587,5 +587,7 @@ mediavine in bulk". `worker/src/eve-ads.js` runs on every page `isEveSection` kn
   script in `mediavine.js` tops up to 10 (`window.rttEve`) and never puts one straight after a title block.
 - On a computer the content sits in one `mv-dual-edge` wrapper, at most 1000px wide (860px on state and tradition pages).
 - Fewer than five by nature: folder index pages with only a few posts, empty page 2s, and a few very short town lists.
+- `/christmas-eve-services-near-me` has its own places (`nearMe`): its main parts, and inside the browse list and the A to Z of
+  cities. 22 slots on a page about 77,000px tall on a phone; it had 4.
 - `/add-christmas-eve-service` gets the update form's two slots (`mvChurchForm`), outside the form.
 - Test: `node --no-warnings worker/test/eveads.test.mjs`.

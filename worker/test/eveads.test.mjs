@@ -43,3 +43,7 @@ test("wiring: the whole section runs it, and the slot script knows these pages",
   assert.match(src, /if \(isEveSection\(p\)\) \{ try \{ html = eveAds\(html, MV_NOHOUSE\)/); assert.match(MV_JS, /w\.rttEve\|\|/);
   assert.match(mvInject(eveAds(church), "/kirchen-in-deutschland/x"), /id="rtt-mv-js"/);
 });
+test("the near me page: slots before its main parts and inside its two long lists", () => {
+  const o = eveAds(page(`<article id="rtt-christmas-eve-services"><section id="xn-results">r</section><section id="map">m</section><section id="by-state"><h2>Browse</h2>${'<h3 class="xn-grp">A</h3><ul class="xn-list"><li>x</li></ul>'.repeat(21)}</section></article><article><section id="faq">q</section><section id="all-cities">${'<details class="xn-az__c"><summary>s</summary></details>'.repeat(100)}</section></article>`));
+  assert.equal(count(o), 5 + 6 + 5); assert.doesNotMatch(o, /<\/aside>\s*<aside/);
+});

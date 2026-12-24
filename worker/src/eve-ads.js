@@ -130,6 +130,17 @@ function lists(html) {   // Squarespace's post list: a slot after every third po
   return html.replace(re, (a) => (n++ && (n - 1) % every === 0 && made++ < EVE_MAX ? SLOT + a : a));
 }
 
+// /christmas-eve-services-near-me, a page of its own: slots before the results, the map, the browse list, the questions and the
+// A to Z of cities, then inside the two very long lists (the lower two thirds of the page had none).
+function nearMe(html) {
+  if (!html.includes('id="rtt-christmas-eve-services"') || !html.includes('id="by-state"')) return html;
+  const within = (h, id, fn) => { const i = h.indexOf(`id="${id}"`), j = i < 0 ? -1 : h.indexOf("</section>", i); return j < 0 ? h : h.slice(0, i) + fn(h.slice(i, j)) + h.slice(j); };
+  const every = (re, step, max) => (s) => { let n = 0, made = 0; return s.replace(re, (a) => (++n % step === 0 && made++ < max ? a + SLOT : a)); };
+  html = html.replace(/<section\b[^>]*\bid="(xn-results|map|by-state|faq|all-cities)"[^>]*>/g, (a) => SLOT + a);
+  html = within(html, "by-state", every(/<\/ul>\s*(?=<h3\b[^>]*class="xn-grp")/g, 3, 6));
+  return within(html, "all-cities", every(/<\/details>(?=\s*<details\b[^>]*class="xn-az__c")/g, 18, 12));
+}
+
 export function eveAds(html, noHouse = "") {
   let out = String(html);
   if (out.includes('id="rtt-eve-mv"') || !out.includes("</head>")) return out;
@@ -155,7 +166,7 @@ export function eveAds(html, noHouse = "") {
         for (const [s, e, t] of ed) out = out.slice(0, s) + t + out.slice(e);
         if (!/\bmv-dual-edge\b/.test(out.slice(m.index, from))) out = out.slice(0, m.index) + m[0].replace(/\bclass="/, 'class="mv-dual-edge ') + out.slice(from);
       }
-    } else if (!m) out = lists(out);
+    } else if (!m) out = nearMe(lists(out));
   }
   // "See more churches" folds the rest of a long list: a slot after every fourth card in there, seen only once it is opened
   out = out.replace(/<details\b[^>]*class="[^"]*\bc2q-more-ch\b[\s\S]*?<\/details>/g, (d) => { let n = 0, made = 0; return d.replace(/<\/article>(\s*)(?=<article class="c2-card")/g, (a) => (++n % 4 === 0 && made++ < 8 ? a + SLOT : a)); });
