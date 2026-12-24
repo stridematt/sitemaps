@@ -115,16 +115,20 @@ export function langHubLean(html, path) {
 /* Dec 23 2026 (Matt, with screenshots: "remove all of these sections from all of the language pages"): on every
    /merry-christmas/<language>, the "Find a Christmas event near you" panel (#mc-events: country guides, Next stop: real
    trains, its snow script and styles), "Say it with Rally on Christmas Eve", the book card and the Black Friday row.
-   They are still in the Squarespace posts; to bring one back, delete its line. The hub keeps its own. */
+   They are still in the Squarespace posts; to bring one back, delete its line. The hub keeps its own,
+   except the Black Friday row. */
+const BF_ROW = /<!--rtt-bf-row-->[\s\S]*?<!--\/rtt-bf-row-->/;   // season over: off the hub too (Matt, Dec 23 2026)
 const TRIM = [
   /<style id="mcx-css">[\s\S]*?<\/style>/,
   /(?:<!--mcx-->)?<section class="mcx" id="mc-events"[\s\S]*?<!--\/mcx-->/,
   /<section class="mc-stop"[\s\S]*?<\/section>/,
   /<div class="rtt-post__cta">(?:(?!<div\b)[\s\S])*?<\/div>/,
-  /<!--rtt-bf-row-->[\s\S]*?<!--\/rtt-bf-row-->/,
+  BF_ROW,
+  /<h2 id="mc-more">[^<]*<\/h2>\s*<ul class="hx-more">\s*<\/ul>/,   // French: a "Celebrate with kids" heading with an empty list
 ];
 export function langPageTrim(html, path) {
   const s = String(html || "");
+  if (path === LEAN_PATH) return s.replace(BF_ROW, "");
   if (!LEAN_PAGE.test(path || "")) return s;
   const a = s.indexOf('id="rtt-post-merry-christmas-'), z = s.indexOf("</main>", a), m = s.lastIndexOf("<main", a);
   if (a < 0 || z < 0 || m < 0) return s;
