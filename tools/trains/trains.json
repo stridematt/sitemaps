@@ -14941,7 +14941,7 @@
    "price_low": 18,
    "price_high": 20,
    "free": false,
-   "tickets": "On sale: on December 18 seats were left on December 26 at 8:30 pm, on December 27 and 28 at 7:00 and 8:30 pm and on every train December 29 to 31; December 18, 19, 20 and 23 were waitlist only (checked December 18, 2026)",
+   "tickets": "On sale: seats available Dec 26 at 8:30 pm, Dec 27 and 28 at 7:00 and 8:30 pm, Dec 29 and 30 at 7:00 pm, and Dec 31 (last night) at 5:30 and 7:00 pm (checked December 24, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; lap toddlers free, car seats need a free toddler seat",
@@ -15089,12 +15089,24 @@
      "17:30"
     ],
     "2026-12-26": [
-     "17:30"
+     "17:30",
+     "19:00"
     ],
     "2026-12-29": [
+     "17:30",
      "20:30"
     ],
     "2026-12-30": [
+     "17:30",
+     "20:30"
+    ],
+    "2026-12-27": [
+     "17:30"
+    ],
+    "2026-12-28": [
+     "17:30"
+    ],
+    "2026-12-31": [
      "20:30"
     ]
    },
@@ -15125,7 +15137,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
-   "status_checked": "2026-12-18",
+   "status_checked": "2026-12-24",
    "cp_addr": "2201 Newport Gap Pike, Wilmington, DE 19808",
    "cp_rec": {
     "text": "Ride in festively decorated, 100-year-old heated coaches covered in thousands of holiday lights. For a family pod, pick two side-by-side seats in one row and the two seats directly behind them, so your family of four sits together."

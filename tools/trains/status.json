@@ -736,9 +736,9 @@
  "de-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
-  "checked": "2026-12-18",
+  "checked": "2026-12-24",
   "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
-  "tickets": "On sale: on December 18 seats were left on December 26 at 8:30 pm, on December 27 and 28 at 7:00 and 8:30 pm and on every train December 29 to 31; December 18, 19, 20 and 23 were waitlist only (checked December 18, 2026)",
+  "tickets": "On sale: seats available Dec 26 at 8:30 pm, Dec 27 and 28 at 7:00 and 8:30 pm, Dec 29 and 30 at 7:00 pm, and Dec 31 (last night) at 5:30 and 7:00 pm (checked December 24, 2026)",
   "price": "Adults $20; seniors $19; children 2 to 12 $18; toddlers on a lap free",
   "price_low": 18,
   "price_high": 20,
