@@ -25,7 +25,7 @@ const core = (w) => w.document.querySelector('script[src*="rtt-plan-core"]');
   assert.ok(!core(w), "an events page no longer loads the planner by itself");
   // Dec 14 2026 (Matt): the pill before Christmas Live is the Christmas Eve Countdown; the plan moved into More
   const pill = d.querySelector('#header .rtt-hn-live > [data-pass-nav="row"] a');
-  assert.ok(pill && pill.getAttribute("href") === "/ad-free", "computer header: the pass pill sits before Christmas Live (Dec 16 2026)");
+  assert.ok(pill && pill.getAttribute("href") === "/blog/how-to-watch-harry-potter", "computer header: the Hogwarts Express pill sits before Christmas Live (Dec 24 2026)");
   assert.ok(pill.parentNode.nextElementSibling.querySelector('a[href^="/christmas-live"]'), "then Christmas Live");
   assert.ok(!d.querySelector('[data-plan-nav="row"]'), "no plan pill in the row");
   const row = d.querySelector('#header .rtt-hn-pop > [data-plan-nav="more"] a');
