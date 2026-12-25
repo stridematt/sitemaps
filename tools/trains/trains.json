@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T01:26Z",
+ "generated": "2026-12-25T03:22Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -19122,18 +19122,10 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
-   "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
-    "addressRegion": "GA",
-    "postalCode": "31548",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -25970,10 +25962,18 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-streetcars-louisiana",
+   "museum": "/museums/louisiana-steam-train-association-new-orleans-area",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
+   "museum_address": {
+    "name": "Louisiana Steam Train Association",
+    "streetAddress": "148 Museum Street",
+    "addressLocality": "Garyville",
+    "addressRegion": "LA",
+    "postalCode": "70051",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -35247,7 +35247,7 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/historic-salt-lake-city-union-pacific-depot-utah",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
@@ -70422,10 +70422,19 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
-   "lat": null,
-   "lng": null,
+   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
+   "lat": 41.78513,
+   "lng": -107.22465,
    "image": null,
+   "museum_address": {
+    "name": "Historic Rawlins Union Pacific Depot",
+    "streetAddress": "400 W. Front Street",
+    "addressLocality": "Rawlins",
+    "addressRegion": "WY",
+    "postalCode": "82301",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -75988,6 +75997,12 @@
     54
    ]
   ],
+  "/christmas-events/casper-wy": [
+   [
+    "wy-cheyenne",
+    86
+   ]
+  ],
   "/christmas-events/casselberry-fl": [
    [
     "fl-sebring-santa-express",
@@ -81420,11 +81435,11 @@
     87
    ],
    [
-    "co-golden",
-    110
+    "wy-cheyenne",
+    90
    ],
    [
-    "co-georgetown-day",
+    "co-golden",
     110
    ]
   ],
@@ -86104,6 +86119,12 @@
    [
     "nc-spencer",
     63
+   ]
+  ],
+  "/christmas-events/rock-springs-wy": [
+   [
+    "wy-cheyenne",
+    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -93582,6 +93603,10 @@
      "SAM Shortline Excursion Train"
     ],
     [
+     "/museums/thronateeska-heritage-center-albany-georgia",
+     "Coastal Heritage Society"
+    ],
+    [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ]
@@ -94161,7 +94186,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/new-orleans-streetcars-louisiana",
+     "/museums/louisiana-steam-train-association-new-orleans-area",
      "New Orleans City Park"
     ]
    ],
@@ -94738,6 +94763,10 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/historic-salt-lake-city-union-pacific-depot-utah",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -96549,11 +96578,6 @@
      13
     ],
     [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
-    ],
-    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -96562,12 +96586,17 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
+    ],
+    [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/historic-rawlins-union-pacific-depot-wyoming",
      "Union Pacific Railroad"
     ]
    ],
