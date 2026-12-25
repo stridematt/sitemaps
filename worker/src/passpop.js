@@ -59,11 +59,13 @@ export const PASSPOP_WEEKLY = Date.UTC(2027, 0, 4, 1);   // episode 3, Jan 3 at 
 // Dec 24 2026, later (Matt: "mobile optimize it to drive engagement"): hp2. On phones the trailer runs edge to edge with the countdown
 // attached under it, and the sheet is shorter. The picture stays up until YouTube says the trailer is playing, comes back when it ends
 // (in place of YouTube's own suggestions), and covers YouTube's error screen. The card waits for a full-screen ad to be closed.
-export const PASSPOP_VARIANT = "hp3";
+export const PASSPOP_VARIANT = "hp4";
 // Dec 24 2026 (Matt: "make the button get 7 day hbo max free trial"). Amazon starts and stops this offer: set to false the day it ends and
 // the button goes back to "Get HBO Max on Prime Video".
 export const PASSPOP_TRIAL = true;
-export const PASSPOP_BTN = PASSPOP_TRIAL ? "Get 7 Day HBO Max Free Trial" : "Get HBO Max on Prime Video";
+export const PASSPOP_BTN = PASSPOP_TRIAL ? "HBO Max Free Trial" : "Get HBO Max on Prime Video";
+// Later that day (Matt: "hbo max free trial (eligible prime accounts)"): no length, Amazon changes it. The second line of the button.
+export const PASSPOP_WHO = PASSPOP_TRIAL ? "(eligible Prime accounts)" : "";
 export const PASSPOP_TERMS = PASSPOP_TRIAL ? "US offer on Prime Video for new subscribers. Renews monthly unless you cancel. " : "";
 export const PASSPOP_VIDEO = "5wUzpKCAD6k";
 export const PASSPOP_START = 17;   // seconds: the train is on the screen (Matt, Dec 24 2026)
@@ -82,7 +84,7 @@ export const PASSPOP_CARD = `<div class="rpp-c rpp-w" role="dialog" aria-modal="
   + `<h2 id="rpp-h">Harry Potter and the Philosopher\u2019s Stone <span class="rpp-st">premieres Christmas Day</span></h2>`
   + `<div class="rpp-cd" role="timer" aria-label="Time until the premiere"><em>Premieres in</em><span><b class="rpp-ch">00</b> hr</span><span><b class="rpp-cm">00</b> min</span><span><b class="rpp-cs">00</b> sec</span></div>`
   + `<p class="rpp-n" id="rpp-n">Two episodes at midnight Pacific, 3 AM Eastern.</p>`
-  + `<a class="rpp-go" href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="sitewide_popup">${PASSPOP_BTN}<span class="rpp-sr"> (opens in a new tab)</span></a>`
+  + `<a class="rpp-go" href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="sitewide_popup"><span>${PASSPOP_BTN}${PASSPOP_WHO ? ` <small>${PASSPOP_WHO}</small>` : ""}</span><span class="rpp-sr"> (opens in a new tab)</span></a>`
   + `<p class="rpp-ds">${PASSPOP_TERMS}As an Amazon Associate we earn from qualifying purchases.</p>`
   + `<a class="rpp-free" href="${PASSPOP_POST}" data-google-vignette="false">The history of the Hogwarts Express</a>`
   + `<button type="button" class="rpp-no">Not now</button></div>`
@@ -146,6 +148,7 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
   + `.rpp-play:focus-visible{outline:4px solid #2b2622;outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}`
   + `.rpp-lv{position:absolute;z-index:1;left:22px;top:21px;display:flex;align-items:center;gap:10px;margin:0!important;color:#fff!important;font:800 14px/1.2 Nunito,system-ui,sans-serif}.rpp-lv b{display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:#b3202a;color:#fff;font-weight:800}.rpp-lv i{font-style:normal;color:#ffd76a;}`
   + `.rpp-cd{display:flex;gap:8px;margin:0 0 10px}.rpp-cd[hidden]{display:none}.rpp-cd span{flex:1;padding:7px 4px 6px;border-radius:12px;background:#14203f;color:#fff;font:700 12.5px/1.2 Nunito,system-ui,sans-serif;text-align:center}.rpp-cd em{display:none}.rpp-cd b{display:block;color:#ffd76a;font:800 25px/1.1 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}`
+  + `.rpp-go small{display:block;margin-top:2px;font:700 13.5px/1.2 Nunito,system-ui,sans-serif}`
   + `.rpp-ds{margin:7px 0 0!important;font:600 12.5px/1.35 Nunito,system-ui,sans-serif;color:#4f4740;text-align:center}`
   + `.rpp-w h2{margin:0 0 6px;font-size:27px;line-height:1.12;white-space:normal}.rpp-w .rpp-n{margin-bottom:12px!important;font-size:16px;line-height:1.4}.rpp-w .rpp-n b{display:inline;margin:0}`
   + `.rpp-go svg{flex:none;margin-right:4px}.rpp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`

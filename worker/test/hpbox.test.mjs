@@ -35,7 +35,7 @@ test("countdown, then now streaming, then gone", async () => {
 test("reduced motion: a picture until tapped; the button is counted", async () => {
   const x = await run({ still: true }); x.see(1); assert.equal(x.f(), null);
   const a = x.R.querySelector(".hp-go"); a.addEventListener("click", (e) => e.preventDefault()); a.click();
-  for (const k of ["hp_box_click", "hbo_max_click", "affiliate_click"]) assert.equal(x.n(k).length, 1, k); assert.equal(x.n("hbo_max_click")[0][2].placement, "language_page_box"); x.w.close();
+  for (const k of ["hp_box_click", "hbo_max_click", "affiliate_click"]) assert.equal(x.n(k).length, 1, k); assert.equal(x.n("hbo_max_click")[0][2].placement, "language_page_box"); assert.equal(x.n("hbo_max_click")[0][2].link_text, PASSPOP_BTN); assert.match(a.textContent, /eligible Prime accounts/); assert.doesNotMatch(HP_HTML, /7 Day/i); x.w.close();
 });
 test("in German: the visitor's own time, then the German words once it is out", async () => {
   const html = hpBox("de", "eve_page_box"); let x = await run({ html }); assert.match(x.R.querySelector(".hp-n").textContent, /^Zwei Folgen: 2[45]\. Dezember/); x.see(1); assert.equal(x.n("hp_box_view")[0][2].placement, "eve_page_box"); x.w.close();

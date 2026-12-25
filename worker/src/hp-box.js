@@ -12,7 +12,7 @@
    - Hidden for pass holders and in the kids view, like the pop-up. Ends with it (PASSPOP_END), in cached copies too.
    Off switch: HP_ON. test/hpbox.test.mjs   GA4: hp_box_view, hp_box_click {link}, hp_box_play, hp_box_sound, hp_box_end,
    hp_box_error; the HBO button also sends hbo_max_click and affiliate_click with placement language_page_box. */
-import { PASSPOP_VIDEO as VID, PASSPOP_START as T0, PASSPOP_HBO, PASSPOP_POST, PASSPOP_BTN, PASSPOP_TERMS, PASSPOP_TRIAL, PASSPOP_PREMIERE, PASSPOP_WEEKLY, PASSPOP_END } from "./passpop.js";
+import { PASSPOP_VIDEO as VID, PASSPOP_START as T0, PASSPOP_HBO, PASSPOP_POST, PASSPOP_BTN, PASSPOP_TERMS, PASSPOP_WHO, PASSPOP_TRIAL, PASSPOP_PREMIERE, PASSPOP_WEEKLY, PASSPOP_END } from "./passpop.js";
 import { HP_WORDS } from "./hp-words.js";
 export const HP_ON = true;
 export const HP_END = PASSPOP_END;
@@ -40,6 +40,7 @@ ${L} .hp-c b{display:block;color:#ffd76a;font:800 27px/1.1 Nunito,system-ui,sans
 ${L} p.hp-n{margin:0 0 12px!important;font-size:16px!important;line-height:1.4!important;color:#fff!important}
 ${L} .hp-a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 16px;border-radius:999px;font:800 17.5px/1.2 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none!important;touch-action:manipulation}
 ${L} .hp-go{position:relative;overflow:hidden;background:#c5262f;color:#fff!important;box-shadow:0 14px 26px -14px #000,inset 0 -3px 0 rgba(0,0,0,.14)}
+${L} .hp-go small{display:block;margin-top:2px;font:700 13.5px/1.2 Nunito,system-ui,sans-serif;color:#fff}
 ${L} .hp-go:hover{background:#b3202a}
 ${L} .hp-h{margin-top:12px;min-height:50px;border:2px solid rgba(255,255,255,.55);color:#fff!important;font-size:16px}
 ${L} .hp-h:hover{border-color:#ffd76a}
@@ -57,7 +58,7 @@ export const HP_EVE = `<style id="rtt-lv-eve">${L}{clear:both;width:min(100%,100
 
 const SND = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const EN = ["New series", "Streaming only on HBO Max", "Harry Potter and the Philosopher\u2019s Stone", "premieres Christmas Day", "is now streaming", "Premieres in", "hr", "min", "sec", "Two episodes", "at midnight Pacific, 3 AM Eastern.",
-  "The first two episodes are out now, with a new one every Sunday from January 3.", "New episodes every Sunday through February 7.", PASSPOP_BTN, PASSPOP_BTN, PASSPOP_TERMS.trim(), "As an Amazon Associate we earn from qualifying purchases.", "The history of the Hogwarts Express", "Play the trailer", "Turn on sound", "opens in a new tab", "Watch the trailer on YouTube"];
+  "The first two episodes are out now, with a new one every Sunday from January 3.", "New episodes every Sunday through February 7.", PASSPOP_BTN, PASSPOP_BTN, PASSPOP_TERMS.trim(), "As an Amazon Associate we earn from qualifying purchases.", "The history of the Hogwarts Express", "Play the trailer", "Turn on sound", "opens in a new tab", "Watch the trailer on YouTube", PASSPOP_WHO];
 // in another language the time of the premiere is the visitor's own (data-two, filled in by HP_JS)
 export function hpBox(lang = "en", place = "language_page_box") {
   const t = HP_WORDS[lang], W = t || EN, l = t ? lang : "en", btn = PASSPOP_TRIAL ? W[13] : W[14], terms = PASSPOP_TRIAL ? W[15] + " " : "";
@@ -66,7 +67,7 @@ export function hpBox(lang = "en", place = "language_page_box") {
     + `<div class="hp-g"><div class="hp-v"><button type="button" class="hp-p" aria-label="${W[18]}"><img src="https://i.ytimg.com/vi/${VID}/hq720.jpg" alt="" width="1280" height="720" decoding="async"${place === "language_page_box" ? "" : ' loading="lazy" fetchpriority="low"'}><i aria-hidden="true"></i></button><button type="button" class="hp-s" hidden>${SND}${W[19]}</button></div>`
     + `<div class="hp-b"><div class="hp-c" role="timer" aria-label="${W[5]}"><em>${W[5]}</em><span><b>00</b> ${W[6]}</span><span><b>00</b> ${W[7]}</span><span><b>00</b> ${W[8]}</span></div>`
     + `<p class="hp-n">${W[9]}${t ? ": " : " "}${W[10]}</p>`
-    + `<a class="hp-a hp-go" href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="${place}">${btn}<span class="hp-r"> (${W[20]})</span></a>`
+    + `<a class="hp-a hp-go" href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="${place}"><span>${btn}${PASSPOP_TRIAL ? ` <small>${W[22]}</small>` : ""}</span><span class="hp-r"> (${W[20]})</span></a>`
     + `<p class="hp-d">${terms}${W[16]}</p>`
     + `<a class="hp-a hp-h" href="${PASSPOP_POST}">${W[17]}</a></div></div></section>`;
 }
@@ -95,7 +96,7 @@ var s=m.info&&m.info.playerState;if(s===undefined||s===null)return;last=s;if(s==
 P.addEventListener("click",function(){play(1)});
 S.addEventListener("click",function(){sound=1;S.hidden=true;run("unMute");run("seekTo",[${T0},true]);run("playVideo");ev("hp_box_sound");setTimeout(function(){if(last===2&&!away){run("mute");run("playVideo")}},1500)});
 R.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.hp-a");if(!a)return;var h=a.classList.contains("hp-go");ev("hp_box_click",{link:h?"hbo_max":"hogwarts_express",link_url:a.getAttribute("href")});
-if(h){["hbo_max_click","affiliate_click"].forEach(function(n){ev(n,{link_placement:PL,item:"hbo_max_prime_video",store:"amazon",link_text:a.firstChild.textContent,transport_type:"beacon"})});run("pauseVideo")}});
+if(h){["hbo_max_click","affiliate_click"].forEach(function(n){ev(n,{link_placement:PL,item:"hbo_max_prime_video",store:"amazon",link_text:a.firstChild.firstChild.textContent.trim(),transport_type:"beacon"})});run("pauseVideo")}});
 var still=(w.matchMedia&&w.matchMedia("(prefers-reduced-motion:reduce)").matches)||(navigator.connection&&navigator.connection.saveData),vis=0;
 function under(){return d.hidden||d.documentElement.classList.contains("rout-on")}
 function go(){if(under()||!vis||!loaded||tried||still||F||bad)return;tried=1;play(0)}
