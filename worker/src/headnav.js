@@ -102,7 +102,10 @@
    Matt's own words, dashes included. */
 const TRACKER = "/christmas-eve-tracker";
 const WATCH = "Christmas Countdown - Watch Live";
-const PASS = { href: "/ad-free", label: "Get Christmas Event Lifetime Pass" };
+/* Dec 24 2026 (Matt, with a screenshot of the pill: "switch the button that says christmas event lifetime pass to Hogwarts Express
+   History and link to" the article): same pill and phone menu item, new words and link, shown to pass holders too. The names PASS, ps() and
+   data-pass-nav are kept. The old one: { href: "/ad-free", label: "Get Christmas Event Lifetime Pass" }, GA4 nav_pass_click. */
+const PASS = { href: "/blog/how-to-watch-harry-potter", label: "Hogwarts Express History" };
 const TRAINS = { href: "/christmas-train-rides", was: "Christmas Train Rides", label: "Christmas Trains - Almost Sold Out", html: 'Christmas Trains<span class="rtt-hn-ts"> - Almost Sold Out</span>' };
 /* Dec 17 2026 (Matt: "replace christmas Decorating? With Christmas Grief in Hero and link to
    https://www.rallytakesthetrain.com/christmas-grief"): the same row slot (and phone menu item) now reads "Christmas Grief"
@@ -226,13 +229,13 @@ ${STEADY_CSS("rtt-hn")}.rtt-hn-ft{display:flex;flex-wrap:wrap;justify-content:ce
 .rtt-hn-ft b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#b8443a;color:#fff;font:800 12px/1 system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.rtt-hn-more>button:after,html.rtt-hn #header .rtt-ss-btn--m{transition:none!important}}
 /* Remove Ads (Dec 9 2026): never for a pass holder */
-html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af,html.rtt-adfree [data-pass-nav]{display:none!important}
+html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{display:none!important}
 /* Dec 16 2026: the tracker link in the centre row is words only (its timer shows in the phone menu and the More menu);
-   the pass pill drops "Christmas" below 1,600px, as the countdown pill dropped a word. */
+   the pill before Christmas Live drops "History" below 1,100px. */
 html.rtt-hn #header .header-display-desktop .header-nav-list>.rtt-hn-tw .rtt-cd-t{display:none}
 html.rtt-hn #header .header-display-desktop .rtt-hn-tw>a{white-space:nowrap}
 .header-menu .rtt-hn-tw .header-menu-nav-item-content{justify-content:flex-start!important}
-@media (max-width:1599px){html.rtt-hn #header .header-display-desktop .rtt-ps-nav .rtt-ps-w{display:none}}
+@media (max-width:1099px){html.rtt-hn #header .header-display-desktop .rtt-ps-nav .rtt-ps-w{display:none}}
 /* The row is 1,363px with both new labels (it was 1,197px): the tracker link sits in More below 1,500px (putAf), and
    "Christmas Trains" drops " - Almost Sold Out" below 1,280px. */
 html.rtt-hn #header .header-display-desktop .header-nav-list a{white-space:nowrap}
@@ -312,9 +315,9 @@ var cdTimer=0,cdOn=0;function cdRun(){if(d.hidden){if(cdTimer){clearInterval(cdT
 function cdStart(){if(cdOn)return;cdOn=1;d.addEventListener("visibilitychange",cdRun);setTimeout(cdRun,0)}
 function ps(where){var it=d.createElement("div"),on=here()===PASS.href;
 it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-plan-nav rtt-ps-nav"+(on?(where==="menu"?" header-menu-nav-item--active":" header-nav-item--active"):"");it.setAttribute("data-pass-nav",where);
-var lbl='<span>Get <span class="rtt-ps-w">Christmas Event </span>Lifetime Pass</span>';
+var lbl='<span>Hogwarts Express<span class="rtt-ps-w"> History</span></span>';
 it.innerHTML='<a href="'+PASS.href+'" data-google-vignette="false" aria-label="'+PASS.label+'"'+(on?' aria-current="page"':"")+">"+(where==="menu"?'<div class="header-menu-nav-item-content">'+lbl+"</div>":lbl)+"</a>";
-it.firstChild.addEventListener("click",function(){track("nav_pass_click",{where:where})});return it}
+it.firstChild.addEventListener("click",function(){track("nav_hogwarts_history_click",{where:where})});return it}
 function trains(kids){kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a||path(a)!==TRAINS.href)return;var c=a.querySelector(".header-menu-nav-item-content")||a;if(c.textContent.replace(/\\s+/g," ").trim()===TRAINS.was)c.innerHTML=TRAINS.html})}
 function decor(kids){kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a||path(a)!==TRK||x.getAttribute("data-cd-nav"))return;
 a.setAttribute("href",DECOR.href);var c=a.querySelector(".header-menu-nav-item-content");if(c)c.textContent=DECOR.label;else a.textContent=DECOR.label;

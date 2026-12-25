@@ -38,7 +38,7 @@ const chip = (w, where = "row") => w.document.querySelector(`[data-cd-nav="${whe
   const end = new Date(2026, 11, 24, 0, 0, 0).getTime();
   const w = await page("/our-story", end - ((9 * 24 + 2) * 3600 + 3 * 60 + 4) * 1000 - 500);
   // Dec 16 2026 (Matt): the countdown is the row's last link, "Christmas Countdown - Watch Live"; the pill before
-  // Christmas Live is "Get Christmas Lifetime Pass" to /ad-free
+  // Christmas Live is "Hogwarts Express History" to the article (Dec 24 2026; it was the pass)
   const d = w.document, pill = d.querySelector('#header .header-nav-list [data-cd-nav="row"]');
   assert.ok(pill.classList.contains("rtt-hn-tw") && pill.classList.contains("rtt-cd-nav") && !pill.classList.contains("rtt-plan-nav"), "a link in the row, not a pill");
   const a = pill.querySelector("a");
@@ -46,12 +46,12 @@ const chip = (w, where = "row") => w.document.querySelector(`[data-cd-nav="${whe
   assert.equal(a.querySelector("span").textContent, "Christmas Countdown - Watch Live");
   const pass = d.querySelector('#header .rtt-hn-live > [data-pass-nav="row"]');
   assert.ok(pass.classList.contains("rtt-plan-nav") && pass.nextElementSibling.querySelector('a[href^="/christmas-live"]'), "the pass pill keeps the pill's look, before Christmas Live");
-  assert.equal(pass.querySelector("a").getAttribute("href"), "/ad-free");
-  assert.equal(pass.textContent, "Get Christmas Event Lifetime Pass");
-  assert.equal(pass.querySelector(".rtt-ps-w").textContent, "Christmas Event ", "the words that drops below 1,600px");
-  assert.equal(d.querySelector('.header-menu [data-pass-nav="menu"]').textContent, "Get Christmas Event Lifetime Pass");
+  assert.equal(pass.querySelector("a").getAttribute("href"), "/blog/how-to-watch-harry-potter");
+  assert.equal(pass.textContent, "Hogwarts Express History");
+  assert.equal(pass.querySelector(".rtt-ps-w").textContent, " History", "the word that drops below 1,100px");
+  assert.equal(d.querySelector('.header-menu [data-pass-nav="menu"]').textContent, "Hogwarts Express History");
   pass.querySelector("a").addEventListener("click", (e) => e.preventDefault()); pass.querySelector("a").click();
-  assert.ok(w.__ev.some((e) => e[1] === "nav_pass_click" && e[2].where === "row"), "pass clicks are tracked");
+  assert.ok(w.__ev.some((e) => e[1] === "nav_hogwarts_history_click" && e[2].where === "row"), "pill clicks are tracked");
   assert.equal(chip(w), "9d 02:03:04", "days, hours, minutes and seconds");
   assert.equal(a.getAttribute("aria-label"), "Christmas Countdown - Watch Live: 9 days to go", "screen readers hear words, not a ticking number");
   assert.equal(pill.querySelector(".rtt-cd-t").getAttribute("aria-hidden"), "true");

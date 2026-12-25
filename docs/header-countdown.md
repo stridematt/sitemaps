@@ -85,3 +85,10 @@ Christmas Trains - Almost Sold Out".
 - **Widths**: the row is 1,363px with both labels (1,197px before), so the tracker link sits in More below 1,500px
   (it was 1,200px).
 - The labels are Matt's own words, dashes included (the voice rule's no-dash line would have made them colons).
+
+## Dec 24 2026: the red pill is the Hogwarts Express article
+
+Matt: switch the "Christmas Event Lifetime Pass" button to "Hogwarts Express History", linking to
+https://www.rallytakesthetrain.com/blog/how-to-watch-harry-potter. Same pill, and the same item in the phone menu (`PASS` in `headnav.js`).
+"History" drops below 1,100px. Shown to pass holders too. GA4 `nav_hogwarts_history_click` (`where` row or menu) in place of
+`nav_pass_click`. The pass is no longer in the header; the footer still links to it ("Go ad-free").

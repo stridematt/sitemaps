@@ -84,7 +84,7 @@ assert.equal(list.querySelectorAll('a[href="/christmas-eve-tracker"]').length, 1
 const afA = list.querySelector(":scope > .rtt-hn-tw > a");
 assert.ok(afA && afA.getAttribute("href") === "/christmas-eve-tracker" && afA.getAttribute("data-google-vignette") === "false");
 assert.ok(list.querySelector(":scope > .rtt-hn-tw").nextElementSibling.classList.contains("rtt-hn-more"), "just before More");
-assert.match(HN_HTML, /html\.rtt-adfree \[data-pass-nav\]\{display:none!important\}/, "pass holders never see the pass pill");
+assert.ok(!HN_HTML.includes("html.rtt-adfree [data-pass-nav]"), "the pill is an article link now: pass holders see it too");
 assert.equal(d.querySelector('#header a[href="/christmas-train-rides"]').textContent.trim(), "Christmas Trains - Almost Sold Out");
 afA.addEventListener("click", (e) => e.preventDefault()); afA.click();
 assert.ok(calls.includes("nav_countdown_click"));
@@ -107,9 +107,9 @@ d.body.click(); assert.ok(pop.hidden, "a click elsewhere closes it");
 // phone menu: main sections first, then More
 const wrap = d.querySelector(".header-menu-nav-wrapper");
 assert.deepEqual([...wrap.children].map((x) => x.classList.contains("rtt-hn-h") ? "#" + x.textContent : x.hasAttribute("data-cd-nav") ? "COUNTDOWN" : x.textContent.trim()),
-  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Harry Potter Christmas", "Christmas Grief", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Get Christmas Event Lifetime Pass", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+  ["Christmas Trains - Almost Sold Out", "Christmas Events", "Harry Potter Christmas", "Christmas Grief", "Christmas Gifts For Kids", "COUNTDOWN", "Start my Christmas plan", "Hogwarts Express History", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
 assert.equal(wrap.querySelector('a[href="/blog/how-to-watch-harry-potter"]').textContent.trim(), "Harry Potter Christmas", "phone menu: below Christmas Events");
-assert.equal(wrap.querySelector("[data-pass-nav] a").getAttribute("href"), "/ad-free");
+assert.equal(wrap.querySelector("[data-pass-nav] a").getAttribute("href"), "/blog/how-to-watch-harry-potter");
 assert.equal(wrap.querySelector("[data-cd-nav] a").getAttribute("href"), "/christmas-eve-tracker");
 assert.ok(wrap.querySelector("[data-cd-nav]").textContent.startsWith("Christmas Countdown - Watch Live"));
 
