@@ -12,6 +12,7 @@ import { PASSPOP_HBO, PASSPOP_POST } from "./passpop.js";
 import { hpWeek } from "./hp-week.js";
 export { hpWeek };
 import { hpPhotos } from "./hp-img.js";
+import { ep1, EP1_CSS } from "./hp-ep1.js";
 export const HP_POST_ON = true;
 
 const CSS = `<style id="hp-now-css">html #rhp-fast.hp-now{display:block!important;position:relative}#rhp-fast.hp-now b{display:block;margin-top:10px;font:600 14px/1.35 Poppins,sans-serif;color:#fbeed0}#rhp-fast.hp-now a:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -21,7 +22,7 @@ const CSS = `<style id="hp-now-css">html #rhp-fast.hp-now{display:block!importan
 .hp-plans{display:grid;gap:12px;margin:18px 0 14px}.hp-plan{position:relative;padding:16px 18px;border:1.5px solid #e2cf9e;border-radius:14px;background:#fffaf0}.rhp a.hp-plan{display:block;color:#1c1c1c!important;text-decoration:none!important;font-weight:400;transition:transform .15s,box-shadow .15s;touch-action:manipulation}.rhp a.hp-plan:hover{border-color:#9b1b2a;box-shadow:0 8px 20px -8px rgba(110,15,28,.45);transform:translateY(-1px)}.rhp a.hp-plan:focus-visible{outline:3px solid #9b1b2a;outline-offset:2px}.hp-plan strong::after{content:"\\203a";margin-left:8px;color:#9b1b2a}.hp-plan.top strong{top:48px}.hp-plan.top{border:2px solid #c9a24a;background:#fbf0d8}.hp-plan b{display:block;font:700 1.25em/1.2 "Cormorant Garamond",Georgia,serif;color:#6e0f1c}.hp-plan strong{position:absolute;right:18px;bottom:auto;top:16px;color:#1f3d2c}.hp-plan span{display:block;font-size:16px;line-height:1.45}.hp-plan i{display:table;margin:0 0 8px;padding:4px 12px;border-radius:99px;background:#6e0f1c;color:#fff;font:600 13px/1.3 Poppins,sans-serif}
 .hp-kids{padding:18px 22px;border:1.5px solid #e2cf9e;border-radius:14px;background:#fffaf0}.hp-kids ul{margin:0;padding-left:1.1em}.hp-kids li{margin:0 0 8px}
 @media (max-width:440px){.rhp a.rhp-btn[data-hp],html #rhp-fast.hp-now a{padding-left:8px!important;padding-right:8px!important;letter-spacing:0!important;white-space:nowrap}.rhp a.rhp-btn[data-hp]{font-size:clamp(13px,4.1vw,16px)!important}html #rhp-fast.hp-now a{font-size:clamp(14px,4.3vw,16.5px)}.blog-item-title::before{letter-spacing:.08em!important;font-size:clamp(9.5px,2.9vw,11.5px)!important}}
-.hp-ql{display:block;margin-top:6px}.hp-ep td{white-space:nowrap}.hp-ep.next td{background:#fbf0d8!important;font-weight:700}.hp-ep.out td:last-child{color:#1f5d3a;font-weight:700}.rhp [id]{scroll-margin-top:84px}
+${EP1_CSS}.hp-ql{display:block;margin-top:6px}.hp-ep td{white-space:nowrap}.hp-ep.next td{background:#fbf0d8!important;font-weight:700}.hp-ep.out td:last-child{color:#1f5d3a;font-weight:700}.rhp [id]{scroll-margin-top:84px}
 @media (max-width:640px){
 .blog-item-top-wrapper{padding:20px 16px 18px!important;margin-bottom:16px!important}.blog-item-top-wrapper>.blog-item-meta-wrapper{display:none!important}
 html #rhp-fast.hp-now{margin:14px 0 4px;padding:14px 12px 12px}#rhp-fast.hp-now small{font-size:12px}.blog-item-top-wrapper .rhp-heroimg{max-width:168px!important;margin-top:14px!important}
@@ -50,7 +51,7 @@ const plans = (w) => `<h3 id="hp-plans">Which HBO Max plan should you pick?</h3>
 ${go(w, "plans")}
 `;
 const kids = `<h2 id="parents-guide">Is the new Harry Potter series OK for kids? A quick guide for parents</h2>
-<div class="hp-kids"><ul><li><strong>Rating:</strong> TV-PG for episodes 1 and 2 on Prime Video. The season was listed as TV-14 on HBO Max over the summer, so check the rating on each new episode.</li><li><strong>Age:</strong> Common Sense Media says 8 and up.</li><li><strong>Length:</strong> about an hour an episode.</li><li><strong>What to know:</strong> Harry is an orphan, and the story starts with the loss of his parents. Common Sense Media compares the violence and romance to the movies, and mentions explosions.</li><li><strong>Not ready yet?</strong> Start with a picture book. <a href="#our-story">See the one we picked for our five-year-old</a>.</li></ul></div>
+<div class="hp-kids"><ul><li><strong>Rating:</strong> TV-PG for episodes 1 and 2 on Prime Video. The season was listed as TV-14 on HBO Max over the summer, so check the rating on each new episode.</li><li><strong>Age:</strong> Common Sense Media says 8 and up. We watched episode 1 with our five-year-old and <a href="#episode-1">skipped three parts</a>.</li><li><strong>Length:</strong> about an hour an episode.</li><li><strong>What to know:</strong> Harry is an orphan, and the story starts with the loss of his parents. Common Sense Media compares the violence and romance to the movies, and mentions explosions.</li><li><strong>Not ready yet?</strong> Start with a picture book. <a href="#our-story">See the one we picked for our five-year-old</a>.</li></ul></div>
 `;
 // one short line an episode, so it reads at a glance on a phone; "Out now" moves down the list each Sunday
 const EPS = [["Episodes 1, 2", "Fri, Dec 25"], ["Episode 3", "Sun, Jan 3"], ["Episode 4", "Sun, Jan 10"], ["Episode 5", "Sun, Jan 17"], ["Episode 6", "Sun, Jan 24"], ["Episode 7", "Sun, Jan 31"], ["Episode 8, finale", "Sun, Feb 7"]];
@@ -80,6 +81,7 @@ const swaps = (w) => [
   [/(<a [^>]*data-aff="sticky"[^>]*>)[^<]*/, "$1Watch Now"], ['{link_text:"Get HBO Max on Prime Video"}', '{link_text:"Watch Now"}'],
   // no Prime needed, what it costs, and the plans
   [/(<li><strong>Where:<\/strong> )HBO and HBO Max, which you can add right inside Amazon Prime Video<\/li>(?!<li><strong>Do I need)/, "$1HBO and HBO Max, which you can add right inside Amazon Prime Video</li><li><strong>Do I need Prime?</strong> No. In the US, any Amazon account works</li>"],
+  [/(<li><strong>The 8 movies:<\/strong>[^<]*<\/li>)(?!<li><strong>With kids)/, '$1<li><strong>With kids?</strong> We watched episode 1 with our five-year-old. <a href="#episode-1">See what to skip</a></li>'],
   [/(<li><strong>Price:<\/strong> )HBO Max on Prime Video starts at \$10\.99 a month for Basic with Ads, before taxes<\/li>/, () => `<li><strong>Price:</strong> From $10.99 a month. <span data-hp="cost">${w.cost}</span></li>`],
   [/<li>Sign in to your Amazon account\.<\/li>/, "<li>Sign in to your Amazon account. You do not need a Prime membership.</li>"],
   [/<li>Pick a plan\. In the US, HBO Max on Prime Video Channels starts at [^<]*<\/li>/, () => `<li>Pick a plan: $10.99 a month with ads, $18.49 without or $22.99 with 4K, before taxes. <a href="#hp-plans">Help me choose</a>. Prices can change, so check Amazon\u2019s page before you subscribe.</li>`],
@@ -102,19 +104,21 @@ const swaps = (w) => [
   [/Where to watch Harry Potter this Christmas: the new HBO series premieres Dec 25 on HBO Max with all 8 movies\. How to watch on Prime Video, plus the schedule\./g, "Where to watch the new Harry Potter series: now streaming on HBO Max with all 8 movies. How to watch on Prime Video, plus the episode schedule."],
   [/(<li><strong>When:<\/strong> )Friday, December 25, 2026, at 12:00 a\.m\. PT \/ 3:00 a\.m\. ET, two episodes at once/, "$1Out now, since December 25. New episodes every Sunday at 8:00 p.m. ET from January 3 to February 7"],
   [/ The series premieres December 25\.(<\/p>)/, "$1"],
-  [/ together as a family on Christmas Day and fast forward/, " together as a family and fast forward"],
+  // they have watched episode 1 (hp-ep1.js)
+  [/ We have not introduced Holden to it yet\./, " Then the new series came out, and we watched episode 1 with Holden."],
+  [/<p>Our plan is to (<a [^>]*data-aff="inline_plan"[^>]*>)watch the new series<\/a>(?:(?!<\/p>)[\s\S])*<\/p>/, '<p>We watch $1the new series</a> together as a family and fast forward through anything that feels like too much for him. <a href="#episode-1">Here is what we skipped in episode 1</a>.</p>'],
   [/nothing new to set up on Christmas morning\./, "nothing new to set up."],
   [/Before the premiere, print our (<a [^>]*>[^<]*<\/a>) for the kids to color while you count down to Christmas\./, "Print our $1 for the kids to color while you wait for the next episode."],
   [/<li>On Christmas morning, press play\. The first two episodes unlock at 12:00 a\.m\. PT\.<\/li>/, `<li>Press play. <span data-hp="line">${w.line}</span></li>`],
   cta("See Wightwick Hall\u2019s first trip to Hogwarts on Christmas Day", "The first two episodes of the new series arrive[^<]*", "See Wightwick Hall\u2019s first trip to Hogwarts", w.line),
   cta("Set it up before Christmas Eve", "Christmas Eve is busy enough\\.[^<]*", "Start watching tonight", w.line),
   cta("Ready for Christmas morning\\?", "Two episodes, 12:00 a\\.m\\. PT[^<]*", "Ready to watch?", w.line),
-  [/On Christmas morning, if all goes to plan, we will be on the couch/, "When we watch it together, we will be on the couch"],
+  [/On Christmas morning, if all goes to plan, we will be on the couch/, "When we watch the next one, we will be on the couch"],
   [/If you are turning the premiere into a family event/, "If you are turning a new episode into a family event"],
   [/decor for a Christmas morning or Sunday night premiere/, "decor for a Sunday night episode"],
   [/What time does the new Harry Potter series come out on Christmas\?/g, "When do new Harry Potter episodes come out?"],
   [/The first two episodes arrive on Friday, December 25, 2026, at 12:00 a\.m\. PT, 3:00 a\.m\. ET and 8:00 a\.m\. GMT\./g, "The first two episodes came out on Friday, December 25, 2026. New episodes arrive every Sunday at 8:00 p.m. ET, 5:00 p.m. PT, from January 3 through the finale on February 7, 2027."],
-  [/then watch together on Christmas Day and skip past/g, "then watch together and skip past"],
+  [/Every family has to make that call for their own child\. Our son is five and has not seen any Harry Potter yet\.[^<"]*/g, "Episode 1 was OK for our five-year-old with three skips: the first 3 minutes and 30 seconds, the school bathroom scene from about 15:50 to 17:00, and about 10 seconds at 26:00. Common Sense Media says 8 and up, so every family has to make that call for their own child."],
 ];
 
 // the steps, the prices and the schedule go right under the top box. The premiere-time part goes (the FAQ has it); the watch party stays put.
@@ -132,8 +136,9 @@ export function hpPost(html, path, now = Date.now()) {
   h = hpPhotos(h).replace(/(<h3 id="episode-schedule"[\s\S]{0,200}?<table class="rhp-table">)[\s\S]*?(<\/table>)/, (m, a, b) => a + schedule(w) + b);
   if (!h.includes('id="hp-plans"')) h = h.replace('<h3 id="episode-schedule"', () => plans(w) + '<h3 id="episode-schedule"');
   if (!h.includes('id="parents-guide"')) h = h.replace('<div class="rhp-video">', () => kids + '<div class="rhp-video">');
+  if (!h.includes('id="episode-1"')) h = h.replace('<div class="rhp-video">', () => ep1(go(w, "episode_1")) + '<div class="rhp-video">');
   // "On this page" sits under the steps and the schedule now
-  h = h.replace(/<nav class="rhp-jump"[\s\S]*?<\/nav>/, (n) => n.replace(/<a [^>]*#(?:how-to-watch|episode-schedule|harry-potter-movies)"[^>]*>[^<]*<\/a>/g, ""));
+  h = h.replace(/<nav class="rhp-jump"[\s\S]*?<\/nav>/, (n) => n.replace(/<a [^>]*#(?:how-to-watch|episode-schedule|harry-potter-movies)"[^>]*>[^<]*<\/a>/g, "").replace(/(<span>On this page<\/span>)(?!<a href="#episode-1")/, '$1<a href="#episode-1">Episode 1 with kids: what to skip</a>'));
   h = h.replace(/<style id="hp-now-css">[\s\S]*?<\/style>/, "").replace(/<div id="rhp-fast" class="hp-now">[\s\S]*?<\/div>/, "");   // its own earlier copy
   {
     const x = h.replace(/(<div class="blog-item-top-wrapper"[^>]*>[\s\S]*?)(<\/div>\s*<div class="blog-item-content-wrapper")/, (m, a, b) => a + hero(w) + b);
