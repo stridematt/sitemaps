@@ -546,3 +546,8 @@ the desktop hero, the how-to section right after the top box, the countdown on e
 - Order now: top box, steps and prices, episode schedule, trailer, our story, trains, gifts, watch party, movies, FAQ.
 - The hero button is in the page itself on phones and computers: `hbo_max_click` with `placement` `hero_mobile` or `hero_desktop`.
 - The bar at the bottom shows once the top box's button has scrolled away (it was the trailer's button).
+
+**Dec 26 2026, third pass: answers before the click** (Matt: "do 1-5"). Same file. "No Prime membership needed" (hero, top box, step 1, FAQ), what the
+season costs (`hpWeek().cost`: two months until Jan 8, then one), three plan cards (`#hp-plans`), a parents' guide (`#parents-guide`), and one
+button text everywhere. Prime Video sells all three plans,
+Premium (4K) included: Amazon's plan page, Dec 26 2026. HBO Max's help page leaves Premium out; it is wrong. New `placement`: `plans`. If prices or plans change, edit `plans` and the swaps under "no Prime needed".

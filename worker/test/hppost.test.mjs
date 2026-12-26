@@ -31,7 +31,7 @@ test("only on that page, and wired into the Worker", () => {
 });
 
 const post = `<html><head><meta name="description" content="Where to watch Harry Potter this Christmas: the new HBO series premieres Dec 25 on HBO Max with all 8 movies. How to watch on Prime Video, plus the schedule."></head><body><div class="blog-item-top-wrapper"><div class="blog-item-title"><h1 class="entry-title entry-title--large">How to Watch the New Harry Potter Series and All 8 Movies This Christmas, Plus the True Story</h1></div></div>
-<div class="blog-item-content-wrapper"><div class="rhp"><p class="rhp-byline">Updated December 20, 2026</p><div class="rhp-quick"><ul><li><strong>When:</strong> Friday, December 25, 2026, at 12:00 a.m. PT / 3:00 a.m. ET, two episodes at once</li></ul><p class="rhp-count" id="rhp-count" hidden></p><a data-aff="top_box" href="${OLD}">Start</a></div>
+<div class="blog-item-content-wrapper"><div class="rhp"><p class="rhp-byline">Updated December 20, 2026</p><div class="rhp-quick"><ul><li><strong>When:</strong> Friday, December 25, 2026, at 12:00 a.m. PT / 3:00 a.m. ET, two episodes at once</li><li><strong>Where:</strong> HBO and HBO Max, which you can add right inside Amazon Prime Video</li><li><strong>Price:</strong> HBO Max on Prime Video starts at $10.99 a month for Basic with Ads, before taxes</li></ul><p class="rhp-count" id="rhp-count" hidden></p><a data-aff="top_box" href="${OLD}">Start</a></div>
 <div class="rhp-video"><p class="rhp-video__cap">Official final trailer from HBO Max. The series premieres December 25.</p></div><nav class="rhp-jump"><a href="#how-to-watch">How</a><a href="#episode-schedule">S</a><a href="#harry-potter-movies">M</a></nav>
 <h2 id="our-story">Us</h2><h2 id="how-to-watch">How</h2><ol><li>On Christmas morning, press play. The first two episodes unlock at 12:00 a.m. PT.</li></ol><div class="rhp-cta"><p class="rhp-cta__head">Set it up before Christmas Eve</p><p class="rhp-cta__sub">Christmas Eve is busy enough. Add it early.</p></div>
 <h3>Premiere time where you live</h3><p>old</p><h3 id="watch-party">Party</h3><p>cloth</p><h3 id="episode-schedule">Schedule</h3><p>table</p><h2 id="harry-potter-movies">Movies</h2>
@@ -50,7 +50,7 @@ test("the hero, the order of the page, and nothing from before the premiere", ()
   const o = hpPost(post, PASSPOP_POST, at(12, 26, 14)), d = new JSDOM(o).window.document;
   assert.equal(d.querySelector("h1").textContent, "How to Watch the New Harry Potter Series"); const a = d.querySelector(".blog-item-top-wrapper > #rhp-fast a"); assert.equal(a.getAttribute("href"), PASSPOP_HBO); assert.equal(a.rel, "sponsored noopener"); assert.ok(a.hasAttribute("data-ke-skip"));
   assert.match(d.querySelector("#rhp-fast").textContent, /From \$10\.99 a month on Prime Video\. Cancel anytime\./);
-  assert.deepEqual([...d.querySelectorAll(".rhp-quick,h2,h3,.rhp-video")].map((x) => x.id || x.className), ["rhp-quick", "how-to-watch", "episode-schedule", "rhp-video", "our-story", "watch-party", "harry-potter-movies"]);
+  assert.deepEqual([...d.querySelectorAll(".rhp-quick,h2,h3,.rhp-video")].map((x) => x.id || x.className), ["rhp-quick", "how-to-watch", "hp-plans", "episode-schedule", "parents-guide", "rhp-video", "our-story", "watch-party", "harry-potter-movies"]);
   assert.equal(d.querySelectorAll(".rhp-jump a").length, 1); assert.doesNotMatch(d.querySelector(".rhp").textContent, /Christmas (Eve|morning)|premiere|December 20/i); assert.doesNotMatch(o, /premieres Dec/); assert.ok(!o.includes("rhp-fastjs"));
   assert.equal(hpPost(o, PASSPOP_POST, at(12, 26, 14)), o, "twice is the same as once");
 });
@@ -59,4 +59,11 @@ test("a cached copy puts itself right in the browser, and the hero button is cou
   const w = new JSDOM(o, { runScripts: "dangerously", beforeParse(w) { w.Date.now = () => at(1, 12, 1); w.gtag = (...a) => ev.push(a); w.matchMedia = () => ({ matches: false }); w.setInterval = () => 0; } }).window, a = w.document.querySelector("#rhp-fast a");
   assert.equal(a.textContent, "Watch Episodes 1 to 4 Now"); assert.match(w.document.getElementById("rhp-count").textContent, /Episode 5 in 6 days/); assert.equal(w.document.getElementById("rhp-count").hidden, false);
   a.addEventListener("click", (e) => e.preventDefault()); a.click(); assert.deepEqual(ev.map((e) => [e[1], e[2].placement]), [["hbo_max_click", "hero_desktop"], ["affiliate_click", "hero_desktop"]]);
+});
+test("no Prime needed, the season's cost, the plans, the parents' guide, one button text", () => {
+  const o = hpPost(post, PASSPOP_POST, at(12, 26, 14)), d = new JSDOM(o).window.document, t = d.body.textContent;
+  assert.match(d.querySelector("#rhp-fast b").textContent, /No Prime membership needed/); assert.match(d.querySelector(".rhp-quick").textContent, /Do I need Prime\? No\./); assert.match(d.querySelector(".rhp-quick").textContent, /From \$10\.99 a month\. Two months of Basic with Ads, \$21\.98/);
+  assert.equal(d.querySelectorAll(".hp-plan").length, 3); assert.doesNotMatch(o, /not through Prime Video|sold by HBO Max/); assert.equal(d.querySelectorAll(".hp-plan i").length, 1); assert.match(d.querySelector(".hp-kids").textContent, /8 and up/); assert.doesNotMatch(d.querySelector(".hp-plans").textContent + d.querySelector(".hp-kids").textContent, /[!\u2013\u2014]|magical/i);
+  for (const a of d.querySelectorAll('a.rhp-btn,[data-aff="top_box"]')) assert.equal(a.textContent, "Watch Episodes 1 and 2 Now");
+  assert.match(hpWeek(at(1, 8, 7)).cost, /^Two months/); assert.match(hpWeek(at(1, 8, 8)).cost, /^One month/); assert.ok(!t.includes("Start HBO Max"));
 });
