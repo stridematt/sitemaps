@@ -9,22 +9,10 @@
       aboutamazon.com (US customers "with or without Prime" can add HBO Max), Amazon's own plan page (Matt's screenshot: all three plans,
       Premium too, though HBO Max's help page leaves it out), commonsensemedia.org (8+), Prime Video (TV-PG, 61 and 62 minutes). */
 import { PASSPOP_HBO, PASSPOP_POST } from "./passpop.js";
+import { hpWeek } from "./hp-week.js";
+export { hpWeek };
 export const HP_POST_ON = true;
 
-// Episode 3 is Sunday Jan 3 2027 at 8 PM Eastern, then one a week to episode 8 on Feb 7. Runs in the browser as well (toString): nothing
-// from outside, plain old syntax, and no function inside it: Cloudflare's build wraps inner functions in a helper (__name) that a browser
-// does not have, which stopped the whole script on Dec 26 2026 (no hbo_max_click from the hero).
-export function hpWeek(now) {
-  var first = Date.UTC(2027, 0, 4, 1), week = 6048e5, days = ["January 3", "January 10", "January 17", "January 24", "January 31", "February 7"], i = 0;
-  while (i < 6 && now >= first + i * week) i++;
-  // a month bought from Jan 8 on still runs on Feb 7
-  var cost = now < Date.UTC(2027, 0, 8, 8) ? "Two months of Basic with Ads, $21.98 before taxes, takes you through the February 7 finale." : "One month of Basic with Ads, $10.99 before taxes, now covers all eight episodes.";
-  if (i === 6) return { cost: cost, line: "All 8 episodes are streaming now.", btn: "Watch All 8 Episodes Now", count: "\u2726 All 8 episodes now on HBO Max \u2726" };
-  var out = i ? "1 to " + (i + 2) : "1 and 2", fin = i === 5, m = Math.max(1, Math.ceil((first + i * week - now) / 6e4)), D = Math.floor(m / 1440), H = Math.floor(m % 1440 / 60), M = m % 60;
-  var hrs = H + (H === 1 ? " hour" : " hours");
-  return { cost: cost, line: "Episodes " + out + " are streaming now. Episode " + (i + 3) + (fin ? ", the finale," : "") + " arrives Sunday, " + days[i] + ".", btn: "Watch Episodes " + out + " Now",
-    count: "\u2726 " + (fin ? "Finale" : "Episode " + (i + 3)) + " in " + (D ? D + (D === 1 ? " day, " : " days, ") + hrs : hrs + ", " + M + " min") + " \u2726" };
-}
 const CSS = `<style id="hp-now-css">html #rhp-fast.hp-now{display:block!important;position:relative}#rhp-fast.hp-now b{display:block;margin-top:10px;font:600 14px/1.35 Poppins,sans-serif;color:#fbeed0}#rhp-fast.hp-now a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (min-width:768px){html #rhp-fast.hp-now{max-width:520px;margin:20px auto 0;padding:18px 20px 14px}html #rhp-fast.hp-now p{font-size:17px!important}}
 @media (min-width:900px){html.rhp-hero2 .blog-item-top-wrapper{grid-template-rows:auto auto auto!important}html.rhp-hero2 .blog-item-top-wrapper>#rhp-fast.hp-now{grid-area:3/1;margin:22px 0 0;text-align:left}html.rhp-hero2 .blog-item-top-wrapper>#rhp-fast.hp-now a{text-align:center}html.rhp-hero2 .blog-item-top-wrapper>.rhp-heroimg{grid-area:1/2/span 3!important}}
