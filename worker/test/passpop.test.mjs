@@ -1,7 +1,7 @@
 // The pass pop-up (src/passpop.js, Dec 16 2026). Run: node test/passpop.test.mjs
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_GIFTS, PASSPOP_DECOR, PASSPOP_VARIANT, PASSPOP_ASK, PASSPOP_THANKS, PASSPOP_HOOK, PASSPOP_CONSENT, PASSPOP_HBO, PASSPOP_BTN, PASSPOP_TRIAL, PASSPOP_POST, PASSPOP_PREMIERE, PASSPOP_VIDEO, PASSPOP_END, PASSPOP_ASK_ON } from "../src/passpop.js";
+import { passpopInject, PASSPOP_CARD, PASSPOP_CSS, PASSPOP_JS, PASSPOP_CFG, PASSPOP_GIFTS, PASSPOP_DECOR, PASSPOP_VARIANT, PASSPOP_ASK, PASSPOP_THANKS, PASSPOP_HOOK, PASSPOP_CONSENT, PASSPOP_HBO, PASSPOP_BTN, PASSPOP_TRIAL, PASSPOP_POST, PASSPOP_VIDEO, PASSPOP_END, PASSPOP_ASK_ON } from "../src/passpop.js";
 const page = '<html><head><title>x</title></head><body><main style="height:4000px">hi</main></body></html>';
 
 // where it goes: never on a Christmas train page (Matt: "do not show on any christmas trains pages"), nor on buying pages
@@ -17,9 +17,9 @@ for (const p of ["/", "/california-events/los-angeles/best-christmas-activities"
 for (const p of ["/christmas-eve-tracker", "/christmas-eve-tracker/", "/blog/how-to-watch-harry-potter"]) assert.equal(passpopInject(page, p), page, "not on the tracker or the post it links to: " + p);
 assert.notEqual(passpopInject(page, "/best-christmas-gifts-for-kids"), page, "the gift guides show it now");
 const card = new JSDOM(PASSPOP_CARD).window.document;
-assert.equal(card.querySelector("h2").textContent, "Harry Potter and the Philosopher\u2019s Stone premieres Christmas Day");
+assert.equal(card.querySelector("h2").textContent, "The new Harry Potter series is now streaming");
 assert.match(card.querySelector(".rpp-lv").textContent, /only on HBO Max/); assert.equal(PASSPOP_VIDEO, "5wUzpKCAD6k", "HBO Max's trailer");
-{ const g = card.querySelector("a.rpp-go"); assert.equal(g.getAttribute("href"), PASSPOP_HBO); assert.equal(PASSPOP_HBO, "https://www.amazon.com/gp/video/detail/B0HR372GV7?tag=rallytakesthe-20"); assert.ok(g.textContent.startsWith(PASSPOP_BTN)); assert.equal(/Free Trial/.test(PASSPOP_BTN), PASSPOP_TRIAL); assert.equal(/new subscribers.*unless you cancel/.test(card.querySelector(".rpp-ds").textContent), PASSPOP_TRIAL, "the trial terms sit by the button"); assert.equal(g.target, "_blank"); assert.equal(g.rel, "sponsored noopener"); assert.ok(g.hasAttribute("data-ke-skip")); assert.match(card.querySelector(".rpp-ds").textContent, /Amazon Associate/); }
+{ const g = card.querySelector("a.rpp-go"); assert.equal(g.getAttribute("href"), PASSPOP_HBO); assert.equal(PASSPOP_HBO, "https://www.amazon.com/gp/video/detail/B0HR372GV7?tag=rallytakesthe-20"); assert.match(card.querySelector(".rpp-pr").textContent, /From \$10\.99 a month.*No Prime membership needed/); assert.equal(/Free Trial/.test(PASSPOP_BTN), PASSPOP_TRIAL); assert.equal(/new subscribers.*unless you cancel/.test(card.querySelector(".rpp-ds").textContent), PASSPOP_TRIAL, "the trial terms sit by the button"); assert.equal(g.target, "_blank"); assert.equal(g.rel, "sponsored noopener"); assert.ok(g.hasAttribute("data-ke-skip")); assert.match(card.querySelector(".rpp-ds").textContent, /Amazon Associate/); }
 assert.equal(card.querySelector("a.rpp-free").getAttribute("href"), PASSPOP_POST); assert.equal(PASSPOP_POST, "/blog/how-to-watch-harry-potter");
 assert.equal(card.querySelectorAll("a[href],button").length, 6); assert.equal(card.querySelectorAll("iframe").length, 0, "no player until the card opens");
 assert.equal(PASSPOP_END, Date.parse("2027-02-08T00:00:00-08:00")); assert.equal(PASSPOP_ASK_ON, false);
@@ -48,16 +48,16 @@ async function run({ path = "/our-story", before, scroll = true, wait = 1300, en
   const { w, d, card } = await run();
   assert.ok(card && card.classList.contains("on"), "opens");
   const view = w.__ev.find((e) => e[1] === "passpop_view")[2];
-  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "hp5"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
+  assert.equal(view.popup_variant, PASSPOP_VARIANT); assert.equal(view.page_type, "other"); assert.equal(view.promo, "none"); assert.equal(PASSPOP_VARIANT, "hp6"); assert.ok(/^(phone|computer)$/.test(view.device)); assert.equal(view.scroll_pct, 63); assert.ok(view.time_on_page_s >= 0);
   assert.equal(w.__ev.filter((e) => e[1] === "rally_pass_pop").length, 1, "Matt's name for a view, once");
   assert.match(card.querySelector("iframe").src, /5wUzpKCAD6k\?.*autoplay=1.*&mute=1&enablejsapi=1/, "the trailer starts muted"); assert.match(card.querySelector("iframe").src, /start=17&/, "at the train"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_video_play"), "starting by itself is not a play");
   assert.ok(w.__ev.some((e) => e[1] === "view_promotion" && e[2].promotion_id === "harry_potter_hbo_popup" && e[2].creative_name === PASSPOP_VARIANT));
   assert.ok(w.dataLayer.some((e) => e.event === "rpp_passpop_view" && e.popup_variant === PASSPOP_VARIANT));
   assert.ok(d.querySelector("main").hasAttribute("inert")); assert.ok(!card.hasAttribute("inert")); assert.ok(d.documentElement.classList.contains("rpp-lock")); assert.equal(d.activeElement, card.firstChild);
   card.querySelector(".rpp-no").click();
-  const until = +w.localStorage.getItem("rpp-hp-until"); assert.ok(Math.abs(until - Date.now() - 3 * 864e5) < 60000, "3 days");
+  const until = +w.localStorage.getItem("rpp-hp6-until"); assert.ok(Math.abs(until - Date.now() - 3 * 864e5) < 60000, "3 days");
   const cl = w.__ev.find((e) => e[1] === "passpop_close")[2]; assert.equal(cl.method, "not_now"); assert.ok(cl.time_open_s >= 0); assert.equal(cl.popup_variant, PASSPOP_VARIANT);
-  assert.ok(!card.classList.contains("on"), "closes at once, no email question"); assert.equal(w.localStorage.getItem("rpp-hp-closes"), "1");
+  assert.ok(!card.classList.contains("on"), "closes at once, no email question"); assert.equal(w.localStorage.getItem("rpp-hp6-closes"), "1");
   assert.ok(!d.querySelector("main").hasAttribute("inert")); assert.ok(!d.documentElement.classList.contains("rpp-lock"));
   w.close();
 }
@@ -76,15 +76,15 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
 { const { card, w } = await run({ scroll: false }); assert.ok(card && card.classList.contains("on"), "opens without scrolling"); assert.equal(w.__ev.find((e) => e[1] === "passpop_view")[2].scroll_pct, 0); w.close(); }
 { const { card, w } = await run({ path: "/christmas-train-rides/ohio" }); assert.equal(card, null, "never on a train page, even if the script were there"); w.close(); }
 { const { card, w } = await run({ before: (w, d) => d.documentElement.classList.add("rtt-adfree") }); assert.equal(card, null, "never for a pass holder"); w.close(); }
-{ const { card, w } = await run({ before: (w) => w.localStorage.setItem("rpp-hp-until", String(Date.now() + 5000)) }); assert.equal(card, null, "snoozed"); w.close(); }
+{ const { card, w } = await run({ before: (w) => w.localStorage.setItem("rpp-hp6-until", String(Date.now() + 5000)) }); assert.equal(card, null, "snoozed"); w.close(); }
 { const { card, w } = await run({ before: (w, d) => { const g = d.createElement("div"); g.setAttribute("aria-modal", "true"); g.getBoundingClientRect = () => ({ width: 300, height: 300 }); d.body.appendChild(g); } }); assert.equal(card, null, "waits while another dialog (the gift pop-up) is open"); w.close(); }
 { // the button: 30 days, and the click is counted, with which link it was
   const { w, card } = await run();
   card.querySelector(".rpp-go").addEventListener("click", (e) => e.preventDefault()); card.querySelector(".rpp-go").click();
-  assert.ok(+w.localStorage.getItem("rpp-hp-until") - Date.now() > 29 * 864e5);
-  const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; for (const n of ["hbo_max_click", "affiliate_click"]) { const h = w.__ev.filter((e) => e[1] === n); assert.equal(h.length, 1, n); assert.equal(h[0][2].placement, "sitewide_popup"); } assert.equal(ck.link, "hbo_max"); assert.equal(ck.link_url, PASSPOP_HBO); assert.ok(ck.time_open_s >= 0); assert.equal(ck.page_type, "other");
+  assert.ok(+w.localStorage.getItem("rpp-hp6-until") - Date.now() > 29 * 864e5);
+  const ck = w.__ev.find((e) => e[1] === "passpop_click")[2]; for (const n of ["hbo_max_click", "affiliate_click"]) { const h = w.__ev.filter((e) => e[1] === n); assert.equal(h.length, 1, n); assert.equal(h[0][2].placement, "sitewide_popup"); assert.match(h[0][2].link_text, /^Watch (Episodes|All 8)/); } assert.equal(ck.link, "hbo_max"); assert.equal(ck.link_url, PASSPOP_HBO); assert.ok(ck.time_open_s >= 0); assert.equal(ck.page_type, "other");
   assert.ok(w.__ev.some((e) => e[1] === "select_promotion" && e[2].promotion_id === "harry_potter_hbo_popup")); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close"), "a click is not a close");
-  await new Promise((r) => setTimeout(r, 20)); assert.ok(!card.classList.contains("on"), "YouTube opened in a new tab, so the card goes"); assert.ok(+w.localStorage.getItem("rpp-hp-until") - Date.now() > 29 * 864e5, "still 30 days"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close")); w.close();
+  await new Promise((r) => setTimeout(r, 20)); assert.ok(!card.classList.contains("on"), "YouTube opened in a new tab, so the card goes"); assert.ok(+w.localStorage.getItem("rpp-hp6-until") - Date.now() > 29 * 864e5, "still 30 days"); assert.ok(!w.__ev.some((e) => e[1] === "passpop_close")); w.close();
 }
 { // the second link: the Hogwarts Express post, a plain link, counted the same way
   const { w, card } = await run(); let nav = true;
@@ -99,13 +99,15 @@ assert.equal(PASSPOP_CFG.afterSeconds, 15); assert.equal(PASSPOP_CFG.scroll, 0);
   const f = card.querySelector("iframe"); assert.ok(f.src.startsWith("https://www.youtube-nocookie.com/embed/" + PASSPOP_VIDEO + "?")); assert.ok(f.title); assert.ok(w.__ev.some((e) => e[1] === "passpop_video_play"));
   card.querySelector(".rpp-x").click(); assert.equal(card.querySelector("iframe"), null); w.close();
 }
-{ // the countdown to the premiere (midnight Pacific), then "now streaming", then the weekly episodes
-  assert.equal(PASSPOP_PREMIERE, Date.parse("2026-12-25T00:00:00-08:00"));
-  const T = PASSPOP_PREMIERE, see = async (at) => { const { w, card } = await run({ at }); const q = (s) => card.querySelector(s), o = { t: [".rpp-ch", ".rpp-cm", ".rpp-cs"].map((s) => q(s).textContent), hidden: q(".rpp-cd").hidden, h: q("h2").textContent, n: q(".rpp-n").textContent }; w.close(); return o; };
-  let o = await see(T - (8 * 3600 + 26 * 60 + 30) * 1000); assert.equal(o.t[0], "08"); assert.equal(o.t[1], "26"); assert.match(o.t[2], /^(2\d|30)$/); assert.equal(o.hidden, false); assert.match(o.h, /premieres Christmas Day$/);
-  o = await see(T + 6e4); assert.ok(o.hidden); assert.match(o.h, /Stone is now streaming$/); assert.match(o.n, /first two episodes are out now/);
-  o = await see(Date.UTC(2027, 0, 10)); assert.match(o.n, /every Sunday through February 7/);
-  { const { w, card } = await run({ at: T - 900, wait: 2600 }); assert.ok(card.querySelector(".rpp-cd").hidden, "turns over while open"); w.close(); }
+{ // Dec 26 2026: the words, the button and the countdown move on each Sunday (hp-week.js)
+  const see = async (at, wait) => { const { w, card } = await run({ at, wait }); const q = (s) => card.querySelector(s).textContent, o = [q(".rpp-cd"), q(".rpp-n"), q(".rpp-gt")]; w.close(); return o; };
+  assert.deepEqual(await see(Date.UTC(2026, 11, 26, 14)), ["Episode 3 in 8 days, 11 hours", "Episodes 1 and 2 are streaming now. Episode 3 arrives Sunday, January 3.", "Watch Episodes 1 and 2 Now"]);
+  assert.equal((await see(Date.UTC(2027, 0, 4, 1) - 900, 2600))[2], "Watch Episodes 1 to 3 Now", "turns over while open");
+  assert.match((await see(Date.UTC(2027, 1, 5)))[0], /^Finale in 3 days/);
+}
+{ // as Cloudflare builds it: nothing in the browser script needs the build's own helper
+  const { build } = await import("esbuild"), b = await build({ entryPoints: [new URL("../src/passpop.js", import.meta.url).pathname], bundle: true, write: false, format: "esm", keepNames: true });
+  const m = await import("data:text/javascript;base64," + Buffer.from(b.outputFiles[0].text).toString("base64")); assert.ok(!m.PASSPOP_JS.includes("__name"));
 }
 { // the picture covers the player until the trailer plays, comes back when it ends, and hides YouTube's error screen
   const O = "https://www.youtube-nocookie.com", { w, card } = await run(), v = card.querySelector(".rpp-v"), f = () => card.querySelector("iframe");
@@ -155,7 +157,7 @@ const submit = (w, form) => form.dispatchEvent(new w.Event("submit", { bubbles: 
   assert.equal(b.get("page"), "/california-events/los-angeles/best-christmas-activities"); assert.equal(b.get("page_type"), "guide"); assert.equal(b.get("lang"), "en"); assert.equal(b.get("consent"), PASSPOP_CONSENT); assert.ok(b.get("lead_id") && b.get("submitted_at"));
   assert.equal(card.querySelector("h2").textContent, "Check your inbox."); assert.equal(card.querySelector(".rpp-to").textContent, "mom@example.com.");
   assert.equal(card.querySelector("a.rpp-go").getAttribute("href"), "/best-christmas-gifts-for-kids");
-  assert.equal(w.localStorage.getItem("rpp-email"), "1"); assert.ok(+w.localStorage.getItem("rpp-hp-until") - Date.now() > 29 * 864e5);
+  assert.equal(w.localStorage.getItem("rpp-email"), "1"); assert.ok(+w.localStorage.getItem("rpp-hp6-until") - Date.now() > 29 * 864e5);
   assert.ok(w.__ev.some((e) => e[1] === "passpop_email")); assert.ok(!w.__ev.some((e) => e[1] === "generate_lead"), "generate_lead makes a header script send them to Christmas Live");
   assert.ok(!w.__ev.some((e) => e[1] === "passpop_click"), "sending is not a link click");
   card.querySelector(".rpp-no").click(); assert.ok(!card.classList.contains("on")); w.close(); }

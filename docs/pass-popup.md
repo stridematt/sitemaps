@@ -552,3 +552,9 @@ season costs (`hpWeek().cost`: two months until Jan 8, then one), three plan car
 button text everywhere. Prime Video sells all three plans,
 Premium (4K) included: Amazon's plan page, Dec 26 2026. HBO Max's help page leaves Premium out; it is wrong. New `placement`: `plans`, and each plan
 card is a link of its own (`plan_basic`, `plan_standard`, `plan_premium`). If prices or plans change, edit `plans` and the swaps under "no Prime needed".
+
+**Dec 26 2026: the pop-up after the premiere** (Matt: "check the pop up on the site to make sure it is optimized"). `popup_variant` is `hp6`. "The new
+Harry Potter series is now streaming", the countdown to the next episode, the hero's line and button ("Watch Episodes 1 and 2 Now"), "From $10.99 a
+month on Prime Video. No Prime membership needed.", and "Plans, schedule and parents' guide" in place of the Hogwarts Express link (same page).
+The weeks come from `src/hp-week.js`, shared with the article. Snooze names are `rpp-hp6-*`, so anyone who closed or clicked the card before sees it
+once more. Timing (15 seconds) and pages are unchanged. The boxes on the Christmas pages (`hp-box.js`) keep their own words.
