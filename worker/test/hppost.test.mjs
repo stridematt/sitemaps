@@ -50,7 +50,7 @@ test("the hero, the order of the page, and nothing from before the premiere", ()
   const o = hpPost(post, PASSPOP_POST, at(12, 26, 14)), d = new JSDOM(o).window.document;
   assert.equal(d.querySelector("h1").textContent, "How to Watch the New Harry Potter Series"); const a = d.querySelector(".blog-item-top-wrapper > #rhp-fast a"); assert.equal(a.getAttribute("href"), PASSPOP_HBO); assert.equal(a.rel, "sponsored noopener"); assert.ok(a.hasAttribute("data-ke-skip"));
   assert.match(d.querySelector("#rhp-fast").textContent, /From \$10\.99 a month on Prime Video\. Cancel anytime\./);
-  assert.deepEqual([...d.querySelectorAll(".rhp-quick,h2,h3,.rhp-video")].map((x) => x.id || x.className), ["rhp-quick", "how-to-watch", "hp-plans", "episode-schedule", "parents-guide", "rhp-video", "harry-potter-movies", "our-story", "watch-party", "see-you"]);
+  assert.deepEqual([...d.querySelectorAll(".rhp-quick,h2,h3,.rhp-video")].map((x) => x.id || x.className), ["rhp-quick", "how-to-watch", "hp-plans", "episode-schedule", "parents-guide", "episode-1", "episode-1-skips", "", "", "", "", "rhp-video", "harry-potter-movies", "our-story", "watch-party", "see-you"]);
   assert.equal(d.querySelectorAll(".rhp-jump a").length, 0); assert.doesNotMatch(d.querySelector(".rhp").textContent, /Christmas (Eve|morning)|premiere|December 20/i); assert.doesNotMatch(o, /premieres Dec/); assert.ok(!o.includes("rhp-fastjs"));
   assert.equal(hpPost(o, PASSPOP_POST, at(12, 26, 14)), o, "twice is the same as once");
 });
@@ -89,4 +89,11 @@ test("the photos: small copies for screens, the original for search, only these 
   const r = await get("/img/book/hp/holden-hogwarts-express-christmas-480.webp"); assert.equal(r.status, 200); assert.equal(r.headers.get("content-type"), "image/webp"); assert.deepEqual(put, ["book/hp/holden-hogwarts-express-christmas-480.webp"]);
   assert.equal((await get("/img/book/hp/other-480.webp")).status, 404); assert.equal((await get("/img/book/hp/holden-hogwarts-express-christmas-9999.webp")).status, 404);
   assert.equal((await get("/img/book/hp/holden-hogwarts-express-christmas-480.webp", {})).status, 302, "the original if a copy cannot be made");
+});
+test("episode 1 with a five-year-old: Kelsey's notes, once, and nothing that says Holden has not seen it", () => {
+  const src = post.replace('<h2 id="our-story">Us</h2>', '<h2 id="our-story">Us</h2><p>OK to let a five-year-old watch Harry Potter. We have not introduced Holden to it yet.</p><p>Our plan is to <a href="x" data-aff="inline_plan">watch the new series</a> together as a family on Christmas Day and fast forward. We will likely watch it ourselves in advance.</p><details><p>Every family has to make that call for their own child. Our son is five and has not seen any Harry Potter yet. We plan to preview the episodes ourselves first, then watch together on Christmas Day and skip past anything too scary.</p></details>');
+  const o = hpPost(src, PASSPOP_POST, at(12, 26, 22)), d = new JSDOM(o).window.document;
+  assert.equal(hpPost(o, PASSPOP_POST, at(12, 26, 22)), o); assert.equal(d.querySelectorAll("#episode-1").length, 1); assert.equal(d.querySelectorAll(".hp-skips li").length, 6); assert.equal(d.querySelectorAll(".hp-skips li.skip").length, 3); assert.equal(d.querySelectorAll(".hp-asks details").length, 6);
+  assert.doesNotMatch(d.body.textContent, /not introduced|not seen any|Our plan is|in advance|\u2014/); assert.match(d.body.textContent, /Episode 1 was OK for our five-year-old with three skips/); assert.ok(d.querySelector('[data-aff="inline_plan"]'));
+  assert.equal(d.querySelector('a.rhp-btn[data-aff="episode_1"]').getAttribute("href"), PASSPOP_HBO);
 });

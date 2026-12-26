@@ -568,3 +568,8 @@ the last "before Christmas" lines are gone.
 `@media (max-width:640px)` block in `src/hp-post.js`. The two family photos were 560 KB and 449 KB: `src/hp-img.js` serves small WebP copies at
 `/img/book/hp/<name>-480.webp` and `-800.webp`, made once from the originals in R2. The schedule is one short line an episode, marks what is
 out and what is next, and moves on by itself. To add a photo, put its name in `NAMES` in `hp-img.js`.
+
+## Harry Potter article: episode 1 with a five-year-old (Dec 26 2026)
+`worker/src/hp-ep1.js`, from Kelsey's notes: what to skip minute by minute, kids' questions, the best parts, the Hogwarts Express answer, one
+HBO Max button (`placement: episode_1`). It sits under the parents' guide; the top box, the parents' guide and "On this page" link to it, and
+the family story and the FAQ (page and structured data) no longer say Holden has not seen Harry Potter. Test: `hppost.test.mjs`.
