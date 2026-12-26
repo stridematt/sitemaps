@@ -34,7 +34,7 @@ html #rhp-fast.hp-now{margin:14px 0 4px;padding:14px 12px 12px}#rhp-fast.hp-now 
 .rhp .rhp-steps ol li{padding-left:46px!important;margin-bottom:10px!important}
 .rhp .rhp-sec.is-collapsed{max-height:236px}.rhp .rhp-more{margin-top:2px}
 .rhp ol.rhp-chapters a{padding:9px 0!important}.rhp .rhp-jump a{padding:14px 15px}
-a.rhp-stick__b{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px!important;font-size:14px!important}.rhp-stick{padding-top:5px;padding-bottom:5px}.rhp-stick__x{width:44px;height:44px;margin-left:-4px}
+a.rhp-stick__b{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px!important;font-size:14px!important}html .rhp-stick{padding-top:5px;padding-bottom:5px}html .rhp-stick__x{width:44px;height:44px;margin-left:-4px}
 .rhp-prod .rhp-prod__price small{line-height:1.3}
 .rhp-prod .rhp-prod__row{display:grid!important;grid-template-columns:108px 1fr;gap:4px 14px;align-items:start}.rhp-prod .rhp-prod__body{display:contents}
 .rhp-prod .rhp-prod__imgwrap{grid-column:1;grid-row:1/span 2;width:108px;max-width:none;margin:0}.rhp-prod .rhp-prod__title{grid-column:2;grid-row:1;margin:0;font-size:1.22em!important;line-height:1.15}.rhp-prod .rhp-prod__price{grid-column:2;grid-row:2;margin:0;font-size:15px}
