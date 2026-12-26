@@ -18,7 +18,8 @@ const CSS = `<style id="hp-now-css">html #rhp-fast.hp-now{display:block!importan
 @media (min-width:900px){html.rhp-hero2 .blog-item-top-wrapper{grid-template-rows:auto auto auto!important}html.rhp-hero2 .blog-item-top-wrapper>#rhp-fast.hp-now{grid-area:3/1;margin:22px 0 0;text-align:left}html.rhp-hero2 .blog-item-top-wrapper>#rhp-fast.hp-now a{text-align:center}html.rhp-hero2 .blog-item-top-wrapper>.rhp-heroimg{grid-area:1/2/span 3!important}}
 @media (max-width:640px){.rhp .rhp-count{letter-spacing:.05em!important;padding:8px 12px!important}}
 .hp-plans{display:grid;gap:12px;margin:18px 0 14px}.hp-plan{position:relative;padding:16px 18px;border:1.5px solid #e2cf9e;border-radius:14px;background:#fffaf0}.rhp a.hp-plan{display:block;color:#1c1c1c!important;text-decoration:none!important;font-weight:400;transition:transform .15s,box-shadow .15s;touch-action:manipulation}.rhp a.hp-plan:hover{border-color:#9b1b2a;box-shadow:0 8px 20px -8px rgba(110,15,28,.45);transform:translateY(-1px)}.rhp a.hp-plan:focus-visible{outline:3px solid #9b1b2a;outline-offset:2px}.hp-plan strong::after{content:"\\203a";margin-left:8px;color:#9b1b2a}.hp-plan.top strong{top:48px}.hp-plan.top{border:2px solid #c9a24a;background:#fbf0d8}.hp-plan b{display:block;font:700 1.25em/1.2 "Cormorant Garamond",Georgia,serif;color:#6e0f1c}.hp-plan strong{position:absolute;right:18px;bottom:auto;top:16px;color:#1f3d2c}.hp-plan span{display:block;font-size:16px;line-height:1.45}.hp-plan i{display:table;margin:0 0 8px;padding:4px 12px;border-radius:99px;background:#6e0f1c;color:#fff;font:600 13px/1.3 Poppins,sans-serif}
-.hp-kids{padding:18px 22px;border:1.5px solid #e2cf9e;border-radius:14px;background:#fffaf0}.hp-kids ul{margin:0;padding-left:1.1em}.hp-kids li{margin:0 0 8px}</style>`;
+.hp-kids{padding:18px 22px;border:1.5px solid #e2cf9e;border-radius:14px;background:#fffaf0}.hp-kids ul{margin:0;padding-left:1.1em}.hp-kids li{margin:0 0 8px}
+@media (max-width:440px){.rhp a.rhp-btn[data-hp],html #rhp-fast.hp-now a{padding-left:8px!important;padding-right:8px!important;letter-spacing:0!important;white-space:nowrap}.rhp a.rhp-btn[data-hp]{font-size:clamp(13px,4.1vw,16px)!important}html #rhp-fast.hp-now a{font-size:clamp(14px,4.3vw,16.5px)}}</style>`;
 const hero = (w) => `<div id="rhp-fast" class="hp-now"><p data-hp="line">${w.line}</p><a href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="hero" data-hp="btn">${w.btn}</a><b>From $10.99 a month on Prime Video. Cancel anytime.<br>No Prime membership needed.</b><small>Affiliate link: we may earn a commission at no extra cost to you.</small></div>`;
 const go = (w, aff) => `<a href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="${aff}" class="rhp-btn" data-hp="btn">${w.btn}</a><p class="rhp-cta__fine">Affiliate link: we may earn a commission at no extra cost to you.</p>`;
 const card = (aff, cls) => `<a class="${cls}" href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="${aff}">`;   // Matt: "i want these buttons to be clickable"
@@ -60,6 +61,11 @@ const swaps = (w) => [
   [/<li>Pick a plan\. In the US, HBO Max on Prime Video Channels starts at [^<]*<\/li>/, () => `<li>Pick a plan: $10.99 a month with ads, $18.49 without or $22.99 with 4K, before taxes. <a href="#hp-plans">Help me choose</a>. Prices can change, so check Amazon\u2019s page before you subscribe.</li>`],
   [/In the US, HBO Max on Prime Video Channels starts at \$10\.99 a month for Basic with Ads, \$18\.49 a month for Standard and \$22\.99 a month for Premium, before taxes\./g, () => "In the US, HBO Max on Prime Video is $10.99 a month for Basic with Ads, $18.49 a month for Standard with no ads during the show, or $22.99 a month for Premium with 4K, before taxes."],
   [/Prime members can add HBO Max as a paid channel inside Prime Video and watch it there\./g, "You can add HBO Max inside Prime Video and watch it there. In the US you do not need a Prime membership, only an Amazon account."],
+  // Dec 26 2026, phone pass: the steps come sooner, no gift that Amazon does not have, nothing that waits for Christmas
+  [/(<p>This is how our family watches\.)[^<]*<\/p>/, "$1 There is no extra app and no new password. It lands on your Amazon bill, and you can cancel any time.</p>"],
+  ["if(i.inStock===false||!i.livePrice){p.innerHTML=", "if(i.inStock===false||!i.livePrice){c.hidden=true;c.style.display='none';p.innerHTML="],
+  [/If someone in your house is counting down to Christmas with a Hedwig owl too, these are the Hogwarts Express gifts we would put under the tree,/, "If someone in your house has a Hedwig owl too, these are the Hogwarts Express gifts we would pick,"],
+  [/is in one app for the holidays\./, "is in one app."], [/, and a perfect Christmas Eve read-aloud/, ""],
   // the bar at the bottom follows the first button of the article (the trailer is further down now)
   ['t=document.querySelector(".rhp-btn--trailer")', "t=document.querySelector('.rhp a[data-aff=\"top_box\"]')"],
   [/(<i id="rhp-stick-c">)[^<]*/, "$1" + w.count.replace(/\u2726/g, "").trim()],
@@ -86,11 +92,12 @@ const swaps = (w) => [
 ];
 
 // the steps, the prices and the schedule go right under the top box. The premiere-time part goes (the FAQ has it); the watch party stays put.
+// The movies follow the trailer: the title promises them, and they were 90% of the way down.
 function howToUp(h) {
-  const at = ['<div class="rhp-video">', '<h2 id="our-story"', '<h2 id="how-to-watch"', "<h3>Premiere time where you live</h3>", '<h3 id="watch-party"', '<h3 id="episode-schedule"', '<h2 id="harry-potter-movies"'].map((s) => h.indexOf(s));
+  const at = ['<div class="rhp-video">', '<nav class="rhp-jump"', '<h2 id="our-story"', '<h2 id="how-to-watch"', "<h3>Premiere time where you live</h3>", '<h3 id="watch-party"', '<h3 id="episode-schedule"', '<h2 id="harry-potter-movies"', '<h2 id="see-you"'].map((s) => h.indexOf(s));
   if (at.some((v, i) => v < 0 || (i && v <= at[i - 1]))) return h;
-  const [top, , how, prem, party, sched, end] = at;
-  return h.slice(0, top) + h.slice(how, prem) + h.slice(sched, end) + h.slice(top, how) + h.slice(party, sched) + h.slice(end);
+  const [top, nav, , how, prem, party, sched, movies, end] = at;
+  return h.slice(0, top) + h.slice(how, prem) + h.slice(sched, movies) + h.slice(top, nav) + h.slice(movies, end) + h.slice(nav, how) + h.slice(party, sched) + h.slice(end);
 }
 export function hpPost(html, path, now = Date.now()) {
   if (!HP_POST_ON || !html || path !== PASSPOP_POST) return html;
@@ -99,7 +106,7 @@ export function hpPost(html, path, now = Date.now()) {
   if (!h.includes('id="hp-plans"')) h = h.replace('<h3 id="episode-schedule"', () => plans(w) + '<h3 id="episode-schedule"');
   if (!h.includes('id="parents-guide"')) h = h.replace('<div class="rhp-video">', () => kids + '<div class="rhp-video">');
   // "On this page" sits under the steps and the schedule now
-  h = h.replace(/<nav class="rhp-jump"[\s\S]*?<\/nav>/, (n) => n.replace(/<a [^>]*#(?:how-to-watch|episode-schedule)"[^>]*>[^<]*<\/a>/g, ""));
+  h = h.replace(/<nav class="rhp-jump"[\s\S]*?<\/nav>/, (n) => n.replace(/<a [^>]*#(?:how-to-watch|episode-schedule|harry-potter-movies)"[^>]*>[^<]*<\/a>/g, ""));
   h = h.replace(/<style id="hp-now-css">[\s\S]*?<\/style>/, "").replace(/<div id="rhp-fast" class="hp-now">[\s\S]*?<\/div>/, "");   // its own earlier copy
   {
     const x = h.replace(/(<div class="blog-item-top-wrapper"[^>]*>[\s\S]*?)(<\/div>\s*<div class="blog-item-content-wrapper")/, (m, a, b) => a + hero(w) + b);
