@@ -34,7 +34,7 @@ const post = `<html><head><meta name="description" content="Where to watch Harry
 <div class="blog-item-content-wrapper"><div class="rhp"><p class="rhp-byline">Updated December 20, 2026</p><div class="rhp-quick"><ul><li><strong>When:</strong> Friday, December 25, 2026, at 12:00 a.m. PT / 3:00 a.m. ET, two episodes at once</li><li><strong>Where:</strong> HBO and HBO Max, which you can add right inside Amazon Prime Video</li><li><strong>Price:</strong> HBO Max on Prime Video starts at $10.99 a month for Basic with Ads, before taxes</li></ul><p class="rhp-count" id="rhp-count" hidden></p><a data-aff="top_box" href="${OLD}">Start</a></div>
 <div class="rhp-video"><p class="rhp-video__cap">Official final trailer from HBO Max. The series premieres December 25.</p></div><nav class="rhp-jump"><a href="#how-to-watch">How</a><a href="#episode-schedule">S</a><a href="#harry-potter-movies">M</a></nav>
 <h2 id="our-story">Us</h2><h2 id="how-to-watch">How</h2><ol><li>On Christmas morning, press play. The first two episodes unlock at 12:00 a.m. PT.</li></ol><div class="rhp-cta"><p class="rhp-cta__head">Set it up before Christmas Eve</p><p class="rhp-cta__sub">Christmas Eve is busy enough. Add it early.</p></div>
-<h3>Premiere time where you live</h3><p>old</p><h3 id="watch-party">Party</h3><p>cloth</p><h3 id="episode-schedule">Schedule</h3><p>table</p><h2 id="harry-potter-movies">Movies</h2><h2 id="see-you">Bye</h2>
+<h3>Premiere time where you live</h3><p>old</p><h3 id="watch-party">Party</h3><p>cloth</p><h3 id="episode-schedule">Schedule</h3><div class="rhp-tw"><table class="rhp-table"><tbody><tr><td>old</td></tr></tbody></table></div><h2 id="harry-potter-movies">Movies</h2><h2 id="see-you">Bye</h2>
 <div class="rhp-cta"><p class="rhp-cta__head">Ready for Christmas morning?</p><p class="rhp-cta__sub">Two episodes, 12:00 a.m. PT on December 25, streaming.</p></div></div>
 <script id="rhp-fastjs">1</script><script id="rhp-countjs">2</script></div></body></html>`;
 const at = (m, d, h) => Date.UTC(m === 12 ? 2026 : 2027, m - 1, d, h);
@@ -76,4 +76,17 @@ test("the browser script still runs as Cloudflare builds it (keepNames adds __na
     const w = new JSDOM(m.hpPost(post, PASSPOP_POST, at(12, 26, 14)), { runScripts: "dangerously", virtualConsole: vc, beforeParse(w) { w.Date.now = () => at(1, 12, 1); w.gtag = (...a) => ev.push(a[1]); w.matchMedia = () => ({ matches: true }); w.setInterval = () => 0; } }).window, a = w.document.querySelector("#rhp-fast a");
     assert.deepEqual(errs, []); assert.equal(a.textContent, "Watch Episodes 1 to 4 Now"); a.addEventListener("click", (e) => e.preventDefault()); a.click(); assert.deepEqual(ev, ["hbo_max_click", "affiliate_click"]);
   }
+});
+test("the schedule: out now, next, and the browser keeps it right", () => {
+  const row = (d) => [...d.querySelectorAll("tr[data-ep]")].map((r) => r.lastElementChild.textContent + (r.classList.contains("next") ? "*" : ""));
+  const o = hpPost(post, PASSPOP_POST, at(12, 26, 14)); assert.deepEqual(row(new JSDOM(o).window.document), ["Out now", "8 p.m. ET*", ...Array(5).fill("8 p.m. ET")]);
+  const w = new JSDOM(o, { runScripts: "dangerously", beforeParse(w) { w.Date.now = () => at(1, 12, 1); w.setInterval = () => 0; w.matchMedia = () => ({ matches: true }); } }).window; assert.deepEqual(row(w.document).slice(0, 4), ["Out now", "Out now", "Out now", "8 p.m. ET*"]);
+});
+test("the photos: small copies for screens, the original for search, only these two", async () => {
+  const { hpPhotos, hpImage } = await import("../src/hp-img.js"), img = '<img src="https://www.rallytakesthetrain.com/img/events/holden-hogwarts-express-christmas.jpg" width="1600">', o = hpPhotos(img);
+  assert.match(o, /christmas-480\.webp 480w, .*christmas-800\.webp 800w" sizes=/); assert.equal(hpPhotos(o), o); assert.ok(o.includes("/img/events/holden-hogwarts-express-christmas.jpg"));
+  const put = [], env = { TR_PHOTOS: { get: async (k) => k.startsWith("events/") ? { body: "x" } : null, put: async (k) => { put.push(k); } }, IMAGES: { input: () => ({ transform: (t) => ({ output: async () => ({ response: () => new Response(new Uint8Array(500 + t.width)) }) }) }) } }, ctx = { waitUntil() {} }, get = (p, e = env) => hpImage(p, new Request("https://x" + p), ctx, e);
+  const r = await get("/img/book/hp/holden-hogwarts-express-christmas-480.webp"); assert.equal(r.status, 200); assert.equal(r.headers.get("content-type"), "image/webp"); assert.deepEqual(put, ["book/hp/holden-hogwarts-express-christmas-480.webp"]);
+  assert.equal((await get("/img/book/hp/other-480.webp")).status, 404); assert.equal((await get("/img/book/hp/holden-hogwarts-express-christmas-9999.webp")).status, 404);
+  assert.equal((await get("/img/book/hp/holden-hogwarts-express-christmas-480.webp", {})).status, 302, "the original if a copy cannot be made");
 });
