@@ -557,4 +557,5 @@ card is a link of its own (`plan_basic`, `plan_standard`, `plan_premium`). If pr
 Harry Potter series is now streaming", the countdown to the next episode, the hero's line and button ("Watch Episodes 1 and 2 Now"), "From $10.99 a
 month on Prime Video. No Prime membership needed.", and "Plans, schedule and parents' guide" in place of the Hogwarts Express link (same page).
 The weeks come from `src/hp-week.js`, shared with the article. Snooze names are `rpp-hp6-*`, so anyone who closed or clicked the card before sees it
-once more. Timing (15 seconds) and pages are unchanged. The boxes on the Christmas pages (`hp-box.js`) keep their own words.
+once more. Pages are unchanged. It opens after 5 seconds (Matt: "do 5 seconds"; was 15); the 8 quiet
+seconds count only after another pop-up, a full-screen ad or typing. The boxes on the Christmas pages (`hp-box.js`) keep their own words.

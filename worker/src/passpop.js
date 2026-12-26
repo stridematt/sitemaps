@@ -193,7 +193,9 @@ export const PASSPOP_CSS = `<style id="rtt-passpop-css">`
 // Dec 16 2026 (Matt: "show it after 15 seconds"): was 35 seconds and a third of the way down the page, which most
 // visitors never reached (about 34 seconds of engaged time on average). No scroll needed now. The quiet time after
 // another pop-up closes is 8 seconds (was 20; it also counts from page load, so it has to be under afterSeconds).
-export const PASSPOP_CFG = { afterSeconds: 15, scroll: 0, quietSeconds: 8, snoozeDays: [3, 14], clickDays: 30 };
+// Dec 26 2026 (Matt: "do 5 seconds"; on the Black Friday pop-up 5 seconds "converted way more"). The 8 quiet seconds now count only after
+// another pop-up, a full-screen ad or typing, not from page load, so they do not hold this one back.
+export const PASSPOP_CFG = { afterSeconds: 5, scroll: 0, quietSeconds: 8, snoozeDays: [3, 14], clickDays: 30 };
 
 export const PASSPOP_JS = `<script id="rtt-passpop" data-cfasync="false">(function(W,D){if(W.__rpp)return;W.__rpp=1;
 var CFG=${JSON.stringify(PASSPOP_CFG)},TR=${GIFTPOP_TRAINS.toString()},SK=${PASSPOP_SKIP.toString()},OWN=${PASSPOP_OWN.toString()},END=${PASSPOP_END},E=D.documentElement,P=(location.pathname.replace(/\\/+$/,"")||"/");
@@ -206,7 +208,7 @@ var BASE={popup_variant:${JSON.stringify(PASSPOP_VARIANT)},page_type:kind(),devi
 function ev(n,p){var o={},k;for(k in BASE)o[k]=BASE[k];for(k in (p||{}))o[k]=p[k];try{if(W.gtag)W.gtag("event",n,o)}catch(e){}try{var dl={event:"rpp_"+n};for(k in o)dl[k]=o[k];(W.dataLayer=W.dataLayer||[]).push(dl)}catch(e){}}
 function promo(n){try{if(W.gtag)W.gtag("event",n,{promotion_id:"harry_potter_hbo_popup",promotion_name:"Harry Potter on HBO Max pop-up",creative_name:BASE.popup_variant,creative_slot:BASE.page_type})}catch(e){}}
 if(off()||SS("rpp-hp-shown")||+(LS("rpp-hp6-until")||0)>Date.now())return;
-var t0=Date.now(),lastBusy=Date.now(),root=null,last=null,done=0,tOpen=0,hid=[],stage="offer",ASK=${PASSPOP_ASK_ON?"true":"false"},HOOK=${JSON.stringify(PASSPOP_HOOK)};
+var t0=Date.now(),lastBusy=0,root=null,last=null,done=0,tOpen=0,hid=[],stage="offer",ASK=${PASSPOP_ASK_ON?"true":"false"},HOOK=${JSON.stringify(PASSPOP_HOOK)};
 function secs(){return Math.round((Date.now()-tOpen)/1000)}
 function busy(){var f=D.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return true;
 if(W.rttCmpOpen&&W.rttCmpOpen())return true;
