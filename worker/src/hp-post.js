@@ -65,7 +65,7 @@ const swaps = (w) => [
   [/<a ([^>]*data-aff="(?:top_box|how_to_watch|trailer|mid_wightwick|movies|closing)"[^>]*)>[^<]*<\/a>/g, (m, a) => `<a ${a.replace(/ data-hp="btn"/, "")} data-hp="btn">${w.btn}</a>`],
   [/(<a [^>]*data-aff="sticky"[^>]*>)[^<]*/, "$1Watch Now"], ['{link_text:"Get HBO Max on Prime Video"}', '{link_text:"Watch Now"}'],
   // no Prime needed, what it costs, and the plans Prime Video really sells
-  [/(<li><strong>Where:<\/strong> )HBO and HBO Max, which you can add right inside Amazon Prime Video<\/li>/, "$1HBO and HBO Max, which you can add right inside Amazon Prime Video</li><li><strong>Do I need Prime?</strong> No. In the US, any Amazon account works</li>"],
+  [/(<li><strong>Where:<\/strong> )HBO and HBO Max, which you can add right inside Amazon Prime Video<\/li>(?!<li><strong>Do I need)/, "$1HBO and HBO Max, which you can add right inside Amazon Prime Video</li><li><strong>Do I need Prime?</strong> No. In the US, any Amazon account works</li>"],
   [/(<li><strong>Price:<\/strong> )HBO Max on Prime Video starts at \$10\.99 a month for Basic with Ads, before taxes<\/li>/, () => `<li><strong>Price:</strong> From $10.99 a month. <span data-hp="cost">${w.cost}</span></li>`],
   [/<li>Sign in to your Amazon account\.<\/li>/, "<li>Sign in to your Amazon account. You do not need a Prime membership.</li>"],
   [/<li>Pick a plan\. In the US, HBO Max on Prime Video Channels starts at [^<]*<\/li>/, () => `<li>Pick a plan: $10.99 a month with ads or $18.49 without, before taxes. <a href="#hp-plans">Help me choose</a>. Prices can change, so check Amazon\u2019s page before you subscribe.</li>`],
