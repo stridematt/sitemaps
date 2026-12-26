@@ -7,9 +7,9 @@ export function hpWeek(now) {
   while (i < 6 && now >= first + i * week) i++;
   // a month bought from Jan 8 on still runs on Feb 7
   var cost = now < Date.UTC(2027, 0, 8, 8) ? "Two months of Basic with Ads, $21.98 before taxes, takes you through the February 7 finale." : "One month of Basic with Ads, $10.99 before taxes, now covers all eight episodes.";
-  if (i === 6) return { cost: cost, line: "All 8 episodes are streaming now.", btn: "Watch All 8 Episodes Now", count: "\u2726 All 8 episodes now on HBO Max \u2726" };
+  if (i === 6) return { cost: cost, next: 9, line: "All 8 episodes are streaming now.", btn: "Watch All 8 Episodes Now", count: "\u2726 All 8 episodes now on HBO Max \u2726" };
   var out = i ? "1 to " + (i + 2) : "1 and 2", fin = i === 5, m = Math.max(1, Math.ceil((first + i * week - now) / 6e4)), D = Math.floor(m / 1440), H = Math.floor(m % 1440 / 60), M = m % 60;
   var hrs = H + (H === 1 ? " hour" : " hours");
-  return { cost: cost, line: "Episodes " + out + " are streaming now. Episode " + (i + 3) + (fin ? ", the finale," : "") + " arrives Sunday, " + days[i] + ".", btn: "Watch Episodes " + out + " Now",
+  return { cost: cost, next: i + 3, line: "Episodes " + out + " are streaming now. Episode " + (i + 3) + (fin ? ", the finale," : "") + " arrives Sunday, " + days[i] + ".", btn: "Watch Episodes " + out + " Now",
     count: "\u2726 " + (fin ? "Finale" : "Episode " + (i + 3)) + " in " + (D ? D + (D === 1 ? " day, " : " days, ") + hrs : hrs + ", " + M + " min") + " \u2726" };
 }

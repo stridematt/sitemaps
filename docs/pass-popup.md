@@ -559,3 +559,12 @@ month on Prime Video. No Prime membership needed.", and "Plans, schedule and par
 The weeks come from `src/hp-week.js`, shared with the article. Snooze names are `rpp-hp6-*`, so anyone who closed or clicked the card before sees it
 once more. Pages are unchanged. It opens after 5 seconds (Matt: "do 5 seconds"; was 15); the 8 quiet
 seconds count only after another pop-up, a full-screen ad or typing. The boxes on the Christmas pages (`hp-box.js`) keep their own words.
+
+**Dec 26 2026, phone pass on the article** (Matt: "see if there is any way to make it better"). Button words stay on one line on phones, the movies come
+right after the trailer, gift cards that Amazon has out of stock are hidden (they come back by themselves), a shorter lead-in to the steps, and
+the last "before Christmas" lines are gone.
+
+**Dec 26 2026, mobile pass on the article** (Matt: "mobile optimize the page and make it perfect on mobile"). Phone styles are the
+`@media (max-width:640px)` block in `src/hp-post.js`. The two family photos were 560 KB and 449 KB: `src/hp-img.js` serves small WebP copies at
+`/img/book/hp/<name>-480.webp` and `-800.webp`, made once from the originals in R2. The schedule is one short line an episode, marks what is
+out and what is next, and moves on by itself. To add a photo, put its name in `NAMES` in `hp-img.js`.

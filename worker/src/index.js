@@ -68,6 +68,7 @@ import { langHubLean, langPageTrim } from "./lang-hub-lean.js";
 import { langHubPlus } from "./lang-hub-plus.js";
 import { langPagePlus } from "./lang-page-plus.js";
 import { langLive } from "./lang-live.js";
+import { HP_IMG_PREFIX, hpImage } from "./hp-img.js";
 import { hpPost } from "./hp-post.js";   // Dec 26 2026: the Harry Potter article (docs/pass-popup.md)
 import { stripAds } from "./topstrip.js";
 import { audibleOffer } from "./audibleoffer.js";   // Dec 11 2026: the Audible card says 4 months for $0.99 a month   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
@@ -14395,6 +14396,7 @@ return await handle(request, ctx, env);
 var bookInner = index_default.fetch;
 index_default.fetch = async function (request, env, ctx) {
   if (request.method === "GET" || request.method === "HEAD") { const bp = new URL(request.url).pathname;
+    if (bp.startsWith(HP_IMG_PREFIX)) return await hpImage(bp, request, ctx, env);
     if (bp.startsWith(BOOK_IMG_PREFIX)) return bp.startsWith(BOOK_IMG_PREFIX + "js/") ? await bookScript(bp, request, ctx) : await bookImage(bp, request, ctx, env); }
   return await bookOut(request, await bookInner.call(index_default, request, env, ctx));
 };
