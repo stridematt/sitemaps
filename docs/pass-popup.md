@@ -538,3 +538,11 @@ it, in the pop-up and every box, in all 15 languages. No length: Amazon changes 
 Prime Video" again, with no trial terms, in the pop-up and every box, in all 15 languages. `PASSPOP_HBO` is the series' own page on Prime Video
 (`/gp/video/detail/B0HR372GV7`, tag `rallytakesthe-20`) instead of HBO's general page. `popup_variant` is `hp5`. The article is a Squarespace
 post; `src/hp-post.js` makes the same changes to it as it is served, and teaches its click script the new address so `hbo_max_click` still fires.
+
+**Dec 26 2026, later: the article after the premiere** (`src/hp-post.js`). Matt: take out the pre-premiere copy, rewrite the hero, a button in
+the desktop hero, the how-to section right after the top box, the countdown on episode 3 and then each Sunday to the February 7 finale.
+- `hpWeek` is the only place with the weeks: the hero line and button, the countdown, the bar and the boxes all come from it. The Worker
+  writes them in and the same function runs in the browser every 30 seconds, so nothing needs changing by hand on Sundays.
+- Order now: top box, steps and prices, episode schedule, trailer, our story, trains, gifts, watch party, movies, FAQ.
+- The hero button is in the page itself on phones and computers: `hbo_max_click` with `placement` `hero_mobile` or `hero_desktop`.
+- The bar at the bottom shows once the top box's button has scrolled away (it was the trailer's button).
