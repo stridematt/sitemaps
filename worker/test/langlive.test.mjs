@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { langLive, eveLive, LIVE_WORDS, STREAMS, LIVE_END, LIVE_JS } from "../src/lang-live.js";
 import { HP_END, hpBox } from "../src/hp-box.js";
+import { PASSPOP_TRIAL } from "../src/passpop.js";
 import { HP_WORDS } from "../src/hp-words.js";
 import { HP_END as END2 } from "../src/hp-box.js";
 const HUB = "/merry-christmas-in-different-languages", NOW = LIVE_END - 1e6;
@@ -27,6 +28,6 @@ test("Christmas Eve pages: the Harry Potter box, in the page's language", () => 
   const o = eveLive("de-CH", NOW); assert.match(o, /lang="de"/); assert.match(o, /Harry Potter und der Stein der Weisen/); assert.match(o, /data-aff="eve_page_box"/); assert.doesNotMatch(o, /Rally|Christmas Day|new subscribers/);
   assert.match(eveLive("nn-NO", NOW), /de vises stein/); assert.match(eveLive(undefined, NOW), /premieres Christmas Day/); assert.match(eveLive("ko", NOW), /premieres Christmas Day/); assert.equal(eveLive("de", HP_END), ""); assert.equal(END2, HP_END);
   assert.deepEqual(Object.keys(HP_WORDS).sort(), Object.keys(LIVE_WORDS).filter((k) => k !== "en").sort());
-  for (const [k, w] of Object.entries(HP_WORDS)) { assert.equal(w.length, 23, k); assert.ok(w.every(Boolean), k); assert.doesNotMatch(w.join(" "), /[!"<>\u2013\u2014]/, k); assert.ok(hpBox(k).includes(w[15]), k + ": the trial terms are there"); }
+  for (const [k, w] of Object.entries(HP_WORDS)) { assert.equal(w.length, 23, k); assert.ok(w.every(Boolean), k); assert.doesNotMatch(w.join(" "), /[!"<>\u2013\u2014]/, k); assert.equal(hpBox(k).includes(w[15]), PASSPOP_TRIAL, k + ": the trial terms are there only while the offer is on"); }
   for (const [k, w] of Object.entries(LIVE_WORDS)) { assert.equal(w.length, 8, k); assert.equal(w[4].length, STREAMS.length, k); assert.ok(w[7].includes("{n}"), k); assert.doesNotMatch(w.flat().join(" "), /[!"<>–—]/, k); }
 });

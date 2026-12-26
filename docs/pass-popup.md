@@ -533,3 +533,8 @@ a church link (`rally-out.js`) is unchanged. `HP_ON = false` brings the live box
 
 **Dec 24 2026 (Matt: "hbo max free trial (eligible prime accounts)").** The button says "HBO Max Free Trial" with "(eligible Prime accounts)" under
 it, in the pop-up and every box, in all 15 languages. No length: Amazon changes it. `popup_variant` is `hp4`. `PASSPOP_TRIAL` is still the off switch.
+
+**Dec 26 2026 (Matt: "remove the free trial claim and send to the series page").** `PASSPOP_TRIAL` is `false`: the button is "Get HBO Max on
+Prime Video" again, with no trial terms, in the pop-up and every box, in all 15 languages. `PASSPOP_HBO` is the series' own page on Prime Video
+(`/gp/video/detail/B0HR372GV7`, tag `rallytakesthe-20`) instead of HBO's general page. `popup_variant` is `hp5`. The article is a Squarespace
+post; `src/hp-post.js` makes the same changes to it as it is served, and teaches its click script the new address so `hbo_max_click` still fires.

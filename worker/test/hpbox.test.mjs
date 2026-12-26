@@ -1,7 +1,7 @@
 // The Harry Potter box on the Merry Christmas hub and language pages (src/hp-box.js)
 import test from "node:test"; import assert from "node:assert/strict"; import { JSDOM } from "jsdom";
 import { hpBox, HP_HTML, HP_CSS, HP_JS, HP_END } from "../src/hp-box.js";
-import { PASSPOP_HBO, PASSPOP_POST, PASSPOP_BTN, PASSPOP_PREMIERE, PASSPOP_VIDEO, PASSPOP_JS } from "../src/passpop.js";
+import { PASSPOP_TRIAL, PASSPOP_HBO, PASSPOP_POST, PASSPOP_BTN, PASSPOP_PREMIERE, PASSPOP_VIDEO, PASSPOP_JS } from "../src/passpop.js";
 const O = "https://www.youtube-nocookie.com", sleep = (n) => new Promise((r) => setTimeout(r, n));
 async function run({ now = PASSPOP_PREMIERE - 3600e3 * 8, still = false, html = HP_HTML } = {}) {
   let seen; const d0 = Date.now(), dom = new JSDOM("<html><head>" + HP_CSS + "</head><body><main>" + html + HP_JS.replace("},2000)", "},5)") + "</main></body></html>", { url: "https://www.rallytakesthetrain.com/merry-christmas/spanish", runScripts: "dangerously", pretendToBeVisual: true, beforeParse(w) {
@@ -35,7 +35,7 @@ test("countdown, then now streaming, then gone", async () => {
 test("reduced motion: a picture until tapped; the button is counted", async () => {
   const x = await run({ still: true }); x.see(1); assert.equal(x.f(), null);
   const a = x.R.querySelector(".hp-go"); a.addEventListener("click", (e) => e.preventDefault()); a.click();
-  for (const k of ["hp_box_click", "hbo_max_click", "affiliate_click"]) assert.equal(x.n(k).length, 1, k); assert.equal(x.n("hbo_max_click")[0][2].placement, "language_page_box"); assert.equal(x.n("hbo_max_click")[0][2].link_text, PASSPOP_BTN); assert.match(a.textContent, /eligible Prime accounts/); assert.doesNotMatch(HP_HTML, /7 Day/i); x.w.close();
+  for (const k of ["hp_box_click", "hbo_max_click", "affiliate_click"]) assert.equal(x.n(k).length, 1, k); assert.equal(x.n("hbo_max_click")[0][2].placement, "language_page_box"); assert.equal(x.n("hbo_max_click")[0][2].link_text, PASSPOP_BTN); assert.equal(/eligible Prime accounts/.test(a.textContent), PASSPOP_TRIAL); assert.doesNotMatch(HP_HTML, /7 Day/i); x.w.close();
 });
 test("in German: the visitor's own time, then the German words once it is out", async () => {
   const html = hpBox("de", "eve_page_box"); let x = await run({ html }); assert.match(x.R.querySelector(".hp-n").textContent, /^Zwei Folgen: 2[45]\. Dezember/); x.see(1); assert.equal(x.n("hp_box_view")[0][2].placement, "eve_page_box"); x.w.close();
