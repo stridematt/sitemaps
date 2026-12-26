@@ -71,7 +71,7 @@ const swaps = (w) => [
   [/(<i id="rhp-stick-c">)[^<]*/, "$1" + w.count.replace(/\u2726/g, "").trim()],
   [/(<p class="rhp-count" id="rhp-count")[^>]*>[^<]*/, "$1>" + w.count],
   // 3. nothing from before the premiere
-  [/Holden with his Hedwig owl, counting down to a Harry Potter Christmas\./, "Holden with his Hedwig owl."],
+  [/Holden with his Hedwig owl, counting down to a Harry Potter Christmas\./g, "Holden with his Hedwig owl."],
   [/Updated December 20, 2026/, "Updated December 26, 2026"], [/"dateModified":"2026-12-20"/g, '"dateModified":"2026-12-26"'],
   [/Where to watch Harry Potter this Christmas: the new HBO series premieres Dec 25 on HBO Max with all 8 movies\. How to watch on Prime Video, plus the schedule\./g, "Where to watch the new Harry Potter series: now streaming on HBO Max with all 8 movies. How to watch on Prime Video, plus the episode schedule."],
   [/(<li><strong>When:<\/strong> )Friday, December 25, 2026, at 12:00 a\.m\. PT \/ 3:00 a\.m\. ET, two episodes at once/, "$1Out now, since December 25. New episodes every Sunday at 8:00 p.m. ET from January 3 to February 7"],
