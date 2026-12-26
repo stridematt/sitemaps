@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T21:33Z",
+ "generated": "2026-12-26T22:00Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -19122,18 +19122,10 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
-   "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
-    "addressRegion": "GA",
-    "postalCode": "31548",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -35255,10 +35247,18 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
+   "museum_address": {
+    "name": "Belton, Grandview & Kansas City Railroad",
+    "streetAddress": "502 E. Walnut Street",
+    "addressLocality": "Belton",
+    "addressRegion": "MO",
+    "postalCode": "64012",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -52790,10 +52790,18 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-hope-railroad-pennsylvania",
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
+   "museum_address": {
+    "name": "New Hope Railroad",
+    "streetAddress": "32 West Bridge Street",
+    "addressLocality": "New Hope",
+    "addressRegion": "PA",
+    "postalCode": "18938",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -93578,6 +93586,10 @@
      "SAM Shortline Excursion Train"
     ],
     [
+     "/museums/thronateeska-heritage-center-albany-georgia",
+     "Coastal Heritage Society"
+    ],
+    [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ]
@@ -94734,6 +94746,10 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -95725,6 +95741,10 @@
      "Strasburg Rail Road"
     ],
     [
+     "/museums/new-hope-railroad-pennsylvania",
+     "New Hope Railroad"
+    ],
+    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -95755,10 +95775,6 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
-    ],
-    [
-     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
-     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
