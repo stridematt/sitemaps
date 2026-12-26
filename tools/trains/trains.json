@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T15:23Z",
+ "generated": "2026-12-26T17:45Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -19122,10 +19122,18 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
+   "museum_address": {
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
+    "addressRegion": "GA",
+    "postalCode": "31548",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -35239,7 +35247,7 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/historic-salt-lake-city-union-pacific-depot-utah",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
@@ -93570,10 +93578,6 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/thronateeska-heritage-center-albany-georgia",
-     "Coastal Heritage Society"
-    ],
-    [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ]
@@ -94730,6 +94734,10 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/historic-salt-lake-city-union-pacific-depot-utah",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
