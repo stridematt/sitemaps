@@ -63,7 +63,7 @@ test("a cached copy puts itself right in the browser, and the hero button is cou
 test("no Prime needed, the season's cost, the plans, the parents' guide, one button text", () => {
   const o = hpPost(post, PASSPOP_POST, at(12, 26, 14)), d = new JSDOM(o).window.document, t = d.body.textContent;
   assert.match(d.querySelector("#rhp-fast b").textContent, /No Prime membership needed/); assert.match(d.querySelector(".rhp-quick").textContent, /Do I need Prime\? No\./); assert.match(d.querySelector(".rhp-quick").textContent, /From \$10\.99 a month\. Two months of Basic with Ads, \$21\.98/);
-  assert.equal(d.querySelectorAll(".hp-plan").length, 3); assert.equal(d.querySelectorAll(".hp-plan i").length, 1); assert.match(d.querySelector(".hp-kids").textContent, /8 and up/); assert.doesNotMatch(d.querySelector(".hp-plans").textContent + d.querySelector(".hp-kids").textContent, /[!\u2013\u2014]|magical/i);
+  assert.equal(d.querySelectorAll(".hp-plan").length, 3); assert.doesNotMatch(o, /not through Prime Video|sold by HBO Max/); assert.equal(d.querySelectorAll(".hp-plan i").length, 1); assert.match(d.querySelector(".hp-kids").textContent, /8 and up/); assert.doesNotMatch(d.querySelector(".hp-plans").textContent + d.querySelector(".hp-kids").textContent, /[!\u2013\u2014]|magical/i);
   for (const a of d.querySelectorAll('a.rhp-btn,[data-aff="top_box"]')) assert.equal(a.textContent, "Watch Episodes 1 and 2 Now");
   assert.match(hpWeek(at(1, 8, 7)).cost, /^Two months/); assert.match(hpWeek(at(1, 8, 8)).cost, /^One month/); assert.ok(!t.includes("Start HBO Max"));
 });

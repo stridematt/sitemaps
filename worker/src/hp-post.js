@@ -6,8 +6,8 @@
       countdown at episode 3, then reset it each Sunday through the February 7 finale". hpWeek says what is out and what is next; the
       Worker writes it into the page and the same function runs in the browser, so a cached copy is right too.
    3. Matt: "do 1-5": no Prime needed, what the season costs, which plan, a parents' guide, one button text. Checked Dec 26 2026:
-      aboutamazon.com (US customers "with or without Prime" can add HBO Max), help.hbomax.com/Answer/Detail/000002547 (through Prime Video:
-      Basic with Ads or Standard, billed monthly; not Premium), commonsensemedia.org (8+), Prime Video (TV-PG, 61 and 62 minutes). */
+      aboutamazon.com (US customers "with or without Prime" can add HBO Max), Amazon's own plan page (Matt's screenshot: all three plans,
+      Premium too, though HBO Max's help page leaves it out), commonsensemedia.org (8+), Prime Video (TV-PG, 61 and 62 minutes). */
 import { PASSPOP_HBO, PASSPOP_POST } from "./passpop.js";
 export const HP_POST_ON = true;
 
@@ -34,7 +34,7 @@ const hero = (w) => `<div id="rhp-fast" class="hp-now"><p data-hp="line">${w.lin
 const go = (w, aff) => `<a href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="${aff}" class="rhp-btn" data-hp="btn">${w.btn}</a><p class="rhp-cta__fine">Affiliate link: we may earn a commission at no extra cost to you.</p>`;
 const plans = (w) => `<h3 id="hp-plans">Which HBO Max plan should you pick?</h3>
 <p>Every plan has the whole series. <span data-hp="cost">${w.cost}</span></p>
-<div class="hp-plans"><div class="hp-plan top"><i>Best for most families</i><b>Basic with Ads</b><strong>$10.99 a month</strong><span>The lowest price. Full HD on 2 screens at once.</span></div><div class="hp-plan"><b>Standard</b><strong>$18.49 a month</strong><span>No ads during the show, plus 30 downloads for trips. Full HD on 2 screens at once.</span></div><div class="hp-plan"><b>Premium</b><strong>$22.99 a month</strong><span>The only plan with 4K. HBO Max sells it directly, not through Prime Video.</span></div></div>
+<div class="hp-plans"><div class="hp-plan top"><i>Best for most families</i><b>Basic with Ads</b><strong>$10.99 a month</strong><span>The lowest price. Full HD on 2 screens at once.</span></div><div class="hp-plan"><b>Standard</b><strong>$18.49 a month</strong><span>No ads during the show, plus 30 downloads for trips. Full HD on 2 screens at once.</span></div><div class="hp-plan"><b>Premium</b><strong>$22.99 a month</strong><span>The only plan with 4K, for a 4K TV. No ads during the show, plus 100 downloads.</span></div></div>
 ${go(w, "plans")}
 `;
 const kids = `<h2 id="parents-guide">Is the new Harry Potter series OK for kids? A quick guide for parents</h2>
@@ -63,12 +63,12 @@ const swaps = (w) => [
   // one button text everywhere; the bar's is short, so its words fit on a phone
   [/<a ([^>]*data-aff="(?:top_box|how_to_watch|trailer|mid_wightwick|movies|closing)"[^>]*)>[^<]*<\/a>/g, (m, a) => `<a ${a.replace(/ data-hp="btn"/, "")} data-hp="btn">${w.btn}</a>`],
   [/(<a [^>]*data-aff="sticky"[^>]*>)[^<]*/, "$1Watch Now"], ['{link_text:"Get HBO Max on Prime Video"}', '{link_text:"Watch Now"}'],
-  // no Prime needed, what it costs, and the plans Prime Video really sells
+  // no Prime needed, what it costs, and the plans
   [/(<li><strong>Where:<\/strong> )HBO and HBO Max, which you can add right inside Amazon Prime Video<\/li>(?!<li><strong>Do I need)/, "$1HBO and HBO Max, which you can add right inside Amazon Prime Video</li><li><strong>Do I need Prime?</strong> No. In the US, any Amazon account works</li>"],
   [/(<li><strong>Price:<\/strong> )HBO Max on Prime Video starts at \$10\.99 a month for Basic with Ads, before taxes<\/li>/, () => `<li><strong>Price:</strong> From $10.99 a month. <span data-hp="cost">${w.cost}</span></li>`],
   [/<li>Sign in to your Amazon account\.<\/li>/, "<li>Sign in to your Amazon account. You do not need a Prime membership.</li>"],
-  [/<li>Pick a plan\. In the US, HBO Max on Prime Video Channels starts at [^<]*<\/li>/, () => `<li>Pick a plan: $10.99 a month with ads or $18.49 without, before taxes. <a href="#hp-plans">Help me choose</a>. Prices can change, so check Amazon\u2019s page before you subscribe.</li>`],
-  [/In the US, HBO Max on Prime Video Channels starts at \$10\.99 a month for Basic with Ads, \$18\.49 a month for Standard and \$22\.99 a month for Premium, before taxes\./g, () => "In the US, HBO Max on Prime Video is $10.99 a month for Basic with Ads or $18.49 a month for Standard, before taxes. The $22.99 Premium plan, the one with 4K, is sold by HBO Max directly."],
+  [/<li>Pick a plan\. In the US, HBO Max on Prime Video Channels starts at [^<]*<\/li>/, () => `<li>Pick a plan: $10.99 a month with ads, $18.49 without or $22.99 with 4K, before taxes. <a href="#hp-plans">Help me choose</a>. Prices can change, so check Amazon\u2019s page before you subscribe.</li>`],
+  [/In the US, HBO Max on Prime Video Channels starts at \$10\.99 a month for Basic with Ads, \$18\.49 a month for Standard and \$22\.99 a month for Premium, before taxes\./g, () => "In the US, HBO Max on Prime Video is $10.99 a month for Basic with Ads, $18.49 a month for Standard with no ads during the show, or $22.99 a month for Premium with 4K, before taxes."],
   [/Prime members can add HBO Max as a paid channel inside Prime Video and watch it there\./g, "You can add HBO Max inside Prime Video and watch it there. In the US you do not need a Prime membership, only an Amazon account."],
   // the bar at the bottom follows the first button of the article (the trailer is further down now)
   ['t=document.querySelector(".rhp-btn--trailer")', "t=document.querySelector('.rhp a[data-aff=\"top_box\"]')"],
