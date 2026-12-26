@@ -59,17 +59,18 @@ export const PASSPOP_WEEKLY = Date.UTC(2027, 0, 4, 1);   // episode 3, Jan 3 at 
 // Dec 24 2026, later (Matt: "mobile optimize it to drive engagement"): hp2. On phones the trailer runs edge to edge with the countdown
 // attached under it, and the sheet is shorter. The picture stays up until YouTube says the trailer is playing, comes back when it ends
 // (in place of YouTube's own suggestions), and covers YouTube's error screen. The card waits for a full-screen ad to be closed.
-export const PASSPOP_VARIANT = "hp4";
+export const PASSPOP_VARIANT = "hp5";
 // Dec 24 2026 (Matt: "make the button get 7 day hbo max free trial"). Amazon starts and stops this offer: set to false the day it ends and
 // the button goes back to "Get HBO Max on Prime Video".
-export const PASSPOP_TRIAL = true;
+// Dec 26 2026 (Matt: "remove the free trial claim and send to the series page"): off. Amazon's series page showed only the $10.99 price.
+export const PASSPOP_TRIAL = false;
 export const PASSPOP_BTN = PASSPOP_TRIAL ? "HBO Max Free Trial" : "Get HBO Max on Prime Video";
 // Later that day (Matt: "hbo max free trial (eligible prime accounts)"): no length, Amazon changes it. The second line of the button.
 export const PASSPOP_WHO = PASSPOP_TRIAL ? "(eligible Prime accounts)" : "";
 export const PASSPOP_TERMS = PASSPOP_TRIAL ? "US offer on Prime Video for new subscribers. Renews monthly unless you cancel. " : "";
 export const PASSPOP_VIDEO = "5wUzpKCAD6k";
 export const PASSPOP_START = 17;   // seconds: the train is on the screen (Matt, Dec 24 2026)
-export const PASSPOP_HBO = "https://www.amazon.com/gp/video/channel/b828553f-5962-4bdb-a807-5e962b9c4cf4?tag=rallytakesthe-20";
+export const PASSPOP_HBO = "https://www.amazon.com/gp/video/detail/B0HR372GV7?tag=rallytakesthe-20";   // the series, not HBO's general page
 export const PASSPOP_POST = "/blog/how-to-watch-harry-potter";
 export const PASSPOP_END = Date.UTC(2027, 1, 8, 8);
 export const PASSPOP_GIFTS = "/best-christmas-gifts-for-kids";

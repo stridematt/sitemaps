@@ -68,6 +68,7 @@ import { langHubLean, langPageTrim } from "./lang-hub-lean.js";
 import { langHubPlus } from "./lang-hub-plus.js";
 import { langPagePlus } from "./lang-page-plus.js";
 import { langLive } from "./lang-live.js";
+import { hpPost } from "./hp-post.js";   // Dec 26 2026: the Harry Potter article (docs/pass-popup.md)
 import { stripAds } from "./topstrip.js";
 import { audibleOffer } from "./audibleoffer.js";   // Dec 11 2026: the Audible card says 4 months for $0.99 a month   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { afStatus } from "./adfree-gate.js";   // Dec 12 2026: the pass page's paywall is never a 200
@@ -12056,6 +12057,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
+  html = hpPost(html, p);
   const dieted = passpopInject(groupInject(giftpopInject(inviteInject(popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p), p), p), p), p);   // Dec 16 2026: the pass pop-up, never on Christmas train pages (src/passpop.js)   // Dec 15 2026: invite groups on event pages and guides (src/group/index.js)   // Dec 13 2026: the Christmas gift pop-up on every page (src/giftpop/index.js)   // Dec 11 2026: Invite a friend on every guide (src/invite.js)   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
   // Dec 18 2026 (Mediavine launch): AdSense off and its remnants out, here, because some pages are built outside the
   // main path and only share this step (/experiences came out with AdSense still on it). src/adsense-off.js
