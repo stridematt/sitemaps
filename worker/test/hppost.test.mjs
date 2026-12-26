@@ -98,3 +98,8 @@ test("episode 1 with a five-year-old: Kelsey's notes, once, and nothing that say
   assert.equal(d.querySelector("h1 + .hp-sub a").getAttribute("href"), "#episode-1"); assert.equal(d.querySelectorAll(".hp-sub").length, 1); assert.equal(d.querySelectorAll('.hp-read[href="#episode-1"]').length, 1); assert.match(d.body.textContent, /So we watched episode 1 with Holden/);
   assert.equal(d.querySelector('a.rhp-btn[data-aff="episode_1"]').getAttribute("href"), PASSPOP_HBO);
 });
+test("a jump inside the article is put right when ads push the target down, and stops when the reader scrolls", async () => {
+  const run = async (move) => { let n = 0, tick; const w = new JSDOM(hpPost(post, PASSPOP_POST, at(12, 26, 22)), { runScripts: "dangerously", beforeParse(w) { w.matchMedia = () => ({ matches: true }); w.setInterval = (f, ms) => { if (ms === 500) tick = f; return 1; }; } }).window;
+    const e = w.document.getElementById("episode-1"); e.getBoundingClientRect = () => ({ top: n ? 100 : 776 }); e.scrollIntoView = () => { n++; }; w.document.querySelector(".hp-sub a").click(); if (move) w.dispatchEvent(new w.Event("wheel")); for (let i = 0; i < 6; i++) tick(); return n; };
+  assert.equal(await run(false), 1); assert.equal(await run(true), 0);
+});
