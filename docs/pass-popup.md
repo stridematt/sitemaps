@@ -573,3 +573,5 @@ out and what is next, and moves on by itself. To add a photo, put its name in `N
 `worker/src/hp-ep1.js`, from Kelsey's notes: what to skip minute by minute, kids' questions, the best parts, the Hogwarts Express answer, one
 HBO Max button (`placement: episode_1`). It sits under the parents' guide; the top box, the parents' guide and "On this page" link to it, and
 the family story and the FAQ (page and structured data) no longer say Holden has not seen Harry Potter. Test: `hppost.test.mjs`.
+Also: a subtitle under the H1 (`.hp-sub`) and a card in the family story (`.hp-read`) link to it; the parents' guide and the family story are
+rewritten now that they have watched episode 1; the search description mentions what to skip with kids.
