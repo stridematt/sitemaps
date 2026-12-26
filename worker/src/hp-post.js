@@ -12,7 +12,8 @@ import { PASSPOP_HBO, PASSPOP_POST } from "./passpop.js";
 export const HP_POST_ON = true;
 
 // Episode 3 is Sunday Jan 3 2027 at 8 PM Eastern, then one a week to episode 8 on Feb 7. Runs in the browser as well (toString): nothing
-// from outside, plain old syntax.
+// from outside, plain old syntax, and no function inside it: Cloudflare's build wraps inner functions in a helper (__name) that a browser
+// does not have, which stopped the whole script on Dec 26 2026 (no hbo_max_click from the hero).
 export function hpWeek(now) {
   var first = Date.UTC(2027, 0, 4, 1), week = 6048e5, days = ["January 3", "January 10", "January 17", "January 24", "January 31", "February 7"], i = 0;
   while (i < 6 && now >= first + i * week) i++;
@@ -20,21 +21,22 @@ export function hpWeek(now) {
   var cost = now < Date.UTC(2027, 0, 8, 8) ? "Two months of Basic with Ads, $21.98 before taxes, takes you through the February 7 finale." : "One month of Basic with Ads, $10.99 before taxes, now covers all eight episodes.";
   if (i === 6) return { cost: cost, line: "All 8 episodes are streaming now.", btn: "Watch All 8 Episodes Now", count: "\u2726 All 8 episodes now on HBO Max \u2726" };
   var out = i ? "1 to " + (i + 2) : "1 and 2", fin = i === 5, m = Math.max(1, Math.ceil((first + i * week - now) / 6e4)), D = Math.floor(m / 1440), H = Math.floor(m % 1440 / 60), M = m % 60;
-  var n = function (v, w) { return v + " " + w + (v === 1 ? "" : "s"); };
+  var hrs = H + (H === 1 ? " hour" : " hours");
   return { cost: cost, line: "Episodes " + out + " are streaming now. Episode " + (i + 3) + (fin ? ", the finale," : "") + " arrives Sunday, " + days[i] + ".", btn: "Watch Episodes " + out + " Now",
-    count: "\u2726 " + (fin ? "Finale" : "Episode " + (i + 3)) + " in " + (D ? n(D, "day") + ", " + n(H, "hour") : n(H, "hour") + ", " + M + " min") + " \u2726" };
+    count: "\u2726 " + (fin ? "Finale" : "Episode " + (i + 3)) + " in " + (D ? D + (D === 1 ? " day, " : " days, ") + hrs : hrs + ", " + M + " min") + " \u2726" };
 }
 const CSS = `<style id="hp-now-css">html #rhp-fast.hp-now{display:block!important;position:relative}#rhp-fast.hp-now b{display:block;margin-top:10px;font:600 14px/1.35 Poppins,sans-serif;color:#fbeed0}#rhp-fast.hp-now a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (min-width:768px){html #rhp-fast.hp-now{max-width:520px;margin:20px auto 0;padding:18px 20px 14px}html #rhp-fast.hp-now p{font-size:17px!important}}
 @media (min-width:900px){html.rhp-hero2 .blog-item-top-wrapper{grid-template-rows:auto auto auto!important}html.rhp-hero2 .blog-item-top-wrapper>#rhp-fast.hp-now{grid-area:3/1;margin:22px 0 0;text-align:left}html.rhp-hero2 .blog-item-top-wrapper>#rhp-fast.hp-now a{text-align:center}html.rhp-hero2 .blog-item-top-wrapper>.rhp-heroimg{grid-area:1/2/span 3!important}}
 @media (max-width:640px){.rhp .rhp-count{letter-spacing:.05em!important;padding:8px 12px!important}}
-.hp-plans{display:grid;gap:12px;margin:18px 0 14px}.hp-plan{position:relative;padding:16px 18px;border:1.5px solid #e2cf9e;border-radius:14px;background:#fffaf0}.hp-plan.top strong{top:48px}.hp-plan.top{border:2px solid #c9a24a;background:#fbf0d8}.hp-plan b{display:block;font:700 1.25em/1.2 "Cormorant Garamond",Georgia,serif;color:#6e0f1c}.hp-plan strong{position:absolute;right:18px;bottom:auto;top:16px;color:#1f3d2c}.hp-plan span{display:block;font-size:16px;line-height:1.45}.hp-plan i{display:table;margin:0 0 8px;padding:4px 12px;border-radius:99px;background:#6e0f1c;color:#fff;font:600 13px/1.3 Poppins,sans-serif}
+.hp-plans{display:grid;gap:12px;margin:18px 0 14px}.hp-plan{position:relative;padding:16px 18px;border:1.5px solid #e2cf9e;border-radius:14px;background:#fffaf0}.rhp a.hp-plan{display:block;color:#1c1c1c!important;text-decoration:none!important;font-weight:400;transition:transform .15s,box-shadow .15s;touch-action:manipulation}.rhp a.hp-plan:hover{border-color:#9b1b2a;box-shadow:0 8px 20px -8px rgba(110,15,28,.45);transform:translateY(-1px)}.rhp a.hp-plan:focus-visible{outline:3px solid #9b1b2a;outline-offset:2px}.hp-plan strong::after{content:"\\203a";margin-left:8px;color:#9b1b2a}.hp-plan.top strong{top:48px}.hp-plan.top{border:2px solid #c9a24a;background:#fbf0d8}.hp-plan b{display:block;font:700 1.25em/1.2 "Cormorant Garamond",Georgia,serif;color:#6e0f1c}.hp-plan strong{position:absolute;right:18px;bottom:auto;top:16px;color:#1f3d2c}.hp-plan span{display:block;font-size:16px;line-height:1.45}.hp-plan i{display:table;margin:0 0 8px;padding:4px 12px;border-radius:99px;background:#6e0f1c;color:#fff;font:600 13px/1.3 Poppins,sans-serif}
 .hp-kids{padding:18px 22px;border:1.5px solid #e2cf9e;border-radius:14px;background:#fffaf0}.hp-kids ul{margin:0;padding-left:1.1em}.hp-kids li{margin:0 0 8px}</style>`;
 const hero = (w) => `<div id="rhp-fast" class="hp-now"><p data-hp="line">${w.line}</p><a href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="hero" data-hp="btn">${w.btn}</a><b>From $10.99 a month on Prime Video. Cancel anytime.<br>No Prime membership needed.</b><small>Affiliate link: we may earn a commission at no extra cost to you.</small></div>`;
 const go = (w, aff) => `<a href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="${aff}" class="rhp-btn" data-hp="btn">${w.btn}</a><p class="rhp-cta__fine">Affiliate link: we may earn a commission at no extra cost to you.</p>`;
+const card = (aff, cls) => `<a class="${cls}" href="${PASSPOP_HBO}" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="${aff}">`;   // Matt: "i want these buttons to be clickable"
 const plans = (w) => `<h3 id="hp-plans">Which HBO Max plan should you pick?</h3>
 <p>Every plan has the whole series. <span data-hp="cost">${w.cost}</span></p>
-<div class="hp-plans"><div class="hp-plan top"><i>Best for most families</i><b>Basic with Ads</b><strong>$10.99 a month</strong><span>The lowest price. Full HD on 2 screens at once.</span></div><div class="hp-plan"><b>Standard</b><strong>$18.49 a month</strong><span>No ads during the show, plus 30 downloads for trips. Full HD on 2 screens at once.</span></div><div class="hp-plan"><b>Premium</b><strong>$22.99 a month</strong><span>The only plan with 4K, for a 4K TV. No ads during the show, plus 100 downloads.</span></div></div>
+<div class="hp-plans">${card("plan_basic", "hp-plan top")}<i>Best for most families</i><b>Basic with Ads</b><strong>$10.99 a month</strong><span>The lowest price. Full HD on 2 screens at once.</span></a>${card("plan_standard", "hp-plan")}<b>Standard</b><strong>$18.49 a month</strong><span>No ads during the show, plus 30 downloads for trips. Full HD on 2 screens at once.</span></a>${card("plan_premium", "hp-plan")}<b>Premium</b><strong>$22.99 a month</strong><span>The only plan with 4K, for a 4K TV. No ads during the show, plus 100 downloads.</span></a></div>
 ${go(w, "plans")}
 `;
 const kids = `<h2 id="parents-guide">Is the new Harry Potter series OK for kids? A quick guide for parents</h2>

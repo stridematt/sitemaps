@@ -550,4 +550,5 @@ the desktop hero, the how-to section right after the top box, the countdown on e
 **Dec 26 2026, third pass: answers before the click** (Matt: "do 1-5"). Same file. "No Prime membership needed" (hero, top box, step 1, FAQ), what the
 season costs (`hpWeek().cost`: two months until Jan 8, then one), three plan cards (`#hp-plans`), a parents' guide (`#parents-guide`), and one
 button text everywhere. Prime Video sells all three plans,
-Premium (4K) included: Amazon's plan page, Dec 26 2026. HBO Max's help page leaves Premium out; it is wrong. New `placement`: `plans`. If prices or plans change, edit `plans` and the swaps under "no Prime needed".
+Premium (4K) included: Amazon's plan page, Dec 26 2026. HBO Max's help page leaves Premium out; it is wrong. New `placement`: `plans`, and each plan
+card is a link of its own (`plan_basic`, `plan_standard`, `plan_premium`). If prices or plans change, edit `plans` and the swaps under "no Prime needed".
