@@ -32,6 +32,6 @@ export const ep2 = (btn) => `<h2 id="episode-2">Harry Potter episode 2 with a fi
 <h3>Questions your kids may ask in episode 2</h3>
 <div class="rhp-faq hp-asks">${QA.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 <h3>More parts kids will love</h3>
-<ul><li><strong>Baby Hedwig.</strong> \u201cOh my gosh, a baby Hedwig!\u201d Holden said, holding his own Hedwig stuffie. He also thought it was very cool when she learned to fly around the house.</li><li><strong>2:10, the key.</strong> Holden got a magic kit for Christmas, and it came with a key just like this one. If your kid loves magic, a magic kit is a great way to connect with the show.</li><li><strong>The moving staircases.</strong> Holden was entranced by them.</li></ul>
+<ul><li><strong>Baby Hedwig.</strong> \u201cOh my gosh, a baby Hedwig!\u201d Holden said, holding his own Hedwig stuffie. He also thought it was very cool when she learned to fly around the house.</li><li><strong>2:10, the key.</strong> Holden got <a href="https://www.amazon.com/dp/B0DJ93KDQ6?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener" data-ke-skip data-no-rbo data-aff="gift_magic_kit">this Klever Kits magic set</a> (affiliate link) for Christmas, and it came with a key just like this one. If your kid loves magic, it is a great way to connect with the show. The maker says ages 6 and up, so plan to help a five-year-old.</li><li><strong>The moving staircases.</strong> Holden was entranced by them.</li></ul>
 ${btn}
 `;

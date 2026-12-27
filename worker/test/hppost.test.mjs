@@ -105,6 +105,6 @@ test("a jump inside the article is put right when ads push the target down, and 
 });
 test("episode 2 with a five-year-old, and nothing says they have not watched it", () => {
   const o = hpPost(post, PASSPOP_POST, at(12, 26, 22)), d = new JSDOM(o).window.document, t = d.body.textContent;
-  assert.equal(d.querySelectorAll("#episode-2").length, 1); assert.equal(d.querySelectorAll(".hp-start").length, 1); assert.match(d.querySelector(".hp-start").textContent, /from 50:00/); assert.match(d.querySelector(".hp-train").textContent, /Glenfinnan Viaduct/); assert.doesNotMatch(t, /Next up is episode 2|\u2014/);
+  assert.equal(d.querySelectorAll("#episode-2").length, 1); assert.equal(d.querySelectorAll(".hp-start").length, 1); assert.match(d.querySelector(".hp-start").textContent, /from 50:00/); const kit = d.querySelector('[data-aff="gift_magic_kit"]'); assert.equal(kit.getAttribute("href"), "https://www.amazon.com/dp/B0DJ93KDQ6?tag=rallytakesthe-20"); assert.equal(kit.rel, "sponsored noopener"); assert.match(d.querySelector(".hp-train").textContent, /Glenfinnan Viaduct/); assert.doesNotMatch(t, /Next up is episode 2|\u2014/);
   assert.equal(d.querySelector('a.rhp-btn[data-aff="episode_2"]').getAttribute("href"), PASSPOP_HBO);
 });
