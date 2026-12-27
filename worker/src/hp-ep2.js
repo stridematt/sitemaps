@@ -5,7 +5,7 @@ const T = [
   ["20:19", "The train", "\u201cA train! A train!\u201d Holden said. There is steam all around Harry as he boards the luggage car, right before he meets the Weasley brothers."],
   ["", "The seats", "In the movies the kids sit in closed compartments. Here part of the train is open, with blue velvet seats and tables in between. The cloth is absolutely beautiful. Once the train is going, they seem to have their own closed areas too."],
   ["", "The windows", "Kids talk out of the windows, gossiping about Harry Potter, while Harry stands quietly outside, not sure what happens next."],
-  ["", "The snacks", "Harry and Ron share a huge pile of sweets. Holden wanted to try all of them too."],
+  ["", "The snacks", "Harry and Ron share a huge pile of sweets. Holden wanted to try all of them too. When we told him about the chocolate frogs, he was very interested in getting some. You can get <a href=\"https://www.amazon.com/dp/B00600N5UQ?tag=rallytakesthe-20\" target=\"_blank\" rel=\"sponsored noopener\" data-ke-skip data-no-rbo data-aff=\"gift_chocolate_frog\">a real chocolate frog with a wizard card</a> (affiliate link)."],
   ["26:30", "The bridge", "The train crosses the Glenfinnan Viaduct in the Scottish Highlands, the same famous bridge as in the movies. It is real, and there is a secret hidden on that railway line. <a href=\"#glenfinnan-viaduct\">Read the story of the bridge</a>."],
   ["42:20", "Hogwarts", "The Hogwarts Express arrives."],
 ];
