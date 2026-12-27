@@ -577,3 +577,5 @@ Also: a subtitle under the H1 (`.hp-sub`) and a card in the family story (`.hp-r
 rewritten now that they have watched episode 1; the search description mentions what to skip with kids.
 Episode 2 is `worker/src/hp-ep2.js` (`placement: episode_2`), with the "start episode 1 at 50:00" box that sits in the parents' guide. The
 subtitle and the top box link to the parents' guide, which links to both episodes.
+The order of the article is `worker/src/hp-flow.js`: quick answer, menu, how to watch (steps, plans, schedule, the 8 movies), the family (story,
+parents' guide and trailer, episode 1, episode 2, the book), the real train, gifts, watch party, FAQ. All ad slots of the post stay.
