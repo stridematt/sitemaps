@@ -575,3 +575,5 @@ HBO Max button (`placement: episode_1`). It sits under the parents' guide; the t
 the family story and the FAQ (page and structured data) no longer say Holden has not seen Harry Potter. Test: `hppost.test.mjs`.
 Also: a subtitle under the H1 (`.hp-sub`) and a card in the family story (`.hp-read`) link to it; the parents' guide and the family story are
 rewritten now that they have watched episode 1; the search description mentions what to skip with kids.
+Episode 2 is `worker/src/hp-ep2.js` (`placement: episode_2`), with the "start episode 1 at 50:00" box that sits in the parents' guide. The
+subtitle and the top box link to the parents' guide, which links to both episodes.
