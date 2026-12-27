@@ -50,8 +50,8 @@ test("the hero, the order of the page, and nothing from before the premiere", ()
   const o = hpPost(post, PASSPOP_POST, at(12, 26, 14)), d = new JSDOM(o).window.document;
   assert.equal(d.querySelector("h1").textContent, "How to Watch the New Harry Potter Series"); const a = d.querySelector(".blog-item-top-wrapper > #rhp-fast a"); assert.equal(a.getAttribute("href"), PASSPOP_HBO); assert.equal(a.rel, "sponsored noopener"); assert.ok(a.hasAttribute("data-ke-skip"));
   assert.match(d.querySelector("#rhp-fast").textContent, /From \$10\.99 a month on Prime Video\. Cancel anytime\./);
-  assert.deepEqual([...d.querySelectorAll(".rhp-quick,h2,h3,.rhp-video")].map((x) => x.id || x.className), ["rhp-quick", "how-to-watch", "hp-plans", "episode-schedule", "parents-guide", "episode-1", "episode-1-skips", "", "", "", "", "episode-2", "", "", "episode-2-train", "", "", "rhp-video", "harry-potter-movies", "our-story", "watch-party", "see-you"]);
-  assert.equal(d.querySelectorAll(".rhp-jump a").length, 0); assert.doesNotMatch(d.querySelector(".rhp").textContent, /Christmas (Eve|morning)|premiere|December 20/i); assert.doesNotMatch(o, /premieres Dec/); assert.ok(!o.includes("rhp-fastjs"));
+  assert.deepEqual([...d.querySelectorAll(".rhp-quick,h2,h3,.rhp-video")].map((x) => x.id || x.className), ["rhp-quick", "how-to-watch", "hp-plans", "episode-schedule", "harry-potter-movies", "our-story", "parents-guide", "rhp-video", "episode-1", "episode-1-skips", "", "", "", "", "episode-2", "", "", "episode-2-train", "", "", "watch-party", "see-you"]);
+  assert.equal(d.querySelectorAll(".rhp-jump").length, 1); assert.equal(d.querySelectorAll(".hp-nav a").length, 10); assert.equal(d.querySelectorAll(".hp-films li").length, 8); assert.doesNotMatch(d.querySelector(".rhp").textContent, /Christmas (Eve|morning)|premiere|December 20/i); assert.doesNotMatch(o, /premieres Dec/); assert.ok(!o.includes("rhp-fastjs"));
   assert.equal(hpPost(o, PASSPOP_POST, at(12, 26, 14)), o, "twice is the same as once");
 });
 test("a cached copy puts itself right in the browser, and the hero button is counted once", () => {
@@ -63,8 +63,8 @@ test("a cached copy puts itself right in the browser, and the hero button is cou
 test("no Prime needed, the season's cost, the plans, the parents' guide, one button text", () => {
   const o = hpPost(post, PASSPOP_POST, at(12, 26, 14)), d = new JSDOM(o).window.document, t = d.body.textContent;
   assert.match(d.querySelector("#rhp-fast b").textContent, /No Prime membership needed/); assert.match(d.querySelector(".rhp-quick").textContent, /Do I need Prime\? No\./); assert.match(d.querySelector(".rhp-quick").textContent, /From \$10\.99 a month\. Two months of Basic with Ads, \$21\.98/);
-  assert.equal(d.querySelectorAll(".hp-plan").length, 3); assert.deepEqual([...d.querySelectorAll("a.hp-plan")].map((x) => [x.dataset.aff, x.getAttribute("href") === PASSPOP_HBO, x.target, x.rel]), ["plan_basic", "plan_standard", "plan_premium"].map((k) => [k, true, "_blank", "sponsored noopener"])); assert.doesNotMatch(o, /not through Prime Video|sold by HBO Max/); assert.equal(d.querySelectorAll(".hp-plan i").length, 1); assert.match(d.querySelector(".hp-kids").textContent, /8 and up/); assert.ok(!/href="[^"]*commonsensemedia/.test(o), "named, not linked (Matt)"); assert.doesNotMatch(d.querySelector(".hp-plans").textContent + d.querySelector(".hp-kids").textContent, /[!\u2013\u2014]|magical/i);
-  for (const a of d.querySelectorAll('a.rhp-btn,[data-aff="top_box"]')) assert.equal(a.textContent, "Watch Episodes 1 and 2 Now");
+  assert.equal(d.querySelectorAll(".hp-plan").length, 3); assert.deepEqual([...d.querySelectorAll("a.hp-plan")].map((x) => [x.dataset.aff, x.getAttribute("href") === PASSPOP_HBO, x.target, x.rel]), ["plan_basic", "plan_standard", "plan_premium"].map((k) => [k, true, "_blank", "sponsored noopener"])); assert.doesNotMatch(o, /not through Prime Video|sold by HBO Max/); assert.equal(d.querySelectorAll(".hp-plan i").length, 2); assert.match(d.querySelector(".hp-kids").textContent, /8 and up/); assert.ok(!/href="[^"]*commonsensemedia/.test(o), "named, not linked (Matt)"); assert.doesNotMatch(d.querySelector(".hp-plans").textContent + d.querySelector(".hp-kids").textContent, /[!\u2013\u2014]|magical/i);
+  for (const a of d.querySelectorAll('a.rhp-btn,[data-aff="top_box"]')) assert.equal(a.textContent, a.dataset.aff === "movies" ? "Get HBO Max on Prime Video" : "Watch Episodes 1 and 2 Now");
   assert.match(hpWeek(at(1, 8, 7)).cost, /^Two months/); assert.match(hpWeek(at(1, 8, 8)).cost, /^One month/); assert.ok(!t.includes("Start HBO Max"));
 });
 test("the browser script still runs as Cloudflare builds it (keepNames adds __name inside functions)", async () => {
@@ -95,7 +95,7 @@ test("episode 1 with a five-year-old: Kelsey's notes, once, and nothing that say
   const o = hpPost(src, PASSPOP_POST, at(12, 26, 22)), d = new JSDOM(o).window.document;
   assert.equal(hpPost(o, PASSPOP_POST, at(12, 26, 22)), o); assert.equal(d.querySelectorAll("#episode-1").length, 1); assert.equal(d.querySelectorAll(".hp-skips:not(.hp-train) li").length, 6); assert.equal(d.querySelectorAll(".hp-skips li.skip").length, 3); assert.equal(d.querySelectorAll(".hp-asks details").length, 11);
   assert.doesNotMatch(d.body.textContent, /not introduced|not seen any|Our plan is|in advance|\u2014/); assert.match(d.body.textContent, /Episode 1 was OK with three skips/); assert.ok(d.querySelector('[data-aff="inline_plan"]'));
-  assert.equal(d.querySelector("h1 + .hp-sub a").getAttribute("href"), "#parents-guide"); assert.equal(d.querySelectorAll(".hp-sub").length, 1); assert.equal(d.querySelectorAll('.hp-read[href="#episode-1"]').length, 1); assert.match(d.body.textContent, /So we watched episode 1 with Holden/);
+  assert.equal(d.querySelector("h1 + .hp-sub a").getAttribute("href"), "#parents-guide"); assert.equal(d.querySelectorAll(".hp-sub").length, 1); assert.equal(d.querySelectorAll('.hp-read[href="#episode-1"]').length, 1); assert.match(d.body.textContent, /So we watched both episodes with Holden/);
   assert.equal(d.querySelector('a.rhp-btn[data-aff="episode_1"]').getAttribute("href"), PASSPOP_HBO);
 });
 test("a jump inside the article is put right when ads push the target down, and stops when the reader scrolls", async () => {
@@ -107,4 +107,10 @@ test("episode 2 with a five-year-old, and nothing says they have not watched it"
   const o = hpPost(post, PASSPOP_POST, at(12, 26, 22)), d = new JSDOM(o).window.document, t = d.body.textContent;
   assert.equal(d.querySelectorAll("#episode-2").length, 1); assert.equal(d.querySelectorAll(".hp-start").length, 1); assert.match(d.querySelector(".hp-start").textContent, /from 50:00/); const kit = d.querySelector('[data-aff="gift_magic_kit"]'); assert.equal(kit.getAttribute("href"), "https://www.amazon.com/dp/B0DJ93KDQ6?tag=rallytakesthe-20"); assert.equal(kit.rel, "sponsored noopener"); assert.equal(d.querySelector('[data-aff="gift_chocolate_frog"]').getAttribute("href"), "https://www.amazon.com/dp/B00600N5UQ?tag=rallytakesthe-20"); assert.match(d.querySelector(".hp-train").textContent, /Glenfinnan Viaduct/); assert.doesNotMatch(t, /Next up is episode 2|\u2014/);
   assert.equal(d.querySelector('a.rhp-btn[data-aff="episode_2"]').getAttribute("href"), PASSPOP_HBO);
+});
+test("the flow: every ad slot stays, the book follows the episodes, no heading is cut from its text", () => {
+  const ad = '<aside class="rtt-ad mv-ad-slot"></aside>';
+  const src = post.replace('<h2 id="our-story">Us</h2>', '<h2 id="our-story">Us</h2><p>a</p>' + ad + '<div class="rhp-duo">book</div><p>b</p><h2 id="true-story">Train</h2>' + ad).replace('<h3 id="episode-schedule">', ad + '<h3 id="episode-schedule">');
+  const o = hpPost(src, PASSPOP_POST, at(12, 26, 22)), d = new JSDOM(o).window.document; assert.equal(d.querySelectorAll("aside.rtt-ad").length, 3); assert.equal(hpPost(o, PASSPOP_POST, at(12, 26, 22)), o);
+  assert.equal(d.querySelector("#not-ready").nextElementSibling.className, "rhp-duo"); const i = (x) => o.indexOf('id="' + x + '"'); assert.ok(i("our-story") < i("parents-guide") && i("episode-2") < i("not-ready") && i("not-ready") < i("true-story"));
 });
