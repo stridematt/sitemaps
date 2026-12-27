@@ -1,13 +1,12 @@
 /* Dec 26 2026. Episode 2 with a five-year-old, from Kelsey's notes and Matt's answers: the times, Holden's words, the kindergarten link and
-   "start episode 1 at 50:00" are theirs. Checked against harrypotter.com's and TVLine's recaps. The bridge at 26:30 is not named: no source
-   says which one it is. What they told Holden about Snape is kept to "not what he looks like", so it does not give away the later books.
+   "start episode 1 at 50:00" are theirs. Checked against harrypotter.com's and TVLine's recaps. The bridge at 26:30 is the Glenfinnan Viaduct (Matt). What they told Holden about Snape is kept to "not what he looks like", so it does not give away the later books.
    Waterloo is Time Out's (Dec 2026); other reports had crews at King's Cross. Used by hp-post.js; styles are hp-ep1.js's. */
 const T = [
   ["20:19", "The train", "\u201cA train! A train!\u201d Holden said. There is steam all around Harry as he boards the luggage car, right before he meets the Weasley brothers."],
   ["", "The seats", "In the movies the kids sit in closed compartments. Here part of the train is open, with blue velvet seats and tables in between. The cloth is absolutely beautiful. Once the train is going, they seem to have their own closed areas too."],
   ["", "The windows", "Kids talk out of the windows, gossiping about Harry Potter, while Harry stands quietly outside, not sure what happens next."],
   ["", "The snacks", "Harry and Ron share a huge pile of sweets. Holden wanted to try all of them too."],
-  ["26:30", "The bridge", "The train crosses a bridge. Tell them to watch for it."],
+  ["26:30", "The bridge", "The train crosses the Glenfinnan Viaduct in the Scottish Highlands, the same famous bridge as in the movies. It is real, and there is a secret hidden on that railway line. <a href=\"#glenfinnan-viaduct\">Read the story of the bridge</a>."],
   ["42:20", "Hogwarts", "The Hogwarts Express arrives."],
 ];
 const QA = [
