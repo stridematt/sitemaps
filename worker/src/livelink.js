@@ -211,9 +211,12 @@ export function homeLine(N) {
   const fmt = (n) => n.toLocaleString("en-US");
   return `${fmt(fbDown(e, 1000))}+ Christmas events in ${fmt(fbDown(c, 100))}+ cities and ${k} countries<span class="rtt-fb__x">, plus Christmas trains and experiences to book</span>.`;
 }
-export function homeFind(html, N) {
+// Dec 28 2026 (Matt: Christmas is over, the site goes back to trains): the band is off. Set to true to bring it back for
+// Christmas 2027, and update the year in HOME_BAND.
+export const HOME_FIND_ON = false;
+export function homeFind(html, N, on = HOME_FIND_ON) {
   const out = String(html || "");
-  if (!out || out.includes('class="rtt-fb"')) return out;
+  if (!on || !out || out.includes('class="rtt-fb"')) return out;
   const r = out.indexOf('id="page-regions"'); if (r < 0) return out;
   const m = /<div\s+class="content"\s*>/.exec(out.slice(r)); if (!m) return out;
   const k = r + m.index + m[0].length;
