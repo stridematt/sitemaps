@@ -37,7 +37,7 @@ el.textContent=JSON.stringify(d);
 function go(){var f=document.getElementById("find");if(f){
 var l=document.getElementById("rtt-mh-l"),p=f.querySelector("p");
 if(l)l.textContent="Find a train ride near you";
-if(p){p.textContent="Type your town to see the closest of "+d.p.length+" places where you can ride a train. ";var a=document.createElement("a");a.href="/train-museums#find";a.textContent="See every train museum";p.appendChild(a)}}
+if(p){p.textContent="Type your town to see the closest places where you can ride a train. ";var a=document.createElement("a");a.href="/train-museums#find";a.textContent="See every train museum";a.style.cssText="color:inherit;text-decoration:underline";p.appendChild(a)}}
 var b=document.querySelector('.rtt-mh-chips button[data-f="rides"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 }catch(e){}})();</script>`;

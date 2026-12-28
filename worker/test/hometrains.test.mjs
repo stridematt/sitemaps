@@ -25,7 +25,7 @@ const ready = (d) => new Promise((r) => d.window.document.readyState === "comple
 { const d = open(RIDES_URL); await ready(d); const w = d.window, D = w.document;
   t("museum hub ?show=rides: the finder knows only places with rides, filter on", () => {
     assert.equal(w.seen, 2); assert.equal(D.querySelector("button").getAttribute("aria-pressed"), "true");
-    assert.match(D.querySelector("#find p").textContent, /closest of 2 places where you can ride a train/); }); }
+    assert.match(D.querySelector("#find p").textContent, /closest places where you can ride a train/); }); }
 { const d = open("/train-museums"); await ready(d);
   t("museum hub without it: nothing changes", () => { assert.equal(d.window.seen, 3); assert.equal(d.window.document.querySelector("button").getAttribute("aria-pressed"), "false"); }); }
 t("once, and only where the finder is", () => { const o = museumRides(HUB); assert.equal(museumRides(o), o); assert.equal(museumRides("<p>x</p>"), "<p>x</p>"); });
