@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, LIVE_GIFTS_ON, LIVE_GIFTS_OFF_HTML, findRowHtml, homeFind, homeLine, LIVE_AD_HTML, LIVE_AD_GIFTS } from "../src/livelink.js";
+import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, LIVE_GIFTS_ON, LIVE_GIFTS_OFF_HTML, findRowHtml, homeFind, HOME_FIND_ON, homeLine, LIVE_AD_HTML, LIVE_AD_GIFTS } from "../src/livelink.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const G = globeIndex({ cities: [
   { hub: "encinitas-ca", city: "Encinitas", lat: 33.04, lng: -117.29, n: 3 }, { hub: "del-mar-ca", city: "Del Mar", lat: 32.96, lng: -117.27, n: 5 },
@@ -58,7 +58,9 @@ t("home page: the find band at the start of the first section's content, once, w
   const home = `<html lang="en-US"><head></head><body><main><article id="page-regions"><section class="region"><section data-test="page-section" class="page-section"><div class="section-background"></div><div class="content-wrapper"><div
       class="content"
     ><div data-fluid-engine="true">Book</div></div></div></section></section></article></main></body></html>`;
-  const o = homeFind(home, { events: 30207, cities: 3526, countries: 111 });
+  const o = homeFind(home, { events: 30207, cities: 3526, countries: 111 }, true);
+  assert.equal(HOME_FIND_ON, false, "off since Dec 28 2026, Christmas is over");
+  assert.equal(homeFind(home, null), home, "off: the page is untouched");
   assert.match(o, /30,000\+ Christmas events in 3,500\+ cities and 111 countries<span class="rtt-fb__x">, plus Christmas trains and experiences to book<\/span>\./);
   assert.equal(homeLine(null), "Christmas events, Christmas trains and experiences to book, around the world.", "no numbers when the counts are missing");
   assert.ok(o.indexOf('class="rtt-fb"') > o.indexOf('class="content"') && o.indexOf('class="rtt-fb"') < o.indexOf("Book"), "above the book, inside the section");
@@ -67,8 +69,8 @@ t("home page: the find band at the start of the first section's content, once, w
   assert.match(o, /class="rtt-find__live" href="\/christmas-live-around-the-world\?utm_source=site/);
   assert.equal((o.match(/<li><a href=/g) || []).length, 5, "five popular links");
   assert.ok(o.includes('id="rtt-find-css"') && o.includes('id="rtt-fb-css"'));
-  assert.equal(homeFind(o), o, "once");
-  assert.equal(homeFind("<html><body>x</body></html>"), "<html><body>x</body></html>", "only where the page has its sections");
+  assert.equal(homeFind(o, null, true), o, "once");
+  assert.equal(homeFind("<html><body>x</body></html>", null, true), "<html><body>x</body></html>", "only where the page has its sections");
 });
 t("Christmas Live: the gift guide card takes the top ad slot, once, in the page's HTML", () => {
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
