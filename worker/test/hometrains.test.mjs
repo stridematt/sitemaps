@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { homeTrains, museumRides, RIDES_URL } from "../src/hometrains.js";
+let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
+const HERO = `<main><div class="rh-hero rtt-panel" style="--rh-gut: 360px"><div class="rh-hero__copy"><h1 class="rtt-panel__title"><span class="rtt-panel__title-main">Rally Takes <em>the</em> Train</span>
+<span class="rtt-panel__title-sub">Holiday magic and real train adventures for families</span></h1><p class="rtt-panel__byline">A free family holiday and train guide</p>
+<p class="rtt-panel__lede">Find Christmas events and Christmas train rides near you.</p><div class="rh-hero__btns"><a class="rh-hero__btn" href="/christmas-events-for-kids">Find Christmas near you</a><a class="rh-hero__btn rh-hero__btn--alt" href="/christmas-train-rides">Christmas train rides</a></div>
+<p class="rtt-panel__lede rh-hero__origin">It all started with a book. <a href="#rtt-look-inside">Read the first pages free</a></p></div><div class="rh-hero__art">art</div></div><p>Christmas magic for kids</p></main>`;
+t("home hero: train experiences, no Christmas, the rest of the page untouched", () => {
+  const o = homeTrains(HERO, true), hero = o.slice(0, o.indexOf("rh-hero__art"));
+  assert.doesNotMatch(hero, /Christmas|Holiday/i);
+  assert.match(hero, /title-sub">Train experiences for families</);
+  assert.ok(hero.includes(`href="${RIDES_URL}">Find train experiences</a>`) && hero.includes('href="/train-trips-with-kids">Train trips with kids</a>'));
+  assert.ok(hero.includes("Rally Takes <em>the</em> Train") && hero.includes("Read the first pages free"));
+  assert.ok(o.endsWith('<div class="rh-hero__art">art</div></div><p>Christmas magic for kids</p></main>'));
+  assert.equal(homeTrains(o, true), o, "same result twice");
+  assert.equal(homeTrains(HERO, false), HERO, "off: untouched");
+  assert.equal(homeTrains("<p>x</p>", true), "<p>x</p>");
+});
+const HUB = `<body><script type="application/json" id="rtt-mh-data">{"p":[{"n":"A","g":"rides free"},{"n":"B","g":"history"},{"n":"C","g":"free rides"}]}</script>
+<section id="find"><label id="rtt-mh-l">Where are you starting from?</label><p>All 650</p></section><div class="rtt-mh-chips"><button data-f="rides" aria-pressed="false">Train rides</button></div>
+<script>window.seen=JSON.parse(document.getElementById("rtt-mh-data").textContent).p.length;document.querySelector("button").addEventListener("click",function(){this.setAttribute("aria-pressed","true")});</script></body>`;
+const open = (u) => new JSDOM(museumRides(HUB), { url: "https://www.rallytakesthetrain.com" + u, runScripts: "dangerously" });
+const ready = (d) => new Promise((r) => d.window.document.readyState === "complete" ? r() : d.window.addEventListener("load", r));
+{ const d = open(RIDES_URL); await ready(d); const w = d.window, D = w.document;
+  t("museum hub ?show=rides: the finder knows only places with rides, filter on", () => {
+    assert.equal(w.seen, 2); assert.equal(D.querySelector("button").getAttribute("aria-pressed"), "true");
+    assert.match(D.querySelector("#find p").textContent, /closest of 2 places where you can ride a train/); }); }
+{ const d = open("/train-museums"); await ready(d);
+  t("museum hub without it: nothing changes", () => { assert.equal(d.window.seen, 3); assert.equal(d.window.document.querySelector("button").getAttribute("aria-pressed"), "false"); }); }
+t("once, and only where the finder is", () => { const o = museumRides(HUB); assert.equal(museumRides(o), o); assert.equal(museumRides("<p>x</p>"), "<p>x</p>"); });
+console.log(`${n} home train tests passed`);

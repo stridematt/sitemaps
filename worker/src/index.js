@@ -5,6 +5,7 @@ import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, n
 import { hubAdsLean } from "./hubads.js";
 import { hubPerf } from "./hubperf.js";   // Dec 13 2026: the hub on a phone (no layout every animation frame, CLS, content-visibility)
 import { BK_TRACK } from "./bktrack.js";
+import { homeTrains, museumRides } from "./hometrains.js";   // Dec 28 2026: the home page leads with train experiences
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, liveBelow, homeFind, HOME_FIND_ON } from "./livelink.js";
 import { addKirkus, isKirkusPath } from "./kirkus.js";
 import { cookieSlim } from "./cookiebar.js";
@@ -14258,6 +14259,8 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
           try { out = minText(out); } catch (e) {}
+          // Dec 28 2026: the home page's hero says train experiences, and its button opens the museum hub on rides only (src/hometrains.js)
+          { const tp = normPath(new URL(req.url).pathname); try { if (tp === "/" || tp === "/home") out = homeTrains(out); else if (tp === "/train-museums") out = museumRides(out); } catch (e) { console.log("home trains", e && e.message); } }
           // Dec 7 2026: the home page's find band, with the hub's live numbers (src/livelink.js)
           if (HOME_FIND_ON && normPath(new URL(req.url).pathname) === "/") { try { let N = null; try { N = await netData(ctx, env); } catch (e) {} out = homeFind(out, N); } catch (e) { console.log("home find", e && e.message); } }
           try { out = siteDiet(out, new URL(req.url).pathname); } catch (e) {}
