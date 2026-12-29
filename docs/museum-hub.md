@@ -8,7 +8,7 @@ get the right museums, with a button to book where a railroad sells seats on Far
 
 - Page: `/train-museums`. The Worker adds the new hub above the old one (`museumHub` in `worker/src/museum-hub.js`,
   called from `museumRides` in `hometrains.js`).
-- Until launch it only shows at `/train-museums?hub=new`. The browser decides, so the cached page is the same for everyone
+- Launched Dec 29 2026: everyone gets it. `/train-museums?hub=old` still shows the old hub. Before launch it only showed at `?hub=new`. The browser decides, so the cached page is the same for everyone
   and Google keeps seeing the old hub.
 - Data: `/rtt/search.json?hub=1` (`museumHubData`). Every museum and feature from D1 `rally-events` (`mu_*` tables,
   built by `tools/museum-db`), plus rides that can be booked today from D1 `rally-offers`. Kept one hour; a database error
