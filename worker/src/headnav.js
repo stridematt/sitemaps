@@ -55,6 +55,7 @@
    not get the rest of this layer (/ad-free). The cart, checkout and account pages are not served through the Worker.
    The phone bar's "Find a ride" shortening never ran before this change: "\s" inside this template literal reached
    the page as "s". */
+import { PLAN_ON } from "./plan.js";
 /* Dec 9 2026 (Leadville museum QA, CLS 0.025 on every page with the "Find a ride in your state" bar): the shortening
    ran at load and 1.5s later, after the bar was already drawn with the long words, so the link moved 8px. It now also
    runs from a MutationObserver on the header, which fires before the bar is painted. */
@@ -120,6 +121,7 @@ const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", XP.href
    moved them there. Pages in other languages, which are Christmas pages, keep the Christmas header.
    Dogs on Trains is in the footer only (Matt).
    For Christmas 2027 set TRAIN_NAV to false: the Christmas header comes back as it was. */
+import { trainBar } from "./trainbar.js";
 export const TRAIN_NAV = true;
 /* Dec 29 2026 (Matt: "remove christmas live and hogwarts express history buttons"): on the train header, no Christmas
    Live button or Hogwarts Express History pill beside the search, and no Christmas Live card in the phone menu. The
@@ -168,6 +170,8 @@ export function trainNav(html, path) {
    christmas trains to the bottom of the trains and museums column"): English pages only, like the train header. The
    pages stay published. For Christmas 2027 set FOOT_XMAS to true: the footer is served as Squarespace has it. */
 export const FOOT_XMAS = false;
+// "The Book" goes first in the footer's "The book" column (Dec 29 2026, Matt)
+const FOOT_BOOK = '\n        <li><a data-k="thebook" href="/the-book">The Book</a></li>';
 const FOOT_CSS = `<style id="rtt-ft4-css">
 @media (min-width:960px){footer.rtt-ft .rtt-ft__top.rtt-ft4{grid-template-columns:repeat(4,minmax(0,1fr))}footer.rtt-ft .rtt-ft4>.rtt-ft__col>h2{margin-top:0}}
 @media (min-width:701px) and (max-width:959px){footer.rtt-ft .rtt-ft__top.rtt-ft4{grid-template-columns:repeat(2,minmax(0,1fr))}footer.rtt-ft .rtt-ft4>.rtt-ft__col:nth-child(n+3)>h2{margin-top:36px}}
@@ -179,7 +183,7 @@ export function trainFoot(html) {
   const f = html.slice(s, e), col = /<div class="rtt-ft__col">\s*<h2 id="rtt-ft-christmas"(?:(?!<\/?div\b)[\s\S])*<\/div>\s*/, trains = /(<ul\b[^>]*aria-labelledby="rtt-ft-trains"[^>]*>(?:(?!<\/ul>)[\s\S])*?)(\s*<\/ul>)/;
   const c = col.exec(f), li = c && /<li>\s*<a data-k="trains"[^>]*>[^<]*<\/a>\s*<\/li>/.exec(c[0]);
   if (!li || !trains.test(f)) return html;
-  return html.slice(0, s) + FOOT_CSS + f.replace(col, "").replace(trains, (m, a, b) => a + "\n        " + li[0] + b).replace('<nav class="rtt-ft__top"', '<nav class="rtt-ft__top rtt-ft4"') + html.slice(e);
+  return html.slice(0, s) + FOOT_CSS + f.replace(col, "").replace(trains, (m, a, b) => a + "\n        " + li[0] + b).replace(/<ul\b[^>]*aria-labelledby="rtt-ft-book"[^>]*>/, (m) => m + FOOT_BOOK).replace('<nav class="rtt-ft__top"', '<nav class="rtt-ft__top rtt-ft4"') + html.slice(e);
 }
 // The ad-free pass sale's last day, Pacific time (the /ad-free sale banner ends at 2026-12-11T00:00 -08:00)
 export const SALE_LAST = ["2026-12-10T00:00:00-08:00", "2026-12-11T00:00:00-08:00"];
@@ -369,7 +373,7 @@ if(path(a)===location.pathname.replace(/\\/+$/,"")){it.classList.add(where==="me
 a.addEventListener("click",function(){track("nav_harry_potter_click",{where:where})});it.setAttribute("data-hn-xp",where);return it}
 function addXp(kids,where){var ev=null,has=false;kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a)return;var p=path(a);if(p==="/christmas-events-for-kids")ev=x;if(p===XP.href)has=true});
 if(!ev||has)return null;var it=xpFrom(ev,where);if(it)ev.parentNode.insertBefore(it,ev.nextSibling);return it}
-var EN=/^en/i.test(R.lang||"en");
+var EN=/^en/i.test(R.lang||"en"),PLAN=${PLAN_ON};
 function planTxt(){try{var p=JSON.parse(localStorage.getItem("rtt-plan-v1")||"null");if(p&&p.items)for(var k in p.items)return "My Christmas plan"}catch(e){}return "Start my Christmas plan"}
 var CAL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm12 7H5v10h14zM8 12h3v3H8z"/></svg>';
 function pn(where){var it=d.createElement("div");it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+(where==="more"?" rtt-plan-more":" rtt-plan-nav");it.setAttribute("data-plan-nav",where);
@@ -419,7 +423,7 @@ var afIt=tr||list.querySelector("[data-cd-nav]")?null:tw("row");
 if(!more.length){if(afIt)list.appendChild(afIt);return}
 var id="rtt-hn-pop"+(++popN),wrap=d.createElement("div"),btn=d.createElement("button"),pop=d.createElement("div");
 wrap.className="rtt-hn-more header-nav-item";btn.type="button";btn.textContent="More";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",id);
-pop.className="rtt-hn-pop";pop.id=id;pop.hidden=true;more.forEach(function(it){pop.appendChild(it)});if(EN)pop.appendChild(pn("more"));
+pop.className="rtt-hn-pop";pop.id=id;pop.hidden=true;more.forEach(function(it){pop.appendChild(it)});if(EN&&PLAN)pop.appendChild(pn("more"));
 wrap.appendChild(btn);wrap.appendChild(pop);list.appendChild(wrap);
 if(xpRow){var xm=xpRow.cloneNode(true);xm.classList.remove("rtt-hn-xp-row");xm.classList.add("rtt-hn-xp-more");var xa=xm.querySelector("a");if(xa)xa.textContent=XP.label;pop.insertBefore(xm,pop.firstChild)}
 if(afIt){var mq=w.matchMedia?w.matchMedia("(max-width:1499px)"):null,putAf=function(){if(R.classList.contains("rtt-ss-on")&&!(mq&&mq.matches))list.insertBefore(afIt,wrap);else pop.insertBefore(afIt,pop.firstChild)};putAf();
@@ -448,7 +452,7 @@ main.sort(function(a,b){return PR.indexOf(path(a.querySelector("a")))-PR.indexOf
 var anchor=d.createComment("hn");fc.insertBefore(anchor,first);
 main.forEach(function(it){fc.insertBefore(it,anchor)});
 if(!tr&&!fc.querySelector("[data-cd-nav]"))fc.insertBefore(tw("menu"),anchor);
-if(EN&&!fc.querySelector("[data-plan-nav]")){if(tr){var pm=pn("menu");pm.classList.remove("rtt-plan-nav");more.push(pm)}else fc.insertBefore(pn("menu"),anchor)}
+if(EN&&PLAN&&!fc.querySelector("[data-plan-nav]")){if(tr){var pm=pn("menu");pm.classList.remove("rtt-plan-nav");more.push(pm)}else fc.insertBefore(pn("menu"),anchor)}
 if(EN&&!tr&&!fc.querySelector("[data-pass-nav]"))fc.insertBefore(ps("menu"),anchor);
 if(more.length){var h=d.createElement("div");h.className="rtt-hn-h";h.setAttribute("role","presentation");h.textContent="More";fc.insertBefore(h,anchor);more.forEach(function(it){fc.insertBefore(it,anchor)})}
 tail.forEach(function(it){fc.appendChild(it)});
@@ -544,6 +548,7 @@ export function hnInject(html, path) {
   // class on <html>), so the header never changes shape while the page is on screen. The script stays at the end.
   const st = HN_HTML.indexOf("</style>") + 8, css = HN_HTML.slice(0, st), js = HN_HTML.slice(st);
   let out = html.slice(0, b) + js + html.slice(b);
+  if (TRAIN_NAV) out = trainBar(out, p);
   out = addHtmlClass(out, "rtt-hn");
   const h = out.indexOf("</head>");
   return h > -1 ? out.slice(0, h) + css + out.slice(h) : css + out;
