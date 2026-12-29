@@ -7,6 +7,7 @@ import { hubPerf } from "./hubperf.js";   // Dec 13 2026: the hub on a phone (no
 import { BK_TRACK } from "./bktrack.js";
 import { homeTrains, homeEve, homeSeason, homeBook, homeHero, museumRides } from "./hometrains.js";
 import { homeEpic } from "./homehero.js";   // Dec 29 2026: the painting, edge to edge, with the search in it   // Dec 28 2026: the home page leads with train experiences
+import { homeWhy } from "./homewhy.js";   // "Why we do this" under the hero (Dec 29 2026)
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, liveBelow, homeFind, HOME_FIND_ON } from "./livelink.js";
 import { addKirkus, isKirkusPath } from "./kirkus.js";
 import { cookieSlim } from "./cookiebar.js";
@@ -14268,7 +14269,7 @@ return await passOpenRes(request, await discover(request, await goLive(request, 
           try { out = mdCyberOff(out); } catch (e) {}
           try { out = minText(out); } catch (e) {}
           // Dec 28 2026: the home page's hero says train experiences, and its button opens the museum hub on rides only (src/hometrains.js)
-          { const tp = normPath(new URL(req.url).pathname); try { if (tp === "/" || tp === "/home") out = homeEpic(homeHero(homeBook(homeSeason(homeEve(homeTrains(out)))))); else if (tp === "/train-museums") out = museumRides(out); } catch (e) { console.log("home trains", e && e.message); } }
+          { const tp = normPath(new URL(req.url).pathname); try { if (tp === "/" || tp === "/home") out = homeWhy(homeEpic(homeHero(homeBook(homeSeason(homeEve(homeTrains(out))))))); else if (tp === "/train-museums") out = museumRides(out); } catch (e) { console.log("home trains", e && e.message); } }
           // Dec 7 2026: the home page's find band, with the hub's live numbers (src/livelink.js)
           if (HOME_FIND_ON && normPath(new URL(req.url).pathname) === "/") { try { let N = null; try { N = await netData(ctx, env); } catch (e) {} out = homeFind(out, N); } catch (e) { console.log("home find", e && e.message); } }
           try { out = siteDiet(out, new URL(req.url).pathname); } catch (e) {}

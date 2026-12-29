@@ -1,0 +1,60 @@
+/* "Why we do this", the section under the home page's hero (Dec 29 2026, Matt: "add this as the next section below the hero:
+   a full-width section with Leslie's art, a family photo and a short note signed by Kelsey, then two quiet links: Read our
+   story and See the book"). Matt wants the site to lead with trains and Kelsey does not want the why to get lost, so this
+   tells the story and does not sell: no price, no store button.
+   The words are Kelsey's own from /our-story, shortened, but for the last sentence. The painting is the page where Rally sees
+   his grandparents on the platform; it is cropped above the page's printed words.
+   Runs after homeEpic on "/" (index.js). Off switch: HOME_WHY_ON. Test: test/homewhy.test.mjs. */
+import { BOOK_URL } from "./hometrains.js";
+export const HOME_WHY_ON = true;
+const IMG = "/img/book/image/upload/f_auto,q_auto,c_limit,w_1000/v";
+const CSS = `<style id="rtt-why-css">
+.why,.why *{box-sizing:border-box}
+.why{--ink:#2b2622;position:relative;overflow:hidden;background:#fbf5ea;color:var(--ink);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-margin-top:90px}
+.why__in{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;padding:clamp(72px,6.5vw,190px) 0 clamp(96px,8.5vw,240px)}
+.why__art{position:relative;margin:0}
+.why__p{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;border-radius:0 clamp(24px,2vw,56px) clamp(24px,2vw,56px) 0;box-shadow:0 40px 80px -46px rgba(43,38,34,.6)}
+.why__f{position:absolute;right:-5%;bottom:-17%;width:34%;margin:0;padding:clamp(8px,.7vw,20px) clamp(8px,.7vw,20px) 0;background:#fff;border-radius:6px;transform:rotate(3.5deg);box-shadow:0 0 0 1px rgba(43,38,34,.06),0 28px 54px -22px rgba(43,38,34,.55)}
+.why__f img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.why__f figcaption{padding:clamp(9px,.7vw,20px) 2px clamp(11px,.8vw,24px);font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(15px,.95vw,26px);line-height:1.25;text-align:center;color:#4a423c}
+.why__t{width:100%;max-width:clamp(480px,37vw,1080px);padding:0 clamp(28px,3vw,90px) 0 0;margin-left:clamp(72px,6.4vw,190px)}
+.why__k{margin:0 0 14px!important;font-family:"Fraunces",Georgia,serif;font-size:clamp(20px,1.5vw,38px)!important;font-style:italic;font-weight:500;line-height:1.2!important;color:#a5382f!important}
+.why h2{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(38px,3.7vw,104px);line-height:1.04;letter-spacing:-.022em;color:var(--ink);text-wrap:balance}
+.why__n{margin:clamp(20px,1.5vw,40px) 0 0!important;font-size:clamp(19px,1.35vw,33px)!important;line-height:1.6!important;font-weight:500!important;color:var(--ink)!important;text-wrap:pretty}
+.why__s{margin:clamp(22px,1.6vw,42px) 0 0!important;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(32px,2.4vw,62px)!important;line-height:1.1!important;color:#a5382f!important}
+.why__s small{display:block;margin-top:6px;font:600 clamp(16px,1.05vw,26px)/1.4 "Nunito",-apple-system,sans-serif;color:#5d544d}
+.why__l{display:flex;flex-wrap:wrap;gap:6px clamp(26px,2vw,54px);margin:clamp(22px,1.6vw,42px) 0 0!important}
+.why__l a{display:inline-flex;align-items:center;min-height:46px;font-size:clamp(18px,1.25vw,30px);font-weight:800;color:var(--ink)!important;text-decoration:underline 1.5px;text-underline-offset:6px;text-decoration-color:rgba(184,68,58,.6)}
+.why__l a:hover{color:#a5382f!important}
+.why__l a:focus-visible{outline:3px solid #b8443a;outline-offset:3px;border-radius:4px}
+@media (max-width:860px){
+.why__in{display:block;padding:0 0 52px}
+.why__p{border-radius:0;box-shadow:none}
+.why__f{right:22px;bottom:-19%;width:38%;max-width:260px}
+.why__t{max-width:none;margin:0;padding:34px 22px 0}
+.why__k{max-width:52%;font-size:20px!important}
+.why h2{margin-top:clamp(20px,9vw,64px);font-size:clamp(34px,9.6vw,52px)}
+.why__n{font-size:19px!important}}
+</style>`;
+const HTML = `<section class="why" id="why" aria-labelledby="why-h">
+  <div class="why__in">
+    <div class="why__art"><img class="why__p" src="${IMG}1791526509/Grandparents.png" width="900" height="600" loading="lazy" decoding="async" alt="Watercolor by Leslie Dunn: Rally the corgi stands on a red train seat at the window, and his grandparents wave to him from the platform">
+      <figure class="why__f"><img src="${IMG}1791347217/Rally_The_Real_Corgi.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Kelsey Lizee Cecil in the park with Rally, the real corgi, and a copy of Rally Takes the Train"><figcaption>Kelsey and the real Rally</figcaption></figure></div>
+    <div class="why__t">
+      <p class="why__k">Why we do this</p>
+      <h2 id="why-h">It was my mom&rsquo;s idea first</h2>
+      <p class="why__n">For years my mom talked about writing this story. A little corgi rides the train along the coast, and at the very last stop his grandparents are waiting on the platform. She passed away in 2021, before she could write it.</p>
+      <p class="why__n">I wrote it so her idea would not end with her. Now our family helps other families find a train, pack a bag and go see their people.</p>
+      <p class="why__s">Kelsey<small>Kelsey Lizee Cecil, author of Rally Takes the Train</small></p>
+      <p class="why__l"><a href="/our-story">Read our story</a><a href="${BOOK_URL}">See the book</a></p>
+    </div>
+  </div>
+</section>`;
+
+export function homeWhy(html, on = HOME_WHY_ON) {
+  const src = String(html || "");
+  if (!on || src.includes('id="rtt-why-css"')) return src;
+  const i = src.indexOf('<script id="rtt-rhx-js">'), j = i < 0 ? -1 : src.indexOf("</script>", i), k = src.indexOf("</head>");
+  if (j < 0 || k < 0 || k > i) return src;
+  return src.slice(0, k) + CSS + src.slice(k, j + 9) + HTML + src.slice(j + 9);
+}
