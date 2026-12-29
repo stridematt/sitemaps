@@ -63,7 +63,7 @@ const OLD = rd("./museumhub.old.html").toString(), PAGE = museumRides(OLD);
 await t("the page: added once above the old hub, hidden until asked for, nothing else touched", () => {
   assert.equal(museumHub(PAGE), PAGE); assert.equal(museumHub("<p>x</p>"), "<p>x</p>"); assert.equal(museumHub(OLD.replace(/rtt-mh-tile/g, "x")), OLD.replace(/rtt-mh-tile/g, "x"));
   assert.ok(PAGE.indexOf('id="rtt-mhub"') < PAGE.indexOf('id="rtt-train-museums"')); assert.ok(PAGE.endsWith(OLD.slice(OLD.indexOf("<h2 id=\"faq\">"))), "the old hub is whole");
-  assert.equal(MUSEUM_HUB_LIVE, false, "not launched until Matt says"); assert.match(PAGE, /#rtt-mhub\{display:none\}/);
+  assert.equal(MUSEUM_HUB_LIVE, true, "launched Dec 29 2026 (Matt)"); assert.match(PAGE, /#rtt-mhub\{display:none\}/);
   const o = readOldHub(OLD); assert.equal(o.tiles.length, 51); assert.equal(Object.values(o.by).flat().length, 650); assert.equal(o.faq.length, 3);
   const mine = PAGE.slice(PAGE.indexOf('<div id="rtt-mhub">'), PAGE.indexOf('<article class="rtt-lp"'));
   assert.ok((mine.match(/href="\/museums\/(?!train-museums-)/g) || []).length >= 650, "a link to every museum"); assert.equal((mine.match(/href="\/museums\/train-museums-/g) || []).length, 51);
@@ -80,7 +80,8 @@ const open = async (q) => {
   const $ = (i) => w.document.getElementById("mh-" + i), type = (v) => { $("q").value = v; $("q").dispatchEvent(new w.Event("input")); return [...$("list").querySelectorAll(".mh-card")].map((l) => l.querySelector("h3").textContent); };
   return { w, $, type, sent };
 };
-await t("asleep without ?hub=new: the old hub is what people see and nothing is fetched", async () => { const { w, $ } = await open(""); assert.ok(!w.asked); assert.equal($("list").querySelectorAll(".mh-card").length, 0); assert.ok(!w.document.documentElement.classList.contains("rtt-mhub-on")); w.close(); });
+await t("everyone gets the new hub now", async () => { const { w, $ } = await open(""); assert.equal(w.asked, "/rtt/search.json?hub=1"); assert.equal($("list").querySelectorAll(".mh-card").length, 12); w.close(); });
+await t("asleep at ?hub=old: the old hub shows and nothing is fetched", async () => { const { w, $ } = await open("?hub=old"); assert.ok(!w.asked); assert.equal($("list").querySelectorAll(".mh-card").length, 0); assert.ok(!w.document.documentElement.classList.contains("rtt-mhub-on")); w.close(); });
 await t("awake at ?hub=new: searches, filters, the map, rides and Quick look", async () => {
   const { w, $, type, sent } = await open("?hub=new"); assert.equal(w.asked, "/rtt/search.json?hub=1");
   assert.equal($("count").textContent, "Good places to start"); assert.equal($("list").querySelectorAll(".mh-card").length, 12); assert.equal($("strip").children.length, 5); assert.ok(!$("feat").hidden);

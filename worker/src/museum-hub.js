@@ -10,7 +10,7 @@
 // kept in two places. docs/museum-hub.md has the whole story and the launch steps.
 import { MH_JS } from "./museum-hub.gen.js";
 
-export const MUSEUM_HUB_LIVE = false;   // true: the new hub is what everyone sees (the old one stays reachable at ?hub=old)
+export const MUSEUM_HUB_LIVE = true;   // true: the new hub is what everyone sees (the old one stays reachable at ?hub=old)
 export const HUB_PRICE_CAP = 0;         // a ride above this many dollars is not featured; 0 is no limit (Matt, Dec 29: "show experiences more than 150")
 export const HUB_SKIP = new Set(["fareharbor:uprrmuseum:142567"]);   // school programs and the like that read as rides
 
