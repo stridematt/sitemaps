@@ -80,6 +80,7 @@ import { anyOf } from "./onepass.js";   // Dec 14 2026: build CPU (one pass chec
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
+import { TG_PATHS, TG_PATH, TG_INDEXABLE, tgServe } from "./train-gifts.js";   // Dec 29 2026: /best-train-gifts-for-kids, from the train_gifts tables and the Creators API cache
 import { EXP_PATHS, EXP_PATH, EXP_INDEXABLE, expServe } from "./experiences.js";   // Dec 10 2026: /experiences hub (indexable since Matt asked for SEO; listed in the new-pages sitemap)
 import { heroLean, cardsLean } from "./heroperf.js";   // Dec 13 2026: the events header animation without a layout per frame, cards laid out near the screen only (flagship guides)
 import { joinFlight, flightLive, waitFlight, FLIGHT_MS } from "./crossreq.js";   // Dec 14 2026: promises shared between requests
@@ -13201,7 +13202,7 @@ __name(fixSitemapIndex, "fixSitemapIndex");
    of their own while Squarespace's sitemap0.xml is full, then any page Squarespace has not listed yet. */
 function newPagesSitemap(fix, day) {
   const seen = new Set(), today = /^\d{4}-\d\d-\d\d$/.test(day || "") ? day : new Date().toISOString().slice(0, 10);
-  const add = [...EXT_PAGES].concat(EXP_INDEXABLE ? [EXP_PATH] : []).map((p) => [p, today]).concat(cleanAdds(fix).filter(([p]) => !(evg.flag && lstate.data && evgHeldPath(p)))).filter(([p]) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // pages held out of Google go to the Bing file instead
+  const add = [...EXT_PAGES].concat(EXP_INDEXABLE ? [EXP_PATH] : []).concat(TG_INDEXABLE ? [TG_PATH] : []).map((p) => [p, today]).concat(cleanAdds(fix).filter(([p]) => !(evg.flag && lstate.data && evgHeldPath(p)))).filter(([p]) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // pages held out of Google go to the Bing file instead
   return {
     xml: '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + sitemapEntries(add) + "</urlset>" + NL,
     added: add.length
@@ -14049,6 +14050,10 @@ var index_default = {
       // Dec 10 2026: the Christmas experiences hub (src/experiences.js). Returns null to fall through if it cannot build.
       if (EXP_PATHS.has(du.pathname) && (request.method === "GET" || request.method === "HEAD")) {
         try { const xr = await expServe(request, env, ctx, { mdShell, siteDiet, build: BUILD }); if (xr) return xr; } catch (e) { console.log("experiences", e && e.message); }
+      }
+      // Dec 29 2026: train gifts (src/train-gifts.js). Null (tables not loaded yet, Amazon data broken) falls through to Squarespace.
+      if (TG_PATHS.has(du.pathname) && (request.method === "GET" || request.method === "HEAD")) {
+        try { const tr = await tgServe(request, env, ctx, { mdShell, siteDiet, build: BUILD }); if (tr) return tr; } catch (e) { console.log("train gifts", e && e.message); }
       }
       if (du.pathname === BA_AVAIL_PATH && request.method === "GET") return await baAvail(request, ctx, fetch, Date.now(), env);
       if ((du.pathname === OFFERS_PATH || du.pathname === OFFERS_PATH + "/health") && request.method === "GET") return await offersApi(request, env, ctx);

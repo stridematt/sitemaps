@@ -136,7 +136,7 @@ const TR_MORE = [
   ["/the-book", "The Book"],
   ["/blog/how-to-watch-harry-potter", "Harry Potter"],
   ["/christmas-events-for-kids", "Christmas Events"],
-  ["/best-christmas-gifts-for-kids", "Christmas Gifts For Kids"],
+  ["/best-train-gifts-for-kids", "Train Gifts For Kids"],   // Dec 29 2026 (Matt): train gifts in place of Christmas gifts until next season
   ["/christmas-grief", "Christmas Grief"],
   ["/christmas-eve-tracker", "Christmas Eve Tracker"],
   ["/for-educators", "Free Lesson Plans"],
