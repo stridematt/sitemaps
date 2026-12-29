@@ -81,22 +81,19 @@ export function hubNetworkLd(html, N) {
   });
 }
 
+// Dec 29 2026: the events hub is gone for the season (src/season-gone.js), so the line names trains and churches only
 export function networkLine(N) {
   if (!netOk(N)) return "";
-  return `<aside class="rtt-net" aria-label="Rally's Christmas network" style="box-sizing:border-box;max-width:1080px;margin:28px auto;padding:16px 20px;border-radius:16px;background:#fbf8f2;border:1px solid rgba(43,38,34,.08);color:#2b2622;font:600 15px/1.6 'Nunito',sans-serif;text-align:center">Part of Rally&rsquo;s Christmas network: <a href="/christmas-events-for-kids" style="color:#b8443a">${f(N.events)} Christmas events</a> in ${f(N.cities)} cities across ${f(N.countries)} countries, <a href="/christmas-train-rides" style="color:#b8443a">${f(N.trains)} Christmas train rides</a> and <a href="/christmas-eve-services-near-me" style="color:#b8443a">Christmas Eve times at ${f(N.churches)} churches</a>. Updated ${esc(long(N.day))}.</aside>`;
+  return `<aside class="rtt-net" aria-label="Rally's Christmas network" style="box-sizing:border-box;max-width:1080px;margin:28px auto;padding:16px 20px;border-radius:16px;background:#fbf8f2;border:1px solid rgba(43,38,34,.08);color:#2b2622;font:600 15px/1.6 'Nunito',sans-serif;text-align:center">Part of Rally&rsquo;s Christmas network: <a href="/christmas-train-rides" style="color:#b8443a">${f(N.trains)} Christmas train rides</a> and <a href="/christmas-eve-services-near-me" style="color:#b8443a">Christmas Eve times at ${f(N.churches)} churches</a>. Updated ${esc(long(N.day))}.</aside>`;
 }
 
 function netBlock(N) {
   return `## Christmas network by the numbers (updated ${long(N.day)})\n\n`
-    + `- ${f(N.events)} Christmas events for kids, families and couples in ${f(N.cities)} cities across ${f(N.countries)} countries, ${f(N.free)} of them free: ${RTT}/christmas-events-for-kids\n`
-    + (N.weekend ? `- ${f(N.weekend)} Christmas events this weekend (${N.wk.join(" to ")})\n` : "")
-    + `- ${f(N.guides)} fact-checked flagship city guides (dates, prices and host links checked on each host's own page)\n`
     + (N.trains ? `- ${f(N.trains)} Christmas train rides${N.trainStates ? ` in ${N.trainStates} states` : ""}: ${RTT}/christmas-train-rides\n` : "")
     + (N.churches ? `- Christmas Eve service listings at ${f(N.churches)} churches${N.eveCities ? ` in ${f(N.eveCities)} cities` : ""}: ${RTT}/christmas-eve-services-near-me\n` : "")
     + `- Christmas Live: short videos of tree lightings, markets, parades and Santa filmed this week in cities around the world, on a live globe: ${RTT}/christmas-live-around-the-world\n`
-    + `- How it is organized: country guides, state guides, city guides, then one page per event; Christmas trains by state and ride; Christmas Eve services by country, city, denomination and church.\n`
-    + `- How events are checked: ${RTT}/how-we-verify-christmas-events\n`
-    + `- Plain-text copy of the events hub with this weekend's events: ${RTT}/christmas-events-for-kids.md\n\n`;
+    + `- How it is organized: Christmas trains by state and ride; Christmas Eve services by country, city, denomination and church.\n`
+    + `\n`;   // Dec 29 2026: the events section is gone for the season (src/season-gone.js)
 }
 export function llmsNetwork(t, N) {
   if (!netOk(N) || !t || t.includes("## Christmas network by the numbers")) return t;

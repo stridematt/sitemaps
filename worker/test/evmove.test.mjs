@@ -2,6 +2,8 @@
 // and the Worker adds Wollman Rink (booked on Viator) to the NYC guide with its own page. Run: node test/evmove.test.mjs
 import assert from "node:assert/strict";
 import W, { foldPage } from "../src/index.js";
+import { GONE } from "../src/season-gone.js";
+GONE.on = false;   // Dec 29 2026: the moved pages answer 410 for the season; these tests check the move code for next season
 import { evMoveLinks, evMoveRoute, EV_TO, EV_FROM, EV_INTERNAL } from "../src/evmove.js";
 import { EXTRA_EVENTS, extraCards, extraUrl } from "../src/extra-events.js";
 import { extraPageParts, extraMarkdown } from "../src/extra-page.js";

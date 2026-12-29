@@ -1,5 +1,6 @@
 import { TRAIN_EVENT_REDIRECTS } from "./train-event-redirects.js";
 import { BF_REDIRECTS } from "./bf-redirects.js";
+import { isGone, goneResponse, goneSitemap, goneLinks } from "./season-gone.js";
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, ukCitySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
@@ -14007,6 +14008,8 @@ var index_default = {
     try { return await index_default.fetch0(request, env, ctx); } finally { afterPageRun(ctx); }
   },
   async fetch0(request, env, ctx) {
+    // Dec 29 2026 (Matt): the Christmas events section is gone for the season, 410 before anything else (src/season-gone.js)
+    if ((request.method === "GET" || request.method === "HEAD") && isGone(new URL(request.url).pathname)) return goneResponse(request);
     // Dec 14 2026: /$s-events/... (an unfilled shell variable from a PR description) 301s to a real guide (src/placeholder.js)
     { const ph = placeholderRedirect(request); if (ph) return ph; }
     // Dec 8 2026 (Matt): event pages at their city guide's address (evmove.js). The old address answers 301; the new one
@@ -14027,6 +14030,8 @@ var index_default = {
       } catch (e) { console.log("rescue", e && e.message); }
     }
     let out = res;
+    // Dec 29 2026: gone pages leave every sitemap file, Google's and Bing's
+    try { const sp = new URL(request.url).pathname; if (out.status === 200 && isSitemapPath(sp)) { const x = await out.text(); const h = new Headers(out.headers); h.delete("content-length"); return textRes(goneSitemap(x), { status: 200, headers: h }); } } catch (e) { console.log("gone sitemap", e && e.message); }
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await eveNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
@@ -14040,6 +14045,8 @@ var index_default = {
     try { out = await voiceFix(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await historyLinksOff(out); } catch (e) { }   // Dec 11 2026: no links to the retired Christmas history section
     try { out = await trainHubCard(out, new URL(request.url).pathname); } catch (e) { }   // Dec 11 2026: Europe card on the train rides hub
+    // Dec 29 2026: links to the gone Christmas events pages come out of every page that stays (src/season-gone.js)
+    try { if (out.status === 200 && /text\/html/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = goneLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = textRes(t2, { status: out.status, headers: h }); } } catch (e) { console.log("gone links", e && e.message); }
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
     // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
     try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = textRes(t2, { status: out.status, headers: h }); } } catch (e) { }
