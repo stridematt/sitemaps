@@ -94,3 +94,27 @@ export function homeEve(html, on = HOME_EVE_ON) {
     } catch (e) { return m; }
   });
 }
+
+/* Dec 29 2026 (Matt: "remove this section from the home page entirely and save it for next year"): the whole seasonal band
+   comes off as the page is served: "Christmas magic for kids", "Happening today" and "Christmas trains this weekend", with
+   its stop in the row of stops higher up. The same Squarespace block also holds a Halloween version (Sep, Oct) and a
+   "Take your kids to see real trains" version (Jan 7 to Aug 31) that switch by date; they are off with it.
+   For Christmas 2027 set HOME_SEASON_ON to true. Copy and pictures: backups/homepage/christmas-section-2026. */
+export const HOME_SEASON_ON = false;
+const FOUR = `<style id="rtt-four-stops">@media (min-width:761px){ul.rh-route{grid-template-columns:repeat(4,minmax(0,1fr))}ul.rh-route::before,ul.rh-route.is-live::after{left:12.5%;right:12.5%}}</style>`;
+export function homeSeason(html, on = HOME_SEASON_ON) {
+  const src = String(html || "");
+  if (on) return src;
+  const at = src.search(/<section class="rh-season" id="rh-season"/); if (at < 0) return src;
+  // the Squarespace band around it, background and spacing included
+  let a = at;
+  do { a = src.lastIndexOf("<section", a - 1); } while (a > 0 && !/^<section[^>]*\bpage-section\b/.test(src.slice(a, a + 6000)));
+  if (a <= 0) return src;
+  const re = /<section\b|<\/section>/g; re.lastIndex = a;
+  let deep = 0, b = -1, m;
+  while ((m = re.exec(src))) { deep += m[0][1] === "/" ? -1 : 1; if (!deep) { b = m.index + m[0].length; break; } }
+  if (b < at) return src;
+  const out = src.slice(0, a) + src.slice(b);
+  return out.replace(/<ul class="rh-route"[\s\S]*?<\/ul>/, (ul) => FOUR + ul.replace(/\s*<li><a href="[^"]*#rh-season"[\s\S]*?<\/li>/, ""))
+    .replace(/(<p class="rh-route__cap"[^>]*>)Five stops on this page/, "$1Four stops on this page");
+}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { homeTrains, homeEve, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
+import { homeTrains, homeEve, homeSeason, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const HERO = `<main><div class="rh-hero rtt-panel" style="--rh-gut: 360px"><div class="rh-hero__copy"><h1 class="rtt-panel__title"><span class="rtt-panel__title-main">Rally Takes <em>the</em> Train</span>
 <span class="rtt-panel__title-sub">Holiday magic and real train adventures for families</span></h1><p class="rtt-panel__byline">A free family holiday and train guide</p>
@@ -57,4 +57,17 @@ t("the big sentence below the reviews talks about trains, not Christmas", () => 
   assert.ok(o.includes('rh-say__big rh-rv">A free family guide to unlock real train experiences,') && o.includes("and plan once in a lifetime trips with kids.</p></div>")); assert.doesNotMatch(o, /Christmas/);
   assert.ok(homeTrains(HERO + S, false).endsWith(S), "off: untouched");
 });
+t("the whole Christmas band comes off with its stop, the bands around it stay", () => {
+  const li = (id, name) => `<li><a href="#${id}"><span>${name}</span></a></li>`, band = (x) => `<section data-test="page-section" class="page-section \n full-bleed-section">${x}</section>`;
+  const one = band(`<p class="rh-route__cap" id="rh-route-cap">Five stops on this page</p><ul class="rh-route" aria-labelledby="rh-route-cap">${li("rtt-look-inside", "The book")}${li("rh-season", "Christmas magic")}${li("rh-story", "Our story")}</ul>`);
+  const xmas = band('<style>.rh-season{}</style><section class="rh-season" id="rh-season" data-season="christmas"><h2>Christmas magic</h2></section><div class="rtt-tr-home-wrap"><section id="rtt-tr-home">Happening today</section></div><section class="rh-season" data-season="trains">Real trains</section>');
+  const story = band('<section class="rh-story">story</section>'), P = one + band("book") + xmas + story, o = homeSeason(P, false);
+  assert.ok(o.endsWith(band("book") + story)); assert.doesNotMatch(o, /rh-season|Christmas|Happening/);
+  assert.ok(o.includes("Four stops on this page") && o.includes('id="rtt-four-stops"') && o.includes("#rtt-look-inside") && o.includes("#rh-story"));
+  assert.equal(homeSeason(P, true), P, "on: untouched"); assert.equal(homeSeason(o, false), o, "same result twice");
+  assert.equal(homeSeason('<section class="rh-season" id="rh-season">no band</section>', false), '<section class="rh-season" id="rh-season">no band</section>');
+});
+{ const src = readFileSync(new URL("../../backups/homepage/christmas-section-2026/section.html.txt", import.meta.url), "utf8");
+  const w = new JSDOM(src, { url: "https://www.rallytakesthetrain.com/", runScripts: "dangerously" }).window;
+  t("the saved Christmas section is whole", () => { assert.equal(w.document.querySelectorAll("#rh-cities a").length, 12); assert.equal(w.document.querySelectorAll(".rh-season__more li").length, 3); assert.ok(w.document.querySelector(".rh-season__note")); }); w.close(); }
 console.log(`${n} home train tests passed`);
