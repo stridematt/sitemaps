@@ -129,6 +129,7 @@ const TR_MAIN = [
   ["/christmas-train-rides", "Christmas Trains", "Christmas Trains"],
 ];
 const TR_MORE = [
+  ["/the-book", "The Book"],
   ["/blog/how-to-watch-harry-potter", "Harry Potter"],
   ["/christmas-events-for-kids", "Christmas Events"],
   ["/best-christmas-gifts-for-kids", "Christmas Gifts For Kids"],

@@ -106,15 +106,62 @@ export function homeSeason(html, on = HOME_SEASON_ON) {
   const src = String(html || "");
   if (on) return src;
   const at = src.search(/<section class="rh-season" id="rh-season"/); if (at < 0) return src;
-  // the Squarespace band around it, background and spacing included
+  const out = dropBand(src, at); if (out === src) return src;
+  return out.replace(/<ul class="rh-route"[\s\S]*?<\/ul>/, (ul) => FOUR + ul.replace(/\s*<li><a href="[^"]*#rh-season"[\s\S]*?<\/li>/, ""))
+    .replace(/(<p class="rh-route__cap"[^>]*>)Five stops on this page/, "$1Four stops on this page");
+}
+
+// the page without the whole Squarespace band around position at, background and spacing included; unchanged if unsure
+function dropBand(src, at) {
   let a = at;
   do { a = src.lastIndexOf("<section", a - 1); } while (a > 0 && !/^<section[^>]*\bpage-section\b/.test(src.slice(a, a + 6000)));
   if (a <= 0) return src;
   const re = /<section\b|<\/section>/g; re.lastIndex = a;
   let deep = 0, b = -1, m;
   while ((m = re.exec(src))) { deep += m[0][1] === "/" ? -1 : 1; if (!deep) { b = m.index + m[0].length; break; } }
-  if (b < at) return src;
-  const out = src.slice(0, a) + src.slice(b);
-  return out.replace(/<ul class="rh-route"[\s\S]*?<\/ul>/, (ul) => FOUR + ul.replace(/\s*<li><a href="[^"]*#rh-season"[\s\S]*?<\/li>/, ""))
-    .replace(/(<p class="rh-route__cap"[^>]*>)Five stops on this page/, "$1Four stops on this page");
+  return b < at ? src : src.slice(0, a) + src.slice(b);
+}
+
+/* Dec 29 2026 (Matt: "I want to remove these sections from the home page and move to the book page"): the site is a train
+   experiences platform and the book is the inspiration, so the book has its own page, /the-book, a Squarespace page made
+   from the home page's own blocks. These come off the home page as it is served: Our story, Rally's world, the
+   illustrator, who it is for, the reviews and Bring Rally home, with the row of stops that led to them and their schema.
+   The first pages of the book stay, with a link to /the-book. Old links to a moved section (/#rh-buy) go to the new page. */
+export const BOOK_URL = "/the-book";
+export const HOME_BOOK_MOVED = true;
+const MOVED = ['class="rh-story"', 'class="rh-world"', 'class="rh-art ', 'class="rh-who ', 'class="rh-buy '];
+const HASH_JS = `<script id="rtt-book-hash">(function(){var h=location.hash;if(/^#(rh-story|rh-world|illustrator|rh-buy)$/.test(h))location.replace("${BOOK_URL}"+h)})();</script>`;
+const BOOK_CARD = `<style id="rtt-book-css">.rtt-bk{max-width:640px;margin:34px auto 0;text-align:center;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
+.rtt-bk p{margin:0 0 20px;font-size:17px;line-height:1.6;text-wrap:balance}
+.rtt-bk a{display:inline-flex;align-items:center;justify-content:center;padding:17px 34px;border-radius:999px;background:#ee7b6c;color:#2b2622!important;font-size:17px;font-weight:800;text-decoration:none!important;transition:background .18s}
+.rtt-bk a:hover{background:#e0665b}.rtt-bk a:focus-visible{outline:3px solid #b8443a;outline-offset:3px}
+@media (max-width:860px){.rtt-bk{margin-top:26px}.rtt-bk a{display:flex}}
+.page-section:has(>.content-wrapper .rh-faq),.page-section:has(.rh-faq)>.section-border>.section-background{background-color:#fbf5ea!important}</style>
+<div class="rtt-bk"><p>This is the book that started it all, written in memory of Kelsey\u2019s mom and painted by hand in watercolor.</p><a href="${BOOK_URL}">See the whole book</a></div>`;
+export function homeBook(html, on = HOME_BOOK_MOVED) {
+  const src = String(html || "");
+  if (!on || src.includes('id="rtt-book-css"')) return src;
+  // only when the page is the one this was written for: the first pages are there to carry the link
+  const s1 = src.search(/<section[^>]*\bid="rtt-look-inside"/), s1e = s1 < 0 ? -1 : src.indexOf("</section>", s1);
+  if (s1e < 0) return src;
+  let out = src.slice(0, s1e) + BOOK_CARD + src.slice(s1e);
+  for (const k of MOVED) { const at = out.indexOf("<section " + k); if (at > 0) out = dropBand(out, at); }
+  // the reviews share a band with the questions families ask, which stay
+  const r = out.indexOf('<section class="rh-rev'), re = r < 0 ? -1 : out.indexOf("</section>", r);
+  if (re > 0) out = out.slice(0, r) + out.slice(re + 10);
+  out = out.replace(/(?:<style id="rtt-four-stops">[\s\S]*?<\/style>)?<ul class="rh-route"[\s\S]*?<\/ul>/, "").replace(/<p class="rh-route__cap"[^>]*>[^<]*<\/p>/, "")
+    .replace(/href="\/?#(rh-story|rh-world|illustrator|rh-buy)"/g, `href="${BOOK_URL}#$1"`)
+    .replace(/(<a href="\/?#rtt-look-inside">Read the first pages free<\/a>)(<\/p>)/, `$1 or <a href="${BOOK_URL}">see the book</a>$2`)
+    .replace(/<head([^>]*)>/, (m) => m + HASH_JS);
+  return dropNodes(out, /\/#(?:world(?:-\w+)?|video-watercolor-closeup|video-cover-timelapse)$/);
+}
+// takes nodes, and every mention of them, out of the page's structured data
+function dropNodes(html, id) {
+  const gone = (x) => !!(x && typeof x === "object" && id.test(x["@id"] || ""));
+  const drop = (v) => Array.isArray(v) ? v.filter((x) => !gone(x)).map(drop)
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([, x]) => !gone(x)).map(([k, x]) => [k, drop(x)])) : v;
+  return html.replace(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g, (m, json) => {
+    if (!/"@id":"[^"]*\/#(?:world|video-(?:watercolor|cover))/.test(json)) return m;
+    try { return m.replace(json, () => JSON.stringify(drop(JSON.parse(json))).replace(/</g, "\\u003c")); } catch (e) { return m; }
+  });
 }

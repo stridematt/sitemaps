@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { homeTrains, homeEve, homeSeason, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
+import { homeTrains, homeEve, homeSeason, homeBook, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const HERO = `<main><div class="rh-hero rtt-panel" style="--rh-gut: 360px"><div class="rh-hero__copy"><h1 class="rtt-panel__title"><span class="rtt-panel__title-main">Rally Takes <em>the</em> Train</span>
 <span class="rtt-panel__title-sub">Holiday magic and real train adventures for families</span></h1><p class="rtt-panel__byline">A free family holiday and train guide</p>
@@ -70,4 +70,17 @@ t("the whole Christmas band comes off with its stop, the bands around it stay", 
 { const src = readFileSync(new URL("../../backups/homepage/christmas-section-2026/section.html.txt", import.meta.url), "utf8");
   const w = new JSDOM(src, { url: "https://www.rallytakesthetrain.com/", runScripts: "dangerously" }).window;
   t("the saved Christmas section is whole", () => { assert.equal(w.document.querySelectorAll("#rh-cities a").length, 12); assert.equal(w.document.querySelectorAll(".rh-season__more li").length, 3); assert.ok(w.document.querySelector(".rh-season__note")); }); w.close(); }
+t("the book's sections move to /the-book: six come off, the first pages and the questions stay and link there", () => {
+  const band = (x) => `<section data-test="page-section" class="page-section">${x}</section>`, S = "https://www.rallytakesthetrain.com";
+  const P = `<html><head><script type="application/ld+json">${JSON.stringify({ "@graph": [{ "@type": "WebPage", hasPart: [{ "@id": S + "/#world" }, { "@id": S + "/#faq" }] }, { "@type": "Collection", "@id": S + "/#world-trains" }, { "@type": "FAQPage", "@id": S + "/#faq" }] })}</script></head>`
+    + band('<p>It all started <a href="/#rtt-look-inside">Read the first pages free</a></p>') + band('<div class="rh-say">say</div><p class="rh-route__cap" id="c">Four stops on this page</p><style id="rtt-four-stops">x</style><ul class="rh-route" aria-labelledby="c"><li><a href="#rh-story">s</a></li></ul>')
+    + band('<section class="rtt-s1" id="rtt-look-inside">pages</section>') + band('<section class="rh-story" id="rh-story">STORY</section>') + band('<section class="rh-world" id="rh-world">WORLD</section>') + band('<section class="rh-art rtt-s5" id="illustrator">ART</section>')
+    + band('<section class="rh-who rtt-s3">WHO</section>') + band('<section class="rh-rev rtt-s4">REV</section><section class="rh-faq" id="rh-faq">Q <a href="/#illustrator">Meet</a></section>') + band('<section class="rh-buy rtt-s6" id="rh-buy">BUY</section>') + "<footer>f</footer>";
+  const o = homeBook(P, true), g = JSON.parse(o.match(/ld\+json">(.*?)<\/script>/)[1])["@graph"];
+  assert.doesNotMatch(o, /STORY|WORLD|ART|WHO|REV|BUY|rh-route/);
+  assert.deepEqual(g, [{ "@type": "WebPage", hasPart: [{ "@id": S + "/#faq" }] }, { "@type": "FAQPage", "@id": S + "/#faq" }]);
+  assert.equal((o.match(/class="page-section"/g) || []).length, 4); assert.equal((o.match(/<section/g) || []).length, (o.match(/<\/section>/g) || []).length);
+  assert.ok(o.includes("pages") && o.includes("say") && o.includes('href="/the-book">See the whole book</a>') && o.includes('href="/the-book#illustrator"') && o.includes('or <a href="/the-book">see the book</a>') && o.endsWith("<footer>f</footer>"));
+  assert.equal(homeBook(o, true), o, "same result twice"); assert.equal(homeBook(P, false), P, "off: untouched");
+});
 console.log(`${n} home train tests passed`);
