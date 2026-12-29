@@ -28,7 +28,8 @@ export const ORG = { "@type": "OnlineBusiness", ...id("/#org"), name: "Rally Tak
   knowsAbout: [...TOPICS, wiki("Christmas train rides", "Heritage_railway"), { "@type": "Thing", name: "Train trips with dogs" }, { "@type": "Thing", name: "Train lesson plans for kids" }],
   founder: [id("/#kelsey"), id("/#matt")], email: "kelsey@rallytakesthetrain.com",
   contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "kelsey@rallytakesthetrain.com", availableLanguage: "English" },
-  sameAs: ["https://www.facebook.com/rallytakesthetrain", "https://www.instagram.com/rallytakesthetrain", "https://www.tiktok.com/@rallytakesthetrain", "https://www.youtube.com/@rallytakesthetrain", "https://www.threads.com/@rallytakesthetrain"],
+  // the platform's own Wikidata entry, apart from the book's (Q141744727), since Dec 29 2026
+  sameAs: ["https://www.wikidata.org/wiki/Q143298257", "https://www.facebook.com/rallytakesthetrain", "https://www.instagram.com/rallytakesthetrain", "https://www.tiktok.com/@rallytakesthetrain", "https://www.youtube.com/@rallytakesthetrain", "https://www.threads.com/@rallytakesthetrain"],
   areaServed: { "@type": "Place", name: "Worldwide" }, publishingPrinciples: S + "/editorial-standards" };
 const KELSEY = { "@type": "Person", ...id("/#kelsey"), name: "Kelsey Lizee Cecil", alternateName: "Kelsey Cecil", url: S + "/our-story", jobTitle: "Co-founder and author", worksFor: id("/#org"),
   sameAs: ["https://www.wikidata.org/wiki/Q141745341", "https://www.amazon.com/stores/author/B0BLKPR1XR"] };

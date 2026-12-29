@@ -20,6 +20,7 @@ assert.equal(w.name, HOME_TITLE); assert.equal(w.about[0].name, "Train rides"); 
 for (const x of [WEBSITE, ORG]) assert.match(x.description, /^Rally Takes the Train is a free, family-run train discovery platform/);
 assert.ok(!/christmas|holiday/i.test(WEBSITE.description + ORG.description + ORG.slogan)); assert.ok(!/[\u2013\u2014!]|magical/.test(JSON.stringify([WEBSITE, ORG])));
 
+assert.ok(ORG.sameAs.includes("https://www.wikidata.org/wiki/Q143298257")); assert.ok(find(home, "/#book")[0].sameAs.endsWith("Q141744727"), "the platform and the book are two things");
 // every reference on every kind of page points at something the page defines
 const MUSEUM = ld([{ "@type": "WebSite", ...R("/#website"), description: "Official site of Rally Takes the Train, a picture book", about: R("/#book") }, { "@type": "Organization", ...R("/#org"), name: "x" }, { "@type": "Book", ...R("/#book"), name: "Rally Takes the Train" }, { "@type": "CollectionPage", "@id": S + "/train-museums", isPartOf: R("/#website") }]);
 const mus = siteGraph(doc(MUSEUM), "/train-museums");

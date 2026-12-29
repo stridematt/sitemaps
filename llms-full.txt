@@ -41,7 +41,7 @@ A full index of every page is below. The short sections come first; the three la
 - Wholesale: bookstores, gift shops, museums and schools can order at a wholesale discount with no minimum, printed and shipped by IngramSpark; see https://www.rallytakesthetrain.com/wholesale
 - Press kit: https://www.rallytakesthetrain.com/press
 - Contact: kelsey@rallytakesthetrain.com
-- Wikidata: book (work) Q141744727, https://www.wikidata.org/wiki/Q141744727; Amazon edition Q141745379; Barnes & Noble edition Q141779759; author Kelsey Lizee Cecil Q141745341; illustrator Leslie Dunn Q141779758; Rally (character) Q141779777
+- Wikidata: this website Q143298257, https://www.wikidata.org/wiki/Q143298257; book (work) Q141744727, https://www.wikidata.org/wiki/Q141744727; Amazon edition Q141745379; Barnes & Noble edition Q141779759; author Kelsey Lizee Cecil Q141745341; illustrator Leslie Dunn Q141779758; Rally (character) Q141779777
 - Open Library: https://openlibrary.org/works/OL46093899W
 - Social media: @rallytakesthetrain on Facebook, Instagram, TikTok, YouTube, and Threads (links below)
 
