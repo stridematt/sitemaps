@@ -16,19 +16,19 @@ const CSS = `<style id="rtt-rhx-css">
 .page-section:has(.rhx) .fluid-engine{display:block!important}
 .page-section:has(.rhx) :is(.sqs-block,.fe-block){padding:0!important;margin:0!important}
 .rhx,.rhx *{box-sizing:border-box}
-.rhx{--ink:#2b2622;--paper:255,253,247;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(600px,calc(100svh - 92px),1040px);background:#e3eff4;color:var(--ink);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.rhx{--ink:#2b2622;--paper:255,253,247;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(600px,calc(100svh - 111px),1560px);background:#e3eff4;color:var(--ink);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .rhx__art{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .rhx__art img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:100% 62%;transform-origin:80% 62%;animation:rhx-in 7s cubic-bezier(.16,.8,.24,1) both}
-.rhx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(var(--paper),.95) 0,rgba(var(--paper),.9) 26%,rgba(var(--paper),.62) 43%,rgba(var(--paper),.18) 56%,rgba(var(--paper),0) 66%)}
+.rhx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 44% 78% at 27% 50%,rgba(var(--paper),.95) 0,rgba(var(--paper),.9) 42%,rgba(var(--paper),.55) 70%,rgba(var(--paper),0) 100%)}
 @keyframes rhx-in{from{transform:scale(1.08)}to{transform:none}}
 @keyframes rhx-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.rhx__in{width:100%;max-width:1680px;margin:0 auto;padding:44px clamp(28px,6vw,120px) 52px}
-.rhx__copy{width:min(100%,clamp(520px,45vw,760px))}
+.rhx__in{width:100%;max-width:2360px;margin:0 auto;padding:44px clamp(28px,6vw,120px) 52px}
+.rhx__copy{width:min(100%,clamp(520px,44vw,1060px))}
 .rhx h1{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;color:var(--ink)}
-.rhx__k{display:block;margin:0 0 14px;font-size:clamp(20px,1.7vw,28px);font-style:italic;font-weight:500;line-height:1.2;color:#a5382f}
-.rhx__h{display:block;font-size:clamp(46px,5.5vw,96px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
-.rhx__l{margin:22px 0 0!important;max-width:33em;font-size:clamp(17.5px,1.3vw,21px)!important;line-height:1.55!important;color:#3d3631!important;text-wrap:pretty}
-.rhx__q{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:74px;margin:30px 0 0;padding:0 9px 0 24px;border:2px solid #fff;border-radius:999px;background:#fff;color:var(--ink);font:600 clamp(17px,1.25vw,20px)/1.2 "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 1px rgba(43,38,34,.1),0 26px 50px -22px rgba(43,38,34,.55);transition:box-shadow .2s,transform .2s}
+.rhx__k{display:block;margin:0 0 14px;font-size:clamp(20px,1.6vw,40px);font-style:italic;font-weight:500;line-height:1.2;color:#a5382f}
+.rhx__h{display:block;font-size:clamp(46px,5.4vw,146px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.rhx__l{margin:22px 0 0!important;max-width:33em;font-size:clamp(17.5px,1.25vw,28px)!important;line-height:1.55!important;color:#3d3631!important;text-wrap:pretty}
+.rhx__q{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:820px;min-height:74px;margin:30px 0 0;padding:0 9px 0 24px;border:2px solid #fff;border-radius:999px;background:#fff;color:var(--ink);font:600 clamp(17px,1.25vw,20px)/1.2 "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 1px rgba(43,38,34,.1),0 26px 50px -22px rgba(43,38,34,.55);transition:box-shadow .2s,transform .2s}
 .rhx__q:hover{transform:translateY(-1px);box-shadow:0 0 0 2px rgba(184,68,58,.55),0 30px 54px -22px rgba(43,38,34,.6)}
 .rhx__q:focus-visible{outline:3px solid #b8443a;outline-offset:4px}
 .rhx__q svg{flex:none;color:#b8443a}
