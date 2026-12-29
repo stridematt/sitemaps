@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { homeEpic } from "../src/homehero.js";
 import { JSDOM } from "jsdom";
 import { homeTrains, homeEve, homeSeason, homeBook, homeHero, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
@@ -91,5 +92,13 @@ t("only the hero stays on the home page, and its book links go to /the-book", ()
   assert.doesNotMatch(o, /KIRKUS|SAY|PAGES|QUESTIONS|Keep scrolling|FAQPage|review-/); assert.ok(!o.includes('href="#rtt-look-inside"'));
   assert.ok(o.includes('href="/the-book#rtt-look-inside">Read the first pages free') && o.endsWith("<footer>f</footer>")); assert.equal((o.match(/class="page-section"/g) || []).length, 1);
   assert.equal(homeHero(o, true), o, "same result twice"); assert.equal(homeHero(P, false), P, "off: untouched");
+});
+t("the big hero: the painting, one h1, the search in it, the old hero gone, the rest untouched", () => {
+  const P = `<!doctype html><html lang="en-US" class="a"><head><title>t</title></head><body><header id="header"></header>${homeTrains(HERO, true)}<script>keep</script></body></html>`, o = homeEpic(P, true), d = new JSDOM(o).window.document;
+  assert.ok(!o.includes("rh-hero") && o.includes("<script>keep</script>") && o.includes("<p>Christmas magic for kids</p></main>"));
+  assert.equal(d.querySelectorAll("h1").length, 1); assert.equal(d.querySelector("h1").textContent.replace(/\s+/g, " ").trim(), "Rally Takes the Train Real train experiences for families");
+  assert.equal(d.querySelector(".rhx button").getAttribute("data-rtt-ss-how"), "home_hero"); assert.ok(d.documentElement.classList.contains("rhx-top") && d.documentElement.classList.contains("a"));
+  assert.deepEqual([...d.querySelectorAll(".rhx a")].map((x) => x.getAttribute("href")), [RIDES_URL, "/the-book", "/train-museums", "/amtrak-routes-with-kids", "/train-trips-with-kids"]);
+  assert.equal(homeEpic(o, true), o, "same result twice"); assert.equal(homeEpic(P, false), P, "off: untouched"); assert.equal(homeEpic("<p>x</p>", true), "<p>x</p>");
 });
 console.log(`${n} home train tests passed`);

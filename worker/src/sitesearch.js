@@ -35,6 +35,9 @@ import { PASS_LOGO } from "./pass-one.js";
    never count and are never stopped. Pass holders (html.rtt-adfree, or {"member":true} from /rtt/pass) search without a
    limit. The count lives in this browser (localStorage rtt_ss_used), so it is a soft wall, not a lock: a private window
    starts again at 2. Off switch: SS_PAYWALL_ON. GA4: search_paywall_view, search_paywall_click, site_search_free_used. */
+/* Dec 29 2026: the sheet opens on trains, not Santa: its tip, the examples it types and the tiles are train pages. What
+   is on near the reader and what families are searching are Christmas events, so they rest too. For Christmas 2027: false. */
+export const SS_TRAINS_FIRST = true;
 export const SS_PAYWALL_ON = true;
 export const SS_FREE = 2;
 export const SS_BONUS = 3;   // more searches for an email, once (Dec 16 2026)
@@ -919,11 +922,17 @@ function preload(){if(PREst)return;PREst=1;(w.__rttPreP||fetch(API+'?q=&near=1',
 function phStop(){clearTimeout(phT);phT=0;if(input)input.placeholder=PH0}
 function phStart(){if(!input||phT||input.value||(w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches))return;
  var W=PRE&&PRE.where&&PRE.where!=='you'?PRE.where:'',big=w.matchMedia&&w.matchMedia('(min-width:641px)').matches,pre=big?'Try: ':'';
- var X=W?['Santa in '+W,'Christmas lights in '+W,'Nutcracker near me','Your ZIP code','Santa train','Christmas markets']:['Santa near me','Christmas lights near me','Your city or ZIP code','Santa train','Nutcracker'];
+ var X=${SS_TRAINS_FIRST?1:0}?[W?'Trains near '+W:'Your city or ZIP code','Steam train museum','Amtrak with kids','Strasburg Rail Road','Your ZIP code']:W?['Santa in '+W,'Christmas lights in '+W,'Nutcracker near me','Your ZIP code','Santa train','Christmas markets']:['Santa near me','Christmas lights near me','Your city or ZIP code','Santa train','Nutcracker'];
  var k=0,del=0;(function step(){if(!root||root.hidden||input.value){phStop();return}var t=pre+X[phN%X.length],ms=60;
   if(!del){input.placeholder=t.slice(0,++k);if(k>=t.length){del=1;ms=2200}}else{input.placeholder=t.slice(0,--k);ms=24;if(k<=pre.length){del=0;phN++;k=pre.length;ms=350}}
   phT=setTimeout(step,ms)})()}
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
+ if(${SS_TRAINS_FIRST?1:0}){h='<p class="s-tip" role="presentation">Type your <b>city</b> or <b>ZIP code</b> to see what is near you, or a name, like <b>Strasburg</b>, <b>steam trains</b> or <b>Amtrak</b>.</p>';
+  h+='<div class="s-g s-hg" role="group" aria-label="Featured"><a class="s-o s-hero" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="page" data-i="'+(i++)+'" href="/train-museums?show=rides#find" tabindex="-1"><span class="s-hx" aria-hidden="true">'+ic('train')+'</span><span class="s-t"><span class="s-hk">Near you</span><span class="s-on">Find a train to ride</span><span class="s-om">Type your town and see the closest ones</span></span><span class="s-hgo" aria-hidden="true">'+ic('arrow')+'</span></a></div>';
+  [['/train-museums','Train museums','pin'],['/amtrak-routes-with-kids','Amtrak with kids','train'],['/train-trips-with-kids','Train trips with kids','cal'],['/christmas-train-rides','Christmas trains','star'],['/coloring-pages','Free coloring pages','tag'],['/the-book','The book','gift']].forEach(function(x){c+=opt('page',i++,x[0],box(x[2]),esc(x[1]),'','','')});
+  h+=group('quick','Popular',c,'s-qk');
+  if(r.length){var r2='';r.forEach(function(q){r2+=opt('recent',i++,HUB+'?q='+encodeURIComponent(q),box('clock'),esc(q),'','',' data-ss-q="'+esc(q)+'"')});h+=group('recent','Recent',r2,'','<button type="button" data-ss-rclr>Clear</button>')}
+  list.innerHTML=h;busy(0);fbar.hidden=true;LJ=null;index();say('');if(ask)ask.innerHTML='';return}
  h+='<p class="s-tip" role="presentation">Type your <b>city</b> or <b>ZIP code</b> to see everything near you, or what you want, like <b>Santa</b>, <b>train rides</b> or <b>Christmas lights</b>.</p>';
  if(PRE&&PRE.ev&&PRE.ev.length&&PRE.where&&PRE.where!=='you'){var wk=PRE.ev.filter(isWk),L=wk.length>=2?wk:PRE.ev,pv='';
   L.slice(0,3).forEach(function(x){pv+=opt('event',i++,x.u,dtile(x.d,x.e,x.one),esc(x.nm),[emeta(x),x.city+(x.st&&x.st.length===2?', '+x.st:''),mi(x.mi)].filter(Boolean).join(' \u00b7 '),x.free?'<span class="s-tg s-tg--free">Free</span>':'')});
@@ -1120,10 +1129,10 @@ d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.r
 var TY=['Ready for some Christmas magic?','Try \\u201cSanta near me\\u201d','Try your city or ZIP code','Ready for some Christmas magic?','Try \\u201cSanta train\\u201d','Try \\u201cChristmas lights\\u201d'],TT=['Where will the train take you?','Try \\u201csteam train museum\\u201d','Try your city or ZIP code','Try \\u201cAmtrak with kids\\u201d'],tyT=null,tyO='',tyX=null,tyH=0;
 function tyStop(){if(!tyT)return;clearTimeout(tyH);tyT.innerHTML=tyO;tyT.classList.remove('rtt-ty');tyT.style.minWidth=tyT.style.maxWidth='';tyT=null}
 function tyGo(){if(tyT||(w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches))return;
-['.hp-pill__t','.tf-pill__t','[data-rtt-ss-q=""] .rtt-find__t','.rtt-ss-btn--d .rtt-ss-btn__t'].some(function(q){var e=d.querySelector(q),r=e&&e.getBoundingClientRect();if(r&&r.width>60&&r.bottom>0&&r.top<innerHeight){tyT=e;return true}});
+['.rhx__qt','.hp-pill__t','.tf-pill__t','[data-rtt-ss-q=""] .rtt-find__t','.rtt-ss-btn--d .rtt-ss-btn__t'].some(function(q){var e=d.querySelector(q),r=e&&e.getBoundingClientRect();if(r&&r.width>60&&r.bottom>0&&r.top<innerHeight){tyT=e;return true}});
 if(!tyT)return;var once=d.documentElement.classList.contains('rtt-ss-seen'),n=0,k=0,del=0,wd=tyT.offsetWidth;tyO=tyT.innerHTML;
 if(tyT.closest('.rtt-ss-btn'))tyT.style.minWidth=tyT.style.maxWidth=wd+'px';tyT.classList.add('rtt-ty');tyT.innerHTML='<span class="rtt-ty__x"></span>';tyX=tyT.firstChild;
-var L=tyT.closest('.rtt-ss-btn')?TT:TY;(function step(){if(!tyT)return;var t=L[n%L.length],ms=55;if(d.hidden){tyH=setTimeout(step,500);return}
+var L=tyT.closest('.rtt-ss-btn,.rhx__q')?TT:TY;(function step(){if(!tyT)return;var t=L[n%L.length],ms=55;if(d.hidden){tyH=setTimeout(step,500);return}
  if(!del){tyX.textContent=t.slice(0,++k);tyT.scrollLeft=1e4;if(k>=t.length){del=1;ms=2400;if(once){tyH=setTimeout(tyStop,ms);return}}else if(t.charAt(k-1)===' ')ms=90}
  else{tyX.textContent=t.slice(0,--k);tyT.scrollLeft=1e4;ms=22;if(k<=0){del=0;n++;ms=450}}
  tyH=setTimeout(step,ms)})()}
