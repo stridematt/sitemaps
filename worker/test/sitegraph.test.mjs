@@ -33,6 +33,8 @@ const st = siteGraph(doc(STORY), "/our-story/");
 assert.equal(find(st, "/#edition-paperback-amazon").length, 1); assert.equal(find(st, "/#video-1").length, 1); assert.ok(find(st, "/#book").every((n) => n.url === S + "/the-book")); assert.ok(st.includes('"price":"16.99"'));
 assert.match(find(st, "/#org")[0].description, /train discovery platform/);
 
+const am = siteGraph(doc(STORY), "/amtrak-routes-with-kids"); assert.ok(find(am, "/#book").every((n) => n.url === S + "/the-book"), "a look inside section on a train page"); assert.equal(find(am, "/#edition-paperback-amazon").length, 0);
+
 // once, only where it belongs, and off is off; the home page's other layers still find what they look for
 assert.equal(siteGraph(home, "/"), home); assert.equal(siteGraph(doc(PAGE), "/", false), doc(PAGE)); assert.equal(siteGraph("<p>x</p>", "/"), "<p>x</p>");
 const bad = doc('<script type="application/ld+json">{oops "@type":"WebSite","@id":"' + S + '/#website"</script>'); assert.ok(siteGraph(bad, "/x").includes("{oops"));
