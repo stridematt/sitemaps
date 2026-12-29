@@ -63,7 +63,7 @@ const OLD = rd("./museumhub.old.html").toString(), PAGE = museumRides(OLD);
 await t("the page: added once above the old hub, hidden until asked for, nothing else touched", () => {
   assert.equal(museumHub(PAGE), PAGE); assert.equal(museumHub("<p>x</p>"), "<p>x</p>"); assert.equal(museumHub(OLD.replace(/rtt-mh-tile/g, "x")), OLD.replace(/rtt-mh-tile/g, "x"));
   assert.ok(PAGE.indexOf('id="rtt-mhub"') < PAGE.indexOf('id="rtt-train-museums"')); assert.ok(PAGE.endsWith(OLD.slice(OLD.indexOf("<h2 id=\"faq\">"))), "the old hub is whole");
-  assert.equal(MUSEUM_HUB_LIVE, true, "launched Dec 29 2026 (Matt)"); assert.match(PAGE, /#rtt-mhub\{display:none\}/);
+  assert.equal(MUSEUM_HUB_LIVE, true, "launched Dec 29 2026 (Matt)"); assert.match(PAGE, /<h1>Find a train museum near you<\/h1>/, "Matt's headline"); assert.match(PAGE, /#rtt-mhub\{display:none\}/);
   const o = readOldHub(OLD); assert.equal(o.tiles.length, 51); assert.equal(Object.values(o.by).flat().length, 650); assert.equal(o.faq.length, 3);
   const mine = PAGE.slice(PAGE.indexOf('<div id="rtt-mhub">'), PAGE.indexOf('<article class="rtt-lp"'));
   assert.ok((mine.match(/href="\/museums\/(?!train-museums-)/g) || []).length >= 650, "a link to every museum"); assert.equal((mine.match(/href="\/museums\/train-museums-/g) || []).length, 51);
