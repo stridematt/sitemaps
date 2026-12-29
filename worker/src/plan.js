@@ -20,14 +20,32 @@
    (where: row, menu, link; had_plan). Test: test/plannav.test.mjs. */
 import { PLAN_CORE_JS } from "./plan-core.js";
 
+/* Dec 29 2026 (Matt: "remove my christmas plan from the site completely. Store all the code and how it works in a pr to be
+   worked on for next year"): off on every page, in every language. No loader, so no bar, no Add to my plan buttons, no
+   How it works; no plan link in the header and phone menu (headnav.js); planOff() takes the Add button off the weekend and
+   today pages and hides the plan row in the gift list. A plan a visitor made stays in that visitor's own browser.
+   For Christmas 2027 set PLAN_ON to true. Everything about it: backups/christmas-plan-2026/README.md. */
+export const PLAN_ON = false;
+const PLAN_OFF_CSS = '<style id="rtt-plan0">#rgs-dr .ls .plr{display:none!important}</style>';
+function planOff(html, p) {
+  let out = html;
+  if (out.includes('id="rtt-plan2"')) out = out.replace(/<script\b[^>]*id="rtt-plan2"[^>]*>[\s\S]*?<\/script>/g, "");
+  if (out.includes("data-wk-plan=")) out = out.replace(/<button\b[^>]*\sdata-wk-plan="[^"]*"[^>]*>(?:(?!<\/button>)[\s\S])*<\/button>/g, "");
+  if (out.includes("saved to their Rally plans or ")) out = out.replaceAll("saved to their Rally plans or ", "");
+  const b = out.includes('id="rtt-plan0"') || !/^\/(best-christmas-gifts-for-kids|gift-guides)(\/|$)/.test(p) ? -1 : out.lastIndexOf("</body>");
+  return b < 0 ? out : out.slice(0, b) + PLAN_OFF_CSS + out.slice(b);
+}
+
 function fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
 export const PLAN_VER = fnv(PLAN_CORE_JS);
 export const PLAN_PATH = "/rtt/plan/rtt-plan-core-" + PLAN_VER + ".js";   // "rtt-plan-core" in the name: the today pages' wake() looks for it
 
 /* the core file: the current version under any rtt-plan-core-<v>.js name, so a page cached with an older name still
    works; only the exact current name is cached for a year */
-export function planAsset(pathname, method) {
+export function planAsset(pathname, method, on = PLAN_ON) {
   if (!/^\/rtt\/plan\/rtt-plan-core-[a-z0-9]+\.js$/.test(pathname)) return null;
+  // a page a browser kept from before asks for the planner: an empty file
+  if (!on) return new Response(method === "HEAD" ? null : "/* off */", { headers: { "content-type": "text/javascript; charset=utf-8", "x-content-type-options": "nosniff", "cache-control": "public, max-age=300" } });
   const exact = pathname === PLAN_PATH;
   return new Response(method === "HEAD" ? null : PLAN_CORE_JS, { headers: {
     "content-type": "text/javascript; charset=utf-8", "x-content-type-options": "nosniff", "access-control-allow-origin": "*",
@@ -116,9 +134,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 export const PLAN_OFF_PATHS = /^\/(christmas-train-rides|santa-trains|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale)(\/|$)|^\/blog\/christmas-train-rides?(-|\/|$)/;
 
 /* every page gets the loader at the end of its body, once; never the shop, account or ad-free pass pages */
-export function planInject(html, path) {
-  if (!html || html.includes('id="rtt-plan2"')) return html;
+export function planInject(html, path, on = PLAN_ON) {
+  if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
+  if (!on) return planOff(html, p);
+  if (html.includes('id="rtt-plan2"')) return html;
   if (/^\/(config|cart|checkout|commerce|account|ad-free|s|api|static)(\/|$)/.test(p)) return html;
   if (PLAN_OFF_PATHS.test(p)) return html;
   const b = html.lastIndexOf("</body>");

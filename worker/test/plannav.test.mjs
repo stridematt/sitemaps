@@ -4,7 +4,9 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { PLAN_LOADER } from "../src/plan.js";
-import { HN_HTML } from "../src/headnav.js";
+import { HN_HTML as HN_OFF } from "../src/headnav.js";
+// these tests cover the header with My Christmas plan on (src/plan.js PLAN_ON; off since Dec 29 2026)
+const HN_HTML = HN_OFF.replace("PLAN=false", "PLAN=true");
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const HEADER = `<header id="header"><div class="header-display-desktop"><nav class="header-nav"><div class="header-nav-list"><div class="header-nav-item"><a href="/christmas-live-around-the-world">Live</a></div><div class="header-nav-item"><a href="/christmas-events-for-kids">Christmas Events</a></div><div class="header-nav-item"><a href="/our-story">Our Story</a></div></div></nav><div class="header-actions"></div></div></header>

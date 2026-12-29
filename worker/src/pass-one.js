@@ -31,7 +31,7 @@ export const PASS_BENEFITS = [
   ["Christmas train alerts", "Trains sell out fast. We watch for 2027 tickets and tell you the day they go on sale"],
   ["Christmas Live without ads", "Christmas around the world, city by city"],
   ["Christmas Eve Express without ads", "Rally\u2019s tracker and the advent calendar"],
-  ["Your Christmas planner without ads", "And the Christmas Eve service finder"],
+  ["Christmas Eve service finder without ads", "Churches and service times near you"],
   ["First to know about new events", "By email, as they are added"],
   ["Early access to event promotions", "Members hear first"],
   ["Yours for life, for the whole family", "One payment. Share your login"],

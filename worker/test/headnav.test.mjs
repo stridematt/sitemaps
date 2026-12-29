@@ -1,7 +1,9 @@
 // Header layout, More menu, phone menu grouping, and Login and cart in the footer (src/headnav.js)
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { hnInject, hnSteady, HN_HTML, HS_HTML, SALE_LAST } from "../src/headnav.js";
+import { hnInject, hnSteady, HN_HTML as HN_OFF, HS_HTML, SALE_LAST } from "../src/headnav.js";
+// these tests cover the header with My Christmas plan on (src/plan.js PLAN_ON; off since Dec 29 2026)
+const HN_HTML = HN_OFF.replace("PLAN=false", "PLAN=true");
 const require = createRequire(import.meta.url);
 
 // injection rules

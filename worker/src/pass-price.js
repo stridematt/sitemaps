@@ -80,7 +80,7 @@ export const PERK_AFTER = "['Every ad gone, on every page','Event guides, train 
 export const PERK_NEW = `
       ['Ad-free Christmas Live','Watch Christmas around the world, city by city, with no ads around the videos.'],
       ['Ad-free Rally\u2019s Christmas Eve Express','Follow Rally around the world on Christmas Eve on this website, with no ads on the tracker or the advent calendar.'],
-      ['Ad-free planning for the big night','Build your family\u2019s Christmas plan and find a Christmas Eve service near you, without an ad in the way.'],`;
+      ['Ad-free planning for the big night','Find a Christmas Eve service near you, without an ad in the way.'],`;
 export const PERK_H_OLD = "<em>Five good things.</em>", PERK_H_NEW = "<em>Eight good things.</em>";
 export const PERK_FAQ_AFTER = "['Are there ads on the kids pages?','The kids view on our train museum pages never shows ads, with or without a pass.'],";
 export const PERK_FAQ_NEW = `
