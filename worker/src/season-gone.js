@@ -9,6 +9,7 @@
    pages (the menu item and cards that are all link come out, other links become plain text), and the
    visitor sees a short note with an email sign-up for the 2027 return. */
 export const SEASON_GONE = true;
+export const GONE = { on: SEASON_GONE };   // tests of the code under it (event moves) switch it off
 export const GONE_SEGS = new Set(["alabama-events", "alaska-events", "alberta-events", "arizona-events", "arkansas-events", "british-columbia-events", "california-events", "colorado-events", "connecticut-events", "delaware-events", "florida-events", "france-events", "georgia-events", "germany-events", "hawaii-events", "idaho-events", "illinois-events", "indiana-events", "iowa-events", "kansas-events", "kentucky-events", "louisiana-events", "maine-events", "maryland-events", "massachusetts-events", "michigan-events", "minnesota-events", "mississippi-events", "missouri-events", "montana-events", "nebraska-events", "nevada-events", "new-hampshire-events", "new-jersey-events", "new-mexico-events", "new-york-events", "north-carolina-events", "north-dakota-events", "ohio-events", "oklahoma-events", "ontario-events", "oregon-events", "pennsylvania-events", "rhode-island-events", "south-carolina-events", "south-dakota-events", "tennessee-events", "texas-events", "united-kingdom-events", "utah-events", "vermont-events", "virginia-events", "washington-events", "west-virginia-events", "wisconsin-events", "wyoming-events"]);
 export const GONE_KEEP = new Set(["/christmas-events/a-c-gilberts-american-flyer-train-show-hamden-ct", "/christmas-events/bac-holiday-model-train-show-woodbridge-nj", "/christmas-events/celebration-of-lights-and-winterland-express-kannapolis-nc", "/christmas-events/garden-railway-at-brookside-gardens-conservatory-wheaton-md", "/christmas-events/garden-railway-at-longwood-gardens-kennett-square-pa", "/christmas-events/holiday-festival-of-trains-baltimore-md", "/christmas-events/holiday-lights-express-wilmington-de", "/christmas-events/holiday-reflections-at-union-station-kansas-city-mo", "/christmas-events/holiday-train-garden-at-the-fire-museum-of-maryland-lutherville-md", "/christmas-events/holiday-train-on-the-hermann-park-railroad-houston-tx", "/christmas-events/holidays-at-brandywine-brandywine-railroad-chadds-ford-pa", "/christmas-events/holidays-on-the-hill-train-show-at-lasdon-park-katonah-ny", "/christmas-events/jingle-rails-the-great-western-adventure-indianapolis-in", "/christmas-events/neighborhood-christmas-train-experience-norcross-ga", "/christmas-events/pearlridge-express-holiday-train-rides-at-pearlridge-center-aiea-hi", "/christmas-events/santas-village-at-irvine-park-railroad-orange-ca", "/christmas-events/school-vacation-trolley-rides-east-haven-ct", "/christmas-events/the-christmas-express-fairfield-ct", "/christmas-events/tour-of-lights-trolley-ride-at-grand-geneva-resort-lake-geneva-wi"]);
 export const GONE_HOOK = "https://hooks.zapier.com/hooks/catch/29219243/49kh13v/";
@@ -20,7 +21,7 @@ function norm(path) {
   return p || "/";
 }
 export function isGone(path) {
-  if (!SEASON_GONE) return false;
+  if (!GONE.on) return false;
   const p = norm(path);
   if (GONE_KEEP.has(p)) return false;
   if (p === "/christmas-events" || p.startsWith("/christmas-events/")) return true;
