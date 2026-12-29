@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { isGone, goneResponse, goneSitemap, goneLinks } from "../src/season-gone.js";
+
+test("gone: the events section, its hub, state collections, guides, weekend pages, moved events, .md copies", () => {
+  for (const p of ["/christmas-events", "/christmas-events/", "/christmas-events/zimbabwe", "/christmas-events-for-kids", "/christmas-events-for-kids.md",
+    "/christmas-events-for-kids/near.json", "/ohio-events", "/ohio-events-1", "/ohio-events/best-christmas-activities",
+    "/ohio-events/cleveland/best-christmas-activities/this-weekend", "/new-york-events/new-york-city/best-christmas-activities/100th-macys-thanksgiving-day-parade",
+    "/united-kingdom-events/london/best-christmas-activities", "/Ohio-Events/?x=1"]) assert.equal(isGone(p), true, p);
+});
+test("kept: trains, train events the train pages link to, everything else", () => {
+  for (const p of ["/", "/christmas-train-rides", "/christmas-train-rides/near.json", "/blog/christmas-train-ride-ohio", "/train-museums", "/the-book",
+    "/christmas-events/holiday-festival-of-trains-baltimore-md", "/christmas-events/garden-railway-at-longwood-gardens-kennett-square-pa/",
+    "/how-we-verify-christmas-events", "/christmas-eve-services-near-me", "/christmas-eve-tracker", "/merry-christmas-in-different-languages",
+    "/halloween-train-rides", "/experiences"]) assert.equal(isGone(p), false, p);
+});
+test("410 page: status, headers and Matt's words", async () => {
+  const r = goneResponse(new Request("https://www.rallytakesthetrain.com/christmas-events/x"));
+  assert.equal(r.status, 410);
+  assert.equal(r.headers.get("x-robots-tag"), "noindex");
+  const h = await r.text();
+  for (const w of ["We hope you had a wonderful Christmas!", "Thank you for spending the season with Rally and our family. Our Christmas events guide is resting for the winter and will be back in fall 2027.",
+    "Want to know when it returns? Leave your email and we'll let you know.", "Until then, come explore with us:", 'href="/train-museums">Find a train museum near you', 'href="/the-book">Get the book Rally Takes The Train'])
+    assert.ok(h.includes(w), w);
+  const head = goneResponse(new Request("https://www.rallytakesthetrain.com/ohio-events", { method: "HEAD" }));
+  assert.equal(head.status, 410); assert.equal(await head.text(), "");
+});
+test("sitemaps drop gone pages only", () => {
+  const u = (p) => `  <url>\n    <loc>https://www.rallytakesthetrain.com${p}</loc>\n  </url>\n`;
+  const x = `<?xml version="1.0"?><urlset>\n${u("/ohio-events/best-christmas-activities")}${u("/christmas-train-rides")}${u("/christmas-events/zimbabwe")}${u("/christmas-events/holiday-festival-of-trains-baltimore-md")}</urlset>`;
+  const o = goneSitemap(x);
+  assert.ok(!o.includes("ohio-events") && !o.includes("zimbabwe"));
+  assert.ok(o.includes("/christmas-train-rides<") && o.includes("holiday-festival-of-trains"));
+});
+test("links: menu item out, cards out, other links become words, scripts untouched", () => {
+  const h = `<div class="header-nav-item header-nav-item--collection"><a href="/christmas-train-rides">Christmas Trains</a></div><div class="header-nav-item header-nav-item--collection" data-hn-more><a href="/christmas-events-for-kids" data-animation-role="header-element">Christmas Events</a></div>`
+    + `<div class="container header-menu-nav-item header-menu-nav-item--collection"><a href="/christmas-events-for-kids"><div class="header-menu-nav-item-content">Christmas Events</div></a></div>`
+    + `<a class="rtt-xl__card" href="/christmas-events-for-kids"><span>Card</span></a><p>See <a href="https://www.rallytakesthetrain.com/ohio-events/best-christmas-activities">events in Ohio</a> and <a href="/the-book">the book</a>.</p>`
+    + `<script>var s='<a href="/christmas-events-for-kids">x</a>'</script>`;
+  const o = goneLinks(h);
+  assert.ok(!o.includes(">Christmas Events<") && o.includes("Christmas Trains"));
+  assert.ok(!o.includes("rtt-xl__card"));
+  assert.ok(o.includes("See events in Ohio and") && o.includes('href="/the-book"'));
+  assert.ok(o.includes(`<script>var s='<a href="/christmas-events-for-kids">x</a>'</script>`));
+});

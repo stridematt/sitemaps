@@ -1,0 +1,90 @@
+/* Dec 29 2026 (Matt: "Let's 410 all of christmas events and get this manual action resolved so i can focus on trains").
+   The whole Christmas events section answers 410 Gone: every /christmas-events/ page, the events hub
+   (/christmas-events-for-kids), every state and country collection (/<state>-events, its "-1" copy, its guides, their
+   this-weekend pages and the event pages moved under them) and their plain-text (.md) copies. The data is archived in
+   D1 (guide_card_archive, pages, page_detail) and the section is rebuilt by hand next season.
+   Kept: everything under or linked from /christmas-train-rides, which means the train cluster itself (no path here
+   touches it) and the train events below that the train pages link to.
+   What else changes: gone pages leave every sitemap file (Google's and Bing's), links to them are taken out of kept
+   pages (the menu item and cards that are all link come out, other links become plain text), and the
+   visitor sees a short note with an email sign-up for the 2027 return. */
+export const SEASON_GONE = true;
+export const GONE_SEGS = new Set(["alabama-events", "alaska-events", "alberta-events", "arizona-events", "arkansas-events", "british-columbia-events", "california-events", "colorado-events", "connecticut-events", "delaware-events", "florida-events", "france-events", "georgia-events", "germany-events", "hawaii-events", "idaho-events", "illinois-events", "indiana-events", "iowa-events", "kansas-events", "kentucky-events", "louisiana-events", "maine-events", "maryland-events", "massachusetts-events", "michigan-events", "minnesota-events", "mississippi-events", "missouri-events", "montana-events", "nebraska-events", "nevada-events", "new-hampshire-events", "new-jersey-events", "new-mexico-events", "new-york-events", "north-carolina-events", "north-dakota-events", "ohio-events", "oklahoma-events", "ontario-events", "oregon-events", "pennsylvania-events", "rhode-island-events", "south-carolina-events", "south-dakota-events", "tennessee-events", "texas-events", "united-kingdom-events", "utah-events", "vermont-events", "virginia-events", "washington-events", "west-virginia-events", "wisconsin-events", "wyoming-events"]);
+export const GONE_KEEP = new Set(["/christmas-events/a-c-gilberts-american-flyer-train-show-hamden-ct", "/christmas-events/bac-holiday-model-train-show-woodbridge-nj", "/christmas-events/celebration-of-lights-and-winterland-express-kannapolis-nc", "/christmas-events/garden-railway-at-brookside-gardens-conservatory-wheaton-md", "/christmas-events/garden-railway-at-longwood-gardens-kennett-square-pa", "/christmas-events/holiday-festival-of-trains-baltimore-md", "/christmas-events/holiday-lights-express-wilmington-de", "/christmas-events/holiday-reflections-at-union-station-kansas-city-mo", "/christmas-events/holiday-train-garden-at-the-fire-museum-of-maryland-lutherville-md", "/christmas-events/holiday-train-on-the-hermann-park-railroad-houston-tx", "/christmas-events/holidays-at-brandywine-brandywine-railroad-chadds-ford-pa", "/christmas-events/holidays-on-the-hill-train-show-at-lasdon-park-katonah-ny", "/christmas-events/jingle-rails-the-great-western-adventure-indianapolis-in", "/christmas-events/neighborhood-christmas-train-experience-norcross-ga", "/christmas-events/pearlridge-express-holiday-train-rides-at-pearlridge-center-aiea-hi", "/christmas-events/santas-village-at-irvine-park-railroad-orange-ca", "/christmas-events/school-vacation-trolley-rides-east-haven-ct", "/christmas-events/the-christmas-express-fairfield-ct", "/christmas-events/tour-of-lights-trolley-ride-at-grand-geneva-resort-lake-geneva-wi"]);
+export const GONE_HOOK = "https://hooks.zapier.com/hooks/catch/29219243/49kh13v/";
+
+function norm(path) {
+  let p = String(path || "").split(/[?#]/)[0];
+  try { p = decodeURIComponent(p); } catch (e) { }
+  p = p.toLowerCase().replace(/\.md$/, "").replace(/\/+$/, "");
+  return p || "/";
+}
+export function isGone(path) {
+  if (!SEASON_GONE) return false;
+  const p = norm(path);
+  if (GONE_KEEP.has(p)) return false;
+  if (p === "/christmas-events" || p.startsWith("/christmas-events/")) return true;
+  if (p === "/christmas-events-for-kids" || p.startsWith("/christmas-events-for-kids/")) return true;
+  const s = p.split("/")[1] || "";
+  return GONE_SEGS.has(s) || (s.endsWith("-1") && GONE_SEGS.has(s.slice(0, -2)));
+}
+
+const CSS = `*{box-sizing:border-box}body{margin:0;background:#fbf8f2;color:#2b2622;font:400 17px/1.6 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:620px;margin:0 auto;padding:56px 22px 64px}a{color:#b8443a}
+.g-logo{display:inline-block;margin:0 0 28px;font:800 15px/1 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b8443a;text-decoration:none}
+h1{margin:0 0 16px;font:600 clamp(28px,6vw,40px)/1.15 "Fraunces",Georgia,serif}
+p{margin:0 0 16px}
+form{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
+input[type=email]{flex:1 1 220px;min-height:48px;padding:0 14px;border:1px solid rgba(43,38,34,.25);border-radius:12px;font:600 16px "Nunito",sans-serif;background:#fff}
+button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#b8443a;color:#fff;font:800 16px "Nunito",sans-serif;cursor:pointer}
+.g-ok{display:none;font-weight:700;color:#2f6b3a}.g-done form{display:none}.g-done .g-ok{display:block}
+ul{margin:8px 0 0;padding:0 0 0 20px}li{margin:0 0 10px;font-weight:700}`;
+
+const JS = `(function(){var f=document.getElementById("g-f");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var m=f.email.value.trim();if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(m)){f.email.focus();return;}var d=new URLSearchParams({email:m,source:"christmas-events-410",tag:"christmas-events-return-2027",page:location.pathname});try{fetch(${JSON.stringify(GONE_HOOK)},{method:"POST",mode:"no-cors",body:d});}catch(x){}document.getElementById("g-box").className="g-done";try{if(window.gtag)window.gtag("event","christmas_return_signup",{});}catch(x){}});})();`;
+
+export function goneHtml() {
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our Christmas events guide is resting for the winter | Rally Takes the Train</title><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><style>${CSS}</style></head><body><main>`
+    + `<a class="g-logo" href="/">Rally Takes the Train</a>`
+    + `<h1>We hope you had a wonderful Christmas!</h1>`
+    + `<p>Thank you for spending the season with Rally and our family. Our Christmas events guide is resting for the winter and will be back in fall 2027.</p>`
+    + `<div id="g-box"><p>Want to know when it returns? Leave your email and we'll let you know.</p>`
+    + `<form id="g-f" novalidate><label for="g-e" style="position:absolute;left:-9999px">Email</label><input id="g-e" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Let me know</button></form>`
+    + `<p class="g-ok">Thank you. We'll email you when it's back.</p></div>`
+    + `<p style="margin-top:28px">Until then, come explore with us:</p>`
+    + `<ul><li><a href="/train-museums">Find a train museum near you</a></li><li><a href="/the-book">Get the book Rally Takes The Train</a></li></ul>`
+    + `</main><script>${JS}</script></body></html>`;
+}
+export function goneResponse(request) {
+  const head = request && request.method === "HEAD";
+  return new Response(head ? null : goneHtml(), { status: 410, headers: {
+    "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600",
+    "x-robots-tag": "noindex", "x-rtt-gone": "christmas-events" } });
+}
+
+// sitemap files: every <url> whose address is gone comes out
+export function goneSitemap(xml) {
+  if (!SEASON_GONE || !xml || !xml.includes("</urlset>")) return xml;
+  return xml.replace(/[ \t]*<url>\s*<loc>https?:\/\/(?:www\.)?rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (b, p) => isGone(p.replace(/&amp;/g, "&")) ? "" : b);
+}
+
+const HREF = /^(?:https?:\/\/(?:www\.)?rallytakesthetrain\.com)?(\/[^"'\s]*)$/i;
+function goneHref(h) { const m = HREF.exec(String(h || "").replace(/&amp;/g, "&")); return !!(m && isGone(m[1])); }
+
+// links in kept pages: outside scripts and styles only, so page code is never touched
+export function goneLinks(html) {
+  if (!SEASON_GONE || !html || !/christmas-events|-events\//.test(html) && !/href="[^"]*-events"/.test(html)) return html;
+  const parts = String(html).split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<template\b[\s\S]*?<\/template>)/i);
+  for (let i = 0; i < parts.length; i += 2) parts[i] = goneLinksText(parts[i]);
+  return parts.join("");
+}
+export function goneLinksText(s) {
+  // the site menu already has Christmas Trains: the Christmas Events item comes out (desktop and mobile menus)
+  s = s.replace(/<div class="[^"]*\bheader-(?:menu-)?nav-item\b[^"]*"[^>]*>\s*<a\b[^>]*?\bhref="([^"]*)"[^>]*>[\s\S]*?<\/a>\s*<\/div>/gi, (all, h) => goneHref(h) ? "" : all);
+  return s.replace(/<a\b([^>]*?)\bhref\s*=\s*"([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi, (all, a, h, b, inner) => {
+    if (!goneHref(h)) return all;
+    const attrs = a + " " + b;
+    // a card that is all link: the card goes
+    if (/class="[^"]*(?:card|tile|rtt-xl__card|rtt-ride-near)/.test(attrs)) return "";
+    return inner;   // anything else: the words stay, the link goes
+  });
+}
