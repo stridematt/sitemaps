@@ -138,7 +138,7 @@ const TR_MORE = [
   ["/the-book", "The Book"],
   ["/blog/how-to-watch-harry-potter", "Harry Potter"],
   ["/christmas-events-for-kids", "Christmas Events"],
-  ["/best-christmas-gifts-for-kids", "Christmas Gifts For Kids"],
+  ["/best-train-gifts-for-kids", "Train Gifts For Kids"],   // Dec 29 2026 (Matt): train gifts in place of Christmas gifts until next season
   ["/christmas-grief", "Christmas Grief"],
   ["/christmas-eve-tracker", "Christmas Eve Tracker"],
   ["/for-educators", "Free Lesson Plans"],
@@ -172,6 +172,8 @@ export function trainNav(html, path) {
 export const FOOT_XMAS = false;
 // "The Book" goes first in the footer's "The book" column (Dec 29 2026, Matt)
 const FOOT_BOOK = '\n        <li><a data-k="thebook" href="/the-book">The Book</a></li>';
+// Train gifts (src/train-gifts.js), above Christmas Train Rides, which stays last (Dec 29 2026)
+const FOOT_GIFTS = '\n        <li><a data-k="traingifts" href="/best-train-gifts-for-kids">Train Gifts For Kids</a></li>';
 const FOOT_CSS = `<style id="rtt-ft4-css">
 @media (min-width:960px){footer.rtt-ft .rtt-ft__top.rtt-ft4{grid-template-columns:repeat(4,minmax(0,1fr))}footer.rtt-ft .rtt-ft4>.rtt-ft__col>h2{margin-top:0}}
 @media (min-width:701px) and (max-width:959px){footer.rtt-ft .rtt-ft__top.rtt-ft4{grid-template-columns:repeat(2,minmax(0,1fr))}footer.rtt-ft .rtt-ft4>.rtt-ft__col:nth-child(n+3)>h2{margin-top:36px}}
@@ -183,7 +185,7 @@ export function trainFoot(html) {
   const f = html.slice(s, e), col = /<div class="rtt-ft__col">\s*<h2 id="rtt-ft-christmas"(?:(?!<\/?div\b)[\s\S])*<\/div>\s*/, trains = /(<ul\b[^>]*aria-labelledby="rtt-ft-trains"[^>]*>(?:(?!<\/ul>)[\s\S])*?)(\s*<\/ul>)/;
   const c = col.exec(f), li = c && /<li>\s*<a data-k="trains"[^>]*>[^<]*<\/a>\s*<\/li>/.exec(c[0]);
   if (!li || !trains.test(f)) return html;
-  return html.slice(0, s) + FOOT_CSS + f.replace(col, "").replace(trains, (m, a, b) => a + "\n        " + li[0] + b).replace(/<ul\b[^>]*aria-labelledby="rtt-ft-book"[^>]*>/, (m) => m + FOOT_BOOK).replace('<nav class="rtt-ft__top"', '<nav class="rtt-ft__top rtt-ft4"') + html.slice(e);
+  return html.slice(0, s) + FOOT_CSS + f.replace(col, "").replace(trains, (m, a, b) => a + FOOT_GIFTS + "\n        " + li[0] + b).replace(/<ul\b[^>]*aria-labelledby="rtt-ft-book"[^>]*>/, (m) => m + FOOT_BOOK).replace('<nav class="rtt-ft__top"', '<nav class="rtt-ft__top rtt-ft4"') + html.slice(e);
 }
 // The ad-free pass sale's last day, Pacific time (the /ad-free sale banner ends at 2026-12-11T00:00 -08:00)
 export const SALE_LAST = ["2026-12-10T00:00:00-08:00", "2026-12-11T00:00:00-08:00"];

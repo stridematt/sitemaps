@@ -15,11 +15,11 @@ assert.equal(TRAIN_NAV, true);
 { const w = await open("en-US", "/our-story"), d = w.document, list = d.querySelector(".header-nav-list");
   assert.deepEqual(t(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Train Experiences", "Train Museums", "Amtrak with Kids", "Our Story", "Christmas Trains"]);
   assert.equal(list.querySelector("a").getAttribute("href"), "/train-museums?show=rides#find");
-  assert.deepEqual(t(list.querySelectorAll(".rtt-hn-pop a")), ["The Book", "Harry Potter", "Christmas Events", "Christmas Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog"]);
+  assert.deepEqual(t(list.querySelectorAll(".rtt-hn-pop a")), ["The Book", "Harry Potter", "Christmas Events", "Train Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog"]);
   assert.deepEqual(t(list.querySelectorAll('[aria-current="page"]')), ["Our Story"]);
   assert.ok(!d.querySelector(".rtt-hn-live, #header a[href*='christmas-live'], [data-pass-nav]"), "no Christmas Live or Hogwarts Express button");
   const m = d.querySelector(".header-menu-nav-wrapper");
-  assert.deepEqual([...m.children].map((x) => x.classList.contains("rtt-hn-h") ? "#More" : t([x])[0]).filter((x) => !/Christmas Live/.test(x)), ["Train Experiences", "Train Museums", "Amtrak with Kids", "Our Story", "Christmas Trains", "#More", "The Book", "Harry Potter", "Christmas Events", "Christmas Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog"]);
+  assert.deepEqual([...m.children].map((x) => x.classList.contains("rtt-hn-h") ? "#More" : t([x])[0]).filter((x) => !/Christmas Live/.test(x)), ["Train Experiences", "Train Museums", "Amtrak with Kids", "Our Story", "Christmas Trains", "#More", "The Book", "Harry Potter", "Christmas Events", "Train Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog"]);
   assert.ok(!d.querySelector('.header-menu a[href*="christmas-live"]'), "nor a card in the phone menu");
   assert.ok(!d.querySelector('#header a[href="/dogs-on-trains"],.header-menu a[href="/dogs-on-trains"]'), "Dogs on Trains is in the footer only");
   assert.ok(!/Almost Sold Out/.test(d.querySelector("#header").textContent)); w.close(); }
@@ -31,7 +31,7 @@ assert.equal(TRAIN_NAV, true);
   const pg = (l) => `<html lang="${l}"><body><main><a href="/christmas-events-for-kids">keep</a></main><footer class="rtt-ft"><nav class="rtt-ft__top" aria-label="Footer">${col("christmas", [["events", "/christmas-events-for-kids"], ["trains", "/christmas-train-rides"], ["list", "/list-your-christmas-event"]])}${col("trains", [["museums", "/train-museums"], ["halloween", "/halloween-train-rides"]])}${col("kids", [["coloring", "/coloring-pages"]])}${col("book", [["corgi", "/corgi-childrens-book"]])}</nav></footer></body></html>`;
   const d = new JSDOM(trainFoot(pg("en-US"))).window.document;
   assert.equal(d.querySelectorAll(".rtt-ft__col").length, 3); assert.equal(d.querySelector("[aria-labelledby=rtt-ft-book] a").getAttribute("href"), "/the-book"); assert.ok(d.querySelector("main a") && !d.querySelector("footer a[href*='events-for-kids'],footer [data-k=list]"));
-  assert.deepEqual([...d.querySelectorAll("[aria-labelledby=rtt-ft-trains] a")].map((a) => a.getAttribute("href")), ["/train-museums", "/halloween-train-rides", "/christmas-train-rides"], "Christmas trains come last in the trains column");
+  assert.deepEqual([...d.querySelectorAll("[aria-labelledby=rtt-ft-trains] a")].map((a) => a.getAttribute("href")), ["/train-museums", "/halloween-train-rides", "/best-train-gifts-for-kids", "/christmas-train-rides"], "Christmas trains come last in the trains column");
   assert.equal(trainFoot(pg("de")), pg("de"), "other languages keep the Christmas column"); }
 const nm = (q, pt, k) => { const r = museumsFor(q.split(" "), pt, k); return [r.top, r.rows.map((x) => x.nm)]; };
 const TX = { lat: 30.63, lng: -97.68 }, DEN = { lat: 39.74, lng: -104.98 };
