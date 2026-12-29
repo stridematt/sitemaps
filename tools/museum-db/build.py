@@ -117,14 +117,22 @@ def grade(k,v,e):
 def acro(n):
     w=[x for x in re.findall(r"[A-Za-z]+",n) if x.lower() not in('the','of','and','at','a','in','for')]; return ''.join(x[0] for x in w).upper()
 import os
-FIX={}
+FIX={}; STALE=[]
 for _k,_d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixes.json'))).items():
-    if _k[0]=='_': continue
+    if _k[0]=='_' or _k in('fields','aliases'): continue
     for _v,_l in _d.items():
         for _p in _l:
             _m=[r['slug'] for r in R if r['slug'].startswith(_p) and _k in r['feats']]
-            if not _m: print('fix matches nothing:',_k,_p)
+            if not _m: STALE.append(_k+' '+_p)
             for _s in _m: FIX[(_s,_k)]=None if _v=='null' else _v
+FIELD={}
+for _p,_f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixes.json')))['fields'].items():
+    _m=[r['slug'] for r in R if r['slug'].startswith(_p)]
+    if len(_m)!=1: print('field fix matches',len(_m),_p)
+    for _s in _m: FIELD[_s]=_f
+OTHER=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixes.json')))['aliases']
+for _p in OTHER:
+    if sum(r['slug'].startswith(_p) for r in R)!=1: STALE.append('alias '+_p)
 rows=[];terms=[];feats=[];facts=[];faqs=[];evs=[];rides=[];things=[];alias=[];near=[];fts=[]; rep=collections.Counter()
 for r in R:
     s=r['slug']; f=r['facts']; cr=r['crumb']; h=HUB.get(s,{})
@@ -136,6 +144,7 @@ for r in R:
     FIXP={'southern-pacific-4449-portland-california':('Portland','OR'),'lehigh-valley-railroad-historical-society-shortsville-pennsylvania':('Shortsville','NY')}
     if s in FIXP: town,st=FIXP[s]
     if re.match(r'(statewide|archive in|northern |central )',town,re.I): town=None
+    if 'state' in FIELD.get(s,{}): st=FIELD[s]['state']
     fact=lambda *ks:next((f[k] for k in ks if f.get(k)),None)
     H=fact('Hours','Hours as posted','Museum hours'); A=fact('Admission','Admission as posted','Museum admission','Adult admission'); 
     d=days(H); mo=months(H); p=money(A); lo,hi=mins(fact('Plan for','Time to plan','Time to allow')); al,ah=ages(fact('Best ages','Ages'))
@@ -148,15 +157,29 @@ for r in R:
     allt=' '.join([r['lede'],r['unique']]+r['highlights']+r['dontmiss']+r['tips']+[x[1] for x in r['sections']]+[a for q,a in r['faq']]+r['cards'])
     dm=' '.join(r['highlights']+r['dontmiss']+r['cards']+[r['lede'],r['unique']])
     B=r'(?:depot|station|roundhouse|freight house|terminal|passenger station|train station)'; hl=' . '.join(r['highlights']+[r['lede']])
+    if status=='closed':
+        for k in [k for k in r['feats'] if F[k][0] in('ride','season','kids','visit') and r['feats'][k][0]!='no']: del r['feats'][k]
+        feats[:]=[q for q in feats if q[0]!=s or q[1] in r['feats']]
     m=re.search(r'\b(1[89]\d\d)s? (?:[\w&.-]+ ){0,4}?'+B+r'\b',hl) or re.search(B+r'\b[^.;]{0,30}\b(?:built|completed|opened|dating|dates)\b[^.;]{0,14}\b(1[89]\d\d)\b',hl)
     built=int(m[1]) if m else None
     r['feats']={k:v for k,v in r['feats'].items() if FIX.get((s,k),0) is not None}
     for k,v in r['feats'].items(): v[0]=FIX.get((s,k)) or grade(k,v[0],v[1]); feats.append((s,k,v[0],v[3],v[1],v[2]))
+    fe=r['feats']; x=fe.get('santa_train')
+    if x and x[0]=='yes':
+        fe['christmas_event']=list(x)
+        moves=any(fe.get(k,('',))[0]=='yes' for k in('train_rides','trolley_ride','mini_ride','steam_ride'))
+        if not moves or not re.search(r'\b(trains?|express|trolley|streetcar|rides?|limited|special|railroad|railway|flyer)\b',re.sub(r'(Railroad|Railway|Train|Trolley) (Museum|Depot|Station)|[Mm]odel [Tt]rains?|Storytime|Polar Express Reading','',x[1])): del fe['santa_train']
+        feats[:]=[q for q in feats if not(q[0]==s and q[1]=='santa_train' and 'santa_train' not in fe)]
+        feats.append((s,'christmas_event','yes',x[3],x[1],x[2]))
     eq=[k for k,v in r['feats'].items() if v[0]=='yes']
     la,lo2,prec=r['lat'],r['lng'],'exact' if r['geo_src']=='page' else 'town' if r['lat'] else None
     if not la and town and (st,town.lower()) in CITY: la,lo2=CITY[(st,town.lower())]; prec='town'
-    rows.append(dict(slug=s,name=r['name'],kind=r['type'] or next((k for k in ('Heritage railroad','Depot museum','Railroad museum','Rail gallery','Historic site','Preservation group','Trolley museum','Rail park','Model trains') if r['badge'].lower().startswith(k.lower())),None),town=town,state=st,state_name=ST.get(st),region=rg.get(st),street=r['street'] or None,zip=(r['zip'] or None),lat=la,lng=lo2,geo_precision=prec,phone=r['phone'] or None,website=r['website'] or None,social=json.dumps(r['social']) if r['social'] else None,image=r['image'] or None,summary=r['lede'],status=status,hours_text=H,open_days=','.join(D[i] for i in sorted(d)) if d else None,open_months=','.join(str(i+1) for i in sorted(mo)) if mo else None,admission_text=A,is_free=p['free'],takes_donations=p['donation'],price_adult=p['adult'],price_child=p['child'],price_senior=p['senior'],free_under_age=p['under'],visit_min=lo,visit_max=hi,age_min=al,age_max=ah,best_for=fact('Best for'),depot_built=built,prominence=min(10,(3 if 'big-collection' in r['tags'] else 0)+(2 if r['kids_guide'] else 0)+(2 if any(k in r['feats'] and r['feats'][k][0]=='yes' for k in('train_rides','trolley_ride')) else 0)+(1 if len(r['dontmiss'])>=5 else 0)+(1 if r['videos'] else 0)+(1 if (r['type'] or '') in('Railroad museum','Heritage railroad','Trolley museum') else 0)),verified=r['verified'],kids_guide=r['kids_guide'],videos=r['videos'],faq_count=len(r['faq']),checked_on=r['checked'] or None))
+    rows.append(dict(slug=s,name=r['name'],kind=r['type'] or next((k for k in ('Heritage railroad','Depot museum','Railroad museum','Rail gallery','Historic site','Preservation group','Trolley museum','Rail park','Model trains') if r['badge'].lower().startswith(k.lower())),None),town=town,state=st,state_name=ST.get(st),region=rg.get(st),street=r['street'] or None,zip=(r['zip'] or None),lat=la,lng=lo2,geo_precision=prec,phone=r['phone'] or None,website=r['website'] or None,social=json.dumps(r['social']) if r['social'] else None,image=r['image'] or None,summary=r['lede'],status=status,hours_text=H,open_days=','.join(D[i] for i in sorted(d)) if d else None,open_months=','.join(str(i+1) for i in sorted(mo)) if mo else None,admission_text=A,is_free=p['free'],takes_donations=p['donation'],price_adult=p['adult'],price_child=p['child'],price_senior=p['senior'],free_under_age=p['under'],visit_min=lo,visit_max=hi,age_min=al,age_max=ah,best_for=fact('Best for'),depot_built=built,prominence=min(10,(3 if 'big-collection' in r['tags'] else 0)+(2 if r['kids_guide'] else 0)+(2 if any(k in r['feats'] and r['feats'][k][0]=='yes' for k in('train_rides','trolley_ride')) else 0)+(1 if len(r['dontmiss'])>=5 else 0)+(1 if r['videos'] else 0)+(1 if (r['type'] or '') in('Railroad museum','Heritage railroad','Trolley museum') else 0)),price_for=('ride or event' if re.search(r'\b(train|ride|trolley|fare|excursion|event|express|coach|trip|summit|round trip|one way|lantern|halloween)\b',re.split(r';|\. ',A or '')[0],re.I) else 'admission') if (p['adult'] or p['child']) else None,verified=r['verified'],kids_guide=r['kids_guide'],videos=r['videos'],faq_count=len(r['faq']),checked_on=r['checked'] or None))
+    rows[-1].update(FIELD.get(s,{})); rows[-1]['state_name']=ST.get(rows[-1]['state']); rows[-1]['region']=rg.get(rows[-1]['state'])
+    if rows[-1]['price_adult'] is None and rows[-1]['price_child'] is None: rows[-1]['price_for']=None
+    elif not rows[-1]['price_for']: rows[-1]['price_for']='admission'
     vs={v for v in variants(r['name'])|variants(cr[-1] if cr else '')|variants(h.get('n',''))|variants(r['h1']) if len(v)<90}|set(r['alt'])
+    vs|={x for p_,l_ in OTHER.items() if s.startswith(p_) for x in l_}
     aa=acro(r['name']); AC={aa} if len(aa)>=4 or len(aa)==3 and re.search(r'\b'+aa+r'\b',allt) else set()
     ac=AC|set(re.findall(r'\(([A-Z][A-Z&]{2,6})\)',r['name']+' '+r['h1']+' '+r['lede'])); 
     for v in sorted(vs|ac): 
@@ -187,7 +210,7 @@ for r in R:
     fts.append((s,r['name']+' '+' '.join(sorted(vs|ac)),f"{town or str()} {ST.get(st,'')} {st} {rg.get(st) or ''} {r['zip']}",(r['type'] or '')+' '+yes(1),' '.join(v for t,v in sorted(T))+' '+' '.join(r['highlights']+r['dontmiss']+r['cards']),' '.join([r['lede'],r['unique']]+r['tips']+list(f.values())+[e['name'] for e in r['events']]),yes(0)+' '+' '.join(x[1] for x in r['sections'])))
 # retired page
 alias=[a for a in dict.fromkeys(alias)]
-SQL='''CREATE TABLE mu_museums(slug TEXT PRIMARY KEY,name TEXT NOT NULL,kind TEXT,town TEXT,state TEXT,state_name TEXT,region TEXT,street TEXT,zip TEXT,lat REAL,lng REAL,geo_precision TEXT,phone TEXT,website TEXT,social TEXT,image TEXT,summary TEXT,status TEXT,hours_text TEXT,open_days TEXT,open_months TEXT,admission_text TEXT,is_free INTEGER,takes_donations INTEGER,price_adult REAL,price_child REAL,price_senior REAL,free_under_age INTEGER,visit_min INTEGER,visit_max INTEGER,age_min INTEGER,age_max INTEGER,best_for TEXT,depot_built INTEGER,prominence INTEGER NOT NULL DEFAULT 0,verified INTEGER NOT NULL DEFAULT 0,kids_guide INTEGER NOT NULL DEFAULT 0,videos INTEGER,faq_count INTEGER,checked_on TEXT)
+SQL='''CREATE TABLE mu_museums(slug TEXT PRIMARY KEY,name TEXT NOT NULL,kind TEXT,town TEXT,state TEXT,state_name TEXT,region TEXT,street TEXT,zip TEXT,lat REAL,lng REAL,geo_precision TEXT,phone TEXT,website TEXT,social TEXT,image TEXT,summary TEXT,status TEXT,hours_text TEXT,open_days TEXT,open_months TEXT,admission_text TEXT,is_free INTEGER,takes_donations INTEGER,price_adult REAL,price_child REAL,price_senior REAL,free_under_age INTEGER,visit_min INTEGER,visit_max INTEGER,age_min INTEGER,age_max INTEGER,best_for TEXT,depot_built INTEGER,price_for TEXT,prominence INTEGER NOT NULL DEFAULT 0,verified INTEGER NOT NULL DEFAULT 0,kids_guide INTEGER NOT NULL DEFAULT 0,videos INTEGER,faq_count INTEGER,checked_on TEXT)
 CREATE TABLE mu_feature_defs(key TEXT PRIMARY KEY,grp TEXT NOT NULL,label TEXT NOT NULL,synonyms TEXT)
 CREATE TABLE mu_features(slug TEXT NOT NULL,key TEXT NOT NULL,value TEXT NOT NULL CHECK(value IN('yes','limited','no')),confirmed INTEGER NOT NULL,evidence TEXT,source TEXT,PRIMARY KEY(slug,key)) WITHOUT ROWID
 CREATE TABLE mu_facts(slug TEXT NOT NULL,label TEXT NOT NULL,value TEXT NOT NULL,PRIMARY KEY(slug,label)) WITHOUT ROWID
@@ -198,6 +221,8 @@ CREATE TABLE mu_rides(id INTEGER PRIMARY KEY,slug TEXT NOT NULL,name TEXT NOT NU
 CREATE TABLE mu_faq(id INTEGER PRIMARY KEY,slug TEXT NOT NULL,ord INTEGER NOT NULL,question TEXT NOT NULL,answer TEXT NOT NULL)
 CREATE TABLE mu_aliases(slug TEXT NOT NULL,alias TEXT NOT NULL,type TEXT NOT NULL,PRIMARY KEY(alias,slug)) WITHOUT ROWID
 CREATE TABLE mu_near(slug TEXT NOT NULL,near_slug TEXT NOT NULL,ord INTEGER NOT NULL,PRIMARY KEY(slug,near_slug)) WITHOUT ROWID
+CREATE TABLE mu_words(word TEXT PRIMARY KEY,n INTEGER NOT NULL) WITHOUT ROWID
+CREATE TABLE mu_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL) WITHOUT ROWID
 CREATE VIRTUAL TABLE mu_fts USING fts5(slug UNINDEXED,names,place,features,things,about,body,tokenize='porter unicode61')
 CREATE VIRTUAL TABLE mu_faq_fts USING fts5(question,answer,content='mu_faq',content_rowid='id',tokenize='porter unicode61')
 CREATE INDEX mu_museums_state ON mu_museums(state,town)
@@ -225,6 +250,19 @@ ins('mu_museums',','.join(rows[0]),[tuple(x.values()) for x in rows]); ins('mu_f
 ins('mu_features','slug,key,value,confirmed,evidence,source',feats); ins('mu_facts','slug,label,value',facts); ins('mu_terms','slug,type,value',terms)
 ins('mu_things','slug,type,text',things); ins('mu_events','slug,name,start_date,end_date,price_low,price_high,url',evs); ins('mu_rides','slug,name,about,price_low,price_high',rides)
 ins('mu_faq','slug,ord,question,answer',faqs); ins('mu_aliases','slug,alias,type',alias); ins('mu_near','slug,near_slug,ord',near); ins('mu_fts','slug,names,place,features,things,about,body',fts)
+wc=collections.Counter()
+for f_ in fts:
+    for w_ in set(re.findall(r'[a-z]{4,}',' '.join(f_[1:4]).lower())): wc[w_]+=3
+    for w_ in set(re.findall(r'[a-z]{4,}',f_[4].lower())): wc[w_]+=1
+ins('mu_words','word,n',sorted((w,n) for w,n in wc.items() if n>=2))
+import hashlib,datetime
+stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+meta={'museums':len(rows),'features':len(feats),'faq':len(faqs),'schema':2,'content':hashlib.sha256(json.dumps([rows,sorted(feats),facts,faqs,things,terms,evs],sort_keys=True,default=str).encode()).hexdigest()[:16]}
+ins('mu_meta','key,value',[('built_at',stamp)]+[(k,str(v)) for k,v in meta.items()])
+from validate import check
+problems=check(rows,feats,F,faqs,facts,near,evs,STALE)
+if problems:
+    print('NOT BUILT. '+str(len(problems))+' problems:'); [print('  -',x) for x in problems[:60]]; raise SystemExit(1)
 out.append("INSERT INTO mu_faq_fts(mu_faq_fts) VALUES('rebuild');"); out+=[x+';' for x in SQL if x.startswith('CREATE INDEX')]
 open('museums.sql','w').write('\n'.join(out)+'\n')
 json.dump(rows,open('rows.json','w'))

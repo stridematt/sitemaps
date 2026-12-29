@@ -3,7 +3,7 @@ from multiprocessing import Pool
 from bs4 import BeautifulSoup
 from feats import F
 ws=lambda s:re.sub(r'\s+',' ',s or '').strip()
-RX={k:(re.compile(v[3],re.I),re.compile(v[4],re.I) if v[4] else None) for k,v in F.items()}
+RX={k:(re.compile(v[3],re.I),re.compile(r'\b(?:'+v[4]+')',re.I) if v[4] else None) for k,v in F.items()}
 RX['diesel_loco']=(re.compile(r'\b[Dd]iesels?\b|\b(GP|SD|SW|RS|FP|E)-?[0-9]{1,2}[A-Z]?\b'),RX['diesel_loco'][1])
 RX['model_trains']=(re.compile(r'\b([Mm]odel ([Rr]ail\w*|[Tt]rains?)|(HO|O|N|G|S|Z)[- ]([Ss]cale|[Gg]auge)|[Tt]rain layouts?|[Gg]arden [Rr]ail\w*)\b'),RX['model_trains'][1])
 NEG=re.compile(r"\b(no|not|never|without|nor|neither|cannot|none|rather than|instead of|except)\b|n[’']t\b",re.I)
@@ -133,6 +133,7 @@ def one(s):
     clean=lambda t:ownrx.sub('MUSEUM',t.replace('’',"'"))
     others=lambda t:any(o not in own for o in OTH.findall(t.replace('’',"'")))
     r['_dbg']=0
+    c_schema=lambda k:k in feats and feats[k][2]=='schema'
     for q,a in faq:
         first=re.match(r'(yes|no)\b',a,re.I)
         if not first: continue
@@ -142,6 +143,15 @@ def one(s):
         if v=='yes' and (re.search(r'no longer|has ended|not currently',s1,re.I)): continue
         for kk,(rs,rq) in RX.items():
             if not rq or not rq.search(qc): continue
+            # one question answers one thing: "Can dogs ride the train? No." says nothing about train rides
+            if kk!='dogs' and re.search(r'\b(dogs?|pets?)\b',q,re.I): continue
+            if kk not in('stroller','food','restrooms') and re.search(r'\b(strollers?|bring food|refund\w*|sold out|weather)\b',q,re.I): continue
+            if v=='no':
+                if kk in('train_rides','trolley_ride') and c_schema(kk): continue
+                if kk=='santa_train' and re.search(r'polar express|\bleft\b|refund',q,re.I): continue
+                if kk=='halloween' and re.search(r'patch|stop at',q,re.I): continue
+                if kk in('parking','photography') and re.search(r'posted|listed|online',s0): continue
+                if kk=='food' and re.search(r'\bbring\b',q,re.I): continue
             if v=='no' and kk not in NOOK: continue
             if v=='no' and re.search(r'advance|reserv|need|have to|must',q,re.I) and kk!='reservation': continue
             if v=='no' and re.search(r'\bbut\b|except',s0) : continue

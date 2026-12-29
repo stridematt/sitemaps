@@ -1,0 +1,66 @@
+name: Train museum database check
+
+# Every Monday: rebuild the museum database from the live museum pages, run every check, and open (or update) one issue
+# when something changed or a check failed. The new load file goes to the branch museums/refresh. Nothing is loaded into
+# D1 here; Matt does that. See tools/museum-db/README.md.
+on:
+  schedule:
+    - cron: '37 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: museum-db
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -q beautifulsoup4 lxml
+      - name: Rebuild and check
+        id: build
+        env:
+          # Lets our own requests past Cloudflare bot protection (custom rule "Allow Rally pipeline").
+          RTT_BOT_KEY: ${{ secrets.RTT_BOT_KEY }}
+        run: |
+          cp tools/museum-db/out/museums.sql.gz /tmp/old.sql.gz
+          set +e
+          tools/museum-db/run.sh > /tmp/log.txt 2>&1
+          code=$?
+          tail -80 /tmp/log.txt | cut -c1-300
+          fp() { gunzip -c "$1" | grep -oE "\('content','[0-9a-f]+'\)"; }
+          if [ $code -ne 0 ]; then
+            echo "state=failed" >> "$GITHUB_OUTPUT"
+            { echo "The weekly rebuild stopped before writing a new file. The database in use is untouched."; echo; echo '```'; tail -70 /tmp/log.txt | cut -c1-300; echo '```'; } > /tmp/body.md
+          elif [ "$(fp /tmp/old.sql.gz)" = "$(fp tools/museum-db/out/museums.sql.gz)" ]; then
+            echo "state=same" >> "$GITHUB_OUTPUT"
+          else
+            echo "state=changed" >> "$GITHUB_OUTPUT"
+            { echo "The museum pages changed. The new load file is on the branch \`museums/refresh\` and passed every check."; echo; python3 tools/museum-db/diff.py /tmp/old.sql.gz tools/museum-db/out/museums.sql.gz; } | head -c 60000 > /tmp/body.md
+          fi
+      - name: Put the new file on museums/refresh
+        if: steps.build.outputs.state == 'changed'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B museums/refresh
+          git add tools/museum-db/out/museums.sql.gz
+          git commit -m 'Train museum database: weekly refresh'
+          git push -f origin museums/refresh
+      - name: Tell Matt
+        if: steps.build.outputs.state != 'same'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='Train museum database: weekly check'
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file /tmp/body.md; else gh issue create --title "$title" --body-file /tmp/body.md; fi
