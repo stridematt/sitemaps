@@ -59,7 +59,7 @@ await t("/rtt/search.json?hub=1 answers with it", async () => {
   assert.equal(r.ok, 1); assert.equal(r.hub.m.length, 650);
 });
 
-const OLD = rd("./fixtures/museum-hub-old.html").toString(), PAGE = museumRides(OLD);
+const OLD = rd("./museumhub.old.html").toString(), PAGE = museumRides(OLD);
 await t("the page: added once above the old hub, hidden until asked for, nothing else touched", () => {
   assert.equal(museumHub(PAGE), PAGE); assert.equal(museumHub("<p>x</p>"), "<p>x</p>"); assert.equal(museumHub(OLD.replace(/rtt-mh-tile/g, "x")), OLD.replace(/rtt-mh-tile/g, "x"));
   assert.ok(PAGE.indexOf('id="rtt-mhub"') < PAGE.indexOf('id="rtt-train-museums"')); assert.ok(PAGE.endsWith(OLD.slice(OLD.indexOf("<h2 id=\"faq\">"))), "the old hub is whole");
