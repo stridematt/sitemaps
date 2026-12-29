@@ -13,7 +13,7 @@ category of train gift, its own Cloudflare tables and the Amazon Creators API, "
 | Amazon data | `gift_api_cache` | The `rally-gift-hub` Worker already refreshes every ASIN in `gift_watch` each hour; the SQL adds these with source `train`. No deploy of that Worker is needed |
 | Clicks | `/go/<ASIN>?src=hub` | Adds the tag, logs in `gift_clicks` |
 | Gift list | `rgs_list_v1` in the browser | The same list as the Christmas gift pages |
-| Header | `TR_MORE` in `worker/src/headnav.js` | "Train Gifts For Kids" took the place of "Christmas Gifts For Kids" |
+| Footer and menu | `FOOT_GIFTS` and `TR_MORE` in `worker/src/headnav.js` | "Train Gifts For Kids" in the footer's Trains and museums column (English pages). The header bar has three links (`trainbar.js`) and does not show it; the older menu, when it is on, lists it in place of Christmas gifts |
 
 A gift Amazon reports out of stock is left off the page and returns by itself. If the cache has nothing for a gift, it
 shows without a photo or price. Under 40 gifts, the page is not served at all.
