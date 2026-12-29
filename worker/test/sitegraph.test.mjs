@@ -35,6 +35,10 @@ assert.match(find(st, "/#org")[0].description, /train discovery platform/);
 
 const am = siteGraph(doc(STORY), "/amtrak-routes-with-kids"); assert.ok(find(am, "/#book").every((n) => n.url === S + "/the-book"), "a look inside section on a train page"); assert.equal(find(am, "/#edition-paperback-amazon").length, 0);
 
+// Amazon's stars come off the book everywhere; its price, a published review and another product's data stay
+const STARS = { "@type": "AggregateRating", ratingValue: "5.0", ratingCount: 29 }, RATED = ld([{ "@type": ["Book", "Product"], ...R("/#book"), name: "Rally Takes the Train", url: S + "/", aggregateRating: STARS, review: { "@type": "Review", author: { "@type": "Person", name: "Kathryn Bettendorf" } }, offers: { "@type": "Offer", price: "16.99" } }, { "@type": "Product", "@id": S + "/x#other", name: "Other", aggregateRating: STARS }]);
+for (const p of ["/our-story", "/coloring-pages", "/amtrak-routes-with-kids"]) { const h = siteGraph(doc(RATED), p), b = find(h, "/#book").find((n) => n.offers); assert.ok(b && !b.aggregateRating && b.review && b.offers.price === "16.99" && b.url === S + "/the-book", p); assert.ok(find(h, "/x#other")[0].aggregateRating); }
+
 // once, only where it belongs, and off is off; the home page's other layers still find what they look for
 assert.equal(siteGraph(home, "/"), home); assert.equal(siteGraph(doc(PAGE), "/", false), doc(PAGE)); assert.equal(siteGraph("<p>x</p>", "/"), "<p>x</p>");
 const bad = doc('<script type="application/ld+json">{oops "@type":"WebSite","@id":"' + S + '/#website"</script>'); assert.ok(siteGraph(bad, "/x").includes("{oops"));
