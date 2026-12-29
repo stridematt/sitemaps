@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { homeTrains, homeEve, homeSeason, homeBook, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
+import { homeTrains, homeEve, homeSeason, homeBook, homeHero, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const HERO = `<main><div class="rh-hero rtt-panel" style="--rh-gut: 360px"><div class="rh-hero__copy"><h1 class="rtt-panel__title"><span class="rtt-panel__title-main">Rally Takes <em>the</em> Train</span>
 <span class="rtt-panel__title-sub">Holiday magic and real train adventures for families</span></h1><p class="rtt-panel__byline">A free family holiday and train guide</p>
@@ -82,5 +82,14 @@ t("the book's sections move to /the-book: six come off, the first pages and the 
   assert.equal((o.match(/class="page-section"/g) || []).length, 4); assert.equal((o.match(/<section/g) || []).length, (o.match(/<\/section>/g) || []).length);
   assert.ok(o.includes("pages") && o.includes("say") && o.includes('href="/the-book">See the whole book</a>') && o.includes('href="/the-book#illustrator"') && o.includes('or <a href="/the-book">see the book</a>') && o.endsWith("<footer>f</footer>"));
   assert.equal(homeBook(o, true), o, "same result twice"); assert.equal(homeBook(P, false), P, "off: untouched");
+});
+t("only the hero stays on the home page, and its book links go to /the-book", () => {
+  const band = (x) => `<section data-test="page-section" class="page-section">${x}</section>`, S = "https://www.rallytakesthetrain.com";
+  const P = `<head><script type="application/ld+json">${JSON.stringify({ "@graph": [{ "@type": "WebPage", hasPart: [{ "@id": S + "/#faq" }] }, { "@type": "FAQPage", "@id": S + "/#faq" }, { "@type": "Review", "@id": S + "/#review-kirkus" }] })}</script></head>`
+    + band(HERO + '<p class="rh-more"><a href="#rtt-look-inside"><span>Keep scrolling</span></a></p>') + band('KIRKUS<div class="rh-say">SAY</div>') + band('<section aria-labelledby="t" class="rtt-s1" id="rtt-look-inside">PAGES</section>') + band('<section class="rh-faq" id="rh-faq">QUESTIONS</section>') + "<footer>f</footer>";
+  const o = homeHero(P, true);
+  assert.doesNotMatch(o, /KIRKUS|SAY|PAGES|QUESTIONS|Keep scrolling|FAQPage|review-/); assert.ok(!o.includes('href="#rtt-look-inside"'));
+  assert.ok(o.includes('href="/the-book#rtt-look-inside">Read the first pages free') && o.endsWith("<footer>f</footer>")); assert.equal((o.match(/class="page-section"/g) || []).length, 1);
+  assert.equal(homeHero(o, true), o, "same result twice"); assert.equal(homeHero(P, false), P, "off: untouched");
 });
 console.log(`${n} home train tests passed`);
