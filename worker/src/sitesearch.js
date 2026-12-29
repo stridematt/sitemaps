@@ -439,12 +439,12 @@ export async function siteSearchJson(request, env, ctx, deps) {
 
   /* Dec 29 2026 (Matt: "ok connect to search"): train museums from the database (src/museum-search.js), read while the
      events are. It answers "dog friendly train rides", "sleep in a caboose", "4-8-4", misspelled names and old names.
-     No answer in 1.2 seconds, or an error: the list in museum-index.js, as before. */
+     No answer in 1.8 seconds, or an error: the list in museum-index.js, as before. */
   const now = new Date(Date.now() - 6 * 3600e3), dow = (k) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(now.getUTCDay() + k) % 7];
   const placed = !pt || !placeOut ? null : { lat: pt.lat, lng: pt.lng, nm: placeOut.zip ? "ZIP " + zip : placeOut.nm, used: top ? [...top.used].map((i) => norm(toks[i])).filter(Boolean) : town ? [...town.used] : zip ? [zip] : [] };
   const area = !!(stTop || (top && top.e.k !== "city"));   // "pennsylvania": the whole state, not a point in it
   const tMu = Date.now();
-  const muP = adFree || !(env && env.EVENTS_DB) ? Promise.resolve(null) : within(Promise.resolve().then(() => siteMuseums(env.EVENTS_DB, raw, area ? { kind, day: { today: dow(0), tomorrow: dow(1) } } : { pt, placed, placeOnly: !!placeOut && !words.length && !kind, kind, day: { today: dow(0), tomorrow: dow(1) } })).then((x) => { tm.museums = Date.now() - tMu; return x; }).catch((e) => { console.log("ss museum db", e && e.message); return null; }), 1200, null);
+  const muP = adFree || !(env && env.EVENTS_DB) ? Promise.resolve(null) : within(Promise.resolve().then(() => siteMuseums(env.EVENTS_DB, raw, area ? { kind, day: { today: dow(0), tomorrow: dow(1) } } : { pt, placed, placeOnly: !!placeOut && !words.length && !kind, kind, day: { today: dow(0), tomorrow: dow(1) } })).then((x) => { tm.museums = Date.now() - tMu; return x; }).catch((e) => { console.log("ss museum db", e && e.message); return null; }), 1800, null);
 
   const offerToks = words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w)));
   const T1 = Date.now();
