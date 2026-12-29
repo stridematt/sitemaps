@@ -1,7 +1,7 @@
 // Dec 29 2026: the train header on English pages (src/headnav.js trainNav) and train museums in the search (museumsFor)
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { hnInject, TRAIN_NAV } from "../src/headnav.js";
+import { hnInject, TRAIN_NAV, FOOT_TAG } from "../src/headnav.js";
 import { museumsFor, pagesFor } from "../src/sitesearch.js";
 const items = [["/christmas-live-around-the-world", "Watch Christmas Live Around the World"], ["/christmas-train-rides", "Christmas Train Rides"], ["/christmas-events-for-kids", "Christmas Events"], ["/christmas-eve-tracker", "Rally's Christmas Countdown"], ["/train-museums", "Train Museums"], ["/for-educators", "Free Lesson Plans"], ["/our-story", "Our Story"], ["/blog", "Blog"], ["/best-christmas-gifts-for-kids", "Christmas Gifts For Kids"]];
 const desk = items.map(([h, t]) => `\n<div class="header-nav-item header-nav-item--collection">\n<a href="${h}" data-animation-role="header-element" >\n${t}\n</a>\n</div>`).join("");
@@ -23,6 +23,8 @@ assert.equal(TRAIN_NAV, true);
   assert.ok(!d.querySelector('#header a[href="/dogs-on-trains"],.header-menu a[href="/dogs-on-trains"]'), "Dogs on Trains is in the footer only");
   assert.ok(!/Almost Sold Out/.test(d.querySelector("#header").textContent)); w.close(); }
 { const w = await open("de", "/weihnachten-mit-kindern/berlin"); assert.equal(t(w.document.querySelectorAll(".header-nav-list > .header-nav-item > a"))[0], "Christmas Trains - Almost Sold Out", "other languages keep the Christmas header"); w.close(); }
+{ const f = (x) => `<html lang="en-US"><head></head><body><header id="header"></header><p class="rtt-ft__tag" data-t="tag">${x}</p></body></html>`, o = hnInject(f("A free, family-run guide to Christmas events, Christmas train rides and real train adventures for kids."), "/train-museums");
+  assert.ok(o.includes(`data-t="tag">${FOOT_TAG}</p>`) && !o.includes("Christmas events, Christmas train rides and real"), "the footer line is about trains"); }
 const nm = (q, pt, k) => { const r = museumsFor(q.split(" "), pt, k); return [r.top, r.rows.map((x) => x.nm)]; };
 const TX = { lat: 30.63, lng: -97.68 }, DEN = { lat: 39.74, lng: -104.98 };
 assert.deepEqual(nm("georgetown loop", TX, ""), [true, ["Georgetown Loop Railroad"]], "not only Georgetown, Texas");
