@@ -53,7 +53,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -B museums/refresh
-          git add tools/museum-db/out/museums.sql.gz
+          git add tools/museum-db/out/museums.sql.gz worker/src/museum-index.js
           git commit -m 'Train museum database: weekly refresh'
           git push -f origin museums/refresh
       - name: Tell Matt

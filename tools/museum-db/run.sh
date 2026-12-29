@@ -19,3 +19,4 @@ python3 "$HERE/extract.py"
 python3 "$HERE/build.py"
 node --no-warnings "$HERE/query.test.mjs" museums.sql
 gzip -9 -n -c museums.sql > "$HERE/out/museums.sql.gz"
+python3 "$HERE/fallback.py"

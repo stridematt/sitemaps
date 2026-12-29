@@ -1,6 +1,6 @@
 // Loads out/museums.sql.gz into SQLite and holds the search to it. node --no-warnings tools/museum-db/query.test.mjs
 import { DatabaseSync } from "node:sqlite"; import { gunzipSync } from "node:zlib"; import { readFileSync } from "node:fs"; import assert from "node:assert";
-import { museumSearch } from "./query.mjs";
+import { museumSearch } from "../../worker/src/museum-search.js";
 const file = process.argv[2], sql = file ? readFileSync(file, "utf8") : gunzipSync(readFileSync(new URL("./out/museums.sql.gz", import.meta.url))).toString();
 const d = new DatabaseSync(":memory:"); d.exec(sql); d.exec(sql);   // twice: the load must be safe to repeat
 let most = 0;   // D1 allows 100 bound values a query, and LIKE patterns of 50 bytes

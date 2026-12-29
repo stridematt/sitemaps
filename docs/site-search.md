@@ -237,6 +237,16 @@ search, about 3 ms repeated):
 Tests: the end of `worker/test/sitesearch.test.mjs` runs these searches against the real `tools/truth/live.json` and
 `tools/geo/us`.
 
+### Train museums come from the database (Dec 29 2026)
+
+- Data: the `mu_*` tables in D1 `rally-events`, built by `tools/museum-db` (its README covers the build and load).
+- Search: `worker/src/museum-search.js`. `museumSearch` reads the words; `siteMuseums` shapes them for the header search. The new /train-museums hub should call the same file.
+- Answer fields: `mu` rows gain `w` (why it matched), `ma` is a direct answer ("does strasburg rail road allow dogs"), `mt` puts museums first.
+- Only searches about trains or a named museum put museums first. A place by itself keeps its city guide first; Santa, lights and page searches ("wholesale") list none.
+- Nothing in the state: the closest matches elsewhere, never first.
+- Backup: an error, an empty table or no answer in 1.2 seconds uses `src/museum-index.js`, kept 60 seconds. That file is generated (`tools/museum-db/fallback.py`); do not edit it by hand.
+- Test: `node --no-warnings test/museumsearch.test.mjs` (real museum data, all three failures, the rows on screen).
+
 ## 2. The hub finder (`/christmas-events-for-kids`)
 
 **Since Dec 9 2026 the main search box opens the header search** (`worker/src/hubpill.js`, applied after `healHub`).

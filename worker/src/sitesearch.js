@@ -19,7 +19,8 @@
       Enter (or "See all results") opens the full hub finder (/christmas-events-for-kids?q=) so ZIP codes, nicknames,
       "near me" and towns without a guide keep working exactly as on the hub.
    GA4: site_search_open, search (search_term), site_search_select (type, position), site_search_no_results. */
-import { MUSEUMS } from "./museum-index.js";   // Dec 29 2026: train museums in the search
+import { MUSEUMS } from "./museum-index.js";   // Dec 29 2026: train museums in the search, when the database does not answer
+import { siteMuseums } from "./museum-search.js";   // Dec 29 2026: every train museum page, from the database (tools/museum-db)
 import { viatorRank } from "./viator.js";
 import { liveFor } from "./livelink.js";
 import { nearAllJson, findJson, nfTokens } from "./nearall.js";
@@ -276,7 +277,7 @@ const PAGES = [
   ["/returns", "Returns", "Returns and refunds", "return returns refund refunds"],
   ["/privacy", "Privacy", "How Rally handles your data", "privacy cookies data"],
   ["/blog", "Blog", "Stories and guides from Rally", "blog articles"],
-  ["/museums", "Train museums", "Train museums to visit with kids", "museum museums"],
+  ["/train-museums", "Train museums", "All 650, by state or near you", "museum museums"],
   ["/dogs-on-trains", "Dogs on trains", "Taking your dog on the train", "dog dogs pet pets"],
   ["/amtrak-routes-with-kids", "Amtrak with kids", "Every Amtrak route, planned for families", "amtrak"],
   ["/train-trips-with-kids", "Train trips with kids", "42 trips, stop by stop", "amtrak trip trips"]
@@ -294,7 +295,7 @@ const MU_GEN = new Set("train trains railroad railroads railway railways rail mu
 const MU = MUSEUMS.map((m) => ({ m, n: " " + norm(m[1]) + " ", h: " " + norm(m[1] + " " + m[2] + " " + (US[m[3]] || "")) + " " + String(m[3]).toLowerCase() + " " }));
 export function museumsFor(toks, pt, kind) {
   const W = toks.map(norm).join(" ").split(" ").filter(Boolean), own = W.filter((w) => !MU_GEN.has(w)), rail = W.some((w) => MU_GEN.has(w) && w.length > 4);
-  const row = (x, d) => ({ u: "/museums/" + x.m[0], nm: x.m[1], town: x.m[2] + ", " + x.m[3], r: x.m[6], ...(d != null ? { mi: Math.round(d) } : {}) });
+  const row = (x, d) => ({ u: "/museums/" + x.m[0], nm: x.m[1], town: [x.m[2], x.m[3]].filter(Boolean).join(", "), r: x.m[6], ...(d != null ? { mi: Math.round(d) } : {}) });
   if (own.length && own.join("").length >= 3) {
     const hit = MU.filter((x) => own.every((w) => x.h.includes(" " + w)));
     const byName = hit.filter((x) => own.every((w) => x.n.includes(" " + w)));
@@ -306,7 +307,7 @@ export function museumsFor(toks, pt, kind) {
   }
   if (kind && kind !== "train") return { rows: [], top: false };
   if (!pt || pt.lat == null) return { rows: [], top: false };
-  const near = MU.map((x) => ({ x, d: miles(pt, { lat: x.m[4], lng: x.m[5] }) })).filter((o) => o.d < 100).sort((a, b) => a.d - b.d).slice(0, 3);
+  const near = MU.filter((x) => x.m[4] != null).map((x) => ({ x, d: miles(pt, { lat: x.m[4], lng: x.m[5] }) })).filter((o) => o.d < 100).sort((a, b) => a.d - b.d).slice(0, 3);
   return { rows: near.map((o) => row(o.x, o.d)), top: false };
 }
 const GEO = new Map();
@@ -388,7 +389,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v7/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
+  const key = `https://rtt-ss.internal/v8/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}/${encodeURIComponent(norm(raw))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -435,6 +436,15 @@ export async function siteSearchJson(request, env, ctx, deps) {
     if (hasLoc) { pt = { lat, lng }; where = "you"; }
     else if (cf.latitude != null) { pt = { lat: +cf.latitude, lng: +cf.longitude }; where = cf.city || ""; }
   }
+
+  /* Dec 29 2026 (Matt: "ok connect to search"): train museums from the database (src/museum-search.js), read while the
+     events are. It answers "dog friendly train rides", "sleep in a caboose", "4-8-4", misspelled names and old names.
+     No answer in 1.2 seconds, or an error: the list in museum-index.js, as before. */
+  const now = new Date(Date.now() - 6 * 3600e3), dow = (k) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(now.getUTCDay() + k) % 7];
+  const placed = !pt || !placeOut ? null : { lat: pt.lat, lng: pt.lng, nm: placeOut.zip ? "ZIP " + zip : placeOut.nm, used: top ? [...top.used].map((i) => norm(toks[i])).filter(Boolean) : town ? [...town.used] : zip ? [zip] : [] };
+  const area = !!(stTop || (top && top.e.k !== "city"));   // "pennsylvania": the whole state, not a point in it
+  const tMu = Date.now();
+  const muP = adFree || !(env && env.EVENTS_DB) ? Promise.resolve(null) : within(Promise.resolve().then(() => siteMuseums(env.EVENTS_DB, raw, area ? { kind, day: { today: dow(0), tomorrow: dow(1) } } : { pt, placed, placeOnly: !!placeOut && !words.length && !kind, kind, day: { today: dow(0), tomorrow: dow(1) } })).then((x) => { tm.museums = Date.now() - tMu; return x; }).catch((e) => { console.log("ss museum db", e && e.message); return null; }), 1200, null);
 
   const offerToks = words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w)));
   const T1 = Date.now();
@@ -489,19 +499,21 @@ export async function siteSearchJson(request, env, ctx, deps) {
       .sort((a, b) => a.d - b.d).filter((x, i) => x.d < 120 || i < 2).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
   }
   const pg = pagesFor(toks);
-  let mu = { rows: [], top: false }; try { mu = museumsFor(toks, pt, kind); } catch (e) { console.log("ss museums", e && e.message); }
+  let mu = await muP; const muOld = !mu && !adFree;
+  if (!mu) { mu = { rows: [], top: false }; try { mu = museumsFor(toks, pt, kind); } catch (e) { console.log("ss museums", e && e.message); } }
+  if (pg.length && !mu.top && !pt && kind !== "train") mu.rows = [];   // "contact", "wholesale": one of Rally's pages, not a museum
   if ((pg.length || mu.top) && !pt) { ev = []; tr = []; }
   if (adFree) { const i = pg.findIndex((x) => x.u === "/ad-free"); const a = i >= 0 ? pg.splice(i, 1)[0] : { u: "/ad-free", nm: PAGES.find((x) => x[0] === "/ad-free")[1], m: PAGES.find((x) => x[0] === "/ad-free")[2] };
     pg.unshift(Object.assign({}, a, { top: 1 })); ev = []; tr = []; ch = []; ex.length = 0; xt.length = 0; g.length = 0; mu = { rows: [], top: false }; }
   const hot = !toks.length && near ? await within(trending(env), 400, []) : undefined;
   // Dec 14 2026: where the results are, for the Stay22 hotel row (two decimals is about a kilometer)
   const geo = pt ? { lat: Math.round(pt.lat * 100) / 100, lng: Math.round(pt.lng * 100) / 100, nm: placeOut ? String(placeOut.nm).replace(/^ZIP \d+$/, "") : where !== "you" ? where : "" } : null;
-  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, geo, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, mu: mu.rows, ...(mu.top ? { mt: 1 } : {}), hot };
+  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, geo, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, mu: mu.rows, ...(mu.top ? { mt: 1 } : {}), ...(mu.answer ? { ma: mu.answer } : {}), hot };
   const T2 = Date.now();
   try { await addLive(out, ctx, Object.assign({}, deps, globeP ? { getGlobe: () => globeP } : {}, { liveWait: 250 })); } catch (e) { console.log("ss live", e && e.message); }
   tm.live = Date.now() - T2;
   tm.all = Date.now() - T0; out.t = tm;   // where the time went, for checking speed live
-  if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": `public, max-age=${near ? 600 : 1800}` } })).catch(() => { }));
+  if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": `public, max-age=${muOld ? 60 : near ? 600 : 1800}` } })).catch(() => { }));
   return out;
 }
 
@@ -734,6 +746,7 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-go{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--ss-acc);color:#fff;font-size:14px;font-weight:700}'+
 '.s-all{margin:10px 12px 2px;justify-content:center;border-radius:14px;border:1px solid var(--ss-line);min-height:52px}.s-all .s-on{font-size:15px;color:var(--ss-acc)}.s-all .s-ar{color:var(--ss-acc)}'+
 '.s-all[aria-selected=true]{box-shadow:0 0 0 2px var(--ss-acc);background:#edf1f8}'+
+'.s-ma .s-om,.s-mu .s-om{-webkit-line-clamp:3}.s-ma .s-om{-webkit-line-clamp:5;color:var(--ss-ink,#14213d)}.s-ma .s-on{white-space:normal}'+
 '.s-nt{margin:0;padding:14px 18px;color:var(--ss-sub);font-size:15px;line-height:1.5}'+
 '.s-sk{height:56px;margin:4px 18px;border-radius:14px;background:linear-gradient(90deg,var(--ss-soft) 30%,#eaeef5 50%,var(--ss-soft) 70%);background-size:300% 100%;animation:s-sk 1.1s linear infinite}@keyframes s-sk{from{background-position:100% 0}to{background-position:0 0}}'+
 '.s-ft{display:flex;gap:14px;align-items:center;padding:10px 18px;border-top:1px solid var(--ss-line);color:var(--ss-sub);font-size:12.5px}.s-ft .s-k{margin-right:4px}'+
@@ -1047,7 +1060,8 @@ function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(
  var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});if(ex&&j.kind!=='train'&&j.kind!=='eve')ex+=opt('hub',i++,'/experiences'+(j.kind&&/^(santa|lights|show|market|crafts)$/.test(j.kind)?'#'+({santa:'santa',lights:'lights',show:'show',market:'types',crafts:'workshop'})[j.kind]:''),box('star'),'See every Christmas experience to book','Lights tours, Santa, sleigh rides, cruises and workshops','','','s-hub');
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
  var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box(/^mailto:/.test(x.u)?'mail':'star'),mark(x.nm,q),x.m||'','','',x.top?'s-top':'')});
- var mu='';(j.mu||[]).forEach(function(x){mu+=opt('museum',i++,x.u,box('train'),mark(x.nm,q),[x.town,mi(x.mi),x.r?'Train rides':''].filter(Boolean).join(' \u00b7 '))});
+ var mu='';(j.mu||[]).forEach(function(x){mu+=opt('museum',i++,x.u,box('train'),mark(x.nm,q),[x.town,mi(x.mi),x.r?'Train rides':'',x.w].filter(Boolean).join(' \u00b7 '),'','','s-mu')});
+ if(mu&&j.ma)mu=opt('museum_answer',i++,j.ma.u,box('star'),esc(j.ma.t),j.ma.a,'','','s-top s-ma')+mu;
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
  var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift?<span class="s-gx2"> Our picks for kids</span>','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';

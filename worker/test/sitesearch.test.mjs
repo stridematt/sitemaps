@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive, offersFor, trending, ssBlocked } from "../src/sitesearch.js";
+import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive, offersFor, trending, ssBlocked, SS_TRAINS_FIRST } from "../src/sitesearch.js";
 const require = createRequire(import.meta.url);
 
 // ---- guides index and matching ----
@@ -250,7 +250,7 @@ const gp0 = opts.findIndex((o) => !/^(gift_promo|hotel|decor|flight|car)$/.test(
 assert.equal(opts[0].getAttribute("data-t") === "gift_promo" ? 1 : 0, xmasLeft > 0 ? 1 : 0, "the gift banner leads before Christmas, and only then");
 // Dec 14 2026 (Matt: "add a 4th thing under gifts ... still need to decorate?"): the decorations banner follows it
 if (xmasLeft > 0) { const dc = opts.find((o) => o.getAttribute("data-t") === "decor"); assert.ok(dc && dc.getAttribute("href") === "/gift-guides/best-christmas-decorations" && /Still need to decorate\?/.test(dc.textContent) && dc.classList.contains("s-gpo"), "the decorations banner, in the gift banner's style"); assert.ok(opts.indexOf(dc) > 0 && opts.indexOf(dc) < gp0, "under the gift banner, above the results"); }
-if (gp0) { assert.equal(opts[0].getAttribute("href"), "/best-christmas-gifts-for-kids"); assert.match(opts[0].textContent, /Still need a gift/); assert.match(opts[0].textContent, new RegExp(xmasLeft + " days? left")); }
+if (xmasLeft > 0) { assert.equal(opts[0].getAttribute("href"), "/best-christmas-gifts-for-kids"); assert.match(opts[0].textContent, /Still need a gift/); assert.match(opts[0].textContent, new RegExp(xmasLeft + " days? left")); }
 assert.equal(opts[gp0].getAttribute("data-t"), "guide", "the city guide is the first result");
 assert.equal(opts[gp0 + 1].getAttribute("data-t"), "event", "then events in that city");
 const bk = opts.find((o) => o.getAttribute("data-t") === "book");
@@ -337,16 +337,18 @@ assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(d.querySelector(".s-r").in
 assert.ok(d.querySelectorAll('.s-qk [role="option"] svg').length >= 7, "line icons on the shortcuts");
 const hero = d.querySelector('#rtt-ss-l [role="option"]');
 assert.ok(hero.classList.contains("s-hero"), "the featured card leads the sheet");
-assert.equal(hero.getAttribute("data-ss-lbl"), "Christmas trains and experiences");
-assert.equal(hero.getAttribute("data-ss-q"), "train"); assert.ok(hero.hasAttribute("data-ss-near"), "it searches near the reader");
-assert.match(hero.textContent, /Book near you/);
+// Dec 29 2026: the sheet opens on trains (SS_TRAINS_FIRST); the Christmas opening is checked when it comes back
+if (SS_TRAINS_FIRST) { assert.equal(hero.getAttribute("href"), "/train-museums?show=rides#find"); assert.match(hero.textContent, /Find a train to ride/); }
+else { assert.equal(hero.getAttribute("data-ss-lbl"), "Christmas trains and experiences");
+  assert.equal(hero.getAttribute("data-ss-q"), "train"); assert.ok(hero.hasAttribute("data-ss-near"), "it searches near the reader");
+  assert.match(hero.textContent, /Book near you/); }
 assert.ok(!/polar express/i.test(d.querySelector(".s-r").innerHTML), "no Polar Express in the suggestions");
 assert.ok(!d.querySelector('.s-qk [data-ss-lbl="Christmas trains"]'), "no second trains shortcut");
 // gifts: a shortcut straight to the gifts page, and a top result for gift words
 const gq = d.querySelector('.s-qk [data-t="gifts"]');
-assert.ok(gq, "a Christmas gifts for kids shortcut");
-assert.equal(gq.getAttribute("href"), "/best-christmas-gifts-for-kids");
-assert.ok(!gq.hasAttribute("data-ss-q"), "it opens the gifts page, not a search");
+if (!SS_TRAINS_FIRST) { assert.ok(gq, "a Christmas gifts for kids shortcut");
+  assert.equal(gq.getAttribute("href"), "/best-christmas-gifts-for-kids");
+  assert.ok(!gq.hasAttribute("data-ss-q"), "it opens the gifts page, not a search"); }
 assert.ok(SS_JS.includes("'Santa','hat'"), "Santa has its own icon, so the gift box means gifts");
 input.value = "gift ideas for toddlers"; input.dispatchEvent(new window.Event("input")); await wait(300);
 const firstOpt = d.querySelector('#rtt-ss-l [role="option"]');
@@ -364,8 +366,8 @@ input.value = ""; input.dispatchEvent(new window.Event("input")); await wait(10)
 input.value = ""; input.dispatchEvent(new window.Event("input")); await wait(10);
 sample.where = "Austin"; sample.place = null; sample.near = true;
 window.navigator.geolocation = { getCurrentPosition() {} };
-d.querySelector('[data-ss-lbl="Santa"]').click(); await wait(80);
-assert.ok(calls.some((c) => /q=santa&near=1/.test(c)), "Santa near me asks for santa near the reader");
+(SS_TRAINS_FIRST ? d.querySelector(".s-nmb,[data-ss-near],.s-r button[aria-pressed]") : d.querySelector('[data-ss-lbl="Santa"]')).click(); await wait(80);
+assert.ok(calls.some((c) => (SS_TRAINS_FIRST ? /near=1/ : /q=santa&near=1/).test(c)), "near me asks around the reader");
 assert.ok(d.querySelector('[data-t="loc"]'), "offers precise location instead of prompting");
 assert.ok(/near Austin/.test(d.getElementById("rtt-ss-l").textContent), "names the approximate place");
 // LIVE badges in the sheet: a pill on event rows, a row under the top city card

@@ -4,7 +4,7 @@ One database of every train museum page (650), for the /train-museums hub and th
 list pasted in its own page and the site search read a hand copy of it (`worker/src/museum-index.js`); both missed 20
 museums and listed one whose page is gone.
 
-**Nothing on the site reads this yet.** `query.mjs` is the search, ready to move into the Worker.
+The search is `worker/src/museum-search.js`, used by the site search (`worker/src/sitesearch.js`).
 
 ## Load it (after the merge)
 
