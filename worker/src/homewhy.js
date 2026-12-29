@@ -2,7 +2,7 @@
    a full-width section with Leslie's art, a family photo and a short note signed by Kelsey, then two quiet links: Read our
    story and See the book"). Matt wants the site to lead with trains and Kelsey does not want the why to get lost, so this
    tells the story and does not sell: no price, no store button.
-   The section is called "The story behind the story"; the words are Matt and Kelsey's (Dec 29 2026). The painting is the page where Rally sees
+   The section is called "The story behind Rally Takes the Train"; the words are Matt and Kelsey's (Dec 29 2026). The painting is the page where Rally sees
    his grandparents on the platform; it is cropped above the page's printed words.
    Runs after homeEpic on "/" (index.js). Off switch: HOME_WHY_ON. Test: test/homewhy.test.mjs. */
 import { BOOK_URL } from "./hometrains.js";
@@ -42,8 +42,8 @@ const HTML = `<section class="why" id="why" aria-labelledby="why-h">
     <div class="why__art"><img class="why__p" src="${IMG}1791526509/Grandparents.png" width="900" height="600" loading="lazy" decoding="async" alt="Watercolor by Leslie Dunn: Rally the corgi stands on a red train seat at the window, and his grandparents wave to him from the platform">
       <figure class="why__f"><img src="${IMG}1791347217/Rally_The_Real_Corgi.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Kelsey Lizee Cecil in the park with Rally, the real corgi, and a copy of Rally Takes the Train"><figcaption>Kelsey and the real Rally</figcaption></figure></div>
     <div class="why__t">
-      <p class="why__k">The story behind the story</p>
-      <h2 id="why-h">It was my mom&rsquo;s idea first</h2>
+      <p class="why__k">The story behind Rally Takes the Train</p>
+      <h2 id="why-h">A memorial to my parents and our late corgi, Rally</h2>
       <p class="why__n">For years, my mom dreamed about writing Rally Takes the Train, a picture book about our late family corgi, Rally. In the story, a corgi rides the train along the coast, and at the very last stop his grandparents are waiting on the platform.</p>
       <p class="why__n">In 2021, my mom passed away before she could write it, so I wrote the book as a memorial to her.</p>
       <p class="why__n">Since then, my husband and I have become parents, and we have always loved taking the train and the history of trains. Now our family helps other families find train experiences, pack a bag and go see their people, just like Rally.</p>
