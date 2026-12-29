@@ -9,7 +9,7 @@ const HERO = `<main><div class="rh-hero rtt-panel" style="--rh-gut: 360px"><div 
 t("home hero: train experiences, no Christmas, the rest of the page untouched", () => {
   const o = homeTrains(HERO, true), hero = o.slice(0, o.indexOf("rh-hero__art"));
   assert.doesNotMatch(hero, /Christmas|Holiday/i);
-  assert.match(hero, /title-sub">Train experiences for families</);
+  assert.match(hero, /title-sub">Real train experiences for families</);
   assert.ok(hero.includes(`href="${RIDES_URL}">Find train experiences</a>`) && hero.includes('href="/train-trips-with-kids">Train trips with kids</a>'));
   assert.ok(hero.includes("Rally Takes <em>the</em> Train") && hero.includes("Read the first pages free"));
   assert.ok(o.endsWith('<div class="rh-hero__art">art</div></div><p>Christmas magic for kids</p></main>'));

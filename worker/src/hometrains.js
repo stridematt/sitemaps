@@ -6,7 +6,7 @@ export const HOME_TRAINS_ON = true;
 export const RIDES_URL = "/train-museums?show=rides#find";
 
 const SWAPS = [
-  [/(<span class="rtt-panel__title-sub">)[^<]*(<\/span>)/, "Train experiences for families"],
+  [/(<span class="rtt-panel__title-sub">)[^<]*(<\/span>)/, "Real train experiences for families"],
   [/(<p class="rtt-panel__byline">)[^<]*(<\/p>)/, "A free family guide to train experiences, inspired by Kelsey Lizée Cecil's picture book Rally Takes The Train, illustrated by Leslie Dunn"],
   [/(<p class="rtt-panel__lede">)[^<]*(<\/p>)/, "Find train rides near you, visit real train museums, and plan train experiences with your kids."],
 ];
