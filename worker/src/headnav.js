@@ -164,6 +164,23 @@ export function trainNav(html, path) {
   });
   return html;
 }
+/* Dec 29 2026 (Matt, with a screenshot of the footer's Christmas column: "remove all of this from the footer, move
+   christmas trains to the bottom of the trains and museums column"): English pages only, like the train header. The
+   pages stay published. For Christmas 2027 set FOOT_XMAS to true: the footer is served as Squarespace has it. */
+export const FOOT_XMAS = false;
+const FOOT_CSS = `<style id="rtt-ft4-css">
+@media (min-width:960px){footer.rtt-ft .rtt-ft__top.rtt-ft4{grid-template-columns:repeat(4,minmax(0,1fr))}footer.rtt-ft .rtt-ft4>.rtt-ft__col>h2{margin-top:0}}
+@media (min-width:701px) and (max-width:959px){footer.rtt-ft .rtt-ft__top.rtt-ft4{grid-template-columns:repeat(2,minmax(0,1fr))}footer.rtt-ft .rtt-ft4>.rtt-ft__col:nth-child(n+3)>h2{margin-top:36px}}
+</style>`;
+export function trainFoot(html) {
+  if (FOOT_XMAS || /<html[^>]*\blang="(?!en)[a-z]/i.test(html.slice(0, 3000))) return html;
+  const s = html.indexOf('<footer class="rtt-ft"'), e = s < 0 ? -1 : html.indexOf("</footer>", s);
+  if (e < 0) return html;
+  const f = html.slice(s, e), col = /<div class="rtt-ft__col">\s*<h2 id="rtt-ft-christmas"(?:(?!<\/?div\b)[\s\S])*<\/div>\s*/, trains = /(<ul\b[^>]*aria-labelledby="rtt-ft-trains"[^>]*>(?:(?!<\/ul>)[\s\S])*?)(\s*<\/ul>)/;
+  const c = col.exec(f), li = c && /<li>\s*<a data-k="trains"[^>]*>[^<]*<\/a>\s*<\/li>/.exec(c[0]);
+  if (!li || !trains.test(f)) return html;
+  return html.slice(0, s) + FOOT_CSS + f.replace(col, "").replace(trains, (m, a, b) => a + "\n        " + li[0] + b).replace('<nav class="rtt-ft__top"', '<nav class="rtt-ft__top rtt-ft4"') + html.slice(e);
+}
 // The ad-free pass sale's last day, Pacific time (the /ad-free sale banner ends at 2026-12-11T00:00 -08:00)
 export const SALE_LAST = ["2026-12-10T00:00:00-08:00", "2026-12-11T00:00:00-08:00"];
 
@@ -511,7 +528,7 @@ export function hnInject(html, path) {
   // "Decorating?" to the decorations guide, already in the served markup so the first frame shows it; the script's
   // decor() does the same for any copy this misses. Only header markup matches (the data-animation-role attribute or
   // the phone menu's item-content div), never the footer or a page's own links.
-  html = trainNav(html, p);
+  html = trainFoot(trainNav(html, p));
   html = html.replace(/<a href="\/christmas-eve-tracker"(\s+data-animation-role="header-element")\s*>\s*Rally(?:'|&#39;|&#x27;|&rsquo;|\u2019)s Christmas Countdown\s*<\/a>/g, '<a href="' + DECOR.href + '"$1>' + DECOR.label + "</a>");
   html = html.replace(/<a href="\/christmas-eve-tracker"\s*>(\s*<div class="header-menu-nav-item-content">)\s*Rally(?:'|&#39;|&#x27;|&rsquo;|\u2019)s Christmas Countdown\s*(<\/div>)/g, '<a href="' + DECOR.href + '">$1' + DECOR.label + "$2");
   // Dec 16 2026 (Matt): the first header link reads "Christmas Trains - Almost Sold Out", in the served markup so the
