@@ -12,7 +12,7 @@ const IMG = "/img/book/image/upload/f_auto,q_auto,c_limit,w_1000/v";
 const CSS = `<style id="rtt-why-css">
 .why,.why *{box-sizing:border-box}
 .why{--ink:#2b2622;position:relative;margin-top:-2px;overflow:hidden;background:#fbf5ea;color:var(--ink);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-margin-top:90px}
-.why__in{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;padding:clamp(28px,2.6vw,76px) 0 clamp(96px,8.5vw,240px)}
+.why__in{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:start;padding:clamp(28px,2.6vw,76px) 0 clamp(96px,8.5vw,240px)}
 .why__art{position:relative;margin:0}
 .why__p{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;border-radius:0 clamp(24px,2vw,56px) clamp(24px,2vw,56px) 0;box-shadow:0 40px 80px -46px rgba(43,38,34,.6)}
 .why__f{position:absolute;right:-5%;bottom:-19%;width:31%;margin:0;padding:clamp(8px,.7vw,20px) clamp(8px,.7vw,20px) 0;background:#fff;border-radius:6px;transform:rotate(3.5deg);box-shadow:0 0 0 1px rgba(43,38,34,.06),0 28px 54px -22px rgba(43,38,34,.55)}
@@ -45,9 +45,10 @@ const HTML = `<section class="why" id="why" aria-labelledby="why-h">
     <div class="why__t">
       <p class="why__k">The story behind Rally Takes the Train</p>
       <h2 id="why-h">A memorial to my parents and our late corgi, Rally</h2>
-      <p class="why__n">For years, my mom dreamed about writing Rally Takes the Train, a picture book about our late family corgi, Rally. In the story, a corgi rides the train along the coast, and at the very last stop his grandparents are waiting on the platform.</p>
-      <p class="why__n">In 2021, my mom passed away before she could write it, so I wrote the book as a memorial to her.</p>
-      <p class="why__n">Since then, my husband and I have become parents, and we have always loved taking the train and the history of trains. Now our family helps other families find train experiences, pack a bag and go see their people, just like Rally.</p>
+      <p class="why__n">For years, my mom dreamed about writing Rally Takes the Train, a picture book about our family corgi, Rally. In the story, a corgi rides the train along the coast, and at the very last stop his grandparents are waiting on the platform.</p>
+      <p class="why__n">In 2021, my mom passed away before she could write it, so I wrote the book as a memorial to her. My dad loved the idea, and the book&rsquo;s artist, Leslie Dunn, and I turned my mom&rsquo;s vision into a reality.</p>
+      <p class="why__n">Two months after my mom&rsquo;s memorial, my dad passed away too. He was a huge history buff who loved trains, and Rally was his best friend. In 2024, we said goodbye to Rally as well.</p>
+      <p class="why__n">This platform brings the three of them together: my mom&rsquo;s vision for the book, my dad&rsquo;s love of history and trains, and Rally. Now our family helps other families find train experiences, pack a bag and go see their people, just like Rally.</p>
       <p class="why__s">Kelsey<small>Kelsey Lizee Cecil, author of Rally Takes the Train</small></p>
       <p class="why__l"><a href="/our-story">Read our story</a><a href="${BOOK_URL}">See the book</a></p>
     </div>
