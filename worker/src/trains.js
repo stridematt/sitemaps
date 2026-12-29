@@ -3,6 +3,7 @@ import { waitFlight, flightLive } from "./crossreq.js";   // Dec 14 2026: promis
 import { trSheet, trSheetHero } from "./trainsheet.js";
 import { MUSEUM_XMAS } from "./museum-xmas.js";
 import { getGlobe, liveFor } from "./livelink.js";
+import { HOME_SEASON_ON } from "./hometrains.js";
 import { XN_Z3 } from "./hubsearch.js";
 import { BK_TRACK } from "./bktrack.js";
 import { TR_NIGHT_CSS, TR_NIGHT_SCENE, TR_NIGHT_STILL, TR_NIGHT_STAMP, TR_NIGHT_ICONS, TR_NIGHT_JS } from "./trains-night.js";
@@ -8273,7 +8274,7 @@ async function trainsLayer(request, res, ctx, env) {
     let out = null, kind = "";
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
-      else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
+      else if (isHome) { if (HOME_SEASON_ON) { out = trHomeLayer(html, T); kind = "home"; } }   // Dec 29 2026: off with the home page's Christmas section (hometrains.js)
       else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel2(out || html, path, T) || trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } try { const b1 = out || html, p6 = trMuseumNoStore(b1); if (p6 !== b1) out = p6; } catch (e) { console.log("museum no store", e && e.message); } try { const b2 = out || html, p7 = trMuseumFold(b2); if (p7 !== b2) out = p7; } catch (e) { console.log("museum fold", e && e.message); } try { const b3 = out || html, p8 = trMuseumTail(b3); if (p8 !== b3) out = p8; } catch (e) { console.log("museum tail", e && e.message); } kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }

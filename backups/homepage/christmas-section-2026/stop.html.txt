@@ -1,0 +1,2 @@
+<!-- the second stop in the "Five stops on this page" row -->
+<li><a href="#rh-season"><span class="rh-route__name" data-rh-season-label>Christmas magic</span><span class="rh-route__dots" aria-hidden="true"></span><span class="rh-route__fact" data-rh-season-fact>3,527 cities</span><span class="rh-route__what" data-rh-season-what>Santa visits, tree lightings and markets for kids</span></a></li>
