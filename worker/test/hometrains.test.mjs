@@ -98,7 +98,7 @@ t("the big hero: the painting, one h1, the search in it, the old hero gone, the 
   assert.ok(!o.includes("rh-hero") && o.includes("<script>keep</script>") && o.includes("<p>Christmas magic for kids</p></main>"));
   assert.equal(d.querySelectorAll("h1").length, 1); assert.equal(d.querySelector("h1").textContent.replace(/\s+/g, " ").trim(), "Rally Takes the Train Real train experiences for families");
   assert.equal(d.querySelector(".rhx button").getAttribute("data-rtt-ss-how"), "home_hero"); assert.ok(d.documentElement.classList.contains("rhx-top") && d.documentElement.classList.contains("a"));
-  assert.deepEqual([...d.querySelectorAll(".rhx a")].map((x) => x.getAttribute("href")), [RIDES_URL, "/the-book", "/train-museums", "/amtrak-routes-with-kids", "/train-trips-with-kids"]);
+  assert.deepEqual([...d.querySelectorAll(".rhx a")].map((x) => x.getAttribute("href")), [RIDES_URL, "/the-book"]);
   assert.equal(homeEpic(o, true), o, "same result twice"); assert.equal(homeEpic(P, false), P, "off: untouched"); assert.equal(homeEpic("<p>x</p>", true), "<p>x</p>");
 });
 console.log(`${n} home train tests passed`);
