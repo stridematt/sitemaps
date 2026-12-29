@@ -245,6 +245,7 @@ Tests: the end of `worker/test/sitesearch.test.mjs` runs these searches against 
 - Only searches about trains or a named museum put museums first. A place by itself keeps its city guide first; Santa, lights and page searches ("wholesale") list none.
 - Nothing in the state: the closest matches elsewhere, never first.
 - Backup: an error, an empty table or no answer in 1.8 seconds uses `src/museum-index.js`, kept 60 seconds. That file is generated (`tools/museum-db/fallback.py`); do not edit it by hand.
+- The new /train-museums hub asks for everything at once with `/rtt/search.json?hub=1` and searches in the browser: `docs/museum-hub.md`.
 - Test: `node --no-warnings test/museumsearch.test.mjs` (real museum data, all three failures, the rows on screen).
 
 ## 2. The hub finder (`/christmas-events-for-kids`)

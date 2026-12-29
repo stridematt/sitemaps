@@ -21,6 +21,7 @@
    GA4: site_search_open, search (search_term), site_search_select (type, position), site_search_no_results. */
 import { MUSEUMS } from "./museum-index.js";   // Dec 29 2026: train museums in the search, when the database does not answer
 import { siteMuseums } from "./museum-search.js";   // Dec 29 2026: every train museum page, from the database (tools/museum-db)
+import { museumHubData } from "./museum-hub.js";
 import { viatorRank } from "./viator.js";
 import { liveFor } from "./livelink.js";
 import { nearAllJson, findJson, nfTokens } from "./nearall.js";
@@ -376,6 +377,8 @@ const SS_BOT = /bot\b|bot\/|crawl|spider|slurp|headless|python-requests|python-u
 export function ssBlocked(raw, request) { const ua = (request && request.headers && request.headers.get("user-agent")) || ""; return SS_BLOCK.test(String(raw || "")) || (!!ua && SS_BOT.test(ua)); }
 export async function siteSearchJson(request, env, ctx, deps) {
   const u = new URL(request.url), cf = request.cf || {};
+  // Dec 29 2026: the new train museum hub reads everything it searches in one go (museum-hub.js), free and uncounted
+  if (u.searchParams.get("hub") === "1") { const hub = await museumHubData(env, ctx); const idle = { q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [], pg: [], mu: [] }; return hub ? { ok: 1, ...idle, hub } : { ok: 0, ...idle }; }
   const raw = (u.searchParams.get("q") || "").slice(0, 80).replace(/([a-z]{3,})[\s,]+me\s*$/i, (m, w) => (/^(near|around|to|for|with|by|help|tell|show)$/i.test(w) ? m : w + " maine"));
   const toks = nfTokens(raw).filter((w) => !/^(nearby|around|closest|close|today|tonight|weekend|this|free|whats|things|do|fun|best|top|ideas)$/.test(w)).map(fixKind);
   // Dec 16 2026 (Matt: "when someone searches for ad free take them to this link"): ad free, no ads, remove ads
