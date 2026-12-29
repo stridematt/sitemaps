@@ -113,6 +113,51 @@ const TRAINS = { href: "/christmas-train-rides", was: "Christmas Train Rides", l
 const DECOR = { href: "/christmas-grief", label: "Christmas Grief" };
 const XP = { href: "/blog/how-to-watch-harry-potter", label: "Harry Potter Christmas" };
 const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", XP.href, DECOR.href, "/best-christmas-gifts-for-kids"];
+/* Dec 29 2026 (Matt: Christmas is over, the site goes back to trains): the train header, on English pages. The row (and
+   the top of the phone menu) is TR_MAIN; everything else is under More (TR_MORE), then the plan. trainNav() writes the
+   items into Squarespace's own header markup before the page is sent, so nothing has to change in Squarespace and the
+   first frame is right; the script sorts them the way it always has. The items for More are hidden until the script has
+   moved them there. Pages in other languages, which are Christmas pages, keep the Christmas header.
+   Dogs on Trains is in the footer only (Matt).
+   For Christmas 2027 set TRAIN_NAV to false: the Christmas header comes back as it was. */
+export const TRAIN_NAV = true;
+const TR_MAIN = [
+  ["/train-museums?show=rides#find", "Train Experiences", '<span class="rtt-hn-sh">Train&nbsp;</span>Experiences'],
+  ["/train-museums", "Train Museums", '<span class="rtt-hn-sh">Train&nbsp;</span>Museums'],
+  ["/amtrak-routes-with-kids", "Amtrak with Kids", 'Amtrak<span class="rtt-hn-sh">&nbsp;with&nbsp;Kids</span>'],
+  ["/our-story", "Our Story", "Our Story"],
+  ["/christmas-train-rides", "Christmas Trains", "Christmas Trains"],
+];
+const TR_MORE = [
+  ["/blog/how-to-watch-harry-potter", "Harry Potter"],
+  ["/christmas-events-for-kids", "Christmas Events"],
+  ["/best-christmas-gifts-for-kids", "Christmas Gifts For Kids"],
+  ["/christmas-grief", "Christmas Grief"],
+  ["/christmas-eve-tracker", "Christmas Eve Tracker"],
+  ["/for-educators", "Free Lesson Plans"],
+  ["/blog", "Blog"],
+];
+const TR_PRIMARY = ["/train-museums", "/amtrak-routes-with-kids", "/our-story", "/christmas-train-rides"];
+export function trainNav(html, path) {
+  if (!TRAIN_NAV || /<html[^>]*\blang="(?!en)[a-z]/i.test(html.slice(0, 3000))) return html;
+  const p = (path || "/").replace(/\/+$/, "") || "/";
+  const on = (h) => h === p, cur = (h) => (on(h) ? ' aria-current="page"' : "");
+  const row = ([h, t, s], more) => `<div class="header-nav-item header-nav-item--collection${on(h) ? " header-nav-item--active" : ""}"${more ? " data-hn-more" : ""}><a href="${h}" data-animation-role="header-element"${cur(h)}>${more ? t : s}</a></div>`;
+  const item = ([h, t]) => `<div class="container header-menu-nav-item header-menu-nav-item--collection${on(h) ? " header-menu-nav-item--active" : ""}"><a href="${h}"${cur(h)}><div class="header-menu-nav-item-content">${t}</div></a></div>`;
+  // Christmas Live's own item stays: it is the button beside the search (computer) and the card in the phone menu
+  const LIVE = /<div class="[^"]*header-(?:menu-)?nav-item[^"]*">\s*<a\b[^>]*href="\/christmas-live-around-the-world[^"]*"[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*<\/div>/;
+  html = html.replace(/<nav class="header-nav-list">((?:(?!<\/nav>)[\s\S])*)<\/nav>/g, (m, inner) => {
+    if (!inner.includes('href="/christmas-train-rides"')) return m;
+    const l = LIVE.exec(inner);
+    return '<nav class="header-nav-list" data-hn-tr="1">' + (l ? l[0] : "") + TR_MAIN.map((x) => row(x)).join("") + TR_MORE.map((x) => row(x, 1)).join("") + "</nav>";
+  });
+  html = html.replace(/<div class="header-menu-nav-wrapper">(\s*(?:<div class="container header-menu-nav-item[^"]*">\s*<a\b(?:(?!<\/a>)[\s\S])*<\/a>\s*<\/div>\s*)+)/g, (m, inner) => {
+    if (!inner.includes('href="/christmas-train-rides"')) return m;
+    const l = LIVE.exec(inner);
+    return '<div class="header-menu-nav-wrapper" data-hn-tr="1">' + (l ? l[0] : "") + TR_MAIN.map(item).join("") + TR_MORE.map(item).join("");
+  });
+  return html;
+}
 // The ad-free pass sale's last day, Pacific time (the /ad-free sale banner ends at 2026-12-11T00:00 -08:00)
 export const SALE_LAST = ["2026-12-10T00:00:00-08:00", "2026-12-11T00:00:00-08:00"];
 
@@ -257,6 +302,12 @@ html.rtt-sale-last .rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0 En
 html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
 @media (min-width:800px) and (max-width:919px){html.rtt-hn #header .rtt-hn-xp-row{display:none!important}html.rtt-hn #header .rtt-hn-pop .rtt-hn-xp-more{display:block!important}}
 @media (max-width:1199px){html.rtt-hn #header .header-display-desktop .rtt-hn-cx{display:none}}
+/* The train header (Dec 29 2026): links for More stay hidden until the script moves them there; short names below 900px */
+html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr]>.header-nav-item[data-hn-more]{display:none!important}
+/* older rules in Squarespace's code injection hide Train Museums at some widths (it made room for the
+   Christmas links): it shows at every width here */
+html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr]>.header-nav-item:not([data-hn-more]){display:flex!important}
+@media (max-width:899px){html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr] .rtt-hn-sh{display:none}}
 /* Start my Christmas plan (Dec 14 2026, plan.js): computer, a red outline pill before Christmas Live. From 1,100px the
    row's side columns size to their content so the pill never sits on the search box, and the search box (centred, at
    most 640px) leaves at least 75px on each side so the bell (src/bell/bell.js) still docks between it and the pill */
@@ -285,7 +336,8 @@ var R=d.documentElement,PRIMARY=${JSON.stringify(PRIMARY)};
 R.classList.add("rtt-hn");
 try{var SL=${JSON.stringify(SALE_LAST)}.map(Date.parse),now=Date.now();if(now>=SL[0]&&now<SL[1])R.classList.add("rtt-sale-last")}catch(e){}
 function path(a){try{return new URL(a.getAttribute("href")||"",location.href).pathname.replace(/\\/+$/,"")}catch(e){return ""}}
-function kind(it){var a=it.querySelector("a");if(!a)return "";var p=path(a);if(/christmas-live/.test(p))return "live";if(PRIMARY.indexOf(p)>=0)return "main";if(it.classList.contains("user-accounts-link"))return "skip";return "more"}
+var TRP=${JSON.stringify(TR_PRIMARY)};
+function kind(it){var a=it.querySelector("a");if(!a)return "";var p=path(a);if(/christmas-live/.test(p))return "live";if((it.closest("[data-hn-tr]")?TRP:PRIMARY).indexOf(p)>=0)return "main";if(it.classList.contains("user-accounts-link"))return "skip";return "more"}
 function track(n,o){try{w.gtag&&w.gtag("event",n,o||{})}catch(e){}}
 var XP=${JSON.stringify(XP)};
 function xpFrom(ev,where){var it=ev.cloneNode(true),a=it.querySelector("a");if(!a)return null;it.classList.remove("header-nav-item--active");it.classList.remove("header-menu-nav-item--active");a.setAttribute("href",XP.href);a.removeAttribute("aria-current");
@@ -332,13 +384,15 @@ it.firstChild.addEventListener("click",function(){track("nav_countdown_click",{w
 function desktop(){
 [].forEach.call(d.querySelectorAll("#header .header-display-desktop .header-nav-list"),function(list){
 if(list.getAttribute("data-hn"))return;list.setAttribute("data-hn","1");
-decor([].slice.call(list.children));trains([].slice.call(list.children));var xpRow=addXp([].slice.call(list.children),"nav");if(xpRow)xpRow.classList.add("rtt-hn-xp-row");
+var tr=list.hasAttribute("data-hn-tr"),PR=tr?TRP:PRIMARY,xpRow=null;
+if(tr)list.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&!a.closest(".rtt-hn-pop"))track("nav_main_click",{link:a.textContent.replace(/\\s+/g," ").trim()})});
+else{decor([].slice.call(list.children));trains([].slice.call(list.children));xpRow=addXp([].slice.call(list.children),"nav")}if(xpRow)xpRow.classList.add("rtt-hn-xp-row");
 var items=[].slice.call(list.children).filter(function(x){return x.classList&&x.classList.contains("header-nav-item")}),more=[],live=null;
 items.forEach(function(it){var k=kind(it);if(k==="more")more.push(it);else if(k==="live")live=it});
-items.filter(function(it){return kind(it)==="main"}).sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))}).forEach(function(it){list.appendChild(it)});
+items.filter(function(it){return kind(it)==="main"}).sort(function(a,b){return PR.indexOf(path(a.querySelector("a")))-PR.indexOf(path(b.querySelector("a")))}).forEach(function(it){list.appendChild(it)});
 if(live&&R.classList.contains("rtt-ss-on")){var acts=list.closest(".header-display-desktop").querySelector(".header-actions");if(acts){var box=d.createElement("div");box.className="rtt-hn-live";if(EN)box.appendChild(ps("row"));box.appendChild(live);acts.appendChild(box)}}
 else if(live)list.insertBefore(live,list.firstChild);
-var afIt=list.querySelector("[data-cd-nav]")?null:tw("row");
+var afIt=tr||list.querySelector("[data-cd-nav]")?null:tw("row");
 if(!more.length){if(afIt)list.appendChild(afIt);return}
 var id="rtt-hn-pop"+(++popN),wrap=d.createElement("div"),btn=d.createElement("button"),pop=d.createElement("div");
 wrap.className="rtt-hn-more header-nav-item";btn.type="button";btn.textContent="More";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",id);
@@ -362,17 +416,17 @@ function phone(){
 [].forEach.call(d.querySelectorAll('.header-menu [data-folder="root"] .header-menu-nav-wrapper'),function(fc){
 if(fc.getAttribute("data-hn"))return;
 if(!fc.querySelector(".header-menu-nav-item"))return;
-decor([].slice.call(fc.children));trains([].slice.call(fc.children));addXp([].slice.call(fc.children),"menu");
+var tr=fc.hasAttribute("data-hn-tr"),PR=tr?TRP:PRIMARY;if(!tr){decor([].slice.call(fc.children));trains([].slice.call(fc.children));addXp([].slice.call(fc.children),"menu")}
 var items=[].slice.call(fc.children).filter(function(x){return x.classList&&x.classList.contains("header-menu-nav-item")});
 if(!items.length)return;fc.setAttribute("data-hn","1");
 var first=items[0],main=[],more=[],tail=[];
 items.forEach(function(it){var k=kind(it);if(k==="main")main.push(it);else if(k==="more")more.push(it);else tail.push(it)});
-main.sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))});
+main.sort(function(a,b){return PR.indexOf(path(a.querySelector("a")))-PR.indexOf(path(b.querySelector("a")))});
 var anchor=d.createComment("hn");fc.insertBefore(anchor,first);
 main.forEach(function(it){fc.insertBefore(it,anchor)});
-if(!fc.querySelector("[data-cd-nav]"))fc.insertBefore(tw("menu"),anchor);
-if(EN&&!fc.querySelector("[data-plan-nav]"))fc.insertBefore(pn("menu"),anchor);
-if(EN&&!fc.querySelector("[data-pass-nav]"))fc.insertBefore(ps("menu"),anchor);
+if(!tr&&!fc.querySelector("[data-cd-nav]"))fc.insertBefore(tw("menu"),anchor);
+if(EN&&!fc.querySelector("[data-plan-nav]")){if(tr){var pm=pn("menu");pm.classList.remove("rtt-plan-nav");more.push(pm)}else fc.insertBefore(pn("menu"),anchor)}
+if(EN&&!tr&&!fc.querySelector("[data-pass-nav]"))fc.insertBefore(ps("menu"),anchor);
 if(more.length){var h=d.createElement("div");h.className="rtt-hn-h";h.setAttribute("role","presentation");h.textContent="More";fc.insertBefore(h,anchor);more.forEach(function(it){fc.insertBefore(it,anchor)})}
 tail.forEach(function(it){fc.appendChild(it)});
 anchor.remove();
@@ -448,6 +502,7 @@ export function hnInject(html, path) {
   // "Decorating?" to the decorations guide, already in the served markup so the first frame shows it; the script's
   // decor() does the same for any copy this misses. Only header markup matches (the data-animation-role attribute or
   // the phone menu's item-content div), never the footer or a page's own links.
+  html = trainNav(html, p);
   html = html.replace(/<a href="\/christmas-eve-tracker"(\s+data-animation-role="header-element")\s*>\s*Rally(?:'|&#39;|&#x27;|&rsquo;|\u2019)s Christmas Countdown\s*<\/a>/g, '<a href="' + DECOR.href + '"$1>' + DECOR.label + "</a>");
   html = html.replace(/<a href="\/christmas-eve-tracker"\s*>(\s*<div class="header-menu-nav-item-content">)\s*Rally(?:'|&#39;|&#x27;|&rsquo;|\u2019)s Christmas Countdown\s*(<\/div>)/g, '<a href="' + DECOR.href + '">$1' + DECOR.label + "$2");
   // Dec 16 2026 (Matt): the first header link reads "Christmas Trains - Almost Sold Out", in the served markup so the

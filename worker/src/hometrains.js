@@ -6,10 +6,24 @@ export const HOME_TRAINS_ON = true;
 export const RIDES_URL = "/train-museums?show=rides#find";
 
 const SWAPS = [
-  [/(<span class="rtt-panel__title-sub">)[^<]*(<\/span>)/, "Train experiences for families"],
+  [/(<span class="rtt-panel__title-sub">)[^<]*(<\/span>)/, "Real train experiences for families"],
   [/(<p class="rtt-panel__byline">)[^<]*(<\/p>)/, "A free family guide to train experiences, inspired by Kelsey Lizée Cecil's picture book Rally Takes The Train, illustrated by Leslie Dunn"],
   [/(<p class="rtt-panel__lede">)[^<]*(<\/p>)/, "Find train rides near you, visit real train museums, and plan train experiences with your kids."],
 ];
+// Dec 29 2026: the title and description on Google and on shared links (Matt's own title)
+export const HOME_TITLE = "Train Rides, Museums & Family Trips | Rally Takes the Train";
+export const HOME_DESC = "Free family guide to train experiences: train rides near you, 650 train museums and Amtrak trips with kids. From the book Rally Takes the Train.";
+function homeHead(html) {
+  const e = (t) => t.replace(/&/g, "&amp;"), T = e(HOME_TITLE), D = e(HOME_DESC), k = html.indexOf("</head>");
+  if (k < 0) return html;
+  const head = html.slice(0, k)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${T}</title>`)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title"|itemprop="name") content=")[^"]*/g, (m, a) => a + T)
+    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")[^"]*/g, (m, a) => a + D);
+  // the page's own schema: its name and description say the same
+  return head + html.slice(k).replace(/("@type":"WebPage","@id":"https:\/\/www\.rallytakesthetrain\.com\/#webpage","url":"https:\/\/www\.rallytakesthetrain\.com\/","name":")[^"]*(","description":")[^"]*/, (m, a, b) => a + HOME_TITLE + b + HOME_DESC);
+}
+
 const BTNS = `<div class="rh-hero__btns">
       <a class="rh-hero__btn" href="${RIDES_URL}">Find train experiences</a>
       <a class="rh-hero__btn rh-hero__btn--alt" href="/train-trips-with-kids">Train trips with kids</a>
@@ -17,7 +31,10 @@ const BTNS = `<div class="rh-hero__btns">
 
 export function homeTrains(html, on = HOME_TRAINS_ON) {
   const src = String(html || "");
-  if (!on) return src;
+  if (!on || !src.includes('<div class="rh-hero rtt-panel"')) return src;
+  return homeHead(heroWords(src));
+}
+function heroWords(src) {
   const a = src.indexOf('<div class="rh-hero rtt-panel"'); if (a < 0) return src;
   const b = src.indexOf('<div class="rh-hero__art"', a); if (b < 0) return src;
   let hero = src.slice(a, b);

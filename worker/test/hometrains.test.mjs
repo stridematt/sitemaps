@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { homeTrains, museumRides, RIDES_URL } from "../src/hometrains.js";
+import { homeTrains, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const HERO = `<main><div class="rh-hero rtt-panel" style="--rh-gut: 360px"><div class="rh-hero__copy"><h1 class="rtt-panel__title"><span class="rtt-panel__title-main">Rally Takes <em>the</em> Train</span>
 <span class="rtt-panel__title-sub">Holiday magic and real train adventures for families</span></h1><p class="rtt-panel__byline">A free family holiday and train guide</p>
@@ -9,13 +9,18 @@ const HERO = `<main><div class="rh-hero rtt-panel" style="--rh-gut: 360px"><div 
 t("home hero: train experiences, no Christmas, the rest of the page untouched", () => {
   const o = homeTrains(HERO, true), hero = o.slice(0, o.indexOf("rh-hero__art"));
   assert.doesNotMatch(hero, /Christmas|Holiday/i);
-  assert.match(hero, /title-sub">Train experiences for families</);
+  assert.match(hero, /title-sub">Real train experiences for families</);
   assert.ok(hero.includes(`href="${RIDES_URL}">Find train experiences</a>`) && hero.includes('href="/train-trips-with-kids">Train trips with kids</a>'));
   assert.ok(hero.includes("Rally Takes <em>the</em> Train") && hero.includes("Read the first pages free"));
   assert.ok(o.endsWith('<div class="rh-hero__art">art</div></div><p>Christmas magic for kids</p></main>'));
   assert.equal(homeTrains(o, true), o, "same result twice");
   assert.equal(homeTrains(HERO, false), HERO, "off: untouched");
   assert.equal(homeTrains("<p>x</p>", true), "<p>x</p>");
+});
+t("home title and description, for Google and shared links", () => {
+  assert.equal(HOME_TITLE, "Train Rides, Museums & Family Trips | Rally Takes the Train"); assert.ok(HOME_TITLE.length <= 60 && HOME_DESC.length <= 155);
+  const o = homeTrains('<head><title>Old</title><meta property="og:title" content="Old"><meta name="description" content="Old"></head>' + HERO, true);
+  assert.ok(o.includes("<title>Train Rides, Museums &amp; Family Trips | Rally Takes the Train</title>") && !o.includes("Old"));
 });
 const HUB = `<body><script type="application/json" id="rtt-mh-data">{"p":[{"n":"A","g":"rides free"},{"n":"B","g":"history"},{"n":"C","g":"free rides"}]}</script>
 <section id="find"><label id="rtt-mh-l">Where are you starting from?</label><p>All 650</p></section><div class="rtt-mh-chips"><button data-f="rides" aria-pressed="false">Train rides</button></div>

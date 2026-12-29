@@ -102,6 +102,7 @@ jobs:
           node test/viatorbanner.test.mjs || rc=1
           node test/livelink.test.mjs || rc=1
           node test/hometrains.test.mjs || rc=1   # Dec 28 2026: the home hero and the museum hub on rides only
+          node test/trainnav.test.mjs || rc=1   # Dec 29 2026: the train header, and train museums in the search
           node test/giftperf.test.mjs || rc=1
           node --no-warnings test/uniqueness.test.mjs || rc=1
           node --no-warnings test/guidepage.test.mjs || rc=1
