@@ -12,7 +12,7 @@ const SWAPS = [
 ];
 // Dec 29 2026: the title and description on Google and on shared links (Matt's own title)
 export const HOME_TITLE = "Train Rides, Museums & Family Trips | Rally Takes the Train";
-export const HOME_DESC = "Free family guide to train experiences: train rides near you, 650 train museums and Amtrak trips with kids. From the book Rally Takes the Train.";
+export const HOME_DESC = "Find train rides near you, 650 train museums and Amtrak trips with kids. A free guide to train experiences, from our family to yours.";
 function homeHead(html) {
   const e = (t) => t.replace(/&/g, "&amp;"), T = e(HOME_TITLE), D = e(HOME_DESC), k = html.indexOf("</head>");
   if (k < 0) return html;

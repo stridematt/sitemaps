@@ -122,6 +122,7 @@ const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", XP.href
    Dogs on Trains is in the footer only (Matt).
    For Christmas 2027 set TRAIN_NAV to false: the Christmas header comes back as it was. */
 import { trainBar } from "./trainbar.js";
+import { siteGraph } from "./sitegraph.js";
 export const TRAIN_NAV = true;
 /* Dec 29 2026 (Matt: "remove christmas live and hogwarts express history buttons"): on the train header, no Christmas
    Live button or Hogwarts Express History pill beside the search, and no Christmas Live card in the phone menu. The
@@ -534,6 +535,7 @@ export function hnInject(html, path) {
   // "Decorating?" to the decorations guide, already in the served markup so the first frame shows it; the script's
   // decor() does the same for any copy this misses. Only header markup matches (the data-animation-role attribute or
   // the phone menu's item-content div), never the footer or a page's own links.
+  html = siteGraph(html, p);   // Dec 29 2026: the site is a train discovery platform (structured data)
   html = trainFoot(trainNav(html, p));
   html = html.replace(/<a href="\/christmas-eve-tracker"(\s+data-animation-role="header-element")\s*>\s*Rally(?:'|&#39;|&#x27;|&rsquo;|\u2019)s Christmas Countdown\s*<\/a>/g, '<a href="' + DECOR.href + '"$1>' + DECOR.label + "</a>");
   html = html.replace(/<a href="\/christmas-eve-tracker"\s*>(\s*<div class="header-menu-nav-item-content">)\s*Rally(?:'|&#39;|&#x27;|&rsquo;|\u2019)s Christmas Countdown\s*(<\/div>)/g, '<a href="' + DECOR.href + '">$1' + DECOR.label + "$2");
