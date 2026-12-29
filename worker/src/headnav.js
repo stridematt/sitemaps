@@ -121,6 +121,10 @@ const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", XP.href
    Dogs on Trains is in the footer only (Matt).
    For Christmas 2027 set TRAIN_NAV to false: the Christmas header comes back as it was. */
 export const TRAIN_NAV = true;
+/* Dec 29 2026 (Matt: "remove christmas live and hogwarts express history buttons"): on the train header, no Christmas
+   Live button or Hogwarts Express History pill beside the search, and no Christmas Live card in the phone menu. The
+   pages stay published; the Harry Potter article is still under More. true brings both back. */
+export const TRAIN_LIVE = false;
 const TR_MAIN = [
   ["/train-museums?show=rides#find", "Train Experiences", '<span class="rtt-hn-sh">Train&nbsp;</span>Experiences'],
   ["/train-museums", "Train Museums", '<span class="rtt-hn-sh">Train&nbsp;</span>Museums'],
@@ -146,16 +150,16 @@ export function trainNav(html, path) {
   const on = (h) => h === p, cur = (h) => (on(h) ? ' aria-current="page"' : "");
   const row = ([h, t, s], more) => `<div class="header-nav-item header-nav-item--collection${on(h) ? " header-nav-item--active" : ""}"${more ? " data-hn-more" : ""}><a href="${h}" data-animation-role="header-element"${cur(h)}>${more ? t : s}</a></div>`;
   const item = ([h, t]) => `<div class="container header-menu-nav-item header-menu-nav-item--collection${on(h) ? " header-menu-nav-item--active" : ""}"><a href="${h}"${cur(h)}><div class="header-menu-nav-item-content">${t}</div></a></div>`;
-  // Christmas Live's own item stays: it is the button beside the search (computer) and the card in the phone menu
+  // With TRAIN_LIVE, Christmas Live's own item stays: it is the button beside the search (computer) and the card in the phone menu
   const LIVE = /<div class="[^"]*header-(?:menu-)?nav-item[^"]*">\s*<a\b[^>]*href="\/christmas-live-around-the-world[^"]*"[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*<\/div>/;
   html = html.replace(/<nav class="header-nav-list">((?:(?!<\/nav>)[\s\S])*)<\/nav>/g, (m, inner) => {
     if (!inner.includes('href="/christmas-train-rides"')) return m;
-    const l = LIVE.exec(inner);
+    const l = TRAIN_LIVE && LIVE.exec(inner);
     return '<nav class="header-nav-list" data-hn-tr="1">' + (l ? l[0] : "") + TR_MAIN.map((x) => row(x)).join("") + TR_MORE.map((x) => row(x, 1)).join("") + "</nav>";
   });
   html = html.replace(/<div class="header-menu-nav-wrapper">(\s*(?:<div class="container header-menu-nav-item[^"]*">\s*<a\b(?:(?!<\/a>)[\s\S])*<\/a>\s*<\/div>\s*)+)/g, (m, inner) => {
     if (!inner.includes('href="/christmas-train-rides"')) return m;
-    const l = LIVE.exec(inner);
+    const l = TRAIN_LIVE && LIVE.exec(inner);
     return '<div class="header-menu-nav-wrapper" data-hn-tr="1">' + (l ? l[0] : "") + TR_MAIN.map(item).join("") + TR_MORE.map(item).join("");
   });
   return html;

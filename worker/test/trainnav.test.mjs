@@ -16,10 +16,10 @@ assert.equal(TRAIN_NAV, true);
   assert.equal(list.querySelector("a").getAttribute("href"), "/train-museums?show=rides#find");
   assert.deepEqual(t(list.querySelectorAll(".rtt-hn-pop a")), ["The Book", "Harry Potter", "Christmas Events", "Christmas Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog", "Start my Christmas plan"]);
   assert.deepEqual(t(list.querySelectorAll('[aria-current="page"]')), ["Our Story"]);
-  assert.ok(d.querySelector(".rtt-hn-live a[href*='christmas-live']"), "Christmas Live keeps its button");
+  assert.ok(!d.querySelector(".rtt-hn-live, #header a[href*='christmas-live'], [data-pass-nav]"), "no Christmas Live or Hogwarts Express button");
   const m = d.querySelector(".header-menu-nav-wrapper");
   assert.deepEqual([...m.children].map((x) => x.classList.contains("rtt-hn-h") ? "#More" : t([x])[0]).filter((x) => !/Christmas Live/.test(x)), ["Train Experiences", "Train Museums", "Amtrak with Kids", "Our Story", "Christmas Trains", "#More", "The Book", "Harry Potter", "Christmas Events", "Christmas Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog", "Start my Christmas plan"]);
-  assert.ok(d.querySelector('.header-menu a[href*="christmas-live"]'), "and its card in the phone menu");
+  assert.ok(!d.querySelector('.header-menu a[href*="christmas-live"]'), "nor a card in the phone menu");
   assert.ok(!d.querySelector('#header a[href="/dogs-on-trains"],.header-menu a[href="/dogs-on-trains"]'), "Dogs on Trains is in the footer only");
   assert.ok(!/Almost Sold Out/.test(d.querySelector("#header").textContent)); w.close(); }
 { const w = await open("de", "/weihnachten-mit-kindern/berlin"); assert.equal(t(w.document.querySelectorAll(".header-nav-list > .header-nav-item > a"))[0], "Christmas Trains - Almost Sold Out", "other languages keep the Christmas header"); w.close(); }
