@@ -1,0 +1,10 @@
+{
+ "_note": "Read by hand Dec 29 2026, against the page's own words. Slug prefix, then the right answer; null removes an entry whose sentence does not answer the question.",
+ "wheelchair": {"limited": ["inland-northwest","mt-rainier","oregon-coast","southern-california","sumpter-valley","fort-smith-trolley","georgia-coastal","hocking-valley","kentucky-railway-museum","kirby-family","leadville","little-river","los-angeles-live","northern-ohio","pacific-coast-railroad","railroad-museum-of-long","coopersville","east-broad-top","west-chester","western-maryland-scenic","white-pass","blue-ridge-scenic","florida-railroad-museum","rockhill","tweetsie","baltimore-and-ohio-ellicott","texas-transportation","cuyahoga"],
+  "yes": ["union-pacific-railroad-museum","dennison","michigan-iron","national-toy-train","sky-railway"],
+  "null": ["delaware-and-ulster","lebanon-mason","marshall-steam","oil-creek","south-park","three-rivers","minnesota-transportation","yaquina","zanesville","nevada-northern","nevada-state-railroad-museum-boulder","pacific-southwest","bluegrass","baltimore-streetcar","austin-steam","texas-railroad-history","cape-cod"]},
+ "stroller": {"limited": ["california-state-railroad","northwest-railway","n-c-transportation","mid-continent","potomac-eagle","walkersville"],
+  "yes": ["cole-land","durham-museum","prairie-village"],
+  "null": ["derry-station","memphis-railroad","monterey","cody-park","old-depot","virginia-railway-express","rusk-county","grand-canyon","berkshire"]},
+ "dogs": {"limited": ["martinsburg"]}
+}
