@@ -640,3 +640,23 @@ written in the page's language (`LIVE_WORDS`, 15 languages) with a button for ea
 with the slot under it. Folder index pages have no banner and no card. Later on Dec 24 the Harry Potter box took its place
 (`src/hp-box.js`, words in `src/hp-words.js`), until Feb 8 2027. While someone watches in the card, the pop-up and the
 church link's stream view stay away (`window.__lvOn`).
+
+## No house ads on any page (Dec 29 2026)
+
+Matt: "I want all house ads removed from the site and the cloudflare worker deleted", every slot to Mediavine.
+
+- **The rally-house-ad banner** ("The picture book behind it all") took over the first ad slot (`aside.rtt-ad--ftop`) on
+  English pages and folded the Mediavine ad in it to 0px. Its loader and style are in Squarespace's header ("Rally house
+  ad, site-wide"). `SITE_DIET` (index.js) now leaves both out of every page, so the slot is Mediavine's again.
+- **Also left out everywhere:** the Amazon, Prime, Audible and decor cards ("RTT book ads between events", footer), the
+  Kindle+ and Prime cards on event and city pages ("RTT Black Friday top card", header) and the house promos.
+- **Cards written in a page** become Mediavine slots (`mvNoHouse`), including the gift pick on event pages (`.rvx-gift`).
+- **Licensed Polar Express rides** had their own copy of the banner, built from the same Worker
+  (`/christmas-train-rides/polar-ad.js`). It is now a Mediavine slot; the trademark line stays.
+- **Christmas Live:** the Audible and Prime cards after Matt's story are now a Mediavine slot (`rlg-mv0`).
+- Not changed: pages with ads off on purpose (the homepage, /ad-free, kids pages, `MV_OFF_PATHS`) get no new slots.
+
+**Order for deleting the `rally-house-ad` Worker:** merge, let it deploy, purge the cache, check live pages, delete the
+Worker. Deleted first, English pages would keep an empty 344 to 600px gap at the top slot. `rtt-house-ad` is an unused
+"Hello World" Worker. Then delete the "Rally house ad, site-wide" block from Squarespace's header, so a page served
+without the Worker does not ask for a file that is gone.

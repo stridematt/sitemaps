@@ -21,10 +21,10 @@ t('three slots, each once, each between two sections and never inside one', () =
   assert.ok(out.includes('</section>' + LIVE_MV(3) + LIVE_HUBS_HTML), 'after the questions, before the guides');
   for (const k of [1, 2, 3]) { const i = out.indexOf(LIVE_MV(k)); assert.ok(out.slice(i - 10, i) === '</section>' && out.slice(i + LIVE_MV(k).length).startsWith('<section'), 'slot ' + k + ' sits between sections'); }
 });
-t('nothing next to Matt\'s story or the photos', () => {
+t('one slot after Matt\'s story, where the Audible and Prime cards were until Dec 29 2026; none inside it', () => {
   const i = out.indexOf(LIVE_STORY_HTML); assert.ok(i > 0);
   assert.ok(!LIVE_STORY_HTML.includes('mv-ad-slot'));
-  assert.ok(!out.slice(i + LIVE_STORY_HTML.length, i + LIVE_STORY_HTML.length + 60).includes('rlg-mv'), 'the house cards follow the story, not a slot');
+  assert.ok(out.slice(i + LIVE_STORY_HTML.length).startsWith(LIVE_MV(0)) && !out.includes('rtt-live-ad"'), 'a Mediavine slot, no house cards');
 });
 t('runs once', () => assert.equal(liveBelow(out), out));
 console.log('\n' + n + ' passed');

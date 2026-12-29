@@ -58,7 +58,7 @@ assert.equal(bookSwap("media=https%3A%2F%2Fres.cloudinary.com%2Fhxoymedx%2Fimage
 assert.equal(bookSwap("https://res.cloudinary.com/cuh5ii34/video"), ours + "cuh5ii34/video");
 assert.equal(bookSwap("https://res.cloudinary.com/somebody/image"), "https://res.cloudinary.com/somebody/image", "other people's accounts are left alone");
 assert.equal(bookSwap(`<link rel="preconnect" href="https://res.cloudinary.com" crossorigin><b>`), "<b>");
-assert.ok(bookScripts(`<script src="https://rally-house-ad.billowing-wave-c5de.workers.dev/ad.js" defer>`).includes(`src="${ours}js/ad.js" defer`));
+assert.ok(bookScripts(`<script src="https://rally-social.billowing-wave-c5de.workers.dev/embed.js" defer>`).includes(`src="${ours}js/embed.js" defer`));
 assert.ok(bookScripts(`src="https://static1.squarespace.com/static/6219161966192064132104f7/t/6af31d233198d831159a8e19/1794317603135/rtt-site-v1.js"`).includes(`${ours}js/site/6af31d233198d831159a8e19/1794317603135/rtt-site-v1.js`));
 
 // serving
@@ -76,6 +76,6 @@ assert.equal((await bookImage(BOOK_IMG_PREFIX + "image/upload/v1/none.png", req(
 { const v = BOOK_IMG_PREFIX + "cuh5ii34/video/upload/q_auto,w_540/v1/rally-cover-painting-timelapse.mp4";
   for (let i = 0; i < 2; i++) { const a = await bookImage(v, req({ range: "bytes=0-1" }), ctx, env, f); assert.equal(a.status, 206); assert.equal(a.headers.get("content-range"), "bytes 0-1/4000"); assert.equal((await a.arrayBuffer()).byteLength, 2); }
   const b = await bookImage(v, req({ range: "bytes=3990-" }), ctx, env, f); assert.equal((await b.arrayBuffer()).byteLength, 10); assert.equal((await bookImage(v, req(), ctx, env, f)).status, 200); assert.equal((await bookImage(v, req({ range: "bytes=9000-" }), ctx, env, f)).status, 416); }
-{ const a = await bookScript(BOOK_IMG_PREFIX + "js/ad.js", req(), ctx, async () => new Response(`x="https://${c}image/a.png"`)); assert.equal(await a.text(), `x="${ours}image/a.png"`);
-  assert.equal((await bookScript(BOOK_IMG_PREFIX + "js/ad.js", req(), ctx, async () => new Response("", { status: 500 }))).status, 302, "a script that cannot be fetched loads from where it was"); assert.equal((await bookScript(BOOK_IMG_PREFIX + "js/other.js", req(), ctx)).status, 404); }
+{ const a = await bookScript(BOOK_IMG_PREFIX + "js/embed.js", req(), ctx, async () => new Response(`x="https://${c}image/a.png"`)); assert.equal(await a.text(), `x="${ours}image/a.png"`);
+  assert.equal((await bookScript(BOOK_IMG_PREFIX + "js/embed.js", req(), ctx, async () => new Response("", { status: 500 }))).status, 302, "a script that cannot be fetched loads from where it was"); assert.equal((await bookScript(BOOK_IMG_PREFIX + "js/other.js", req(), ctx)).status, 404); }
 console.log("bookimg: all passed");

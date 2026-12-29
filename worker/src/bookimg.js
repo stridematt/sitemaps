@@ -188,7 +188,7 @@ export async function bookImage(pathname, request, ctx, env, f = fetch) {
 
 /* ---------- the addresses, changed on the way out ---------- */
 const OURS = "www.rallytakesthetrain.com";
-const JS = { "ad.js": "https://rally-house-ad.billowing-wave-c5de.workers.dev/ad.js", "embed.js": "https://rally-social.billowing-wave-c5de.workers.dev/embed.js" };
+const JS = { "embed.js": "https://rally-social.billowing-wave-c5de.workers.dev/embed.js" };
 const SQ_JS = /^site\/([a-f0-9]{24}\/\d{13})\/rtt-site-v1\.js$/;
 export function bookSwap(s) {
   if (typeof s !== "string") return s;
@@ -200,7 +200,7 @@ export function bookSwap(s) {
   }
   return s;
 }
-// pages and inline loaders: the three outside scripts through /img/book/js/
+// pages and inline loaders: the two outside scripts through /img/book/js/
 export function bookScripts(s) {
   if (typeof s !== "string") return s;
   for (const k of Object.keys(JS)) if (s.includes(JS[k])) s = s.split(JS[k]).join(SITE + BOOK_IMG_PREFIX + "js/" + k);

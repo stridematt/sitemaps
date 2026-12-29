@@ -326,8 +326,8 @@ export function mvOff(html, p) {
      page had stays and Mediavine fills it (none goes right next to another Mediavine slot; that one is just taken out),
    - the banner slot, the Rally Shop card, the sticky book bar and the house promos are taken out,
    - a style hides all of them from the first paint, so nothing flashes or jumps.
-   Every other page keeps its house ads. Code injection is untouched: deleting MV_NOHOUSE here brings them back.
-   test/mediavine.test.mjs */
+   Code injection is untouched. Since Dec 29 2026 every other page is without house ads too (MV_NOHOUSE_ALL, below).
+   test/nohouse.test.mjs */
 export const MV_NOHOUSE = `<style id="rtt-mv-nohouse">aside.rtt-ad--book,aside.rtt-ad--gg,aside.rtt-ad--gift,aside.rtt-ad--lf,aside.rtt-ad--city:not(.rtt-ad--mv),aside.rtt-ad--x,aside.rtt-gift,aside.rtt-sticky,.rtt-house{display:none!important}</style>
 <script data-cfasync="false" id="rtt-mv-nohouse-js">(function(w,d){
 var SWAP="aside.rtt-ad--book,aside.rtt-ad--gg,aside.rtt-ad--gift,aside.rtt-ad--lf,aside.rtt-ad--city",DROP="aside.rtt-ad--x,aside.rtt-gift,aside.rtt-sticky,.rtt-house",q=0;
@@ -338,14 +338,32 @@ l=d.querySelectorAll(SWAP);for(i=0;i<l.length;i++){var e=l[i];if(mv(e))continue;
 if(mv(e.previousElementSibling)||mv(e.nextElementSibling))e.remove();else e.replaceWith(mk())}}
 sweep();try{var mo=new MutationObserver(function(){if(!q){q=1;(w.requestAnimationFrame||setTimeout)(sweep)}});mo.observe(d.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();sweep()},60000)}catch(e){}
 })(window,document);</script>`;
-export function mvNoHouse(html) {
+/* Dec 29 2026 (Matt: "I want all house ads removed from the site ... and all of those ad slots replaced with mediavine ads"):
+   every page now, not only the city guides. The scripts that drew the house ads (the rally-house-ad banner, the Amazon
+   cards between events and on event pages, the house promos) are left out of every page by SITE_DIET in index.js, so on
+   the other pages nothing arrives late and MV_NOHOUSE_ALL needs no observer: it clears what is written in the page itself
+   (the gift pick on event pages, .rvx-gift) once the page is parsed, before place() spaces the new slots, and puts a
+   Mediavine slot where a card sat. The homepage, the ad-free page and the train pages with ads off get the style alone.
+   test/nohouse.test.mjs */
+const HOUSE_SWAP = "aside.rtt-ad--book,aside.rtt-ad--gg,aside.rtt-ad--gift,aside.rtt-ad--lf,.rvx-gift";
+const HOUSE_DROP = "aside.rtt-gift,aside.rtt-sticky,.rtt-house,.rtt-house-ad,.rtt-ad-gifts";
+export const MV_NOHOUSE_CSS = `<style id="rtt-mv-nohouse">${HOUSE_SWAP},${HOUSE_DROP}{display:none!important}</style>`;
+export const MV_NOHOUSE_ALL = `<script data-cfasync="false" id="rtt-mv-nohouse-js">(function(w,d){
+function mv(e){return !!(e&&e.matches&&e.matches("aside.mv-ad-slot,aside.rtt-ad--mv"))}
+function sweep(){[].forEach.call(d.querySelectorAll("${HOUSE_DROP}"),function(e){e.remove()});
+[].forEach.call(d.querySelectorAll("${HOUSE_SWAP}"),function(e){if(mv(e.previousElementSibling)||mv(e.nextElementSibling))return e.remove();
+var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-ad-slot";a.setAttribute("aria-label","Advertisement");e.replaceWith(a)})}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",sweep);else sweep();
+})(window,document);</script>`;
+export function mvNoHouse(html, p = "") {
   let out = String(html);
-  if (!out.includes('<section class="rtt-pe-ride') || out.includes('id="rtt-mv-nohouse"')) return out;
+  if (out.includes('id="rtt-mv-nohouse"')) return out;
   const h = out.indexOf("</head>"), b = out.indexOf("<body");
   if (h < 0 || b < 0) return out;
-  const be = out.indexOf(">", b) + 1;
-  const [css, js] = MV_NOHOUSE.split("\n<script");
-  out = out.slice(0, be) + "<script" + js + out.slice(be);
+  const be = out.indexOf(">", b) + 1, guide = out.includes('<section class="rtt-pe-ride');
+  let [css, js] = MV_NOHOUSE.split("\n<script"); js = "<script" + js;
+  if (!guide) { css = MV_NOHOUSE_CSS; js = p === "/" || p === "/ad-free" || MV_OFF_PATHS.has(p) ? "" : MV_NOHOUSE_ALL; }
+  out = out.slice(0, be) + js + out.slice(be);
   return out.slice(0, h) + css + out.slice(h);
 }
 
@@ -353,7 +371,7 @@ export function mvInject(html, p) {
   let out = fcOnce(String(html));   // Dec 14 2026: the consent library once (fcOnce, below)
   if (!out.includes("</body>")) return out;
   if (!out.includes('id="rtt-mv-af"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + MV_AF + out.slice(h); }
-  out = mvNoHouse(mvPrivacy(mvLangPage(mvLangHub(mvChurchForm(mvOrganizer(out, p), p), p), p), p));   // Dec 18 2026: city guides carry no house ads
+  out = mvNoHouse(mvPrivacy(mvLangPage(mvLangHub(mvChurchForm(mvOrganizer(out, p), p), p), p), p), p);   // no house ads: city guides Dec 18 2026, every page Dec 29
   if (MV_OFF_PATHS.has(p)) return mvOff(out, p);   // Dec 18 2026: no Mediavine ads on the 27 advertised train pages
   if (p === "/") {
     const i = out.indexOf(MV_HOME_SKIP);
