@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://www.rallytakesthetrain.com/#video-christmas-eve-live",
+  "name": "Christmas Eve Tracker LIVE 2026: Rally the Corgi's Christmas Train",
+  "description": "Live Christmas Eve tracker and Christmas countdown for kids. Rally the corgi rides his Christmas Train around the world, streaming live on YouTube all Christmas Eve and Christmas Day in English, Spanish, Portuguese, Japanese, French and German.",
+  "thumbnailUrl": [
+    "https://i.ytimg.com/vi/loEZs7TU8jc/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/loEZs7TU8jc/hqdefault.jpg"
+  ],
+  "uploadDate": "2026-11-18T14:48:11-08:00",
+  "embedUrl": "https://www.youtube.com/embed/loEZs7TU8jc",
+  "url": "https://www.youtube.com/watch?v=loEZs7TU8jc",
+  "isFamilyFriendly": true,
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@id": "https://www.rallytakesthetrain.com/#org"
+  },
+  "about": {
+    "@id": "https://www.rallytakesthetrain.com/christmas-eve-tracker#app"
+  },
+  "isPartOf": {
+    "@id": "https://www.rallytakesthetrain.com/#webpage"
+  },
+  "publication": {
+    "@type": "BroadcastEvent",
+    "name": "Rally's Christmas Eve Express 2026, live on YouTube",
+    "isLiveBroadcast": true,
+    "startDate": "2026-11-18T22:48:33+00:00",
+    "endDate": "2026-12-26T12:00:00+00:00"
+  }
+}

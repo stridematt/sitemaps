@@ -1,0 +1,319 @@
+<!-- Rally's Christmas Eve Express, the home page section from Christmas 2026. Saved Dec 29 2026. See README.md in this folder. -->
+<style>
+.rh-season--eve { box-sizing: border-box; display: grid; font-family: Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.rh-season--eve *, .rh-season--eve *::before { box-sizing: border-box; }
+.rh-eve { grid-column: 1 / -1; position: relative; overflow: hidden; margin-top: clamp(28px, 4vw, 56px); padding: clamp(28px, 4.4vw, 64px) clamp(22px, 4.4vw, 64px) clamp(26px, 3.4vw, 44px); border-radius: 28px; color: rgb(251, 245, 234); scroll-margin-top: 100px; background: radial-gradient(circle at 12% 18%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1.2px, rgba(255, 255, 255, 0) 1.8px), radial-gradient(circle at 31% 62%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(255, 255, 255, 0) 1.6px), radial-gradient(circle at 47% 12%, rgb(246, 217, 160) 0px, rgb(246, 217, 160) 1.4px, rgba(246, 217, 160, 0) 2px), radial-gradient(circle at 58% 44%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.9px, rgba(255, 255, 255, 0) 1.5px), radial-gradient(circle at 71% 78%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1.1px, rgba(255, 255, 255, 0) 1.7px), radial-gradient(circle at 86% 9%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1.2px, rgba(255, 255, 255, 0) 1.8px), radial-gradient(circle at 93% 55%, rgb(246, 217, 160) 0px, rgb(246, 217, 160) 1px, rgba(246, 217, 160, 0) 1.6px), radial-gradient(circle at 22% 88%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.9px, rgba(255, 255, 255, 0) 1.5px), radial-gradient(circle at 5% 52%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.8px, rgba(255, 255, 255, 0) 1.4px), radial-gradient(circle at 39% 34%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.8px, rgba(255, 255, 255, 0) 1.4px), radial-gradient(circle at 66% 20%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 0.8px, rgba(255, 255, 255, 0) 1.4px), radial-gradient(60% 80% at 82% 0%, rgba(70, 96, 160, 0.55), rgba(70, 96, 160, 0) 70%), linear-gradient(rgb(19, 28, 51) 0%, rgb(27, 39, 71) 100%); }
+.rh-eve__in { position: relative; display: grid; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); gap: clamp(24px, 4.6vw, 64px); align-items: start; }
+.rh-eve__art { display: none; position: relative; }
+.rh-season .rh-eve h3 { margin: 0px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(34px, 4.6vw, 62px); line-height: 1; letter-spacing: -0.02em; color: rgb(251, 245, 234); text-wrap: balance; }
+.rh-eve__lede { margin: 18px 0px 0px; max-width: 34em; font-size: clamp(17px, 1.5vw, 19.5px); line-height: 1.6; color: rgba(251, 245, 234, 0.92); }
+.rh-eve__tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 28px 0px 0px; padding: 5px; border-radius: 999px; border: 1px solid rgba(251, 245, 234, 0.28); background: rgba(251, 245, 234, 0.06); }
+.rh-eve__tabs[hidden] { display: none; }
+.rh-eve__tabs button { min-height: 44px; padding: 10px 20px; border: 0px; border-radius: 999px; background: none; color: rgb(251, 245, 234); font: 800 15.5px / 1.2 Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; cursor: pointer; }
+.rh-eve__tabs button:hover { background: rgba(251, 245, 234, 0.12); }
+.rh-eve__tabs button[aria-pressed="true"] { background: rgb(251, 245, 234); color: rgb(23, 34, 63); }
+.rh-eve__tabs button:focus-visible { outline: 3px solid rgb(246, 217, 160); outline-offset: 3px; }
+.rh-eve__when { margin: 28px 0px 10px; font-size: 16.5px; font-weight: 800; color: rgb(246, 217, 160); text-wrap: balance; }
+.rh-eve__tabs + .rh-eve__when { margin-top: 18px; }
+.rh-eve__sub { margin: -2px 0px 10px; font-size: 16.5px; font-weight: 800; color: rgb(251, 245, 234); }
+.rh-eve__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); white-space: nowrap; border: 0px; }
+.rh-eve__sec b { color: rgb(246, 217, 160) !important; }
+.rh-eve__count li[hidden] { display: none; }
+.rh-eve__count { list-style: none; margin: 0px; padding: 0px; display: flex; gap: clamp(10px, 1.6vw, 18px); }
+.rh-eve__count li { min-width: clamp(78px, 8.4vw, 112px); padding: 14px 12px 12px; text-align: center; border-radius: 16px; background: rgba(251, 245, 234, 0.08); border: 1px solid rgba(251, 245, 234, 0.2); }
+.rh-eve__count b { display: block; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(34px, 4vw, 54px); line-height: 1; color: rgb(251, 245, 234); font-variant-numeric: tabular-nums; }
+.rh-eve__count span { display: block; margin-top: 6px; font-size: 13.5px; font-weight: 700; color: rgba(251, 245, 234, 0.75); }
+.rh-eve__local { margin: 12px 0px 0px; font-size: 15px; color: rgba(251, 245, 234, 0.8); }
+.rh-eve__go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; }
+.rh-eve__btn { display: inline-flex; align-items: center; justify-content: center; padding: 17px 34px; border-radius: 999px; background: rgb(238, 123, 108); font-size: 17px; font-weight: 800; transition: background 0.18s; color: rgb(43, 38, 34) !important; text-decoration: none !important; }
+.rh-eve__btn:hover { background: rgb(246, 217, 160); }
+.rh-eve a:focus-visible { outline: 3px solid rgb(246, 217, 160); outline-offset: 3px; border-radius: 999px; }
+.rh-eve__go span { font-size: 15px; line-height: 1.45; color: rgba(251, 245, 234, 0.8); max-width: 20em; }
+.rh-eve__win { position: relative; overflow: hidden; aspect-ratio: 900 / 650; }
+.rh-eve__win img { position: absolute; left: 0px; top: 0px; width: 100%; height: auto; max-width: none; display: block; }
+.rh-eve__video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: rgb(13, 19, 38); box-shadow: rgba(246, 217, 160, 0.5) 0px 0px 0px 1px, rgba(246, 217, 160, 0.2) 0px 0px 70px; }
+.rh-eve__video iframe { position: absolute; inset: 0px; width: 100%; height: 100%; border: 0px; display: block; }
+.rh-eve__poster { position: absolute; inset: 0px; display: block; color: rgb(43, 38, 34) !important; text-decoration: none !important; }
+.rh-eve__poster img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rh-eve__play { position: absolute; left: 50%; top: 50%; z-index: 1; width: 62px; height: 62px; margin: -31px 0px 0px -31px; border-radius: 50%; display: grid; place-items: center; background: rgb(255, 253, 248); box-shadow: rgba(0, 0, 0, 0.6) 0px 14px 34px -10px; transition: transform 0.2s; }
+.rh-eve__play svg { margin-left: 3px; }
+.rh-eve__poster:hover .rh-eve__play { transform: scale(1.06); }
+.rh-eve__poster:focus-visible { outline: 3px solid rgb(246, 217, 160); outline-offset: 3px; border-radius: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .rh-eve__play { transition: none; }
+}
+.rh-season .rh-eve__watch h4 { margin: 26px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.15; letter-spacing: -0.01em; color: rgb(246, 217, 160); }
+.rh-eve__ytp { margin: 0px; max-width: 34em; font-size: 16.5px; line-height: 1.55; color: rgba(251, 245, 234, 0.92); }
+.rh-eve__ytbtn { display: inline-flex; align-items: center; justify-content: center; margin-top: 18px; padding: 16px 30px; border-radius: 999px; background: rgb(251, 245, 234); font-size: 17px; font-weight: 800; transition: background 0.18s; color: rgb(23, 34, 63) !important; text-decoration: none !important; }
+.rh-eve__ytbtn:hover { background: rgb(246, 217, 160); }
+.rh-eve__remind { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(246, 217, 160, 0.34); }
+.rh-eve__remind[hidden] { display: none; }
+.rh-eve__remind label { display: block; font-size: 16.5px; font-weight: 800; line-height: 1.4; color: rgb(251, 245, 234); text-wrap: balance; }
+.rh-eve__remind-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rh-eve__remind input { flex: 1 1 210px; min-width: 0px; height: 54px; padding: 0px 20px; border-radius: 999px; border: 2px solid rgba(251, 245, 234, 0.6); background: rgb(251, 245, 234); color: rgb(23, 34, 63); font: 700 17px / 1.2 Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; appearance: none; }
+.rh-eve__remind input::placeholder { color: rgb(92, 99, 121); opacity: 1; font-weight: 600; }
+.rh-eve__remind input:focus-visible { outline: 3px solid rgb(246, 217, 160); outline-offset: 3px; }
+.rh-eve__remind input[aria-invalid="true"] { border-color: rgb(255, 180, 168); box-shadow: rgba(255, 180, 168, 0.35) 0px 0px 0px 3px; }
+.rh-eve__remind button { flex: 1 0 auto; height: 54px; padding: 0px 26px; border: 0px; border-radius: 999px; background: rgb(246, 217, 160); color: rgb(23, 34, 63); font: 800 17px / 1 Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; cursor: pointer; transition: background 0.18s; }
+.rh-eve__remind button:hover { background: rgb(251, 245, 234); }
+.rh-eve__remind button:focus-visible { outline: 3px solid rgb(246, 217, 160); outline-offset: 3px; }
+.rh-eve__remind button[disabled] { opacity: 0.7; cursor: default; }
+.rh-eve__remind-note { margin: 12px 0px 0px; font-size: 14px; line-height: 1.5; color: rgba(251, 245, 234, 0.8); }
+.rh-eve__remind-note a { text-decoration: underline; text-underline-offset: 3px; color: rgb(246, 217, 160) !important; }
+.rh-eve__remind-msg { margin: 12px 0px 0px; font-size: 16px; font-weight: 800; line-height: 1.45; color: rgb(246, 217, 160); }
+.rh-eve__remind-msg:empty { display: none; }
+.rh-eve__remind.is-done label, .rh-eve__remind.is-done .rh-eve__remind-row, .rh-eve__remind.is-done .rh-eve__remind-note { display: none; }
+.rh-eve__remind.is-done .rh-eve__remind-msg { margin-top: 0px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.35; }
+.rh-eve__feat { position: relative; margin-top: clamp(34px, 4.4vw, 56px); }
+.rh-season .rh-eve__feat h4 { margin: 0px 0px 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.15; letter-spacing: -0.01em; color: rgb(246, 217, 160); }
+.rh-eve__feat ul { list-style: none; margin: 0px; padding: 0px; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 0px clamp(18px, 2.6vw, 36px); }
+.rh-eve__feat li { padding: 16px 0px 18px; border-top: 1px solid rgba(246, 217, 160, 0.34); }
+.rh-eve__feat strong { display: block; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; line-height: 1.2; color: rgb(251, 245, 234); }
+.rh-eve__feat span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: rgba(251, 245, 234, 0.84); }
+.rh-eve__route { position: relative; list-style: none; margin: clamp(34px, 4.4vw, 56px) 0px 0px; padding: 18px 0px 0px; display: flex; justify-content: space-between; gap: 6px; border-top: 2px dashed rgba(246, 217, 160, 0.55); }
+.rh-eve__route li { position: relative; flex: 1 1 0px; text-align: center; font-size: 13.5px; font-weight: 700; line-height: 1.25; color: rgba(251, 245, 234, 0.85); }
+.rh-eve__route li::before { content: ""; position: absolute; left: 50%; top: -25px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: rgb(246, 217, 160); box-shadow: rgb(23, 34, 63) 0px 0px 0px 4px; }
+.rh-eve__route li:first-child::before { background: rgb(238, 123, 108); }
+.rh-eve__route li.is-done { color: rgb(246, 217, 160); }
+.rh-eve__route li.is-done::before { background: rgb(238, 123, 108); }
+@media (max-width: 900px) {
+  .rh-eve { order: 6; border-radius: 0px; margin-left: calc(-1*var(--rh-gut,6vw)); margin-right: calc(-1*var(--rh-gut,6vw)); padding: 0 var(--rh-gut,6vw) 30px; }
+  .rh-season.is-eve .rh-eve { order: -2; margin-top: 0px; }
+  .rh-season.is-flush .rh-eve { padding-bottom: 38px; }
+  .rh-eve__in { grid-template-columns: 1fr; gap: 34px; margin-top: 6px; }
+  .rh-eve__feat ul { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .rh-eve__art { display: block; margin: 0 calc(-1*var(--rh-gut,6vw)); }
+  .rh-eve__win { mask-image: linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 66%, rgba(0, 0, 0, 0) 100%); }
+  .rh-eve__video { border-radius: 16px; }
+  .rh-season .rh-eve__watch h4 { margin-top: 22px; }
+  .rh-eve__ytbtn { width: 100%; }
+  .rh-eve__count { gap: 8px; }
+  .rh-eve__count li { flex: 1 1 0px; min-width: 0px; padding: 12px 2px 10px; border-radius: 13px; }
+  .rh-eve__count b { font-size: clamp(25px, 8vw, 36px); }
+  .rh-eve__count span { font-size: clamp(12px, 3.3vw, 13.5px); }
+  .rh-eve__tabs { display: flex; }
+  .rh-eve__tabs button { flex: 1 1 0px; padding: 10px 12px; }
+  .rh-eve__btn { width: 100%; }
+  .rh-eve__route { display: block; border-top: 1px solid rgba(251, 245, 234, 0.2); padding-top: 16px; font-size: 14px; line-height: 1.7; }
+  .rh-eve__route li { display: inline; font-size: 14px; }
+  .rh-eve__route li::before { display: none; }
+  .rh-eve__route li:not(:last-child)::after { content: ", "; }
+}
+@media (max-width: 520px) {
+  .rh-eve__feat ul { gap: 0px 16px; }
+  .rh-eve__feat li { padding: 13px 0px 14px; }
+  .rh-eve__feat strong { font-size: 17px; }
+  .rh-eve__feat span { margin-top: 4px; font-size: 14px; line-height: 1.45; }
+}
+@media (min-width: 901px) {
+  .rh-season.is-eve .rh-eve { order: -1; margin-top: 0px; margin-bottom: clamp(20px, 3vw, 40px); }
+}
+.rh-eve__snow { position: absolute; inset: 0px; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.rh-eve__snow i { position: absolute; border-radius: 50%; background: rgb(255, 255, 255); opacity: 0; will-change: transform, opacity; }
+.rh-eve > .rh-eve__in, .rh-eve > .rh-eve__feat, .rh-eve > .rh-eve__route { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .rh-eve__snow { display: none; }
+}
+@media (max-width: 860px) {
+  .rh-season .rh-eve h3 { font-size: clamp(28px, 8.4vw, 33px) !important; line-height: 1.08 !important; letter-spacing: -0.012em !important; text-align: left !important; }
+  .rh-season .rh-eve__lede { font-size: 17px !important; line-height: 1.6 !important; text-align: left !important; }
+  .rh-season .rh-eve__local { font-size: 14.5px !important; line-height: 1.5 !important; }
+  .rh-season .rh-eve__go span { font-size: 14.5px !important; line-height: 1.5 !important; }
+  .rh-season .rh-eve__feat h4 { font-size: 22px !important; line-height: 1.2 !important; text-align: left !important; }
+  .rh-season .rh-eve__feat li span { font-size: 14.5px !important; line-height: 1.5 !important; }
+  .rh-season .rh-eve__btn { font-size: 17px !important; }
+  .rh-season .rh-eve__watch h4 { font-size: 22px !important; line-height: 1.2 !important; text-align: left !important; }
+  .rh-season .rh-eve__ytp { font-size: 17px !important; line-height: 1.6 !important; text-align: left !important; }
+  .rh-season .rh-eve__ytbtn { font-size: 17px !important; }
+  .rh-season .rh-eve__remind label { font-size: 16.5px !important; line-height: 1.5 !important; }
+  .rh-season .rh-eve__remind-note { font-size: 14.5px !important; line-height: 1.5 !important; }
+}
+/* fix, Dec 29 2026: the 2026 page left four zeros on show after the trip, because display:flex beat the hidden attribute */
+.rh-eve__count[hidden] { display: none; }
+</style>
+<section class="rh-season rh-season--eve">
+<aside class="rh-eve" id="rh-eve" aria-labelledby="rh-eve-h">
+  <div class="rh-eve__art">
+    <div class="rh-eve__win">
+      <img src="https://www.rallytakesthetrain.com/img/book/image/upload/f_auto,q_auto,w_1200/v1791955374/Rally_Takes_The_Christmas_Train.png" srcset="https://www.rallytakesthetrain.com/img/book/image/upload/f_auto,q_auto,w_700/v1791955374/Rally_Takes_The_Christmas_Train.png 700w, https://www.rallytakesthetrain.com/img/book/image/upload/f_auto,q_auto,w_1200/v1791955374/Rally_Takes_The_Christmas_Train.png 1200w" sizes="100vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Watercolor of Rally the corgi at the train window on Christmas Eve, watching snow fall on a lit Christmas tree as a white dove flies past">
+    </div>
+  </div>
+  <div class="rh-eve__in">
+    <div class="rh-eve__copy">
+      <h3 id="rh-eve-h">Rally’s Christmas Eve Express</h3>
+      <p class="rh-eve__lede">On Christmas Eve, Rally rides the Christmas Train around the world, delivering presents to kids in more than 100 places. Kids can follow every stop, live and free.</p>
+      <div class="rh-eve__tabs" role="group" aria-label="Choose which countdown to show" data-eve-tabs hidden>
+        <button type="button" aria-pressed="true" data-eve-mode="leave">Leaving the North Pole</button>
+        <button type="button" aria-pressed="false" data-eve-mode="you">Reaching you</button>
+      </div>
+      <p class="rh-eve__when" data-eve-when>Rally leaves the North Pole on December 24.</p>
+      <p class="rh-eve__sub" data-eve-sub hidden></p>
+      <ol class="rh-eve__count" data-eve-count aria-hidden="true" hidden>
+        <li><b data-eve-d>0</b><span>days</span></li>
+        <li><b data-eve-h>00</b><span>hours</span></li>
+        <li><b data-eve-m>00</b><span>minutes</span></li>
+        <li class="rh-eve__sec"><b data-eve-s>00</b><span>seconds</span></li>
+      </ol>
+      <p class="rh-eve__sr" data-eve-sr></p>
+      <p class="rh-eve__local" data-eve-local hidden></p>
+      <div class="rh-eve__go">
+        <a class="rh-eve__btn" href="https://www.rallytakesthetrain.com/christmas-eve-tracker" data-eve-btn>Open the tracker</a>
+        <span data-eve-note>Free for families. Kids can take a practice ride any day before Christmas Eve.</span>
+      </div>
+    </div>
+    <div class="rh-eve__watch" id="rh-eve-live">
+      <div class="rh-eve__video">
+        <a class="rh-eve__poster" href="https://www.youtube.com/watch?v=loEZs7TU8jc" target="_blank" rel="noopener" data-yt="loEZs7TU8jc" data-yt-title="Christmas Eve Tracker LIVE 2026: Rally the corgi's Christmas Train, streaming on YouTube" aria-label="Play the live stream, Christmas Eve Tracker LIVE 2026, on YouTube">
+          <img src="https://i.ytimg.com/vi/loEZs7TU8jc/maxresdefault.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          <span class="rh-eve__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2v13.6L19.5 12z" fill="currentColor"></path></svg></span>
+        </a>
+      </div>
+      <h4 id="rh-eve-yt" data-eve-yt>Watch Rally live on YouTube</h4>
+      <p class="rh-eve__ytp">Subscribe and join live on YouTube. Rally’s Christmas Train streams all Christmas Eve and Christmas Day in English, Spanish, Portuguese, Japanese, French and German.</p>
+      <a class="rh-eve__ytbtn" href="https://www.youtube.com/@rallytakesthetrain?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube<span class="rh-eve__sr"> (opens in a new tab)</span></a>
+      <form class="rh-eve__remind" data-eve-remind novalidate hidden>
+        <label for="rh-eve-email">Email me a reminder to watch live on YouTube on Christmas Eve</label>
+        <div class="rh-eve__remind-row">
+          <input id="rh-eve-email" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com" aria-describedby="rh-eve-remind-note rh-eve-remind-msg">
+          <button type="submit">Remind me</button>
+        </div>
+        <p class="rh-eve__remind-note" id="rh-eve-remind-note">We will send one reminder when Rally goes live on YouTube, along with Rally’s Christmas emails. Unsubscribe any time. <a href="https://www.rallytakesthetrain.com/privacy">Privacy policy</a></p>
+        <p class="rh-eve__remind-msg" id="rh-eve-remind-msg" role="status" aria-live="polite" data-eve-remind-msg></p>
+      </form>
+    </div>
+  </div>
+  <div class="rh-eve__feat">
+    <h4 id="rh-eve-feat">What kids can do on the tracker</h4>
+    <ul aria-labelledby="rh-eve-feat">
+      <li><strong>Follow Rally live</strong><span>Zoom in on the train, or switch to the world map or the spinning globe.</span></li>
+      <li><strong>Find your house</strong><span>Type your hometown to see the minute Rally arrives, plus a suggested bedtime.</span></li>
+      <li><strong>Say Merry Christmas</strong><span>Learn the local greeting at every stop, with an easy sound guide.</span></li>
+      <li><strong>Fill a passport</strong><span>Collect a stamp for every new way to say Merry Christmas.</span></li>
+      <li><strong>Learn at every stop</strong><span>Read a short fact about each city and spot famous landmarks along the way.</span></li>
+      <li><strong>Count down</strong><span>Open a new door on Rally’s countdown calendar each day of December.</span></li>
+      <li><strong>Take a practice ride</strong><span>Preview mode plays the whole trip any day, at three speeds.</span></li>
+      <li><strong>Pick your language</strong><span>The tracker works in 8 languages.</span></li>
+    </ul>
+  </div>
+  <ol class="rh-eve__route" aria-label="A few of Rally's stops, in order">
+    <li>North Pole</li><li>Auckland</li><li>Tokyo</li><li>Delhi</li><li>Nairobi</li><li>Paris</li><li>London</li><li>Rio de Janeiro</li><li>New York</li><li>Los Angeles</li><li>Honolulu</li>
+  </ol>
+</aside>
+</section>
+<script>
+(function(){try{
+  var on=document.querySelector('.rh-season--eve');if(!on)return;
+  /* phones: --rh-gut is the space beside the section, so the night panel can run edge to edge */
+  function gut(){on.style.setProperty('--rh-gut',Math.max(0,Math.round(on.getBoundingClientRect().left))+'px')}
+  function tone(){on.classList.toggle('is-flush',window.innerWidth<=900&&!on.classList.contains('is-eve'))}
+  gut();tone();window.addEventListener('resize',function(){gut();tone()});window.addEventListener('load',gut);
+  /* to see it as it looks on another day, add ?preview=2027-12-10 (or 2027-12-24T14:00:00Z) to the address */
+  var pv=(location.search.match(/[?&]preview=([\dT:Z-]+)/)||[])[1],off=pv?new Date(pv).getTime()-Date.now():0;
+  function NOW(){return Date.now()+(off||0)}
+  /* Rally's Christmas Eve Express countdown. Rally leaves the North Pole on Dec 24 at 09:15 UTC,
+     45 minutes before midnight reaches Kiritimati, and reaches his last stop (Pago Pago) at 11:00 UTC on Dec 25.
+     Stop times below are the local arrival times listed on the tracker page.
+     He reaches each stop just after midnight local time (about 6 PM on Dec 24 in Germany,
+     Austria and Switzerland), which is what the "Reaching you" countdown uses.
+     The visible digits tick every second and are hidden from screen readers; the
+     .rh-eve__sr sentence carries the same time and only changes once a minute. */
+  (function(){
+    var box=document.getElementById('rh-eve');if(!box)return;
+    var q=function(a){return box.querySelector(a)};
+    var when=q('[data-eve-when]'),sub=q('[data-eve-sub]'),cnt=q('[data-eve-count]'),loc=q('[data-eve-local]'),btn=q('[data-eve-btn]'),note=q('[data-eve-note]'),tabs=q('[data-eve-tabs]'),sr=q('[data-eve-sr]');
+    var yth=q('[data-eve-yt]'),remind=q('[data-eve-remind]');
+    var eD=q('[data-eve-d]'),eH=q('[data-eve-h]'),eM=q('[data-eve-m]'),eS=q('[data-eve-s]'),route=box.querySelectorAll('.rh-eve__route li');
+    var now0=new Date(NOW()),y=now0.getUTCMonth()===0?now0.getUTCFullYear()-1:now0.getUTCFullYear();
+    var start=Date.UTC(y,11,24,9,15),end=Date.UTC(y,11,25,11,0),day0=Date.UTC(y,11,24);
+    var tzn='';try{tzn=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    var evening=/^Europe\/(Berlin|Busingen|Vienna|Zurich)$/.test(tzn);
+    var you=evening?new Date(y,11,24,18,0,0).getTime():new Date(y,11,25,0,0,0).getTime();
+    /* hours after 00:00 UTC on Dec 24 when midnight reaches each stop in the route list */
+    var stops=[9.25,11.55,15.28,18.7,21.42,23.42,24,27,29.12,32.17,34.83];
+    var mode='leave',lastMin=-1,lastState='',timer=0;
+    var leaveLocal='';try{leaveLocal='That is '+new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(start))+' where you are.'}catch(e){}
+    var youLocal=evening?'Around 6 PM on Christmas Eve, your time, when presents arrive in Germany, Austria and Switzerland.':'Just after midnight on Christmas Eve, your time. Type your town into the tracker for the exact minute.';
+    function two(v){return v<10?'0'+v:''+v}
+    function words(d,h,m){var a=[];if(d)a.push(d+(d===1?' day':' days'));if(d||h)a.push(h+(h===1?' hour':' hours'));a.push(m+(m===1?' minute':' minutes'));return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]}
+    function show(left,label){
+      var t=Math.floor(left/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60);
+      eD.textContent=d;eD.parentNode.hidden=!d;eH.textContent=two(h);eM.textContent=two(m);eS.textContent=two(t%60);cnt.hidden=false;
+      var key=label+d+':'+h+':'+m;if(key!==lastMin){lastMin=key;sr.textContent=words(d,h,m)+'.'}
+    }
+    function set(el,txt){if(el.textContent!==txt)el.textContent=txt}
+    function tick(){
+      var n=NOW(),state=n<start?'before':n<end?'during':'after';
+      on.classList.toggle('is-eve',start-n<3*864e5&&n<end+864e5);tone();if(note)note.hidden=state!=='before';
+      if(yth)set(yth,state==='during'?'Rally is live on YouTube right now':state==='after'?'Watch the trip again on YouTube':'Watch Rally live on YouTube');
+      if(remind&&!remind.classList.contains('is-done'))remind.hidden=state!=='before';
+      if(state==='before'){
+        tabs.hidden=false;sub.hidden=true;
+        if(mode==='you'){set(when,'Rally reaches your part of the world in');set(loc,youLocal);show(you-n,'Rally reaches your part of the world in')}
+        else{set(when,'Rally leaves the North Pole in');set(loc,leaveLocal);show(start-n,'Rally leaves the North Pole in')}
+        loc.hidden=!loc.textContent;
+      }else if(state==='during'){
+        tabs.hidden=true;set(btn,'Follow Rally live');
+        var hrs=(n-day0)/36e5,next='';
+        [].forEach.call(route,function(li,i){var done=hrs>=stops[i];li.classList.toggle('is-done',done);if(!done&&!next)next=li.textContent});
+        set(when,'Rally is on his way around the world right now.'+(next?' His next stop is '+next+'.':''));
+        if(n<you){sub.hidden=false;set(sub,'He reaches your part of the world in');set(loc,youLocal);loc.hidden=false;show(you-n,'Rally reaches your part of the world in')}
+        else{sub.hidden=true;cnt.hidden=true;loc.hidden=true;set(sr,'')}
+      }else{
+        tabs.hidden=true;sub.hidden=true;cnt.hidden=true;loc.hidden=true;set(sr,'');set(btn,'Replay the trip');
+        set(when,'Rally made it all the way around the world. Thank you for riding along.');
+        [].forEach.call(route,function(li){li.classList.add('is-done')});
+      }
+      lastState=state;
+    }
+    function loop(){clearTimeout(timer);tick();if(!document.hidden)timer=setTimeout(loop,1000-(Date.now()%1000)+5)}
+    [].forEach.call(tabs.querySelectorAll('button'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-eve-mode');[].forEach.call(tabs.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});lastMin=-1;tick()})});
+    document.addEventListener('visibilitychange',loop);
+    loop();
+    /* Christmas Eve reminder for the YouTube stream. Posts to the same Zapier hook and with the same
+       payload builder (__keGeo.payload) as the Christmas event forms, tagged so it can be told apart:
+       source "homepage youtube christmas eve reminder", list "christmas-eve-youtube-reminder". */
+    if(remind){(function(){
+      var HOOK='https://hooks.zapier.com/hooks/catch/29219243/49kh13v/',VIDEO='https://www.youtube.com/watch?v=loEZs7TU8jc';
+      var inp=remind.querySelector('input'),sbm=remind.querySelector('button'),msg=remind.querySelector('[data-eve-remind-msg]'),busy=false;
+      function say(t){msg.textContent=t}
+      inp.addEventListener('input',function(){if(inp.getAttribute('aria-invalid')){inp.removeAttribute('aria-invalid');say('')}});
+      remind.addEventListener('submit',function(e){
+        e.preventDefault();if(busy)return;
+        var email=(inp.value||'').trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){inp.setAttribute('aria-invalid','true');say('Please enter a full email address, like name@example.com.');inp.focus();return}
+        busy=true;sbm.disabled=true;sbm.textContent='Saving';
+        var lang=(document.documentElement.lang||'en').slice(0,2).toLowerCase(),reg=((navigator.language||'').split('-')[1]||'').toUpperCase(),b=null;
+        try{if(window.__keGeo&&typeof window.__keGeo.payload==='function'){b=window.__keGeo.payload({email:email,city:'',lang:lang,country:/^[A-Z]{2}$/.test(reg)?reg:'',state:'',source:'homepage youtube christmas eve reminder',list:'christmas-eve-youtube-reminder',event:VIDEO,friend:false});if(!(b instanceof URLSearchParams))b=new URLSearchParams(b)}}catch(x){b=null}
+        if(!b){b=new URLSearchParams();b.set('email',email);b.set('lang',lang);b.set('page',location.pathname);b.set('page_url',location.href.split('#')[0]);b.set('page_title',document.title);b.set('source','homepage youtube christmas eve reminder');b.set('list','christmas-eve-youtube-reminder');b.set('event_link',VIDEO);b.set('submitted_at',new Date().toISOString());b.set('timezone',tzn);b.set('browser_language',navigator.language||'')}
+        b.set('reminder','christmas-eve-youtube');b.set('reminder_for','YouTube live stream');b.set('reminder_date',y+'-12-24');b.set('youtube_video',VIDEO);
+        var sent=false,done=function(){if(sent)return;sent=true;remind.classList.add('is-done');say('You are on the list. We will email you on Christmas Eve when Rally goes live on YouTube. Subscribe now so YouTube reminds you too.')};
+        try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b,keepalive:true}).then(done,done)}catch(x){try{navigator.sendBeacon(HOOK,b)}catch(z){}done()}
+        setTimeout(done,1800);
+        /* the site's "one key event per email" rule: count a lead once per browser */
+        try{var first=!localStorage.getItem('ke-lead-sent');if(first)localStorage.setItem('ke-lead-sent',String(Date.now()));if(window.gtag)gtag('event',first?'generate_lead':'youtube_reminder_repeat_lead',{lead_source:'homepage_youtube_christmas_eve_reminder'})}catch(x){}
+      });
+    })()}
+  })();
+}catch(e){}})();
+</script>
+<script>
+(function(){var eve=document.getElementById('rh-eve');if(!eve||!('IntersectionObserver' in window)||!eve.animate)return;
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var snow=document.createElement('div');snow.className='rh-eve__snow';snow.setAttribute('aria-hidden','true');eve.insertBefore(snow,eve.firstChild);
+var last=0;
+function flurry(){var b=eve.getBoundingClientRect(),vh=window.innerHeight,from=Math.max(0,-b.top),to=Math.min(b.height,vh-b.top),span=Math.max(120,to-from),n=Math.round(Math.min(34,Math.max(16,b.width/16)));
+snow.textContent='';
+for(var i=0;i<n;i++){var f=document.createElement('i'),size=1.8+Math.random()*3.2,x=Math.random()*100,y=from-30+Math.random()*span*.8,fall=span*(.28+Math.random()*.42),dx=(Math.random()*2-1)*34,o=.45+Math.random()*.5;
+f.style.cssText='left:'+x.toFixed(2)+'%;top:'+y.toFixed(0)+'px;width:'+size.toFixed(1)+'px;height:'+size.toFixed(1)+'px';snow.appendChild(f);
+f.animate([{transform:'translate3d(0,0,0)',opacity:0},{opacity:o,offset:.14},{opacity:o,offset:.72},{transform:'translate3d('+dx.toFixed(0)+'px,'+fall.toFixed(0)+'px,0)',opacity:0}],{duration:3600+Math.random()*900,delay:Math.random()*450,easing:'linear',fill:'both'})}
+setTimeout(function(){snow.textContent=''},5200)}
+new IntersectionObserver(function(es){var t=Date.now();if(es[0].isIntersecting&&t-last>30000&&eve.offsetParent){last=t;eve.classList.add('is-snowing');flurry();setTimeout(function(){eve.classList.remove('is-snowing')},5000)}},{threshold:.12}).observe(eve)})();
+</script>
+<script>
+(function(){[].forEach.call(document.querySelectorAll('.rh-eve__poster[data-yt]'),function(p){p.addEventListener('click',function(e){
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+  var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+p.getAttribute('data-yt')+'?rel=0&autoplay=1';
+  f.title=p.getAttribute('data-yt-title')||'YouTube video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;f.setAttribute('allowfullscreen','');
+  var box=p.parentNode;box.replaceChild(f,p);try{f.focus()}catch(x){}})})})();
+</script>

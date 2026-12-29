@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { homeTrains, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
+import { homeTrains, homeEve, museumRides, RIDES_URL, HOME_TITLE, HOME_DESC } from "../src/hometrains.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const HERO = `<main><div class="rh-hero rtt-panel" style="--rh-gut: 360px"><div class="rh-hero__copy"><h1 class="rtt-panel__title"><span class="rtt-panel__title-main">Rally Takes <em>the</em> Train</span>
 <span class="rtt-panel__title-sub">Holiday magic and real train adventures for families</span></h1><p class="rtt-panel__byline">A free family holiday and train guide</p>
@@ -34,4 +35,21 @@ const ready = (d) => new Promise((r) => d.window.document.readyState === "comple
 { const d = open("/train-museums"); await ready(d);
   t("museum hub without it: nothing changes", () => { assert.equal(d.window.seen, 3); assert.equal(d.window.document.querySelector("button").getAttribute("aria-pressed"), "false"); }); }
 t("once, and only where the finder is", () => { const o = museumRides(HUB); assert.equal(museumRides(o), o); assert.equal(museumRides("<p>x</p>"), "<p>x</p>"); });
+t("the Christmas Eve Express section and its video schema come off, everything around them stays", () => {
+  const V = { "@type": "VideoObject", "@id": "https://www.rallytakesthetrain.com/#video-christmas-eve-live" }, K = { "@type": "VideoObject", "@id": "https://www.rallytakesthetrain.com/#video-cover-timelapse" };
+  const P = `<head><script type="application/ld+json">${JSON.stringify({ "@graph": [{ "@type": "WebPage", video: [{ "@id": V["@id"] }, { "@id": K["@id"] }] }, V, K] })}</script></head><section class="rh-season" id="rh-season"><div class="rh-season__side">quote</div><aside class="rh-eve" id="rh-eve"><h3>Rally’s Christmas Eve Express</h3><form></form></aside></section><section id="rh-story">story</section>`;
+  const o = homeEve(P, false), g = JSON.parse(o.match(/ld\+json">(.*?)<\/script>/)[1])["@graph"];
+  assert.ok(!o.includes("rh-eve") && !o.includes("christmas-eve-live"));
+  assert.deepEqual(g, [{ "@type": "WebPage", video: [{ "@id": K["@id"] }] }, K]);
+  assert.ok(o.endsWith('<div class="rh-season__side">quote</div></section><section id="rh-story">story</section>'));
+  assert.equal(homeEve(P, true), P, "on: untouched"); assert.equal(homeEve(o, false), o, "same result twice"); assert.equal(homeEve("<p>x</p>", false), "<p>x</p>");
+});
+{ const src = readFileSync(new URL("../../backups/homepage/christmas-eve-express-2026/section.html.txt", import.meta.url), "utf8");
+  const show = (day) => new JSDOM(src, { url: "https://www.rallytakesthetrain.com/?preview=" + day, runScripts: "dangerously" }).window;
+  t("the saved copy still runs: counting down, on the way, home again", () => {
+    let w = show("2027-12-10"), q = (s) => w.document.querySelector(s);
+    assert.match(q("[data-eve-when]").textContent, /Rally leaves the North Pole in/); assert.equal(q("[data-eve-d]").textContent, "14"); assert.equal(q("[data-eve-remind]").hidden, false); w.close();
+    w = show("2027-12-24T14:00:00Z"); assert.match(q("[data-eve-when]").textContent, /next stop is Tokyo/); w.close();
+    w = show("2027-12-28"); assert.match(q("[data-eve-when]").textContent, /all the way around the world/); assert.equal(q("[data-eve-count]").hidden, true); w.close();
+  }); }
 console.log(`${n} home train tests passed`);

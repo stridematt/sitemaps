@@ -66,3 +66,25 @@ export function museumRides(html) {
   const j = src.indexOf("</script>", i); if (j < 0) return src;
   return src.slice(0, j + 9) + RIDES_JS + src.slice(j + 9);
 }
+
+/* Dec 29 2026 (Matt: "let's remove the Rally's Christmas Eve Express section from the home page"): the night panel with the
+   countdown, the video and the reminder form comes off as the page is served, and so does the video's schema, since the
+   video is no longer on the page. The section is still in the Squarespace block, so for Christmas 2027 set HOME_EVE_ON to
+   true. A full copy (design, words, code, pictures of it) is in backups/homepage/christmas-eve-express-2026. */
+export const HOME_EVE_ON = false;
+export function homeEve(html, on = HOME_EVE_ON) {
+  let out = String(html || "");
+  if (on) return out;
+  const a = out.indexOf('<aside class="rh-eve"'), b = a < 0 ? -1 : out.indexOf("</aside>", a);
+  if (b < 0) return out;
+  out = out.slice(0, a) + out.slice(b + 8);
+  return out.replace(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g, (m, json) => {
+    if (!json.includes("#video-christmas-eve-live")) return m;
+    try {
+      const d = JSON.parse(json), ID = "https://www.rallytakesthetrain.com/#video-christmas-eve-live";
+      const drop = (v) => Array.isArray(v) ? v.filter((x) => !(x && x["@id"] === ID)).map(drop)
+        : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([, x]) => !(x && x["@id"] === ID)).map(([k, x]) => [k, drop(x)])) : v;
+      return m.replace(json, () => JSON.stringify(drop(d)).replace(/</g, "\\u003c"));
+    } catch (e) { return m; }
+  });
+}
