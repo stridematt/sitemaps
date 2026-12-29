@@ -50,6 +50,27 @@ Squarespace sized this block's grid for the old hub, about 46,000 pixels. With t
 space under the new one. The hub's script sets the block's grid to plain block layout and trims the padding above the
 title. When the old hub is removed from the page (launch step 3) keep this.
 
+## Phones and accessibility (Dec 29, Matt: "mobile optimize the page and make it ada compliant")
+
+Checked with axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA, plus best practice) in four states at phone and computer
+widths: opening view, a search with Quick look open, the filter sheet open, typing with suggestions. No violations.
+An automated check finds only part of what WCAG asks, so these were done by hand as well:
+
+- Contrast: every text pair is 4.5 to 1 or better (the empty map tiles were 3.2 and are now 4.9); field and pill
+  borders are 3 to 1 or better.
+- Keyboard: a skip link to the list; focus is always visible; after a search, a removed tag or the last "Show more"
+  focus lands on the result count or the next new card; the sticky search bar never hides the focused item.
+- Screen readers: the count and notes are announced; suggestions say how many there are; map tiles read "Ohio, 24
+  museums" and a plain State list does the same job; "Check dates" says which museum and that it opens a new tab;
+  each ad place has its own name.
+- The phone filter sheet is a dialog: named, focus held inside, Escape closes, focus returns to its button.
+- Nothing changes by itself: the rotating search hint is gone. Motion is off for people who ask for less.
+- Phones: no sideways scroll down to 320 px (hidden labels inside the ride row used to stretch the page to 4,000 px),
+  44 px touch targets, 16 px inputs so iOS does not zoom, photos sized and lazy, lower sections drawn only when near.
+
+Not covered here: a full check with VoiceOver and TalkBack on real phones, and the parts of the page the hub does not
+own (header, footer, pop-ups, ads).
+
 ## Launch
 
 1. Matt reviews `/train-museums?hub=new` on a phone and a computer.

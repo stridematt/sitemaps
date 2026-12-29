@@ -105,12 +105,28 @@ await t("awake at ?hub=new: searches, filters, the map, rides and Quick look", a
 });
 await t("ads: seven fixed places, never rebuilt by a search", async () => {
   const { w, $, type } = await open("?hub=new"), ads = [...w.document.querySelectorAll("#rtt-mhub aside.rtt-ad.rtt-ad--mv")]; assert.equal(ads.length, 7, "three in the list, one beside it, three between sections");
-  assert.ok(ads.every((a) => a.getAttribute("aria-label") === "Advertisement" && !a.classList.contains("mv-ad-slot")), "mediavine.js tags them, so kids mode and Ad Free still switch them off");
+  assert.ok(ads.every((a, i) => a.getAttribute("aria-label") === "Advertisement " + (i + 1) && !a.classList.contains("mv-ad-slot")), "mediavine.js tags them, so kids mode and Ad Free still switch them off");
   const kids = (i) => $("l" + i).children.length; assert.deepEqual([kids(1), kids(2), kids(3), kids(4)], [4, 8, 0, 0]); assert.ok(!$("ad1").hidden && !$("ad2").hidden && $("ad3").hidden);
   ads.forEach((a, i) => a.setAttribute("data-n", i)); type("steam rides"); type("strasburg rail road"); assert.deepEqual([kids(1), kids(2)], [1, 0]); assert.ok($("ad2").hidden);
   type(""); $("more").click(); assert.deepEqual([kids(1), kids(2), kids(3), kids(4)], [4, 8, 12, 12]); assert.ok(!$("ad3").hidden);
   assert.deepEqual([...w.document.querySelectorAll("#rtt-mhub aside.rtt-ad--mv")].map((a) => a.getAttribute("data-n")), ["0", "1", "2", "3", "4", "5", "6"], "the same seven nodes, in place");
   w.close();
+});
+await t("for everyone: names, focus, a dialog that holds focus, nothing that moves by itself", async () => {
+  const { w, $, type } = await open("?hub=new"), doc = w.document;
+  assert.equal(doc.querySelector("#rtt-mhub .mh-skip").getAttribute("href"), "#mh-find"); assert.equal(doc.querySelector('label[for="mh-q"]').textContent, "Search train museums");
+  const pa = $("map").querySelector('[data-s="PA"]'); assert.match(pa.textContent, /^PAPennsylvania, \d+ museums$/); assert.ok(!pa.hasAttribute("aria-label"), "what a screen reader says holds what the eye sees");
+  assert.equal($("stsel").options.length, 52); $("stsel").value = "OH"; $("stsel").dispatchEvent(new w.Event("change")); assert.match($("count").textContent, /in Ohio$/); assert.equal($("map").querySelector('[data-s="OH"]').getAttribute("aria-pressed"), "true");
+  $("chips").querySelector("button").click(); assert.equal(doc.activeElement, $("count"), "focus lands on the count when a tag is removed"); assert.equal($("stsel").value, "");
+  type("stea"); assert.match($("sugn").textContent, /^\d suggestions?\. Use the up and down arrow keys\.$/);
+  type("tennessee valley railroad museum"); $("f").dispatchEvent(new w.Event("submit", { cancelable: true })); assert.equal(doc.activeElement, $("count"), "and after a search");
+  const b = $("list").querySelector("[data-ql]"); assert.match(b.textContent, /^Tennessee Valley Railroad Museum: Quick look$/); b.click(); const b2 = $("list").querySelector("[data-ql]"); assert.equal(b2.getAttribute("aria-expanded"), "true"); assert.ok(doc.getElementById(b2.getAttribute("aria-controls")));
+  assert.match($("list").querySelector("a.mh-btn").textContent, /\(opens in a new tab\)/); assert.match($("list").querySelector("a.mh-lk").textContent, /^Full guide: Tennessee Valley/);
+  // the phone sheet
+  const side = $("side"); assert.equal(side.tagName, "DIV"); assert.equal(side.getAttribute("role"), "region"); $("fbtn").click(); assert.equal(side.getAttribute("role"), "dialog"); assert.equal(side.getAttribute("aria-modal"), "true"); assert.equal($("fbtn").getAttribute("aria-expanded"), "true"); assert.equal(doc.activeElement, $("shx"));
+  doc.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); assert.equal(side.getAttribute("role"), "region"); assert.equal(doc.activeElement, $("fbtn"), "focus goes back to the button that opened it");
+  assert.equal($("q").placeholder, "Search a town, a train or a museum"); await new Promise((r) => setTimeout(r, 30)); assert.ok(!/setInterval/.test(MH_JS), "no words that change while someone reads");
+  assert.equal(doc.documentElement.style.scrollPaddingTop, "96px"); w.close();
 });
 await t("the home page's train rides button still lands on rides only", async () => { const { w, $ } = await open("?hub=new&show=rides"); assert.match($("chips").textContent, /Train rides/); assert.ok([...$("list").querySelectorAll(".mh-card")].length > 0); w.close(); });
 await t("the database away: a plain message, the state lists still there", async () => {

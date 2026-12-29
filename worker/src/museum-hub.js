@@ -18,7 +18,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeA
 // Mediavine places (Dec 29 2026, Matt: "optimize media vine placements"): the site's own empty slot, which mediavine.js
 // tags and Mediavine fills. They are in the page from the start and never move: after the 4th, 12th and 24th result,
 // beside the results on a computer (it follows the reader down the list), and between the sections below.
-const AD = '<aside class="rtt-ad rtt-ad--mv" aria-label="Advertisement"></aside>';
+const ad = (n) => `<aside class="rtt-ad rtt-ad--mv" aria-label="Advertisement ${n}"></aside>`;
 const CSS = `#rtt-mhub{--ink:#2b2622;--muted:#5f5650;--coral:#ee7b6c;--coral-d:#e0665b;--red:#9a3229;--cream:#fbf5ea;--sand:#f4ead8;--gold:#f6b34a;--line:rgba(43,38,34,.14);--card:#fff;--ok:#2f7d55}
 #rtt-mhub *{box-sizing:border-box;min-width:0}
 #rtt-mhub{max-width:1200px;margin:0 auto;padding:clamp(8px,2vw,24px) 0 24px;color:var(--ink);font:16px/1.5 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
@@ -246,6 +246,33 @@ const CSS = `#rtt-mhub{--ink:#2b2622;--muted:#5f5650;--coral:#ee7b6c;--coral-d:#
 #rtt-mhub .mh-side{position:static;max-height:none;overflow:visible;padding-right:0;display:flex;flex-direction:column}
 #rtt-mhub .mh-sidead{display:block;flex:1;margin-top:22px;min-height:0}
 #rtt-mhub .mh-sidead>div{position:sticky;top:104px;text-align:center}}
+#rtt-mhub #mh-strip,#rtt-mhub #mh-quick,#rtt-mhub #mh-strip li,#rtt-mhub #mh-map button,#rtt-mhub .mh-card,#rtt-mhub .mh-fld{position:relative}
+#rtt-mhub .mh-sr{clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+#rtt-mhub .mh-skip{position:absolute;left:-9999px;top:0;z-index:30;background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:0 0 12px 0;font-weight:800}
+#rtt-mhub .mh-skip:focus{left:0}
+#rtt-mhub #mh-count:focus,#rtt-mhub #mh-find:focus{outline:0}
+#rtt-mhub .mh-btn:hover{background:#f39486;border-color:#f39486}
+#rtt-mhub .mh-btn.mh-k:hover{background:#463e38;border-color:#463e38}
+#rtt-mhub .mh-box{box-shadow:0 14px 34px -16px rgba(43,38,34,.45),0 0 0 1.5px #8a7f76}
+#rtt-mhub .mh-box:focus-within{box-shadow:0 14px 34px -16px rgba(43,38,34,.45),0 0 0 3px var(--ink)}
+#rtt-mhub .mh-pill,#rtt-mhub #mh-sort,#rtt-mhub #mh-fbtn,#rtt-mhub #mh-stsel{border-color:rgba(43,38,34,.55)}
+#rtt-mhub .mh-pill:disabled{border-color:rgba(43,38,34,.22)}
+#rtt-mhub #mh-map button[data-z="1"]{color:#6b6159}
+#rtt-mhub .mh-ideas :focus-visible{outline-color:#fff}
+#rtt-mhub .mh-stl{display:block;margin:12px 0 4px;font-weight:800;font-size:15px}
+#rtt-mhub #mh-stsel{width:100%;height:48px;border-width:1.5px;border-style:solid;border-radius:14px;background:#fff;font-size:16px;font-weight:700;padding:0 12px;color:var(--ink)}
+#rtt-mhub .mh-cv{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(max-width:600px){#rtt-mhub .mh-hero h1{font-size:clamp(36px,11vw,44px)}
+#rtt-mhub #mh-strip li{width:min(82vw,300px)}
+#rtt-mhub .mh-feat{padding-bottom:26px}
+#rtt-mhub .mh-fh h2{font-size:26px}
+#rtt-mhub .mh-hd{align-items:flex-start}
+#rtt-mhub .mh-tools{width:100%}#rtt-mhub .mh-tools>*{flex:1}#rtt-mhub .mh-tools label,#rtt-mhub #mh-sort{width:100%}
+#rtt-mhub #mh-fbtn{justify-content:center}
+#rtt-mhub .mh-act{gap:2px 18px}
+#rtt-mhub .mh-ideas{padding-inline:18px}#rtt-mhub #mh-ideas b{font-size:34px}#rtt-mhub #mh-ideas strong{font-size:16px}}
+@media(max-width:600px){#rtt-mhub .mh-nav{display:none}#rtt-mhub #mh-stats li{border:0;padding:0 14px 0 0}}
+@media(max-width:350px){#rtt-mhub #mh-fbtn{padding:0 8px;font-size:14px;white-space:nowrap}#rtt-mhub #mh-sort{padding:0 6px;font-size:14px}#rtt-mhub #mh-go{padding:0 14px}#rtt-mhub #mh-q{padding-left:40px}#rtt-mhub .mh-fld svg{left:11px}}
 #rtt-mhub .mh-side{z-index:2147483000}
 #rtt-mhub #mh-shade{z-index:2147482999}
 #rtt-mhub #mh-states{columns:3;column-gap:28px;margin-top:20px}
@@ -281,19 +308,20 @@ export function hubHtml({ tiles, g, faq, by }) {
   const geo = JSON.stringify({ tiles: tiles.map(({ u, c, r, n, s }) => ({ u, c, r, n, s })) }).replace(/</g, "\\u003c");
   const states = tiles.slice().sort((a, b) => a.n.localeCompare(b.n)).map((t) => { const L = by[t.s] || []; return `<details><summary>${esc(t.n)}<span>${L.length || t.k}</span></summary><a class="mh-sg" href="/museums/train-museums-${t.u}">${esc(t.n)} guide</a><ul>${L.map(([u, n, w]) => `<li><a href="${u}">${n}</a><small>${w}</small></li>`).join("")}</ul></details>`; }).join("");
   return `<div id="rtt-mhub"><style>${CSS}</style>
+<a class="mh-skip" href="#mh-find">Skip to the museum list</a>
 <header class="mh-band mh-hero"><p class="mh-eye">Rally Takes the Train</p><h1>Find a train museum</h1><p class="mh-lede">Museums, depots, trolleys and railroads you can ride, in every state. Search a town, a name, or what your kid loves.</p><ul id="mh-stats"></ul></header>
-<div id="mh-sen"></div><div class="mh-bar"><div class="mh-in"><form class="mh-box" id="mh-f" role="search" style="flex:1"><div class="mh-fld">${ICON.search}<label class="mh-sr" for="mh-q">Search train museums</label><input id="mh-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search a town, a train or a museum" role="combobox" aria-expanded="false" aria-controls="mh-ac" aria-autocomplete="list"></div><button type="button" id="mh-clr" aria-label="Clear the search" hidden>×</button><button type="submit" id="mh-go" class="mh-btn">Search</button><ul id="mh-ac" role="listbox" aria-label="Suggestions" hidden></ul></form></div></div>
+<div id="mh-sen"></div><div class="mh-bar"><div class="mh-in"><form class="mh-box" id="mh-f" role="search" style="flex:1"><div class="mh-fld">${ICON.search}<label class="mh-sr" for="mh-q">Search train museums</label><input id="mh-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search a town, a train or a museum" role="combobox" aria-expanded="false" aria-controls="mh-ac" aria-autocomplete="list"></div><button type="button" id="mh-clr" aria-label="Clear the search" hidden>×</button><button type="submit" id="mh-go" class="mh-btn">Search</button><ul id="mh-ac" role="listbox" aria-label="Suggestions" hidden></ul></form></div></div><p id="mh-sugn" class="mh-sr" role="status"></p>
 <div class="mh-band mh-sub"><p id="mh-msg" role="status" hidden></p><div class="mh-qrow"><button type="button" id="mh-me" class="mh-btn mh-k">${ICON.pin}Near me</button><div id="mh-quick" role="group" aria-label="Popular filters"></div></div></div>
-<section class="mh-band mh-feat" id="mh-feat" aria-labelledby="mh-feat-h" hidden><div class="mh-fh"><div><h2 id="mh-feat-h">Book a train ride</h2><p>Real seats you can book now. We may earn a commission when you book.</p></div><div class="mh-nav"><button type="button" id="mh-prev" aria-label="Earlier rides">‹</button><button type="button" id="mh-next" aria-label="More rides">›</button></div></div><ul id="mh-strip"></ul></section>
-<section class="mh-band mh-res" id="mh-find"><div class="mh-cols"><div><div class="mh-hd"><h2 id="mh-count" aria-live="polite">Loading every museum</h2><div class="mh-tools"><button type="button" id="mh-fbtn">Map and filters</button><label><span class="mh-sr">Sort by</span><select id="mh-sort"><option value="best">Best match</option><option value="near">Closest first</option><option value="name">A to Z</option></select></label></div></div><div id="mh-chips"></div><p id="mh-note" hidden></p><div id="mh-list"><ul id="mh-l1"></ul><div class="mh-ad" id="mh-ad1">${AD}</div><ul id="mh-l2"></ul><div class="mh-ad" id="mh-ad2" hidden>${AD}</div><ul id="mh-l3"></ul><div class="mh-ad" id="mh-ad3" hidden>${AD}</div><ul id="mh-l4"></ul></div><button id="mh-more" type="button" hidden>Show more</button></div>
-<aside class="mh-side" id="mh-side" aria-label="Map and filters"><div class="mh-sh"><h2>Map and filters</h2><button type="button" id="mh-shx" aria-label="Close">×</button></div><h2 class="mh-d">Pick a state</h2><div id="mh-map"></div><p id="mh-mapnote"></p><div id="mh-groups"></div><div class="mh-sidead"><div>${AD}</div></div><div class="mh-sf"><button type="button" class="mh-btn mh-k" id="mh-done">Show museums</button></div></aside></div></section><div id="mh-shade" hidden></div>
-<section class="mh-band mh-ideas"><h2>Start with what they love</h2><div id="mh-ideas"></div></section>
-<div class="mh-ad mh-adband">${AD}</div>
-<section class="mh-band"><h2>Every museum, state by state</h2><div id="mh-states">${states}</div></section>
-<div class="mh-ad mh-adband">${AD}</div>
-<section class="mh-band mh-also"><div class="mh-in"><a href="/the-book"><h2>Read it, then go ride one</h2><p>Rally Takes the Train is our picture book about a brave little corgi on a train. Read it the night before you go.</p><span>See the book</span></a><a href="/whistle-stop"><h2>Can’t pick one?</h2><p>Whistle Stop is our free swipe through the museums, with photos, fun facts and quizzes.</p><span>Ride Whistle Stop</span></a></div></section>
-${faq.length ? `<section class="mh-band"><h2>Questions families ask about train museums</h2><div id="mh-faq">${faq.map(([q, a]) => `<details><summary>${q}</summary>${a}</details>`).join("")}</div></section>` : ""}
-<div class="mh-ad mh-adband">${AD}</div>
+<section class="mh-band mh-feat" id="mh-feat" aria-labelledby="mh-feat-h" hidden><div class="mh-fh"><div><h2 id="mh-feat-h">Book a train ride</h2><p>Real seats you can book now. We may earn a commission when you book.</p></div><div class="mh-nav"><button type="button" id="mh-prev" aria-label="Earlier rides">‹</button><button type="button" id="mh-next" aria-label="More rides">›</button></div></div><ul id="mh-strip" aria-label="Train rides you can book"></ul></section>
+<section class="mh-band mh-res" id="mh-find" aria-labelledby="mh-count" tabindex="-1"><div class="mh-cols"><div><div class="mh-hd"><h2 id="mh-count" aria-live="polite" tabindex="-1">Loading every museum</h2><div class="mh-tools"><button type="button" id="mh-fbtn" aria-expanded="false" aria-controls="mh-side">Map and filters</button><label><span class="mh-sr">Sort by</span><select id="mh-sort"><option value="best">Best match</option><option value="near">Closest first</option><option value="name">A to Z</option></select></label></div></div><div id="mh-chips"></div><p id="mh-note" role="status" hidden></p><div id="mh-list"><ul id="mh-l1"></ul><div class="mh-ad" id="mh-ad1">${ad(1)}</div><ul id="mh-l2"></ul><div class="mh-ad" id="mh-ad2" hidden>${ad(2)}</div><ul id="mh-l3"></ul><div class="mh-ad" id="mh-ad3" hidden>${ad(3)}</div><ul id="mh-l4"></ul></div><button id="mh-more" type="button" hidden>Show more</button></div>
+<div class="mh-side" id="mh-side" role="region" aria-label="Map and filters"><div class="mh-sh"><h2>Map and filters</h2><button type="button" id="mh-shx" aria-label="Close">×</button></div><h2 class="mh-d">Pick a state</h2><label class="mh-stl" for="mh-stsel">State</label><select id="mh-stsel"><option value="">Every state</option>${tiles.slice().sort((a, b) => a.n.localeCompare(b.n)).map((t) => `<option value="${t.s}">${esc(t.n)}</option>`).join("")}</select><div id="mh-map" role="group" aria-label="States on a map. The list above does the same."></div><p id="mh-mapnote"></p><div id="mh-groups"></div><div class="mh-sidead"><div>${ad(4)}</div></div><div class="mh-sf"><button type="button" class="mh-btn mh-k" id="mh-done">Show museums</button></div></div></div></section><div id="mh-shade" hidden></div>
+<section class="mh-band mh-ideas" aria-labelledby="mh-ideas-h"><h2 id="mh-ideas-h">Start with what they love</h2><div id="mh-ideas"></div></section>
+<div class="mh-ad mh-adband">${ad(5)}</div>
+<section class="mh-band mh-cv" aria-labelledby="mh-states-h"><h2 id="mh-states-h">Every museum, state by state</h2><div id="mh-states">${states}</div></section>
+<div class="mh-ad mh-adband">${ad(6)}</div>
+<section class="mh-band mh-also" aria-label="More from Rally Takes the Train"><div class="mh-in"><a href="/the-book"><h2>Read it, then go ride one</h2><p>Rally Takes the Train is our picture book about a brave little corgi on a train. Read it the night before you go.</p><span>See the book</span></a><a href="/whistle-stop"><h2>Can’t pick one?</h2><p>Whistle Stop is our free swipe through the museums, with photos, fun facts and quizzes.</p><span>Ride Whistle Stop</span></a></div></section>
+${faq.length ? `<section class="mh-band mh-cv" aria-labelledby="mh-faq-h"><h2 id="mh-faq-h">Questions families ask about train museums</h2><div id="mh-faq">${faq.map(([q, a]) => `<details><summary>${q}</summary>${a}</details>`).join("")}</div></section>` : ""}
+<div class="mh-ad mh-adband">${ad(7)}</div>
 <p class="mh-foot">Ride prices and dates come from each railroad’s FareHarbor page and can change. We may earn a commission when you book, at no cost to you.</p>
 <script type="application/json" id="mh-geo">${geo}</script><script id="rtt-mhub-js">${MH_JS}</script></div>`;
 }
