@@ -12,7 +12,8 @@ category of train gift, its own Cloudflare tables and the Amazon Creators API, "
 | Tables | `train_gift_cats`, `train_gifts` in D1 `rally-events` | Built from `gifts/trains/cats.psv` and `catalog.psv` by `gifts/trains/build_sql.py`. No prices |
 | Amazon data | `gift_api_cache` | The `rally-gift-hub` Worker already refreshes every ASIN in `gift_watch` each hour; the SQL adds these with source `train`. No deploy of that Worker is needed |
 | Clicks | `/go/<ASIN>?src=hub` | Adds the tag, logs in `gift_clicks` |
-| Gift list | `rgs_list_v1` in the browser | The same list as the Christmas gift pages |
+| Gift list | `rgs_list_v1` in the browser | The same list as the Christmas gift pages. "My list" is in the sticky filter bar, never at the bottom of the screen: the Mediavine sticky ad covers that. Share links are `?list=ASIN.ASIN&for=Name` |
+| Frame | `/our-story` | Its header and footer. Its chat widget (that page's own Squarespace header code) is taken out |
 | Footer and menu | `FOOT_GIFTS` and `TR_MORE` in `worker/src/headnav.js` | "Train Gifts For Kids" in the footer's Trains and museums column (English pages). The header bar has three links (`trainbar.js`) and does not show it; the older menu, when it is on, lists it in place of Christmas gifts |
 
 A gift Amazon reports out of stock is left off the page and returns by itself. If the cache has nothing for a gift, it
@@ -44,6 +45,6 @@ list it in the sitemap, and add the page to `tools/llms/template.md` in the same
 ## GA4
 
 `affiliate_click` (`page_type: train_gift_hub`, `section`, `asin`, `item_name`, `price`), `gift_list_add`,
-`gift_list_remove`, `gift_cart_click`, `train_gift_filter` (`by`, `age`, `budget`, `search_term`), `train_gift_show_all`.
+`gift_list_remove`, `gift_list_open`, `gift_list_bought`, `gift_list_share` (`method`), `gift_list_add_shared`, `gift_cart_click`, `train_gift_filter` (`by`, `age`, `budget`, `search_term`), `train_gift_show_all`.
 
 Tests: `node worker/test/traingifts.test.mjs`.
