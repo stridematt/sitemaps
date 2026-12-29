@@ -28,6 +28,9 @@ jobs:
       - run: pip install -q beautifulsoup4 lxml
       - name: Rebuild and check
         id: build
+        env:
+          # Lets our own requests past Cloudflare bot protection (custom rule "Allow Rally pipeline").
+          RTT_BOT_KEY: ${{ secrets.RTT_BOT_KEY }}
         run: |
           cp tools/museum-db/out/museums.sql.gz /tmp/old.sql.gz
           set +e
