@@ -52,4 +52,9 @@ t("the Christmas Eve Express section and its video schema come off, everything a
     w = show("2027-12-24T14:00:00Z"); assert.match(q("[data-eve-when]").textContent, /next stop is Tokyo/); w.close();
     w = show("2027-12-28"); assert.match(q("[data-eve-when]").textContent, /all the way around the world/); assert.equal(q("[data-eve-count]").hidden, true); w.close();
   }); }
+t("the big sentence below the reviews talks about trains, not Christmas", () => {
+  const S = '<div class="rh-say"><p class="rh-say__big rh-rv">A free family guide to Christmas magic</p><p class="rh-say__small rh-rv">find Christmas events</p></div>', o = homeTrains(HERO + S, true).split("rh-say\"")[1];
+  assert.ok(o.includes('rh-say__big rh-rv">A free family guide to unlock real train experiences,') && o.includes("and plan once in a lifetime trips with kids.</p></div>")); assert.doesNotMatch(o, /Christmas/);
+  assert.ok(homeTrains(HERO + S, false).endsWith(S), "off: untouched");
+});
 console.log(`${n} home train tests passed`);
