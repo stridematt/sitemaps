@@ -7,8 +7,7 @@ name: services-counts
 # Hourly while the section is growing; run it by hand after a big publish:
 #   gh api -X POST repos/stridematt/sitemaps/actions/workflows/services-counts.yml/dispatches -f ref=main
 on:
-  schedule:
-    - cron: '41 * * * *'
+  # Dec 29 2026: off for the season (was schedule cron '41 * * * *'); Christmas is over
   workflow_dispatch:
 
 permissions:

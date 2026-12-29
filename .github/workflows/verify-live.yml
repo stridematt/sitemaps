@@ -4,8 +4,7 @@ name: verify-live
 # hub's search and list, map lights, services leading the Christmas Eve hub, Worker on its routes, counts
 # files fresh). A failed run emails the repo owner: a broken sync is noticed within the hour.
 on:
-  schedule:
-    - cron: '33 * * * *'
+  # Dec 29 2026: off for the season (was schedule cron '33 * * * *'); the events hub is gone (410)
   workflow_dispatch:
 
 permissions:
