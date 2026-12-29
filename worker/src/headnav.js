@@ -55,6 +55,7 @@
    not get the rest of this layer (/ad-free). The cart, checkout and account pages are not served through the Worker.
    The phone bar's "Find a ride" shortening never ran before this change: "\s" inside this template literal reached
    the page as "s". */
+import { trainBar } from "./trainbar.js";
 /* Dec 9 2026 (Leadville museum QA, CLS 0.025 on every page with the "Find a ride in your state" bar): the shortening
    ran at load and 1.5s later, after the bar was already drawn with the long words, so the link moved 8px. It now also
    runs from a MutationObserver on the header, which fires before the bar is painted. */
@@ -544,6 +545,7 @@ export function hnInject(html, path) {
   // class on <html>), so the header never changes shape while the page is on screen. The script stays at the end.
   const st = HN_HTML.indexOf("</style>") + 8, css = HN_HTML.slice(0, st), js = HN_HTML.slice(st);
   let out = html.slice(0, b) + js + html.slice(b);
+  if (TRAIN_NAV) out = trainBar(out, p);
   out = addHtmlClass(out, "rtt-hn");
   const h = out.indexOf("</head>");
   return h > -1 ? out.slice(0, h) + css + out.slice(h) : css + out;
