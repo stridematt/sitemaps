@@ -355,8 +355,14 @@ function sweep(){[].forEach.call(d.querySelectorAll("${HOUSE_DROP}"),function(e)
 var a=d.createElement("aside");a.className="rtt-ad rtt-ad--mv mv-ad-slot";a.setAttribute("aria-label","Advertisement");e.replaceWith(a)})}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",sweep);else sweep();
 })(window,document);</script>`;
+// A page's own copy of the banner (Christmas Live had one in its page header code): the script tag that asks the
+// rally-house-ad Worker for it, and the style that kept 344 to 600px free under the top ad until it came.
+const HOUSE_TAG = /<script\b[^>]*\bsrc=["'][^"']*(?:\/\/rally-house-ad\.|\/img\/book\/js\/ad\.js)[^"']*["'][^>]*>\s*<\/script>/gi;
+const HOUSE_GAP = /<style\b[^>]*>(?:(?!<\/style>)[\s\S])*?aside\.rtt-ad--f?top:not\(\.rtt-ha-in\)(?:(?!<\/style>)[\s\S])*<\/style>/gi;
 export function mvNoHouse(html, p = "") {
   let out = String(html);
+  if (out.includes("rally-house-ad.") || out.includes("/img/book/js/ad.js")) out = out.replace(HOUSE_TAG, "");
+  if (out.includes(":not(.rtt-ha-in)")) out = out.replace(HOUSE_GAP, "");
   if (out.includes('id="rtt-mv-nohouse"')) return out;
   const h = out.indexOf("</head>"), b = out.indexOf("<body");
   if (h < 0 || b < 0) return out;
