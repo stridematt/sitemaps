@@ -108,7 +108,32 @@
    "lake-whatcom",
    "idaho-northern",
    "east-ely",
-   "historic-carousel"
+   "historic-carousel",
+   "alexandria-union",
+   "bellows-falls-train",
+   "historic-hattiesburg",
+   "historic-sandpoint",
+   "manassas-railroad",
+   "new-orleans-union",
+   "santa-fe-depot-lawrence",
+   "staunton-historic",
+   "union-station-washington",
+   "heartland-flyer",
+   "historic-katy",
+   "interurban-railway",
+   "nj-transit",
+   "virginia-railway-express",
+   "toledo-lake",
+   "mississippi-agriculture"
+  ],
+  "no": [
+   "henry-ford-museum",
+   "horseshoe-curve",
+   "san-francisco-cable-car",
+   "walt-disneys-carolwood"
+  ],
+  "limited": [
+   "great-plains-transportation"
   ]
  },
  "fields": {

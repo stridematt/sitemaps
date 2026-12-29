@@ -1,4 +1,4 @@
-// Train museum search over the mu_ tables. db is a D1 binding (or anything with the same prepare/bind/all).
+// Train museum search over the mu_ tables of rally-events (tools/museum-db). db is a D1 binding (or anything with the same prepare/bind/all).
 // Reads a sentence ("steam train rides near Denver for toddlers under $20, dogs ok") into place, filters and words, and
 // answers with museums, why each one matched, and a direct answer from the museum's own FAQ when the search names one.
 const STATES = "AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,FL Florida,GA Georgia,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming,DC Washington DC".split(",").map((x) => [x.slice(0, 2), x.slice(3).toLowerCase()]).sort((a, b) => b[1].length - a[1].length);
@@ -36,6 +36,13 @@ const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0
 // a place name that only looks like Santa: "Santa Fe depot", "Santa Clara"
 const guard = (t) => t.replace(/\bsanta (fe|clara|cruz|maria|margarita|barbara|ana|monica|rosa)\b/g, "santa_$1").replace(/\bnew haven\b/g, "new_haven");
 const near1 = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = Array.from({ length: b.length + 1 }, (_, i) => i), pp = null; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1); } pp = p; p = c; } return p[b.length]; };
+let LIST = { at: 0, db: null, rows: [] };
+const toks = (s) => new Set(norm(s).split(/[^a-z0-9]+/).filter((x) => x.length > 1 && !NAMEY.has(x) || /^\d{3,}$/.test(x)));
+export async function museumList(db, now = Date.now()) {
+  if (LIST.rows.length && LIST.db === db && now - LIST.at < 6e5) return LIST.rows;
+  const rows = await all(db, "SELECT m.slug, m.name, m.town, m.state, m.state_name, m.lat, m.lng, m.status, (SELECT 1 FROM mu_features f WHERE f.slug = m.slug AND f.key IN ('train_rides', 'trolley_ride') AND f.value <> 'no' LIMIT 1) r, m.name || ' ' || coalesce(m.town, '') || ' ' || coalesce((SELECT group_concat(a.alias, ' ') FROM mu_aliases a WHERE a.slug = m.slug), '') t FROM mu_museums m");
+  rows.forEach((m) => { m.w = toks(m.t); m.wl = [...m.w]; }); LIST = { at: now, db, rows }; return rows;
+}
 // words nobody's page uses are read as the closest word that one does ("steemtown", "kenebunkport")
 async function spell(db, text) {
   const ws = [...new Set(text.split(/[^a-z]+/).filter((x) => x.length > 3 && !STOP.has(x)))].slice(0, 12); if (!ws.length) return {};
@@ -43,7 +50,7 @@ async function spell(db, text) {
   for (const x of ws) if (!known.has(x) && !known.has(x.replace(/s$/, ""))) {
     const c = await all(db, "SELECT word, n FROM mu_words WHERE substr(word, 1, 1) = ? AND length(word) BETWEEN ? AND ?", x[0], x.length - 2, x.length + 2);
     const max = x.length < 10 ? 1 : 2; let best = null; for (const y of c) { const k = near1(x, y.word); if (k <= max && (!best || k < best.k || (k === best.k && y.n > best.n))) best = { k, ...y }; }
-    if (best) fix[x] = best.word;
+    if (best && !c.some((y) => y.word.startsWith(x))) fix[x] = best.word;
   }
   return fix;
 }
@@ -68,18 +75,23 @@ export function readQuery(q) {
 export async function museumSearch(db, q, opt = {}) {
   q = String(q ?? "").slice(0, 120).replace(/^museums? (?=\S+ \S)/i, "");
   const n0 = norm(q), typo = n0 ? await spell(db, n0) : {}; if (Object.keys(typo).length) q = n0.replace(/[a-z]+/g, (x) => typo[x] || x);
-  if (!n0.replace(/[^a-z0-9]/g, "")) return { read: { feats: [], words: [] }, total: 0, loose: false, answer: null, rows: [] };
+  if (!n0.replace(/[^a-z0-9]/g, "")) return { read: { feats: [], words: [] }, total: 0, loose: false, answer: null, named: false, rows: [] };
   const o = readQuery(q), n = norm(q); let pt = opt.near || null, state = null, region = null, town = null, rest = " " + o.rest + " ";
   // a museum by name, whole or most of it
   const named = await all(db, "SELECT DISTINCT slug FROM (SELECT slug, lower(name) a FROM mu_museums UNION SELECT slug, lower(alias) FROM mu_aliases) WHERE (length(a) > 5 AND instr(?1, replace(replace(replace(a, '''', ''), '&', 'and'), '.', '')) > 0) OR a = ?1 ORDER BY length(a) DESC LIMIT 5", n.replace(/\./g, ""));
   // or by most of its distinctive words, in any order ("belton grandview kansas city railroad"), before a word is taken for a place
   if (!named.length) {
-    const toks = (s) => new Set(norm(s).split(/[^a-z0-9]+/).filter((x) => x.length > 1 && !NAMEY.has(x) || /^\d{3,}$/.test(x))), qt = [...toks(q)];
-    if (qt.length > 1) {
-      const list = (await all(db, "SELECT m.slug, m.status, m.state_name, m.name || ' ' || coalesce(m.town, '') || ' ' || coalesce((SELECT group_concat(a.alias, ' ') FROM mu_aliases a WHERE a.slug = m.slug), '') t FROM mu_museums m")).map((m) => ({ ...m, w: toks(m.t) }));
-      const df = {}; for (const x of qt) df[x] = list.filter((m) => m.w.has(x)).length; const states = new Set(STATES.flatMap((s) => s[1].split(" ")));
+    const qt = [...toks(q)], end = qt[qt.length - 1], has = (m, x) => m.w.has(x) || (x === end && x.length > 1 && qt.length > 1 && m.wl.some((y) => y.startsWith(x)));   // the last word may be half typed
+    // the start of a name, still being typed ("california state rai"), or its one telling word beside a question ("steamtown dogs")
+    const n1 = norm(q), all1 = await museumList(db), begins = n1.length > 7 && n1.includes(" ") ? all1.filter((m) => m.status !== "closed" && norm(m.name).replace(/^the /, "").startsWith(n1)).slice(0, 2) : [];
+    if (begins.length) named.push({ slug: begins[0].slug });
+    else { const one = [...toks(readQuery(q).rest)]; if (one.length === 1 && one[0].length > 5 && !(opt.placeWords || []).includes(one[0])) {   // "christmas lights austin": austin is the city
+      const h = all1.filter((m) => toks(m.name).has(one[0])); if (h.length === 1 && !all1.some((m) => toks(m.town || "").has(one[0])) && !STATES.some((s) => s[1].includes(one[0]))) named.push({ slug: h[0].slug }); } }
+    if (qt.length > 1 && !named.length) {
+      const list = await museumList(db);
+      const df = {}; for (const x of qt) df[x] = list.filter((m) => has(m, x)).length; const states = new Set(STATES.flatMap((s) => s[1].split(" ")));
       const wt = (x) => states.has(x) ? 0.3 : df[x] ? Math.log(700 / df[x]) : 2, tot = qt.reduce((s, x) => s + wt(x), 0);
-      const hits = list.map((m) => { const h = qt.filter((x) => m.w.has(x)); return { slug: m.slug, v: (h.reduce((s, x) => s + wt(x), 0) + (qt.some((x) => norm(m.state_name).split(" ").includes(x)) ? 0.6 : 0)) / tot - m.w.size / 400 - (m.status === "closed" ? 0.2 : 0), rare: h.filter((x) => !states.has(x) && df[x] < 40).length }; }).filter((m) => m.rare > 1 && m.v > 0.55).sort((a, b) => b.v - a.v);
+      const hits = list.map((m) => { const h = qt.filter((x) => has(m, x)); return { slug: m.slug, v: (h.reduce((s, x) => s + wt(x), 0) + (qt.some((x) => norm(m.state_name).split(" ").includes(x)) ? 0.6 : 0)) / tot - m.w.size / 400 - (m.status === "closed" ? 0.2 : 0), rare: h.filter((x) => !states.has(x) && df[x] < 40).length }; }).filter((m) => m.rare > 1 && m.v > 0.55).sort((a, b) => b.v - a.v);
       if (hits[0] && !qt.some((x) => /^\d{3,}$/.test(x) && !df[x])) named.push({ slug: hits[0].slug });
     }
   }
@@ -102,7 +114,7 @@ export async function museumSearch(db, q, opt = {}) {
     const hit = rows.find((r) => !state || r.state === state) || null;
     if (hit) { town = hit; pt = pt && opt.near && !hit.lat ? pt : { lat: hit.lat, lng: hit.lng, nm: hit.town + ", " + hit.state }; rest = rest.replace(norm(hit.town), " "); }
   }
-  if (!town && opt.place) { const p = await opt.place(rest.trim(), state); if (p) { pt = p; rest = rest.replace(norm(p.nm.split(",")[0]), " "); } }
+  if (!town && opt.place) { const p = await opt.place(rest.trim(), state); if (p) { const pn = norm(p.nm.split(",")[0]); if (p.used) { pt = p; p.used.forEach((x) => { rest = rest.replace(" " + x + " ", "  "); }); } else if (rest.includes(pn)) { pt = p; rest = rest.replace(pn, " "); } } }
   const words = rest.replace(/[$.]/g, " ").split(/[\s-]+/).filter((x) => x.length > 1 && !STOP.has(x) || /^\d+$/.test(x)); 
   const where = [], b = [];
   if (state && !(pt && town)) { where.push("m.state = ?"); b.push(state); } if (region) { where.push("m.region = ?"); b.push(region); }
@@ -114,7 +126,7 @@ export async function museumSearch(db, q, opt = {}) {
   for (const d of o.days.length === 2 && o.days[0] === "Sat" ? [] : o.days) { where.push("instr(m.open_days, ?) > 0"); b.push(d); }
   if (o.days.length === 2 && o.days[0] === "Sat") where.push("(instr(m.open_days, 'Sat') > 0 OR instr(m.open_days, 'Sun') > 0)");
   if (o.winter) where.push("m.open_months IS NOT NULL AND (',' || m.open_months || ',') LIKE '%,1,%'");
-  const match = words.map((x) => '"' + x.replace(/"/g, "") + '"');
+  const cols = opt.cols ? "{" + opt.cols + "} : " : "", match = words.map((x, i) => cols + '"' + x.replace(/"/g, "") + '"' + (i === words.length - 1 && /^[a-z]{3,}$/.test(x) ? " *" : ""));
   const run = (m) => all(db, `SELECT m.*, ${m ? "bm25(mu_fts, 0, 12, 6, 4, 5, 2, 1)" : "0"} rk, (SELECT count(*) FROM mu_features f WHERE f.slug = m.slug AND f.confirmed = 1 AND f.value = 'yes' ${o.feats.length ? "AND f.key IN (" + o.feats.map(() => "?").join(",") + ")" : "AND 0"}) conf FROM mu_museums m ${m ? "JOIN mu_fts x ON x.slug = m.slug AND mu_fts MATCH ?" : ""} ${where.length ? "WHERE " + where.join(" AND ") : ""}`, ...o.feats, ...(m ? [m] : []), ...b);
   let rows = await run(match.join(" AND ")), loose = false;
   if (!rows.length && match.length > 1) { rows = await run(match.join(" OR ")); loose = true; }
@@ -130,15 +142,64 @@ export async function museumSearch(db, q, opt = {}) {
   rows.sort((a, c) => a.score - c.score);
   // the museum's own answer, when the search names one museum or is a question
   let answer = null;
-  if (nm.size && rows[0] && nm.has(rows[0].slug) && o.feats.length) { const e = await all(db, `SELECT value, evidence FROM mu_features WHERE slug = ? AND key = ?`, rows[0].slug, o.feats[0]); if (e[0]) answer = { value: e[0].value, answer: e[0].evidence }; }
+  if (nm.size && rows[0] && nm.has(rows[0].slug) && o.feats.length) { const e = await all(db, `SELECT f.value, f.evidence, d.label FROM mu_features f JOIN mu_feature_defs d ON d.key = f.key WHERE f.slug = ? AND f.key = ?`, rows[0].slug, o.feats[0]); if (e[0]) answer = { value: e[0].value, label: e[0].label, answer: e[0].evidence }; }
   if (!answer && nm.size && rows[0]) {
     const own = new Set(norm(rows[0].name).split(" ")), qs = n.split(" ").filter((x) => x.length > 2 && !own.has(x) && !STOP.has(x));
     if (qs.length) { const a = await all(db, "SELECT f.question, f.answer FROM mu_faq_fts x JOIN mu_faq f ON f.id = x.rowid WHERE mu_faq_fts MATCH ? AND f.slug = ? ORDER BY bm25(mu_faq_fts, 5, 1) LIMIT 1", qs.map((x) => `"${x.replace(/[."]/g, "")}"`).join(" OR "), rows[0].slug); answer = a[0] || null; }
   }
   const top = rows.slice(0, opt.limit || 8);
   if (o.feats.length && top.length) {
-    const ev = await all(db, `SELECT slug, key, value, evidence FROM mu_features WHERE slug IN (SELECT value FROM json_each(?)) AND key IN (${o.feats.map(() => "?").join(",")})`, JSON.stringify(top.map((r) => r.slug)), ...o.feats);
-    for (const r of top) r.why = ev.filter((e) => e.slug === r.slug).map((e) => ({ key: e.key, value: e.value, text: e.evidence }));
+    const ev = await all(db, `SELECT f.slug, f.key, f.value, f.evidence, d.label FROM mu_features f JOIN mu_feature_defs d ON d.key = f.key WHERE f.slug IN (SELECT value FROM json_each(?)) AND f.key IN (${o.feats.map(() => "?").join(",")})`, JSON.stringify(top.map((r) => r.slug)), ...o.feats);
+    for (const r of top) r.why = ev.filter((e) => e.slug === r.slug).map((e) => ({ key: e.key, value: e.value, label: e.label, text: e.evidence }));
   }
-  return { typo, read: { ...o, state, region, near: pt && pt.nm, words }, total: rows.length, loose, answer, rows: top };
+  return { typo, named: nm.size > 0 && !!rows[0] && nm.has(rows[0].slug), read: { ...o, state, region, near: pt && pt.nm, words }, total: rows.length, loose, answer, rows: top };
+}
+
+/* ---- the museum part of the site search (src/sitesearch.js) ----
+   Returns { rows, top, answer } or null when the database did not answer (the caller falls back to museum-index.js).
+   top: the search is about museums, so they are listed first. Rows: u, nm, town, r (you can ride), mi, w (why it matched). */
+const RAIL = /\b(museums?|railroads?|railways?|rail ?roads?|trolleys?|streetcars?|depots?|steam|locomotives?|cabooses?|roundhouses?|trains?|railfan|narrow gauge|rail ?bikes?)\b/;
+const MUSEUMY = /\b(museums?|railroads?|railways?|rail road|trolleys?|streetcars?|depots?|steam|locomotives?|cabooses?|roundhouses?|narrow gauge|model trains?|rail ?bikes?)\b/;
+const XMAS = /\b(santa(?! (fe|clara|cruz|maria|barbara|ana|monica|rosa))|christmas|polar express|north pole|holiday|xmas|nutcracker)\b/;
+const PLAIN = new Set(["train_rides", "santa_train", "christmas_event", "halloween", "easter"]);
+const NOTE = { closed: "Closed for good", paused: "Not running now", "no public hours": "No public hours" };
+const short = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); if (s.length <= n) return s; const c = s.slice(0, n), d = c.lastIndexOf(". "); return d > 40 ? c.slice(0, d + 1) : c.slice(0, c.lastIndexOf(" ")).replace(/[,;:]$/, "") + "\u2026"; };
+// "Can I bring my dog on the train? Yes. Leashed dogs ..." -> "Leashed dogs ..."
+const said = (e) => String(e || "").replace(/^[^?.!]{5,140}\?\s*/, "").replace(/^(yes|no)\b[.,;:]?\s*/i, "").replace(/^[a-z]/, (c) => c.toUpperCase());
+function toRow(m) {
+  const w = [];
+  if (NOTE[m.status]) w.push(NOTE[m.status]);
+  for (const y of (m.why || []).filter((x) => x.key !== "train_rides").slice(0, 2)) w.push(y.value === "no" ? `${y.label}: no` : y.value === "limited" ? `${y.label}, with limits: ${short(said(y.text), 90)}` : y.label);
+  const adm = String(m.admission_text || "");   // "Museum free; train fares vary": say both halves
+  if (m.is_free) { if (!/\boutside\b|exterior|booths/i.test(adm)) w.push(m.r && /\btrain fares?\b|\btickets? (sold|needed|\$)|need a ticket|ticketed|\$\d/i.test(adm) ? "Free to visit, rides cost extra" : "Free to visit"); } else if (m.price_adult && m.price_adult <= 40 && m.price_for === "admission") w.push("$" + (Number.isInteger(m.price_adult) ? m.price_adult : m.price_adult.toFixed(2)) + " adults");
+  return { u: "/museums/" + m.slug, nm: m.name, town: [m.town, m.state].filter(Boolean).join(", "), r: m.r && !NOTE[m.status] ? 1 : 0, ...(m.mi != null ? { mi: Math.round(m.mi) } : {}), ...(w.length ? { w: w.join(" \u00b7 ") } : {}) };
+}
+export async function siteMuseums(db, raw, { pt = null, placed = null, placeOnly = false, kind = "", day = null } = {}) {
+  if (!db) return null;
+  const n = norm(raw), rail = RAIL.test(n) || kind === "train", list = await museumList(db); if (list.length < 600) return null;
+  const ride = new Map(list.map((m) => [m.slug, m.r]));
+  const nearest = () => (pt && pt.lat != null ? list.filter((m) => m.lat != null && !NOTE[m.status]).map((m) => ({ ...m, mi: miles(pt.lat, pt.lng, m.lat, m.lng) })).filter((m) => m.mi < 100).sort((a, b) => a.mi - b.mi).slice(0, 3).map(toRow) : []);
+  if (!n) return { rows: nearest(), top: false };
+  if (placeOnly && !rail) return { rows: nearest(), top: false };   // "santa fe", "kansas city": the city guide leads
+  const s = await museumSearch(db, raw, { near: pt, limit: 5, day, cols: rail ? "" : "names things", placeWords: placed && placed.used, place: placed ? async () => placed : null });
+  // nothing in the state ("museum with a playground ohio"): the closest ones over the line, never first
+  const over = !s.rows.length && s.read.state && s.read.feats.length && list.filter((m) => m.lat != null && m.state === s.read.state);
+  if (over && over.length) {
+    const c = { lat: over.reduce((a, m) => a + m.lat, 0) / over.length, lng: over.reduce((a, m) => a + m.lng, 0) / over.length }, nm = STATES.find((x) => x[0] === s.read.state);
+    const q2 = n.replace(nm ? nm[1] : "", " ").replace(new RegExp(" " + s.read.state.toLowerCase() + "$"), " ").replace(/\s+/g, " ").trim(), o = await museumSearch(db, q2, { near: c, limit: 3, day });
+    return { rows: o.loose || !o.read.feats.length ? [] : o.rows.filter((m) => !NOTE[m.status]).map((m) => toRow({ ...m, mi: null, r: ride.get(m.slug) })), top: false };
+  }
+  s.rows.forEach((m) => { m.r = ride.get(m.slug); });
+  if (s.named) return { rows: s.rows.filter((m, i) => !i || m.cover > 0.12 || (m.mi != null && m.mi < 60)).slice(0, 4).map(toRow), top: !kind || kind === "train" || rail, answer: s.answer && (s.answer.value || /\?|\b(can|does|do|is|are|how|what|when|where|hours|open|cost|price|tickets?|dogs?|strollers?|parking)\b/.test(n)) ? { u: "/museums/" + s.rows[0].slug, t: s.answer.question || `${s.answer.label}${s.answer.value === "no" ? "?" : ":"} ${s.rows[0].name}`, v: s.answer.value || "", a: short(s.answer.value && !/^\s*$/.test(said(s.answer.answer)) ? { yes: "Yes. ", no: "No. ", limited: "Yes, with limits. " }[s.answer.value] + said(s.answer.answer) : s.answer.answer, 220) } : null };
+  if (kind && kind !== "train" && !rail) return { rows: [], top: false };
+  if (!rail) {   // no word about trains: museums only fill in, never lead
+    if (pt) return { rows: nearest(), top: false };
+    if (s.read.state && !s.read.words.length && !s.read.feats.length && !kind) return { rows: s.rows.filter((m) => !NOTE[m.status]).slice(0, 3).map(toRow), top: false };   // a state by itself
+    return { rows: s.loose || s.read.feats.length || !s.read.words.length || s.total > 12 ? [] : s.rows.slice(0, 4).map(toRow), top: false };
+  }
+  const xmas = XMAS.test(n), feat = s.read.feats.some((f) => !PLAIN.has(f));
+  const about = (MUSEUMY.test(n) || feat || s.read.free || s.read.verified || s.read.maxPrice != null) && !xmas;
+  let rows = s.rows; if (pt || s.read.near) { const close = rows.filter((m) => m.mi != null && m.mi <= 150); rows = close.length ? close : rows.slice(0, 2); }
+  if (s.loose) rows = rows.slice(0, 3);
+  return { rows: rows.slice(0, about ? 5 : 3).map(toRow), top: about && rows.length > 0 };
 }
