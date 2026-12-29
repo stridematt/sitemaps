@@ -62,7 +62,7 @@ html.rhx-top #header .rtt-ss-btn{opacity:0;visibility:hidden;pointer-events:none
 .rhx__q{min-height:64px;margin-top:20px;padding:0 7px 0 18px;gap:11px;font-size:17px}
 .rhx__qb{min-height:50px;padding:0 20px;font-size:16px}
 .rhx__ql{display:none}.rhx__qs{display:inline}
-.rhx__go{gap:10px;margin-top:14px}.rhx__go a{flex:1 1 150px;min-height:54px;padding:0 14px;font-size:16.5px;text-align:center}
+.rhx__go{gap:10px;margin-top:14px}.rhx__go a{flex:1 1 auto;min-height:54px;padding:0 14px;font-size:clamp(14.5px,4.05vw,17px);text-align:center;white-space:nowrap}
 .rhx__more{margin-top:16px!important}.rhx__more a{padding:5px 0}}
 @media (prefers-reduced-motion:reduce){.rhx__art img,.rhx__copy>*{animation:none}.rhx__q{transition:none}}
 </style>`;
