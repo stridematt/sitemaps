@@ -302,9 +302,12 @@ html.rtt-sale-last .rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0 En
 html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
 @media (min-width:800px) and (max-width:919px){html.rtt-hn #header .rtt-hn-xp-row{display:none!important}html.rtt-hn #header .rtt-hn-pop .rtt-hn-xp-more{display:block!important}}
 @media (max-width:1199px){html.rtt-hn #header .header-display-desktop .rtt-hn-cx{display:none}}
-/* The train header (Dec 29 2026): links for More stay hidden until the script moves them there; short names below 1,040px */
+/* The train header (Dec 29 2026): links for More stay hidden until the script moves them there; short names below 900px */
 html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr]>.header-nav-item[data-hn-more]{display:none!important}
-@media (max-width:1039px){html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr] .rtt-hn-sh{display:none}}
+/* older rules in Squarespace's code injection hide Dogs on Trains below 1,600px and Train Museums below 1,100px (they made
+   room for the Christmas links): both show at every width here */
+html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr]>.header-nav-item:not([data-hn-more]){display:flex!important}
+@media (max-width:899px){html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr] .rtt-hn-sh{display:none}}
 /* Start my Christmas plan (Dec 14 2026, plan.js): computer, a red outline pill before Christmas Live. From 1,100px the
    row's side columns size to their content so the pill never sits on the search box, and the search box (centred, at
    most 640px) leaves at least 75px on each side so the bell (src/bell/bell.js) still docks between it and the pill */
