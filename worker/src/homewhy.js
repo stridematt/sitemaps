@@ -11,7 +11,7 @@ const IMG = "/img/book/image/upload/f_auto,q_auto,c_limit,w_1000/v";
 const CSS = `<style id="rtt-why-css">
 .why,.why *{box-sizing:border-box}
 .why{--ink:#2b2622;position:relative;overflow:hidden;background:#fbf5ea;color:var(--ink);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-margin-top:90px}
-.why__in{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;padding:clamp(72px,6.5vw,190px) 0 clamp(96px,8.5vw,240px)}
+.why__in{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;padding:clamp(28px,2.6vw,76px) 0 clamp(96px,8.5vw,240px)}
 .why__art{position:relative;margin:0}
 .why__p{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;border-radius:0 clamp(24px,2vw,56px) clamp(24px,2vw,56px) 0;box-shadow:0 40px 80px -46px rgba(43,38,34,.6)}
 .why__f{position:absolute;right:-5%;bottom:-19%;width:31%;margin:0;padding:clamp(8px,.7vw,20px) clamp(8px,.7vw,20px) 0;background:#fff;border-radius:6px;transform:rotate(3.5deg);box-shadow:0 0 0 1px rgba(43,38,34,.06),0 28px 54px -22px rgba(43,38,34,.55)}

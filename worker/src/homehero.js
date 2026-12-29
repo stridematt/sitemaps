@@ -3,6 +3,7 @@
 // cover painting, edge to edge, with the red train and Rally in its window (the old hero washed the train out and laid
 // the book cover over it), and the site search is in the hero. The search is the header's own (sitesearch.js, through
 // [data-rtt-ss-open], how: home_hero); the header's copy steps aside while the hero's is on screen and comes back on scroll.
+// The bottom of the painting fades into the cream (#fbf5ea) of the section below it (homewhy.js); phones fade it in .rhx__art.
 // Runs last on "/". Off switch: HOME_EPIC_ON (the hero before this one is back).
 import { RIDES_URL, BOOK_URL } from "./hometrains.js";
 import { htmlClass } from "./sitesearch.js";
@@ -20,6 +21,7 @@ const CSS = `<style id="rtt-rhx-css">
 .rhx__art{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .rhx__art img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:100% 62%;transform-origin:80% 62%;animation:rhx-in 7s cubic-bezier(.16,.8,.24,1) both}
 .rhx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 44% 78% at 27% 50%,rgba(var(--paper),.95) 0,rgba(var(--paper),.9) 42%,rgba(var(--paper),.55) 70%,rgba(var(--paper),0) 100%)}
+.rhx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(160px,26%,420px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(251,245,234,0) 0,rgba(251,245,234,.05) 14%,rgba(251,245,234,.18) 28%,rgba(251,245,234,.39) 43%,rgba(251,245,234,.63) 57%,rgba(251,245,234,.84) 71%,rgba(251,245,234,.96) 84%,#fbf5ea 95%)}
 @keyframes rhx-in{from{transform:scale(1.08)}to{transform:none}}
 @keyframes rhx-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rhx__in{width:100%;max-width:2360px;margin:0 auto;padding:44px clamp(28px,6vw,120px) 52px}
@@ -47,7 +49,7 @@ html.rhx-top #header .rtt-ss-btn{opacity:0;visibility:hidden;pointer-events:none
 @media (min-width:861px) and (max-height:760px){.rhx__in{padding-top:28px;padding-bottom:32px}.rhx__h{font-size:clamp(42px,4.8vw,72px)}.rhx__l{margin-top:16px!important}.rhx__q{margin-top:20px;min-height:70px}.rhx__qb{min-height:50px}.rhx__go{margin-top:16px}.rhx__go a{min-height:60px}}
 @media (max-width:860px){
 .rhx{display:block;min-height:0;background:#fbf5ea}
-.rhx::before{display:none}
+.rhx::before,.rhx::after{display:none}
 .rhx__art{position:relative;inset:auto;height:clamp(210px,31svh,320px)}
 .rhx__art img{object-position:97% 60%;transform-origin:60% 60%}
 .rhx__art::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34%;background:linear-gradient(180deg,rgba(251,245,234,0),#fbf5ea)}
