@@ -1,7 +1,7 @@
 // Dec 29 2026: the train header on English pages (src/headnav.js trainNav) and train museums in the search (museumsFor)
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { hnInject, TRAIN_NAV, FOOT_TAG } from "../src/headnav.js";
+import { hnInject, TRAIN_NAV, FOOT_TAG, trainFoot } from "../src/headnav.js";
 import { museumsFor, pagesFor } from "../src/sitesearch.js";
 const items = [["/christmas-live-around-the-world", "Watch Christmas Live Around the World"], ["/christmas-train-rides", "Christmas Train Rides"], ["/christmas-events-for-kids", "Christmas Events"], ["/christmas-eve-tracker", "Rally's Christmas Countdown"], ["/train-museums", "Train Museums"], ["/for-educators", "Free Lesson Plans"], ["/our-story", "Our Story"], ["/blog", "Blog"], ["/best-christmas-gifts-for-kids", "Christmas Gifts For Kids"]];
 const desk = items.map(([h, t]) => `\n<div class="header-nav-item header-nav-item--collection">\n<a href="${h}" data-animation-role="header-element" >\n${t}\n</a>\n</div>`).join("");
@@ -26,6 +26,12 @@ assert.equal(TRAIN_NAV, true);
 { const OLD = '<p class="rtt-ft__tag" data-t="tag">A free, family-run guide to Christmas events, Christmas train rides and real train adventures for kids.</p>';
   const o = hnInject(page("en-US").replace("</body>", OLD + "</body>"), "/train-museums");
   assert.ok(o.includes(`<p class="rtt-ft__tag" data-t="tag">${FOOT_TAG}</p>`) && !o.includes(OLD), "the footer line is about trains"); }
+{ const col = (id, ls) => `<div class="rtt-ft__col">\n <h2 id="rtt-ft-${id}">x</h2>\n <ul class="rtt-ft__nav" aria-labelledby="rtt-ft-${id}">\n${ls.map(([k, h]) => `<li><a data-k="${k}" href="${h}">${k}</a></li>`).join("\n")}\n </ul>\n </div>\n`;
+  const pg = (l) => `<html lang="${l}"><body><main><a href="/christmas-events-for-kids">keep</a></main><footer class="rtt-ft"><nav class="rtt-ft__top" aria-label="Footer">${col("christmas", [["events", "/christmas-events-for-kids"], ["trains", "/christmas-train-rides"], ["list", "/list-your-christmas-event"]])}${col("trains", [["museums", "/train-museums"], ["halloween", "/halloween-train-rides"]])}${col("kids", [["coloring", "/coloring-pages"]])}</nav></footer></body></html>`;
+  const d = new JSDOM(trainFoot(pg("en-US"))).window.document;
+  assert.equal(d.querySelectorAll(".rtt-ft__col").length, 2); assert.ok(d.querySelector("main a") && !d.querySelector("footer a[href*='events-for-kids'],footer [data-k=list]"));
+  assert.deepEqual([...d.querySelectorAll("[aria-labelledby=rtt-ft-trains] a")].map((a) => a.getAttribute("href")), ["/train-museums", "/halloween-train-rides", "/christmas-train-rides"], "Christmas trains come last in the trains column");
+  assert.equal(trainFoot(pg("de")), pg("de"), "other languages keep the Christmas column"); }
 const nm = (q, pt, k) => { const r = museumsFor(q.split(" "), pt, k); return [r.top, r.rows.map((x) => x.nm)]; };
 const TX = { lat: 30.63, lng: -97.68 }, DEN = { lat: 39.74, lng: -104.98 };
 assert.deepEqual(nm("georgetown loop", TX, ""), [true, ["Georgetown Loop Railroad"]], "not only Georgetown, Texas");
