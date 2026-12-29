@@ -34,7 +34,7 @@ bell rows and the shared links. Then:
 - Put the words back where they were changed: "Your Christmas planner without ads" (`worker/src/pass-one.js`) and "Build your
   family's Christmas plan" (`worker/src/pass-price.js`), both on the ad-free pass.
 - Update what is tied to 2026: the "Order gifts by" day (`giftBy`, 12-17).
-- Run `cd worker && node test/plan.test.mjs && node test/plannav.test.mjs && node test/trainnav.test.mjs`. The last one checks
+- Run `cd worker && npx wrangler deploy --dry-run` (the checks Cloudflare runs before it publishes) and `node test/plan.test.mjs && node test/plannav.test.mjs && node test/trainnav.test.mjs`. The last one checks
   that the plan is off, so change that check.
 - A visitor who had a plan in 2026 may still have it in the browser, with last year's events. Decide whether to clear it.
 

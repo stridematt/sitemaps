@@ -1,6 +1,7 @@
 // Christmas train pages (src/trains.js): the rules in docs/train-pages.md, checked on a small made-up state so the
 // build fails if a page loses its own intent, its counts stop matching its rides, or its structured data breaks.
 // Run: node test/trains.test.mjs
+import { PLAN_ON } from "../src/plan.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import * as M from "../src/index.js";
@@ -235,7 +236,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const city = left("/christmas-events/denver-co");
   for (const n of ["city page counter", "state and country tags"]) assert.ok(city.some((x) => x.startsWith(n)), n + " stays on a city page");
   assert.ok(!city.some((x) => x.startsWith("plan loader v1")), "the v1 plan loader is gone everywhere (Dec 3 2026)");
-  assert.ok(M.siteDiet(page, "/christmas-events/denver-co").includes('id="rtt-plan2"'), "the Create Your Christmas loader takes its place");
+  assert.equal(M.siteDiet(page, "/christmas-events/denver-co").includes('id="rtt-plan2"'), PLAN_ON, "the Create Your Christmas loader is there only when My Christmas plan is on (src/plan.js)");
   assert.ok(left("/ad-free").some((x) => /ad-free pass sales page/.test(x)));
   assert.ok(left("/blog/thanksgiving-without-family-after-loss").some((x) => /Thanksgiving remembrance/.test(x)));
   assert.ok(!left("/christmas-events/denver-co").some((x) => /Black Friday/.test(x)), "the Black Friday popup is gone everywhere");
