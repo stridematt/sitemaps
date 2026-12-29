@@ -71,7 +71,7 @@ d.querySelector(".tb").addEventListener("click",function(e){var a=e.target.close
 
 export function trainBar(html, path, on = TRAIN_BAR) {
   if (!on || !html || html.includes('id="rtt-tb-css"') || /<html[^>]*\blang="(?!en)[a-z]/i.test(html.slice(0, 3000))) return html;
-  const p = (path || "/").replace(/\/+$/, "") || "/", home = p === "/" && html.includes('id="rtt-rhx-css"');
+  const p = (path || "/").replace(/\/+$/, "") || "/", home = p === "/" || p === "/home";
   const at = html.indexOf('<div class="header-display-desktop"'), hs = html.search(/<header\b[^>]*\bid="header"/), k = html.indexOf("</head>");
   if (hs < 0 || at < hs || k < 0 || k > hs) return html;
   // a page inside a section lights its link: the museum guides are Train Museums
