@@ -149,8 +149,8 @@ t('the intro above the globe says what it is; the h1 and the rest of the header 
   assert.equal(liveBelow(o), o);
 });
 t('the Audible and Prime cards sit between Matt\'s story and the trust section, once; the song line carries the tag', () => {
-  const st = out.indexOf('</section>', at('id="rlg-story-h"')), ad = at('id="rtt-live-ad"'), tr = at('id="rlg-trust"');
-  assert.ok(st < ad && ad < tr && out.split('id="rtt-live-ad"').length === 2);
+  const st = out.indexOf('</section>', at('id="rlg-story-h"')), ad = at('id="rlg-mv0"'), tr = at('id="rlg-trust"');
+  assert.ok(st < ad && ad < tr && out.split('id="rlg-mv0"').length === 2 && !out.includes('id="rtt-live-ad"'));
   assert.ok(out.includes('href="https://www.amazon.com/music/prime?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">Amazon Music Prime</a>'));
   assert.ok(out.indexOf('We Are the World') < out.indexOf('mailto:hello@rallytakesthetrain.com'));
 });

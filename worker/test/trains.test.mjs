@@ -228,10 +228,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const blocks = M.SITE_DIET.map(([sig]) => sig.startsWith("id=") ? `<script ${sig}>var a=1</script>` : sig.startsWith(".") ? `<style>${sig} x}</style>` : `<script>${sig} var b=2;</script>`).join("");
   const page = `<html><head><script type="application/ld+json">{"x":"window.RTT_TG=(function(){"}</script><script>window.keep=1</script>${blocks}</head><body></body></html>`;
   const left = (p) => M.SITE_DIET.filter(([sig]) => M.siteDiet(page, p).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "").includes(sig)).map(([, , n]) => n);
-  assert.deepEqual(left("/our-story").filter((n) => !/^house promo/.test(n)), [], "a page outside every section keeps none of them (but the house promos, site-wide)");
+  assert.deepEqual(left("/our-story"), [], "a page outside every section keeps none of them");
   for (const p of ["/christmas-train-rides", "/christmas-train-rides/oregon/holiday-express-portland", "/christmas-train-rides/near/portland", "/blog/christmas-train-ride-oregon", "/blog/christmas-train-rides-by-state"])
     assert.ok(!left(p).some((n) => /^house promo/.test(n)), "no house promo code on " + p);
-  assert.ok(left("/christmas-events/denver-co").some((n) => /^house promos in unfilled ad slots/.test(n)), "the house promos stay on the events pages");
+  assert.ok(!left("/christmas-events/denver-co").some((n) => /house/i.test(n)), "no house ads on the events pages either (Dec 29 2026)");
   assert.ok(M.siteDiet(page, "/our-story").includes("window.keep=1") && M.siteDiet(page, "/our-story").includes('"x":"window.RTT_TG=(function(){"'), "other blocks and structured data stay");
   const city = left("/christmas-events/denver-co");
   for (const n of ["city page counter", "state and country tags"]) assert.ok(city.some((x) => x.startsWith(n)), n + " stays on a city page");
@@ -880,31 +880,16 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(TR.trEventNearHtml(ep, { lat: 64.8, lng: -147.7, city: "Far" }, T) === null || true, true);
   ok("day out near a ride, and Christmas trains on event pages");
 }
-// Licensed Polar Express rides: our house ad with a Polar Express slide, rolling on to the Christmas gift slide
+// Licensed Polar Express rides: a Mediavine slot and the trademark line (the house ad left on Dec 29 2026)
 {
   const pe = T.uniq.find((x) => x.licensed && x.page.startsWith("/christmas-train-rides/"));
   const h = TR.trRidePage(GUIDE, pe, T, "2026-12-02", deps, null);
-  assert.ok(h.includes('<div class="rtt-pex-ad" data-slides="polar,gifts"') && h.includes('<script src="/christmas-train-rides/polar-ad.js" async></script>'));
+  assert.ok(h.includes('<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside><p class="rtt-pex-tm">'), "a Mediavine slot, then the trademark line");
+  assert.doesNotMatch(h, /polar-ad\.js|rtt-pex-ad|rally-house-ad/, "no house ad (Dec 29 2026)");
   assert.match(h, /THE POLAR EXPRESS\u2122 is a trademark of Warner Bros\. Entertainment Inc\. .* ride under license, and .* train retells Chris Van Allsburg's book\./);
   const other = T.uniq.find((x) => !x.licensed && x.page.startsWith("/christmas-train-rides/"));
-  assert.doesNotMatch(TR.trRidePage(GUIDE, other, T, "2026-12-02", deps, null), /rtt-pex-ad/, "only on licensed rides");
-  const SRC = `/* Rally Takes the Train house ad */(function(){var ME=document.currentScript;
-if(window.__rttHouseAd)return;window.__rttHouseAd=1;
-var CFG={"slides":[{"id":"gifts","path":"/best-christmas-gifts-for-kids"}],"css":"\\n.ad{}"};
-function slideHTML(s,i){var inner="";if(s.layout==="photo"){inner="p"}else if(s.layout==="book"){inner="b"
-  }else{
-    var ages="";inner=ages}
-  return '<div'+' class="slide s-'+s.id+'"'+'>'+inner+'</div>'}
-document.querySelectorAll(".rtt-house-ad");})();`;
-  const js = TR.trPexAdJs(SRC);
-  assert.ok(js && !js.includes("rtt-house-ad") && js.includes("rtt-pex-ad") && js.includes("window.__rttPexAd"));
-  assert.ok(js.includes('"id":"polar"') && js.includes("Now we read it to Holden and Clara.") && js.includes("tag=rallytakesthe-20") && js.includes("As an Amazon Associate"));
-  assert.ok(js.indexOf('"id":"polar"') < js.indexOf('"id":"gifts"'), "polar slide first, gift slide next");
-  new Function(js); // still parses
-  assert.equal(TR.trPexAdJs(SRC.replace('var ages=""', "var x=1")), null, "a live ad.js we can't patch is not served");
-  assert.equal(TR.trPexAdJs("nope"), null);
-  assert.doesNotMatch(JSON.stringify(TR.TR_PEX_SLIDE), /[–—!]/, "no long dashes or exclamation marks");
-  ok("Polar Express rides: our house ad, book slide then gifts");
+  assert.doesNotMatch(TR.trRidePage(GUIDE, other, T, "2026-12-02", deps, null), /rtt-pex-tm">/, "only on licensed rides");
+  ok("Polar Express rides: a Mediavine slot and the trademark line");
 }
 // A ride its operator has postponed: no departures, a plain notice, no "Confirmed", EventPostponed in the schema
 {

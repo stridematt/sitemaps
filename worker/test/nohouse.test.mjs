@@ -1,7 +1,7 @@
 // City guides carry no house ads (mediavine.js MV_NOHOUSE, Dec 18 2026)
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { mvInject, mvNoHouse } from "../src/mediavine.js";
+import { mvInject, mvNoHouse, MV_OFF_PATHS } from "../src/mediavine.js";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const card = (i) => `<section class="rtt-pe-ride" id="ev-${i}"><h3>Event ${i}</h3></section>`;
 const guide = `<html><head></head><body><main><aside class="rtt-ad rtt-ad--top rtt-ad--book"><a data-book-ad="x">Book</a></aside>${card(1)}${card(2)}${card(3)}<aside class="rtt-ad rtt-ad--mv mv-ad-slot" aria-label="Advertisement"></aside>${card(4)}<aside class="rtt-ad rtt-ad--city rtt-ad--book">Audible</aside>${card(5)}<aside class="rtt-ad rtt-ad--x"></aside><aside class="rtt-gift">Shop</aside>${card(6)}<aside class="rtt-ad rtt-ad--city rtt-ad--gg">Decor</aside><aside class="rtt-ad rtt-ad--mv mv-ad-slot"></aside>${card(7)}</main><aside class="rtt-sticky">Read my book</aside></body></html>`;
@@ -11,9 +11,22 @@ assert.equal(out.split('id="rtt-mv-nohouse"').length, 2, "style once");
 assert.equal(out.split('id="rtt-mv-nohouse-js"').length, 2, "script once");
 assert.ok(out.indexOf('id="rtt-mv-nohouse"') < out.indexOf("</head>") && out.indexOf('id="rtt-mv-nohouse-js"') > out.indexOf("<body"), "style in head, script at the start of body");
 assert.equal(mvNoHouse(out), out, "runs once");
-const ev = `<html><head></head><body><main><aside class="rtt-ad rtt-ad--top rtt-ad--book">Book</aside></main></body></html>`;
-assert.ok(!mvInject(ev, "/christmas-events/the-nutcracker-chicago-il").includes("rtt-mv-nohouse"), "event pages keep house ads");
-assert.ok(!mvInject(ev, "/blog/x").includes("rtt-mv-nohouse"), "other pages keep house ads");
+// Dec 29 2026: every other page is without house ads too. Cards written in the page become Mediavine slots; none goes next to another
+const ev = `<html><head></head><body><main><p id="a">x</p><section class="rvx-gift">Gift pick</section><p>y</p><aside class="rtt-ad rtt-ad--mv mv-ad-slot"></aside><aside class="rtt-ad rtt-ad--book">Book</aside><div class="rtt-house-ad">Banner</div><p>z</p></main></body></html>`;
+for (const p of ["/christmas-events/the-nutcracker-chicago-il", "/blog/x"]) {
+  const o = mvInject(ev, p); assert.equal(o.split('id="rtt-mv-nohouse"').length, 2, p); assert.equal(mvNoHouse(o, p), o, "runs once");
+  const w = new JSDOM(o, { url: "https://www.rallytakesthetrain.com" + p, runScripts: "dangerously" }).window; await sleep(50);
+  assert.deepEqual([...w.document.querySelectorAll("main > *")].map((e) => e.className || e.tagName), ["P", "rtt-ad rtt-ad--mv mv-ad-slot", "P", "rtt-ad rtt-ad--mv mv-ad-slot", "P"], p); w.close();
+}
+for (const p of ["/", "/ad-free", [...MV_OFF_PATHS][0]]) { const o = mvInject(ev, p); assert.ok(o.includes('id="rtt-mv-nohouse"') && !o.includes('id="rtt-mv-nohouse-js"'), p + ": hidden, no new slots"); }
+// the scripts that drew them leave every page (SITE_DIET), and nothing in the Worker asks for the rally-house-ad Worker any more
+{ const { siteDiet } = await import("../src/index.js");
+  const inj = `<script data-cfasync="false">(function(){var p=location.pathname,d=document.documentElement;d.classList.add("rtt-ha-ftop");s.src="https://rally-house-ad.x.workers.dev/ad.js"})();</script><style>html.rtt-ha-ftop aside.rtt-ad.rtt-ad--ftop{height:0!important}</style>`
+    + `<script>(function(){var m=location.pathname.match(/^\\/christmas-events\\/([^\\/]+)\\/?$/); if(!m)return;box.setAttribute('data-rtt-early','1')})();</script><script>function convertX(box){return false}</script><script>var PROMOS=[{k:'book'}]</script><style>.rtt-house:hover .g{color:red}</style><script>var KEEP=1</script>`;
+  for (const p of ["/dogs-on-trains", "/museums/steamtown", "/christmas-events/the-nutcracker-chicago-il", "/blog/x", "/"]) {
+    const o = siteDiet(`<html><head>${inj}</head><body><main><p>x</p></main></body></html>`, p);
+    assert.ok(o.includes("var KEEP=1"), p); assert.doesNotMatch(o, /rally-house-ad|rtt-ha-ftop|convertX|data-rtt-early|PROMOS|rtt-house:hover/, p);
+  } }
 console.log("ok inject");
 
 const dom = new JSDOM(out, { url: "https://www.rallytakesthetrain.com/illinois-events/chicago/best-christmas-activities", runScripts: "dangerously", pretendToBeVisual: true });

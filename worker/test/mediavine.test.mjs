@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { createHash } from "node:crypto";
 import { MV_PRIVACY } from "../src/mediavine-privacy.js";
-import { mvInject, mvPrivacy, mvOrganizer, mvChurchForm, CHF_PATH, mvLangHub, LH_PATH, mvLangPage, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
+import { MV_NOHOUSE_CSS, mvInject, mvPrivacy, mvOrganizer, mvChurchForm, CHF_PATH, mvLangHub, LH_PATH, mvLangPage, ORG_BEFORE, ORG_PATH, MV_AF, MV_HOME_SKIP, MV_HOME_ON, MV_JS, adsTxtMerge, looksLikeMvAds, serveAdsTxt, ADS_OWN, ADS_MV_URL, fcOnce, FC_LOAD_OLD, FC_LOAD_NEW, mvOff, MV_OFF_DIV, MV_OFF_PATHS } from "../src/mediavine.js";
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", name); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WRAP = `<script>${MV_HOME_SKIP}s.async=true;s.src='https://scripts.mediavine.com/tags/abc.js';d.head.appendChild(s);})(document);</script>`;
@@ -16,7 +16,7 @@ await t("homepage: the wrapper's homepage check is taken out, nothing else is ad
 });
 await t("homepage: an edited wrapper or another script with the same start is left alone", () => {
   const other = `<script>${MV_HOME_SKIP}s.src='/other.js';</script>`;
-  assert.equal(mvInject(page("", other), "/").replace(MV_AF, ""), page("", other));   // Dec 15: only the mv-ad-free script is added
+  assert.equal(mvInject(page("", other), "/").replace(MV_AF, "").replace(MV_NOHOUSE_CSS, ""), page("", other));   // Dec 15: only the mv-ad-free script is added; Dec 29: and the style that hides house ads
 });
 await t("other pages: the wrapper is untouched, the style and the script go in once; Our Story too (Dec 14)", () => {
   const out = mvInject(page("<main></main>", WRAP), "/blog/x");

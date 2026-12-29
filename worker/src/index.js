@@ -15,7 +15,7 @@ import { eveAds } from "./eve-ads.js";   // Dec 24 2026: the Christmas Eve secti
 import { mvInject, serveAdsTxt, ADS_MV_URL, MV_NOHOUSE } from "./mediavine.js";   // Dec 13 2026: Mediavine targeting (docs/mediavine.md)
 import { noSticky } from "./nosticky.js";
 import { hubPill } from "./hubpill.js";
-import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
+import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { TR_WK_BC_CSS, trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN, trBk, isTrainWeekend, trWeekendPaths } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
@@ -11978,6 +11978,13 @@ var MIN_TEXT_CSS = `<style id="rtt-min12">${MIN_TEXT_SEL.map((x) => "body " + x)
 // anything; it stays, unchanged, where it runs. Each signature matches exactly one block. Structured data (ld+json) and
 // scripts loaded by src are never touched. keep: the paths that need the block (null = no page needs it any more).
 var SITE_DIET = [
+  // Dec 29 2026 (Matt: "I want all house ads removed from the site", every slot to Mediavine): the site's own ads are on no
+  // page any more. These come first: the event page script starts with the same address check as another block below.
+  // What is left in the pages themselves is handled by mvNoHouse (src/mediavine.js). test/nohouse.test.mjs
+  ['d.classList.add("rtt-ha-ftop")', null, "Rally house ad, site-wide: the loader of the rally-house-ad banner, which took over the first ad slot"],
+  ["html.rtt-ha-ftop aside.rtt-ad", null, "Rally house ad, site-wide: the style that folded that slot away"],
+  ["function convertX(box)", null, "RTT book ads between events: Amazon, Prime, Audible and decor cards put into ad slots"],
+  ["box.setAttribute('data-rtt-early','1')", null, "RTT Black Friday top card: Kindle+, Prime and Audible cards on event and city pages"],
   ["window.RTT_TG=(function(){", /thanksgiving/, "Thanksgiving remembrance strings (season over; the Thanksgiving posts keep them)"],
   [".rh-tg{position:fixed", /thanksgiving/, "Thanksgiving overlay styles (same)"],
   ["if(!window.__rbf26){window.__rbf26=!0;", null, "Black Friday 2026 popup: returns unless the date is 2026-11-28"],
@@ -11995,17 +12002,12 @@ var SITE_DIET = [
   [".rta.rta--inline { --ink: #2b2622;", /^\/christmas-events\/[^/]+$/, "Christmas alert widget styles: the events notify box on /christmas-events/<page> (off on train pages)"],
   ["var P='/christmas-events/',G=[\"am-ET;;;", /^\/(christmas-|santa-trains|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale)/, "language and hreflang tags for the events pages and the foreign-language train pages"],
   ["document.querySelectorAll('section.rtt-pe-ride[data-cal]')", /^\/(blog|christmas-events|christmas-train-rides)\//, "past-date cleanup on ride cards"],
-  // Dec 4 2026 (Matt: "take it off, remove the code so it is gone, not hidden"): the house promos that fill an unfilled
-  // ad slot (the book, "The picture book behind this site", and the others in PROMOS) are not served on the Christmas
-  // train pages: the hub, the ride, weekend and city pages, the state guides and the by-state page
   ["var CSS='.rtt-aan{", null, "auto ad note v6: notes beside Google's auto ads (off everywhere, Dec 9 2026; see noAdTips)"],
-  ["var PROMOS=[", /^(?!\/christmas-train-rides(?:\/|$)|\/blog\/christmas-train-ride)/, "house promos in unfilled ad slots (off on the Christmas train pages)"],
-  [".rtt-house:hover .g{", /^(?!\/christmas-train-rides(?:\/|$)|\/blog\/christmas-train-ride)/, "house promo styles (same)"]
+  // the house promos that filled an unfilled ad slot (the book, the pass): off the Christmas train pages since Dec 4 2026,
+  // off every page since Dec 29
+  ["var PROMOS=[", null, "house promos in unfilled ad slots"],
+  [".rtt-house:hover .g{", null, "house promo styles (same)"]
 ];
-// Dec 8 2026 (Matt: no Rally book ads on the museum pages): on a museum guide the house promo for the book ("The
-// picture book behind this site") leaves PROMOS; the ad-free pass promo in the same list stays
-var MUSEUM_PATH_RE = /^\/museums\/[a-z0-9-]+$/;
-function noBookPromo(block) { return block.replace(/\{\s*k\s*:\s*'book'[^{}]*\}\s*,?\s*/, ""); }
 // Dec 9 2026 (Matt: "I just want the tip on the Google ads gone, it is breaking them"): nothing of ours sits on or beside a
 // Google ad any more. Gone from every page: (1) the footer block "RTT auto ad note v6" (the story card, pills and rail
 // cards next to AdSense auto ads; the older overlay-only switch-off, mdAdNoteFix, stopped matching), and (2) the
@@ -12029,11 +12031,10 @@ function noAdTips(html) {
   return out;
 }
 function siteDietOnly(html, p) {
-  const mu = MUSEUM_PATH_RE.test(p);
   if (isEveSection(p)) { try { html = eveAds(html, MV_NOHOUSE); html = rallyOut(html); } catch (e) { console.log("eve ads", e && e.message); } }
   return mvInject(cookieSlim(noSticky(noAdTips(html))).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
-    for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? (mu && sig === "var PROMOS=[" ? noBookPromo(m) : m) : "";
+    for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? m : "";
     return m;
   }), p);   // Dec 13 2026: Mediavine targeting, homepage script, mv-ad-slot and mv-dual-edge (src/mediavine.js)
 }
@@ -12047,7 +12048,8 @@ function siteDietOnly(html, p) {
    (test/origindiet.test.mjs). One exception: pages that move scripts to files before siteDiet (weekend pages, Worker
    built event pages) no longer carry these dead blocks as /rtt/s/ files either. Blocks whose keep depends on the section of the site (christmas-events, train pages)
    stay until the end, because one read can serve both an old and a new address. */
-var ORIGIN_DIET_SIGS = new Set(["window.RTT_TG=(function(){", ".rh-tg{position:fixed", "if(!window.__rbf26){window.__rbf26=!0;", "!=='/ad-free')return;",
+var ORIGIN_DIET_SIGS = new Set(['d.classList.add("rtt-ha-ftop")', "html.rtt-ha-ftop aside.rtt-ad", "function convertX(box)", "box.setAttribute('data-rtt-early','1')", "var PROMOS=[", ".rtt-house:hover .g{",   // Dec 29 2026: house ads, on no page
+"window.RTT_TG=(function(){", ".rh-tg{position:fixed", "if(!window.__rbf26){window.__rbf26=!0;", "!=='/ad-free')return;",
   "if(!/^\\/ad-free\\/?$/.test(location.pathname))return;var END", 'id="rtt-plan-loader"', 'id="rtt-prefill"',
   "var m=path.match(/^\\/blog\\/([a-z0-9-]+)$/); if(!m) return;\n    var slug=m[1];\n    var G={\n      tg:", ".rha.rha--inline { --ink: #2b2622;", "var CSS='.rtt-aan{"]);
 function originDiet(html, path) {
@@ -14432,7 +14434,7 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
+export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdRealModified, guideCardEnds, guideTopsOrder, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolCards, cutCards, healSlot, healBg, healFg, HEAL_BG, segReplace, sectionEnd, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };

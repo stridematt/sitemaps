@@ -854,10 +854,11 @@ export function liveBelow(html) {
   if (ctas > 0) out = out.slice(0, ctas) + LIVE_AD_GLOBE + LIVE_TOP_HTML + out.slice(ctas);
   else out = out.replace(LIVE_BELOW_HTML, LIVE_AD_GLOBE + LIVE_TOP_HTML + LIVE_BELOW_HTML);
   out = out.replace(LIVE_BELOW_HTML, LIVE_BELOW_HTML + glance);
-  // 3b. the Audible and Prime cards (LIVE_AD_HTML), moved from the top of the page: between Matt's story and the rest
-  if (!out.includes('id="rtt-live-ad"')) {
+  // 3b. between Matt's story and the rest: a Mediavine slot. Until Dec 29 2026 the Audible and Prime cards (LIVE_AD_HTML)
+  // sat here (Matt: no house ads anywhere, Mediavine in their place)
+  if (!out.includes('id="rlg-mv0"')) {
     const st = out.indexOf('<section id="rlg-story"'), se = st > 0 ? out.indexOf("</section>", st) : -1;
-    if (se > 0) out = out.slice(0, se + 10) + '<div class="rlg-adwrap">' + LIVE_AD_HTML + "</div>" + out.slice(se + 10);
+    if (se > 0) out = out.slice(0, se + 10) + LIVE_MV(0) + out.slice(se + 10);
   }
   // 4. the FAQ section: new heading, its two intro paragraphs go (How the globe works covers them), the repeated FAQs go
   const a = out.indexOf('id="rlg-about"');
