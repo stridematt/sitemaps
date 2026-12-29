@@ -135,8 +135,7 @@ const BOOK_CARD = `<style id="rtt-book-css">.rtt-bk{max-width:640px;margin:34px 
 .rtt-bk p{margin:0 0 20px;font-size:17px;line-height:1.6;text-wrap:balance}
 .rtt-bk a{display:inline-flex;align-items:center;justify-content:center;padding:17px 34px;border-radius:999px;background:#ee7b6c;color:#2b2622!important;font-size:17px;font-weight:800;text-decoration:none!important;transition:background .18s}
 .rtt-bk a:hover{background:#e0665b}.rtt-bk a:focus-visible{outline:3px solid #b8443a;outline-offset:3px}
-@media (max-width:860px){.rtt-bk{margin-top:26px}.rtt-bk a{display:flex}}
-.page-section:has(>.content-wrapper .rh-faq),.page-section:has(.rh-faq)>.section-border>.section-background{background-color:#fbf5ea!important}</style>
+@media (max-width:860px){.rtt-bk{margin-top:26px}.rtt-bk a{display:flex}}</style>
 <div class="rtt-bk"><p>This is the book that started it all, written in memory of Kelsey\u2019s mom and painted by hand in watercolor.</p><a href="${BOOK_URL}">See the whole book</a></div>`;
 export function homeBook(html, on = HOME_BOOK_MOVED) {
   const src = String(html || "");
@@ -148,7 +147,8 @@ export function homeBook(html, on = HOME_BOOK_MOVED) {
   for (const k of MOVED) { const at = out.indexOf("<section " + k); if (at > 0) out = dropBand(out, at); }
   // the reviews share a band with the questions families ask, which stay
   const r = out.indexOf('<section class="rh-rev'), re = r < 0 ? -1 : out.indexOf("</section>", r);
-  if (re > 0) out = out.slice(0, r) + out.slice(re + 10);
+  // an empty marker stays: the page's own styles and script size and color that band by finding .rh-rev in it
+  if (re > 0) out = out.slice(0, r) + '<div class="rh-rev" hidden style="display:none!important"></div>' + out.slice(re + 10);
   out = out.replace(/(?:<style id="rtt-four-stops">[\s\S]*?<\/style>)?<ul class="rh-route"[\s\S]*?<\/ul>/, "").replace(/<p class="rh-route__cap"[^>]*>[^<]*<\/p>/, "")
     .replace(/href="\/?#(rh-story|rh-world|illustrator|rh-buy)"/g, `href="${BOOK_URL}#$1"`)
     .replace(/(<a href="\/?#rtt-look-inside">Read the first pages free<\/a>)(<\/p>)/, `$1 or <a href="${BOOK_URL}">see the book</a>$2`)
