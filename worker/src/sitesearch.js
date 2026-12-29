@@ -263,7 +263,7 @@ const PAGES = [
   // Dec 14 2026 (Matt: "if someone searches contact. say we would love to connect, please email us at hello@...")
   ["mailto:hello@rallytakesthetrain.com", "We would love to connect", "Please email us at hello@rallytakesthetrain.com", "contact email mail reach touch hello connect support help question questions"],
   ["/our-story", "Our story", "Rally Takes the Train, written by Kelsey in memory of her mom", "about story author kelsey who us team"],
-  ["/", "Rally Takes the Train, the book", "The corgi train picture book behind this site", "book rally rtt corgi buy picture amazon kindle"],
+  ["/the-book", "Rally Takes the Train, the book", "The corgi train picture book behind this site", "book rally rtt corgi buy picture amazon kindle"],
   ["/verified-event-badge", "For event organizers: get Verified", "List your event and unlock your Verified badge", "organizer organizers register registration verified verify badge host list add submit management manage claim"],
   ["/press", "Press kit", "Media, reviews and images", "press media kit journalist reviews"],
   ["/wholesale", "Wholesale", "Order the book for your store", "wholesale bookstore retailer retail stockist bulk"],
