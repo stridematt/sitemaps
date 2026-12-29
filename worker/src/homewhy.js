@@ -48,7 +48,7 @@ const HTML = `<section class="why" id="why" aria-labelledby="why-h">
       <p class="why__n">For years, my mom dreamed about writing Rally Takes the Train, a picture book about our family corgi, Rally. In the story, a corgi rides the train along the coast, and at the very last stop his grandparents are waiting on the platform.</p>
       <p class="why__n">In 2021, my mom passed away before she could write it, so I wrote the book as a memorial to her. My dad loved the idea, and the book&rsquo;s artist, Leslie Dunn, and I turned my mom&rsquo;s vision into a reality.</p>
       <p class="why__n">Two months after my mom&rsquo;s memorial, my dad passed away too. He was a huge history buff who loved trains, and Rally was his best friend. In 2024, we said goodbye to Rally as well.</p>
-      <p class="why__n">This platform brings the three of them together: my mom&rsquo;s vision for the book, my dad&rsquo;s love of history and trains, and Rally. Now our family helps other families find train experiences, pack a bag and go see their people, just like Rally.</p>
+      <p class="why__n">This platform brings the three of them together. It has my mom&rsquo;s vision for the book, my dad&rsquo;s love of history and trains, and Rally at the heart of it all. Now our family helps other families find train experiences and explore the world of trains. Our hope is that somewhere along the way, a child will be reading Rally Takes the Train while riding a train of their own.</p>
       <p class="why__s">Kelsey<small>Kelsey Lizee Cecil, author of Rally Takes the Train</small></p>
       <p class="why__l"><a href="/our-story">Read our story</a><a href="${BOOK_URL}">See the book</a></p>
     </div>
