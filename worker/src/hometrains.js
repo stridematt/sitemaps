@@ -2,6 +2,7 @@
 // experiences. The words live in a Squarespace code block that still says Christmas; the Worker swaps them on the way
 // out, so for Christmas 2027 set HOME_TRAINS_ON to false and the block's own words are back.
 // The main button opens the museum hub's town finder with only the places where you can ride a train (?show=rides).
+import { museumHub } from "./museum-hub.js";
 export const HOME_TRAINS_ON = true;
 export const RIDES_URL = "/train-museums?show=rides#find";
 
@@ -69,10 +70,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 export function museumRides(html) {
   const src = String(html || "");
-  if (src.includes('id="rtt-mh-rides"')) return src;
+  if (src.includes('id="rtt-mh-rides"')) return museumHub(src);
   const i = src.indexOf('id="rtt-mh-data"'); if (i < 0) return src;
   const j = src.indexOf("</script>", i); if (j < 0) return src;
-  return src.slice(0, j + 9) + RIDES_JS + src.slice(j + 9);
+  return museumHub(src.slice(0, j + 9) + RIDES_JS + src.slice(j + 9));   // Dec 29 2026: and the new hub, shown at ?hub=new until it launches (museum-hub.js)
 }
 
 /* Dec 29 2026 (Matt: "let's remove the Rally's Christmas Eve Express section from the home page"): the night panel with the
