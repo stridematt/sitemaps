@@ -32,8 +32,14 @@ const BTNS = `<div class="rh-hero__btns">
 export function homeTrains(html, on = HOME_TRAINS_ON) {
   const src = String(html || "");
   if (!on || !src.includes('<div class="rh-hero rtt-panel"')) return src;
-  return homeHead(heroWords(src));
+  return homeHead(sayWords(heroWords(src)));
 }
+// Dec 29 2026: the big sentence below the reviews and the line under it (Matt's own words)
+const SAY = [
+  [/(<p class="rh-say__big[^>]*>)[^<]*(<\/p>)/, "A free family guide to unlock real train experiences, inspired by one corgi picture book."],
+  [/(<p class="rh-say__small[^>]*>)[^<]*(<\/p>)/, "It started as one bedtime story about a brave little dog on a train. Today Rally Takes the Train helps families find train experiences, visit real train museums, and plan once in a lifetime trips with kids."],
+];
+function sayWords(html) { for (const [re, t] of SAY) html = html.replace(re, (m, x, y) => x + t + y); return html; }
 function heroWords(src) {
   const a = src.indexOf('<div class="rh-hero rtt-panel"'); if (a < 0) return src;
   const b = src.indexOf('<div class="rh-hero__art"', a); if (b < 0) return src;
