@@ -130,7 +130,7 @@ function dropBand(src, at) {
 export const BOOK_URL = "/the-book";
 export const HOME_BOOK_MOVED = true;
 const MOVED = ['class="rh-story"', 'class="rh-world"', 'class="rh-art ', 'class="rh-who ', 'class="rh-buy '];
-const HASH_JS = `<script id="rtt-book-hash">(function(){var h=location.hash;if(/^#(rh-story|rh-world|illustrator|rh-buy)$/.test(h))location.replace("${BOOK_URL}"+h)})();</script>`;
+const HASH_JS = `<script id="rtt-book-hash">(function(){var h=location.hash;if(/^#(rh-story|rh-world|illustrator|rh-buy|rtt-look-inside|rh-faq)$/.test(h))location.replace("${BOOK_URL}"+h)})();</script>`;
 const BOOK_CARD = `<style id="rtt-book-css">.rtt-bk{max-width:640px;margin:34px auto 0;text-align:center;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
 .rtt-bk p{margin:0 0 20px;font-size:17px;line-height:1.6;text-wrap:balance}
 .rtt-bk a{display:inline-flex;align-items:center;justify-content:center;padding:17px 34px;border-radius:999px;background:#ee7b6c;color:#2b2622!important;font-size:17px;font-weight:800;text-decoration:none!important;transition:background .18s}
@@ -161,7 +161,22 @@ function dropNodes(html, id) {
   const drop = (v) => Array.isArray(v) ? v.filter((x) => !gone(x)).map(drop)
     : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([, x]) => !gone(x)).map(([k, x]) => [k, drop(x)])) : v;
   return html.replace(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g, (m, json) => {
-    if (!/"@id":"[^"]*\/#(?:world|video-(?:watercolor|cover))/.test(json)) return m;
+    if (!/"@id":"[^"]*\/#(?:world|video-(?:watercolor|cover)|faq|review-)/.test(json)) return m;
     try { return m.replace(json, () => JSON.stringify(drop(JSON.parse(json))).replace(/</g, "\\u003c")); } catch (e) { return m; }
   });
+}
+
+/* Dec 29 2026 (Matt: "let's remove all of this from the home page"): the review logos and the Kirkus quote, the big sentence,
+   the first pages of the book and the questions come off too, with their schema, so the home page is the train hero until
+   its new train sections are built. The reviews, the pages and the book's questions are on /the-book. All of it is still in the
+   Squarespace page: set HOME_HERO_ONLY to false and it is back. Runs after homeBook. */
+export const HOME_HERO_ONLY = true;
+export function homeHero(html, on = HOME_HERO_ONLY) {
+  let out = String(html || "");
+  if (!on || !out.includes('<div class="rh-hero rtt-panel"')) return out;
+  for (const re of [/<div class="rh-say"/, /<section[^>]*\bid="rtt-look-inside"/, /<section class="rh-faq"/]) { const at = out.search(re); if (at > 0) out = dropBand(out, at); }
+  // the footer now follows the hero: no cream wash over its first lines
+  out = out.replace("if(pc&&p.querySelector('.rh-hero,.rh-world')", "if(pc&&!sec.closest('#footer-sections')&&p.querySelector('.rh-hero,.rh-world')");
+  out = out.replace(/<p class="rh-more">[\s\S]*?<\/p>/, "").replace(/href="\/?#rtt-look-inside"/g, `href="${BOOK_URL}#rtt-look-inside"`);
+  return dropNodes(out, /\/#(?:faq|review-[\w-]+)$/);
 }
