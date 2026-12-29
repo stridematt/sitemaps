@@ -20,7 +20,7 @@ test("410 page: status, headers and Matt's words", async () => {
   assert.equal(r.headers.get("x-robots-tag"), "noindex");
   const h = await r.text();
   for (const w of ["We hope you had a wonderful Christmas!", "Thank you for spending the season with Rally and our family. Our Christmas events guide is resting for the winter and will be back in fall 2027.",
-    "Want to know when it returns? Leave your email and we'll let you know.", "Until then, come explore with us:", 'href="/train-museums">Find a train museum near you', 'href="/the-book">Get the book Rally Takes The Train'])
+    "Want to know when it returns? Leave your email and we'll let you know.", "Until then, come explore with us:", 'href="/">Explore Rally Takes the Train', 'Rally Takes the Train is a family-run platform', 'href="/the-book">Get the book Rally Takes The Train'])
     assert.ok(h.includes(w), w);
   const head = goneResponse(new Request("https://www.rallytakesthetrain.com/ohio-events", { method: "HEAD" }));
   assert.equal(head.status, 410); assert.equal(await head.text(), "");

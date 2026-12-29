@@ -39,7 +39,8 @@ form{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
 input[type=email]{flex:1 1 220px;min-height:48px;padding:0 14px;border:1px solid rgba(43,38,34,.25);border-radius:12px;font:600 16px "Nunito",sans-serif;background:#fff}
 button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#b8443a;color:#fff;font:800 16px "Nunito",sans-serif;cursor:pointer}
 .g-ok{display:none;font-weight:700;color:#2f6b3a}.g-done form{display:none}.g-done .g-ok{display:block}
-ul{margin:8px 0 0;padding:0 0 0 20px}li{margin:0 0 10px;font-weight:700}`;
+ul{margin:8px 0 0;padding:0 0 0 20px}li{margin:0 0 10px;font-weight:700}
+.g-about{margin-top:28px;padding-top:20px;border-top:1px solid rgba(43,38,34,.12);color:#5f5650;font-size:15px}`;
 
 const JS = `(function(){var f=document.getElementById("g-f");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var m=f.email.value.trim();if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(m)){f.email.focus();return;}var d=new URLSearchParams({email:m,source:"christmas-events-410",tag:"christmas-events-return-2027",page:location.pathname});try{fetch(${JSON.stringify(GONE_HOOK)},{method:"POST",mode:"no-cors",body:d});}catch(x){}document.getElementById("g-box").className="g-done";try{if(window.gtag)window.gtag("event","christmas_return_signup",{});}catch(x){}});})();`;
 
@@ -52,7 +53,8 @@ export function goneHtml() {
     + `<form id="g-f" novalidate><label for="g-e" style="position:absolute;left:-9999px">Email</label><input id="g-e" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Let me know</button></form>`
     + `<p class="g-ok">Thank you. We'll email you when it's back.</p></div>`
     + `<p style="margin-top:28px">Until then, come explore with us:</p>`
-    + `<ul><li><a href="/train-museums">Find a train museum near you</a></li><li><a href="/the-book">Get the book Rally Takes The Train</a></li></ul>`
+    + `<ul><li><a href="/">Explore Rally Takes the Train</a></li><li><a href="/the-book">Get the book Rally Takes The Train</a></li></ul>`
+    + `<p class="g-about">Rally Takes the Train is a family-run platform that helps families find train rides, train museums and train trips to take together. It started with our children's book, Rally Takes the Train, the true story of our corgi Rally's first train ride to visit his grandparents, painted by hand in watercolor.</p>`
     + `</main><script>${JS}</script></body></html>`;
 }
 export function goneResponse(request) {
