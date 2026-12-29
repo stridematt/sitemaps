@@ -26,7 +26,7 @@ function homeHead(html) {
 
 const BTNS = `<div class="rh-hero__btns">
       <a class="rh-hero__btn" href="${RIDES_URL}">Find train experiences</a>
-      <a class="rh-hero__btn rh-hero__btn--alt" href="/train-trips-with-kids">Train trips with kids</a>
+      <a class="rh-hero__btn rh-hero__btn--alt" href="/the-book">Get The Book</a>
     </div>`;
 
 export function homeTrains(html, on = HOME_TRAINS_ON) {
@@ -45,6 +45,8 @@ function heroWords(src) {
   const b = src.indexOf('<div class="rh-hero__art"', a); if (b < 0) return src;
   let hero = src.slice(a, b);
   for (const [re, t] of SWAPS) hero = hero.replace(re, (m, x, y) => x + t + y);
+  // Dec 29 2026 (Matt): the line about how it started is off, the second button goes to the book's page
+  hero = hero.replace(/\s*<p class="[^"]*\brh-hero__origin\b[^>]*>[\s\S]*?<\/p>/, "");
   hero = hero.replace(/<div class="rh-hero__btns">[\s\S]*?<\/div>/, () => BTNS);
   return src.slice(0, a) + hero + src.slice(b);
 }
