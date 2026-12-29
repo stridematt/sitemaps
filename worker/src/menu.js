@@ -22,6 +22,7 @@ export const MENU_HTML = `<style id="rtt-mm2-css">
 @media (max-width:799px){
 body.header--menu-open #rpl .rpl-bar,body.header--menu-open .rtl-ms,body.header--menu-open .rpl-toast,body.header--menu-open chat-widget{display:none!important}
 html.rtt-mm2 .header-menu .header-menu-nav-folder-content{min-height:100%;box-sizing:border-box;padding-bottom:0!important}
+html.rtt-mm0 .header-menu .header-menu-nav-folder-content{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px) + var(--rtt-anch,0px))!important}
 .header-menu .header-menu-nav-wrapper{padding:4px 0 6px}
 html.rtt-mm2 .header-menu .header-menu-nav-item:not(.rtl-mm) a{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;min-height:48px!important;margin:0 20px!important;padding:0 2px!important;border-bottom:1px solid rgba(43,38,34,.09);font:700 18px/1.25 Nunito,system-ui,-apple-system,sans-serif!important;color:#2b2622!important;text-align:left!important;text-decoration:none!important}
 html.rtt-mm2 .header-menu .header-menu-nav-item:not(.rtl-mm) a:after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid #b8443a;border-bottom:2.5px solid #b8443a;transform:rotate(-45deg);margin-right:4px;opacity:.75}
@@ -77,6 +78,7 @@ try{sessionStorage.setItem("rtt-mm-g",JSON.stringify({t:Date.now(),g:g}))}catch(
 function mine(){try{var p=JSON.parse(localStorage.getItem("rtt-plan-v1")||"null"),L=p&&p.live;if(L&&L.hub&&Date.now()-(L.t||0)<2592e6)return L}catch(e){}return null}
 function build(){
 var a=d.querySelector('.header-menu .header-menu-nav-item a[href*="christmas-live-around-the-world"]'),it=a&&a.closest(".header-menu-nav-item"),fc=it&&it.closest(".header-menu-nav-folder-content");
+if(!a&&d.querySelector(".header-menu .header-menu-nav-item"))d.documentElement.classList.add("rtt-mm2","rtt-mm0");   // no Christmas Live (headnav.js TRAIN_LIVE): the tidy list alone
 if(!it||!fc||it.getAttribute("data-mm2"))return;
 it.setAttribute("data-mm2","1");it.classList.add("rtl-mm");d.documentElement.classList.add("rtt-mm2");
 fc.appendChild(it);   // the bottom of the menu, after Login
