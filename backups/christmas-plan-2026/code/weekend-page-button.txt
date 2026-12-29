@@ -1,0 +1,22 @@
+From worker/src/index.js (MD_WK_JS): the script behind "Add to my plan" on the today and this-weekend pages.
+
+var KEY="rtt-plan-v1",PLUS='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',CHECK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function load(){try{var p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&p.items&&typeof p.items==="object")return p;}catch(e){}return {v:1,items:{}};}
+function paint(){var p=load();[].forEach.call(root.querySelectorAll("[data-wk-plan]"),function(b){var on=!!p.items[b.getAttribute("data-wk-plan")],sr=b.querySelector(".rtt-wk__sr");if((b.getAttribute("aria-pressed")==="true")===on&&b.firstChild)return;b.setAttribute("aria-pressed",on?"true":"false");b.innerHTML=(on?CHECK+"<span>On my plan</span>":PLUS+"<span>Add to my plan</span>")+(sr?sr.outerHTML:"");});}
+function core(){var s=document.querySelector('script[src*="rtt-plan-core"]');return s&&s.src;}
+function wake(){var R=window.RallyPlan;if(document.querySelector(".rpl-bar")){try{window.dispatchEvent(new StorageEvent("storage",{key:KEY}));}catch(e){}return;}
+ var src=core();if(!src)return;try{delete window.RallyPlan;}catch(e){window.RallyPlan=undefined;}var s=document.createElement("script");s.src=src;s.defer=true;document.head.appendChild(s);}
+var tt;function toast(msg,open){var t=document.querySelector(".rtt-wk__toast");if(!t){t=document.createElement("div");t.className="rtt-wk__toast";t.setAttribute("role","status");document.body.appendChild(t);}
+ t.innerHTML="<span></span>"+(open?'<button type="button">See my plan</button>':"");t.firstChild.textContent=msg;var b=t.querySelector("button");if(b)b.addEventListener("click",function(){try{window.RallyPlan&&window.RallyPlan.open();}catch(e){}t.classList.remove("is-on");});
+ t.classList.add("is-on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("is-on");},4200);}
+root.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-wk-plan]");if(!b)return;var k=b.getAttribute("data-wk-plan"),d=PD[k];if(!d)return;
+ var p=load(),on=!!p.items[k];if(on){delete p.items[k];}else{p.items[k]={k:k,n:d.n,l:d.l,m:d.m,d:d.d,c:CITY,f:d.f,ty:d.ty,p:null,t:Date.now()};p.touched=1;}
+ p.v=p.v||1;try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){toast("Your browser would not save the plan.");return;}
+ paint();wake();toast(on?"Removed from your plan":"Added to your Christmas plan",!on);
+ try{if(window.gtag)window.gtag("event",on?"plan_remove":"plan_add",{event_slug:k,source:"weekend",city:CITY});}catch(e){}});
+paint();setInterval(paint,2000);document.addEventListener("visibilitychange",paint);
+tick();setInterval(tick,60000);})();
+
+The button itself, from mdCard in the same file:
+
+<button type="button" class="rtt-wk__plan" data-wk-plan="${slug}" aria-pressed="false">${MD_PLUS}<span>${F("Add to my plan", "Ajouter à mon programme", "Zu meinem Plan", "Aan mijn plan toevoegen", "Aggiungi al mio programma", "Añadir a mi plan", "Juntar ao meu plano")}</span><span class="rtt-wk__sr"> ${mdEsc(mdText(c.name))}</span></button>

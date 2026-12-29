@@ -1,0 +1,17 @@
+From gifts/public/inject.js (served as /img/events/gift-hub-widget.js): the plan row in the gift list.
+
+  /* My Christmas plan (the site's outing planner keeps its plan in localStorage 'rtt-plan-v1'): link the two. */
+  function planNext(){
+    try{var pl=JSON.parse(localStorage.getItem('rtt-plan-v1')||'null');if(!pl||!pl.items)return null;
+      var t=new Date(),td=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2),best=null,n=0;
+      Object.keys(pl.items).forEach(function(k){var it=pl.items[k];if(!it||!it.n)return;n++;var d=it.p||'';
+        if(!d&&Array.isArray(it.d))it.d.forEach(function(r){var x=r&&r[0];if(x&&x>=td&&(!d||x<d))d=x});
+        if(d&&d>=td&&(!best||d<best.d))best={n:String(it.n),d:d}});
+      return n?{n:n,next:best}:null}catch(e){return null}
+  }
+  function planRow(){
+    var pn=planNext();
+    if(pn){var when='';if(pn.next){try{var q=pn.next.d.split('-');when=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric'}).format(new Date(+q[0],+q[1]-1,+q[2]))}catch(e){}}
+      return '<li class="plr"><span class="pli" aria-hidden="true">'+ic('train')+'</span><span class="t"><b>Your Christmas plan</b>'+(pn.next?'Next up: '+esc(pn.next.n)+(when?', '+esc(when):''):pn.n+(pn.n===1?' outing':' outings')+' planned')+'</span><button type="button" class="plb" data-a="plan">Open my plan</button></li>'}
+    return '<li class="plr"><span class="pli" aria-hidden="true">'+ic('train')+'</span><span class="t"><b>Planning Christmas outings too?</b>Trains, lights and Santa visits near you, saved to one plan.</span><a class="plb" data-plan-link href="/christmas-events-for-kids">See events</a></li>';
+  }

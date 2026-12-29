@@ -1,0 +1,20 @@
+From worker/src/headnav.js, Dec 29 2026: every line that made the "Start my Christmas plan" link in the header, More and the phone menu.
+
+   before Remove Ads. A click calls window.RTTPlanStart (src/plan.js), which loads the planner and opens it; on a page
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav{margin:0!important;padding:0!important;display:block!important}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a{display:inline-flex!important;align-items:center;gap:8px;box-sizing:border-box;height:46px;padding:0 18px!important;border:2px solid #b8443a;border-radius:999px;background:#fff;color:#b8443a!important;font:800 16px/1 Nunito,system-ui,-apple-system,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;cursor:pointer}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a svg{flex:none;width:17px;height:17px}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a:hover{background:#b8443a;color:#fff!important}
+html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a:focus-visible{outline:3px solid #172235;outline-offset:2px}
+@media (min-width:1100px){html.rtt-ss-on.rtt-hn #header .header-display-desktop:has(.rtt-plan-nav){grid-template-columns:auto minmax(0,1fr) auto;column-gap:22px}html.rtt-ss-on.rtt-hn #header .header-display-desktop:has(.rtt-plan-nav) .rtt-ss-btn--d{justify-self:center;max-width:min(640px,calc(100% - 150px))}}
+@media (max-width:1439px){html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a{height:42px;padding:0 14px!important;font-size:14.5px!important}html.rtt-hn #header .header-display-desktop .rtt-plan-nav>a svg{display:none}}
+.header-menu .rtt-plan-nav a,.header-menu .rtt-plan-nav a .header-menu-nav-item-content{color:#b8443a!important}
+/* Christmas Eve Countdown (Dec 14 2026): the pill keeps the plan pill's look (it carries rtt-plan-nav) with a red timer
+function planTxt(){try{var p=JSON.parse(localStorage.getItem("rtt-plan-v1")||"null");if(p&&p.items)for(var k in p.items)return "My Christmas plan"}catch(e){}return "Start my Christmas plan"}
+var CAL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm12 7H5v10h14zM8 12h3v3H8z"/></svg>';
+function pn(where){var it=d.createElement("div");it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+(where==="more"?" rtt-plan-more":" rtt-plan-nav");it.setAttribute("data-plan-nav",where);
+it.innerHTML='<a href="/christmas-events-for-kids#christmas-plan" data-google-vignette="false">'+(where==="menu"?'<div class="header-menu-nav-item-content">'+planTxt()+"</div>":where==="more"?planTxt():CAL+"<span>"+planTxt()+"</span>")+"</a>";
+it.firstChild.addEventListener("click",function(e){if(w.RTTPlanStart){e.preventDefault();w.RTTPlanStart(where)}else if(d.getElementById("rtt-plan2")){e.preventDefault();w.__rttPlanWant=1;w.__rttPlanWantWhere=where}});return it}
+it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-plan-nav rtt-ps-nav"+(on?(where==="menu"?" header-menu-nav-item--active":" header-nav-item--active"):"");it.setAttribute("data-pass-nav",where);
+pop.className="rtt-hn-pop";pop.id=id;pop.hidden=true;more.forEach(function(it){pop.appendChild(it)});if(EN)pop.appendChild(pn("more"));
+if(EN&&!fc.querySelector("[data-plan-nav]")){if(tr){var pm=pn("menu");pm.classList.remove("rtt-plan-nav");more.push(pm)}else fc.insertBefore(pn("menu"),anchor)}

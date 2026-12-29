@@ -1,0 +1,415 @@
+/* Rally mobile hub v12 (Dec 14, 2026). Phones: invite bar stays sticky; Christmas Live bell holds Get the book and My Christmas plan with a count badge and ring. */
+(function(){if(document.getElementById('rhub-css'))return;var s=document.createElement('style');s.id='rhub-css';s.textContent="@media (max-width:759px){html.rhub-on #rgp-m,html.rhub-on .rpl-bar{display:none!important}html.rhub-on .rtb.open{z-index:2147483000!important}html.rhub-on .rtb .rtb-n{display:none!important}html.rhub-on #rtb-card{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}}.rhub-n{position:absolute;top:-6px;right:-6px;box-sizing:border-box;min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:#e0241b;color:#fff;font:800 12px/21px Nunito,system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none;transform-origin:50% 50%}.rhub-n[hidden]{display:none!important}.rhub-n.pop{animation:rhub-pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes rhub-pop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}.rtb.rhub-ding .rtb-b svg{animation:rtb-ring 1.1s ease-in-out 2!important}.rtb.rhub-ding .rtb-b{animation:rhub-glow 2.2s ease-out 1}@keyframes rhub-glow{0%{box-shadow:0 0 0 0 rgba(242,193,78,.75),0 8px 22px rgba(0,0,0,.38)}100%{box-shadow:0 0 0 16px rgba(242,193,78,0),0 8px 22px rgba(0,0,0,.38)}}.rhub-r{display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;margin:8px 0 0;padding:9px 10px;min-height:56px;border-radius:14px;border:1px solid #f2c14e;background:#fffaf1;color:#24301f;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}.rhub-r:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rhub-r img,.rhub-r .rhub-ic{flex:0 0 40px;width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #f2c14e;box-sizing:border-box}.rhub-r .rhub-ic{display:flex;align-items:center;justify-content:center;background:#8b1a2b;color:#fff;border-color:#8b1a2b}.rhub-r .rhub-ic svg{width:20px;height:20px}.rhub-r span{flex:1;min-width:0;display:flex;flex-direction:column}.rhub-r strong{font:800 14.5px/1.25 Nunito,system-ui,sans-serif;color:#8b1a2b}.rhub-r small{font:600 12.5px/1.3 Nunito,system-ui,sans-serif;color:#4a4a3f;margin-top:2px}.rhub-r em{flex:0 0 auto;font-style:normal;font:800 13px/1 Nunito,system-ui,sans-serif;color:#fff;background:#c8102e;border-radius:999px;padding:9px 12px}.rhub-r[data-k=plan] em{background:#1f5a3a}.rhub-inv{display:none;margin:26px auto;max-width:640px;box-sizing:border-box;padding:16px;border-radius:18px;border:2px solid #d4a62a;background:#fff8ec;font-family:Nunito,system-ui,-apple-system,sans-serif;text-align:left}@media (max-width:759px){html.rhub-on .rhub-inv{display:flex;align-items:center;gap:14px}}.rhub-inv img{flex:0 0 64px;width:64px;height:64px;border-radius:50%;border:2px solid #d4a62a;object-fit:cover;background:#fff}.rhub-inv div{flex:1;min-width:0}.rhub-inv p{margin:0!important;padding:0!important}.rhub-inv .t{font-weight:800;font-size:17px;line-height:1.25;color:#8b1a2b}.rhub-inv .s{font-weight:600;font-size:14px;line-height:1.35;color:#4a4a3f;margin-top:4px!important}.rhub-inv button{display:inline-flex;align-items:center;gap:7px;margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#c8102e;color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none;box-shadow:0 4px 12px rgba(200,16,46,.3)}.rhub-inv button svg{width:18px;height:18px}.rhub-inv button:focus-visible{outline:3px solid #d4a62a;outline-offset:2px}@media (prefers-reduced-motion:reduce){.rhub-n.pop,.rtb.rhub-ding .rtb-b,.rtb.rhub-ding .rtb-b svg{animation:none!important}}@media print{.rhub-inv{display:none!important}}@media (max-width:759px){html.rhub-on.rhub-pin #rgs-bar{bottom:calc(var(--rhub-ad,0px) + env(safe-area-inset-bottom) + var(--rhub-dockh,58px) + 18px)!important;right:12px!important}html.rhub-on.rhub-pin .rx-top{bottom:calc(var(--rhub-ad,0px) + env(safe-area-inset-bottom) + var(--rhub-dockh,58px) + 18px)!important}}@keyframes rhub-ring{0%{transform:rotate(0) scale(1)}8%{transform:rotate(30deg) scale(1.12)}16%{transform:rotate(-28deg) scale(1.12)}24%{transform:rotate(24deg) scale(1.1)}32%{transform:rotate(-20deg) scale(1.08)}40%{transform:rotate(15deg) scale(1.05)}48%{transform:rotate(-10deg)}56%{transform:rotate(6deg)}64%{transform:rotate(-3deg)}72%,100%{transform:rotate(0) scale(1)}}@keyframes rhub-hop{0%,100%{transform:translateY(0)}20%{transform:translateY(-7px)}40%{transform:translateY(0)}55%{transform:translateY(-3px)}70%{transform:translateY(0)}}@keyframes rhub-glow2{0%{box-shadow:0 0 0 0 rgba(242,193,78,.9),0 0 0 0 rgba(224,36,27,.55),0 10px 24px -6px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 14px rgba(242,193,78,0),0 0 0 26px rgba(224,36,27,0),0 10px 24px -6px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(242,193,78,0),0 0 0 0 rgba(224,36,27,0),0 10px 24px -6px rgba(0,0,0,.45)}}@media (max-width:759px){.rhub-bell.rhub-ding svg,.rtb.rhub-ding .rtb-b svg{animation:rhub-ring 1.3s cubic-bezier(.36,.07,.19,.97) 3!important}.rhub-bell.rhub-ding,.rtb.rhub-ding .rtb-b{animation:rhub-hop 1.3s ease-in-out 3,rhub-glow2 1.3s ease-out 3!important}.rhub-absorbed{display:none!important}.rx-hotel{display:none!important}html.rhub-on body:not(.header--menu-open) .rtb.in:not(.hd){opacity:1!important;pointer-events:auto!important}html.rhub-on body.header--menu-open .rib{visibility:hidden!important}}@media (prefers-reduced-motion:reduce){.rhub-bell.rhub-ding,.rhub-bell.rhub-ding svg,.rtb.rhub-ding .rtb-b,.rtb.rhub-ding .rtb-b svg{animation:none!important}}@media (max-width:759px){html.rhub-on.rhub-pin .rib{transform:translateX(-50%)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;bottom:calc(var(--rhub-ad,0px) + 8px + env(safe-area-inset-bottom))!important;top:auto!important;transition:bottom .2s ease!important}html.rhub-on.rhub-pin .rib .rib__in{animation:none}html.rhub-on.rhub-pin .rib-mini{display:none!important}html.rhub-on.rhub-pin.rhub-open .rib,html.rhub-on.rhub-pin.rhub-typing .rib{opacity:0!important;visibility:hidden!important;pointer-events:none!important}html.rhub-on.rhub-pin .rtb:not(.hd){bottom:calc(var(--rhub-ad,0px) + 12px + env(safe-area-inset-bottom))!important}.rhub-space{display:none}html.rhub-on.rhub-pin .rhub-space{display:block;height:calc(var(--rhub-ad,0px) + 84px + env(safe-area-inset-bottom))}}@media (max-width:759px){html.rhub-on .rib{display:flex;align-items:center;gap:8px}html.rhub-on .rib>.rib__in{flex:1 1 auto;min-width:0}html.rhub-dock .rhub-bell{display:flex}html.rhub-dock .rtb:not(.open){visibility:hidden!important;pointer-events:none!important}html.rhub-open .rib{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}.rhub-bell{position:relative;flex:0 0 54px;width:54px;height:54px;box-sizing:border-box;display:none;align-items:center;justify-content:center;margin:0;padding:0;border-radius:50%;border:1px solid #f2c14e;background:radial-gradient(ellipse at 30% 0,#1d3470,#0b1530 75%);color:#f2c14e;box-shadow:0 10px 24px -6px rgba(0,0,0,.45);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.rhub-bell svg{width:33px;height:38px;margin-top:-5px;overflow:visible;transform-origin:50% 35%;pointer-events:none}.rhub-bell:active{transform:scale(.94)}.rhub-bell:focus-visible{outline:3px solid #f2c14e;outline-offset:3px;box-shadow:0 0 0 6px #0b1530}.rhub-bell.rhub-ding svg{animation:rtb-ring 1.1s ease-in-out 2}.rhub-bell.rhub-ding{animation:rhub-glow 2.2s ease-out 1}@media (max-width:360px){html.rhub-on .rib{gap:6px}html.rhub-on .rib__t{font-size:14px!important;line-height:1.2!important}.rhub-bell{flex-basis:48px;width:48px;height:48px}.rhub-bell svg{width:29px;height:34px}}@media (prefers-reduced-motion:reduce){.rhub-bell.rhub-ding,.rhub-bell.rhub-ding svg{animation:none!important}}";document.head.appendChild(s);})();
+(function(){
+  if (window.__rhub) return; window.__rhub = 1;
+  var mq = window.matchMedia('(max-width:759px)');
+  var html = document.documentElement;
+  var KEY = 'rhub-seen-v1';
+  var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  var BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+  var CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+  function $(s, r){ return (r || document).querySelector(s); }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function seenToday(){ try { return localStorage.getItem(KEY) === today(); } catch (e) { return false; } }
+  function markSeen(){ try { localStorage.setItem(KEY, today()); } catch (e) {} }
+  function ga(n, p){ try { if (window.gtag) window.gtag('event', n, p || {}); } catch (e) {} }
+  function phone(){ return mq.matches; }
+  function bell(){ var b = $('.rtb'); return b && !b.classList.contains('hd') ? b : null; }
+  function planCount(){
+    var b = $('.rpl-bar');
+    if (!b || !b.classList.contains('is-on')) return 0;
+    var m = (b.textContent || '').match(/(\d+)\s*event/);
+    return m ? +m[1] : 0;
+  }
+  function inviteInfo(){
+    var r = $('.rib');
+    if (!r) return null;
+    var img = $('.rib__ic img', r);
+    return {
+      t: ($('.rib__t', r) || {}).textContent || 'Invite a friend to join you this Christmas',
+      s: (($('.rib__s', r) || {}).textContent || '').trim(),
+      img: img ? img.currentSrc || img.src : ''
+    };
+  }
+  function doInvite(src){
+    ga('rhub_invite_click', { source: src });
+    var go = $('.rib__go');
+    if (go) { go.click(); return; }
+    var d = { title: document.title, url: location.origin + location.pathname };
+    if (navigator.share) navigator.share(d).catch(function(){});
+    else if (navigator.clipboard) navigator.clipboard.writeText(d.url);
+  }
+  function doPlan(){
+    ga('rhub_plan_click');
+    var o = $('.rpl-bar .rpl-bar__open');
+    if (o) o.click();
+  }
+
+  /* Badge: Christmas Live's own count plus our new-today items */
+  function myItems(){
+    var fresh = 0; for (var q = 0; q < notes.length; q++) if (!notes[q].read) fresh++;
+    if (seenToday()) return fresh;
+    var n = fresh;
+    if ($('.rgp-mo') || $('#rgp-m')) n++;
+    if (planCount()) n++;
+    var eb = $('.rpl-bar'); if (eb && eb.classList.contains('is-ev') && !eb.classList.contains('is-added') && $('.rpl-bar__add', eb)) n++;
+    return n;
+  }
+  var lastTotal = -1;
+  function badgeOn(btn, total, changed){
+    if (!btn) return;
+    var el = $('.rhub-n', btn);
+    if (!el) { el = document.createElement('span'); el.className = 'rhub-n'; el.setAttribute('aria-hidden', 'true'); btn.appendChild(el); }
+    var lbl = btn.getAttribute('data-rhub-lbl') || btn.getAttribute('aria-label') || 'Christmas Live notifications';
+    if (!btn.getAttribute('data-rhub-lbl')) btn.setAttribute('data-rhub-lbl', lbl);
+    var want = total > 0 ? lbl + ', ' + total + ' new' : lbl;
+    if (btn.getAttribute('aria-label') !== want) btn.setAttribute('aria-label', want);
+    if (total > 0) {
+      var tx = total > 9 ? '9+' : String(total);
+      if (el.hidden) el.hidden = false;
+      if (el.textContent !== tx) el.textContent = tx;
+      if (changed) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    } else if (!el.hidden) el.hidden = true;
+  }
+  function renderBadge(){
+    var b = bell(); if (!b || !phone()) return;
+    var own = $('.rtb-n', b);
+    var base = own ? parseInt(own.textContent, 10) || 0 : 0;
+    if (b.classList.contains('open')) base = 0;
+    var total = base + myItems(), changed = total !== lastTotal;
+    badgeOn($('.rtb-b', b), total, changed);
+    badgeOn($('.rhub-bell'), total, changed);
+    lastTotal = total;
+  }
+  function ding(){
+    var b = bell(); if (!b || !phone() || lastTotal <= 0 || b.classList.contains('open')) return;
+    var tgt = html.classList.contains('rhub-dock') ? $('.rhub-bell') : b;
+    if (!tgt) return;
+    tgt.classList.remove('rhub-ding'); void tgt.offsetWidth; tgt.classList.add('rhub-ding');
+    var el = $('.rhub-n', tgt); if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    setTimeout(function(){ tgt.classList.remove('rhub-ding'); }, 4100);
+  }
+
+  /* The bell docks beside the sticky invite bar and rides with it */
+  function ensureProxy(){
+    var rib = $('.rib'), real = $('.rtb .rtb-b');
+    if (!rib || !real) return null;
+    var p = $('.rhub-bell', rib);
+    if (p) return p;
+    p = document.createElement('button');
+    p.type = 'button'; p.className = 'rhub-bell';
+    p.setAttribute('aria-label', real.getAttribute('data-rhub-lbl') || 'Christmas Live notifications');
+    p.setAttribute('data-rhub-lbl', p.getAttribute('aria-label'));
+    var svg = $('svg', real); if (svg) { svg = svg.cloneNode(true); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); p.appendChild(svg); }
+    p.setAttribute('aria-expanded', 'false');
+    if (real.getAttribute('aria-controls')) p.setAttribute('aria-controls', real.getAttribute('aria-controls'));
+    p.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var r = $('.rtb .rtb-b'); if (!r) return;
+      var wasOpen = !!$('.rtb.open');
+      if (!wasOpen) html.classList.add('rhub-open');
+      r.click();
+      if (!wasOpen) {
+        returnFocus(p);
+        setTimeout(function(){ var c = $('#rtb-card'); if (!c) return; var f = $('.rtn-x', c) || c; if (f === c && !c.hasAttribute('tabindex')) c.setAttribute('tabindex', '-1'); try { f.focus({ preventScroll: true }); } catch (x) { f.focus(); } }, 120);
+      }
+    });
+    rib.insertBefore(p, rib.firstChild);
+    return p;
+  }
+  /* Keyboard and screen reader users: when an overlay we opened closes and focus
+     falls to the page body or onto something hidden, send focus back to the bell */
+  var rf = 0;
+  function isVis(e){ if (!e || e === document.body || e === document.documentElement) return false; if (!e.getClientRects().length) return false; if (getComputedStyle(e).visibility === 'hidden') return false; for (var n = e; n && n !== document.body; n = n.parentElement) { if (+getComputedStyle(n).opacity <= 0.05 || n.getAttribute('aria-hidden') === 'true' || n.hasAttribute('inert')) return false; } return true; }
+  function inOverlay(e){ for (var n = e; n && n !== document.body; n = n.parentElement) { if (n.classList && (n.classList.contains('rib') || n.classList.contains('rtb'))) return false; if (getComputedStyle(n).position === 'fixed') return true; } return false; }
+  function opener(){ return html.classList.contains('rhub-dock') ? $('.rhub-bell') : $('.rtb .rtb-b'); }
+  function returnFocus(){
+    clearInterval(rf);
+    var start = Date.now(), miss = 0;
+    setTimeout(function(){
+      rf = setInterval(function(){
+        if (Date.now() - start > 180000) { clearInterval(rf); return; }
+        if ($('.rtb.open')) return;
+        var a = document.activeElement;
+        if (a && isVis(a)) { miss = 0; if (!inOverlay(a)) clearInterval(rf); return; }
+        if (++miss < 3) return;
+        var o = opener(); if (!o || !isVis(o)) return;
+        clearInterval(rf);
+        try { o.focus({ preventScroll: true }); } catch (x) { o.focus(); }
+      }, 250);
+    }, 700);
+  }
+  function fixRib(){
+    var r = $('.rib'); if (!r) return;
+    var go = $('.rib__go', r);
+    if (go && !go.getAttribute('aria-label')) go.setAttribute('aria-label', 'Invite a friend');
+    if (go) { var s = $('svg', go); if (s && !s.getAttribute('aria-hidden')) { s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false'); } }
+    var x = $('.rib__x', r);
+    if (x && x.getAttribute('aria-label') === 'Close') x.setAttribute('aria-label', 'Close invite bar');
+  }
+  function mirror(){
+    var p = $('.rhub-bell'), real = $('.rtb .rtb-b'); if (!p || !real) return;
+    var e = real.getAttribute('aria-expanded') || 'false';
+    if (p.getAttribute('aria-expanded') !== e) p.setAttribute('aria-expanded', e);
+  }
+  /* Always-on invite bar on phones: pinned above any bottom anchor or sticky ad */
+  var ribClosed = false;
+  try { sessionStorage.removeItem('rib-min-v1'); } catch (e) {} /* closing the bar hides it for that page only */
+  function pinned(){ return !!$('.rib') && !ribClosed; }
+  function docked(){ return pinned(); }
+  var OURS = '.rib,.rtb,.rpl-bar,.rpl,.rpl-ov,#rgp-m,#rgp,.ris,.rhub-space,header,#header';
+  var ADSEL = 'ins.adsbygoogle,[id*="adhesion"],[class*="adhesion"],[id^="google_ads_iframe"],[id*="anchor"],[class*="anchor-ad"],[data-anchor-status]';
+  function isOurs(e){ try { return e.matches(OURS) || !!e.closest(OURS); } catch (x) { return false; } }
+  function adBottom(){
+    var H = innerHeight, W = innerWidth, top = H, seen = [], i, e, cs, r;
+    var list = Array.prototype.slice.call(document.body.children);
+    try { list = list.concat(Array.prototype.slice.call(document.querySelectorAll(ADSEL))); } catch (x) {}
+    for (i = 0; i < list.length; i++) {
+      e = list[i]; if (!e || seen.indexOf(e) > -1 || isOurs(e)) continue; seen.push(e);
+      if (e.getAttribute && /dismissed|hidden|unfilled/.test(e.getAttribute('data-anchor-status') || '')) continue;
+      r = e.getBoundingClientRect();
+      if (r.height < 1 || r.height > 280 || r.width < W * 0.5 || r.bottom < H - 6 || r.top < H * 0.5) continue;
+      cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) continue;
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') { var p = e.parentElement, fx = false; for (var k = 0; p && k < 4; k++, p = p.parentElement) { if (getComputedStyle(p).position === 'fixed') { fx = true; break; } } if (!fx) continue; }
+      if (r.top < top) top = r.top;
+    }
+    if (top < H) {
+      /* the ad's own collapse/close tab sits just above it: stay clear of it too */
+      var kids = document.body.children;
+      for (i = 0; i < kids.length; i++) {
+        e = kids[i]; if (isOurs(e)) continue;
+        r = e.getBoundingClientRect();
+        if (r.height > 0 && r.height < 60 && r.bottom >= top - 2 && r.bottom <= top + 30 && r.top < top && !isNote(e)) {
+          cs = getComputedStyle(e);
+          if (cs.position === 'fixed' && cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity >= 0.1) top = Math.min(top, r.top);
+        }
+      }
+    }
+    /* small ad controls that touch the bottom on their own (a collapsed ad's open tab) */
+    var kids2 = document.body.children;
+    for (i = 0; i < kids2.length; i++) {
+      e = kids2[i]; if (isOurs(e) || isNote(e)) continue;
+      r = e.getBoundingClientRect();
+      if (r.height > 0 && r.height < 70 && r.width >= 24 && r.width < W * 0.5 && r.bottom >= H - 4 && r.top < top) {
+        cs = getComputedStyle(e);
+        if (cs.position === 'fixed' && cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity >= 0.1 && !e.textContent.trim().length || (cs.position === 'fixed' && /adhesion|mv-|ad[-_]|anchor|google/i.test((e.id || '') + ' ' + (typeof e.className === 'string' ? e.className : '')))) top = Math.min(top, r.top);
+      }
+    }
+    var ps = pointScan(H, W); if (ps > 0) top = Math.min(top, H - ps);
+    var vv = window.visualViewport, gap = 0;
+    if (vv) gap = Math.max(0, Math.round(H - (vv.height + vv.offsetTop)));
+    if (gap > 120) gap = 0; /* keyboard open: ignore */
+    return Math.max(0, Math.round(H - top)) + gap;
+  }
+  /* Notification bars (Christmas trains, gift reminders, countdown...) stay in the bell on phones */
+  var notes = [], noteSeen = {};
+  var KNOWN_NOTES = '.rx-hotel';
+  var KEEP = '#rgs-bar,.rx-top';
+  function isNote(e){ return !!(e && e.classList && e.classList.contains('rhub-absorbed')); }
+  function looksLikeNote(e){
+    if (!e || e.nodeType !== 1 || isOurs(e) || isNote(e)) return false;
+    try { if (e.matches(KEEP) || e.querySelector(KEEP)) return false; } catch (x) {}
+    if (e.matches && e.matches('[class*="cookie"],[id*="cookie"],[class*="consent"],[class*="gdpr"],.sqs-cookie-banner-v2,[role="dialog"][aria-modal="true"]')) return false;
+    if (e.querySelector && e.querySelector('iframe,ins,video,form,input')) return false;
+    var cs = getComputedStyle(e); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') return false;
+    var r = e.getBoundingClientRect(), H = innerHeight, W = innerWidth;
+    if (r.height < 36 || r.height > 150 || r.width < W * 0.6 || r.bottom < H - 230 || r.top < H * 0.55) return false;
+    var tx = (e.innerText || '').replace(/\s+/g, ' ').trim();
+    if (tx.length < 8 || tx.length > 160 || /cookie|privacy|consent|accept all/i.test(tx)) return false;
+    return !!e.querySelector('a[href],button');
+  }
+  function absorb(e){
+    var cta = null, links = e.querySelectorAll('a[href],button'), i;
+    for (i = 0; i < links.length; i++) { var l = links[i], lt = (l.innerText || '').trim(), al = l.getAttribute('aria-label') || ''; if (lt.length > 1 && !/^(×|x|close)$/i.test(lt) && !/close|dismiss/i.test(al)) { cta = l; break; } }
+    var hd = e.querySelector('b,strong,h2,h3,h4');
+    var title = ((hd && hd.innerText) || e.innerText || '').replace(/\s+/g, ' ').trim();
+    if (cta && !hd) title = title.replace((cta.innerText || '').trim(), '').trim();
+    title = title.replace(/\(?opens in a new tab\)?/i, '').trim();
+    if (cta) { var go = cta.querySelector('[class*="-go"],[class*="cta"]'); if (go && go.innerText.trim()) cta.__rhubLabel = go.innerText.trim(); }
+    title = title.replace(/[×✕]/g, '').trim().slice(0, 90);
+    e.classList.add('rhub-absorbed');
+    if (!title || noteSeen[title]) return;
+    noteSeen[title] = 1;
+    notes.push({ title: title, cta: cta ? (cta.__rhubLabel || (cta.innerText || '').replace(/opens in a new tab/i, '').trim()).slice(0, 18) : 'Open', el: cta, href: cta && cta.getAttribute('href'), blank: !!(cta && cta.getAttribute('target') === '_blank') });
+    ga('rhub_note_absorbed', { note: title.slice(0, 60) });
+    lastTotal = -1; renderBadge(); setTimeout(ding, 200);
+  }
+  /* other site scripts can put a notice straight into the bell (invite groups: "Sarah is in for Jungle Bells") */
+  window.addEventListener('rhub-note', function(e){
+    var x = e && e.detail; if (!x || !x.title || noteSeen[x.title]) return;
+    noteSeen[x.title] = 1;
+    notes.push({ title: String(x.title).slice(0, 90), cta: String(x.cta || 'Open').slice(0, 18), el: null, href: x.href || '', blank: false });
+    lastTotal = -1; renderBadge(); setTimeout(ding, 200);
+  });
+  function scanNotes(){
+    if (!phone() || !html.classList.contains('rhub-on')) return;
+    var kids = Array.prototype.slice.call(document.body.children);
+    try { var kn = document.querySelectorAll(KNOWN_NOTES); for (var j = 0; j < kn.length; j++) if (!isNote(kn[j]) && kn[j].querySelector('a[href],button')) absorb(kn[j]); } catch (x) {}
+    for (var i = 0; i < kids.length; i++) if (looksLikeNote(kids[i])) absorb(kids[i]);
+  }
+  /* Hit-test the bottom of the screen: whatever non-Rally fixed layer covers it (an anchor ad, its
+     collapsed strip, its open tab), the bar goes above it */
+  var fixCache = null;
+  function fixedRoot(e){
+    var n = e, root = null, k = 0;
+    while (n && n !== document.body && n !== document.documentElement && k < 25) {
+      if (fixCache.has(n)) { var c = fixCache.get(n); return c === 0 ? root : c; }
+      if (getComputedStyle(n).position === 'fixed') root = n;
+      n = n.parentElement; k++;
+    }
+    fixCache.set(e, root || 0);
+    return root;
+  }
+  function skipHit(e){
+    if (!e || e === document.body || e === document.documentElement) return true;
+    if (isOurs(e) || isNote(e)) return true;
+    try { if (e.closest(KEEP) || e.closest('.rhub-space,.rpl-ov,.rpl,#rgp,.ris,.rtl-ms,.rhj,#header,header')) return true; } catch (x) {}
+    return false;
+  }
+  function coveredAt(x, y, H){
+    var list = document.elementsFromPoint(x, y);
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i]; if (skipHit(e)) continue;
+      var root = fixedRoot(e);
+      if (!root || skipHit(root)) return false;
+      var r = root.getBoundingClientRect();
+      if (r.height > H * 0.45) return false;
+      return true;
+    }
+    return false;
+  }
+  function pointScan(H, W){
+    if (!document.elementsFromPoint) return 0;
+    fixCache = new Map();
+    var xs = [6, 24, W * 0.25, W * 0.5, W * 0.75, W - 24, W - 6], best = 0, clearRun = 0;
+    for (var d = 1; d <= 160; d += 5) {
+      var y = H - d, hit = false;
+      for (var i = 0; i < xs.length; i++) if (coveredAt(xs[i], y, H)) { hit = true; break; }
+      if (hit) { best = d + 2; clearRun = 0; }
+      else if (++clearRun * 5 > (best ? 20 : 12)) break;
+    }
+    fixCache = null;
+    return best;
+  }
+  var adNow = -1;
+  function placeAd(){
+    if (!html.classList.contains('rhub-pin')) return;
+    var a = adBottom();
+    if (Math.abs(a - adNow) > 3) { adNow = a; html.style.setProperty('--rhub-ad', a + 'px'); }
+    var rb = $('.rib'); if (rb && rb.offsetHeight) { var dh = rb.offsetHeight + 'px'; if (html.style.getPropertyValue('--rhub-dockh') !== dh) html.style.setProperty('--rhub-dockh', dh); }
+  }
+  function ensureSpace(){
+    if (!$('.rhub-space')) { var s = document.createElement('div'); s.className = 'rhub-space'; s.setAttribute('aria-hidden', 'true'); document.body.appendChild(s); }
+  }
+  function setCls(c, on){ if (html.classList.contains(c) !== !!on) html.classList.toggle(c, !!on); }
+
+  /* Rows inside the bell card */
+  function row(k, iconHtml, title, sub, cta, fn, sync){
+    var r = document.createElement('button');
+    r.type = 'button'; r.className = 'rhub-r'; r.setAttribute('data-k', k);
+    r.innerHTML = iconHtml + '<span><strong></strong><small></small></span><em></em>';
+    $('strong', r).textContent = title; $('small', r).textContent = sub; $('em', r).textContent = cta;
+    if (!sub) $('small', r).remove();
+    r.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); if (sync) { fn(); closeCard(); } else { closeCard(); setTimeout(fn, 60); } returnFocus(); });
+    return r;
+  }
+  function closeCard(){ var x = $('#rtb-card .rtn-x'); if (x) x.click(); }
+  function fillCard(){
+    var c = $('#rtb-card'); if (!c || !phone() || !bell()) return;
+    var anchor = $('.rtn-bk', c) || $('.rtn-h', c);
+    if (!anchor) return;
+    var bk = $('.rtn-bk', c);
+    if (bk && !bk.__rhub && $('.rgp-mo')) {
+      bk.__rhub = 1;
+      bk.addEventListener('click', function(e){
+        var o = $('.rgp-mo'); if (!o || !phone()) return;
+        e.preventDefault(); e.stopPropagation(); ga('rhub_book_click');
+        closeCard(); setTimeout(function(){ o.click(); }, 60); returnFocus();
+      }, true);
+    }
+    var hdr = $('.rtn-h', c), nAfter = hdr || anchor;
+    for (var q = 0; q < notes.length; q++) (function(nt, idx){
+      if ($('.rhub-r[data-k="note' + idx + '"]', c)) { nAfter = $('.rhub-r[data-k="note' + idx + '"]', c); return; }
+      var nr = row('note' + idx, '<i class="rhub-ic" style="background:#0b1530;border-color:#f2c14e;color:#f2c14e">' + BELL + '</i>', nt.title, '', nt.cta, function(){
+        ga('rhub_note_click', { note: nt.title.slice(0, 60) });
+        /* click the original link in the same tap, so its own tracking (e.g. stay22_click) and new tab still work */
+        if (nt.el && document.contains(nt.el)) nt.el.click();
+        else if (nt.href) { if (nt.blank) window.open(nt.href, '_blank', 'noopener'); else location.href = nt.href; }
+      }, true);
+      nAfter.parentNode.insertBefore(nr, nAfter.nextSibling); nAfter = nr;
+    })(notes[q], q);
+    var after = anchor;
+    var bar = $('.rpl-bar'), isEv = !!(bar && bar.classList.contains('is-ev') && !bar.classList.contains('is-added') && $('.rpl-bar__add', bar));
+    var ar = $('.rhub-r[data-k=add]', c);
+    if (isEv && !ar) {
+      var ad = row('add', '<i class="rhub-ic" style="background:#1f5a3a;border-color:#1f5a3a">' + CAL + '</i>', 'Add this event to my plan', 'Save it and Rally builds your Christmas day', 'Add', function(){ ga('rhub_add_click'); var x = $('.rpl-bar .rpl-bar__add'); if (x) x.click(); });
+      after.parentNode.insertBefore(ad, after.nextSibling); after = ad;
+    } else if (ar && !isEv) ar.remove();
+    else if (ar) after = ar;
+    var pc = planCount(), pr = $('.rhub-r[data-k=plan]', c);
+    if (pc && !pr) {
+      var r2 = row('plan', '<i class="rhub-ic" style="background:#1f5a3a;border-color:#1f5a3a">' + CAL + '</i>', 'My Christmas plan', pc + (pc === 1 ? ' event' : ' events') + ' saved', 'See plan', doPlan);
+      after.parentNode.insertBefore(r2, after.nextSibling);
+    } else if (pr) {
+      if (!pc) pr.remove();
+      else { var sm = $('small', pr), tx = pc + (pc === 1 ? ' event' : ' events') + ' saved'; if (sm && sm.textContent !== tx) sm.textContent = tx; }
+    }
+  }
+
+  /* Inline invite card in the page */
+  function placeInline(){
+    if ($('.rhub-inv')) return;
+    var inv = inviteInfo(); if (!inv) return;
+    var ref = null, before = false, h;
+    if ((h = document.getElementById('rtt-evw-h'))) ref = h.closest('section') || h.parentElement;
+    else if ((h = document.getElementById('rtt-ev-stay'))) ref = h;
+    else if ((h = document.getElementById('rtt-break'))) { ref = h.closest('section') || h; before = true; }
+    else if ((h = document.getElementById('faq'))) { ref = h; before = true; }
+    if (!ref || !ref.parentNode) return;
+    var d = document.createElement('aside');
+    d.className = 'rhub-inv'; d.setAttribute('aria-label', 'Invite a friend');
+    d.innerHTML = (inv.img ? '<img alt="" loading="lazy">' : '') + '<div><p class="t"></p><p class="s"></p><button type="button">' + SHARE + '<span>Invite a friend</span></button></div>';
+    if (inv.img) $('img', d).src = inv.img;
+    $('.t', d).textContent = 'Invite a friend to join you this Christmas';
+    $('.s', d).textContent = inv.s ? 'Share ' + inv.s + ' by text or any app, and go together.' : 'Send this by text or any app, and go together.';
+    $('button', d).addEventListener('click', function(){ doInvite('inline'); });
+    ref.parentNode.insertBefore(d, before ? ref : ref.nextSibling);
+  }
+
+  function sync(){
+    var on = phone() && !!bell();
+    setCls('rhub-on', on);
+    if (!on) { setCls('rhub-dock', false); setCls('rhub-open', false); setCls('rhub-pin', false); return; }
+    var open = !!$('.rtb.open');
+    setCls('rhub-open', open);
+    var pin = pinned();
+    setCls('rhub-pin', pin);
+    if (pin) { ensureSpace(); placeAd(); }
+    if (ensureProxy()) setCls('rhub-dock', docked());
+    scanNotes(); fixRib(); mirror(); fillCard(); renderBadge();
+  }
+  var t = 0;
+  function soon(){ if (t) return; t = setTimeout(function(){ t = 0; sync(); }, 150); }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.rtb-b');
+    if (b && phone()) { if (!$('.rtb.open')) returnFocus(); markSeen(); for (var q = 0; q < notes.length; q++) notes[q].read = 1; ga('rhub_bell_open', { count: lastTotal }); setTimeout(function(){ fillCard(); renderBadge(); }, 80); }
+  }, true);
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('.rib__x') && phone()) { ribClosed = true; setCls('rhub-pin', false); setCls('rhub-dock', false); setTimeout(function(){ try { sessionStorage.removeItem('rib-min-v1'); } catch (x) {} }, 400); }
+  }, true);
+  function typing(){ var a = document.activeElement; return !!(a && (a.tagName === 'INPUT' && !/^(button|submit|checkbox|radio|range|color|file|reset|image)$/i.test(a.type) || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)); }
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('.rib-mini') && phone()) { ribClosed = false; setTimeout(sync, 300); } });
+  document.addEventListener('focusin', function(){ setCls('rhub-typing', phone() && typing()); });
+  document.addEventListener('focusout', function(){ setTimeout(function(){ setCls('rhub-typing', phone() && typing()); }, 50); });
+  setInterval(function(){ scanNotes(); placeAd(); }, 700);
+  addEventListener('resize', placeAd);
+  if (window.visualViewport) visualViewport.addEventListener('resize', placeAd);
+  new MutationObserver(soon).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  sync();
+  setTimeout(ding, 2000);
+  setTimeout(ding, 15000);
+  setTimeout(ding, 45000);
+  setTimeout(ding, 90000);
+})();
