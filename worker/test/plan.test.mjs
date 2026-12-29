@@ -14,25 +14,25 @@ const Y = "2099";
 /* loader */
 {
   const page = "<html><head></head><body><p>x</p></body></html>";
-  const a = planInject(page, "/our-story");
+  const a = planInject(page, "/our-story", true);
   assert.ok(a.includes('id="rtt-plan2"') && a.indexOf('id="rtt-plan2"') < a.indexOf("</body>"));
-  assert.equal(planInject(a, "/our-story"), a, "once");
-  for (const p of ["/cart", "/checkout/x", "/ad-free", "/account"]) assert.equal(planInject(page, p), page, p);
+  assert.equal(planInject(a, "/our-story", true), a, "once");
+  for (const p of ["/cart", "/checkout/x", "/ad-free", "/account"]) assert.equal(planInject(page, p, true), page, p);
   // Dec 12 2026: no planner on Christmas train pages, in any language; ride event pages and other pages keep it
   for (const p of ["/christmas-train-rides", "/christmas-train-rides/california/magical-christmas-train-west-sacramento", "/christmas-train-rides/ohio/this-weekend",
     "/blog/christmas-train-ride-new-york", "/blog/christmas-train-rides-by-state", "/santa-trains/england", "/weihnachtszuege/x", "/trains-de-noel/alsace", "/treni-di-natale"])
-    assert.equal(planInject(page, p), page, "no planner: " + p);
+    assert.equal(planInject(page, p, true), page, "no planner: " + p);
   for (const p of ["/christmas-events/the-polar-express-train-ride-sacramento-ca", "/christmas-events/denver-co", "/christmas-train-ridesx", "/blog/christmas-traditions"])
-    assert.ok(planInject(page, p).includes('id="rtt-plan2"'), "planner stays: " + p);
-  assert.equal(planInject("<p>no body</p>", "/x"), "<p>no body</p>");
+    assert.ok(planInject(page, p, true).includes('id="rtt-plan2"'), "planner stays: " + p);
+  assert.equal(planInject("<p>no body</p>", "/x", true), "<p>no body</p>");
   for (const [sig] of SITE_DIET) assert.ok(!PLAN_LOADER.includes(sig), "the loader carries no diet signature: " + sig);
   assert.equal(siteDiet(siteDiet(page, "/our-story"), "/our-story"), siteDiet(page, "/our-story"), "siteDiet stays idempotent");
   assert.ok(PLAN_LOADER.includes(PLAN_PATH) && /rtt-plan-core-[a-z0-9]+\.js$/.test(PLAN_PATH));
-  const r = planAsset(PLAN_PATH, "GET");
+  const r = planAsset(PLAN_PATH, "GET", true);
   assert.equal(r.status, 200); assert.match(r.headers.get("cache-control"), /immutable/);
   assert.equal(await r.text(), PLAN_CORE_JS);
-  assert.match(planAsset("/rtt/plan/rtt-plan-core-old1.js", "GET").headers.get("cache-control"), /max-age=300/);
-  assert.equal(planAsset("/rtt/plan/other.js", "GET"), null);
+  assert.match(planAsset("/rtt/plan/rtt-plan-core-old1.js", "GET", true).headers.get("cache-control"), /max-age=300/);
+  assert.equal(planAsset("/rtt/plan/other.js", "GET", true), null);
   // the loader runs in a browser: has() decides from the page
   const dom = new JSDOM(siteDiet(`<html><head></head><body><h1>Story</h1></body></html>`, "/our-story"), { url: "https://www.rallytakesthetrain.com/our-story", runScripts: "dangerously" });
   await wait(30);
