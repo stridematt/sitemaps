@@ -4,13 +4,14 @@
    tells the story and does not sell: no price, no store button.
    The section is called "The story behind Rally Takes the Train"; the words are Matt and Kelsey's (Dec 29 2026). The painting is the page where Rally sees
    his grandparents on the platform; it is cropped above the page's printed words.
+   It overlaps the hero by 2px, or a hairline of the painting shows between them while the painting eases in.
    Runs after homeEpic on "/" (index.js). Off switch: HOME_WHY_ON. Test: test/homewhy.test.mjs. */
 import { BOOK_URL } from "./hometrains.js";
 export const HOME_WHY_ON = true;
 const IMG = "/img/book/image/upload/f_auto,q_auto,c_limit,w_1000/v";
 const CSS = `<style id="rtt-why-css">
 .why,.why *{box-sizing:border-box}
-.why{--ink:#2b2622;position:relative;overflow:hidden;background:#fbf5ea;color:var(--ink);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-margin-top:90px}
+.why{--ink:#2b2622;position:relative;margin-top:-2px;overflow:hidden;background:#fbf5ea;color:var(--ink);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-margin-top:90px}
 .why__in{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;padding:clamp(28px,2.6vw,76px) 0 clamp(96px,8.5vw,240px)}
 .why__art{position:relative;margin:0}
 .why__p{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;border-radius:0 clamp(24px,2vw,56px) clamp(24px,2vw,56px) 0;box-shadow:0 40px 80px -46px rgba(43,38,34,.6)}
