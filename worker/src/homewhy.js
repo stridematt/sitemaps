@@ -13,11 +13,11 @@ const CSS = `<style id="rtt-why-css">
 .why{--ink:#2b2622;position:relative;overflow:hidden;background:#fbf5ea;color:var(--ink);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-margin-top:90px}
 .why__in{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;padding:clamp(72px,6.5vw,190px) 0 clamp(96px,8.5vw,240px)}
 .why__art{position:relative;margin:0}
-.why__p{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;border-radius:0 clamp(24px,2vw,56px) clamp(24px,2vw,56px) 0;box-shadow:0 40px 80px -46px rgba(43,38,34,.6)}
-.why__f{position:absolute;right:-5%;bottom:-17%;width:34%;margin:0;padding:clamp(8px,.7vw,20px) clamp(8px,.7vw,20px) 0;background:#fff;border-radius:6px;transform:rotate(3.5deg);box-shadow:0 0 0 1px rgba(43,38,34,.06),0 28px 54px -22px rgba(43,38,34,.55)}
-.why__f img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.why__p{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;border-radius:0 clamp(24px,2vw,56px) clamp(24px,2vw,56px) 0;box-shadow:0 40px 80px -46px rgba(43,38,34,.6)}
+.why__f{position:absolute;right:-5%;bottom:-19%;width:31%;margin:0;padding:clamp(8px,.7vw,20px) clamp(8px,.7vw,20px) 0;background:#fff;border-radius:6px;transform:rotate(3.5deg);box-shadow:0 0 0 1px rgba(43,38,34,.06),0 28px 54px -22px rgba(43,38,34,.55)}
+.why__f img{display:block;width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;border-radius:3px}
 .why__f figcaption{padding:clamp(9px,.7vw,20px) 2px clamp(11px,.8vw,24px);font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(15px,.95vw,26px);line-height:1.25;text-align:center;color:#4a423c}
-.why__t{width:100%;max-width:clamp(480px,37vw,1080px);padding:0 clamp(28px,3vw,90px) 0 0;margin-left:clamp(72px,6.4vw,190px)}
+.why__t{justify-self:start;max-width:min(37vw,1080px);padding:0;margin-left:clamp(56px,6vw,180px)}
 .why__k{margin:0 0 14px!important;font-family:"Fraunces",Georgia,serif;font-size:clamp(20px,1.5vw,38px)!important;font-style:italic;font-weight:500;line-height:1.2!important;color:#a5382f!important}
 .why h2{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(38px,3.7vw,104px);line-height:1.04;letter-spacing:-.022em;color:var(--ink);text-wrap:balance}
 .why__n{margin:clamp(20px,1.5vw,40px) 0 0!important;font-size:clamp(19px,1.35vw,33px)!important;line-height:1.6!important;font-weight:500!important;color:var(--ink)!important;text-wrap:pretty}
