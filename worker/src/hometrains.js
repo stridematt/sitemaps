@@ -175,6 +175,8 @@ export function homeHero(html, on = HOME_HERO_ONLY) {
   let out = String(html || "");
   if (!on || !out.includes('<div class="rh-hero rtt-panel"')) return out;
   for (const re of [/<div class="rh-say"/, /<section[^>]*\bid="rtt-look-inside"/, /<section class="rh-faq"/]) { const at = out.search(re); if (at > 0) out = dropBand(out, at); }
+  // the footer now follows the hero: no cream wash over its first lines
+  out = out.replace("if(pc&&p.querySelector('.rh-hero,.rh-world')", "if(pc&&!sec.closest('#footer-sections')&&p.querySelector('.rh-hero,.rh-world')");
   out = out.replace(/<p class="rh-more">[\s\S]*?<\/p>/, "").replace(/href="\/?#rtt-look-inside"/g, `href="${BOOK_URL}#rtt-look-inside"`);
   return dropNodes(out, /\/#(?:faq|review-[\w-]+)$/);
 }
