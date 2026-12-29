@@ -71,7 +71,7 @@ const HERO = `<div class="rhx">
   <div class="rhx__in"><div class="rhx__copy">
     <h1><span class="rhx__k">Rally Takes the Train</span> <span class="rhx__h">Real train experiences for families</span></h1>
     <p class="rhx__l">Find train rides near you, visit real train museums, and plan train experiences with your kids.</p>
-    <button type="button" class="rhx__q" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-how="home_hero" data-rtt-ss-q="" aria-label="Search trains, museums and cities">${GLASS}<span class="rhx__qt"><span class="rhx__ql">Search a town, a train or a museum</span><span class="rhx__qs">Town, train or museum</span></span><span class="rhx__qb" aria-hidden="true">Search</span></button>
+    <button type="button" class="rhx__q" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-how="home_hero" data-rtt-ss-q="" aria-label="Search trains, museums and cities">${GLASS}<span class="rhx__qt"><span class="rhx__ql">Search a town, a train or a museum</span><span class="rhx__qs">Town or museum</span></span><span class="rhx__qb" aria-hidden="true">Search</span></button>
     <div class="rhx__go"><a class="rhx__a" href="${RIDES_URL}">Find train experiences</a><a class="rhx__b" href="${BOOK_URL}">Get The Book</a></div>
     <p class="rhx__more"><a href="/train-museums">Train museums</a> <a href="/amtrak-routes-with-kids">Amtrak with kids</a> <a href="/train-trips-with-kids">Train trips with kids</a></p>
   </div></div>
