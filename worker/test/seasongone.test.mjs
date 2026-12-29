@@ -4,13 +4,12 @@ import { isGone, goneResponse, goneSitemap, goneLinks } from "../src/season-gone
 
 test("gone: the events section, its hub, state collections, guides, weekend pages, moved events, .md copies", () => {
   for (const p of ["/christmas-events", "/christmas-events/", "/christmas-events/zimbabwe", "/christmas-events-for-kids", "/christmas-events-for-kids.md",
-    "/christmas-events-for-kids/near.json", "/ohio-events", "/ohio-events-1", "/ohio-events/best-christmas-activities",
+    "/christmas-events-for-kids/near.json", "/christmas-events/holiday-festival-of-trains-baltimore-md", "/christmas-events/garden-railway-at-longwood-gardens-kennett-square-pa/", "/ohio-events", "/ohio-events-1", "/ohio-events/best-christmas-activities",
     "/ohio-events/cleveland/best-christmas-activities/this-weekend", "/new-york-events/new-york-city/best-christmas-activities/100th-macys-thanksgiving-day-parade",
     "/united-kingdom-events/london/best-christmas-activities", "/Ohio-Events/?x=1"]) assert.equal(isGone(p), true, p);
 });
 test("kept: trains, train events the train pages link to, everything else", () => {
   for (const p of ["/", "/christmas-train-rides", "/christmas-train-rides/near.json", "/blog/christmas-train-ride-ohio", "/train-museums", "/the-book",
-    "/christmas-events/holiday-festival-of-trains-baltimore-md", "/christmas-events/garden-railway-at-longwood-gardens-kennett-square-pa/",
     "/how-we-verify-christmas-events", "/christmas-eve-services-near-me", "/christmas-eve-tracker", "/merry-christmas-in-different-languages",
     "/halloween-train-rides", "/experiences"]) assert.equal(isGone(p), false, p);
 });
@@ -30,7 +29,7 @@ test("sitemaps drop gone pages only", () => {
   const x = `<?xml version="1.0"?><urlset>\n${u("/ohio-events/best-christmas-activities")}${u("/christmas-train-rides")}${u("/christmas-events/zimbabwe")}${u("/christmas-events/holiday-festival-of-trains-baltimore-md")}</urlset>`;
   const o = goneSitemap(x);
   assert.ok(!o.includes("ohio-events") && !o.includes("zimbabwe"));
-  assert.ok(o.includes("/christmas-train-rides<") && o.includes("holiday-festival-of-trains"));
+  assert.ok(o.includes("/christmas-train-rides<") && !o.includes("holiday-festival-of-trains"));
 });
 test("links: menu item out, cards out, other links become words, scripts untouched", () => {
   const h = `<div class="header-nav-item header-nav-item--collection"><a href="/christmas-train-rides">Christmas Trains</a></div><div class="header-nav-item header-nav-item--collection" data-hn-more><a href="/christmas-events-for-kids" data-animation-role="header-element">Christmas Events</a></div>`
