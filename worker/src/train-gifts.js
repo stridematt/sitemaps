@@ -21,7 +21,7 @@ export const TG_PATHS = new Set([TG_PATH, TG_PATH + "/", TG_PATH + ".md"]);
 const SITE = "https://www.rallytakesthetrain.com";
 const TAG = "rallytakesthe-20";
 const BOOK = "B0BLJG8VKL";
-const VERSION = "tg1";
+const VERSION = "tg2";
 const MIN_GIFTS = 40; // fewer than this means the tables are missing or broken, not that trains went out of style
 const FIRST = 8;      // gifts shown in a section before "Show all"
 const ART = "/img/book/image/fetch/f_auto,q_auto,c_limit,w_1500/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F3bd0d064-2ab9-4f83-bda9-2819ad8db062%2FRally%2BTakes%2Bthe%2BTrain%2BHeader.png";
@@ -150,7 +150,7 @@ export function tgBody(M) {
 <nav class="tg-cats" aria-label="Kinds of train gifts"><ul>${M.cats.map((c) => `<li><a href="#${c.key}">${esc(c.name)} <small>${c.items.length}</small></a></li>`).join("")}</ul></nav>
 <section class="tg-s" id="by-age" aria-labelledby="h-by-age"><h2 id="h-by-age">Our first pick for every age</h2><p class="tg-intro">Short on time? Start here. One train gift for each birthday from 1 to 10.</p>
 <ol class="tg-board">${M.board.map(({ age, g }) => `<li>${link(g, "by-age", "tg-tile", `<span class="tg-badge">Age ${age}</span>${photo(g)}<b>${esc(g.name)}</b>${g.price ? `<span class="tg-tp">${esc(g.price)}</span>` : ""}`)}</li>`).join("")}</ol></section>
-<div class="tg-shop"><div class="tg-filt" id="tg-filt" role="region" aria-label="Filter the gifts"><div class="tg-f"><span id="tg-fa">Age</span><div role="group" aria-labelledby="tg-fa">${chip("age", "", "Any", 1)}${[["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"], ["7", "7"], ["8", "8"], ["9", "9"], ["10", "10"], ["12", "11+"]].map(([v, t]) => chip("age", v, t)).join("")}</div></div>
+<div class="tg-shop"><div class="tg-filt" id="tg-filt" role="region" aria-label="Filter the gifts and open your list"><button type="button" class="tg-mine" id="tg-open" aria-haspopup="dialog">My list <b id="tg-n">0</b></button><div class="tg-f"><span id="tg-fa">Age</span><div role="group" aria-labelledby="tg-fa">${chip("age", "", "Any", 1)}${[["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"], ["7", "7"], ["8", "8"], ["9", "9"], ["10", "10"], ["12", "11+"]].map(([v, t]) => chip("age", v, t)).join("")}</div></div>
 <div class="tg-f"><span id="tg-fp">Under</span><div role="group" aria-labelledby="tg-fp">${chip("max", "", "Any", 1)}${[15, 25, 50, 100].map((v) => chip("max", v, "$" + v)).join("")}</div></div>
 <div class="tg-f tg-fq"><label class="tg-sr" for="tg-q">Search the gifts</label><input id="tg-q" type="search" placeholder="Search gifts" autocomplete="off" enterkeyhint="search"></div>
 <p class="tg-count" id="tg-count" role="status" aria-live="polite">${n} train gifts</p><button type="button" class="tg-reset" id="tg-reset" hidden>Clear</button></div>
@@ -161,8 +161,12 @@ ${M.cats.map(section).join("\n")}</div>
 <section class="tg-s" id="questions" aria-labelledby="h-q"><h2 id="h-q">Questions about train gifts</h2><div class="tg-qa">${qa.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</div></section>
 <section class="tg-s" id="next" aria-labelledby="h-next"><h2 id="h-next">After the wrapping paper</h2><ul class="tg-next">${NEXT.map(([h, t, d]) => `<li><a href="${h}"><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join("")}</ul></section>
 <p class="tg-disc">Updated ${dayPT(M.now)}. Product photos and prices are from Amazon. Ages follow the listing where it gives one, and are our guide where it does not. Always check the age on the box, especially for children under 3.</p>
-<div class="tg-bar" id="tg-bar" hidden><button type="button" id="tg-open" aria-haspopup="dialog">My gift list <b id="tg-n">0</b></button></div>
-<dialog class="tg-dlg" id="tg-dlg" aria-labelledby="tg-dh"><div class="tg-dtop"><h2 id="tg-dh">My gift list</h2><button type="button" id="tg-x">Close</button></div><ul id="tg-li"></ul><a class="tg-buy" id="tg-cart" target="_blank" rel="sponsored nofollow noopener" href="#">Add to my Amazon cart</a><p class="tg-disc">The list stays in this browser. As an Amazon Associate we earn from qualifying purchases.</p></dialog>
+<div class="tg-toast" id="tg-toast" role="status" hidden><span id="tg-tt"></span><button type="button" data-open>View list</button></div>
+<dialog class="tg-dlg" id="tg-dlg" aria-labelledby="tg-dh"><div class="tg-dtop"><h2 id="tg-dh">My gift list</h2><button type="button" id="tg-x">Close</button></div><p class="tg-dsub" id="tg-ds"></p><ul id="tg-li"></ul>
+<button type="button" class="tg-take" id="tg-take" hidden>Add these to my own list</button>
+<a class="tg-buy" id="tg-cart" target="_blank" rel="sponsored nofollow noopener" href="#">Add to my Amazon cart</a>
+<div class="tg-share" id="tg-share"><label for="tg-for">Who is it for? (optional)</label><input id="tg-for" type="text" maxlength="30" autocomplete="off" placeholder="First name"><div><a id="tg-sms" href="#">Text this list</a><button type="button" id="tg-copy">Copy link</button><button type="button" id="tg-nat" hidden>More ways to share</button></div></div>
+<p class="tg-disc">Your list is saved in this browser. As an Amazon Associate we earn from qualifying purchases.</p></dialog>
 </div><script data-cfasync="false" id="tg-js">${JS}</script></article>`;
 }
 
@@ -203,12 +207,12 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .tg-tile b{font-size:15.5px;line-height:1.3;font-weight:800}.tg-tp{margin-top:auto;font-weight:700;color:var(--grn)}
 .tg-badge{align-self:flex-start;padding:3px 11px;border-radius:999px;background:var(--grn);color:#fff;font-weight:800;font-size:14px}
 .tg-noimg{display:grid;place-items:center;color:#b9ab98}
-.tg-filt{position:sticky;top:var(--tg-top,var(--header-height,72px));z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:48px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fffdf8;box-shadow:0 10px 22px -18px rgba(43,38,34,.6)}
+.tg-filt{position:sticky;top:var(--tg-top,var(--header-height,72px));z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 11px;margin:48px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fffdf8;box-shadow:0 10px 22px -18px rgba(43,38,34,.6)}
 .tg-f{display:flex;align-items:center;gap:8px;min-width:0}.tg-f>span,.tg-f>label{font-weight:800;font-size:14px}
 .tg-f>div{display:flex;gap:4px}
-.tg-chip{min-width:34px;height:38px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;white-space:nowrap}
+.tg-chip{min-width:32px;height:38px;padding:0 7px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;white-space:nowrap}
 .tg-chip:hover{border-color:var(--ink)}.tg-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.tg-fq{flex:1 1 110px}.tg-fq input{flex:1;min-width:0;width:100%;height:40px;padding:0 12px;border:1px solid #8b8078;border-radius:10px;background:#fff;color:var(--ink);font:600 16px var(--sans)}
+.tg-fq{flex:1 1 96px}.tg-fq input{flex:1;min-width:0;width:100%;height:40px;padding:0 12px;border:1px solid #8b8078;border-radius:10px;background:#fff;color:var(--ink);font:600 16px var(--sans)}
 .rtt-post.rtt-post .tg .tg-count{font-weight:800;font-size:14.5px!important;color:var(--grn)}
 .tg-reset{height:38px;padding:0 4px;border:0;background:none;color:var(--red);font-weight:800;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
 .rtt-post.rtt-post .tg .tg-none{margin:32px 0 0;font-size:18px!important}
@@ -242,14 +246,22 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .tg-next{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px!important}
 .rtt-post.rtt-post .tg .tg-next a{display:block;height:100%;padding:18px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.tg-next a:hover{border-color:var(--ink)!important}
 .tg-next b{display:block;font-size:17.5px;font-weight:800}.tg-next span{color:var(--mut);font-size:15px}
-.tg-bar{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60}
-.tg-bar button{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border:0;border-radius:14px;background:var(--grn);color:#fff;font-weight:800;font-size:16px;box-shadow:0 10px 26px rgba(43,38,34,.32)}
-.tg-bar b{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#fff;color:var(--grn);font-size:15px}
+.tg-mine{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:10px;background:var(--grn);color:#fff;font-weight:800;font-size:14.5px;white-space:nowrap}.tg-mine:hover{background:#183d2d}
+.tg-mine b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#fff;color:var(--grn);font-size:13.5px}
+.tg-toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;top:calc(var(--tg-top,72px) + 72px);z-index:70;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:8px 8px 8px 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:15.5px;box-shadow:0 12px 30px rgba(43,38,34,.35)}
+.tg-toast button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;white-space:nowrap}
 .tg-dlg{width:min(520px,calc(100vw - 24px));max-height:84vh;padding:20px;border:0;border-radius:18px;background:#fff;color:var(--ink);font-family:var(--sans)}.tg-dlg::backdrop{background:rgba(30,26,23,.55)}
 .tg-dtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.rtt-post.rtt-post .tg .tg-dtop h2{margin:0!important;font-size:26px!important}
 .tg-dlg button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--red);font-weight:800;font-size:15px}
-.tg-dlg li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
-.rtt-post.rtt-post .tg .tg-dlg li a{padding:12px 0;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.rtt-post.rtt-post .tg .tg-dsub{margin:0 0 8px;color:var(--mut);font-size:15.5px!important}
+.tg-dlg li{display:grid!important;grid-template-columns:44px 56px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0!important;border-bottom:1px solid var(--line)}.tg-dlg.is-shared li{grid-template-columns:56px minmax(0,1fr)}
+.tg-dlg li img{width:56px!important;height:56px!important;object-fit:contain}.tg-dlg li label{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}.tg-dlg li input{width:22px;height:22px;accent-color:var(--grn)}
+.rtt-post.rtt-post .tg .tg-dlg li a{font-weight:700;font-size:15.5px;line-height:1.35;text-decoration:underline!important;text-underline-offset:3px}.tg-dlg li small{display:block;color:var(--mut);font-size:14px}
+.tg-dlg li.is-b a{color:var(--mut)!important;text-decoration:line-through!important}
+.tg-dlg .tg-take{display:block;width:100%;margin-top:16px;border:1.5px solid var(--grn);border-radius:12px;color:var(--grn)}
+.tg-share{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.tg-share label{display:block;margin-bottom:6px;font-weight:800;font-size:15px}
+.tg-share input{width:100%;height:46px;padding:0 12px;border:1px solid #8b8078;border-radius:10px;background:#fff;color:var(--ink);font:600 16px var(--sans)}
+.tg-share>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rtt-post.rtt-post .tg .tg-share :is(a,button){flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:15px}
 .tg-dlg .tg-buy{margin-top:16px}
 @media (max-width:1040px){.tg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:780px){
@@ -267,7 +279,8 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .tg .tg-img{height:auto;padding:16px 0 0 12px}.tg-img img,.tg-img .tg-noimg{height:112px!important}
 .tg-body{padding:14px 14px 14px 12px}
 .tg-acts{grid-column:1/-1}
-.tg-filt{flex-wrap:nowrap;gap:14px;margin-left:-16px;margin-right:-16px;padding:8px 16px;border-radius:0;border-left:0;border-right:0;overflow-x:auto;scrollbar-width:none}.tg-f{flex:none}.tg-chip{height:44px;min-width:42px}.tg-fq{flex:0 0 210px}.tg-fq input{height:44px}.tg-count,.tg-reset{flex:none;white-space:nowrap}.tg-count{order:-2}.tg-reset{order:-1;height:44px;padding:0 4px}
+.tg-filt{flex-wrap:nowrap;gap:14px;margin-left:-16px;margin-right:-16px;padding:8px 16px;border-radius:0;border-left:0;border-right:0;overflow-x:auto;scrollbar-width:none}.tg-f{flex:none}.tg-chip{height:44px;min-width:42px}.tg-fq{flex:0 0 210px}.tg-fq input{height:44px}.tg-count,.tg-reset{flex:none;white-space:nowrap}.tg-mine{order:-3;position:sticky;left:0;z-index:2;flex:none;height:44px;box-shadow:0 0 0 6px #fffdf8}.tg-count{order:-2}.tg-reset{order:-1;height:44px;padding:0 4px}
+.tg-dlg{padding:16px}.tg-dlg:not(.is-shared) li{grid-template-columns:36px 52px minmax(0,1fr);gap:4px 8px}.tg-dlg li label{width:36px}.tg-dlg li img{width:52px!important}.tg-dlg li>button{grid-column:3;justify-self:start;min-height:36px;padding:0}
 .tg-next{grid-template-columns:1fr}.tg-s{margin-top:44px}
 }
 .tg :is(.tg-cats ul,.tg-board,.tg-filt)::-webkit-scrollbar{display:none}
@@ -296,20 +309,46 @@ var K='rgs_list_v1',L=[];
 function load(){try{var a=JSON.parse(localStorage.getItem(K)||'[]');L=Array.isArray(a)?a.filter(function(x){return x&&/^\\/go\\//.test(x.p||'')}):[]}catch(e){}}
 function store(){try{localStorage.setItem(K,JSON.stringify(L.slice(0,40)))}catch(e){}}
 function at(p){for(var i=0;i<L.length;i++)if(L[i].p===p)return i;return -1}
-var bar=d.getElementById('tg-bar'),dlg=d.getElementById('tg-dlg'),ul=d.getElementById('tg-li'),cart=d.getElementById('tg-cart');
+function E(i){return d.getElementById(i)}
+var dlg=E('tg-dlg'),ul=E('tg-li'),cart=E('tg-cart'),SH=null,SF='',FK='rgs_for_v1',FOR='',tt=0;
+try{FOR=(localStorage.getItem(FK)||'').slice(0,30)}catch(e){}
+function nm(v){return String(v||'').replace(/[^A-Za-z\\u00C0-\\u024F .-]/g,'').trim().slice(0,30)}
+function asin(x){var m=/^\\/go\\/([A-Z0-9]{10})$/.exec(x.p||'');return m?m[1]:''}
+function left(){var l=L.filter(function(x){return !x.b&&asin(x)});return l.length?l:L.filter(asin)}
+function shareUrl(){var f=nm(FOR);return location.origin+'${TG_PATH}?list='+left().map(asin).join('.')+(f?'&for='+encodeURIComponent(f):'')+'#my-list'}
+function shareTxt(){var f=nm(FOR);return (f?'Train gift ideas for '+f:'Train gift ideas')+', all in one list: '+shareUrl()}
+function links(){E('tg-sms').href='sms:?&body='+encodeURIComponent(shareTxt())}
+function row(x){var a=asin(x),c=a&&E('g-'+a),li=d.createElement('li'),im=c&&c.querySelector('img'),pr=c&&c.querySelector('.tg-price b'),k,b,l,ph;
+if(!SH){l=d.createElement('label');k=d.createElement('input');k.type='checkbox';k.checked=!!x.b;k.setAttribute('aria-label','Bought: '+x.t);k.addEventListener('change',function(){if(k.checked)x.b=1;else delete x.b;store();var p=x.p;paint();var n=[].slice.call(ul.children).filter(function(y){return y.getAttribute('data-p')===p})[0];if(n)n.querySelector('input').focus();ga('gift_list_bought',{surface:'train_list',item_name:x.t,bought:k.checked?1:0})});l.appendChild(k);li.appendChild(l)}
+ph=im?im.cloneNode():d.createElement('span');ph.removeAttribute('loading');li.appendChild(ph);
+var w1=d.createElement('div'),h=d.createElement('a');h.textContent=x.t;h.href=x.p+'?src=list';h.target='_blank';h.rel='sponsored nofollow noopener';if(a)h.setAttribute('data-tg',a);h.setAttribute('data-sec',SH?'shared_list':'my_list');w1.appendChild(h);if(pr){var s1=d.createElement('small');s1.textContent=pr.textContent+' on Amazon today';w1.appendChild(s1)}li.appendChild(w1);
+if(!SH){b=d.createElement('button');b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove '+x.t);b.addEventListener('click',function(){var i=at(x.p);if(i>=0)L.splice(i,1);store();paint();ga('gift_list_remove',{surface:'train_list',item_name:x.t});E('tg-x').focus()});li.appendChild(b)}
+li.className=x.b&&!SH?'is-b':'';li.setAttribute('data-p',x.p);return li}
 function paint(){all('[data-save]').forEach(function(b){var on=at('/go/'+b.getAttribute('data-save'))>=0;b.setAttribute('aria-pressed',String(on));b.querySelector('[data-l]').textContent=on?'On your list':'Add to list'});
-bar.hidden=!L.length;d.getElementById('tg-n').textContent=L.length;ul.textContent='';
-var q=[];L.forEach(function(x){var li=d.createElement('li'),a=d.createElement('a'),b=d.createElement('button');a.textContent=x.t;a.href=x.p+'?src=list';a.target='_blank';a.rel='sponsored nofollow noopener';b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove '+x.t);b.addEventListener('click',function(){var i=at(x.p);if(i>=0)L.splice(i,1);store();paint();ga('gift_list_remove',{surface:'train_list',item_name:x.t});if(!L.length)dlg.close();else d.getElementById('tg-x').focus()});li.appendChild(a);li.appendChild(b);ul.appendChild(li);
-var m=/^\\/go\\/([A-Z0-9]{10})$/.exec(x.p);if(m&&!x.b)q.push(m[1])});
-cart.hidden=!q.length;cart.textContent='Add '+(q.length===1?'it':'all '+q.length)+' to my Amazon cart';cart.setAttribute('data-n',q.length);
-cart.href='https://www.amazon.com/gp/aws/cart/add.html?AssociateTag=${TAG}'+q.map(function(a,i){return '&ASIN.'+(i+1)+'='+a+'&Quantity.'+(i+1)+'=1'}).join('')}
+E('tg-n').textContent=L.length;var I=SH||L,q=I.filter(function(x){return SH||!x.b}).map(asin).filter(Boolean);
+dlg.classList.toggle('is-shared',!!SH);E('tg-dh').textContent=SH?(SF?'Gift ideas for '+SF:'A gift list for you'):'My gift list';
+E('tg-ds').textContent=SH?'Someone picked these out and shared them with you.':L.length?'Check off what you have bought. Only the rest goes to your Amazon cart.':'Nothing here yet. Tap Add to list on any gift and it will show up here.';
+ul.textContent='';I.forEach(function(x){ul.appendChild(row(x))});
+E('tg-take').hidden=!SH;E('tg-share').hidden=!!SH||!left().length;cart.hidden=!q.length;cart.textContent='Add '+(q.length===1?'it':'all '+q.length)+' to my Amazon cart';cart.setAttribute('data-n',q.length);
+cart.href='https://www.amazon.com/gp/aws/cart/add.html?AssociateTag=${TAG}'+q.map(function(a,i){return '&ASIN.'+(i+1)+'='+a+'&Quantity.'+(i+1)+'=1'}).join('');links()}
+function openList(){E('tg-toast').hidden=true;if(!SH)load();paint();if(dlg.open)return;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');ga('gift_list_open',{surface:SH?'shared_list':'my_list',list_count:(SH||L).length})}
+function toast(t){E('tg-tt').textContent=t;E('tg-toast').hidden=false;clearTimeout(tt);tt=setTimeout(function(){E('tg-toast').hidden=true},5000)}
+dlg.addEventListener('close',function(){if(SH){SH=null;try{history.replaceState(null,'',location.pathname)}catch(e){}paint()}});
+E('tg-for').value=FOR;E('tg-for').addEventListener('input',function(){FOR=this.value;try{localStorage.setItem(FK,nm(FOR))}catch(e){}links()});
+if(navigator.share)E('tg-nat').hidden=false;
+E('tg-sms').addEventListener('click',function(){ga('gift_list_share',{method:'sms',surface:'train_list',count:L.length})});
+E('tg-nat').addEventListener('click',function(){ga('gift_list_share',{method:'native',surface:'train_list',count:L.length});navigator.share({title:'Train gift list',text:shareTxt()}).catch(function(){})});
+E('tg-copy').addEventListener('click',function(){var b=this,u=shareUrl(),ok=function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link'},2500)};ga('gift_list_share',{method:'copy',surface:'train_list',count:L.length});
+function old(){var i=d.createElement('input');i.value=u;dlg.appendChild(i);i.select();try{if(d.execCommand('copy'))ok()}catch(e){}i.remove();b.focus()}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,old);else old()});
+E('tg-take').addEventListener('click',function(){var s=SH||[];load();s.forEach(function(x){if(at(x.p)<0&&L.length<40)L.push({t:x.t,p:x.p,a:x.a})});store();SH=null;try{history.replaceState(null,'',location.pathname)}catch(e){}paint();ga('gift_list_add_shared',{surface:'train_list',count:L.length})});
 R.addEventListener('click',function(e){var t=e.target.closest('button,a');if(!t)return;
 if(t.hasAttribute('data-hage')){F.age=t.getAttribute('data-hage');apply();track('hero_age');top();return}
 if(t.hasAttribute('data-age')){F.age=t.getAttribute('data-age');apply();track('age');return}
 if(t.hasAttribute('data-max')){F.max=t.getAttribute('data-max');apply();track('budget');return}
 if(t.hasAttribute('data-all')){var g=t.previousElementSibling,o=g.classList.toggle('is-open');t.setAttribute('aria-expanded',String(o));t.setAttribute('data-was',t.getAttribute('data-was')||t.textContent);t.textContent=o?'Show fewer':t.getAttribute('data-was');if(o)ga('train_gift_show_all',{section:t.parentNode.id});else t.parentNode.scrollIntoView();return}
-if(t.hasAttribute('data-save')){load();var p='/go/'+t.getAttribute('data-save'),i=at(p),nm=t.getAttribute('data-t');if(i>=0)L.splice(i,1);else L.push({t:nm.slice(0,120),p:p,a:+(F.age&&+F.age<=10?F.age:t.getAttribute('data-a'))});store();paint();ga(i>=0?'gift_list_remove':'gift_list_add',{surface:'train_card',asin:t.getAttribute('data-save'),item_name:nm,list_count:L.length});return}
-if(t.id==='tg-open'){load();paint();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');return}
+if(t.hasAttribute('data-save')){load();var p='/go/'+t.getAttribute('data-save'),i=at(p),ti=t.getAttribute('data-t');if(i<0&&L.length>=40){toast('Your list is full at 40 gifts');return}if(i>=0)L.splice(i,1);else L.push({t:ti.slice(0,120),p:p,a:+(F.age&&+F.age<=10?F.age:t.getAttribute('data-a'))});store();paint();if(i<0)toast('Added to your list');else E('tg-toast').hidden=true;ga(i>=0?'gift_list_remove':'gift_list_add',{surface:'train_card',asin:t.getAttribute('data-save'),item_name:ti,list_count:L.length});return}
+if(t.id==='tg-open'||t.hasAttribute('data-open')){openList();return}
 if(t.id==='tg-x'){dlg.close();return}
 if(t.id==='tg-cart'){ga('gift_cart_click',{surface:'train_list',count:+t.getAttribute('data-n')});return}
 var as=t.getAttribute('data-tg');if(as){var li=t.closest('li'),pr=li&&li.getAttribute('data-p'),h=li&&(li.querySelector('h3')||li.querySelector('b'));var o2={asin:as,item_name:h?h.textContent:'',section:t.getAttribute('data-sec'),link_kind:'product',link_text:t.classList.contains('tg-img')?'photo':t.classList.contains('tg-tile')?'age pick':'button',page_age:F.age};if(pr){o2.price=+pr;o2.value=+pr;o2.currency='USD'}ga('affiliate_click',o2)}});
@@ -317,7 +356,9 @@ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 function openHash(){var h=location.hash;if(!/^#g-[A-Z0-9]{10}$/.test(h))return;var c=d.getElementById(h.slice(1)),g=c&&c.closest('.tg-grid');if(g&&!g.classList.contains('is-open')){g.classList.add('is-open');var b=g.nextElementSibling;if(b&&b.hasAttribute('data-all')){b.setAttribute('data-was',b.textContent);b.textContent='Show fewer';b.setAttribute('aria-expanded','true')}c.scrollIntoView()}}
 w.addEventListener('hashchange',openHash);w.addEventListener('storage',function(e){if(e.key===K){load();paint()}});
 var U=new URLSearchParams(location.search),ua=U.get('age'),ub=U.get('under'),uq=U.get('q');if(/^(10|[1-9])$/.test(ua||''))F.age=ua;else if(+ua>10)F.age='12';if(/^(15|25|50|100)$/.test(ub||''))F.max=ub;if(uq){qi.value=uq.slice(0,60);F.q=qi.value.toLowerCase().trim()}
-load();paint();if(F.age||F.max||F.q)apply();openHash()})(window,document);`;
+load();paint();if(F.age||F.max||F.q)apply();openHash();
+var ls=(U.get('list')||'').split('.').filter(function(a,i,z){return /^[A-Z0-9]{10}$/.test(a)&&E('g-'+a)&&z.indexOf(a)===i}).slice(0,40);
+if(ls.length){SF=nm(U.get('for'));SH=ls.map(function(a){var b=R.querySelector('[data-save="'+a+'"]');return {t:b.getAttribute('data-t'),p:'/go/'+a,a:+b.getAttribute('data-a')}});openList()}})(window,document);`;
 
 // ---------- structured data ----------
 export function tgLd(M) {
@@ -360,6 +401,8 @@ export function tgPage(shell, M, deps) {
   if (!page) return null;
   // The shell is Our Story: keep the site-wide WebSite and Organization data, drop that page's own.
   page = page.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, (m) => m.includes('id="rtt-tg-ld"') || (/"WebSite"|"Organization"/.test(m) && !/"VideoObject"|"Article"|"BlogPosting"|"Book"|"Event"|"Person"/.test(m)) ? m : "");
+  // Our Story has a chat widget in its own Squarespace header code. It must not ride along (Matt, Dec 29 2026).
+  page = page.replace(/<script\b[^>]*(?:leadconnectorhq\.com|msgsndr)[^>]*>\s*<\/script>/gi, "");
   if (!page.includes(`href="${TG_PATH}.md"`)) page = page.replace("</head>", `<link rel="alternate" type="text/markdown" href="${TG_PATH}.md" title="Train gifts as plain text"></head>`);
   try { page = stripAds(page); } catch (e) {}
   try { if (deps.siteDiet) page = deps.siteDiet(page, TG_PATH); } catch (e) { console.log("train gifts chrome", e && e.message); }
