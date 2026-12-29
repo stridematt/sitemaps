@@ -14,6 +14,7 @@ for u in $(curl -fsS -A "$UA" $B/sitemap.xml | grep -oE 'https://[^<]+\.xml'); d
   | grep -oE '/museums/[a-z0-9-]+' | sed 's#/museums/##' | grep -vE '^(train-museums-.*|museum-verified|verified-badge)$' | sort -u > slugs.txt
 export UA B; get(){ [ -s "../html/$1.html" ] || curl -fsS --compressed -m 60 --retry 3 -A "$UA" -o "../html/$1.html" "$B/museums/$1"; }; export -f get
 xargs -P 5 -I{} bash -c 'get {}' < slugs.txt
-python3 "$HERE/extract.py"; python3 "$HERE/build.py"
+python3 "$HERE/extract.py"
+python3 "$HERE/build.py"
+node --no-warnings "$HERE/query.test.mjs" museums.sql
 gzip -9 -n -c museums.sql > "$HERE/out/museums.sql.gz"
-node --no-warnings "$HERE/query.test.mjs"

@@ -1,10 +1,446 @@
 {
  "_note": "Read by hand Dec 29 2026, against the page's own words. Slug prefix, then the right answer; null removes an entry whose sentence does not answer the question.",
- "wheelchair": {"limited": ["inland-northwest","mt-rainier","oregon-coast","southern-california","sumpter-valley","fort-smith-trolley","georgia-coastal","hocking-valley","kentucky-railway-museum","kirby-family","leadville","little-river","los-angeles-live","northern-ohio","pacific-coast-railroad","railroad-museum-of-long","coopersville","east-broad-top","west-chester","western-maryland-scenic","white-pass","blue-ridge-scenic","florida-railroad-museum","rockhill","tweetsie","baltimore-and-ohio-ellicott","texas-transportation","cuyahoga"],
-  "yes": ["union-pacific-railroad-museum","dennison","michigan-iron","national-toy-train","sky-railway"],
-  "null": ["delaware-and-ulster","lebanon-mason","marshall-steam","oil-creek","south-park","three-rivers","minnesota-transportation","yaquina","zanesville","nevada-northern","nevada-state-railroad-museum-boulder","pacific-southwest","bluegrass","baltimore-streetcar","austin-steam","texas-railroad-history","cape-cod"]},
- "stroller": {"limited": ["california-state-railroad","northwest-railway","n-c-transportation","mid-continent","potomac-eagle","walkersville"],
-  "yes": ["cole-land","durham-museum","prairie-village"],
-  "null": ["derry-station","memphis-railroad","monterey","cody-park","old-depot","virginia-railway-express","rusk-county","grand-canyon","berkshire"]},
- "dogs": {"limited": ["martinsburg"]}
+ "wheelchair": {
+  "limited": [
+   "inland-northwest",
+   "mt-rainier",
+   "oregon-coast",
+   "southern-california",
+   "sumpter-valley",
+   "fort-smith-trolley",
+   "georgia-coastal",
+   "hocking-valley",
+   "kentucky-railway-museum",
+   "kirby-family",
+   "leadville",
+   "little-river",
+   "los-angeles-live",
+   "northern-ohio",
+   "pacific-coast-railroad",
+   "railroad-museum-of-long",
+   "coopersville",
+   "east-broad-top",
+   "west-chester",
+   "western-maryland-scenic",
+   "white-pass",
+   "blue-ridge-scenic",
+   "florida-railroad-museum",
+   "rockhill",
+   "tweetsie",
+   "baltimore-and-ohio-ellicott",
+   "texas-transportation",
+   "cuyahoga"
+  ],
+  "yes": [
+   "union-pacific-railroad-museum",
+   "dennison",
+   "michigan-iron",
+   "national-toy-train",
+   "sky-railway"
+  ],
+  "null": [
+   "delaware-and-ulster",
+   "lebanon-mason",
+   "marshall-steam",
+   "oil-creek",
+   "south-park",
+   "three-rivers",
+   "minnesota-transportation",
+   "yaquina",
+   "zanesville",
+   "nevada-northern",
+   "pacific-southwest",
+   "bluegrass",
+   "baltimore-streetcar",
+   "austin-steam",
+   "texas-railroad-history",
+   "cape-cod"
+  ]
+ },
+ "stroller": {
+  "limited": [
+   "california-state-railroad",
+   "northwest-railway",
+   "n-c-transportation",
+   "mid-continent",
+   "potomac-eagle",
+   "walkersville"
+  ],
+  "yes": [
+   "cole-land",
+   "durham-museum",
+   "prairie-village"
+  ],
+  "null": [
+   "derry-station",
+   "memphis-railroad",
+   "monterey",
+   "cody-park",
+   "old-depot",
+   "virginia-railway-express",
+   "rusk-county",
+   "grand-canyon",
+   "berkshire"
+  ]
+ },
+ "dogs": {
+  "limited": [
+   "martinsburg"
+  ]
+ },
+ "military": {
+  "null": [
+   "corinth",
+   "colorado-model"
+  ]
+ },
+ "library": {
+  "null": [
+   "bangor-and-aroostook"
+  ]
+ },
+ "train_rides": {
+  "null": [
+   "buckeye-lake",
+   "historic-jefferson",
+   "historic-south-charleston",
+   "port-of-tillamook",
+   "lake-whatcom",
+   "idaho-northern",
+   "east-ely",
+   "historic-carousel"
+  ]
+ },
+ "fields": {
+  "belton-grandview": {
+   "price_adult": 17
+  },
+  "oyster-bay": {
+   "price_adult": 9,
+   "price_senior": 8
+  },
+  "martin-and-frances": {
+   "price_adult": 4
+  },
+  "temple-railroad": {
+   "price_adult": 4,
+   "price_child": 2,
+   "free_under_age": 5
+  },
+  "thronateeska": {
+   "price_adult": 7
+  },
+  "mccormick-stillman": {
+   "price_adult": null,
+   "is_free": 1
+  },
+  "north-alabama": {
+   "price_adult": null,
+   "price_child": null,
+   "is_free": 1
+  },
+  "fostoria": {
+   "price_adult": null,
+   "is_free": 1,
+   "free_under_age": null
+  },
+  "mendocino": {
+   "price_adult": null,
+   "price_child": null
+  },
+  "branson-scenic": {
+   "price_child": null
+  },
+  "cape-cod-central": {
+   "price_adult": 29.99
+  },
+  "east-troy": {
+   "price_adult": 17
+  },
+  "inland-northwest": {
+   "price_child": 8,
+   "free_under_age": 5
+  },
+  "marshall-steam": {
+   "price_child": 4
+  },
+  "alder-gulch": {
+   "price_child": 8
+  },
+  "folsom-railroad-museum": {
+   "price_adult": null,
+   "free_under_age": null
+  },
+  "shelburne-museum": {
+   "price_senior": 25.5
+  },
+  "national-capital": {
+   "price_child": 10
+  },
+  "national-streetcar": {
+   "price_child": 2
+  },
+  "connecticut-trolley": {
+   "price_child": 10
+  },
+  "memphis-railroad": {
+   "price_adult": null,
+   "free_under_age": null
+  },
+  "riverside-and-great": {
+   "price_adult": null
+  },
+  "silver-creek": {
+   "price_child": 2,
+   "free_under_age": null
+  },
+  "sandy-river": {
+   "price_child": 3,
+   "free_under_age": 6
+  },
+  "utah-state": {
+   "free_under_age": 3
+  },
+  "tennessee-valley-railroad-museum-georgia": {
+   "state": "TN",
+   "lat": 35.06653,
+   "lng": -85.20385,
+   "geo_precision": "exact"
+  },
+  "osceola-and-st": {
+   "state": "WI",
+   "lat": 45.32,
+   "lng": -92.7,
+   "geo_precision": "town"
+  },
+  "milwaukee-road-historical": {
+   "state": "IL",
+   "lat": 42.48,
+   "lng": -88.1,
+   "geo_precision": "town"
+  },
+  "horseshoe-curve": {
+   "lat": 40.4977,
+   "lng": -78.4841
+  },
+  "frostburg-depot": {
+   "lat": 39.66,
+   "lng": -78.93,
+   "geo_precision": "town"
+  },
+  "winnipesaukee": {
+   "lat": 43.66,
+   "lng": -71.5,
+   "geo_precision": "town"
+  },
+  "black-hills-central": {
+   "lat": 43.93,
+   "lng": -103.58,
+   "geo_precision": "town"
+  },
+  "dallas-railway": {
+   "lat": 32.78,
+   "lng": -96.81,
+   "geo_precision": "town"
+  },
+  "rock-island-depot-museum": {
+   "lat": 42.52,
+   "lng": -93.25,
+   "geo_precision": "town"
+  },
+  "texas-railroad-history": {
+   "lat": 29.76,
+   "lng": -95.36,
+   "geo_precision": "town"
+  },
+  "redwood-valley": {
+   "lat": 37.87,
+   "lng": -122.27,
+   "geo_precision": "town"
+  },
+  "verde-canyon": {
+   "lat": 34.77,
+   "lng": -112.06,
+   "geo_precision": "town"
+  }
+ },
+ "steam_ride": {
+  "null": [
+   "historic-deadwood",
+   "historic-summerville"
+  ]
+ },
+ "mini_ride": {
+  "null": [
+   "pennsylvania-live"
+  ]
+ },
+ "drive_train": {
+  "null": [
+   "whippany",
+   "national-toy-train"
+  ]
+ },
+ "caboose_ride": {
+  "null": [
+   "chester-railway"
+  ]
+ },
+ "handcar": {
+  "null": [
+   "colorado-railroad-museum"
+  ]
+ },
+ "climb_aboard": {
+  "null": [
+   "northern-pacific-center"
+  ]
+ },
+ "play_area": {
+  "null": [
+   "central-florida",
+   "henry-ford",
+   "texas-city",
+   "georgia-state",
+   "national-toy-train",
+   "twin-city"
+  ]
+ },
+ "playground": {
+  "null": [
+   "buckeye-lake",
+   "terre-haute"
+  ]
+ },
+ "scavenger": {
+  "null": [
+   "nacogdoches",
+   "twin-city"
+  ]
+ },
+ "birthday": {
+  "null": [
+   "williams-grove"
+  ]
+ },
+ "free_parking": {
+  "null": [
+   "cincinnati-museum",
+   "henry-ford",
+   "western-railway-museum"
+  ],
+  "limited": [
+   "powerland",
+   "south-park",
+   "bellows-falls",
+   "michigan-iron",
+   "boston-and-maine"
+  ]
+ },
+ "food": {
+  "null": [
+   "chesapeake-beach",
+   "johnson-city",
+   "new-york-museum-of-transportation",
+   "santa-fe-depot-dodge",
+   "southern-pacific-4449",
+   "historic-deadwood"
+  ]
+ },
+ "santa_train": {
+  "null": [
+   "moffat",
+   "historic-katy"
+  ]
+ },
+ "fall_foliage": {
+  "null": [
+   "train-mountain",
+   "northern-ohio"
+  ]
+ },
+ "big_boy": {
+  "null": [
+   "utah-state"
+  ]
+ },
+ "picnic": {
+  "null": [
+   "cole-land",
+   "williams-grove",
+   "henry-ford",
+   "wiscasset"
+  ]
+ },
+ "gift_shop": {
+  "null": [
+   "osceola"
+  ]
+ },
+ "roundhouse": {
+  "null": [
+   "baltimore-streetcar",
+   "sandy-river",
+   "thronateeska",
+   "washington-state-history"
+  ]
+ },
+ "aliases": {
+  "new-hope-railroad-penn": [
+   "New Hope & Ivyland Railroad"
+  ],
+  "essex-steam-train": [
+   "Valley Railroad Company Essex"
+  ],
+  "roaring-camp": [
+   "Roaring Camp & Big Trees Narrow Gauge Railroad"
+  ],
+  "black-hills-central": [
+   "1880 Train",
+   "Hill City train"
+  ],
+  "railroad-museum-of-new-england": [
+   "Naugatuck Railroad"
+  ],
+  "nevada-state-railroad-museum-boulder": [
+   "Nevada Southern Railway"
+  ],
+  "minnesota-streetcar": [
+   "Como-Harriet Streetcar Line",
+   "Excelsior Streetcar Line"
+  ],
+  "indiana-railway-museum": [
+   "French Lick Scenic Railway"
+  ],
+  "adirondack-railroad": [
+   "Adirondack Scenic Railroad"
+  ],
+  "mendocino-railway": [
+   "California Western Railroad"
+  ],
+  "new-hope-valley": [
+   "Triangle Train"
+  ],
+  "edaville": [
+   "Edaville Railroad"
+  ],
+  "winnipesaukee-railway": [
+   "Winnipesaukee Scenic Railroad"
+  ],
+  "granite-state-railway": [
+   "Hobo Railroad"
+  ],
+  "railtown-1897": [
+   "Sierra Railway"
+  ],
+  "california-state-railroad": [
+   "Sacramento Southern Railroad"
+  ],
+  "steamtown": [
+   "Steamtown USA"
+  ],
+  "new-jersey-museum-of-transportation": [
+   "Pine Creek Railroad"
+  ]
+ }
 }
