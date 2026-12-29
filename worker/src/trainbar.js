@@ -52,15 +52,16 @@ ${H} .rhx__in{padding-top:clamp(104px,6vw,170px)}
 @media (min-width:861px) and (max-height:760px){${H} .rhx__in{padding-top:92px;padding-bottom:24px}}
 @media (max-width:860px){${H} .rhx{min-height:0}${H} .rhx__art{height:clamp(280px,39svh,400px)}${H} .rhx__in{padding-top:4px}}
 @media (max-width:799px){
-.tb{height:64px;gap:4px;padding:0 10px;font-size:16px}
+.tb{height:64px;gap:4px;padding:0 10px;font-size:15px}
 .tb__h{width:44px;height:44px;border-width:2px}
 .tb__l{flex:1;justify-content:space-around;gap:0}
-.tb__l a{min-height:44px;padding:0 9px}
+.tb__l a{min-height:44px;padding:0 7px}.tb__l a.is-on{padding:0 11px}
 .tb__s{width:46px;min-height:46px;padding:0;margin:0;justify-content:center}.tb__s b{display:none}
 html:not(.rtt-tb-home) .tb__w,html:not(.rhx-top) .tb__w{display:none}
 ${H}.rtt-tb-home .tb{width:calc(100% - 24px);margin-top:12px;padding:5px;gap:2px}
-.rtt-tb-home.rhx-top .tb__l a{padding:0 8px}}
-@media (max-width:379px){.tb{font-size:15px;padding:0 6px}.tb__l a{padding:0 7px}.tb__w{display:none}}
+.rtt-tb-home.rhx-top .tb__l a{padding:0 6px}}
+@media (min-width:430px) and (max-width:799px){.tb{font-size:16.5px}}
+@media (max-width:379px){.tb{font-size:14.5px;padding:0 6px}.tb__l a{padding:0 5px}.tb__l a.is-on{padding:0 9px}.tb__w{display:none}}
 @media (prefers-reduced-motion:reduce){.tb *{transition:none!important}}
 @media print{.tb{display:none!important}}
 </style>`;
