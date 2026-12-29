@@ -21,10 +21,12 @@ export const STATUS_PATH = '/christmas-rtt-scheduler.json';
 // gap: skip if a run of the workflow started in the last `gap` minutes. ttl: how long a missed start is retried.
 export const JOBS = [
   { id: 'hreflang-full', workflow: 'hreflang.yml', inputs: { mode: 'full' }, when: (h, m) => m === 20 && h % 3 === 0, gap: 20, ttl: 90 },
-  { id: 'hreflang-counts', workflow: 'hreflang.yml', inputs: { mode: 'counts' }, when: (h, m) => m === 50, gap: 20, ttl: 30 },
-  { id: 'verify-live', workflow: 'verify-live.yml', when: (h, m) => m === 30, gap: 20, ttl: 30 },
-  { id: 'counts-health', workflow: 'counts-health.yml', when: (h, m) => m === 40, gap: 20, ttl: 30 },
-  { id: 'services-counts', workflow: 'services-counts.yml', when: (h, m) => m === 40, gap: 20, ttl: 30 },
+  // Dec 29 2026 (Matt): the Christmas events section is gone (410) for the season, so the event and Christmas Eve
+  // services counts and their checks are off. For next season, put back:
+  //   { id: 'hreflang-counts', workflow: 'hreflang.yml', inputs: { mode: 'counts' }, when: (h, m) => m === 50, gap: 20, ttl: 30 },
+  //   { id: 'verify-live', workflow: 'verify-live.yml', when: (h, m) => m === 30, gap: 20, ttl: 30 },
+  //   { id: 'counts-health', workflow: 'counts-health.yml', when: (h, m) => m === 40, gap: 20, ttl: 30 },
+  //   { id: 'services-counts', workflow: 'services-counts.yml', when: (h, m) => m === 40, gap: 20, ttl: 30 },
   { id: 'commission-health', workflow: 'commission-health.yml', when: (h, m) => m === 10, gap: 20, ttl: 30 },
   { id: 'indexnow-recent', workflow: 'indexnow-recent.yml', when: (h, m) => m === 40 && h % 6 === 0, gap: 60, ttl: 60 },
 ];

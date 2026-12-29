@@ -13998,7 +13998,7 @@ var index_default = {
     if (env && env.OFFERS_DB) ctx.waitUntil(offersTick(env, controller.scheduledTime || Date.now()).catch((e) => console.log("offers tick", String(e))));
     // Dec 8 2026: Viator's Christmas tours for every destination on the list, a steady few per run (src/viator.js)
     if (env && env.OFFERS_DB && env.VIATOR_API_KEY) ctx.waitUntil(viatorTick(env, VIATOR_DESTS, controller.scheduledTime || Date.now()).then((r) => r && !r.idle && console.log("viator", JSON.stringify(r))).catch((e) => console.log("viator tick", String(e))));
-    ctx.waitUntil(warmWeekend(env, ctx));   // Dec 7 2026: the moved weekend pages, rebuilt into the shared copy every 10 minutes
+    // ctx.waitUntil(warmWeekend(env, ctx));   // Dec 7 2026: the moved weekend pages, rebuilt every 10 minutes. Dec 29 2026: off, the pages are gone (410)
     // Dec 7 2026: what FareHarbor's referral channel really has for sale, ride by ride (trFhTick in src/trains.js)
     ctx.waitUntil(trFhTick(env, controller.scheduledTime || Date.now()).then((r) => r && console.log("fh avail", JSON.stringify(r))).catch((e) => console.log("fh avail", String(e))));
   },

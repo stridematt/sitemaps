@@ -28,24 +28,21 @@ function fakeGitHub(runsByWf = {}, { dispatchStatus = 204, runsStatus = 200 } = 
   return calls;
 }
 
-await t('timetable: counts hourly at :50, full every 3 hours at :20, health hourly at :40', () => {
+await t('timetable: full every 3 hours at :20; the event and services counts are off for the season (Dec 29 2026)', () => {
   const due = (iso) => JOBS.filter((j) => j.when(new Date(iso).getUTCHours(), Math.floor(new Date(iso).getUTCMinutes() / 10) * 10)).map((j) => j.id).sort();
-  assert.deepEqual(due('2026-11-27T05:50:00Z'), ['hreflang-counts']);
+  assert.deepEqual(due('2026-11-27T05:50:00Z'), []);
   assert.deepEqual(due('2026-11-27T06:20:00Z'), ['hreflang-full']);
   assert.deepEqual(due('2026-11-27T05:20:00Z'), []);
-  assert.deepEqual(due('2026-11-27T05:40:00Z'), ['counts-health', 'services-counts']);
-  assert.deepEqual(due('2026-11-27T06:40:00Z'), ['counts-health', 'indexnow-recent', 'services-counts']);
-  assert.deepEqual(due('2026-11-27T05:30:00Z'), ['verify-live']);
+  assert.deepEqual(due('2026-11-27T05:40:00Z'), []);
+  assert.deepEqual(due('2026-11-27T06:40:00Z'), ['indexnow-recent']);
+  assert.deepEqual(due('2026-11-27T05:30:00Z'), []);
   assert.deepEqual(due('2026-11-27T05:10:00Z'), ['commission-health']); // Dec 7 2026: hourly, at ten past
-  // each hour has exactly one counts start
-  let counts = 0;
-  for (let mi = 0; mi < 60; mi += 10) if (byId('hreflang-counts').when(5, mi)) counts++;
-  assert.equal(counts, 1);
+  for (const id of ['hreflang-counts', 'verify-live', 'counts-health', 'services-counts']) assert.equal(byId(id), undefined, id);
 });
 
 await t('decide: start when nothing ran; skip and retry while one runs; skip a slot already covered', () => {
   const now = at('2026-11-27T05:50:00Z');
-  const job = byId('hreflang-counts');
+  const job = { id: 'hourly', gap: 20, ttl: 30 };
   assert.deepEqual(decide([], job, now), { start: true });
   const running = decide([{ status: 'in_progress', event: 'schedule', created_at: '2026-11-27T05:35:00Z' }], job, now);
   assert.equal(running.start, false); assert.equal(running.retry, true);
@@ -68,8 +65,8 @@ await t('tick starts the due job with its inputs and records the status', async 
 });
 
 await t('push runs (file checks) do not count as the job having run', async () => {
-  const calls = fakeGitHub({ 'hreflang.yml': [{ status: 'in_progress', event: 'push', created_at: '2026-11-27T05:49:00Z' }] });
-  await runScheduler({ GH_DISPATCH_TOKEN: 'tok', SCHEDULER_KV: kv() }, at('2026-11-27T05:50:00Z'));
+  const calls = fakeGitHub({ 'hreflang.yml': [{ status: 'in_progress', event: 'push', created_at: '2026-11-27T06:19:00Z' }] });
+  await runScheduler({ GH_DISPATCH_TOKEN: 'tok', SCHEDULER_KV: kv() }, at('2026-11-27T06:20:00Z'));
   assert.equal(calls.length, 1);
 });
 
@@ -89,21 +86,21 @@ await t('a full run blocked by a running counts job is retried on the next ticks
 await t('a retry that never finds a free slot expires quietly (not an error)', async () => {
   const store = kv();
   const env = { GH_DISPATCH_TOKEN: 'tok', SCHEDULER_KV: store };
-  fakeGitHub({ 'hreflang.yml': [{ status: 'in_progress', event: 'workflow_dispatch', created_at: '2026-11-27T05:50:00Z' }] });
-  await runScheduler(env, at('2026-11-27T05:50:00Z'));
-  const out = await runScheduler(env, at('2026-11-27T06:30:00Z'));
-  assert.equal(out.pending['hreflang-counts'], undefined);
-  assert.match(out.jobs['hreflang-counts'].action, /^missed/);
+  fakeGitHub({ 'hreflang.yml': [{ status: 'in_progress', event: 'workflow_dispatch', created_at: '2026-11-27T06:10:00Z' }] });
+  await runScheduler(env, at('2026-11-27T06:20:00Z'));
+  const out = await runScheduler(env, at('2026-11-27T08:00:00Z'));
+  assert.equal(out.pending['hreflang-full'], undefined);
+  assert.match(out.jobs['hreflang-full'].action, /^missed/);
   assert.equal(out.errors.length, 0);
 });
 
 await t('a bad token is reported as an error, and a missing token is reported without calling GitHub', async () => {
   fakeGitHub({}, { dispatchStatus: 401 });
-  const bad = await runScheduler({ GH_DISPATCH_TOKEN: 'old', SCHEDULER_KV: kv() }, at('2026-11-27T05:40:00Z'));
-  assert.equal(bad.errors.length, 2);
+  const bad = await runScheduler({ GH_DISPATCH_TOKEN: 'old', SCHEDULER_KV: kv() }, at('2026-11-27T06:20:00Z'));
+  assert.equal(bad.errors.length, 1);
   assert.match(bad.errors[0], /HTTP 401/);
   const calls = fakeGitHub();
-  const none = await runScheduler({ SCHEDULER_KV: kv() }, at('2026-11-27T05:40:00Z'));
+  const none = await runScheduler({ SCHEDULER_KV: kv() }, at('2026-11-27T06:20:00Z'));
   assert.equal(calls.length, 0);
   assert.equal(none.tokenSet, false);
   assert.match(none.errors[0], /GH_DISPATCH_TOKEN/);

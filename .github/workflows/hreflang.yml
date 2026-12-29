@@ -11,7 +11,7 @@ on:
   # scheduled run in seconds when Cloudflare already started one in the last 25 minutes.
   schedule:
     - cron: '23 */3 * * *' # backup: counts and upkeep
-    - cron: '53 * * * *'   # backup: counts only
+    # Dec 29 2026: the hourly counts-only backup ('53 * * * *') is off for the season
   workflow_dispatch:
     inputs:
       mode:
@@ -62,7 +62,9 @@ jobs:
 
   counts:
     needs: gate
-    if: needs.gate.outputs.run == '1'
+    # Dec 29 2026 (Matt): the Christmas events section is gone (410), so the event recount is off for the season.
+    # Next season: if: needs.gate.outputs.run == '1'
+    if: false
     runs-on: ubuntu-latest
     concurrency:
       group: hreflang-counts

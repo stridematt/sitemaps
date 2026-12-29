@@ -5,8 +5,7 @@ name: counts-health
 # "Counts health check failing" is opened (or updated); GitHub emails both. The issue closes itself
 # once every check passes again.
 on:
-  schedule:
-    - cron: '41 * * * *'
+  # Dec 29 2026: off for the season (was schedule cron '41 * * * *'); the events hub is gone (410)
   workflow_dispatch:
 
 permissions:
