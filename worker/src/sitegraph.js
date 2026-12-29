@@ -46,14 +46,28 @@ const PLATFORM = out([ORG, KELSEY, MATT, BOOK]), SITE_LD = out([WEBSITE]);
 const is = (n, x) => !!n && n["@id"] === S + x;
 const DEFINES = new RegExp(`"@type":"(?:WebSite|Organization|OnlineBusiness)","@id":"${S.replace(/\./g, "\\.")}/#(?:website|org)"`);
 
+const BOOK_AT_HOME = new RegExp(`("@id":"${S}/#book","name":"[^"]*","url":")${S}/"`, "g");
+
+/* The book's star rating is Amazon's (5.0 from 29), and Google's review rules do not allow ratings collected on another site
+   in the markup, so it comes off the book's node on every page (Dec 29 2026, Matt). The words a visitor sees stay, and so do
+   the published reviews (Reedsy, Kirkus) and any other product's own data. */
+function noRating(js) {
+  if (!js.includes('"aggregateRating"') || !js.includes('/#book"')) return js;
+  let hit = false;
+  const walk = (v) => Array.isArray(v) ? v.map(walk) : v && typeof v === "object"
+    ? Object.fromEntries(Object.entries(v).filter(([k]) => !(k === "aggregateRating" && is(v, "/#book") && (hit = true))).map(([k, x]) => [k, walk(x)])) : v;
+  try { const d = walk(JSON.parse(js)); return hit ? JSON.stringify(d).replace(/</g, "\\u003c") : js; } catch (e) { return js; }
+}
+
 export function siteGraph(html, path, on = SITE_GRAPH_ON) {
   const src = String(html || "");
   // only with Squarespace's footer graph on the page: it is what the new one replaces, and the second pass finds none
   if (!on || !src.includes("/#edition-paperback-amazon\"") || src.includes("<!--rtt-graph-->")) return src;
   const p = (path || "/").replace(/\/+$/, "") || "/", home = p === "/" || p === "/home", book = BOOK_PAGES.test(p);
-  return src.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, js, z) => {
+  return src.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (all, a, raw, z) => {
+    const js = noRating(raw), m = a + js + z;
     const own = home && js.includes('"@id":"' + S + '/#webpage"');
-    if (!own && !DEFINES.test(js)) return book ? m.replace(new RegExp(`("@id":"${S}/#book","name":"[^"]*","url":")${S}/"`), `$1${S}/the-book"`) : m;
+    if (!own && !DEFINES.test(js)) return js.includes("/#book") ? m.replace(BOOK_AT_HOME, `$1${S}/the-book"`) : m;   // a "look inside the book" section on any page: the book's address is not the home page
     let g; try { g = JSON.parse(js)["@graph"]; } catch (e) { return m; }
     if (!Array.isArray(g)) return m;
     if (own) return a + out(g.map((n) => (is(n, "/#webpage") ? HOME(n) : n))) + z;
