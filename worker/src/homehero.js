@@ -41,13 +41,10 @@ const CSS = `<style id="rtt-rhx-css">
 .rhx__go .rhx__a{background:var(--ink);color:#fffdf7!important}.rhx__go .rhx__a:hover{background:#46403a}
 .rhx__go .rhx__b{background:#fffdf7;color:var(--ink)!important}.rhx__go .rhx__b:hover{background:#fff}
 .rhx a:focus-visible{outline:3px solid #b8443a;outline-offset:3px}
-.rhx__more{margin:clamp(22px,1.4vw,34px) 0 0!important;font-size:clamp(18px,1.2vw,28px)!important;line-height:1.9!important;color:#4a423c!important}
-.rhx__more a{display:inline-block;margin-right:clamp(20px,1.4vw,36px);font-weight:800;color:var(--ink)!important;text-decoration:underline 1.5px;text-underline-offset:5px;text-decoration-color:rgba(184,68,58,.6)}
-.rhx__more a:hover{color:#a5382f!important}
 .rhx__copy>*{animation:rhx-up .7s cubic-bezier(.2,.7,.2,1) both}.rhx__copy>:nth-child(2){animation-delay:.06s}.rhx__copy>:nth-child(3){animation-delay:.12s}.rhx__copy>:nth-child(n+4){animation-delay:.18s}
 .rtt-ss-btn{transition:opacity .2s,visibility .2s,border-color .15s,box-shadow .15s}
 html.rhx-top #header .rtt-ss-btn{opacity:0;visibility:hidden;pointer-events:none}
-@media (min-width:861px) and (max-height:760px){.rhx__in{padding-top:28px;padding-bottom:32px}.rhx__h{font-size:clamp(42px,4.8vw,72px)}.rhx__l{margin-top:16px!important}.rhx__q{margin-top:20px;min-height:70px}.rhx__qb{min-height:50px}.rhx__go{margin-top:16px}.rhx__go a{min-height:60px}.rhx__more{margin-top:14px!important}}
+@media (min-width:861px) and (max-height:760px){.rhx__in{padding-top:28px;padding-bottom:32px}.rhx__h{font-size:clamp(42px,4.8vw,72px)}.rhx__l{margin-top:16px!important}.rhx__q{margin-top:20px;min-height:70px}.rhx__qb{min-height:50px}.rhx__go{margin-top:16px}.rhx__go a{min-height:60px}}
 @media (max-width:860px){
 .rhx{display:block;min-height:0;background:#fbf5ea}
 .rhx::before{display:none}
@@ -62,8 +59,7 @@ html.rhx-top #header .rtt-ss-btn{opacity:0;visibility:hidden;pointer-events:none
 .rhx__q{max-width:none;min-height:68px;margin-top:20px;padding:0 7px 0 18px;gap:10px;font-size:18px}
 .rhx__qb{min-height:54px;padding:0 20px;font-size:18px}
 .rhx__ql{display:none}.rhx__qs{display:inline}
-.rhx__go{gap:12px;margin-top:14px}.rhx__go a{flex:1 1 220px;min-height:62px;padding:0 18px;font-size:19px;text-align:center;white-space:nowrap}
-.rhx__more{margin-top:16px!important;font-size:18px!important}.rhx__more a{padding:6px 0}}
+.rhx__go{gap:12px;margin-top:14px}.rhx__go a{flex:1 1 220px;min-height:62px;padding:0 18px;font-size:19px;text-align:center;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.rhx__art img,.rhx__copy>*{animation:none}.rhx__q{transition:none}}
 </style>`;
 const HERO = `<div class="rhx">
@@ -73,7 +69,6 @@ const HERO = `<div class="rhx">
     <p class="rhx__l">Find train rides near you, visit real train museums, and plan train experiences with your kids. A platform inspired by the children&rsquo;s picture book Rally Takes The Train.</p>
     <button type="button" class="rhx__q" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-how="home_hero" data-rtt-ss-q="" aria-label="Search trains, museums and cities">${GLASS}<span class="rhx__qt"><span class="rhx__ql">Search a town, a train or a museum</span><span class="rhx__qs">Town or museum</span></span><span class="rhx__qb" aria-hidden="true">Search</span></button>
     <div class="rhx__go"><a class="rhx__a" href="${RIDES_URL}">Find train experiences</a><a class="rhx__b" href="${BOOK_URL}">Get The Book</a></div>
-    <p class="rhx__more"><a href="/train-museums">Train museums</a> <a href="/amtrak-routes-with-kids">Amtrak with kids</a> <a href="/train-trips-with-kids">Train trips with kids</a></p>
   </div></div>
 </div>`;
 // the header's search comes back when the hero's has scrolled away
