@@ -72,15 +72,20 @@ export function readQuery(q) {
   o.rest = t.replace(/_/g, " ").replace(/\s+/g, " ").trim(); return o;
 }
 
+const byName = (db, n) => all(db, "SELECT DISTINCT slug FROM (SELECT slug, lower(name) a FROM mu_museums UNION SELECT slug, lower(alias) FROM mu_aliases) WHERE (length(a) > 5 AND instr(?1, replace(replace(replace(a, '''', ''), '&', 'and'), '.', '')) > 0) OR a = ?1 ORDER BY length(a) DESC LIMIT 5", n.replace(/\./g, ""));
+// the first two reads of every search, started together and beside the list of names
+const lead = (q) => String(q ?? "").slice(0, 120).replace(/^museums? (?=\S+ \S)/i, "");
+const start = (db, q) => { const n = norm(lead(q)), p = { spell: n ? spell(db, n) : Promise.resolve({}), named: n ? byName(db, n) : Promise.resolve([]) }; p.spell.catch(() => { }); p.named.catch(() => { }); return p; };
 export async function museumSearch(db, q, opt = {}) {
-  q = String(q ?? "").slice(0, 120).replace(/^museums? (?=\S+ \S)/i, "");
-  const n0 = norm(q), typo = n0 ? await spell(db, n0) : {}; if (Object.keys(typo).length) q = n0.replace(/[a-z]+/g, (x) => typo[x] || x);
+  const pre = opt.plain ? null : opt.pre || start(db, q);
+  q = lead(q);
+  const n0 = norm(q), typo = pre ? await pre.spell : {}; if (Object.keys(typo).length) q = n0.replace(/[a-z]+/g, (x) => typo[x] || x);
   if (!n0.replace(/[^a-z0-9]/g, "")) return { read: { feats: [], words: [] }, total: 0, loose: false, answer: null, named: false, rows: [] };
   const o = readQuery(q), n = norm(q); let pt = opt.near || null, state = null, region = null, town = null, rest = " " + o.rest + " ";
   // a museum by name, whole or most of it
-  const named = await all(db, "SELECT DISTINCT slug FROM (SELECT slug, lower(name) a FROM mu_museums UNION SELECT slug, lower(alias) FROM mu_aliases) WHERE (length(a) > 5 AND instr(?1, replace(replace(replace(a, '''', ''), '&', 'and'), '.', '')) > 0) OR a = ?1 ORDER BY length(a) DESC LIMIT 5", n.replace(/\./g, ""));
+  const named = opt.plain ? [] : Object.keys(typo).length ? await byName(db, n) : await pre.named;
   // or by most of its distinctive words, in any order ("belton grandview kansas city railroad"), before a word is taken for a place
-  if (!named.length) {
+  if (!named.length && !opt.plain) {
     const qt = [...toks(q)], end = qt[qt.length - 1], has = (m, x) => m.w.has(x) || (x === end && x.length > 1 && qt.length > 1 && m.wl.some((y) => y.startsWith(x)));   // the last word may be half typed
     // the start of a name, still being typed ("california state rai"), or its one telling word beside a question ("steamtown dogs")
     const n1 = norm(q), all1 = await museumList(db), begins = n1.length > 7 && n1.includes(" ") ? all1.filter((m) => m.status !== "closed" && norm(m.name).replace(/^the /, "").startsWith(n1)).slice(0, 2) : [];
@@ -176,17 +181,17 @@ function toRow(m) {
 }
 export async function siteMuseums(db, raw, { pt = null, placed = null, placeOnly = false, kind = "", day = null } = {}) {
   if (!db) return null;
-  const n = norm(raw), rail = RAIL.test(n) || kind === "train", list = await museumList(db); if (list.length < 600) return null;
+  const n = norm(raw), rail = RAIL.test(n) || kind === "train", pre = n && !(placeOnly && !rail) ? start(db, raw) : null, list = await museumList(db); if (list.length < 600) return null;
   const ride = new Map(list.map((m) => [m.slug, m.r]));
   const nearest = () => (pt && pt.lat != null ? list.filter((m) => m.lat != null && !NOTE[m.status]).map((m) => ({ ...m, mi: miles(pt.lat, pt.lng, m.lat, m.lng) })).filter((m) => m.mi < 100).sort((a, b) => a.mi - b.mi).slice(0, 3).map(toRow) : []);
   if (!n) return { rows: nearest(), top: false };
   if (placeOnly && !rail) return { rows: nearest(), top: false };   // "santa fe", "kansas city": the city guide leads
-  const s = await museumSearch(db, raw, { near: pt, limit: 5, day, cols: rail ? "" : "names things", placeWords: placed && placed.used, place: placed ? async () => placed : null });
+  const s = await museumSearch(db, raw, { near: pt, limit: 5, day, pre, cols: rail ? "" : "names things", placeWords: placed && placed.used, place: placed ? async () => placed : null });
   // nothing in the state ("museum with a playground ohio"): the closest ones over the line, never first
   const over = !s.rows.length && s.read.state && s.read.feats.length && list.filter((m) => m.lat != null && m.state === s.read.state);
   if (over && over.length) {
     const c = { lat: over.reduce((a, m) => a + m.lat, 0) / over.length, lng: over.reduce((a, m) => a + m.lng, 0) / over.length }, nm = STATES.find((x) => x[0] === s.read.state);
-    const q2 = n.replace(nm ? nm[1] : "", " ").replace(new RegExp(" " + s.read.state.toLowerCase() + "$"), " ").replace(/\s+/g, " ").trim(), o = await museumSearch(db, q2, { near: c, limit: 3, day });
+    const q2 = n.replace(nm ? nm[1] : "", " ").replace(new RegExp(" " + s.read.state.toLowerCase() + "$"), " ").replace(/\s+/g, " ").trim(), o = await museumSearch(db, q2, { near: c, limit: 3, day, plain: true });
     return { rows: o.loose || !o.read.feats.length ? [] : o.rows.filter((m) => !NOTE[m.status]).map((m) => toRow({ ...m, mi: null, r: ride.get(m.slug) })), top: false };
   }
   s.rows.forEach((m) => { m.r = ride.get(m.slug); });
