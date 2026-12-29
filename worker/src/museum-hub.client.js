@@ -14,7 +14,7 @@ const GRP={ride:"Ride",season:"Holidays and events",see:"See",history:"History",
 const NOTE={closed:"Closed for good",paused:"Not running now","no public hours":"No public hours","by appointment":"By appointment"};
 const TAGS=[["steam_ride","Steam rides"],["train_rides","Train rides"],["trolley_ride","Trolley rides"],["mini_ride","Ride on trains"],["play_area","Play area"],["climb_aboard","Climb aboard"],["model_trains","Model trains"],["hands_on","Hands on"],["cab_ride","Cab rides"],["rail_bikes","Rail bikes"],["dinner_train","Dinner train"],["stroller","Stroller friendly"],["wheelchair","Wheelchair accessible"],["dogs","Dog friendly"],["gift_shop","Gift shop"]];
 const EX=["steam rides near Chicago","free museums in Texas","dog friendly train rides Pennsylvania","birthday party Georgia","Big Boy","steamtown dogs"];
-const QL=new Set();
+const QL=new Set(),OPENG=new Set(["ride"]);
 const when=(d)=>{const [y,m,x]=d.split("-").map(Number),t=new Date(y,m-1,x),n=new Date();n.setHours(0,0,0,0);return t<=n?"Today":t-n<=864e5?"Tomorrow":t.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})};
 const usd=(p)=>"$"+(Number.isInteger(p)?p:p.toFixed(2)),book=(m)=>{let u="/__rtt/book/"+encodeURIComponent(m.bk.id)+"?from=museum_hub";try{u=window.rttBk.link(u)}catch(x){}return esc(u)};
 let D,M,LAB,ST={},WI,TOWNS,VOC,shown=12,sel=-1,sug=[];
@@ -70,7 +70,8 @@ function run(){
   const any=e.f.size||e.st||P||e.tx.length||e.name||e.max!=null||e.days.length,n=rows.length;
   $("count").textContent=!any?"Good places to start":n?`${n} museum${n===1?"":"s"}${P&&!e.name?far?"":" near "+P.n:e.st&&!e.over&&!e.name?" in "+ST[e.st].n:""}`:"No museum matches that";
   $("note").hidden=!note&&n>0;$("note").innerHTML=n?note:"Try fewer words, a town, or tap a state on the map.";
-  $("list").innerHTML=rows.slice(0,shown).map((x)=>row(x,e)).join("");$("more").hidden=n<=shown;$("more").textContent=`Show more (${n-shown} left)`;
+  // the list is four runs of cards with an ad place between each, so an ad never moves or reloads while someone types
+  const cards=rows.slice(0,shown).map((x)=>row(x,e)),cut=[0,4,12,24,1e9];for(let i=0;i<4;i++){$("l"+(i+1)).innerHTML=cards.slice(cut[i],cut[i+1]).join("");if(i)$("ad"+i).hidden=i>1&&cards.length<=cut[i-1]}$("more").hidden=n<=shown;$("more").textContent=`Show more (${n-shown} left)`;
   $("feat").hidden=!!any;$("done").textContent=n?`Show ${n} museum${n===1?"":"s"}`:"No matches";const fc=S.f.size+(S.st||S.pl?1:0);$("fbtn").innerHTML="Map and filters"+(fc?`<b>${fc}</b>`:"");chips(e);map(e);quick(e);$("clr").hidden=!$("q").value}
 function row({m,mi},e){
   const wd=dn[today.getDay()],st=NOTE[m.z],open=!st&&m.d?openOn(m,wd):null,cost=m.fr?(m.fr===2?"Free to visit, rides extra":"Free"):m.$?usd(m.$)+" adults":"";
@@ -91,7 +92,8 @@ function map(e){const n={},pool=e.name?M:M.filter((m)=>pass(m,{...e,pl:null},tru
   const k=Object.keys(n).length;$("mapnote").textContent=e.f.size||e.tx.length||e.max!=null?`${pool.length} across ${k} state${k===1?"":"s"}. Every number changes as you search.`:"Every number changes as you search."}
 function quick(e){const cnt=(k)=>{const x={...e,f:new Set([...e.f,k])};return M.reduce((a,m)=>a+(pass(m,x)&&(!e.pl||(m.la&&miles(e.pl.la,e.pl.lo,m.la,m.lo)<=150))?1:0),0)},b=(k,l)=>{const on=e.f.has(k),c=cnt(k);return `<button type="button" class="mh-pill" data-k="${k}" aria-pressed="${on}"${!c&&!on?" disabled":""}>${esc(l)}<small>${c}</small></button>`};
   const s=$("quick").scrollLeft;$("quick").innerHTML=QUICK.map(([k,l])=>b(k,l)).join("");$("quick").scrollLeft=s;
-  $("groups").innerHTML=Object.keys(GRP).map((g)=>`<h3>${GRP[g]}</h3><div>${D.defs.filter((x)=>x.grp===g).map((x)=>b(x.key,x.label)).join("")}</div>`).join("")}
+  // each group folds; the ones in use, and any the reader opened, stay open
+  $("groups").innerHTML=Object.keys(GRP).map((g)=>{const d=D.defs.filter((x)=>x.grp===g),on=d.filter((x)=>e.f.has(x.key)).length;return `<details data-g="${g}"${OPENG.has(g)||on?" open":""}><summary>${GRP[g]}${on?` <b>${on}</b>`:""}</summary><div>${d.map((x)=>b(x.key,x.label)).join("")}</div></details>`}).join("")}
 
 /* suggestions under the box */
 function suggest(){const q=norm($("q").value);sug=[];if(!q)sug=EX.map((l)=>({l,r:"",ex:1}));if(q.length>1){
@@ -113,6 +115,10 @@ const GEO=JSON.parse($("geo").textContent);
 try{GEO.g=JSON.parse(document.getElementById("rtt-mh-data").textContent).g}catch(x){GEO.g={}}
 // the soft wash behind the top of the page, on the section this sits in (it runs edge to edge there)
 try{const sec=R.closest(".page-section"),bg=sec&&(sec.querySelector(".section-background")||sec);if(bg)bg.style.setProperty("background","radial-gradient(60% 420px at 96% 0,#dfeaee 0,transparent 70%),radial-gradient(42% 380px at 100% 300px,#f8d9d2 0,transparent 70%),radial-gradient(35% 300px at 60% 0,#f3e6c8 0,transparent 70%),#fbf5ea","important")}catch(x){}
+// Squarespace sized this block's grid rows for the old hub (about 46,000 pixels tall), which left a long blank stretch
+// under the new one. With the old hub hidden the block is as tall as what is in it, and the gap above the title closes.
+try{const fe=R.closest(".fluid-engine");if(fe){fe.style.setProperty("display","block","important");fe.style.setProperty("min-height","0","important")}
+  const cw=R.closest(".content-wrapper");if(cw){cw.style.setProperty("padding-top","12px","important");cw.style.setProperty("padding-bottom","40px","important")}}catch(x){}
 fetch("/rtt/search.json?hub=1").then((r)=>r.json()).then((res)=>{
   const j=res&&res.hub;if(!j||!j.m||j.m.length<600)throw new Error("no museums");j.tiles=GEO.tiles;j.g=GEO.g;
   D=j;M=j.m;LAB=Object.fromEntries(j.defs.map((x)=>[x.key,x.label]));j.tiles.forEach((t)=>ST[t.s]=t);
@@ -140,6 +146,7 @@ fetch("/rtt/search.json?hub=1").then((r)=>r.json()).then((res)=>{
   $("ac").addEventListener("mousedown",(ev)=>{ev.preventDefault();const l=ev.target.closest("li[data-i]");if(l)pick(sug[+l.dataset.i])});$("q").addEventListener("blur",()=>open(false));
   $("clr").onclick=()=>{$("q").value="";open(false);run();$("q").focus()};
   R.addEventListener("click",(ev)=>{const a=ev.target.closest("a[data-bk]");if(a){const m=M.find((x)=>x.s===a.dataset.bk);try{if(m&&window.gtag)window.gtag("event","fareharbor_paid_click",{from:"museum_hub",offer_id:m.bk.id,item_name:m.bk.n.slice(0,100),partner:m.bk.id.split(":")[1]||"",value:m.bk.p,currency:"USD"})}catch(x){}return}
+    const sm=ev.target.closest("#mh-groups summary");if(sm){const g=sm.parentElement.dataset.g;sm.parentElement.open?OPENG.delete(g):OPENG.add(g);return}
     const b=ev.target.closest("button");if(!b)return;if(b.dataset.ql){const k=b.dataset.ql;QL.has(k)?QL.delete(k):QL.add(k);run();document.querySelector(`[data-ql="${CSS.escape(k)}"]`)?.focus({preventScroll:true});return}if(b.dataset.k){if(b.closest("#mh-ideas")){S.f=new Set([b.dataset.k]);S.st="";S.pl=null;S.tx=[];S.max=null;S.days=[];$("q").value="";shown=12;run();up()}else toggle(b.dataset.k)}
     else if(b.dataset.s){if($("q").value)commit();const on=S.st===b.dataset.s&&!S.pl;S.st=on?"":b.dataset.s;S.pl=null;shown=12;run();document.querySelector(`#mh-map [data-s="${b.dataset.s}"]`)?.focus({preventScroll:true})}
     else if(b.dataset.x){const x=b.dataset.x;if(x==="all"){S.f.clear();S.st="";S.pl=null;S.tx=[];S.max=null;S.days=[];$("q").value=""}else if(x==="pl")S.pl=null;else if(x==="st")S.st="";else if(x==="max")S.max=null;else if(x==="days")S.days=[];else if(x[0]==="f")S.f.delete(x.slice(2));else S.tx=S.tx.filter((t)=>t!==x.slice(2));shown=12;run()}});

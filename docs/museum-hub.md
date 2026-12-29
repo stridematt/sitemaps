@@ -21,14 +21,34 @@ get the right museums, with a button to book where a railroad sells seats on Far
 
 ## Featured rides
 
-- A FareHarbor listing is featured when it is live, sold per person, has a photo, a date from today on, costs
-  `HUB_PRICE_CAP` ($150) or less and belongs to a museum in the database: within 5 miles and sharing a name word, or at
+- A FareHarbor listing is featured when it is live, sold per person, has a photo, a date from today on and belongs to a
+  museum in the database (no price limit since Dec 29, Matt: "show experiences more than 150"; `HUB_PRICE_CAP` sets one): within 5 miles and sharing a name word, or at
   the same spot (0.4 miles) with a railroad name.
 - One ride per museum: train rides beat admissions and tours.
-- Never featured: groups, school and scout programs, charters, packages. One listing is named in `HUB_SKIP`.
+- Never featured: groups, school and scout visits, charters, packages. A "program" or "workshop" under $25 is a school
+  visit; a dear one is an experience and shows ("Run One Program", drive a locomotive, $424). One listing is named in `HUB_SKIP`.
 - Booking opens `/__rtt/book/<id>?from=museum_hub` in a new tab (counted, with our affiliate tag) and sends the GA4 event
   `fareharbor_paid_click` with `from: museum_hub`.
 - Photos are FareHarbor's own, by handle, through their image host.
+
+## Ads (Mediavine)
+
+Seven places, all the site's own empty slot (`aside.rtt-ad.rtt-ad--mv`), which `mediavine.js` tags and Mediavine fills.
+Kids mode and Ad Free switch them off the usual way. They are in the page from the start and never move or reload:
+
+- after the 4th, 12th and 24th result. The list is four runs of cards with a slot between, so typing a search rebuilds
+  the cards and leaves the ads alone. A slot shows only when there are results on both sides of it (the first always).
+- beside the results on a computer, under the filters. It follows the reader down the list. The filter groups fold so
+  the column stays shorter than the list.
+- before the state lists, before the book and Whistle Stop cards, and after the FAQ.
+
+None sits above the search or between the search and the first results.
+
+## The blank stretch (Dec 29)
+
+Squarespace sized this block's grid for the old hub, about 46,000 pixels. With the old hub hidden that left a long blank
+space under the new one. The hub's script sets the block's grid to plain block layout and trims the padding above the
+title. When the old hub is removed from the page (launch step 3) keep this.
 
 ## Launch
 
