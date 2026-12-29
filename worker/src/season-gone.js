@@ -54,7 +54,7 @@ export function goneHtml() {
     + `<p class="g-ok">Thank you. We'll email you when it's back.</p></div>`
     + `<p style="margin-top:28px">Until then, come explore with us:</p>`
     + `<ul><li><a href="/">Explore Rally Takes the Train</a></li><li><a href="/the-book">Get the book Rally Takes The Train</a></li></ul>`
-    + `<p class="g-about">Rally Takes the Train is a family-run platform that helps families find train rides, train museums and train trips to take together. It started with our children's book, Rally Takes the Train, the true story of our corgi Rally's first train ride to visit his grandparents, painted by hand in watercolor.</p>`
+    + `<p class="g-about">Rally Takes the Train is a family-run platform for real train experiences: find train rides near you, visit real train museums and plan train experiences with your kids. It is inspired by the children's picture book Rally Takes The Train.</p>`
     + `</main><script>${JS}</script></body></html>`;
 }
 export function goneResponse(request) {
