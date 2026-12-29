@@ -16,7 +16,7 @@ const home = siteGraph(doc(PAGE), "/"), t = JSON.stringify(nodes(home));
 assert.ok(!/isbn|VideoObject|edition-|leslie/i.test(t), "the home page carries no book catalog");
 assert.equal(find(home, "/#book").length, 1); assert.deepEqual(Object.keys(find(home, "/#book")[0]).sort(), ["@id", "@type", "author", "name", "sameAs", "url"]);
 const w = find(home, "/#webpage")[0];
-assert.equal(w.name, HOME_TITLE); assert.equal(w.about[0].name, "Train rides"); assert.ok(!/christmas events|#book/i.test(JSON.stringify(w))); assert.ok(w.significantLink[0].endsWith("/train-museums")); assert.equal(w.speakable.cssSelector[0], ".rhx h1");
+assert.equal(w.name, HOME_TITLE); assert.ok(!/book/i.test(w.description + w.name)); assert.equal(w.about[0].name, "Train rides"); assert.ok(!/christmas events|#book/i.test(JSON.stringify(w))); assert.ok(w.significantLink[0].endsWith("/train-museums")); assert.equal(w.speakable.cssSelector[0], ".rhx h1");
 for (const x of [WEBSITE, ORG]) assert.match(x.description, /^Rally Takes the Train is a free, family-run train discovery platform/);
 assert.ok(!/christmas|holiday/i.test(WEBSITE.description + ORG.description + ORG.slogan)); assert.ok(!/[\u2013\u2014!]|magical/.test(JSON.stringify([WEBSITE, ORG])));
 
