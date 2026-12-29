@@ -118,13 +118,13 @@ const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", XP.href
    items into Squarespace's own header markup before the page is sent, so nothing has to change in Squarespace and the
    first frame is right; the script sorts them the way it always has. The items for More are hidden until the script has
    moved them there. Pages in other languages, which are Christmas pages, keep the Christmas header.
+   Dogs on Trains is in the footer only (Matt).
    For Christmas 2027 set TRAIN_NAV to false: the Christmas header comes back as it was. */
 export const TRAIN_NAV = true;
 const TR_MAIN = [
   ["/train-museums?show=rides#find", "Train Experiences", '<span class="rtt-hn-sh">Train&nbsp;</span>Experiences'],
   ["/train-museums", "Train Museums", '<span class="rtt-hn-sh">Train&nbsp;</span>Museums'],
   ["/amtrak-routes-with-kids", "Amtrak with Kids", 'Amtrak<span class="rtt-hn-sh">&nbsp;with&nbsp;Kids</span>'],
-  ["/dogs-on-trains", "Dogs on Trains", 'Dogs<span class="rtt-hn-sh">&nbsp;on&nbsp;Trains</span>'],
   ["/our-story", "Our Story", "Our Story"],
   ["/christmas-train-rides", "Christmas Trains", "Christmas Trains"],
 ];
@@ -137,7 +137,7 @@ const TR_MORE = [
   ["/for-educators", "Free Lesson Plans"],
   ["/blog", "Blog"],
 ];
-const TR_PRIMARY = ["/train-museums", "/amtrak-routes-with-kids", "/dogs-on-trains", "/our-story", "/christmas-train-rides"];
+const TR_PRIMARY = ["/train-museums", "/amtrak-routes-with-kids", "/our-story", "/christmas-train-rides"];
 export function trainNav(html, path) {
   if (!TRAIN_NAV || /<html[^>]*\blang="(?!en)[a-z]/i.test(html.slice(0, 3000))) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
@@ -304,8 +304,8 @@ html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
 @media (max-width:1199px){html.rtt-hn #header .header-display-desktop .rtt-hn-cx{display:none}}
 /* The train header (Dec 29 2026): links for More stay hidden until the script moves them there; short names below 900px */
 html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr]>.header-nav-item[data-hn-more]{display:none!important}
-/* older rules in Squarespace's code injection hide Dogs on Trains below 1,600px and Train Museums below 1,100px (they made
-   room for the Christmas links): both show at every width here */
+/* older rules in Squarespace's code injection hide Train Museums at some widths (it made room for the
+   Christmas links): it shows at every width here */
 html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr]>.header-nav-item:not([data-hn-more]){display:flex!important}
 @media (max-width:899px){html.rtt-hn #header .header-display-desktop .header-nav-list[data-hn-tr] .rtt-hn-sh{display:none}}
 /* Start my Christmas plan (Dec 14 2026, plan.js): computer, a red outline pill before Christmas Live. From 1,100px the

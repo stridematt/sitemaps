@@ -12,14 +12,15 @@ const t = (els) => [...els].map((e) => e.textContent.replace(/[\s\u00a0]+/g, " "
 const open = async (lang, path) => { const d = new JSDOM(hnInject(page(lang), path), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com" + path, pretendToBeVisual: true }); await new Promise((r) => setTimeout(r, 40)); return d.window; };
 assert.equal(TRAIN_NAV, true);
 { const w = await open("en-US", "/our-story"), d = w.document, list = d.querySelector(".header-nav-list");
-  assert.deepEqual(t(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Train Experiences", "Train Museums", "Amtrak with Kids", "Dogs on Trains", "Our Story", "Christmas Trains"]);
+  assert.deepEqual(t(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Train Experiences", "Train Museums", "Amtrak with Kids", "Our Story", "Christmas Trains"]);
   assert.equal(list.querySelector("a").getAttribute("href"), "/train-museums?show=rides#find");
   assert.deepEqual(t(list.querySelectorAll(".rtt-hn-pop a")), ["Harry Potter", "Christmas Events", "Christmas Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog", "Start my Christmas plan"]);
   assert.deepEqual(t(list.querySelectorAll('[aria-current="page"]')), ["Our Story"]);
   assert.ok(d.querySelector(".rtt-hn-live a[href*='christmas-live']"), "Christmas Live keeps its button");
   const m = d.querySelector(".header-menu-nav-wrapper");
-  assert.deepEqual([...m.children].map((x) => x.classList.contains("rtt-hn-h") ? "#More" : t([x])[0]).filter((x) => !/Christmas Live/.test(x)), ["Train Experiences", "Train Museums", "Amtrak with Kids", "Dogs on Trains", "Our Story", "Christmas Trains", "#More", "Harry Potter", "Christmas Events", "Christmas Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog", "Start my Christmas plan"]);
+  assert.deepEqual([...m.children].map((x) => x.classList.contains("rtt-hn-h") ? "#More" : t([x])[0]).filter((x) => !/Christmas Live/.test(x)), ["Train Experiences", "Train Museums", "Amtrak with Kids", "Our Story", "Christmas Trains", "#More", "Harry Potter", "Christmas Events", "Christmas Gifts For Kids", "Christmas Grief", "Christmas Eve Tracker", "Free Lesson Plans", "Blog", "Start my Christmas plan"]);
   assert.ok(d.querySelector('.header-menu a[href*="christmas-live"]'), "and its card in the phone menu");
+  assert.ok(!d.querySelector('#header a[href="/dogs-on-trains"],.header-menu a[href="/dogs-on-trains"]'), "Dogs on Trains is in the footer only");
   assert.ok(!/Almost Sold Out/.test(d.querySelector("#header").textContent)); w.close(); }
 { const w = await open("de", "/weihnachten-mit-kindern/berlin"); assert.equal(t(w.document.querySelectorAll(".header-nav-list > .header-nav-item > a"))[0], "Christmas Trains - Almost Sold Out", "other languages keep the Christmas header"); w.close(); }
 const nm = (q, pt, k) => { const r = museumsFor(q.split(" "), pt, k); return [r.top, r.rows.map((x) => x.nm)]; };
