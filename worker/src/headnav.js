@@ -121,6 +121,7 @@ const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", XP.href
    moved them there. Pages in other languages, which are Christmas pages, keep the Christmas header.
    Dogs on Trains is in the footer only (Matt).
    For Christmas 2027 set TRAIN_NAV to false: the Christmas header comes back as it was. */
+import { trainBar } from "./trainbar.js";
 export const TRAIN_NAV = true;
 /* Dec 29 2026 (Matt: "remove christmas live and hogwarts express history buttons"): on the train header, no Christmas
    Live button or Hogwarts Express History pill beside the search, and no Christmas Live card in the phone menu. The
@@ -547,6 +548,7 @@ export function hnInject(html, path) {
   // class on <html>), so the header never changes shape while the page is on screen. The script stays at the end.
   const st = HN_HTML.indexOf("</style>") + 8, css = HN_HTML.slice(0, st), js = HN_HTML.slice(st);
   let out = html.slice(0, b) + js + html.slice(b);
+  if (TRAIN_NAV) out = trainBar(out, p);
   out = addHtmlClass(out, "rtt-hn");
   const h = out.indexOf("</head>");
   return h > -1 ? out.slice(0, h) + css + out.slice(h) : css + out;
