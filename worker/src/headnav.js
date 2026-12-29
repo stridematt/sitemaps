@@ -55,7 +55,6 @@
    not get the rest of this layer (/ad-free). The cart, checkout and account pages are not served through the Worker.
    The phone bar's "Find a ride" shortening never ran before this change: "\s" inside this template literal reached
    the page as "s". */
-import { trainBar } from "./trainbar.js";
 /* Dec 9 2026 (Leadville museum QA, CLS 0.025 on every page with the "Find a ride in your state" bar): the shortening
    ran at load and 1.5s later, after the bar was already drawn with the long words, so the link moved 8px. It now also
    runs from a MutationObserver on the header, which fires before the bar is painted. */
@@ -121,6 +120,7 @@ const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", XP.href
    moved them there. Pages in other languages, which are Christmas pages, keep the Christmas header.
    Dogs on Trains is in the footer only (Matt).
    For Christmas 2027 set TRAIN_NAV to false: the Christmas header comes back as it was. */
+import { trainBar } from "./trainbar.js";
 export const TRAIN_NAV = true;
 /* Dec 29 2026 (Matt: "remove christmas live and hogwarts express history buttons"): on the train header, no Christmas
    Live button or Hogwarts Express History pill beside the search, and no Christmas Live card in the phone menu. The

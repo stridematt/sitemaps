@@ -62,6 +62,7 @@ ${H}.rtt-tb-home .tb{width:calc(100% - 24px);margin-top:12px;padding:5px;gap:2px
 .rtt-tb-home.rhx-top .tb__l a{padding:0 6px}}
 @media (min-width:430px) and (max-width:799px){.tb{font-size:16.5px}}
 @media (max-width:379px){.tb{font-size:14.5px;padding:0 6px}.tb__l a{padding:0 5px}.tb__l a.is-on{padding:0 9px}.tb__w{display:none}}
+@media (max-width:349px){.tb{font-size:13px}.tb__h{width:36px;height:36px}.tb__l a{padding:0 3px}.tb__l a.is-on{padding:0 7px}.tb__s{width:44px}}
 @media (prefers-reduced-motion:reduce){.tb *{transition:none!important}}
 @media print{.tb{display:none!important}}
 </style>`;
