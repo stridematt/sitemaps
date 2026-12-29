@@ -7,7 +7,7 @@ export const RIDES_URL = "/train-museums?show=rides#find";
 
 const SWAPS = [
   [/(<span class="rtt-panel__title-sub">)[^<]*(<\/span>)/, "Real train experiences for families"],
-  [/(<p class="rtt-panel__byline">)[^<]*(<\/p>)/, "A free family guide to train experiences, inspired by Kelsey Lizée Cecil's picture book Rally Takes The Train, illustrated by Leslie Dunn"],
+  [/(<p class="rtt-panel__byline">)[^<]*(<\/p>)/, "A free family guide to train experiences around the world, inspired by the picture book Rally Takes The Train."],
   [/(<p class="rtt-panel__lede">)[^<]*(<\/p>)/, "Find train rides near you, visit real train museums, and plan train experiences with your kids."],
 ];
 // Dec 29 2026: the title and description on Google and on shared links (Matt's own title)
