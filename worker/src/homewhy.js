@@ -30,11 +30,12 @@ const CSS = `<style id="rtt-why-css">
 @media (max-width:860px){
 .why__in{display:block;padding:0 0 52px}
 .why__p{border-radius:0;box-shadow:none}
-.why__f{right:22px;bottom:-19%;width:38%;max-width:260px}
+.why__f{right:20px;bottom:-32%;width:34%;padding:6px 6px 0}.why__f figcaption{padding:6px 0 8px;font-size:13px}
 .why__t{max-width:none;margin:0;padding:34px 22px 0}
 .why__k{max-width:52%;font-size:20px!important}
 .why h2{margin-top:clamp(20px,9vw,64px);font-size:clamp(34px,9.6vw,52px)}
 .why__n{font-size:19px!important}}
+@media (min-width:600px) and (max-width:860px){.why__f{width:200px;bottom:-20%}.why__f figcaption{font-size:15px}}
 </style>`;
 const HTML = `<section class="why" id="why" aria-labelledby="why-h">
   <div class="why__in">
