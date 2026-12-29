@@ -139,6 +139,7 @@ const TR_MORE = [
   ["/blog", "Blog"],
 ];
 const TR_PRIMARY = ["/train-museums", "/amtrak-routes-with-kids", "/our-story", "/christmas-train-rides"];
+export const FOOT_TAG = "A free, family-run guide to train rides, train museums and train trips with kids.";
 export function trainNav(html, path) {
   if (!TRAIN_NAV || /<html[^>]*\blang="(?!en)[a-z]/i.test(html.slice(0, 3000))) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
@@ -497,6 +498,9 @@ export function hnInject(html, path) {
   // Dec 6 2026, Matt: the Christmas Eve tracker is "Rally's Christmas Countdown" in the menus (its Squarespace
   // navigation title); the footer's code block still says "Christmas Eve Tracker", so its link label is swapped here
   html = html.replace(/(<a data-k="tracker" href="\/christmas-eve-tracker">)Christmas Eve Tracker(<\/a>)/g, "$1Rally\u2019s Christmas Countdown$2");
+  // Dec 29 2026 (Matt's words): the footer's line about the site, on every page; the footer's own script still swaps in
+  // the translated line on pages in other languages
+  html = html.replace(/(<p class="rtt-ft__tag" data-t="tag">)A free, family-run guide to Christmas events[^<]*(<\/p>)/, "$1" + FOOT_TAG + "$2");
   // Dec 8 2026 (accessibility audit): Squarespace's phone menu button has no text a screen reader can announce (axe
   // "button-name", critical, on every page); it gets a name here
   // Dec 14 2026 (Matt): the tracker's header link (Squarespace navigation title "Rally's Christmas Countdown") is
