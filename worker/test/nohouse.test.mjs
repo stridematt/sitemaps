@@ -19,6 +19,9 @@ for (const p of ["/christmas-events/the-nutcracker-chicago-il", "/blog/x"]) {
   assert.deepEqual([...w.document.querySelectorAll("main > *")].map((e) => e.className || e.tagName), ["P", "rtt-ad rtt-ad--mv mv-ad-slot", "P", "rtt-ad rtt-ad--mv mv-ad-slot", "P"], p); w.close();
 }
 for (const p of ["/", "/ad-free", [...MV_OFF_PATHS][0]]) { const o = mvInject(ev, p); assert.ok(o.includes('id="rtt-mv-nohouse"') && !o.includes('id="rtt-mv-nohouse-js"'), p + ": hidden, no new slots"); }
+// a page's own copy of the banner, and the gap it kept (Christmas Live), leave too; the styles around them stay
+{ const o = mvInject(`<html><head><style>.keep{color:red}</style><script src="https://rally-house-ad.x.workers.dev/ad.js" data-after="aside.rtt-ad--top" defer></script> <style>aside.rtt-ad--top:not(.rtt-ha-in)::after{content:"";display:block;height:600px}aside.rtt-ad--top.rtt-ha-in::after{display:none}</style><style>.keep2{color:red}</style></head><body><main></main></body></html>`, "/christmas-live-around-the-world");
+  assert.doesNotMatch(o, /rally-house-ad|rtt-ha-in|height:600px/); assert.ok(o.includes(".keep{") && o.includes(".keep2{")); }
 // the scripts that drew them leave every page (SITE_DIET), and nothing in the Worker asks for the rally-house-ad Worker any more
 { const { siteDiet } = await import("../src/index.js");
   const inj = `<script data-cfasync="false">(function(){var p=location.pathname,d=document.documentElement;d.classList.add("rtt-ha-ftop");s.src="https://rally-house-ad.x.workers.dev/ad.js"})();</script><style>html.rtt-ha-ftop aside.rtt-ad.rtt-ad--ftop{height:0!important}</style>`
