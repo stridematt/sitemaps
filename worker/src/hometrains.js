@@ -1,0 +1,51 @@
+// Dec 28 2026 (Matt: Christmas is over, "I want it to be train experiences"): the top of the home page leads with train
+// experiences. The words live in a Squarespace code block that still says Christmas; the Worker swaps them on the way
+// out, so for Christmas 2027 set HOME_TRAINS_ON to false and the block's own words are back.
+// The main button opens the museum hub's town finder with only the places where you can ride a train (?show=rides).
+export const HOME_TRAINS_ON = true;
+export const RIDES_URL = "/train-museums?show=rides#find";
+
+const SWAPS = [
+  [/(<span class="rtt-panel__title-sub">)[^<]*(<\/span>)/, "Train experiences for families"],
+  [/(<p class="rtt-panel__byline">)[^<]*(<\/p>)/, "A free family guide to train experiences, inspired by Kelsey Lizée Cecil's picture book Rally Takes The Train, illustrated by Leslie Dunn"],
+  [/(<p class="rtt-panel__lede">)[^<]*(<\/p>)/, "Find train rides near you, visit real train museums, and plan train experiences with your kids."],
+];
+const BTNS = `<div class="rh-hero__btns">
+      <a class="rh-hero__btn" href="${RIDES_URL}">Find train experiences</a>
+      <a class="rh-hero__btn rh-hero__btn--alt" href="/train-trips-with-kids">Train trips with kids</a>
+    </div>`;
+
+export function homeTrains(html, on = HOME_TRAINS_ON) {
+  const src = String(html || "");
+  if (!on) return src;
+  const a = src.indexOf('<div class="rh-hero rtt-panel"'); if (a < 0) return src;
+  const b = src.indexOf('<div class="rh-hero__art"', a); if (b < 0) return src;
+  let hero = src.slice(a, b);
+  for (const [re, t] of SWAPS) hero = hero.replace(re, (m, x, y) => x + t + y);
+  hero = hero.replace(/<div class="rh-hero__btns">[\s\S]*?<\/div>/, () => BTNS);
+  return src.slice(0, a) + hero + src.slice(b);
+}
+
+/* The museum hub with ?show=rides: runs between the finder's data and the finder's own script, so the town search, "Near
+   me" and the type-ahead only know places with a train to ride, and the "Train rides" filter lower down is on. It reads
+   the address in the browser, so the page itself (and its cached copy) is the same for everyone. */
+const RIDES_JS = `<script id="rtt-mh-rides">(function(){try{
+if(new URLSearchParams(location.search).get("show")!=="rides")return;
+var el=document.getElementById("rtt-mh-data"),d=JSON.parse(el.textContent),all=d.p.length;
+d.p=d.p.filter(function(p){return (" "+p.g+" ").indexOf(" rides ")>=0});if(!d.p.length||d.p.length===all)return;
+el.textContent=JSON.stringify(d);
+function go(){var f=document.getElementById("find");if(f){
+var l=document.getElementById("rtt-mh-l"),p=f.querySelector("p");
+if(l)l.textContent="Find a train ride near you";
+if(p){p.textContent="Type your town to see the closest places where you can ride a train. ";var a=document.createElement("a");a.href="/train-museums#find";a.textContent="See every train museum";a.style.cssText="color:inherit;text-decoration:underline";p.appendChild(a)}}
+var b=document.querySelector('.rtt-mh-chips button[data-f="rides"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+}catch(e){}})();</script>`;
+
+export function museumRides(html) {
+  const src = String(html || "");
+  if (src.includes('id="rtt-mh-rides"')) return src;
+  const i = src.indexOf('id="rtt-mh-data"'); if (i < 0) return src;
+  const j = src.indexOf("</script>", i); if (j < 0) return src;
+  return src.slice(0, j + 9) + RIDES_JS + src.slice(j + 9);
+}
