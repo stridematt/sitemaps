@@ -21,9 +21,9 @@ export const TG_PATHS = new Set([TG_PATH, TG_PATH + "/", TG_PATH + ".md"]);
 const SITE = "https://www.rallytakesthetrain.com";
 const TAG = "rallytakesthe-20";
 const BOOK = "B0BLJG8VKL";
-const VERSION = "tg2";
-const MIN_GIFTS = 40; // fewer than this means the tables are missing or broken, not that trains went out of style
-const FIRST = 8;      // gifts shown in a section before "Show all"
+const VERSION = "tg3";
+const MIN_GIFTS = 20; // the list is about 40 (Dec 30 2026) and some will be out of stock; fewer than this means the tables are missing or broken, not that trains went out of style
+const FIRST = 12;     // gifts shown in a section before "Show all"
 const ART = "/img/book/image/fetch/f_auto,q_auto,c_limit,w_1500/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F3bd0d064-2ab9-4f83-bda9-2819ad8db062%2FRally%2BTakes%2Bthe%2BTrain%2BHeader.png";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -34,12 +34,16 @@ const dayPT = (t) => new Date(t).toLocaleDateString("en-US", { month: "long", da
 
 // ---------- data ----------
 const SQL_CATS = "SELECT key, name, h2, intro FROM train_gift_cats WHERE active = 1 ORDER BY sort";
-const SQL_GIFTS = `SELECT g.asin, g.cat, g.name, g.brand, g.age_min, g.age_max, g.top_age, g.blurb, g.note, g.kelsey_note, c.payload
-  FROM train_gifts g LEFT JOIN gift_api_cache c ON c.cache_key = 'a:' || g.asin AND c.expires_at > datetime('now')
+const sqlGifts = (picks) => `SELECT g.asin, g.cat, g.name, g.brand, g.age_min, g.age_max, g.top_age, g.blurb, g.note, g.kelsey_note, ${picks ? "p.who, p.why, p.catch, " : ""}c.payload
+  FROM train_gifts g ${picks ? "LEFT JOIN train_gift_picks p ON p.asin = g.asin " : ""}LEFT JOIN gift_api_cache c ON c.cache_key = 'a:' || g.asin AND c.expires_at > datetime('now')
   WHERE g.active = 1 ORDER BY g.sort`;
 
 export async function tgLoad(db) {
-  const [c, g] = await db.batch([db.prepare(SQL_CATS), db.prepare(SQL_GIFTS)]);
+  // The Worker deploys before Matt loads the SQL: until train_gift_picks exists, print the page without it.
+  const run = (picks) => db.batch([db.prepare(SQL_CATS), db.prepare(sqlGifts(picks))]);
+  let R;
+  try { R = await run(true); } catch (e) { if (!/no such table/i.test(String(e && e.message))) throw e; R = await run(false); }
+  const [c, g] = R;
   return { cats: c.results || [], gifts: g.results || [] };
 }
 
@@ -73,12 +77,15 @@ export function tgModel(D, now = Date.now()) {
 
 export const agesText = (g) => g.age_max >= 99 ? `Ages ${g.age_min} and up` : g.age_min === g.age_max ? `Age ${g.age_min}` : `Ages ${g.age_min} to ${g.age_max}`;
 
+// "Lionel" + "Lionel Thomas Battery Train Set" is one Lionel, not two.
+export const fullName = (g) => !g.brand || g.own || g.name.toLowerCase().startsWith(g.brand.toLowerCase()) ? g.name : `${g.brand} ${g.name}`;
+
 // ---------- words ----------
 export const tgTitle = () => "Best Train Gifts for Kids: Picks for Every Age and Budget";
-export const tgDesc = (M) => `${M.shown.length} train gifts for kids who love trains: wooden sets, Thomas, LEGO, Lionel, books, puzzles and pajamas. Filter by age and price, with today's Amazon prices.`;
+export const tgDesc = (M) => `${M.shown.length} train gifts for kids, each with who it is for, why we chose it and the catch. Filter by age and price, with today's Amazon prices.`;
 
 export function tgFaq(M) {
-  const top = (a) => { const b = M.board.find((x) => x.age === a); return b ? (b.g.brand ? b.g.brand + " " : "") + b.g.name : null; };
+  const top = (a) => { const b = M.board.find((x) => x.age === a); return b ? fullName(b.g) : null; };
   const two = top(2), three = top(3), five = top(5);
   return [
     ["What is the best train gift for a 2 year old?", `${two ? `Our first pick is the ${two}. ` : ""}At 2, look for big pieces, a short loop and no small parts. Wooden trains and DUPLO both work, and both can grow later. The age on the box is the one to follow.`],
@@ -86,9 +93,9 @@ export function tgFaq(M) {
     ["Do BRIO, Thomas and Melissa & Doug wooden trains work together?", "The wooden track does. BRIO, Thomas Wooden Railway, Melissa & Doug, Hape and most store brand wooden sets share the same track size and magnet couplers. The motorized plastic Thomas engines run on their own plastic track, so check whether a Thomas set says Wooden Railway or Motorized."],
     ["What age is right for an electric train set?", `Battery sets made for kids start around 3 or 4.${five ? ` For a 5 year old, our first pick is the ${five}.` : ""} Scale model trains that plug into the wall, such as HO and N scale, are rated 14 and up by most makers, and younger kids should run them with a grown-up.`],
     ["What do you give a child who already has every train?", "Give what the trains need. More track, a bridge, a tunnel or a building is used the same day. After that, try a train book, a floor puzzle, a conductor's hat, or a real train ride with a toy version of that train to hold on the way."],
-    ["What is a good train gift under $25?", "Books, sticker books, puzzles, whistles, socks, engines and track packs are mostly under $25. Set the price filter at the top of this page to see what is under $25 on Amazon today."],
-    ["Which train gifts are good for a real train trip?", "Pick things that are quiet and have no small pieces to lose: a water coloring pad, a sticker book, a magnet drawing toy or a pocket puzzle. A toy Amtrak train is a nice one to open at the station."],
-    ["How were these train gifts chosen?", "We searched Amazon in every train category for items rated above 4 stars that were in stock, chose from those, and checked them against U.S. toy recalls. A few come from the gift lists of Kelsey, who wrote Rally Takes the Train, and carry her note. We have not tested every item, so read the recent reviews before you buy."],
+    ["What is a good train gift under $25?", "Most of the books, the whistle, the conductor set and the water coloring pad are usually under $25. Set the price filter at the top of this page to see what is under $25 on Amazon today."],
+    ["Which train gifts are good for a real train trip?", "Pick things that are quiet and have no small pieces to lose: a water coloring pad or a favorite book. A toy Amtrak train is a nice one to open at the station."],
+    ["How were these train gifts chosen?", "We started with more than 170 train gifts on Amazon that were rated above 4 stars and in stock, and checked them against U.S. toy recalls. Then we cut the list to the ones where we could say who it is for, why we would choose it over the others and what is annoying about it. Those notes come from comparing the listings. We have not tested every item, so read the recent reviews before you buy. A few carry a note from Kelsey, who wrote Rally Takes the Train."],
   ];
 }
 
@@ -115,19 +122,19 @@ const NEXT = [
 const TRAIN = '<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32V18h12v14M20 24h16a5 5 0 0 1 5 5v3H8M27 24v-8h7v8M11 18v-4h12"/><circle cx="14" cy="35" r="4"/><circle cx="26" cy="35" r="4"/><circle cx="36" cy="35" r="4"/></svg>';
 const go = (g, src) => `/go/${g.asin}?src=${src || "hub"}`;
 const link = (g, sec, cls, inner, extra = "") => `<a class="${cls}" href="${go(g)}" target="_blank" rel="sponsored nofollow noopener" data-tg="${g.asin}" data-sec="${sec}"${extra}>${inner}</a>`;
-const photo = (g, eager) => g.img ? `<img src="${esc(g.img)}" alt="" width="300" height="300" ${eager ? 'fetchpriority="low"' : 'loading="lazy"'} decoding="async">` : `<span class="tg-noimg">${TRAIN}</span>`;
+const photo = (g, eager) => g.img ? `<img src="${esc(g.img)}" alt="${esc(fullName(g))}" width="300" height="300" ${eager ? 'fetchpriority="low"' : 'loading="lazy"'} decoding="async">` : `<span class="tg-noimg">${TRAIN}</span>`;
 const priceHtml = (g) => g.price
   ? `<p class="tg-price"><b>${esc(g.price)}</b>${g.was ? ` <s><span class="tg-sr">List price </span>${esc(g.was)}</s>` : ""}${g.save ? ` <em>Save ${g.save}%</em>` : ""}<small>Amazon price at ${esc(timePT(g.asOf))} PT</small></p>`
   : "";
 const cta = (g) => g.own ? "See the book on Amazon" : g.price ? "Get it on Amazon" : "See price on Amazon";
 
 export function cardHtml(g) {
-  const t = (g.brand && !g.own ? g.brand + " " : "") + g.name;
-  return `<li data-a0="${g.age_min}" data-a1="${g.age_max}" data-p="${g.amount == null ? "" : g.amount}" data-q="${esc((t + " " + g.blurb).toLowerCase())}"><article class="tg-card" id="g-${g.asin}">
+  const t = fullName(g);
+  return `<li data-a0="${g.age_min}" data-a1="${g.age_max}" data-p="${g.amount == null ? "" : g.amount}" data-q="${esc([t, g.blurb, g.who, g.why].filter(Boolean).join(" ").toLowerCase())}"><article class="tg-card" id="g-${g.asin}">
 ${link(g, g.cat, "tg-img", photo(g), ' tabindex="-1" aria-hidden="true"')}
 <div class="tg-body">${g.brand ? `<p class="tg-brand">${g.own ? "By " : ""}${esc(g.brand)}</p>` : ""}<h3>${esc(g.name)}</h3>
 <p class="tg-ages">${agesText(g)}</p>${priceHtml(g)}
-<p class="tg-blurb">${esc(g.blurb)}</p>${g.kelsey_note ? `<p class="tg-kel"><b>Kelsey says</b> ${esc(g.kelsey_note)}</p>` : ""}${g.note ? `<p class="tg-note"><b>Good to know</b> ${esc(g.note)}</p>` : ""}
+<p class="tg-blurb">${esc(g.blurb)}</p>${g.who ? `<dl class="tg-why"><div><dt>Who it is for</dt><dd>${esc(g.who)}</dd></div><div><dt>Why this one</dt><dd>${esc(g.why)}</dd></div><div><dt>The catch</dt><dd>${esc(g.catch)}</dd></div></dl>` : ""}${g.kelsey_note ? `<p class="tg-kel"><b>Kelsey says</b> ${esc(g.kelsey_note)}</p>` : ""}${g.note && !g.who ? `<p class="tg-note"><b>Good to know</b> ${esc(g.note)}</p>` : ""}
 <div class="tg-acts">${link(g, g.cat, "tg-buy", `${cta(g)}<span class="tg-sr">: ${esc(t)} (opens in a new tab)</span>`)}<button type="button" class="tg-save" aria-pressed="false" data-save="${g.asin}" data-t="${esc(t)}" data-a="${Math.max(1, Math.min(10, g.age_min))}"><span data-l>Add to list</span><span class="tg-sr">: ${esc(t)}</span></button></div></div></article></li>`;
 }
 
@@ -142,14 +149,14 @@ export function tgBody(M) {
   const chip = (attr, v, t, on) => `<button type="button" class="tg-chip" data-${attr}="${v}" aria-pressed="${on ? "true" : "false"}">${t}</button>`;
   return `<article class="rtt-post"><style id="tg-css">${CSS}</style><div class="tg" id="tg">
 <nav class="tg-bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Train gifts for kids</span></nav>
-<header class="tg-hero"><div class="tg-art" aria-hidden="true"><img src="${ART}" alt="" fetchpriority="high" decoding="async"></div><div class="tg-hin"><h1>The Best Train Gifts for Kids</h1>
-<p class="tg-deck">For the child who stops everything when a train goes by. ${n} gifts in ${M.cats.length} categories, from a first wooden set to a model railroad.</p>
+<header class="tg-hero"><div class="tg-art"><img src="${ART}" alt="Watercolor painting of Rally the corgi at the window of a red train beside the ocean" fetchpriority="high" decoding="async"></div><div class="tg-hin"><h1>The Best Train Gifts for Kids</h1>
+<p class="tg-deck">For the child who stops everything when a train goes by. ${n} gifts in ${M.cats.length} categories, from a first wooden set to a model railroad. Each one says who it is for, why we chose it and what is annoying about it.</p>
 <div class="tg-ask" role="group" aria-labelledby="tg-ageq"><p id="tg-ageq">How old are they?</p><div class="tg-agebtns">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((a) => `<button type="button" data-hage="${a}" aria-label="Age ${a}">${a}</button>`).join("")}<button type="button" data-hage="12" aria-label="Age 11 and up">11+</button></div></div>
 </div></header>
 <p class="tg-disc">As an Amazon Associate we earn from qualifying purchases. Prices and stock come from Amazon, are checked every hour, and can change. The price on Amazon when you buy is the one that counts.</p>
 <nav class="tg-cats" aria-label="Kinds of train gifts"><ul>${M.cats.map((c) => `<li><a href="#${c.key}">${esc(c.name)} <small>${c.items.length}</small></a></li>`).join("")}</ul></nav>
 <section class="tg-s" id="by-age" aria-labelledby="h-by-age"><h2 id="h-by-age">Our first pick for every age</h2><p class="tg-intro">Short on time? Start here. One train gift for each birthday from 1 to 10.</p>
-<ol class="tg-board">${M.board.map(({ age, g }) => `<li>${link(g, "by-age", "tg-tile", `<span class="tg-badge">Age ${age}</span>${photo(g)}<b>${esc(g.name)}</b>${g.price ? `<span class="tg-tp">${esc(g.price)}</span>` : ""}`)}</li>`).join("")}</ol></section>
+<ol class="tg-board">${M.board.map(({ age, g }) => `<li>${link(g, "by-age", "tg-tile", `<span class="tg-badge">Age ${age}</span>${photo(g)}<b${g.img ? ' aria-hidden="true"' : ""}>${esc(g.name)}</b>${g.price ? `<span class="tg-tp">${esc(g.price)}</span>` : ""}`)}</li>`).join("")}</ol></section>
 <div class="tg-shop"><div class="tg-filt" id="tg-filt" role="region" aria-label="Filter the gifts and open your list"><button type="button" class="tg-mine" id="tg-open" aria-haspopup="dialog">My list <b id="tg-n">0</b></button><div class="tg-f"><span id="tg-fa">Age</span><div role="group" aria-labelledby="tg-fa">${chip("age", "", "Any", 1)}${[["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"], ["7", "7"], ["8", "8"], ["9", "9"], ["10", "10"], ["12", "11+"]].map(([v, t]) => chip("age", v, t)).join("")}</div></div>
 <div class="tg-f"><span id="tg-fp">Under</span><div role="group" aria-labelledby="tg-fp">${chip("max", "", "Any", 1)}${[15, 25, 50, 100].map((v) => chip("max", v, "$" + v)).join("")}</div></div>
 <div class="tg-f tg-fq"><label class="tg-sr" for="tg-q">Search the gifts</label><input id="tg-q" type="search" placeholder="Search gifts" autocomplete="off" enterkeyhint="search"></div>
@@ -217,7 +224,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .tg-reset{height:38px;padding:0 4px;border:0;background:none;color:var(--red);font-weight:800;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
 .rtt-post.rtt-post .tg .tg-none{margin:32px 0 0;font-size:18px!important}
 .tg-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.tg-grid:not(.is-open)>li:nth-child(n+9){display:none}.tg.is-filt .tg-grid>li{display:block}.tg .tg-grid>li.is-off{display:none!important}.tg.is-filt .tg-all{display:none}
+.tg-grid:not(.is-open)>li:nth-child(n+13){display:none}.tg.is-filt .tg-grid>li{display:block}.tg .tg-grid>li.is-off{display:none!important}.tg.is-filt .tg-all{display:none}
 .tg-card{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;scroll-margin-top:calc(var(--header-height,120px) + 90px)}
 .rtt-post.rtt-post .tg .tg-img{display:grid;place-items:center;height:210px;padding:14px;background:#fff}
 .tg-img img{width:100%!important;height:182px!important;object-fit:contain}
@@ -228,6 +235,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .tg .tg-price{line-height:1.35}.tg-price b{font-size:20px;font-weight:800}.tg-price s{color:var(--mut);font-size:14.5px}.tg-price em{font-style:normal;font-weight:800;font-size:14px;color:var(--red)}
 .tg-price small{display:block;font-size:12.5px;color:var(--mut)}
 .rtt-post.rtt-post .tg :is(.tg-blurb,.tg-kel,.tg-note){font-size:15px!important;line-height:1.5}
+.tg .tg-why{display:grid;gap:9px;margin:4px 0;padding:10px 0 0;border-top:1px solid var(--line);font:400 15px/1.45 var(--sans)}.tg .tg-why :is(dt,dd){margin:0;padding:0;font-family:var(--sans)}.tg .tg-why dt{font-weight:800;font-size:14px;color:var(--grn)}.tg .tg-why div:last-child dt{color:var(--red)}
 .rtt-post.rtt-post .tg .tg-kel{padding:10px 12px;border-radius:10px;background:var(--paper)}
 .rtt-post.rtt-post .tg .tg-note{color:var(--mut);font-size:14px!important}
 .tg-acts{display:grid;gap:8px;margin-top:auto;padding-top:8px}
@@ -320,7 +328,7 @@ function shareTxt(){var f=nm(FOR);return (f?'Train gift ideas for '+f:'Train gif
 function links(){E('tg-sms').href='sms:?&body='+encodeURIComponent(shareTxt())}
 function row(x){var a=asin(x),c=a&&E('g-'+a),li=d.createElement('li'),im=c&&c.querySelector('img'),pr=c&&c.querySelector('.tg-price b'),k,b,l,ph;
 if(!SH){l=d.createElement('label');k=d.createElement('input');k.type='checkbox';k.checked=!!x.b;k.setAttribute('aria-label','Bought: '+x.t);k.addEventListener('change',function(){if(k.checked)x.b=1;else delete x.b;store();var p=x.p;paint();var n=[].slice.call(ul.children).filter(function(y){return y.getAttribute('data-p')===p})[0];if(n)n.querySelector('input').focus();ga('gift_list_bought',{surface:'train_list',item_name:x.t,bought:k.checked?1:0})});l.appendChild(k);li.appendChild(l)}
-ph=im?im.cloneNode():d.createElement('span');ph.removeAttribute('loading');li.appendChild(ph);
+ph=im?im.cloneNode():d.createElement('span');if(im)ph.alt='';ph.removeAttribute('loading');li.appendChild(ph);
 var w1=d.createElement('div'),h=d.createElement('a');h.textContent=x.t;h.href=x.p+'?src=list';h.target='_blank';h.rel='sponsored nofollow noopener';if(a)h.setAttribute('data-tg',a);h.setAttribute('data-sec',SH?'shared_list':'my_list');w1.appendChild(h);if(pr){var s1=d.createElement('small');s1.textContent=pr.textContent+' on Amazon today';w1.appendChild(s1)}li.appendChild(w1);
 if(!SH){b=d.createElement('button');b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove '+x.t);b.addEventListener('click',function(){var i=at(x.p);if(i>=0)L.splice(i,1);store();paint();ga('gift_list_remove',{surface:'train_list',item_name:x.t});E('tg-x').focus()});li.appendChild(b)}
 li.className=x.b&&!SH?'is-b':'';li.setAttribute('data-p',x.p);return li}
@@ -369,7 +377,7 @@ export function tgLd(M) {
       isPartOf: { "@id": SITE + "/#website" }, publisher: { "@id": SITE + "/#organization" }, breadcrumb: { "@id": url + "#crumbs" }, mainEntity: { "@id": url + "#gifts" },
       author: { "@type": "Person", name: "Kelsey Lizee Cecil", url: SITE + "/our-story" }, about: M.cats.map((c) => ({ "@type": "Thing", name: c.name })), audience: { "@type": "PeopleAudience", audienceType: "Parents and grandparents of kids who love trains" } },
     { "@type": "BreadcrumbList", "@id": url + "#crumbs", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Train gifts for kids", item: url }] },
-    { "@type": "ItemList", "@id": url + "#gifts", name: "Train gifts for kids", numberOfItems: M.shown.length, itemListElement: M.shown.map((g) => ({ "@type": "ListItem", position: ++pos, name: (g.brand && !g.own ? g.brand + " " : "") + g.name, url: `${url}#g-${g.asin}` })) },
+    { "@type": "ItemList", "@id": url + "#gifts", name: "Train gifts for kids", numberOfItems: M.shown.length, itemListElement: M.shown.map((g) => ({ "@type": "ListItem", position: ++pos, name: fullName(g), url: `${url}#g-${g.asin}` })) },
     { "@type": "FAQPage", "@id": url + "#questions", mainEntity: tgFaq(M).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return `<script type="application/ld+json" id="rtt-tg-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
@@ -377,8 +385,8 @@ export function tgLd(M) {
 
 export function tgMarkdown(M) {
   const L = [`# The Best Train Gifts for Kids`, "", tgDesc(M), "", `Full page with filters, photos and today's prices: ${SITE}${TG_PATH}`, ""];
-  L.push("## Our first pick for every age", "", ...M.board.map(({ age, g }) => `- Age ${age}: ${g.brand ? g.brand + " " : ""}${g.name}`), "");
-  for (const c of M.cats) L.push(`## ${c.h2}`, "", c.intro, "", ...c.items.map((g) => `- **${g.brand && !g.own ? g.brand + " " : ""}${g.name}** (${agesText(g).toLowerCase()}): ${g.blurb} ${SITE}${TG_PATH}#g-${g.asin}`), "");
+  L.push("## Our first pick for every age", "", ...M.board.map(({ age, g }) => `- Age ${age}: ${fullName(g)}`), "");
+  for (const c of M.cats) L.push(`## ${c.h2}`, "", c.intro, "", ...c.items.map((g) => `- **${fullName(g)}** (${agesText(g).toLowerCase()}): ${g.blurb}${g.who ? ` Who it is for: ${g.who} Why this one: ${g.why} The catch: ${g.catch}` : ""} ${SITE}${TG_PATH}#g-${g.asin}`), "");
   L.push("## Which train tracks fit together", "", ...TRACKS.map((r) => `- ${r[0]} (${r[1]}): ${r[2]}. Ages ${r[3]}.`), "", "## Questions", "", ...tgFaq(M).flatMap(([q, a]) => [`### ${q}`, "", a, ""]));
   return L.join("\n");
 }

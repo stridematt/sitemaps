@@ -67,4 +67,15 @@ assert.ok(T.tgTitle().length <= 60 && T.tgDesc(M).length <= 160, "title and desc
   assert.equal((await get(T.TG_PATH + "/")).status, 301);
   assert.match(await (await get(T.TG_PATH + ".md")).text(), /^# The Best Train Gifts for Kids/);
   assert.equal(await get(T.TG_PATH, gifts.slice(0, 5)), null, "tables missing or broken: fall through, never a near empty page"); }
+{ // who it is for, why, the catch; photos described; no doubled brand names
+  const g = { ...gifts[0], brand: "Lionel", name: "Lionel Thomas Battery Train Set", who: "A Thomas fan.", why: "It is bigger.", catch: "It needs batteries.", note: "Old note." };
+  const h = T.cardHtml({ ...T.tgModel({ cats, gifts: [g] }, now).shown[0] });
+  assert.ok(!/Lionel Lionel/.test(h) && /alt="Lionel Thomas Battery Train Set"/.test(h));
+  assert.ok(/Who it is for<\/dt><dd>A Thomas fan/.test(h) && /The catch<\/dt><dd>It needs batteries/.test(h) && !h.includes("Old note."));
+  assert.ok(!/<img[^>]*\balt=""/.test(body), "every photo has alt text");
+  assert.equal(T.fullName({ brand: "BRIO", name: "Metro Railway Set" }), "BRIO Metro Railway Set"); }
+{ // deployed before the SQL is loaded: the page still works, and other database errors are not hidden
+  const db = (msg) => ({ prepare: (s) => s, batch: async (q) => { if (/train_gift_picks/.test(q[1])) throw new Error(msg); return [{ results: cats }, { results: gifts }]; } });
+  assert.equal((await T.tgLoad(db("D1_ERROR: no such table: train_gift_picks"))).gifts.length, gifts.length);
+  await assert.rejects(T.tgLoad(db("D1_ERROR: overloaded"))); }
 console.log("train gifts ok");

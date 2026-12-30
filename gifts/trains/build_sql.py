@@ -18,9 +18,9 @@ def rows(name, n):
     return out
 
 def build():
-    cats, gifts = rows("cats.psv", 4), rows("catalog.psv", 9)
+    cats, gifts = rows("cats.psv", 4), rows("catalog.psv", 11)
     keys, seen, ages = {c[0] for c in cats}, set(), set()
-    for cat, asin, name, brand, a0, a1, top, blurb, note in gifts:
+    for cat, asin, name, brand, a0, a1, top, blurb, who, why, catch in gifts:
         assert cat in keys, f"{asin}: no category {cat}"
         assert re.fullmatch(r"[A-Z0-9]{10}", asin), f"bad ASIN {asin}"
         assert asin not in seen, f"{asin} is listed twice"
@@ -29,7 +29,8 @@ def build():
         if top:
             assert top not in ages and int(a0) <= int(top) <= int(a1), f"{asin}: top_age {top}"
             ages.add(top)
-        text = f"{name} {blurb} {note}"
+        text = f"{name} {blurb} {who} {why} {catch}"
+        assert who and why and catch, f"{asin}: say who it is for, why this one and the catch, or leave it out"
         assert blurb and not re.search(r"[–—!$]| - |magical", text), f"{asin}: house voice (no dashes, exclamation marks, typed prices)"
     for c in cats: assert not re.search(r"[–—!]| - |magical", " ".join(c[1:])), c[0]
     q = lambda s: "'" + s.replace("'", "''") + "'" if s != "" else "NULL"
@@ -41,9 +42,14 @@ def build():
     for i, c in enumerate(cats, 1):
         L.append(f"INSERT INTO train_gift_cats(key,name,h2,intro,sort,active) VALUES({','.join(q(x) for x in c)},{i},1) ON CONFLICT(key) DO UPDATE SET name=excluded.name,h2=excluded.h2,intro=excluded.intro,sort=excluded.sort,active=1;")
     for i in range(0, len(gifts), 20):
-        vals = [f"({q(a)},{q(c)},{q(n)},{q(b)},{a0},{a1},{t or 'NULL'},{q(bl)},{q(no)},{i + j + 1},1)" for j, (c, a, n, b, a0, a1, t, bl, no) in enumerate(gifts[i:i + 20])]
+        vals = [f"({q(a)},{q(c)},{q(n)},{q(b)},{a0},{a1},{t or 'NULL'},{q(bl)},NULL,{i + j + 1},1)" for j, (c, a, n, b, a0, a1, t, bl, *_) in enumerate(gifts[i:i + 20])]
         L.append("INSERT INTO train_gifts(asin,cat,name,brand,age_min,age_max,top_age,blurb,note,sort,active) VALUES\n" + ",\n".join(vals) +
                  "\nON CONFLICT(asin) DO UPDATE SET cat=excluded.cat,name=excluded.name,brand=excluded.brand,age_min=excluded.age_min,age_max=excluded.age_max,top_age=excluded.top_age,blurb=excluded.blurb,note=excluded.note,sort=excluded.sort,active=1,updated_at=datetime('now');")
+    # Who it is for, why this one, the catch. Their own table, so loading this file twice is still safe.
+    L.append("CREATE TABLE IF NOT EXISTS train_gift_picks (asin TEXT PRIMARY KEY, who TEXT NOT NULL, why TEXT NOT NULL, catch TEXT NOT NULL);")
+    for i in range(0, len(gifts), 20):
+        L.append("INSERT INTO train_gift_picks(asin,who,why,catch) VALUES\n" + ",\n".join(f"({q(g[1])},{q(g[8])},{q(g[9])},{q(g[10])})" for g in gifts[i:i + 20]) +
+                 "\nON CONFLICT(asin) DO UPDATE SET who=excluded.who,why=excluded.why,catch=excluded.catch;")
     allq = ",".join(q(g[1]) for g in gifts)
     L += [f"UPDATE train_gifts SET active = 0 WHERE asin NOT IN ({allq});",
           "UPDATE train_gifts SET kelsey_note = (SELECT i.kelsey_take FROM gift_items i WHERE i.asin = train_gifts.asin AND i.curated = 1) WHERE asin IN (" + ",".join(q(a) for a in KELSEY) + ");",
