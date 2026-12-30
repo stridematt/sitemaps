@@ -58,10 +58,10 @@ routes = [
 # Every page request is handed to rtt-hreflang first, so counts, hreflang tags and the edge cache keep working.
 services = [{ binding = "SITE", service = "rtt-hreflang" }]
 
-# Dec 29 2026: the season-end image purge (see purgeStep in src/index.js). It stops by itself once every key is
-# checked; remove this block after that (season_image_purge.done = 1).
+# Dec 30 2026: the season-end image purge finished (137,532 deleted, 1,325 kept; D1 season_image_purge.done = 1), so its
+# every-minute cron is off. An empty list removes the trigger in Cloudflare on deploy.
 [triggers]
-crons = ["* * * * *"]
+crons = []
 
 [[r2_buckets]]
 binding = "IMAGES"
