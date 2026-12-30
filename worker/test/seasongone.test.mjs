@@ -9,7 +9,7 @@ test("gone: the events section, its hub, state collections, guides, weekend page
     "/united-kingdom-events/london/best-christmas-activities", "/Ohio-Events/?x=1",
     "/christmas-eve-services-near-me", "/christmas-eve-services-near-me.md", "/add-christmas-eve-service", "/update-christmas-eve-service", "/christmas-eve-services",
     "/christmas-eve-services/new-york-ny", "/christmas-eve-services-uk/london", "/gottesdienste-heiligabend-deutschland-1/berlin", "/churches/danish-seamens-church-brooklyn-ny",
-    "/churches-uk/x", "/messes-de-noel-france/paris", "/noel-avec-les-enfants", "/noel-avec-les-enfants/paris", "/weihnachten-mit-kindern/frankfurt", "/kerstavond-noel-belgie-belgique/liege"]) assert.equal(isGone(p), true, p);
+    "/churches-uk/x", "/messes-de-noel-france/paris", "/noel-avec-les-enfants", "/noel-avec-les-enfants/paris", "/weihnachten-mit-kindern/frankfurt", "/kerstavond-noel-belgie-belgique/liege", "/eglises-france/chapelle-du-sacre-cur-chapelle-polonaise-de-la-cite-du-21-harnes-fr", "/kirchen-in-deutschland/x", "/kyrkor-sverige/x", "/kyokai-nihon/x", "/biserici-romania-1/x", "/gudstjanst-julafton-sverige"]) assert.equal(isGone(p), true, p);
 });
 test("kept: trains, train events the train pages link to, everything else", () => {
   for (const p of ["/", "/christmas-train-rides", "/christmas-train-rides/near.json", "/blog/christmas-train-ride-ohio", "/train-museums", "/the-book",

@@ -16,3 +16,11 @@ What is here:
 The full pages (each page twice: as Squarespace stores it, and as the public saw it with the times the Worker added;
 page content and structured data, without site chrome) are too big for git (135 MB). They are in
 `christmas-eve-services-pages-2026.jsonl.gz`, which Matt keeps outside the repo (sent to him on Dec 30 2026).
+
+## Other languages (added Dec 30 2026)
+
+Every other country's church and Christmas Eve collection, 14,640 pages: France (`eglises-france`), Germany
+(`kirchen-in-deutschland`), Sweden, Norway, Denmark, Finland, Belgium, the Netherlands, Switzerland, Austria, Czechia,
+Poland, Quebec, Japan, Spain, Italy and Romania. `index-other-languages.csv` lists them; `pages-structured-other-languages.jsonl.gz`
+has each page's title and JSON-LD. The full page copies are in `churches-other-languages-pages-2026.jsonl.gz`, kept outside
+git like the first file.
