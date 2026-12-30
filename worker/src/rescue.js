@@ -7,6 +7,7 @@
 //   /christmas-train-rides/...  see trRescue (src/trains.js)
 //   /blog/tag/<State>  that state's Christmas train guide; a cut-off address of a hub (/christmas-train-rid): the hub
 import { trRescue } from "./trains.js";
+import { museumRescue } from "./museum-search.js";   // Dec 30 2026: old museum addresses go to the museum, not to a search
 
 const US = new Set("al ak az ar ca co ct de dc fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy".split(" "));
 const US_NAMES = { alabama: 1, alaska: 1, arizona: 1, arkansas: 1, california: 1, colorado: 1, connecticut: 1, delaware: 1, florida: 1, georgia: 1, hawaii: 1, idaho: 1, illinois: 1, indiana: 1, iowa: 1, kansas: 1, kentucky: 1, louisiana: 1, maine: 1, maryland: 1, massachusetts: 1, michigan: 1, minnesota: 1, mississippi: 1, missouri: 1, montana: 1, nebraska: 1, nevada: 1, "new-hampshire": 1, "new-jersey": 1, "new-mexico": 1, "new-york": 1, "north-carolina": 1, "north-dakota": 1, ohio: 1, oklahoma: 1, oregon: 1, pennsylvania: 1, "rhode-island": 1, "south-carolina": 1, "south-dakota": 1, tennessee: 1, texas: 1, utah: 1, vermont: 1, virginia: 1, washington: 1, "west-virginia": 1, wisconsin: 1, wyoming: 1 };
@@ -70,6 +71,7 @@ async function rescue404(path, env, ctx, moves) {
   let to = null;
   try {
     if (/^\/christmas-train-rides\//.test(p)) to = await trRescue(p, ctx, env);
+    else if (/^\/museums\//.test(p) && env && env.EVENTS_DB) to = await museumRescue(env.EVENTS_DB, p);
     else if (PLACES[p] && env && env.EVENTS_DB) to = await cityFor(env.EVENTS_DB, PLACES[p]);
     else if (/^\/christmas-events\//.test(p) && env && env.EVENTS_DB) to = await eventsTarget(p, env.EVENTS_DB);
     else { const tm = /^\/blog\/tag\/([^/]+)$/.exec(p);

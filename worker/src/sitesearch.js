@@ -72,6 +72,7 @@ const KIND_WORDS = {
   market: "market markets christkindl christkindlmarket christkindlmarkt bazaar fair", crafts: "craft crafts gingerbread ornament workshop workshops",
   story: "story storytime storytimes", train: "train trains polar express railway railroad steam", eve: "church churches eve service services mass candlelight midnight"
 };
+const XM_ASK = /\b(christmas|xmas|santa(?! (cruz|fe|barbara|rosa|ana|clara|maria|monica|clarita|paula|ynez))|santas|claus|grotto|elf|elves|polar express|north pole|nutcracker|grinch|reindeer|advent|christkindl\w*|tree lighting|holiday lights|candlelight|midnight mass)\b/;
 const KIND_OF = {}; for (const [k, ws] of Object.entries(KIND_WORDS)) for (const w of ws.split(" ")) KIND_OF[w] = k;
 
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’`.]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -271,6 +272,16 @@ function fixKind(w) {
   for (const k of KIND_FIX) if (Math.abs(k.length - w.length) <= max && k[0] === w[0] && lev(k, w, max) <= max) return k;
   return w;
 }
+/* Dec 30 2026 (search log: "tra", "stea train"): a train word typed part way is read as the word */
+const HALF = "train steam trolley museum caboose railroad railway locomotive".split(" ");
+function fixHalf(w) {
+  if (w.length < 3 || w.length > 6 || KIND_OF[w] || HALF.includes(w)) return w;
+  const H = HALF.filter((k) => k.length > w.length && k.startsWith(w)); if (H.length !== 1 || (w.length < 4 && H[0] !== "train")) return w;
+  return H[0];
+}
+/* Dec 30 2026 (search log: "harry potter" was Potter, WI; "winter" was Winter, WI; "thomas" was Thomas, WV): everyday
+   words that are also the name of a very small town are not read as that town unless a state follows */
+const NOT_TOWN = new Set("winter summer spring autumn fall thomas potter santa holiday christmas polar express starlight photos photo writer book books gift gifts toy toys dinner lunch brunch birthday party kids family dog dogs steam diesel caboose engine trolley tram subway metro model lego brio price prices ticket tickets schedule map hours open today friendship story stories hope joy grace star north pole reading home railroad junction depot union center centre liberty harmony".split(" "));
 const PAGES = [
   // Dec 14 2026 (Matt: "if someone searches contact. say we would love to connect, please email us at hello@...")
   ["mailto:hello@rallytakesthetrain.com", "We would love to connect", "Please email us at hello@rallytakesthetrain.com", "contact email mail reach touch hello connect support help question questions"],
@@ -291,8 +302,40 @@ const PAGES = [
   ["/train-trips-with-kids", "Train trips with kids", "42 trips, stop by stop", "amtrak trip trips"]
 ];
 const PG_OF = {}; PAGES.forEach((p, i) => p[3].split(" ").forEach((w) => { (PG_OF[w] = PG_OF[w] || []).push(i); }));
+/* Dec 30 2026 (Matt: "improve search"; "coast starlight" was read as Starlight, PA): every Amtrak route by name opens
+   its "with kids" guide. A route is named when every word of one of its names is typed; the longest name wins. */
+const ROUTES = [
+  ["amtrak-cascades", "Amtrak Cascades", "cascades"], ["capitol-corridor", "Capitol Corridor", "capitol corridor"], ["coast-starlight", "Coast Starlight", "coast starlight|starlight"],
+  ["gold-runner", "Gold Runner", "gold runner|san joaquins"], ["pacific-surfliner", "Pacific Surfliner", "pacific surfliner|surfliner"], ["california-zephyr", "California Zephyr", "california zephyr|zephyr"],
+  ["empire-builder", "Empire Builder", "empire builder"], ["heartland-flyer", "Heartland Flyer", "heartland flyer"], ["southwest-chief", "Southwest Chief", "southwest chief"],
+  ["sunset-limited", "Sunset Limited", "sunset limited"], ["texas-eagle", "Texas Eagle", "texas eagle"], ["blue-water", "Blue Water", "blue water"],
+  ["borealis", "Borealis", "borealis"], ["city-of-new-orleans", "City of New Orleans", "city new orleans"], ["hiawatha", "Hiawatha", "hiawatha"],
+  ["illini-saluki", "Illini and Saluki", "illini|saluki"], ["illinois-zephyr-carl-sandburg", "Illinois Zephyr and Carl Sandburg", "illinois zephyr|carl sandburg"], ["lincoln-service", "Lincoln Service", "lincoln service"],
+  ["missouri-river-runner", "Missouri River Runner", "missouri river runner|river runner"], ["pere-marquette", "Pere Marquette", "pere marquette"], ["wolverine", "Wolverine", "wolverine"],
+  ["acela", "Acela", "acela"], ["adirondack", "Adirondack", "adirondack"], ["downeaster", "Downeaster", "downeaster"],
+  ["empire-service", "Empire Service", "empire service"], ["ethan-allen-express", "Ethan Allen Express", "ethan allen"], ["hartford-line-valley-flyer", "Hartford Line and Valley Flyer", "hartford line|valley flyer"],
+  ["keystone-service", "Keystone Service", "keystone service|keystone"], ["lake-shore-limited", "Lake Shore Limited", "lake shore limited|lake shore"], ["maple-leaf", "Maple Leaf", "maple leaf"],
+  ["northeast-regional", "Northeast Regional", "northeast regional"], ["pennsylvanian", "Pennsylvanian", "pennsylvanian"], ["vermonter", "Vermonter", "vermonter"],
+  ["auto-train", "Auto Train", "auto train"], ["cardinal", "Cardinal", "cardinal"], ["carolinian", "Carolinian", "carolinian"],
+  ["crescent", "Crescent", "crescent"], ["floridian", "Floridian", "floridian"], ["mardi-gras-service", "Mardi Gras Service", "mardi gras"],
+  ["palmetto", "Palmetto", "palmetto"], ["piedmont", "Piedmont", "piedmont"], ["silver-meteor", "Silver Meteor", "silver meteor"]
+];
+const RT = ROUTES.map((r) => ({ r, keys: r[2].split("|").map((k) => k.split(" ")) }));
+const RT_FILL = new Set("amtrak train trains route routes line kids with the of and on a to ride riding tickets".split(" "));
+const RT_PLACE = new Set("piedmont crescent cardinal palmetto keystone adirondack starlight zephyr cascades hiawatha wolverine".split(" "));
+export function routeFor(toks) {
+  const T = toks.map(norm).filter(Boolean), S = new Set(T); let best = null;
+  for (const x of RT) for (const k of x.keys) if (k.every((w) => S.has(w)) && (!best || k.length > best.k.length)) best = { x, k };
+  if (!best) return null;
+  const used = new Set(best.k);
+  // a one word name that is also a place ("piedmont", "crescent", "cardinal") is the route only by itself or next to "amtrak"
+  if (best.k.length === 1 && RT_PLACE.has(best.k[0]) && !T.every((w) => used.has(w) || RT_FILL.has(w))) return null;
+  return { u: "/blog/" + best.x.r[0] + "-with-kids", nm: best.x.r[1] + " with kids", m: "Amtrak: tickets, seats and every stop", rt: 1, only: T.every((w) => used.has(w) || RT_FILL.has(w)) };
+}
 export function pagesFor(toks) {
-  const T = toks.map(norm).filter(Boolean); if (!T.length || T.length > 4) return [];
+  const T = toks.map(norm).filter(Boolean); if (!T.length) return [];
+  const route = routeFor(toks); if (route) return [route];
+  if (T.length > 4) return [];
   const hit = new Map(); T.forEach((w) => { let L = PG_OF[w]; if (!L && w.length >= 6) { const k = Object.keys(PG_OF).find((k) => k.length >= 6 && k[0] === w[0] && Math.abs(k.length - w.length) <= 1 && lev(k, w, 1) <= 1); L = k ? PG_OF[k] : null; } (L || []).forEach((i) => hit.set(i, (hit.get(i) || 0) + 1)); });
   return [...hit.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 2).map(([i]) => ({ u: PAGES[i][0], nm: PAGES[i][1], m: PAGES[i][2] }));
 }
@@ -344,7 +387,7 @@ export async function geoTown(toks, ctx, deps) {
     let rows = await geoRows(name, ctx, deps); if (!rows || !rows.length) continue;
     if (st) rows = rows.filter((r) => r[1] === st); if (!rows.length) continue;
     const r = rows.slice().sort((a, b) => (b[4] || 0) - (a[4] || 0))[0];
-    return { nm: `${r[0]}, ${r[1]}`, lat: r[2], lng: r[3], used: new Set(W.slice(i, i + n)), st: st ? 1 : 0 };
+    return { nm: `${r[0]}, ${r[1]}`, lat: r[2], lng: r[3], used: new Set(W.slice(i, i + n)), st: st ? 1 : 0, sz: r[4] || 0 };
   }
   return null;
 }
@@ -387,7 +430,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   // Dec 29 2026: the new train museum hub reads everything it searches in one go (museum-hub.js), free and uncounted
   if (u.searchParams.get("hub") === "1") { const hub = await museumHubData(env, ctx); const idle = { q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [], pg: [], mu: [] }; return hub ? { ok: 1, ...idle, hub } : { ok: 0, ...idle }; }
   const raw = (u.searchParams.get("q") || "").slice(0, 80).replace(/([a-z]{3,})[\s,]+me\s*$/i, (m, w) => (/^(near|around|to|for|with|by|help|tell|show)$/i.test(w) ? m : w + " maine"));
-  const toks = nfTokens(raw).filter((w) => !/^(nearby|around|closest|close|today|tonight|weekend|this|free|whats|things|do|fun|best|top|ideas)$/.test(w)).map(fixKind);
+  const toks = nfTokens(raw).filter((w) => !/^(nearby|around|closest|close|today|tonight|weekend|this|free|whats|things|do|fun|best|top|ideas)$/.test(w)).map(fixKind).map(fixHalf);
   // Dec 16 2026 (Matt: "when someone searches for ad free take them to this link"): ad free, no ads, remove ads
   const adFree = /\bad[\s-]*free\b|\b(no|remove|without|block|hide|stop|turn off|get rid of)\s+(the\s+)?ads?\b|^\s*ads?\s*$/i.test(raw);
   const when = adFree ? "" : /\bweekend\b/i.test(raw) ? "wk" : /\b(today|tonight)\b/i.test(raw) ? "today" : /\bfree\b/i.test(raw) ? "free" : "";
@@ -399,7 +442,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v9/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}/${encodeURIComponent(norm(raw))}`;
+  const key = `https://rtt-ss.internal/v10/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}/${encodeURIComponent(norm(raw))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -423,8 +466,13 @@ export async function siteSearchJson(request, env, ctx, deps) {
   let town = null;
   if (toks.length && (!top || top.fuzzy) && !/^\d{5}$/.test(toks[0] || "") && !toks.every((w) => KIND_OF[norm(w)])) {
     try { town = await within(geoTown(toks, ctx, deps), 1500, null); } catch (e) { town = null; }
+    // a very small town next to words that are not about it, or an everyday word: not the place meant
+    if (town && !town.st && town.sz <= 1) { const other = toks.map(norm).filter((w) => w && !town.used.has(w) && !KIND_OF[w] && !MU_GEN.has(w)); if (other.length || [...town.used].every((w) => NOT_TOWN.has(w))) town = null; }
     if (town) { top = null; M = M.filter((m) => !m.fuzzy); }
   }
+  // an Amtrak route by name ("coast starlight", "city of new orleans") is the route, not a place
+  const route = toks.length ? routeFor(toks) : null;
+  if (route && route.only) { top = null; town = null; }
   tm.place = Date.now() - T0;
   let stTop = null;
   if (top) { topPt = await coordsFor(env, top.e); if (!topPt) { if (top.e.k === "state" || top.e.k === "country") stTop = top; top = null; } }
@@ -456,13 +504,16 @@ export async function siteSearchJson(request, env, ctx, deps) {
   const now = new Date(Date.now() - 6 * 3600e3), dow = (k) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(now.getUTCDay() + k) % 7];
   const placed = !pt || !placeOut ? null : { lat: pt.lat, lng: pt.lng, nm: placeOut.zip ? "ZIP " + zip : placeOut.nm, used: top ? [...top.used].map((i) => norm(toks[i])).filter(Boolean) : town ? [...town.used] : zip ? [zip] : [] };
   const area = !!(stTop || (top && top.e.k !== "city"));   // "pennsylvania": the whole state, not a point in it
+  // Christmas is off: a Christmas search says so, shows the museums around a named place, and never lists loosely
+  // matched rides from anywhere (Dec 30 2026)
+  const xm = !SS_XMAS_ON && !adFree && XM_ASK.test(norm(raw));
   const tMu = Date.now();
-  const muP = adFree || !(env && env.EVENTS_DB) ? Promise.resolve(null) : within(Promise.resolve().then(() => siteMuseums(env.EVENTS_DB, raw, area ? { kind, day: { today: dow(0), tomorrow: dow(1) } } : { pt, placed, placeOnly: !!placeOut && !words.length && !kind, kind, day: { today: dow(0), tomorrow: dow(1) } })).then((x) => { tm.museums = Date.now() - tMu; return x; }).catch((e) => { console.log("ss museum db", e && e.message); return null; }), 1800, null);
+  const muP = adFree || !(env && env.EVENTS_DB) ? Promise.resolve(null) : within(Promise.resolve().then(() => siteMuseums(env.EVENTS_DB, raw, area ? { kind, day: { today: dow(0), tomorrow: dow(1) } } : xm && pt && placeOut ? { pt, placed, placeOnly: true, kind: "" } : { pt, placed, placeOnly: !!placeOut && !words.length && !kind, kind, day: { today: dow(0), tomorrow: dow(1) } })).then((x) => { tm.museums = Date.now() - tMu; return x; }).catch((e) => { console.log("ss museum db", e && e.message); return null; }), 1800, null);
 
   const offerToks = words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w)));
   const T1 = Date.now();
   const ex0P = SS_XMAS_ON ? offersFor(env, kind === "train" && pt ? [] : offerToks, pt, kind === "train" ? "" : kind, day, { keep: 1 }) : Promise.resolve([]);
-  const xtP = offersFor(env, pt ? [] : (kind === "train" ? ["train"] : offerToks), pt, "", day, { trains: 1, noXmas: !SS_XMAS_ON, skipP: ex0P.then((r) => (r || []).map((o) => o.co).filter(Boolean)) });
+  const xtP = offersFor(env, pt ? [] : (kind === "train" && !words.length ? ["train"] : offerToks), pt, "", day, { trains: 1, noXmas: !SS_XMAS_ON, skipP: ex0P.then((r) => (r || []).map((o) => o.co).filter(Boolean)) });
   let ev = [], tr = [], ch = [];
   if (!SS_XMAS_ON) { /* no events, Christmas trains or services */ }
   else if (pt) {
@@ -515,6 +566,15 @@ export async function siteSearchJson(request, env, ctx, deps) {
   const pg = pagesFor(toks);
   let mu = await muP; const muOld = !mu && !adFree;
   if (!mu) { mu = { rows: [], top: false }; try { mu = museumsFor(toks, pt, kind); } catch (e) { console.log("ss museums", e && e.message); } }
+  /* Dec 30 2026 (Matt: "improve search"). A museum or railroad typed by name is the answer: a place read out of its
+     name ("durango silverton" was Silverton, OR; "blue ridge scenic railway georgia" was all of Georgia) is dropped
+     unless the museum is there, and the rides to book are the ones at that museum, not the nearest of anything. */
+  let xtAt = null;
+  if (mu.named && mu.top && mu.at && !adFree) {
+    if (placeOut && !(pt && miles(pt, mu.at) < 40)) { placeOut = null; pt = null; where = ""; }
+    try { xtAt = ((await within(offersFor(env, [], mu.at, "", day, { trains: 1, noXmas: !SS_XMAS_ON }), 900, null)) || []).filter((o) => o.mi != null && o.mi <= 8); } catch (e) { xtAt = null; }
+  }
+  // Christmas is off: a Christmas search says so, and never lists loosely matched rides from anywhere
   if (pg.length && !mu.top && !pt && kind !== "train") mu.rows = [];   // "contact", "wholesale": one of Rally's pages, not a museum
   if ((pg.length || mu.top) && !pt) { ev = []; tr = []; }
   if (adFree) { const i = pg.findIndex((x) => x.u === "/ad-free"); const a = i >= 0 ? pg.splice(i, 1)[0] : { u: "/ad-free", nm: PAGES.find((x) => x[0] === "/ad-free")[1], m: PAGES.find((x) => x[0] === "/ad-free")[2] };
@@ -522,7 +582,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   const hot = SS_XMAS_ON && !toks.length && near ? await within(trending(env), 400, []) : undefined;
   // Dec 14 2026: where the results are, for the Stay22 hotel row (two decimals is about a kilometer)
   const geo = pt ? { lat: Math.round(pt.lat * 100) / 100, lng: Math.round(pt.lng * 100) / 100, nm: placeOut ? String(placeOut.nm).replace(/^ZIP \d+$/, "") : where !== "you" ? where : "" } : null;
-  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, geo, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, mu: mu.rows, ...(mu.top ? { mt: 1 } : {}), ...(mu.answer ? { ma: mu.answer } : {}), hot };
+  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, geo, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt: xtAt || (xm && !pt ? [] : xt), pg, mu: mu.rows, ...(xm ? { xm: 1 } : {}), ...(mu.top ? { mt: 1 } : {}), ...(mu.answer ? { ma: mu.answer } : {}), hot };
   const T2 = Date.now();
   if (SS_XMAS_ON) try { await addLive(out, ctx, Object.assign({}, deps, globeP ? { getGlobe: () => globeP } : {}, { liveWait: 250 })); } catch (e) { console.log("ss live", e && e.message); }
   tm.live = Date.now() - T2;
@@ -1104,7 +1164,8 @@ function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(
   opt('car',i++,CAR,box('car'),'Need a rental car?','For your Christmas and New Year\u2019s trips',NT,NA,'s-gpo')+'</div>';
  if(pv||ph||pd||pf)h+='<div class="s-prw'+(pv&&pd?' s-pr2':'')+'" role="presentation">'+pv+ph+pf+pd+'</div>';
  (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.kind==='train'?['tr','g','ev','xt','ex','ch','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).reduce(function(o,k){if(k==='pg'&&!j.mt&&XM)o.push('mu');o.push(k);return o},j.mt||!XM?['mu']:[]).forEach(function(k){h+=G[k]});
- if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. '+(XM?'Try a city, a ZIP code or a kind of event, or search every guide.':'Try a city, a ZIP code or the name of a museum or railroad.')+'</p>'+h;
+ if(j.xm&&!XM)h='<p class="s-nt">That season is over for this year.'+(total?' Here are train museums and rides to visit now.':'')+'</p>'+h;
+ else if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. '+(XM?'Try a city, a ZIP code or a kind of event, or search every guide.':'Try a city, a ZIP code or the name of a museum or railroad.')+'</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?(XM?'See everything near you':'See every train museum near you'):(XM?'Search every guide for \u201c':'Search all 650 train museums for \u201c')+esc(q)+'\u201d','','','','s-all')+'</div>';
  list.innerHTML=(total&&!pageOnly(j)?leftLine():'')+h;index();if(!refilter&&lsEl)lsEl.scrollTop=0;if(!refilter&&total)setTimeout(pullFirst,0);

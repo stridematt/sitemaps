@@ -501,3 +501,27 @@ want but we still show our promos".
   line under each. The promo box is a row shorter, so on every screen measured (iPhone SE, iPhone 13, Pixel 7,
   1366x900) all five promos and the first result are in view at once; a 1280x720 laptop scrolls 134px and keeps hotel,
   flight, car and decorations.
+
+## Fixes from the search log (Dec 30 2026, Matt: "improve search")
+
+Read from `search_log` and from running what people typed against the live site. Test: `worker/test/searchbetter.test.mjs`.
+
+- **Amtrak routes by name.** All 42 routes (`ROUTES`, `routeFor`) open their "with kids" guide. "coast starlight" used
+  to be Starlight, PA. A one word name that is also a place (piedmont, crescent, cardinal) is the route only by itself
+  or next to "amtrak".
+- **Everyday words are not tiny towns.** "harry potter" was Potter, WI, "winter" was Winter, WI, "thomas" was Thomas,
+  WV. A town of the smallest size class is the place only when nothing else unrelated is typed and it is not in
+  `NOT_TOWN`. A state after it ("thomas wv") always works.
+- **Half typed train words** (`fixHalf`): "tra" is train, "stea train" is steam train.
+- **A museum typed by name is the answer.** A place read out of its name is dropped unless the museum is within 40
+  miles of it, and the rides to book are only the ones within 8 miles of that museum (`siteMuseums` returns `named`
+  and `at`).
+- **Rides match the words typed.** "dinner train" lists dinner trains, not the next train of any kind.
+- **Christmas searches with Christmas off** (`XM_ASK`): the answer carries `xm: 1`, the sheet says the season is over,
+  museums near a named place are listed, and no ride is listed without a place.
+- **A state by itself** leads with its best known museums, rides first.
+- **Old museum addresses** (`museumRescue` in `museum-search.js`, called from `rescue404`): `/museums/<old name>`
+  redirects to the museum's page when every telling word fits exactly one museum. Otherwise it stays a 404. On Dec 25
+  to 27 these addresses were the most common "search" on the site, because the 404 page opens search with the address
+  as words.
+
