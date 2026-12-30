@@ -24,7 +24,7 @@ export const PASS_LOGO = "https://www.rallytakesthetrain.com/img/book/image/uplo
 // every benefit, in the order they matter; [what it is, a few words more]
 export const PASS_BENEFITS = [
   ["No ads, on every page", "Guides, events, trains, museums, the blog"],
-  ["Unlimited search", "Without a pass, 2 free searches"],
+  ["Unlimited search", "Every guide, event, train and museum"],   // Dec 30 2026: search is free for everyone now, so no "2 free searches" line
   ["A free signed copy of the book", "Rally Takes the Train. You pay only shipping"],
   // Dec 16 2026 (Matt: "Add a benefit: Christmas Train Alerts. Christmas Trains go on sale fast. We monitor when they
   // become available and will notify you when tickets release for 2027 so you don't miss it.")

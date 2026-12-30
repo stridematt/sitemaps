@@ -392,7 +392,12 @@ Taken from the dashboard list of searches with results that nobody opened, last 
 
 ## Search paywall (Dec 16 2026)
 
-Two free searches, then the Christmas Lifetime Pass for unlimited search.
+**Off since Dec 30 2026** (Matt: "remove the limits on search completely"). Search is free and unlimited for everyone: no
+countdown line, no wall, no email unlock, nothing counted in the browser, and `/rtt/pass` is not asked. The switch is
+`SS_PAYWALL_ON` in `worker/src/sitesearch.js`; `true` brings everything below back as it was. Test:
+`node --no-warnings worker/test/searchfree.test.mjs`. The pass pages still list "Unlimited search" as a benefit.
+
+How it worked while it was on: two free searches, then the Christmas Lifetime Pass for unlimited search.
 
 - A search counts when its results (a guide, event, train or service) stay on screen 1.4 seconds, the same rule as the
   search log's "view", or when one of its results is opened. Repeating the same words is free.

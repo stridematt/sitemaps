@@ -40,7 +40,7 @@ import { PASS_LOGO } from "./pass-one.js";
 /* Dec 29 2026: the sheet opens on trains, not Santa: its tip, the examples it types and the tiles are train pages. What
    is on near the reader and what families are searching are Christmas events, so they rest too. For Christmas 2027: false. */
 export const SS_TRAINS_FIRST = true;
-export const SS_PAYWALL_ON = true;
+export const SS_PAYWALL_ON = false;   // Dec 30 2026, Matt: "remove the limits on search completely". true brings the 2 free searches back
 export const SS_FREE = 2;
 export const SS_BONUS = 3;   // more searches for an email, once (Dec 16 2026)
 export const SS_PASS_HREF = "/ad-free?buy=search_paywall";
