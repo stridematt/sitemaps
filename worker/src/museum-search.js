@@ -195,11 +195,14 @@ export async function siteMuseums(db, raw, { pt = null, placed = null, placeOnly
     return { rows: o.loose || !o.read.feats.length ? [] : o.rows.filter((m) => !NOTE[m.status]).map((m) => toRow({ ...m, mi: null, r: ride.get(m.slug) })), top: false };
   }
   s.rows.forEach((m) => { m.r = ride.get(m.slug); });
-  if (s.named) return { rows: s.rows.filter((m, i) => !i || m.cover > 0.12 || (m.mi != null && m.mi < 60)).slice(0, 4).map(toRow), top: !kind || kind === "train" || rail, answer: s.answer && (s.answer.value || /\?|\b(can|does|do|is|are|how|what|when|where|hours|open|cost|price|tickets?|dogs?|strollers?|parking)\b/.test(n)) ? { u: "/museums/" + s.rows[0].slug, t: s.answer.question || `${s.answer.label}${s.answer.value === "no" ? "?" : ":"} ${s.rows[0].name}`, v: s.answer.value || "", a: short(s.answer.value && !/^\s*$/.test(said(s.answer.answer)) ? { yes: "Yes. ", no: "No. ", limited: "Yes, with limits. " }[s.answer.value] + said(s.answer.answer) : s.answer.answer, 220) } : null };
+  if (s.named) return { named: true, at: s.rows[0].lat != null ? { lat: s.rows[0].lat, lng: s.rows[0].lng } : null, rows: s.rows.filter((m, i) => !i || m.cover > 0.12 || (m.mi != null && m.mi < 60)).slice(0, 4).map(toRow), top: !kind || kind === "train" || rail, answer: s.answer && (s.answer.value || /\?|\b(can|does|do|is|are|how|what|when|where|hours|open|cost|price|tickets?|dogs?|strollers?|parking)\b/.test(n)) ? { u: "/museums/" + s.rows[0].slug, t: s.answer.question || `${s.answer.label}${s.answer.value === "no" ? "?" : ":"} ${s.rows[0].name}`, v: s.answer.value || "", a: short(s.answer.value && !/^\s*$/.test(said(s.answer.answer)) ? { yes: "Yes. ", no: "No. ", limited: "Yes, with limits. " }[s.answer.value] + said(s.answer.answer) : s.answer.answer, 220) } : null };
   if (kind && kind !== "train" && !rail) return { rows: [], top: false };
   if (!rail) {   // no word about trains: museums only fill in, never lead
     if (pt) return { rows: nearest(), top: false };
-    if (s.read.state && !s.read.words.length && !s.read.feats.length && !kind) return { rows: s.rows.filter((m) => !NOTE[m.status]).slice(0, 3).map(toRow), top: false };   // a state by itself
+    if (s.read.state && !s.read.words.length && !s.read.feats.length && !kind) {   // a state by itself: its best known places, rides first ("wisconsin" led with the Wisconsin Automotive Museum)
+      const by = new Map(list.map((m) => [m.slug, m])), known = (await all(db, "SELECT slug FROM mu_museums WHERE state = ?1 AND status NOT IN ('closed', 'paused', 'no public hours') ORDER BY prominence DESC, name LIMIT 12", s.read.state)).map((x) => by.get(x.slug)).filter(Boolean);
+      return { rows: known.filter((m) => m.r).concat(known.filter((m) => !m.r)).slice(0, 3).map(toRow), top: false };
+    }
     return { rows: s.loose || s.read.feats.length || !s.read.words.length || s.total > 12 ? [] : s.rows.slice(0, 4).map(toRow), top: false };
   }
   const xmas = XMAS.test(n), feat = s.read.feats.some((f) => !PLAIN.has(f));
@@ -207,4 +210,29 @@ export async function siteMuseums(db, raw, { pt = null, placed = null, placeOnly
   let rows = s.rows; if (pt || s.read.near) { const close = rows.filter((m) => m.mi != null && m.mi <= 150); rows = close.length ? close : rows.slice(0, 2); }
   if (s.loose) rows = rows.slice(0, 3);
   return { rows: rows.slice(0, about ? 5 : 3).map(toRow), top: about && rows.length > 0 };
+}
+
+/* Dec 30 2026 (Matt: "improve search"). The most common "search" of all was nobody searching: an old museum address
+   (/museums/boone-scenic-valley-railroad-iowa, 31 times in four days) landing on the 404 page, which opens search with
+   the address as words. museumRescue answers with the museum's page today so the visit is a redirect, not a search.
+   Nothing is guessed: every telling word of the old address must belong to one museum (its name, town, state, old
+   names), and when several fit, one must fit clearly best. Otherwise it stays a 404. */
+const ADDR_STOP = new Set("museum museums railroad railroads railway railways rail train trains the and of at in a to for depot station scenic historic historical heritage society company co inc line lines".split(" "));
+export async function museumRescue(db, path) {
+  const m = /^\/museums\/([a-z0-9-]{3,140})$/.exec(String(path || "").toLowerCase().replace(/\/+$/, "")); if (!db || !m || /^train-museums-/.test(m[1])) return null;
+  const list = await museumList(db); if (list.length < 600 || list.some((x) => x.slug === m[1])) return null;
+  const T = [...toks(m[1].replace(/-/g, " "))].filter((w) => !ADDR_STOP.has(w)); if (T.length < 2) return null;
+  const fit = [];
+  for (const x of list) {
+    const W = new Set([...x.w, ...toks(x.slug.replace(/-/g, " ")), ...toks(x.state_name || ""), String(x.state || "").toLowerCase()]), hit = T.filter((t) => W.has(t)).length;
+    if (hit < T.length - 1) continue;
+    const own = [...toks(x.name)].filter((w) => !ADDR_STOP.has(w));
+    fit.push({ x, miss: T.length - hit, extra: own.filter((w) => !T.includes(w)).length, named: own.filter((w) => T.includes(w)).length });
+  }
+  const all0 = fit.filter((f) => f.miss === 0 && f.named > 0).sort((a, b) => a.extra - b.extra || b.named - a.named);
+  if (all0.length === 1 || (all0.length > 1 && T.length >= 3 && (all0[0].extra < all0[1].extra || all0[0].named > all0[1].named))) return "/museums/" + all0[0].x.slug;
+  if (all0.length) return null;
+  // one word of a long address changed (a renamed town, a dropped word): still only when a single museum is that close
+  const near = T.length >= 4 ? fit.filter((f) => f.miss === 1 && f.named >= 2) : [];
+  return near.length === 1 ? "/museums/" + near[0].x.slug : null;
 }
