@@ -141,8 +141,12 @@ fetch("/rtt/search.json?hub=1").then((r)=>r.json()).then((res)=>{
   $("q").addEventListener("focus",()=>{if(!$("q").value)suggest()});
   const stick=new IntersectionObserver(([e])=>R.querySelector(".mh-bar").classList.toggle("mh-stuck",!e.isIntersecting&&e.boundingClientRect.top<0));stick.observe($("sen"));
   const live=M.filter((m)=>m.z!=="closed");$("stats").innerHTML=[[M.length,"museums and rail sites"],[live.filter((m)=>hasF(m,"train_rides")).length,"with train rides"],[live.filter((m)=>m.fr).length,"free to visit"],[F.length,"to book online"]].map(([n,l])=>`<li><b>${n}</b> ${l}</li>`).join("");
-  try{if(new URLSearchParams(location.search).get("show")==="rides")S.f.add("train_rides")}catch(x){}
+  // the site search sends people here with their words (?q=), the home page with rides only (?show=rides); the old
+  // hub's #find still lands on the list
+  let q0="";try{const P=new URLSearchParams(location.search);if(P.get("show")==="rides")S.f.add("train_rides");q0=(P.get("q")||"").slice(0,80).trim()}catch(x){}
   run();
+  if(/^near me$/i.test(q0))q0="";if(q0){$("q").value=q0;commit();if($("q").value)run()}
+  if(q0||location.hash==="#find"||S.f.size)setTimeout(up,60);
   $("q").addEventListener("input",()=>{say("");shown=12;suggest();run()});
   $("q").addEventListener("keydown",(ev)=>{if((ev.key==="ArrowDown"||ev.key==="ArrowUp")&&!$("ac").hidden){ev.preventDefault();sel=(sel+(ev.key==="ArrowDown"?1:-1)+sug.length+(sel<0&&ev.key==="ArrowUp"?1:0))%sug.length;[...$("ac").querySelectorAll("[data-i]")].forEach((l,i)=>l.setAttribute("aria-selected",i===sel));$("q").setAttribute("aria-activedescendant","mh-o"+sel)}else if(ev.key==="Escape")open(false)});
   $("f").addEventListener("submit",(ev)=>{ev.preventDefault();if(sel>=0&&!$("ac").hidden)pick(sug[sel]);else commit();land();up()});

@@ -40,6 +40,13 @@ import { PASS_LOGO } from "./pass-one.js";
 /* Dec 29 2026: the sheet opens on trains, not Santa: its tip, the examples it types and the tiles are train pages. What
    is on near the reader and what families are searching are Christmas events, so they rest too. For Christmas 2027: false. */
 export const SS_TRAINS_FIRST = true;
+/* Dec 30 2026 (Matt: "the city guides are still in search. We have 410d all those pages so all christmas events,
+   christmas eve services everything christmas needs to be removed"). false: search answers with train museums, train
+   experiences to book and Rally's pages, and nothing else. No city guides, events, Christmas trains, church services,
+   Christmas experiences, Christmas Live rows, trending searches, holiday hotel, flight, car, gift or decoration cards,
+   and no link to the Christmas finder (Enter and "search every..." go to /train-museums?q=). City names still work:
+   the guide list is only used to know where a city is. For Christmas 2027: true brings all of it back as it was. */
+export const SS_XMAS_ON = false || globalThis.RTT_SS_XMAS === true;   // the second half is only for tests: sitesearch.test.mjs keeps checking the Christmas search so it still works when this goes back to true
 export const SS_PAYWALL_ON = false;   // Dec 30 2026, Matt: "remove the limits on search completely". true brings the 2 free searches back
 export const SS_FREE = 2;
 export const SS_BONUS = 3;   // more searches for an email, once (Dec 16 2026)
@@ -189,7 +196,7 @@ export async function offersFor(env, toks, place, kind, day, opt) {
     let sql = `SELECT o.id AS id, o.provider AS pv, o.name AS name, o.place AS place, o.price_text AS price, o.image AS img, o.duration AS dur, o.company AS co, o.currency AS cur, o.basis AS bs, a.price_low AS lo, o.lat AS lat, o.lng AS lng, a.next_open AS nx
       FROM offers o JOIN offer_avail a ON a.offer_id = o.id
       WHERE o.status = 'live' AND a.open_days > 0 AND a.next_open >= ?1`
-      + (opt.trains ? ` AND (' ' || o.kinds || ' ') LIKE '% train %'` : ` AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`);
+      + (opt.trains ? ` AND (' ' || o.kinds || ' ') LIKE '% train %'` + (opt.noXmas ? ` AND (' ' || o.kinds || ' ') LIKE '% nonxmas %'` : ``) : ` AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`);
     const b = [day];
     if (place && place.lat != null) { const r0 = opt.trains ? 1.2 : 0.7; sql += ` AND o.lat BETWEEN ?2 AND ?3 AND o.lng BETWEEN ?4 AND ?5`; b.push(place.lat - r0, place.lat + r0, place.lng - r0 * 1.4, place.lng + r0 * 1.4); }
     else { if (!toks.length) return []; toks.slice(0, 4).forEach((t, i) => { sql += ` AND (lower(o.name) LIKE ?${b.length + 1} OR lower(COALESCE(o.place,'')) LIKE ?${b.length + 1} OR lower(o.kinds) LIKE ?${b.length + 1})`; b.push(`%${t}%`); }); }
@@ -392,7 +399,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v8/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}/${encodeURIComponent(norm(raw))}`;
+  const key = `https://rtt-ss.internal/v9/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}/${encodeURIComponent(norm(raw))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -440,6 +447,9 @@ export async function siteSearchJson(request, env, ctx, deps) {
     else if (cf.latitude != null) { pt = { lat: +cf.latitude, lng: +cf.longitude }; where = cf.city || ""; }
   }
 
+  // Dec 30 2026: with Christmas off the place is only a name and a spot on the map: no link to its (gone) guide, no counts
+  if (!SS_XMAS_ON && placeOut) placeOut = { nm: placeOut.nm, u: "", ...(placeOut.area ? { area: 1 } : {}), ...(placeOut.town ? { town: 1 } : {}), ...(placeOut.zip ? { zip: placeOut.zip } : {}) };
+
   /* Dec 29 2026 (Matt: "ok connect to search"): train museums from the database (src/museum-search.js), read while the
      events are. It answers "dog friendly train rides", "sleep in a caboose", "4-8-4", misspelled names and old names.
      No answer in 1.8 seconds, or an error: the list in museum-index.js, as before. */
@@ -451,10 +461,11 @@ export async function siteSearchJson(request, env, ctx, deps) {
 
   const offerToks = words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w)));
   const T1 = Date.now();
-  const ex0P = offersFor(env, kind === "train" && pt ? [] : offerToks, pt, kind === "train" ? "" : kind, day, { keep: 1 });
-  const xtP = offersFor(env, pt ? [] : (kind === "train" ? ["train"] : offerToks), pt, "", day, { trains: 1, skipP: ex0P.then((r) => (r || []).map((o) => o.co).filter(Boolean)) });
+  const ex0P = SS_XMAS_ON ? offersFor(env, kind === "train" && pt ? [] : offerToks, pt, kind === "train" ? "" : kind, day, { keep: 1 }) : Promise.resolve([]);
+  const xtP = offersFor(env, pt ? [] : (kind === "train" ? ["train"] : offerToks), pt, "", day, { trains: 1, noXmas: !SS_XMAS_ON, skipP: ex0P.then((r) => (r || []).map((o) => o.co).filter(Boolean)) });
   let ev = [], tr = [], ch = [];
-  if (pt) {
+  if (!SS_XMAS_ON) { /* no events, Christmas trains or services */ }
+  else if (pt) {
     const nu = new URL(request.url); nu.pathname = "/christmas-events-for-kids/near.json"; nu.search = "";
     nu.searchParams.set("lat", pt.lat.toFixed(1)); nu.searchParams.set("lng", pt.lng.toFixed(1));
     if (kind && kind !== "train" && kind !== "eve") nu.searchParams.set("kind", kind);
@@ -496,8 +507,8 @@ export async function siteSearchJson(request, env, ctx, deps) {
   const ex = (ex0 || []).map(({ co, ...o }) => o);
 
   // guides: the named place first, then other matches; with only a kind or "near me", the closest guides
-  let g = town ? [] : M.filter((m) => m.e.k === "city" || m.exact).slice(0, 4).map((m) => ({ u: m.e.u, nm: m.e.label, n: m.e.n, f: m.e.f, k: m.e.k }));
-  if (!g.length && pt) {
+  let g = !SS_XMAS_ON || town ? [] : M.filter((m) => m.e.k === "city" || m.exact).slice(0, 4).map((m) => ({ u: m.e.u, nm: m.e.label, n: m.e.n, f: m.e.f, k: m.e.k }));
+  if (SS_XMAS_ON && !g.length && pt) {
     g = G.filter((e) => e.k === "city" && e.lat != null && e.n > 0).map((e) => ({ e, d: miles(pt, e) })).filter((x) => x.d < 300)
       .sort((a, b) => a.d - b.d).filter((x, i) => x.d < 120 || i < 2).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
   }
@@ -508,12 +519,12 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if ((pg.length || mu.top) && !pt) { ev = []; tr = []; }
   if (adFree) { const i = pg.findIndex((x) => x.u === "/ad-free"); const a = i >= 0 ? pg.splice(i, 1)[0] : { u: "/ad-free", nm: PAGES.find((x) => x[0] === "/ad-free")[1], m: PAGES.find((x) => x[0] === "/ad-free")[2] };
     pg.unshift(Object.assign({}, a, { top: 1 })); ev = []; tr = []; ch = []; ex.length = 0; xt.length = 0; g.length = 0; mu = { rows: [], top: false }; }
-  const hot = !toks.length && near ? await within(trending(env), 400, []) : undefined;
+  const hot = SS_XMAS_ON && !toks.length && near ? await within(trending(env), 400, []) : undefined;
   // Dec 14 2026: where the results are, for the Stay22 hotel row (two decimals is about a kilometer)
   const geo = pt ? { lat: Math.round(pt.lat * 100) / 100, lng: Math.round(pt.lng * 100) / 100, nm: placeOut ? String(placeOut.nm).replace(/^ZIP \d+$/, "") : where !== "you" ? where : "" } : null;
   const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, when, geo, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt, pg, mu: mu.rows, ...(mu.top ? { mt: 1 } : {}), ...(mu.answer ? { ma: mu.answer } : {}), hot };
   const T2 = Date.now();
-  try { await addLive(out, ctx, Object.assign({}, deps, globeP ? { getGlobe: () => globeP } : {}, { liveWait: 250 })); } catch (e) { console.log("ss live", e && e.message); }
+  if (SS_XMAS_ON) try { await addLive(out, ctx, Object.assign({}, deps, globeP ? { getGlobe: () => globeP } : {}, { liveWait: 250 })); } catch (e) { console.log("ss live", e && e.message); }
   tm.live = Date.now() - T2;
   tm.all = Date.now() - T0; out.t = tm;   // where the time went, for checking speed live
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": `public, max-age=${muOld ? 60 : near ? 600 : 1800}` } })).catch(() => { }));
@@ -645,7 +656,7 @@ function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= 
 
 export const SS_JS = String.raw`${BK_TRACK}
 (function(){'use strict';
-var d=document,w=window,HUB='/christmas-events-for-kids',API='${SS_PATH}',LOG='/rtt/search-log',REQ='/rtt/search-request';
+var d=document,w=window,XM=${SS_XMAS_ON ? 1 : 0},HUB=XM?'/christmas-events-for-kids':'/train-museums',API='${SS_PATH}',LOG='/rtt/search-log',REQ='/rtt/search-request';
 var BONUS=${SS_BONUS},PWL='${PASS_LOGO}',PW=${SS_PAYWALL_ON?1:0},FREE=${SS_FREE},PASS='${SS_PASS_HREF}',PWP='${PW_PRICE}',MEM,memP;
 var IC=${JSON.stringify(SVG)};
 function ic(n,c){return '<svg class="'+(c||'s-i')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
@@ -843,12 +854,12 @@ function moreShow(){mT=0;if(!root||root.hidden||!lsEl||!moreB)return;if(lsEl.scr
 function build(){
  var st=d.createElement('style');st.id='rtt-ss-css';st.textContent=CSS;d.head.appendChild(st);
  root=d.createElement('div');root.className='s-r';root.hidden=true;
- root.innerHTML='<div class="s-sc" data-ss-x></div><div class="s-p" role="dialog" aria-modal="true" aria-labelledby="rtt-ss-h"><h2 id="rtt-ss-h" class="s-vh">Search Christmas events, trains and services</h2>'+
+ root.innerHTML='<div class="s-sc" data-ss-x></div><div class="s-p" role="dialog" aria-modal="true" aria-labelledby="rtt-ss-h"><h2 id="rtt-ss-h" class="s-vh">'+(XM?'Search Christmas events, trains and services':'Search train museums, train rides and Rally')+'</h2>'+
  '<form class="s-bar" role="search" action="'+HUB+'" method="get">'+ic('search')+
  '<label for="rtt-ss-q" class="s-vh">Search by city, ZIP code, or what you are looking for</label>'+
  '<input id="rtt-ss-q" class="s-in" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="rtt-ss-l" aria-describedby="rtt-ss-hint" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="'+(w.matchMedia&&w.matchMedia('(min-width:641px)').matches?'Try a city, ZIP code, Santa or trains':'City, ZIP, Santa or trains')+'">'+
  '<button type="button" class="s-b" data-ss-clr hidden aria-label="Clear search">'+ic('x')+'</button>'+
- '<button type="button" class="s-nm" data-ss-nm aria-pressed="false" aria-label="Show results near me">'+ic('locate')+'<span class="s-nml">Near me</span><span class="s-nmw" hidden></span><span class="s-nmm">Show Christmas events near me</span></button>'+
+ '<button type="button" class="s-nm" data-ss-nm aria-pressed="false" aria-label="Show results near me">'+ic('locate')+'<span class="s-nml">Near me</span><span class="s-nmw" hidden></span><span class="s-nmm">'+(XM?'Show Christmas events near me':'Show train museums near me')+'</span></button>'+
  '<button type="button" class="s-b" data-ss-x aria-label="Close search"><span class="s-k" aria-hidden="true">Esc</span><span class="s-cx">Cancel</span></button></form>'+
  '<div class="s-prog" aria-hidden="true"><i></i></div>'+
  '<p id="rtt-ss-hint" class="s-vh">Results appear as you type. Use the up and down arrow keys to move through them and Enter to open one.</p>'+
@@ -929,7 +940,7 @@ function group(id,label,inner,cls,act,gc){return inner?'<div class="s-g'+(gc||''
 function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '<span class="s-dt s-dt--now" aria-hidden="true"><b>'+(e&&e>td&&!one?'Now':'Today')+'</b></span>';var t=new Date(s+'T12:00:00');return '<span class="s-dt" aria-hidden="true"><b>'+MON[t.getMonth()]+'</b><i>'+t.getDate()+'</i></span>'}
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
-var FLY='https://kiwi.tpk.lv/SjZdSmVi',CAR='https://getrentacar.tpk.lv/HtL7PS1C',LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',DECOR='/gift-guides/best-christmas-decorations',DECOR_RX=/\b(decorat\w*|ornaments?|wreaths?|garlands?|tree\s*toppers?|stockings?|tinsel|mantel)\b/i,GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
+var FLY='https://kiwi.tpk.lv/SjZdSmVi',CAR='https://getrentacar.tpk.lv/HtL7PS1C',LIVE='/christmas-live-around-the-world',GIFTS=XM?'/best-christmas-gifts-for-kids':'/best-train-gifts-for-kids',GIFTL=XM?'Christmas gifts for kids':'Train gifts for kids',DECOR='/gift-guides/best-christmas-decorations',DECOR_RX=/\b(decorat\w*|ornaments?|wreaths?|garlands?|tree\s*toppers?|stockings?|tinsel|mantel)\b/i,GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
 var QUICK=[['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
 var HERO='Christmas trains and experiences',PRE=null,PREst=0,phT=0,phN=0;
 // Dec 14 2026 (Matt: "make it even more engaging"): the empty sheet shows what is on near the reader this weekend
@@ -945,7 +956,7 @@ function phStart(){if(!input||phT||input.value||(w.matchMedia&&w.matchMedia('(pr
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
  if(${SS_TRAINS_FIRST?1:0}){h='<p class="s-tip" role="presentation">Type your <b>city</b> or <b>ZIP code</b> to see what is near you, or a name, like <b>Strasburg</b>, <b>steam trains</b> or <b>Amtrak</b>.</p>';
   h+='<div class="s-g s-hg" role="group" aria-label="Featured"><a class="s-o s-hero" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="page" data-i="'+(i++)+'" href="/train-museums?show=rides#find" tabindex="-1"><span class="s-hx" aria-hidden="true">'+ic('train')+'</span><span class="s-t"><span class="s-hk">Near you</span><span class="s-on">Find a train to ride</span><span class="s-om">Type your town and see the closest ones</span></span><span class="s-hgo" aria-hidden="true">'+ic('arrow')+'</span></a></div>';
-  [['/train-museums','Train museums','pin'],['/amtrak-routes-with-kids','Amtrak with kids','train'],['/train-trips-with-kids','Train trips with kids','cal'],['/christmas-train-rides','Christmas trains','star'],['/coloring-pages','Free coloring pages','tag'],['/the-book','The book','gift']].forEach(function(x){c+=opt('page',i++,x[0],box(x[2]),esc(x[1]),'','','')});
+  [['/train-museums','Train museums','pin'],['/amtrak-routes-with-kids','Amtrak with kids','train'],['/train-trips-with-kids','Train trips with kids','cal'],['/christmas-train-rides','Christmas trains','star'],['/coloring-pages','Free coloring pages','tag'],['/the-book','The book','gift']].filter(function(x){return XM||!/christmas/.test(x[0])}).forEach(function(x){c+=opt('page',i++,x[0],box(x[2]),esc(x[1]),'','','')});
   h+=group('quick','Popular',c,'s-qk');
   if(r.length){var r2='';r.forEach(function(q){r2+=opt('recent',i++,HUB+'?q='+encodeURIComponent(q),box('clock'),esc(q),'','',' data-ss-q="'+esc(q)+'"')});h+=group('recent','Recent',r2,'','<button type="button" data-ss-rclr>Clear</button>')}
   list.innerHTML=h;busy(0);fbar.hidden=true;LJ=null;index();say('');if(ask)ask.innerHTML='';return}
@@ -956,7 +967,7 @@ function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
   h+=group('pv',(wk.length>=2?'This weekend near ':'Coming up near ')+esc(PRE.where),pv)}
  h+='<div class="s-g s-hg" role="group" aria-label="Featured"><a class="s-o s-hero" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="quick" data-i="'+(i++)+'" href="'+esc(HUB+'?q=train near me')+'" data-ss-q="train" data-ss-near data-ss-fl="all" data-ss-lbl="'+HERO+'" tabindex="-1"><span class="s-hx" aria-hidden="true">'+ic('train')+'</span><span class="s-t"><span class="s-hk">Book near you</span><span class="s-on">'+HERO+'</span><span class="s-om">Santa trains, lights cruises, sleigh rides and more</span></span><span class="s-hgo" aria-hidden="true">'+ic('arrow')+'</span></a></div>';
  QUICK.forEach(function(x){c+=opt('quick',i++,HUB+'?q='+encodeURIComponent((x[0]||'')+' near me'),box(x[3]),esc(x[2]),'','',' data-ss-q="'+x[0]+'" data-ss-near data-ss-fl="'+x[1]+'" data-ss-lbl="'+esc(x[2])+'"')});
- c+=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','','',' data-ss-lbl="Christmas gifts for kids"');
+ c+=opt('gifts',i++,GIFTS,box('gift'),GIFTL,'','',' data-ss-lbl="'+GIFTL+'"');
  h+=group('quick','Popular',c,'s-qk');
  if(PRE&&PRE.hot&&PRE.hot.length){var hc='';PRE.hot.forEach(function(x){hc+=opt('quick',i++,HUB+'?q='+encodeURIComponent(x.q),box('search'),esc(x.nm),'','',' data-ss-q="'+esc(x.q)+'" data-ss-lbl="trending"')});h+=group('hot','Families are searching',hc,'s-qk')}
  if(r.length){var rr='';r.forEach(function(q){rr+=opt('recent',i++,HUB+'?q='+encodeURIComponent(q),box('clock'),esc(q),'','',' data-ss-q="'+esc(q)+'"')});h+=group('recent','Recent',rr,'','<button type="button" data-ss-rclr>Clear</button>')}
@@ -981,16 +992,16 @@ function nearMe(){var q=input.value.trim();if(!FINE)try{input.blur()}catch(e){}q
  navigator.geolocation.getCurrentPosition(function(p){nmb.removeAttribute('aria-busy');GEO={lat:p.coords.latitude,lng:p.coords.longitude};track('site_search_locate',{ok:1,from:'near_me'});if(nmb.getAttribute('aria-pressed')==='true')run(q,true)},function(){nmb.removeAttribute('aria-busy');track('site_search_locate',{ok:0,from:'near_me'})},{maximumAge:6e5,timeout:8000})}
 function locate(o){if(!navigator.geolocation)return;var on=o.querySelector('.s-on');if(on)on.textContent='Finding your location';say('Finding your location');busy(1);
  navigator.geolocation.getCurrentPosition(function(p){GEO={lat:p.coords.latitude,lng:p.coords.longitude};track('site_search_locate',{ok:1});run(LQ,true)},function(){busy(0);if(on)on.textContent='Location is off. Type your city or ZIP code instead.';say('Location is not available. Type your city or ZIP code instead.');track('site_search_locate',{ok:0});input.focus()},{maximumAge:6e5,timeout:8000})}
-function fail(q){busy(0);askArea(q,false);list.innerHTML='<p class="s-nt">Quick results are taking a moment. Press Enter to search every guide.</p><div role="presentation">'+opt('all',0,HUB+'?q='+encodeURIComponent(q),box('search'),'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';index();setAct(0,false);say('Press Enter to search every guide.')}
+function fail(q){busy(0);askArea(q,false);list.innerHTML='<p class="s-nt">Quick results are taking a moment. Press Enter to search every '+(XM?'guide':'train museum')+'.</p><div role="presentation">'+opt('all',0,HUB+'?q='+encodeURIComponent(q),box('search'),(XM?'Search every guide for \u201c':'Search all 650 train museums for \u201c')+esc(q)+'\u201d','','','','s-all')+'</div>';index();setAct(0,false);say('Press Enter to search every '+(XM?'guide':'train museum')+'.')}
 function askArea(q,open){if(!ask)return;if(open){askForm(q,false);return}
  ask.innerHTML='<button type="button" class="s-ak" data-ss-ask>'+ic('locate')+'<span>Can\u2019t find what you\u2019re looking for?<small>Tell us and we\u2019ll find it for you.</small></span></button>'}
 function askForm(q,focus){var em=store('rtt_ss_email')||'';
  ask.innerHTML='<form class="s-af" novalidate aria-labelledby="rtt-ss-ah"><h3 id="rtt-ss-ah">Can\u2019t find it? We\u2019ll find it for you.</h3>'+
  '<p>Tell us what you\u2019re looking for. We read every request and email you what we find.</p>'+
- '<label for="rtt-ss-aw">What are you looking for?</label><textarea id="rtt-ss-aw" rows="2" maxlength="600" placeholder="For example: a Santa train near Fort Worth on Dec 19">'+esc(q||'')+'</textarea>'+
+ '<label for="rtt-ss-aw">What are you looking for?</label><textarea id="rtt-ss-aw" rows="2" maxlength="600" placeholder="'+(XM?'For example: a Santa train near Fort Worth on Dec 19':'For example: a steam train ride near Fort Worth')+'">'+esc(q||'')+'</textarea>'+
  '<label for="rtt-ss-ae">Your email</label><input id="rtt-ss-ae" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" value="'+esc(em)+'" aria-describedby="rtt-ss-aer">'+
  '<p class="s-er" id="rtt-ss-aer" hidden></p>'+
- '<label class="s-cb"><input type="checkbox" id="rtt-ss-anl"><span>Also send me free Christmas picks for my area</span></label>'+
+ '<label class="s-cb"><input type="checkbox" id="rtt-ss-anl"><span>'+(XM?'Also send me free Christmas picks for my area':'Also send me train ideas for my area')+'</span></label>'+
  '<input type="text" name="hp" class="s-vh" tabindex="-1" autocomplete="off" aria-hidden="true">'+
  '<button type="submit" class="s-sb">Send request</button>'+
  '<p class="s-fine">We only use your email to reply, unless you tick the box. <a href="/privacy">Privacy</a></p></form>';
@@ -1065,13 +1076,13 @@ function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(
  var pg='';(j.pg||[]).forEach(function(x){pg+=opt('page',i++,x.u,box(/^mailto:/.test(x.u)?'mail':'star'),mark(x.nm,q),x.m||'','','',x.top?'s-top':'')});
  var mu='';(j.mu||[]).forEach(function(x){mu+=opt('museum',i++,x.u,box('train'),mark(x.nm,q),[x.town,mi(x.mi),x.r?'Train rides':'',x.w].filter(Boolean).join(' \u00b7 '),'','','s-mu')});
  if(mu&&j.ma)mu=opt('museum_answer',i++,j.ma.u,box('star'),esc(j.ma.t),j.ma.a,'','','s-top s-ma')+mu;
- var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
+ var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),GIFTL,XM?'Gift ideas by age, picked by Rally':'Every kind of train gift, picked by Rally','','','s-top');
  total=i;
- var gp='',dl=dleft();if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift?<span class="s-gx2"> Our picks for kids</span>','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
- var G={g:group('g',j.place&&!near?(j.place.u?'':'City guides near '+esc(j.place.nm)):near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
+ var gp='',dl=XM?dleft():0;if(!gf&&(g||ev||tr||ex)&&dl>0&&j.kind!=='eve')gp='<div role="presentation">'+opt('gift_promo',i++,GIFTS,box('gift'),'Still need a gift?<span class="s-gx2"> Our picks for kids</span>','The best Christmas gifts for ages 1 to 10','<span class="s-tg s-tg--days">'+(dl===1?'1 day left':dl+' days left')+'</span>','','s-gpo')+'</div>';
+ var G={g:group('g',j.place&&!near?(j.place.u?'':'City guides near '+esc(j.place.nm)):near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+(XM?'More Train Experiences to Book':'Train Experiences to Book')+nr,xt,'','',' s-gx s-gt')};
  G.pg=group('pg','On Rally',pg);G.mu=group('mu',j.mt?'Train museums':'Train museums'+nr,mu);
- if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
- if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
+ if(XM&&j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
+ if(XM&&j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
  if(gf)h+=group('gifts','Gift ideas',gf);
  // Dec 14 2026 (Matt: "make the mobile experience better"): the gift, hotel and decorations cards sit in one box. On a
  // computer they stack as before (gift, hotel, decorations); on a phone gift and decorations share a row and the hotel
@@ -1088,14 +1099,14 @@ function render(q,j,near,refilter){var pk=near?'near '+key(q||''):key(q||'');if(
  var fn=new Date(),pf='',NT='<span class="s-vh"> (opens in a new tab)</span>',NA=' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo';
  // Dec 16 2026 (Matt: "make it better"): flight and rental car share one row, like gift and decorations, so the promo
  // box is a row shorter and the first result comes up sooner
- if(j.kind!=='eve'&&(g||ev||tr||ex)&&(fn.getMonth()===11||(fn.getMonth()===0&&fn.getDate()<=1)))pf='<div class="s-pr-t" role="presentation">'+
+ if(XM&&j.kind!=='eve'&&(g||ev||tr||ex)&&(fn.getMonth()===11||(fn.getMonth()===0&&fn.getDate()<=1)))pf='<div class="s-pr-t" role="presentation">'+
   opt('flight',i++,FLY,box('plane'),'Need a <span class="s-gx2">last minute </span>flight?','Cheap flights home for the holidays',NT,NA,'s-gpo')+
   opt('car',i++,CAR,box('car'),'Need a rental car?','For your Christmas and New Year\u2019s trips',NT,NA,'s-gpo')+'</div>';
  if(pv||ph||pd||pf)h+='<div class="s-prw'+(pv&&pd?' s-pr2':'')+'" role="presentation">'+pv+ph+pf+pd+'</div>';
- (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.kind==='train'?['tr','g','ev','xt','ex','ch','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).reduce(function(o,k){if(k==='pg'&&!j.mt)o.push('mu');o.push(k);return o},j.mt?['mu']:[]).forEach(function(k){h+=G[k]});
- if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
+ (j.kind==='eve'?['ch','g','ev','ex','tr','xt','pg']:j.kind==='train'?['tr','g','ev','xt','ex','ch','pg']:j.place?['g','ev','ex','tr','xt','ch','pg']:['pg','g','ev','ex','tr','xt','ch']).reduce(function(o,k){if(k==='pg'&&!j.mt&&XM)o.push('mu');o.push(k);return o},j.mt||!XM?['mu']:[]).forEach(function(k){h+=G[k]});
+ if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. '+(XM?'Try a city, a ZIP code or a kind of event, or search every guide.':'Try a city, a ZIP code or the name of a museum or railroad.')+'</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
- h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';
+ h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?(XM?'See everything near you':'See every train museum near you'):(XM?'Search every guide for \u201c':'Search all 650 train museums for \u201c')+esc(q)+'\u201d','','','','s-all')+'</div>';
  list.innerHTML=(total&&!pageOnly(j)?leftLine():'')+h;index();if(!refilter&&lsEl)lsEl.scrollTop=0;if(!refilter&&total)setTimeout(pullFirst,0);
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;if(total)spend(pk,j);logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
