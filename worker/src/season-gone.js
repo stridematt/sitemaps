@@ -19,6 +19,9 @@ export const EVE_SEGS = new Set(["christmas-eve-services", "christmas-eve-servic
 // Belgian Christmas Eve services collection that the services list had missed. Backed up in backups/christmas-fr-de-be-2026.
 // Dec 30 2026 (Matt: "410 the merry christmas language, christmas live, and tracker"; the train pages stay as they are)
 export const EXTRA_PAGES = new Set(["/merry-christmas-in-different-languages", "/christmas-live-around-the-world", "/christmas-live-press-release", "/christmas-eve-tracker"]);
+// Dec 30 2026 (Matt: "i dont think we need these", then "yes"): the Christmas trains this-weekend page of every state.
+// Only these: the state pages, ride pages and the hub stay exactly as they are; links to these pages come out of them.
+export const TRAIN_WEEKEND = /^\/christmas-train-rides\/[a-z0-9-]+\/this-weekend$/;
 export const MORE_SEGS = new Set(["noel-avec-les-enfants", "weihnachten-mit-kindern", "kerstavond-noel-belgie-belgique", "kirchen-in-deutschland", "eglises-france", "kyrkor-sverige", "kirker-norge", "kirker-danmark", "kirkot-suomi", "gudstjanst-julafton-sverige", "kerken-eglises-belgie", "kirchen-schweiz", "kerken-nederland", "gudstjeneste-julaften-norge", "kostely-cesko", "kirchen-oesterreich", "koscioly-polska", "jouluaaton-jumalanpalvelukset-suomi", "gudstjeneste-juleaften-danmark", "eglises-quebec", "kyokai-nihon", "kerkdiensten-kerstavond-nederland", "bohosluzby-stedry-den-cesko", "iglesias-espana", "chiese-italia", "biserici-romania"]);   // Dec 30 2026 (Matt: "all church and christmas eve pages in all languages need to be backed up and 410"): every other country's church and Christmas Eve collection
 export const EVE_PAGES = new Set(["/christmas-eve-services-near-me", "/add-christmas-eve-service", "/update-christmas-eve-service", "/list-your-christmas-event", "/update-your-christmas-event-listing", "/remove-your-christmas-event-listing", "/referencer-votre-evenement-de-noel", "/modifier-votre-fiche-evenement-de-noel", "/retirer-votre-fiche-evenement-de-noel", "/how-we-verify-christmas-events"]);   // Dec 30 2026 (Matt): plus the event listing forms (English and French) and how we verified events
 export const GONE_KEEP = new Set([]);   // Dec 29 2026 (Matt: "410 all of these pages"): the 19 train events went too, so nothing under /christmas-events/ is live
@@ -37,6 +40,7 @@ export function isGone(path) {
   if (p === "/christmas-events" || p.startsWith("/christmas-events/")) return true;
   if (p === "/christmas-events-for-kids" || p.startsWith("/christmas-events-for-kids/")) return true;
   const s = p.split("/")[1] || "";
+  if (TRAIN_WEEKEND.test(p)) return true;
   if (EXTRA_PAGES.has(p) || s === "merry-christmas" || s === "merry-christmas-1") return true;
   if (MORE_SEGS.has(s) || (s.endsWith("-1") && MORE_SEGS.has(s.slice(0, -2)))) return true;
   if (EVE_PAGES.has(p) || EVE_SEGS.has(s) || (s.endsWith("-1") && EVE_SEGS.has(s.slice(0, -2)))) return true;
@@ -88,7 +92,7 @@ function goneHref(h) { const m = HREF.exec(String(h || "").replace(/&amp;/g, "&"
 
 // links in kept pages: outside scripts and styles only, so page code is never touched
 export function goneLinks(html) {
-  if (!SEASON_GONE || !html || !/christmas-events|-events\//.test(html) && !/href="[^"]*-events"/.test(html)) return html;
+  if (!SEASON_GONE || !html) return html;   // Dec 30 2026: no quick skip, gone pages now span many sections (churches, services, train weekends)
   const parts = String(html).split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<template\b[\s\S]*?<\/template>)/i);
   for (let i = 0; i < parts.length; i += 2) parts[i] = goneLinksText(parts[i]);
   return parts.join("");
@@ -101,6 +105,7 @@ export function goneLinksText(s) {
     const attrs = a + " " + b;
     // a card that is all link: the card goes
     if (/class="[^"]*(?:card|tile|rtt-xl__card|rtt-ride-near)/.test(attrs)) return "";
+    if (TRAIN_WEEKEND.test(String(h).replace(/^https?:\/\/(?:www\.)?rallytakesthetrain\.com/i, "").split(/[?#]/)[0].replace(/\/$/, ""))) return "";   // a this-weekend train link goes whole
     return inner;   // anything else: the words stay, the link goes
   });
 }
