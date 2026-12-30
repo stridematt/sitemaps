@@ -1,0 +1,92 @@
+[
+{
+"change_id": 1,
+"at": "2026-12-03",
+"church_id": null,
+"what": "research_note",
+"detail": "Re-checked all 25 church websites. Confirmed Open Table, Grace, Bidwell and Redeemer on their own event pages or newsletter. Moved St. Augustine of Canterbury Anglican to unconfirmed because it has not posted 2026 times. Added Neighborhood Church and Evangelical Free Church, which hold candlelight services on December 23. Added Christmas events from December 6 to 23.",
+"source": "research run (Chico pilot)",
+"run_id": null
+},
+{
+"change_id": 2,
+"at": "2026-11-16",
+"church_id": null,
+"what": "research_note",
+"detail": "First full check of the 25 churches. Five were listed as confirmed for 2026.",
+"source": "research run (Chico pilot)",
+"run_id": null
+},
+{
+"change_id": 3,
+"at": "2026-12-03",
+"church_id": "mountain-life-church-wolcott-us",
+"what": "service_added",
+"detail": "Added the 7:00 PM candlelight service (full schedule 1, 3, 5, 7 PM Mountain Time) to the church page and the Colorado smaller-towns roundup",
+"source": "email from Mountain Life Church Lead Pastor",
+"run_id": null
+},
+{
+"change_id": 4,
+"at": "2026-12-03",
+"church_id": "calvary-church-new-york-ny",
+"what": "suppressed",
+"detail": "Website on file (calvarygr.org) belongs to Calvary Church in Grand Rapids, MI. Times removed; needs the right New York church identified.",
+"source": "research run",
+"run_id": null
+},
+{
+"change_id": 5,
+"at": "2026-12-03",
+"church_id": "prince-of-peace-lutheran-church-new-york-ny",
+"what": "suppressed",
+"detail": "poplutheran.org is Prince of Peace Lutheran Church in Gaithersburg, MD, not a New York church. Removed Dec 4 until the right church is found.",
+"source": "research run",
+"run_id": null
+},
+{
+"change_id": 6,
+"at": "2026-12-03",
+"church_id": "saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny",
+"what": "suppressed",
+"detail": "Duplicate of saint-augustine-saint-francis-xavier-brooklyn-ny (same parish, two Squarespace pages). Its page 301-redirects there (RTT_REDIRECTS, Dec 7 2026).",
+"source": "research run",
+"run_id": null
+},
+{
+"change_id": 7,
+"at": "2026-12-03",
+"church_id": "prince-of-peace-lutheran-church-new-york-ny",
+"what": "suppressed",
+"detail": "Website on file (poplutheran.org) belongs to Prince of Peace Lutheran Church in Gaithersburg, MD (phone 301-869-3666). Times removed until the Cambria Heights church is identified.",
+"source": "research run",
+"run_id": null
+},
+{
+"change_id": 8,
+"at": "2026-12-03",
+"church_id": "danish-seamens-and-expatriate-church-new-york-dskny-new-york-ny",
+"what": "suppressed",
+"detail": "Duplicate of danish-seamens-church-brooklyn-ny, the church page made Dec 7 2026.",
+"source": "research run",
+"run_id": null
+},
+{
+"change_id": 9,
+"at": "2026-12-07",
+"church_id": "christ-church-nyc-new-york-ny",
+"what": "suppressed",
+"detail": "Christ Church NYC (christchurchnyc.com, 111 East 87th Street) had posted no 2026 Christmas Eve times on Dec 7, 2026. The 5 PM listing on the old page was never confirmed, so it is removed.",
+"source": "research run",
+"run_id": null
+},
+{
+"change_id": 10,
+"at": "2026-12-07",
+"church_id": "prince-of-peace-lutheran-church-new-york-ny",
+"what": "suppressed",
+"detail": "Website on file (poplutheran.org) belongs to Prince of Peace Lutheran Church in Gaithersburg, MD. The Cambria Heights church (225-17 115th Avenue) has no website found and no 2026 times posted as of Dec 7, 2026; address and location corrected.",
+"source": "research run",
+"run_id": null
+}
+]
