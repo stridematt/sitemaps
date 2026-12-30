@@ -61,7 +61,8 @@ import { rallyOut } from "./rally-out.js";   // Dec 24 2026: a tap on a church l
 import { passpopInject } from "./passpop.js";   // Dec 16 2026: the pass pop-up (docs/pass-popup.md)
 import { adsenseOff, asScrub, AS_SINCE } from "./adsense-off.js";
 import { cmpClear } from "./cmp-clear.js";   // Dec 18 2026   // Dec 18 2026: AdSense off at Mediavine launch
-import { passOpen } from "./pass-one.js";   // Dec 17 2026: the pass sales page can be listed in search (passOpen)
+import { mailGate } from "./mailgate.js";   // Dec 30 2026: the sitewide email pop-up on outside links, off
+import { passOpen } from "./pass-one.js";  // Dec 17 2026: the pass sales page can be listed in search (passOpen)
 import { passCheck, PASS_PATH } from "./passcheck.js";   // Dec 16 2026: the pass check's light answer (docs/pass-check.md)
 import { giftpopInject, giftpopAsset, GIFTPOP_JS_PREFIX } from "./giftpop/index.js";   // Dec 13 2026: the Christmas gift pop-up (docs/gift-popup.md)
 import { giftPerf } from "./giftperf.js";   // Dec 13 2026: phone speed of the gift hub (hero photo priority, bands off screen)
@@ -12032,6 +12033,7 @@ function noAdTips(html) {
   return out;
 }
 function siteDietOnly(html, p) {
+  html = mailGate(html);   // Dec 30 2026 (Matt): no email pop-up on links to other sites (src/mailgate.js)
   if (isEveSection(p)) { try { html = eveAds(html, MV_NOHOUSE); html = rallyOut(html); } catch (e) { console.log("eve ads", e && e.message); } }
   return mvInject(cookieSlim(noSticky(noAdTips(html))).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
