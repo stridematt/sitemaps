@@ -1,6 +1,6 @@
 import { TRAIN_EVENT_REDIRECTS } from "./train-event-redirects.js";
 import { BF_REDIRECTS } from "./bf-redirects.js";
-import { isGone, goneResponse, goneSitemap, goneLinks } from "./season-gone.js";
+import { isGone, goneResponse, goneSitemap, goneLinks, archiveNoindex } from "./season-gone.js";
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, ukCitySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
@@ -14047,6 +14047,7 @@ var index_default = {
     try { out = await voiceFix(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await historyLinksOff(out); } catch (e) { }   // Dec 11 2026: no links to the retired Christmas history section
     try { out = await trainHubCard(out, new URL(request.url).pathname); } catch (e) { }   // Dec 11 2026: Europe card on the train rides hub
+    try { out = await archiveNoindex(out, new URL(request.url).pathname); } catch (e) { console.log("archive noindex", e && e.message); }   // Dec 30 2026: category and tag pages, noindex for every search engine
     // Dec 29 2026: links to the gone Christmas events pages come out of every page that stays (src/season-gone.js)
     try { if (out.status === 200 && /text\/html/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = goneLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = textRes(t2, { status: out.status, headers: h }); } } catch (e) { console.log("gone links", e && e.message); }
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched

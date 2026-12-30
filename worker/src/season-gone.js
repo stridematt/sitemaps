@@ -22,6 +22,16 @@ export const EXTRA_PAGES = new Set(["/merry-christmas-in-different-languages", "
 // Dec 30 2026 (Matt: "i dont think we need these", then "yes"): the Christmas trains this-weekend page of every state.
 // Only these: the state pages, ride pages and the hub stay exactly as they are; links to these pages come out of them.
 export const TRAIN_WEEKEND = /^\/christmas-train-rides\/[a-z0-9-]+\/this-weekend$/;
+// Dec 30 2026 (Matt: "do it", one clean sitemap for Google and Bing):
+// - category and tag pages (/blog/category/..., /museums/tag/...) only list other pages: noindex for every search engine,
+//   and out of every sitemap
+// - /home (a copy of the home page) and /shop/books (canonical /shop) out of every sitemap
+// - the Bing-only sitemap files are gone; /sitemap-bing.xml now lists the same files as /sitemap.xml, so the pages that
+//   are held from Google only (the international train pages) are in no sitemap. Those pages themselves do not change.
+export const ARCHIVE = /^\/[a-z0-9-]+\/(?:category|tag)\//;
+export function isArchive(path) { return ARCHIVE.test(String(path || "").split(/[?#]/)[0]); }
+const SITEMAP_DROP = new Set(["/home", "/shop/books"]);
+export const GONE_SITEMAPS = new Set(["/sitemap-bing-events.xml", "/sitemap-today-pages.xml"]);
 export const MORE_SEGS = new Set(["noel-avec-les-enfants", "weihnachten-mit-kindern", "kerstavond-noel-belgie-belgique", "kirchen-in-deutschland", "eglises-france", "kyrkor-sverige", "kirker-norge", "kirker-danmark", "kirkot-suomi", "gudstjanst-julafton-sverige", "kerken-eglises-belgie", "kirchen-schweiz", "kerken-nederland", "gudstjeneste-julaften-norge", "kostely-cesko", "kirchen-oesterreich", "koscioly-polska", "jouluaaton-jumalanpalvelukset-suomi", "gudstjeneste-juleaften-danmark", "eglises-quebec", "kyokai-nihon", "kerkdiensten-kerstavond-nederland", "bohosluzby-stedry-den-cesko", "iglesias-espana", "chiese-italia", "biserici-romania"]);   // Dec 30 2026 (Matt: "all church and christmas eve pages in all languages need to be backed up and 410"): every other country's church and Christmas Eve collection
 export const EVE_PAGES = new Set(["/christmas-eve-services-near-me", "/add-christmas-eve-service", "/update-christmas-eve-service", "/list-your-christmas-event", "/update-your-christmas-event-listing", "/remove-your-christmas-event-listing", "/referencer-votre-evenement-de-noel", "/modifier-votre-fiche-evenement-de-noel", "/retirer-votre-fiche-evenement-de-noel", "/how-we-verify-christmas-events"]);   // Dec 30 2026 (Matt): plus the event listing forms (English and French) and how we verified events
 export const GONE_KEEP = new Set([]);   // Dec 29 2026 (Matt: "410 all of these pages"): the 19 train events went too, so nothing under /christmas-events/ is live
@@ -40,7 +50,7 @@ export function isGone(path) {
   if (p === "/christmas-events" || p.startsWith("/christmas-events/")) return true;
   if (p === "/christmas-events-for-kids" || p.startsWith("/christmas-events-for-kids/")) return true;
   const s = p.split("/")[1] || "";
-  if (TRAIN_WEEKEND.test(p)) return true;
+  if (TRAIN_WEEKEND.test(p) || GONE_SITEMAPS.has(p)) return true;
   if (EXTRA_PAGES.has(p) || s === "merry-christmas" || s === "merry-christmas-1") return true;
   if (MORE_SEGS.has(s) || (s.endsWith("-1") && MORE_SEGS.has(s.slice(0, -2)))) return true;
   if (EVE_PAGES.has(p) || EVE_SEGS.has(s) || (s.endsWith("-1") && EVE_SEGS.has(s.slice(0, -2)))) return true;
@@ -83,8 +93,23 @@ export function goneResponse(request) {
 
 // sitemap files: every <url> whose address is gone comes out
 export function goneSitemap(xml) {
-  if (!SEASON_GONE || !xml || !xml.includes("</urlset>")) return xml;
-  return xml.replace(/[ \t]*<url>\s*<loc>https?:\/\/(?:www\.)?rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (b, p) => isGone(p.replace(/&amp;/g, "&")) ? "" : b);
+  if (!SEASON_GONE || !xml) return xml;
+  if (xml.includes("</sitemapindex>")) return xml.replace(/[ \t]*<sitemap>\s*<loc>https?:\/\/(?:www\.)?rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/sitemap>\s*/g, (b, p) => GONE_SITEMAPS.has(p) ? "" : b);
+  if (!xml.includes("</urlset>")) return xml;
+  return xml.replace(/[ \t]*<url>\s*<loc>https?:\/\/(?:www\.)?rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (b, p) => {
+    const q = p.replace(/&amp;/g, "&"), n = q.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+    return isGone(q) || isArchive(n) || SITEMAP_DROP.has(n) ? "" : b;
+  });
+}
+
+// category and tag pages: noindex for every search engine (links still followed)
+export async function archiveNoindex(resp, path) {
+  if (!SEASON_GONE || !isArchive(path) || resp.status !== 200 || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  const h = new Headers(resp.headers); h.set("x-robots-tag", "noindex, follow"); h.set("x-rtt-archive", "noindex"); h.delete("content-length");
+  let t = await resp.text();
+  t = t.replace(/<meta\s+name="(?:robots|googlebot)"[^>]*>/gi, "");
+  t = t.replace(/<head([^>]*)>/i, (m) => m + '<meta name="robots" content="noindex, follow">');
+  return new Response(t, { status: resp.status, headers: h });
 }
 
 const HREF = /^(?:https?:\/\/(?:www\.)?rallytakesthetrain\.com)?(\/[^"'\s]*)$/i;

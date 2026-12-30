@@ -47,3 +47,23 @@ test("links: menu item out, cards out, other links become words, scripts untouch
   assert.ok(o.includes("See events in Ohio and") && o.includes('href="/the-book"'));
   assert.ok(o.includes(`<script>var s='<a href="/christmas-events-for-kids">x</a>'</script>`));
 });
+
+test("clean sitemaps: category and tag pages, /home, /shop/books and the Bing-only files come out", async () => {
+  const { isArchive, archiveNoindex } = await import("../src/season-gone.js");
+  const u = (p) => `  <url>\n    <loc>https://www.rallytakesthetrain.com${p}</loc>\n  </url>\n`;
+  const x = `<?xml version="1.0"?><urlset>\n${u("/blog/category/Amtrak+With+Kids")}${u("/museums/tag/Military+Park")}${u("/home")}${u("/shop/books")}${u("/shop")}${u("/blog/amtrak-with-kids")}${u("/santa-trains/bluebell-sheffield-park")}</urlset>`;
+  const o = goneSitemap(x);
+  for (const p of ["/blog/category/", "/museums/tag/", ">https://www.rallytakesthetrain.com/home<", "/shop/books"]) assert.ok(!o.includes(p), p);
+  for (const p of ["/shop<", "/blog/amtrak-with-kids", "/santa-trains/bluebell-sheffield-park"]) assert.ok(o.includes(p), p);
+  const ix = `<sitemapindex><sitemap><loc>https://www.rallytakesthetrain.com/sitemap0.xml</loc></sitemap><sitemap><loc>https://www.rallytakesthetrain.com/sitemap-today-pages.xml</loc></sitemap><sitemap><loc>https://www.rallytakesthetrain.com/sitemap-bing-events.xml</loc></sitemap></sitemapindex>`;
+  const oi = goneSitemap(ix);
+  assert.ok(oi.includes("sitemap0.xml") && !oi.includes("today-pages") && !oi.includes("bing-events"));
+  assert.equal(isGone("/sitemap-bing-events.xml"), true);
+  assert.equal(isArchive("/blog/category/x"), true); assert.equal(isArchive("/blog/x"), false);
+  const r = await archiveNoindex(new Response('<html><head><meta name="googlebot" content="noindex, follow"><title>t</title></head></html>', { headers: { "content-type": "text/html", "x-robots-tag": "googlebot: noindex, follow" } }), "/blog/tag/trains");
+  const t = await r.text();
+  assert.equal(r.headers.get("x-robots-tag"), "noindex, follow");
+  assert.ok(t.includes('<meta name="robots" content="noindex, follow">') && !t.includes('name="googlebot"'));
+  const k = await archiveNoindex(new Response("<html><head></head></html>", { headers: { "content-type": "text/html" } }), "/santa-trains/bluebell-sheffield-park");
+  assert.equal(k.headers.get("x-robots-tag"), null);
+});
