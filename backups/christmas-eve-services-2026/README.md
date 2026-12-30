@@ -14,5 +14,5 @@ What is here:
 - `live_services.json`: the last counts (churches and times per city, guide and country).
 
 The full pages (each page twice: as Squarespace stores it, and as the public saw it with the times the Worker added;
-page content and structured data, without site chrome) are too big for git. They are the release asset
-`christmas-eve-services-pages-2026.jsonl.gz` on the release `christmas-eve-services-2026` of this repo.
+page content and structured data, without site chrome) are too big for git (135 MB). They are in
+`christmas-eve-services-pages-2026.jsonl.gz`, which Matt keeps outside the repo (sent to him on Dec 30 2026).
