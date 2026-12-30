@@ -9,6 +9,7 @@
    4. networkLine: one line on the Christmas train and Christmas Eve hubs with the same numbers, linking back.
    5. llmsNetwork: the same numbers as a short section of llms.txt / llms-full.txt. */
 const RTT = "https://www.rallytakesthetrain.com";
+export const NETWORK_OFF = true;   // Dec 30 2026: see networkLine
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -83,6 +84,9 @@ export function hubNetworkLd(html, N) {
 
 // Dec 29 2026: the events hub is gone for the season (src/season-gone.js), so the line names trains and churches only
 export function networkLine(N) {
+  // Dec 30 2026 (Matt): the Christmas Eve services section is gone (410) too, so the network line has nothing left to link
+  // but the train rides it sits on. It is off for the season.
+  if (NETWORK_OFF) return "";
   if (!netOk(N)) return "";
   return `<aside class="rtt-net" aria-label="Rally's Christmas network" style="box-sizing:border-box;max-width:1080px;margin:28px auto;padding:16px 20px;border-radius:16px;background:#fbf8f2;border:1px solid rgba(43,38,34,.08);color:#2b2622;font:600 15px/1.6 'Nunito',sans-serif;text-align:center">Part of Rally&rsquo;s Christmas network: <a href="/christmas-train-rides" style="color:#b8443a">${f(N.trains)} Christmas train rides</a> and <a href="/christmas-eve-services-near-me" style="color:#b8443a">Christmas Eve times at ${f(N.churches)} churches</a>. Updated ${esc(long(N.day))}.</aside>`;
 }
@@ -90,7 +94,7 @@ export function networkLine(N) {
 function netBlock(N) {
   return `## Christmas network by the numbers (updated ${long(N.day)})\n\n`
     + (N.trains ? `- ${f(N.trains)} Christmas train rides${N.trainStates ? ` in ${N.trainStates} states` : ""}: ${RTT}/christmas-train-rides\n` : "")
-    + (N.churches ? `- Christmas Eve service listings at ${f(N.churches)} churches${N.eveCities ? ` in ${f(N.eveCities)} cities` : ""}: ${RTT}/christmas-eve-services-near-me\n` : "")
+    // Dec 30 2026: the Christmas Eve services section is gone (410) for the season, so no churches line
     + `- Christmas Live: short videos of tree lightings, markets, parades and Santa filmed this week in cities around the world, on a live globe: ${RTT}/christmas-live-around-the-world\n`
     + `- How it is organized: Christmas trains by state and ride; Christmas Eve services by country, city, denomination and church.\n`
     + `\n`;   // Dec 29 2026: the events section is gone for the season (src/season-gone.js)

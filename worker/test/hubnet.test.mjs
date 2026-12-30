@@ -17,7 +17,7 @@ t("ld: dataset, weekend list, org", () => {
   assert.equal(hubNetworkLd(out, N).match(/"Dataset"/g).length, 1);   // idempotent
   assert.ok(out.includes('{"@type":"Thing"}'));
 });
-t("network line", () => { const h = networkLine(N); assert.ok(!/Christmas events/.test(h) && !h.includes("christmas-events-for-kids")); /* Dec 29 2026: the events hub is gone */ assert.match(h, /412 Christmas train rides/); assert.equal(networkLine({}), ""); });
+t("network line", () => { assert.equal(networkLine(N), ""); /* Dec 30 2026: events and Christmas Eve services are gone, the line is off */ assert.equal(networkLine({}), ""); });
 t("llms block placement", () => { const src = "# Rally\n\nintro\n\nA full index of every page is below.\n## A\n"; const o = llmsNetwork(src, N); assert.ok(o.indexOf("## Christmas network by the numbers") < o.indexOf("A full index")); assert.equal(llmsNetwork(o, N), o); });
 t("weekend pick: one per city, indexable only", () => { const rows = [{ slug: "a", city: "X", st: "TX" }, { slug: "b", city: "X", st: "TX" }, { slug: "c", city: "Y", st: "CA" }, { slug: "d", city: "Z" }]; const p = netWeekendPick(rows, (s) => s !== "c"); assert.deepEqual(p.map((x) => x.slug), ["a", "d"]); });
 t("hub md", () => { const m = hubMd(N); assert.match(m, /^# Christmas events for kids/); assert.match(m, /Christmas events this weekend/); assert.match(m, /\[Event & 0\]\(https:\/\/www\.rallytakesthetrain\.com\/christmas-events\/ev-0\)/); assert.ok(!m.includes("## x")); });

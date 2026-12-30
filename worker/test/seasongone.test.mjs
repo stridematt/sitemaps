@@ -6,11 +6,14 @@ test("gone: the events section, its hub, state collections, guides, weekend page
   for (const p of ["/christmas-events", "/christmas-events/", "/christmas-events/zimbabwe", "/christmas-events-for-kids", "/christmas-events-for-kids.md",
     "/christmas-events-for-kids/near.json", "/christmas-events/holiday-festival-of-trains-baltimore-md", "/christmas-events/garden-railway-at-longwood-gardens-kennett-square-pa/", "/ohio-events", "/ohio-events-1", "/ohio-events/best-christmas-activities",
     "/ohio-events/cleveland/best-christmas-activities/this-weekend", "/new-york-events/new-york-city/best-christmas-activities/100th-macys-thanksgiving-day-parade",
-    "/united-kingdom-events/london/best-christmas-activities", "/Ohio-Events/?x=1"]) assert.equal(isGone(p), true, p);
+    "/united-kingdom-events/london/best-christmas-activities", "/Ohio-Events/?x=1",
+    "/christmas-eve-services-near-me", "/christmas-eve-services-near-me.md", "/add-christmas-eve-service", "/update-christmas-eve-service", "/christmas-eve-services",
+    "/christmas-eve-services/new-york-ny", "/christmas-eve-services-uk/london", "/gottesdienste-heiligabend-deutschland-1/berlin", "/churches/danish-seamens-church-brooklyn-ny",
+    "/churches-uk/x", "/messes-de-noel-france/paris"]) assert.equal(isGone(p), true, p);
 });
 test("kept: trains, train events the train pages link to, everything else", () => {
   for (const p of ["/", "/christmas-train-rides", "/christmas-train-rides/near.json", "/blog/christmas-train-ride-ohio", "/train-museums", "/the-book",
-    "/how-we-verify-christmas-events", "/christmas-eve-services-near-me", "/christmas-eve-tracker", "/merry-christmas-in-different-languages",
+    "/how-we-verify-christmas-events", "/christmas-eve-tracker", "/blog/christmas-eve-traditions", "/church-of-x", "/merry-christmas-in-different-languages",
     "/halloween-train-rides", "/experiences"]) assert.equal(isGone(p), false, p);
 });
 test("410 page: status, headers and Matt's words", async () => {
