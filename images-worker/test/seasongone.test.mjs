@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import W, { purgeStep, eventFileCandidates } from "../src/index.js";
 
-const TABLE = new Set(["ev-one-dec-5-2026", "christmas-events-chicago-2026-bean"]);   // gone rows; a trains/ row (christmas-train-rides-ohio-2026) is filtered out by the SQL itself
+const TABLE = new Set(["ev-one-dec-5-2026", "christmas-events-chicago-2026-bean", "north-pole-railway-at-travel-town-los-angeles-ca-christmas-nov-27-to-dec-24-2026"]);   // gone rows; a trains/ row (christmas-train-rides-ohio-2026) is filtered out by the SQL itself
 function db() {
   let state = null;
   return {
@@ -27,7 +27,7 @@ function bucket(keys) {
 }
 const keys = ["events/ev-one-dec-5-2026.jpg", "events/ev-one-dec-5-2026-16x9.jpg", "events/ev-one-dec-5-2026-4x3.jpg", "events/ev-one-dec-5-2026-1x1.jpg",
   "events/christmas-events-chicago-2026-bean-16x9.jpg", "events/or-portland-v2-1.jpg", "events/or-portland-v2-1-16x9.jpg", "events/gift-hub-teaser.js",
-  "events/matthew-and-kelsey-cecil-family-christmas-photo.jpg", "events/christmas-train-rides-ohio-2026-16x9.jpg"];
+  "events/matthew-and-kelsey-cecil-family-christmas-photo.jpg", "events/christmas-train-rides-ohio-2026-16x9.jpg", "events/north-pole-railway-at-travel-town-los-angeles-ca-christmas-nov-27-to-dec-24-2026-16x9.jpg"];
 
 assert.deepEqual(eventFileCandidates("a-b-4x3.jpg"), ["a-b-4x3", "a-b"]);
 {
@@ -39,6 +39,7 @@ assert.deepEqual(eventFileCandidates("a-b-4x3.jpg"), ["a-b-4x3", "a-b"]);
   assert.equal((await get("/img/events/or-portland-v2-1-16x9.jpg")).status, 200);
   assert.equal((await get("/img/events/gift-hub-teaser.js")).status, 200);
   assert.equal((await get("/img/events/christmas-train-rides-ohio-2026-16x9.jpg")).status, 200);
+  assert.equal((await get("/img/events/north-pole-railway-at-travel-town-los-angeles-ca-christmas-nov-27-to-dec-24-2026-16x9.jpg")).status, 200);
   assert.equal((await get("/img/events/matthew-and-kelsey-cecil-family-christmas-photo.jpg")).status, 200);
 }
 {
@@ -47,7 +48,7 @@ assert.deepEqual(eventFileCandidates("a-b-4x3.jpg"), ["a-b-4x3", "a-b"]);
   do { r = await purgeStep(env, 3); n++; } while (!r.done && n < 20);
   assert.equal(r.done, true);
   assert.equal(r.deleted, 5);
-  assert.deepEqual([...IMAGES.set].sort(), ["events/christmas-train-rides-ohio-2026-16x9.jpg", "events/gift-hub-teaser.js", "events/matthew-and-kelsey-cecil-family-christmas-photo.jpg", "events/or-portland-v2-1-16x9.jpg", "events/or-portland-v2-1.jpg"]);
+  assert.deepEqual([...IMAGES.set].sort(), ["events/christmas-train-rides-ohio-2026-16x9.jpg", "events/gift-hub-teaser.js", "events/matthew-and-kelsey-cecil-family-christmas-photo.jpg", "events/north-pole-railway-at-travel-town-los-angeles-ca-christmas-nov-27-to-dec-24-2026-16x9.jpg", "events/or-portland-v2-1-16x9.jpg", "events/or-portland-v2-1.jpg"]);
   assert.equal((await purgeStep(env, 3)).done, true);
 }
 console.log("season gone image tests passed");
