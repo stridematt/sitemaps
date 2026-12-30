@@ -442,7 +442,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
-  const key = `https://rtt-ss.internal/v10/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}/${encodeURIComponent(norm(raw))}`;
+  const key = `https://rtt-ss.internal/v11/${day}/${when}${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}/${encodeURIComponent(norm(raw))}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
 
   const T0 = Date.now(), tm = {};
@@ -496,7 +496,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   }
 
   // Dec 30 2026: with Christmas off the place is only a name and a spot on the map: no link to its (gone) guide, no counts
-  if (!SS_XMAS_ON && placeOut) placeOut = { nm: placeOut.nm, u: "", ...(placeOut.area ? { area: 1 } : {}), ...(placeOut.town ? { town: 1 } : {}), ...(placeOut.zip ? { zip: placeOut.zip } : {}) };
+  if (!SS_XMAS_ON && placeOut) placeOut = { nm: String(placeOut.nm).replace(/ guide$/, ""), u: "", ...(placeOut.area ? { area: 1 } : {}), ...(placeOut.town ? { town: 1 } : {}), ...(placeOut.zip ? { zip: placeOut.zip } : {}) };
 
   /* Dec 29 2026 (Matt: "ok connect to search"): train museums from the database (src/museum-search.js), read while the
      events are. It answers "dog friendly train rides", "sleep in a caboose", "4-8-4", misspelled names and old names.
