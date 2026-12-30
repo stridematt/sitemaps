@@ -19,7 +19,8 @@
 // Dec 29 2026 (Matt): the Christmas events section is gone (410) for the season, and so are its images. Every image
 // file named in rtt_event_images, and the image sitemaps, answer 410 Gone. The scheduled job deletes those files from
 // R2 a batch at a time (last key checked in D1 table season_image_purge). The rows stay in rtt_event_images as the record.
-// Train, gift hub and family photos also live under /img/events/ and are not in that table: they are untouched.
+// Kept: the Christmas train pages' images (rows with slug trains/...), and the train, gift hub and family photos that
+// are not in that table at all.
 
 const SITE_ORIGIN = "https://www.rallytakesthetrain.com";
 const IMG_PATH = "/img/events/";
@@ -42,7 +43,7 @@ async function isEventImage(env, name) {
   if (GONE_MEM.has(name)) return GONE_MEM.get(name);
   const c = eventFileCandidates(name);
   let hit = false;
-  try { hit = !!(await env.EVENTS_DB.prepare("SELECT 1 FROM rtt_event_images WHERE file IN (?, ?) LIMIT 1").bind(c[0], c[1] || c[0]).first()); } catch (e) { hit = false; }
+  try { hit = !!(await env.EVENTS_DB.prepare("SELECT 1 FROM rtt_event_images WHERE file IN (?, ?) AND slug NOT LIKE 'trains/%' LIMIT 1").bind(c[0], c[1] || c[0]).first()); } catch (e) { hit = false; }
   if (GONE_MEM.size > 50000) GONE_MEM.clear();
   GONE_MEM.set(name, hit);
   return hit;
@@ -366,7 +367,7 @@ export async function purgeStep(env, limit = 1000) {
   const cands = [...new Set(names.flatMap(eventFileCandidates))];
   const hits = new Set();
   for (let i = 0; i < cands.length; i += 500) {
-    const { results } = await env.EVENTS_DB.prepare("SELECT file FROM rtt_event_images WHERE file IN (SELECT value FROM json_each(?))").bind(JSON.stringify(cands.slice(i, i + 500))).all();
+    const { results } = await env.EVENTS_DB.prepare("SELECT file FROM rtt_event_images WHERE file IN (SELECT value FROM json_each(?)) AND slug NOT LIKE 'trains/%' AND file NOT IN (SELECT file FROM rtt_event_images WHERE slug LIKE 'trains/%')").bind(JSON.stringify(cands.slice(i, i + 500))).all();
     for (const r of results) hits.add(r.file);
   }
   const del = names.filter((n) => /\.jpg$/.test(n) && eventFileCandidates(n).some((c) => hits.has(c))).map((n) => "events/" + n);
