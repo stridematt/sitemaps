@@ -15,6 +15,24 @@ Five run from this repo; the gift search runs from its own Worker.
 Squarespace's own header code injection still sends some older search events (`events_nav_search`, `cev_nav_search`,
 `halloween_search`); see [squarespace-code-injection.md](squarespace-code-injection.md). They are not in this repo.
 
+
+## Christmas is out of search (Dec 30 2026)
+
+Matt: "the city guides are still in search. We have 410d all those pages so all christmas events, christmas eve
+services everything christmas needs to be removed". One switch, `SS_XMAS_ON` in `worker/src/sitesearch.js`, now `false`.
+
+- Search answers with train museums (first), train experiences to book that are not Christmas ones, and Rally's pages.
+- Gone: city guides, events, Christmas trains, Christmas Eve services, Christmas experiences, Christmas Live rows,
+  trending searches, the hotel, flight, rental car, gift and decoration cards, the event filters, the "Christmas trains"
+  tile, and every link to the Christmas finder.
+- City names and ZIP codes still work. The guide list is only read to know where a city is.
+- Enter and "Search all 650 train museums for ..." open `/train-museums?q=...`; the hub runs that search.
+- "gifts" answers with Train gifts for kids (`/best-train-gifts-for-kids`).
+- The events, church and Christmas Live lookups are not called at all, so a search is quicker.
+- For Christmas 2027 set `SS_XMAS_ON` to `true`. `sitesearch.test.mjs` still runs the whole Christmas search with it on
+  (it imports `test/xmas-on.mjs` first), so it keeps working. Everything below this section describes search with it on.
+- Test: `node --no-warnings worker/test/searchnoxmas.test.mjs`.
+
 ## 1. Site search (the header search)
 
 Since Dec 9 2026 the events hub (`/christmas-events-for-kids`) has the header search too (Matt: "the main navigation

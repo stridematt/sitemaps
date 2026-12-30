@@ -14,7 +14,7 @@ const good = mk("ok"), first = (r) => r.mu[0] && r.mu[0].u;
 
 // ---- in a browser: five different searches in a row ----
 const { JSDOM } = createRequire(import.meta.url)("jsdom"), wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const QS = ["santa chicago", "santa boston", "christmas lights denver", "santa new york city", "steam train museum"], J = {}; for (const q of QS) J[q] = await S(q);
+const QS = ["denver", "chicago", "boston", "steam train museum", "strasburg rail road"], J = {}; for (const q of QS) J[q] = await S(q);
 assert.ok(QS.every((q) => (J[q].g || []).length + (J[q].ev || []).length + (J[q].tr || []).length + (J[q].mu || []).length > 0), "each of these has real results");
 async function five(js) {
   const w = new JSDOM(`<!doctype html><html lang="en-US"><head></head><body><header id="header"><div class="header-display-desktop"><div class="header-actions header-actions--right"></div></div></header>${SS_LOADER}</body></html>`, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true }).window, doc = w.document, asked = [];

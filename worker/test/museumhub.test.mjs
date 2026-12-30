@@ -129,6 +129,12 @@ await t("for everyone: names, focus, a dialog that holds focus, nothing that mov
   assert.equal($("q").placeholder, "Search a town, a train or a museum"); await new Promise((r) => setTimeout(r, 30)); assert.ok(!/setInterval/.test(MH_JS), "no words that change while someone reads");
   assert.equal(doc.documentElement.style.scrollPaddingTop, "96px"); w.close();
 });
+await t("the site search hands its words over: /train-museums?q=", async () => {
+  { const { w, $ } = await open("?q=steemtown"); assert.match($("list").querySelector(".mh-card h3").textContent, /Steamtown/); w.close(); }
+  { const { w, $ } = await open("?q=dog%20friendly%20train%20rides%20pennsylvania"); assert.match($("count").textContent, /^4 museums in Pennsylvania$/); assert.match($("chips").textContent, /Dog friendly/); assert.equal($("q").value, ""); w.close(); }
+  { const { w, $ } = await open("?q=near%20me"); assert.equal($("count").textContent, "Good places to start"); w.close(); }
+  { const { w, $ } = await open("?q=" + encodeURIComponent('<img src=x onerror=alert(1)>')); assert.ok(!$("find").querySelector("img[src=x]")); w.close(); }
+});
 await t("the home page's train rides button still lands on rides only", async () => { const { w, $ } = await open("?hub=new&show=rides"); assert.match($("chips").textContent, /Train rides/); assert.ok([...$("list").querySelectorAll(".mh-card")].length > 0); w.close(); });
 await t("the database away: a plain message, the state lists still there", async () => {
   const w = new JSDOM(`<body>${PAGE.replace(/<script id="rtt-mhub-js">[\s\S]*?<\/script>/, "")}</body>`, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/train-museums?hub=new" }).window;

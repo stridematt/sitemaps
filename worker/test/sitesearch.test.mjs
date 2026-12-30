@@ -1,3 +1,4 @@
+import "./xmas-on.mjs";   // Dec 30 2026: Christmas is off in search (SS_XMAS_ON); this file checks the Christmas search, kept working for 2027
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive, offersFor, trending, ssBlocked, SS_TRAINS_FIRST } from "../src/sitesearch.js";
