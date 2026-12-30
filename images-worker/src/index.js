@@ -15,12 +15,38 @@
 //
 // Image records live in D1 table rtt_event_images (slug -> file, alt, caption, title, free, lang, cur).
 // Kill switch: set the IMG_OFF variable to "1" and every page passes through unchanged.
+//
+// Dec 29 2026 (Matt): the Christmas events section is gone (410) for the season, and so are its images. Every image
+// file named in rtt_event_images, and the image sitemaps, answer 410 Gone. The scheduled job deletes those files from
+// R2 a batch at a time (last key checked in D1 table season_image_purge). The rows stay in rtt_event_images as the record.
+// Train, gift hub and family photos also live under /img/events/ and are not in that table: they are untouched.
 
 const SITE_ORIGIN = "https://www.rallytakesthetrain.com";
 const IMG_PATH = "/img/events/";
 const SIZES = { "1x1": [1200, 1200], "4x3": [1200, 900], "16x9": [1200, 675], "social": [1200, 800] };
 const PAGE_SIZE = 5000;
 const MEM = new Map(); // slug -> {row, exp}
+export const SEASON_GONE = true;
+const GONE_HEADERS = { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400", "x-robots-tag": "noindex", "x-rtt-gone": "event-images" };
+const gone = () => new Response("Gone", { status: 410, headers: GONE_HEADERS });
+// "<file>.jpg", "<file>-16x9.jpg" ... -> the names it could have in rtt_event_images
+export function eventFileCandidates(name) {
+  const b = String(name).replace(/\.jpg$/, "");
+  const c = [b], m = /^(.+)-(?:16x9|4x3|1x1)$/.exec(b);
+  if (m) c.push(m[1]);
+  return c;
+}
+const GONE_MEM = new Map();
+async function isEventImage(env, name) {
+  if (!/\.jpg$/.test(name)) return false;
+  if (GONE_MEM.has(name)) return GONE_MEM.get(name);
+  const c = eventFileCandidates(name);
+  let hit = false;
+  try { hit = !!(await env.EVENTS_DB.prepare("SELECT 1 FROM rtt_event_images WHERE file IN (?, ?) LIMIT 1").bind(c[0], c[1] || c[0]).first()); } catch (e) { hit = false; }
+  if (GONE_MEM.size > 50000) GONE_MEM.clear();
+  GONE_MEM.set(name, hit);
+  return hit;
+}
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const imgUrl = (file, k) => `${SITE_ORIGIN}${IMG_PATH}${file}${k === "social" ? "" : "-" + k}.jpg`;
@@ -233,6 +259,7 @@ async function serveImage(req, env, name) {
   const m = /^[a-z0-9-]+\.(jpg|js)$/.exec(name);
   if (!m) return new Response("Not found", { status: 404 });
   const isJs = m[1] === "js"; // the gift hub widget script (gifts/public/inject.js) is served from here too
+  if (SEASON_GONE && !isJs && await isEventImage(env, name)) return gone();
   const obj = req.method === "HEAD" ? await env.IMAGES.head("events/" + name) : await env.IMAGES.get("events/" + name);
   if (!obj) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=300" } });
   const h = new Headers({
@@ -310,6 +337,7 @@ export default {
       }
       if (p.startsWith(IMG_PATH) && (req.method === "GET" || req.method === "HEAD")) return await serveImage(req, env, p.slice(IMG_PATH.length));
       const sm = p.match(/^\/event-image-sitemap(?:-(\d+))?\.xml$/);
+      if (sm && SEASON_GONE) return gone();
       if (sm && req.method === "GET") return await sitemap(env, sm[1] ? parseInt(sm[1], 10) : 0);
       const ev = p.match(/^\/christmas-events\/([a-z0-9-]+)\/?$/);
       if (ev) return await eventPage(req, env, ev[1]);
@@ -322,4 +350,29 @@ export default {
     // Anything else, or any error: hand the request on unchanged.
     return env.SITE ? env.SITE.fetch(req) : fetch(req);
   },
+  // Dec 29 2026: delete the event image files from R2, about 1,000 keys a minute, until every key under events/ is checked
+  async scheduled(event, env, ctx) {
+    if (SEASON_GONE) ctx.waitUntil(purgeStep(env).catch((e) => console.log("purge", e && e.message)));
+  },
 };
+
+export async function purgeStep(env, limit = 1000) {
+  await env.EVENTS_DB.prepare("CREATE TABLE IF NOT EXISTS season_image_purge(id INTEGER PRIMARY KEY, cursor TEXT, checked INTEGER DEFAULT 0, deleted INTEGER DEFAULT 0, done INTEGER DEFAULT 0, updated_at TEXT)").run();
+  const st = (await env.EVENTS_DB.prepare("SELECT cursor, checked, deleted, done FROM season_image_purge WHERE id=1").first()) || { cursor: null, checked: 0, deleted: 0, done: 0 };
+  if (st.done) return { done: true, checked: st.checked, deleted: st.deleted };
+  // the cursor is the last key checked (startAfter), so deleting keys never shifts the listing
+  const list = await env.IMAGES.list({ prefix: "events/", limit, startAfter: st.cursor || undefined });
+  const names = list.objects.map((o) => o.key.slice("events/".length));
+  const cands = [...new Set(names.flatMap(eventFileCandidates))];
+  const hits = new Set();
+  for (let i = 0; i < cands.length; i += 500) {
+    const { results } = await env.EVENTS_DB.prepare("SELECT file FROM rtt_event_images WHERE file IN (SELECT value FROM json_each(?))").bind(JSON.stringify(cands.slice(i, i + 500))).all();
+    for (const r of results) hits.add(r.file);
+  }
+  const del = names.filter((n) => /\.jpg$/.test(n) && eventFileCandidates(n).some((c) => hits.has(c))).map((n) => "events/" + n);
+  if (del.length) await env.IMAGES.delete(del);
+  const done = !list.truncated;
+  await env.EVENTS_DB.prepare("INSERT INTO season_image_purge(id, cursor, checked, deleted, done, updated_at) VALUES(1, ?, ?, ?, ?, datetime('now')) ON CONFLICT(id) DO UPDATE SET cursor=excluded.cursor, checked=excluded.checked, deleted=excluded.deleted, done=excluded.done, updated_at=excluded.updated_at")
+    .bind(done || !list.objects.length ? null : list.objects[list.objects.length - 1].key, st.checked + names.length, st.deleted + del.length, done ? 1 : 0).run();
+  return { done, checked: st.checked + names.length, deleted: st.deleted + del.length, batch: del.length };
+}

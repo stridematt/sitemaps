@@ -186,6 +186,7 @@ Pages without an image record (city guides, country guides) pass through unchang
 - Each JPEG carries IPTC photo metadata (XMP) that Google Images reads: title, description, alt text, creator, credit line, copyright notice, keywords, city, state, country and event date. The same fields are copied to each R2 object's custom metadata so they show in the Cloudflare dashboard.
 - Image records: D1 database `rally-events`, table `rtt_event_images` (slug, file, alt, caption, title, free, lang, cur, updated_at). It is not part of the `rally-events` Worker's schema and that Worker never touches it.
 - Image sitemap: https://www.rallytakesthetrain.com/event-image-sitemap.xml (an index; 5,000 pages per file). Submit it in Search Console next to the hreflang sitemap.
+- Dec 29 2026: season over. The image sitemaps and every event image named in `rtt_event_images` answer 410, and a cron in `rtt-images` deletes those files from R2 (progress in D1 `season_image_purge`). Train, gift hub and family photos under `/img/events/` stay.
 
 **Deploying the Worker.** From `images-worker/`: `npx wrangler deploy`. It is not connected to Workers Builds. The routes in `wrangler.toml` are exactly the live ones, and a deploy replaces only this Worker's routes. Its routes are more specific than `rtt-hreflang`'s `christmas-*`, so they take over those paths and pass everything on to `rtt-hreflang`. They are deliberately not in `tools/worker-routes.txt`, which lists `rtt-hreflang`'s own routes for the auto-pair check.
 
