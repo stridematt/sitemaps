@@ -9,11 +9,11 @@ test("gone: the events section, its hub, state collections, guides, weekend page
     "/united-kingdom-events/london/best-christmas-activities", "/Ohio-Events/?x=1",
     "/christmas-eve-services-near-me", "/christmas-eve-services-near-me.md", "/add-christmas-eve-service", "/update-christmas-eve-service", "/christmas-eve-services",
     "/christmas-eve-services/new-york-ny", "/christmas-eve-services-uk/london", "/gottesdienste-heiligabend-deutschland-1/berlin", "/churches/danish-seamens-church-brooklyn-ny",
-    "/churches-uk/x", "/messes-de-noel-france/paris", "/noel-avec-les-enfants", "/noel-avec-les-enfants/paris", "/weihnachten-mit-kindern/frankfurt", "/kerstavond-noel-belgie-belgique/liege", "/eglises-france/chapelle-du-sacre-cur-chapelle-polonaise-de-la-cite-du-21-harnes-fr", "/kirchen-in-deutschland/x", "/kyrkor-sverige/x", "/kyokai-nihon/x", "/biserici-romania-1/x", "/gudstjanst-julafton-sverige", "/list-your-christmas-event", "/remove-your-christmas-event-listing", "/retirer-votre-fiche-evenement-de-noel", "/how-we-verify-christmas-events", "/merry-christmas-in-different-languages", "/merry-christmas/germany", "/christmas-live-around-the-world", "/christmas-live-press-release", "/christmas-eve-tracker"]) assert.equal(isGone(p), true, p);
+    "/churches-uk/x", "/messes-de-noel-france/paris", "/noel-avec-les-enfants", "/noel-avec-les-enfants/paris", "/weihnachten-mit-kindern/frankfurt", "/kerstavond-noel-belgie-belgique/liege", "/eglises-france/chapelle-du-sacre-cur-chapelle-polonaise-de-la-cite-du-21-harnes-fr", "/kirchen-in-deutschland/x", "/kyrkor-sverige/x", "/kyokai-nihon/x", "/biserici-romania-1/x", "/gudstjanst-julafton-sverige", "/list-your-christmas-event", "/remove-your-christmas-event-listing", "/retirer-votre-fiche-evenement-de-noel", "/how-we-verify-christmas-events", "/merry-christmas-in-different-languages", "/merry-christmas/germany", "/christmas-live-around-the-world", "/christmas-live-press-release", "/christmas-eve-tracker", "/christmas-train-rides/ohio/this-weekend", "/christmas-train-rides/new-york/this-weekend.md"]) assert.equal(isGone(p), true, p);
 });
 test("kept: trains, train events the train pages link to, everything else", () => {
   for (const p of ["/", "/christmas-train-rides", "/christmas-train-rides/near.json", "/blog/christmas-train-ride-ohio", "/train-museums", "/the-book",
-    "/featured-listing-terms", "/christmas-trains-europe", "/santa-trains", "/treni-di-natale", "/adventzuege", "/blog/christmas-eve-traditions", "/church-of-x",
+    "/featured-listing-terms", "/christmas-train-rides/ohio", "/christmas-train-rides/ohio/some-ride", "/christmas-trains-europe", "/santa-trains", "/treni-di-natale", "/adventzuege", "/blog/christmas-eve-traditions", "/church-of-x",
     "/halloween-train-rides", "/experiences", "/weihnachtszuege", "/trains-de-noel-france"]) assert.equal(isGone(p), false, p);
 });
 test("410 page: status, headers and Matt's words", async () => {
@@ -39,6 +39,8 @@ test("links: menu item out, cards out, other links become words, scripts untouch
     + `<div class="container header-menu-nav-item header-menu-nav-item--collection"><a href="/christmas-events-for-kids"><div class="header-menu-nav-item-content">Christmas Events</div></a></div>`
     + `<a class="rtt-xl__card" href="/christmas-events-for-kids"><span>Card</span></a><p>See <a href="https://www.rallytakesthetrain.com/ohio-events/best-christmas-activities">events in Ohio</a> and <a href="/the-book">the book</a>.</p>`
     + `<script>var s='<a href="/christmas-events-for-kids">x</a>'</script>`;
+  const o0 = goneLinks('<p class="rtt-rc__wk"><a href="/christmas-train-rides/ohio/this-weekend">3 trains this weekend in Ohio</a></p><a class="rtt-tr__all" href="https://www.rallytakesthetrain.com/christmas-train-rides/ohio/this-weekend"><span>x</span></a><a href="/christmas-train-rides/ohio">Ohio</a>');
+  assert.equal(o0, '<p class="rtt-rc__wk"></p><a href="/christmas-train-rides/ohio">Ohio</a>');
   const o = goneLinks(h);
   assert.ok(!o.includes(">Christmas Events<") && o.includes("Christmas Trains"));
   assert.ok(!o.includes("rtt-xl__card"));
