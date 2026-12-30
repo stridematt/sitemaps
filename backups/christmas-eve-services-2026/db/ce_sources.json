@@ -1,0 +1,452 @@
+[
+{
+"source_id": 1,
+"church_id": "bidwell-memorial-presbyterian-church-chico-ca",
+"url": "https://bidwell.churchcenter.com/registrations/events/4008810",
+"kind": "churchcenter",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 2,
+"church_id": "grace-community-church-chico-ca",
+"url": "https://gracechico.churchcenter.com/registrations/events/3951249",
+"kind": "churchcenter",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 3,
+"church_id": "open-table-church-chico-ca",
+"url": "https://open-table-church-500233.churchcenter.com/calendar/event/241567836",
+"kind": "churchcenter",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 4,
+"church_id": "redeemer-evangelical-lutheran-church-chico-ca",
+"url": "https://media.triglotta.com/redeemerchico/2026/10/2026_11-12_redeemer_review.pdf",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 5,
+"church_id": "neighborhood-chico-ca",
+"url": "https://www.ncchico.org/",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 6,
+"church_id": "efcc-chico-ca",
+"url": "https://www.efcchico.org/christmas",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 7,
+"church_id": "mountain-life-church-wolcott-us",
+"url": "https://mountainlife.church/christmaseve/",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": "Lead Pastor's email to Rally on 2026-12-03; matches the church's own Christmas Eve page"
+},
+{
+"source_id": 15,
+"church_id": "cathedral-of-st-john-the-divine-new-york-ny",
+"url": "https://stjohndivine.org/calendar/58070/christmas-eve-festal-eucharist",
+"kind": "church_calendar",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 16,
+"church_id": "hope-church-nyc-new-york-ny",
+"url": "https://www.hopechurchnyc.org/christmas",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 17,
+"church_id": "marble-collegiate-church-new-york-ny",
+"url": "https://www.marblechurch.org/advent",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 18,
+"church_id": "prince-of-peace-lutheran-church-new-york-ny",
+"url": "https://poplutheran.org/worship-and-music/christmas/",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 19,
+"church_id": "saint-thomas-church-fifth-avenue-new-york-ny",
+"url": "https://www.saintthomaschurch.org/events/categories/worship-services/",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 20,
+"church_id": "st-bartholomews-church-new-york-ny",
+"url": "https://stbarts.org/worship/advent-and-christmastide/",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 21,
+"church_id": "the-brick-presbyterian-church-new-york-ny",
+"url": "https://www.brickchurch.org/events-1/christmas-eve-day-services-4",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 22,
+"church_id": "the-church-of-the-holy-trinity-new-york-ny",
+"url": "https://www.holytrinity-nyc.org/",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 23,
+"church_id": "the-riverside-church-new-york-ny",
+"url": "https://www.trcnyc.org/event/christmasevechildrenandfamilies/",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": "Church posted the time; more details to come"
+},
+{
+"source_id": 24,
+"church_id": "trinity-church-wall-street-new-york-ny",
+"url": "https://trinitychurchnyc.org/music-events/whats-on/holiday-trinity-2026",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 25,
+"church_id": "plymouth-church-new-york-ny",
+"url": "https://plymouthchurch.org/advent-and-christmas",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 26,
+"church_id": "fifth-avenue-presbyterian-church-new-york-ny",
+"url": "https://www.fapc.org/worship/calendar",
+"kind": "church_calendar",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 37,
+"church_id": "trinity-church-wall-street-new-york-ny",
+"url": "https://trinitychurchnyc.org/worship-congregation/advent-and-christmas",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": "Christmas Eve event pages list end times and Livestream Online"
+},
+{
+"source_id": 54,
+"church_id": "christ-church-nyc-united-methodist-new-york-ny",
+"url": "https://www.christchurchnyc.online/events",
+"kind": "church_site",
+"checked_on": "2026-12-04",
+"http_status": null,
+"note": "Read Dec 4, 2026"
+},
+{
+"source_id": 55,
+"church_id": "church-of-the-heavenly-rest-new-york-ny",
+"url": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist",
+"kind": "church_calendar",
+"checked_on": "2026-12-04",
+"http_status": null,
+"note": "Read Dec 4, 2026"
+},
+{
+"source_id": 58,
+"church_id": "plymouth-church-brooklyn-ny",
+"url": "https://www.plymouthchurch.org/advent-and-christmas",
+"kind": "church_site",
+"checked_on": "2026-12-04",
+"http_status": null,
+"note": "Read Dec 4, 2026"
+},
+{
+"source_id": 59,
+"church_id": "saint-peters-church-new-york-ny",
+"url": "https://www.saintpeters.org/parish-life/christmas-2026",
+"kind": "church_site",
+"checked_on": "2026-12-04",
+"http_status": null,
+"note": "Read Dec 4, 2026"
+},
+{
+"source_id": 63,
+"church_id": "the-church-of-the-holy-trinity-new-york-ny",
+"url": "https://www.holytrinity-nyc.org/christmas-schedule-2026",
+"kind": "church_site",
+"checked_on": "2026-12-03",
+"http_status": null,
+"note": "Corrected Dec 4: Midnight Mass is at 11:00 PM; 10:30 PM is the prelude of carols. Each service can also be joined online on Facebook."
+},
+{
+"source_id": 64,
+"church_id": "the-first-baptist-church-in-the-city-of-new-york-ny",
+"url": "https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24",
+"kind": "church_site",
+"checked_on": "2026-12-04",
+"http_status": null,
+"note": "Read Dec 4, 2026"
+},
+{
+"source_id": 75,
+"church_id": "saint-augustine-saint-francis-xavier-brooklyn-ny",
+"url": "https://sasfx.org/christmas-mass-times",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: Christmas Eve Vigil 5:00 PM at Saint Augustine; Midnight Mass 12:00 AM at Saint Francis Xavier with a prelude of sacred Christmas music from 11:00 PM; the Midnight Mass is livestreamed on Facebook and sasfx.org"
+},
+{
+"source_id": 86,
+"church_id": "cathedral-of-st-john-the-divine-new-york-ny",
+"url": "https://stjohndivine.org/calendar/58070/christmas-eve-festal-eucharist",
+"kind": "church_calendar",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 87,
+"church_id": "cathedral-of-st-john-the-divine-new-york-ny",
+"url": "https://www.stjohndivine.org/uploads/uploads/Cathedral-Holiday-Programming-Press-Release-1792600627.pdf",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Cathedral holiday press release, Oct 21 2026. Read Dec 7, 2026"
+},
+{
+"source_id": 107,
+"church_id": "church-of-st-ignatius-loyola-new-york-ny",
+"url": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026"
+},
+{
+"source_id": 109,
+"church_id": "danish-seamens-church-brooklyn-ny",
+"url": "https://www.dskny.org/b/julegudstjeneste-5244819",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026"
+},
+{
+"source_id": 110,
+"church_id": "fifth-avenue-presbyterian-church-new-york-ny",
+"url": "https://www.fapc.org/worship/calendar",
+"kind": "church_calendar",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": null
+},
+{
+"source_id": 111,
+"church_id": "grace-church-new-york-ny",
+"url": "https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Grace Church service leaflet, Dec 6 2026. Read Dec 7, 2026"
+},
+{
+"source_id": 114,
+"church_id": "metropolitan-baptist-church-brooklyn-ny",
+"url": "https://www.mbcbrooklyn.org/events",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026"
+},
+{
+"source_id": 126,
+"church_id": "west-end-collegiate-church-new-york-ny",
+"url": "https://www.westendchurch.org/worship",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Worship page lists Christmas Eve (5pm) with the Dec 20 pageant and Dec 27 Lessons and Carols; the December 2026 calendar lists Christmas Eve Worship on Dec 24. Read Dec 7, 2026"
+},
+{
+"source_id": 127,
+"church_id": "calvary-church-new-york-ny",
+"url": "https://www.calvarystgeorges.org/events",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the parish events calendar lists each Christmas Eve event with its time and place"
+},
+{
+"source_id": 144,
+"church_id": "st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny",
+"url": "https://www.stnicholascathedral.org/schedule.html",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the cathedral's service schedule for December 2026"
+},
+{
+"source_id": 177,
+"church_id": "church-of-st-catherine-of-siena-new-york-ny",
+"url": "https://www.svsc.info/s/Christmas-Schedule-Booklet-2026-fcsj.pdf",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the parish's 2026 Advent and Christmas Schedule booklet (St. Catherine's is the parish's second church)"
+},
+{
+"source_id": 178,
+"church_id": "church-of-st-francis-of-assisi-new-york-ny",
+"url": "https://stfrancisnyc.org/",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: 'Christmas at St. Francis of Assisi' on the parish home page lists the Christmas Eve and Christmas Day Masses"
+},
+{
+"source_id": 179,
+"church_id": "church-of-st-francis-xavier-new-york-ny",
+"url": "https://sfxavier.org/2026/11/holiday-schedule/",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the parish Holiday Schedule post (Nov 24, 2026)"
+},
+{
+"source_id": 180,
+"church_id": "church-of-st-vincent-ferrer-new-york-ny",
+"url": "https://www.svsc.info/s/Christmas-Schedule-Booklet-2026-fcsj.pdf",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the parish's 2026 Advent and Christmas Schedule booklet"
+},
+{
+"source_id": 181,
+"church_id": "holy-name-of-jesus-church-new-york-ny",
+"url": "https://www.holynamenyc.org/",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the parish Mass Times panel lists Christmas Eve and the Nativity of Our Lord"
+},
+{
+"source_id": 182,
+"church_id": "immaculate-conception-church-astoria-new-york-ny",
+"url": "https://www.immacastoria.net/",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the parish's Christmas and New Year's Mass Schedule 2026 (an image on the home page)"
+},
+{
+"source_id": 183,
+"church_id": "st-patricks-cathedral-new-york-ny",
+"url": "https://saintpatrickscathedral.org/2026-christmas-schedule",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the cathedral's 2026 Christmas and New Year's Mass schedule (posted as an image on this page)"
+},
+{
+"source_id": 184,
+"church_id": "st-patricks-cathedral-new-york-ny",
+"url": "https://saintpatrickscathedral.org/christmas-midnight-mass-lottery",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Midnight Mass tickets"
+},
+{
+"source_id": 185,
+"church_id": "st-peters-church-barclay-street-new-york-ny",
+"url": "https://spcolr.org/events",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the parish events list (Christmas Eve, Thursday, December 24, 2026) and its Nativity of Our Lord Mass times"
+},
+{
+"source_id": 186,
+"church_id": "immaculate-conception-catholic-church-melrose-bronx-ny",
+"url": "https://iccmelrose.com/",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: the parish Mass Times panel lists Christmas Eve and the Nativity of Our Lord"
+},
+{
+"source_id": 187,
+"church_id": "holy-rosary-church-bronx-ny",
+"url": "https://holyrosarybronx.org/",
+"kind": "church_site",
+"checked_on": "2026-12-07",
+"http_status": null,
+"note": "Read Dec 7, 2026: 'Masses for Christmas Eve' and 'Christmas Prelude of Carols' on the parish home page"
+},
+{
+"source_id": 188,
+"church_id": "the-riverside-church-new-york-ny",
+"url": "https://www.trcnyc.org/event/lessonsandcarols/",
+"kind": "church_site",
+"checked_on": "2026-12-24",
+"http_status": null,
+"note": "Service of Lessons and Carols, 7 PM"
+},
+{
+"source_id": 189,
+"church_id": "christ-church-nyc-new-york-ny",
+"url": "https://christchurchnyc.com/events/christmas-eve-candlelight/",
+"kind": "church_site",
+"checked_on": "2026-12-24",
+"http_status": null,
+"note": "Carols and candlelight, December 24, 2026, 5 PM, 111 E. 87th St."
+}
+]
