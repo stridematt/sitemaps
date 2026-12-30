@@ -15,6 +15,9 @@ export const GONE_SEGS = new Set(["alabama-events", "alaska-events", "alberta-ev
 // update christmas eve service pages"): every Christmas Eve services collection (each country's, and its "-1" copy), every
 // church page collection, the services hub and the add and update forms. Backed up first (backups/christmas-eve-services-2026).
 export const EVE_SEGS = new Set(["christmas-eve-services", "christmas-eve-services-canada", "christmas-eve-services-uk", "christmas-eve-services-australia", "christmas-eve-services-in-ireland", "christmas-eve-reihai-japan", "gottesdienste-heiligabend-deutschland", "misa-de-nochebuena-mexico", "pasterka-wigilia-polska", "slujbe-de-craciun-romania", "misa-del-gallo-espana", "messes-de-noel-france", "missa-do-galo-brasil", "messes-de-noel-quebec-canada", "messe-vigilia-di-natale-italia", "gottesdienste-heiligabend-schweiz", "gottesdienste-heiliger-abend-oesterreich", "christmas-eve-services-nz", "churches", "churches-uk", "churches-canada", "churches-australia", "churches-ireland", "churches-new-zealand"]);
+// Dec 30 2026 (Matt: "yes: /noel-avec-les-enfants/"): the French and German kids' Christmas events pages, and the
+// Belgian Christmas Eve services collection that the services list had missed. Backed up in backups/christmas-fr-de-be-2026.
+export const MORE_SEGS = new Set(["noel-avec-les-enfants", "weihnachten-mit-kindern", "kerstavond-noel-belgie-belgique"]);
 export const EVE_PAGES = new Set(["/christmas-eve-services-near-me", "/add-christmas-eve-service", "/update-christmas-eve-service"]);
 export const GONE_KEEP = new Set([]);   // Dec 29 2026 (Matt: "410 all of these pages"): the 19 train events went too, so nothing under /christmas-events/ is live
 export const GONE_HOOK = "https://hooks.zapier.com/hooks/catch/29219243/49kh13v/";
@@ -32,6 +35,7 @@ export function isGone(path) {
   if (p === "/christmas-events" || p.startsWith("/christmas-events/")) return true;
   if (p === "/christmas-events-for-kids" || p.startsWith("/christmas-events-for-kids/")) return true;
   const s = p.split("/")[1] || "";
+  if (MORE_SEGS.has(s) || (s.endsWith("-1") && MORE_SEGS.has(s.slice(0, -2)))) return true;
   if (EVE_PAGES.has(p) || EVE_SEGS.has(s) || (s.endsWith("-1") && EVE_SEGS.has(s.slice(0, -2)))) return true;
   return GONE_SEGS.has(s) || (s.endsWith("-1") && GONE_SEGS.has(s.slice(0, -2)));
 }
