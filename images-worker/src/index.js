@@ -37,9 +37,14 @@ export function eventFileCandidates(name) {
   if (m) c.push(m[1]);
   return c;
 }
+// Dec 30 2026 (Matt: "make sure nothing from christmas trains is deleted"): event images that a live page still shows.
+// Found by crawling every page in the live sitemaps on Dec 30 2026 (1,656 pages) for /img/events/ images that are in
+// the delete set; only this one, on the North Pole Railway ride page. These are kept: no 410, no delete.
+export const KEEP_FILES = new Set(["north-pole-railway-at-travel-town-los-angeles-ca-christmas-nov-27-to-dec-24-2026"]);
+const kept = (name) => eventFileCandidates(name).some((c) => KEEP_FILES.has(c));
 const GONE_MEM = new Map();
 async function isEventImage(env, name) {
-  if (!/\.jpg$/.test(name)) return false;
+  if (!/\.jpg$/.test(name) || kept(name)) return false;
   if (GONE_MEM.has(name)) return GONE_MEM.get(name);
   const c = eventFileCandidates(name);
   let hit = false;
@@ -370,7 +375,7 @@ export async function purgeStep(env, limit = 1000) {
     const { results } = await env.EVENTS_DB.prepare("SELECT file FROM rtt_event_images WHERE file IN (SELECT value FROM json_each(?)) AND slug NOT LIKE 'trains/%' AND file NOT IN (SELECT file FROM rtt_event_images WHERE slug LIKE 'trains/%')").bind(JSON.stringify(cands.slice(i, i + 500))).all();
     for (const r of results) hits.add(r.file);
   }
-  const del = names.filter((n) => /\.jpg$/.test(n) && eventFileCandidates(n).some((c) => hits.has(c))).map((n) => "events/" + n);
+  const del = names.filter((n) => /\.jpg$/.test(n) && !kept(n) && eventFileCandidates(n).some((c) => hits.has(c))).map((n) => "events/" + n);
   if (del.length) await env.IMAGES.delete(del);
   const done = !list.truncated;
   await env.EVENTS_DB.prepare("INSERT INTO season_image_purge(id, cursor, checked, deleted, done, updated_at) VALUES(1, ?, ?, ?, ?, datetime('now')) ON CONFLICT(id) DO UPDATE SET cursor=excluded.cursor, checked=excluded.checked, deleted=excluded.deleted, done=excluded.done, updated_at=excluded.updated_at")
