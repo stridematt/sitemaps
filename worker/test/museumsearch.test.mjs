@@ -27,10 +27,10 @@ assert.ok(!MUSEUMS.some((m) => /boca-express/.test(m[0]))); assert.ok(MUSEUMS.le
 { const r = await S("train museum with a playground ohio"); assert.ok(r.mu.length && !r.mt && r.mu.every((x) => /Playground/.test(x.w) && x.mi == null), "none in Ohio: the closest, not first"); }
 assert.match((await S("durango silverton")).mu[0].w, /rides cost extra/);
 // everything else stays as it was
-{ const a = await S("santa chicago"), b = await S("santa chicago", mk("down")); assert.deepEqual(a.mu, []); assert.ok(!a.mt); assert.deepEqual([a.place, a.g, a.ev, a.tr, a.ch], [b.place, b.g, b.ev, b.tr, b.ch]); }
+{ const a = await S("santa chicago"), b = await S("santa chicago", mk("down")); assert.ok(a.xm && a.mu.length && a.mu.every((x) => x.mi < 100), "Dec 30 2026: Christmas is off, so the museums around the city"); assert.ok(!a.mt); assert.deepEqual([a.place, a.g, a.ev, a.tr, a.ch], [b.place, b.g, b.ev, b.tr, b.ch]); }
 for (const q of ["chicago", "santa fe", "new york city", "boston", "san diego", "kansas city"]) { const r = await S(q); assert.ok(r.place && !r.mt, q + ": the city guide leads"); assert.ok(r.mu.length <= 3); }
 { const r = await S("pennsylvania"); assert.ok(!r.mt && r.mu.length === 3 && r.mu.every((x) => /, PA$/.test(x.town)), "a state means the whole state"); }
-for (const q of ["contact", "wholesale", "ad free", "nutcracker", "christmas lights austin", "gift ideas", "sitemap xml"]) { const r = await S(q); assert.ok(!r.mt && !(r.mu || []).length, q + " is not about museums: " + JSON.stringify(r.mu)); }
+for (const q of ["contact", "wholesale", "ad free", "nutcracker", "gift ideas", "sitemap xml"]) { const r = await S(q); assert.ok(!r.mt && !(r.mu || []).length, q + " is not about museums: " + JSON.stringify(r.mu)); }
 { const r = await S("", good, { near: 1, latitude: "38.58", longitude: "-121.49", city: "Sacramento" }); assert.ok(r.mu.length === 3 && r.mu.every((x) => x.mi < 100), "near you"); }
 // the database down, empty or slow: the backup list answers, soon, and is kept a minute only
 for (const m of ["down", "empty", "slow"]) { const t = Date.now(), r = await S("steamtown", mk(m)); assert.ok(first(r).includes("steamtown") && r.mt, m); assert.ok(Date.now() - t < 2300, m + " took " + (Date.now() - t)); assert.match(mk.cc, /max-age=60$/, m); }

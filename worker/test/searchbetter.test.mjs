@@ -42,7 +42,7 @@ assert.equal((await S("stea train")).q, "steam train"); assert.equal((await S("t
 { const r = await SO("santa denver"); assert.equal(r.xm, 1); assert.equal(r.place.nm, "Denver, CO"); assert.ok(r.mu.length); }
 for (const q of ["santa cruz", "santa fe", "steam trains", "denver", "coast starlight"]) assert.ok(!(await SO(q)).xm, q);
 // 7. a state by itself leads with places you can ride
-{ const r = await S("wisconsin"); assert.ok(r.mu.length === 3 && r.mu.every((x) => /, WI$/.test(x.town))); assert.ok(!/automotive/.test(r.mu[0].u), r.mu[0].u); }
+{ const r = await S("wisconsin"); assert.equal(r.place.nm, "Wisconsin", "no leftover guide in the name"); assert.equal((await S("pennsylvania")).place.nm, "Pennsylvania"); assert.ok(r.mu.length === 3 && r.mu.every((x) => /, WI$/.test(x.town))); assert.ok(!/automotive/.test(r.mu[0].u), r.mu[0].u); }
 // 8. old museum addresses go to the museum's page; nothing is guessed
 for (const [a, to] of [["boone-scenic-valley-railroad-iowa", "boone-and-scenic-valley-railroad-and-james-h-andrew-railroad-museum-iowa"], ["osceola-st-croix-valley-railway", "osceola-and-st-croix-valley-railway-minnesota"], ["kentucky-railway-museum-new-haven-kentucky", null]])
   { const got = await museumRescue(good, "/museums/" + a); if (to) assert.equal(got, "/museums/" + to, a); else assert.ok(got === null || /kentucky-railway-museum/.test(got), a + " " + got); }
